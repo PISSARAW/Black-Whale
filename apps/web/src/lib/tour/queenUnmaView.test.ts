@@ -114,6 +114,19 @@ describe('the room of Queen Unma reconstructed from chapter 403', () => {
     }
   })
 
+  it('keeps the unidentified figure beside the cot in the wide shot only', () => {
+    const shots = MANGA_QUEEN_UNMA_VIEWS.filter((view) =>
+      view.staging?.some((person) => person.characterId === 'unma-room-woman-01'),
+    )
+    expect(shots.map((view) => view.id)).toEqual(['unma-nursery-salon'])
+    expect(shots[0]?.eventSequence).toBe(2)
+    const woman = shots[0]!.staging!.find((p) => p.characterId === 'unma-room-woman-01')!
+    expect(pointInPolygon(woman.at, room.footprint)).toBe(true)
+    for (const solid of structures.filter(({ base }) => base === 0)) {
+      expect(pointInPolygon(woman.at, structureFootprint(solid)), solid.id).toBe(false)
+    }
+  })
+
   it('projects the room fixtures and Queen Unma’s spot into the 2D map', () => {
     expect(unmaFixtures.map(({ id }) => id)).toEqual(structures.map(({ id }) => id))
     const chair = queenUnmaPoint(fixture('-armchair').at)

@@ -13,7 +13,7 @@ const staging: MangaCastStaging[] = [
 const source = {
   spaceId: QUEEN_UNMA_ROOM,
   chapter: 403,
-  eventSequence: 1,
+  eventSequence: 2,
   volume: 39,
   staging,
   beastStaging: [{ ownerId: 'unma-hui-guo-rou', omit: true }],
@@ -23,6 +23,16 @@ export const MANGA_QUEEN_UNMA_VIEWS: MangaView[] = [
   view({
     ...source,
     id: 'unma-nursery-salon',
+    // Only the wide shot shows this figure. Facing the cot is a staging choice.
+    staging: [
+      ...staging,
+      {
+        characterId: 'unma-room-woman-01',
+        at: [-70.38, -38.3],
+        heading: Math.PI / 2,
+        pose: 'idle',
+      },
+    ],
     at: [-66.5, -21.6],
     target: [-66.4, -32.3],
     pitch: 0.04,

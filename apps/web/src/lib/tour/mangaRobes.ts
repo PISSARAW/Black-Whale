@@ -123,6 +123,25 @@ export function addMangaKimono(build: HumanClothesBuild): void {
     obi.name = 'attire-obi'
     obi.position.y = 1.01 * frame.neck
     figure.add(obi)
+    if (profile.likeness === 'unma-room-woman-01') {
+      // Only a broad light sash and a patterned back can be read in the panel.
+      obi.scale.set(1.17, 1.28, 1.3)
+      obi.position.y += 0.045
+      const motif = geometry(THREE, 'manga:room-01-diamond', () =>
+        new THREE.TorusGeometry(0.018, 0.003, 5, 4).scale(1, 1.28, 1),
+      )
+      for (const side of [-1, 1]) {
+        for (const row of [0, 1]) {
+          const detail = new THREE.Mesh(motif, materials.accent)
+          detail.position.set(
+            side * (0.055 + row * 0.042),
+            (1.235 + row * 0.064) * frame.neck,
+            -0.137,
+          )
+          figure.add(detail)
+        }
+      }
+    }
   }
 }
 

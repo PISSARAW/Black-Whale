@@ -251,6 +251,7 @@ const BY_COSTUME: ReadonlyArray<readonly [Costume, readonly string[]]> = [
     [
       "consciousness in Balsamilco's body",
       'faux Woble sous protection',
+      'femme aperçue près du berceau',
       'passager civil',
       'protection dimensionnelle',
       'véritable Woble — emplacement jamais confirmé',

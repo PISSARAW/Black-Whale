@@ -10,5 +10,6 @@ export const TOUR_MODE_PATHS = {
   hunt: '/hunt',
   arena: '/arena',
   investigation: '/investigation',
+  meteor: '/tour/meteor-city',
   strategy: '/strategy',
 } as const

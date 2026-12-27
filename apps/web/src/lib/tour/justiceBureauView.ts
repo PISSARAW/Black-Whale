@@ -3,7 +3,7 @@ import { floorOf, type TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { JusticeBureauSurface } from './justiceBureauDetailSurface'
 import {
-  dressOffice1010Architecture,
+  dressJudicialOfficeArchitecture,
   dressLobbyArchitecture,
   dressHallArchitecture,
 } from './justiceBureauArchitecture'
@@ -77,7 +77,7 @@ function dressSpaceStructures(into: BanquetDetailBuilder, plan: TierPlan, spaceI
   }
 }
 
-/** Reconstructed Justice Bureau from Chapter 400 (room 1010, visitation, lobby) */
+/** Reconstructed Justice Bureau from Chapter 400 (judicial office, visitation, lobby) */
 export function buildJusticeBureauDetails(options: {
   THREE: typeof Three
   plan: TierPlan
@@ -94,7 +94,7 @@ export function buildJusticeBureauDetails(options: {
   const archOptions = { THREE, into, plan, space }
 
   if (spaceId === JUSTICE_DEPUTY_OFFICE) {
-    dressOffice1010Architecture(archOptions)
+    dressJudicialOfficeArchitecture(archOptions)
     dressSpaceStructures(into, plan, spaceId)
     return into.finish('justice-office-1010-manga-details')
   }

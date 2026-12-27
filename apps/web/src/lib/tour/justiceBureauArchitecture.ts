@@ -4,7 +4,6 @@ import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import {
   JUSTICE_BRASS,
   JUSTICE_GLASS,
-  JUSTICE_GOLD,
   JUSTICE_OAK,
   JUSTICE_STEEL,
   JUSTICE_STONE,
@@ -164,30 +163,7 @@ export function dressFullHeightBookcase(
   }
 }
 
-/** Official door plaque with room number and title */
-function dressDoorPlaque(
-  into: BanquetDetailBuilder,
-  options: { at: [number, number, number]; angle: number; numberText: string },
-): void {
-  const { at, angle, numberText } = options
-  into.box([0.45, 0.22, 0.03], { at, rotation: [0, angle, 0], colour: JUSTICE_WOOD })
-  into.box([0.41, 0.18, 0.035], { at, rotation: [0, angle, 0], colour: JUSTICE_BRASS })
-  into.box([0.22, 0.08, 0.04], {
-    at: [at[0], at[1] + 0.02, at[2]],
-    rotation: [0, angle, 0],
-    colour: JUSTICE_GOLD,
-  })
-  if (numberText === '1010') {
-    into.box([0.08, 0.03, 0.045], {
-      at: [at[0], at[1] - 0.04, at[2]],
-      rotation: [0, angle, 0],
-      colour: 0x111111,
-    })
-  }
-}
-
-/** Judicial Office 1010: Bookshelves on rear and side walls, door 1010 plaque */
-export function dressOffice1010Architecture(options: ArchitectureOptions): void {
+export function dressJudicialOfficeArchitecture(options: ArchitectureOptions): void {
   const { into, plan, space } = options
   const floor = floorOf(space, plan.tier)
   const rearStructure = plan.structures.find((s) => s.id.endsWith('-bookcases'))
@@ -201,15 +177,6 @@ export function dressOffice1010Architecture(options: ArchitectureOptions): void 
     const sideSurface = new JusticeBureauSurface(into, sideStructure, floor)
     dressFullHeightBookcase(sideSurface, 5, 6)
   }
-
-  // Official door 1010 leading to corridor
-  const doorZ = -3.0
-  dressDoorPlaque(into, { at: [-0.5, floor + 2.1, doorZ - 0.03], angle: 0, numberText: '1010' })
-  dressDoorPlaque(into, {
-    at: [-0.5, floor + 2.1, doorZ + 0.03],
-    angle: Math.PI,
-    numberText: '1010',
-  })
 
   // Wall wainscoting along free walls
   into.box([12.3, 0.95, 0.05], {

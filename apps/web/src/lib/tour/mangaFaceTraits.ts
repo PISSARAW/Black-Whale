@@ -1,3 +1,4 @@
+import { addHouseholdDetails } from './mangaHousehold'
 import { addLynchHeadband } from './mangaBlackWhaleHair'
 import { addBlackWhaleFaceDetails } from './mangaBlackWhaleFaces'
 import { addBodyguardFaces } from './mangaBodyguardFaces'
@@ -300,6 +301,7 @@ export function addMangaFaceTraits(build: HumanHeadBuild, head: Group): void {
   addHeillyReferenceFace(build, head)
   addGelFace(build, head)
   addBodyguardFaces(build, head)
+  addHouseholdDetails(build, head)
   if (id === 'prince-tubeppa') addTubeppaFace(build, head)
   if (id === 'prince-marayam') addMarayamFace(build, head)
   if (id === 'cheadle-yorkshire') {

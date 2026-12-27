@@ -100,12 +100,7 @@ export const catsName = defineAbility({
           if (!body || !killer) return 'UNKNOWN'
           if (body.kind !== 'BODY' || body.originalCharacterId !== ctx.actorId) return 'UNMET'
           if (bodyStateOf(ctx, body.id) !== 'DEAD' || killer === body.id) return 'UNMET'
-          const curse = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
-          if (curse?.state !== 'DORMANT' || curse.attributes.trigger !== 'owner-killed')
-            return 'UNMET'
-          return ['ALIVE', 'INJURED'].includes(ctx.worldState?.bodyStates[killer] ?? '')
-            ? 'MET'
-            : 'UNMET'
+          return counterStatus(ctx, killer)
         }),
       ],
       effects: [
@@ -156,3 +151,9 @@ export const catsName = defineAbility({
     customComponent: 'CatsNameWarning',
   }),
 })
+
+function counterStatus(ctx: import('@black-whale/nen-engine').AbilityContext, killer: string) {
+  const curse = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+  if (curse?.state !== 'DORMANT' || curse.attributes.trigger !== 'owner-killed') return 'UNMET'
+  return ['ALIVE', 'INJURED'].includes(ctx.worldState?.bodyStates[killer] ?? '') ? 'MET' : 'UNMET'
+}

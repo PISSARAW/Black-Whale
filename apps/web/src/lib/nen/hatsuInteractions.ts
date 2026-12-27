@@ -1,4 +1,4 @@
-import {readPoem} from '@black-whale/ability-modules'
+import { readPoem } from '@black-whale/ability-modules'
 import { canBindSpider } from './cast'
 import type { Page } from '@sveltejs/kit'
 
@@ -873,7 +873,11 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     target.style.top = `${5 + held.length * 5}rem`
     target.style.zIndex = String(35 - held.length)
     target.classList.add('hatsu-bookmarked')
-    ctx.status = ctx.m['bookmark'].pinned(held.length === 0, held[0] ? ctx.targetLabel(held[0]) : '', label)
+    ctx.status = ctx.m['bookmark'].pinned(
+      held.length === 0,
+      held[0] ? ctx.targetLabel(held[0]) : '',
+      label,
+    )
     ctx.addPoint({ x, y }, label)
     return true
   },

@@ -1,4 +1,4 @@
-import {startTreatment} from './cookieTreatment'
+import { startTreatment } from './cookieTreatment'
 export * from './cast/kinds'
 export * from './cast/types'
 export { arriveInTour, type TourArrival } from './hatsuArrival'
@@ -300,7 +300,7 @@ export function settleTheRoom(world: TourWorld, ship: Ship, spaceId: string): To
 // A visit represents one day. Picking up a coin cannot mature or mint another.
 export function takeTheCoin(world: TourWorld): TourCastResult | null {
   const wheel = world.wheel
-  if (!wheel || world.body.gilded>0) return null
+  if (!wheel || world.body.gilded > 0) return null
   const gilded = world.body.gilded + wheel.coin
   return {
     world: {
@@ -2429,9 +2429,9 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
 
   // The body adapter verifies actual Troupe membership. A held room
   // cannot substitute for a Spider, even when it contains another ability.
-  'chain-bind': ({world,target})=>({
+  'chain-bind': ({ world, target }) => ({
     world,
-    report:{kind:'jail-refused',spaceId:target.id},
+    report: { kind: 'jail-refused', spaceId: target.id },
   }),
 
   // The fish only eat inside a closed room, and the room they are loosed in is
@@ -2568,7 +2568,11 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
   'coercive-beast': ({ world, target, at, input, standingIn: here }) => {
     const dismiss = world.medusa === target.id
     return {
-      world: { ...world, medusa: dismiss ? null : target.id, summoned: dismiss ? null : calledUp(here, at, input.heading) },
+      world: {
+        ...world,
+        medusa: dismiss ? null : target.id,
+        summoned: dismiss ? null : calledUp(here, at, input.heading),
+      },
       report: { kind: dismiss ? 'beast-dismissed' : 'beast-raised', spaceId: target.id, solids: 0 },
     }
   },
@@ -2588,7 +2592,7 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
     // Moved rather than minted afresh: the coin at its mouth is worth what it
     // was worth in the last room, because it is the same wheel and the same
     // day's coin.
-    if(world.body.gilded>0)return {world,report:{kind:'no-target'}}
+    if (world.body.gilded > 0) return { world, report: { kind: 'no-target' } }
     const coin = world.wheel?.coin ?? 1
     return {
       world: {

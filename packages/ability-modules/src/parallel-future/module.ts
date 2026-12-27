@@ -155,10 +155,11 @@ export const parallelFuture = defineAbility({
         declaredFlag('objectHeld', false, 'Personne ne tient cet objet'),
         declaredFlag('harmsOthers', false, 'Le déplacement ne blesse personne'),
         condition('free-object', 'Objet inerte libre et destination connue', (ctx) => {
-          const obj = ctx.worldState?.entities[param(ctx, 'objectId') ?? '']
-          const dest = ctx.worldState?.entities[param(ctx, 'locationId') ?? '']
+          if (!ctx.worldState) return 'UNMET'
+          const obj = ctx.worldState.entities[param(ctx, 'objectId') ?? '']
+          const dest = ctx.worldState.entities[param(ctx, 'locationId') ?? '']
           if (obj?.kind !== 'OBJECT' || dest?.kind !== 'LOCATION') return 'UNMET'
-          return obj.metadata?.heldBy || obj.metadata?.holderId ? 'UNMET' : 'MET'
+          return isHeld(obj.metadata) ? 'UNMET' : 'MET'
         }),
       ],
       effects: [moveEntity({ entity: (ctx) => ({ id: param(ctx, 'objectId')!, kind: 'OBJECT' }) })],
@@ -218,3 +219,7 @@ export const parallelFuture = defineAbility({
     customComponent: 'ParallelFutureView',
   }),
 })
+
+function isHeld(metadata?: Record<string, unknown>) {
+  return !!(metadata?.heldBy || metadata?.holderId)
+}

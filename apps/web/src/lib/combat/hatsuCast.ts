@@ -50,20 +50,24 @@ export function prepareHatsu(
   return observeAbility(state, side)
 }
 
+function countObservations(state: CombatState, side: CombatSide, targetHatsuId: string) {
+  const previous = state[side].hatsuPreparation
+  const hatsuId = 'rihan-predator'
+  return previous?.id === hatsuId &&
+    previous.targetHatsuId === targetHatsuId &&
+    previous.expiresAt >= state.clock &&
+    (state.legacyHatsu || analyzed(state, side))
+    ? previous.observations + 1
+    : 1
+}
+
 function observeAbility(state: CombatState, side: CombatSide) {
   const fighter = state[side]
   const hatsuId = 'rihan-predator'
   if (targetIssue(state, { side, hatsuId })) return state
   const targetHatsuId = state.lastHatsuBySide[otherSide(side)]
   if (!targetHatsuId || fighter.mode === 'zetsu' || fighter.forcedZetsu) return state
-  const previous = fighter.hatsuPreparation
-  const observations =
-    previous?.id === hatsuId &&
-    previous.targetHatsuId === targetHatsuId &&
-    previous.expiresAt >= state.clock &&
-    (state.legacyHatsu || analyzed(state, side))
-      ? previous.observations + 1
-      : 1
+  const observations = countObservations(state, side, targetHatsuId)
   return replace(state, side, {
     ...fighter,
     hatsuPreparation: {
@@ -88,17 +92,23 @@ function capturedAbility(
   )
 }
 
+function canAttempt(state: CombatState, cast: HatsuCast) {
+  const { side, hatsuId } = cast
+  return (
+    !capturedAbility(state, side, hatsuId) &&
+    !targetIssue(state, cast) &&
+    prepared(state, side, hatsuId)
+  )
+}
+
 export function castHatsu(
   state: CombatState,
   cast: HatsuCast,
   source: 'move' | 'direct' = 'direct',
 ): CombatState {
-  const { side, zone, hatsuId, targetAt, anchorId } = cast
+  const { side, zone, hatsuId, targetAt } = cast
   const fighter = state[side]
-  if (capturedAbility(state, side, hatsuId)) return state
-  const issue = targetIssue(state, { side, hatsuId, targetAt, anchorId })
-  if (issue) return state
-  if (!prepared(state, side, hatsuId)) return state
+  if (!canAttempt(state, cast)) return state
   if (useStoredAbility(state, hatsuId)) return useLoan(state, cast)
   const { allowed, cost, effect } = arenaCastPlan(state, cast, source)
   if (!allowed || fighter.cooldown > 0) return state

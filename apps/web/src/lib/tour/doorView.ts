@@ -40,6 +40,20 @@ function bindSentinel(sentinel: Three.Object3D, group: DoorGroupWithAnimators): 
   }
 }
 
+function doorModel(
+  plan: RoomDetailOptions['plan'],
+  door: Doorway,
+  style: ReturnType<typeof roomDoorStyle>,
+) {
+  const opening = computeDoorPlacement(plan, door)
+  const grille =
+    (door.a === BEYOND_CELL && door.b === BEYOND_WATCH) ||
+    (door.a === BEYOND_WATCH && door.b === BEYOND_CELL)
+  const placement = grille ? prisonGatePlacement(plan, opening) : opening
+  const model = grille ? { casing: gateCasing, leaves: gateLeaves } : style
+  return { placement, model }
+}
+
 /** Builds faithful 3D doors for any room with static casings and dynamic leaves. */
 export function buildDoorDetails(options: RoomDetailOptions): DoorGroupWithAnimators | null {
   const { THREE, plan, spaceId, reveal } = options
@@ -55,12 +69,7 @@ export function buildDoorDetails(options: RoomDetailOptions): DoorGroupWithAnima
   const animatedDoors: AnimatedDoor[] = []
 
   for (const door of doors) {
-    const opening = computeDoorPlacement(plan, door)
-    const grille =
-      (door.a === BEYOND_CELL && door.b === BEYOND_WATCH) ||
-      (door.a === BEYOND_WATCH && door.b === BEYOND_CELL)
-    const placement = grille ? prisonGatePlacement(plan, opening) : opening
-    const model = grille ? { casing: gateCasing, leaves: gateLeaves } : style
+    const { placement, model } = doorModel(plan, door, style)
     model.casing({ into: casingBuilder, door, placement })
     const leaves = model.leaves({ THREE, placement })
     const apartmentNumber = princeApartmentDoorNumber(door)

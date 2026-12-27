@@ -58,7 +58,7 @@ const currentSubject = condition(
     const saved = effectAttribute(ctx, 'subjectEffectId')
     if (saved && saved !== id) return 'UNMET'
     if (subject.abilityId === 'beyond-sacrificial-curse')
-      return subject.kind === 'CURSE' && subject.state !== 'TRIGGERED' ? 'MET' : 'UNMET'
+      return curseStatus(subject.kind, subject.state)
     return subject.abilityId.includes('-guardian-') ? 'MET' : 'UNKNOWN'
   },
 )
@@ -356,3 +356,7 @@ export const COMBO_MASTER_DAYS = {
 
 /** A guard against a fourth number sneaking in beside the three attested ones. */
 export const COMBO_MASTER_ATTESTED = Object.values(COMBO_MASTER_DAYS)
+
+function curseStatus(kind: string, state: string) {
+  return kind === 'CURSE' && state !== 'TRIGGERED' ? 'MET' : 'UNMET'
+}

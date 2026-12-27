@@ -37,7 +37,7 @@ const morena = destination(TOUR_MODE_PATHS.morena, MORENA_MODE_CHAPTER, [
 const tour = destination(TOUR_MODE_PATHS.free, 0, ['Explore the ship', 'Visiter le navire'])
 const nen = destination('/abilities', 0, ['Nen abilities', 'Pouvoirs de Nen'])
 const gum = destination('/abilities/bungee-gum', 39, ['Bungee Gum', 'Bungee Gum'])
-const fish = destination('/abilities/indoor-fish', 95, ['Indoor Fish', 'Indoor Fish'])
+const fish = destination('/abilities/indoor-fish', 97, ['Indoor Fish', 'Indoor Fish'])
 const troupe = destination(
   '/theories/bw-130-the-troupe-may-have-intervened-in-chrollo-s-duel',
   410,
@@ -98,7 +98,7 @@ const related: Record<string, ReturnType<typeof destination>[]> = {
     ]),
   ],
   'melodys-concert': [
-    destination('/abilities/melody-enchanting-music', 45, [
+    destination('/abilities/melody-enchanting-music', 77, [
       'Melody’s music',
       'La musique de Senritsu',
     ]),

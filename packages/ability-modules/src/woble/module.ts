@@ -58,8 +58,11 @@ export const erigeron = defineAbility({
       if (!id || !ctx.worldState) return 'UNKNOWN'
       const target = ctx.worldState.entities[id]
       if (bodyStateOf(ctx, id) === 'DEAD') return 'UNMET'
-      if (target?.kind === 'CHARACTER' || target?.metadata?.living === true) return 'MET'
-      return target?.metadata?.living === false ? 'UNMET' : 'UNKNOWN'
+      if (!target) return 'UNKNOWN'
+      if (target.kind === 'CHARACTER') return 'MET'
+      const living = target.metadata?.living
+      if (living === true) return 'MET'
+      return living === false ? 'UNMET' : 'UNKNOWN'
     }),
   ],
 

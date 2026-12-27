@@ -94,7 +94,8 @@ const SUCCESS_REPORTS: Record<Locale, Record<string, string>> = {
     erigeron: 'Erigeron stimule le développement du Nen d’un allié sur place.',
     'benjamin-aura': 'Benjamin concentre son Ren pour renforcer la défense locale.',
     'benjamin-baton': 'Benjamin Baton mobilise l’héritage d’un soldat loyal éliminé.',
-    'air-blow': 'Air Blow vise une menace identifiée. Le blocage de zone est une règle de ce scénario.',
+    'air-blow':
+      'Air Blow vise une menace identifiée. Le blocage de zone est une règle de ce scénario.',
     culdcept: 'Culdcept neutralise temporairement une capacité adverse observée.',
     'biohazard-hinrigh': 'Biohazard anime les objets de la zone pour en contrôler les accès.',
     contagion: 'Contagion étend le réseau Heil-Ly depuis la position de Morena.',

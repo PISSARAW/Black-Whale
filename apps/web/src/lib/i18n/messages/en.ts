@@ -1319,7 +1319,8 @@ export const en = {
           `${attack} · ${affected} affected user${affected === 1 ? '' : 's'}${unreadable ? ` · ${unreadable} signature${unreadable === 1 ? '' : 's'} it cannot read` : ''}`,
         blastSolidRefused: (solid: string) =>
           `You hold the palm on ${solid} and nothing follows. Air Blow's rate and reach are not given: the catalogue concedes an emission from the left palm and says the precise functioning remains unknown, so the walk will not draw you a second gust it has no authority for.`,
-        stripped: (room: string, _count: number) => `Left palm aimed at ${room}. The outcome remains unknown.`,
+        stripped: (room: string, _count: number) =>
+          `Left palm aimed at ${room}. The outcome remains unknown.`,
         laidOpen: (spaces: number, decks: number) =>
           `Every category at 100% · ${spaces} rooms across ${decks} levels held open at once`,
         eyesTurned: (who: string | null) =>

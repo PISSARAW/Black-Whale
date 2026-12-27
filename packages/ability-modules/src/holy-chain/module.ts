@@ -58,7 +58,8 @@ export const holyChain = defineAbility({
       const target = targetRefs(ctx)[0]
       const body = bodyRef(ctx, target)
       if (!body || !ctx.worldState) return 'UNKNOWN'
-      if (ctx.targets.length !== 1 || (param(ctx, 'bodyId') ?? body.id) !== body.id) return 'UNMET'
+      if (ctx.targets.length !== 1 || ![undefined, body.id].includes(param(ctx, 'bodyId')))
+        return 'UNMET'
       if (
         ctx.actionId === 'heal-self' &&
         ctx.worldState.entities[body.id]?.originalCharacterId !== ctx.actorId

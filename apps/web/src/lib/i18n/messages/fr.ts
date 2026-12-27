@@ -1209,7 +1209,8 @@ export const fr: Messages = {
           `${attack} · ${affected} utilisateur${affected === 1 ? '' : 's'} affecté${affected === 1 ? '' : 's'}${unreadable ? ` · ${unreadable} signature${unreadable === 1 ? '' : 's'} illisible${unreadable === 1 ? '' : 's'}` : ''}`,
         blastSolidRefused: (solid) =>
           `Vous tenez la paume sur ${solid} et rien ne suit. La cadence et la portée d'Air Blow ne sont pas données : le catalogue concède une émission depuis la paume gauche et dit que le fonctionnement précis reste inconnu, alors la visite ne vous dessinera pas une seconde bourrasque dont elle n'a pas le titre.`,
-        stripped: (room) => `Paume gauche dirigée vers ${room}. Le résultat de la technique reste inconnu.`,
+        stripped: (room) =>
+          `Paume gauche dirigée vers ${room}. Le résultat de la technique reste inconnu.`,
         laidOpen: (spaces, decks) =>
           `Toutes les catégories à 100 % · ${spaces} pièces sur ${decks} niveaux ouvertes d'un coup`,
         eyesTurned: (who) =>

@@ -73,6 +73,7 @@ export const secretWindow = defineAbility({
 
   actions: {
     'deploy-wandering': {
+      cost: { label: 'Hibou d’écoute', amount: 1, unit: 'capacité' },
       label: 'Écouter à travers une cloison',
       evidence: shown({ kind: 'chapter', chapter: 373, label: 'Écoute à travers les obstacles' }),
       conditions: [available(OWL_IDS[0])],
@@ -91,6 +92,7 @@ export const secretWindow = defineAbility({
       ],
     },
     'deploy-shoulder': {
+      cost: { label: 'Hibou de suivi', amount: 1, unit: 'capacité' },
       label: 'Suivre une personne au toucher',
       evidence: shown({ kind: 'chapter', chapter: 373, label: 'Musse touche Camilla' }),
       conditions: [

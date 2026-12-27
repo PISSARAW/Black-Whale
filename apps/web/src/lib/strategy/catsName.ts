@@ -34,7 +34,7 @@ export function triggerCatsName(check: CatsNameCheck): Omit<StrategyHatsuCue, 's
     conflict.conditions[camilla.id] !== 'ELIMINATED'
   )
     return null
-  const locationId = state.presences[camilla.id]?.locationId
+  const locationId = state.presences[camilla.id]?.locationId ?? ''
   const killer = conflict.causedBy[camilla.id]
   if (!killer || killer === camilla.id || conflict.conditions[killer] === 'ELIMINATED') return null
   conflict.conditions[camilla.id] = 'READY'
@@ -43,8 +43,8 @@ export function triggerCatsName(check: CatsNameCheck): Omit<StrategyHatsuCue, 's
   return {
     abilityId: 'cats-name',
     sourceCharacterId: 'prince-camilla',
-    sourceLocationId: locationId ?? '',
-    targetLocationId: locationId ?? '',
+    sourceLocationId: locationId,
+    targetLocationId: locationId,
     report: check.shortReport,
   }
 }

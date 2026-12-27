@@ -365,11 +365,15 @@
     if (finished) recordResult()
   }
 
-  $effect(() => bindNenLoadout(
-    briefing && game.clock === 0 ? INFILTRATION_HATSU.map(({ id }) => id) : [],
-    $locale === 'fr' ? 'Équipez une technique d’infiltration pendant le briefing.' : 'Equip an infiltration technique during the briefing.',
-    (id) => send({ type: 'SELECT_HATSU', id }),
-  ))
+  $effect(() =>
+    bindNenLoadout(
+      briefing && game.clock === 0 ? INFILTRATION_HATSU.map(({ id }) => id) : [],
+      $locale === 'fr'
+        ? 'Équipez une technique d’infiltration pendant le briefing.'
+        : 'Equip an infiltration technique during the briefing.',
+      (id) => send({ type: 'SELECT_HATSU', id }),
+    ),
+  )
 
   onMount(() => {
     campaign = loadCampaign() ?? campaign

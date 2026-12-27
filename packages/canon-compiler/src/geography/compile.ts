@@ -10,7 +10,7 @@ type Reader = (file: string) => string
 function registry(read: Reader) {
   const records = places(read('places.tsv'))
   const aliases = new Map<string, Set<PlaceId>>()
-  const catalogue = records.map(({ keys, relation, target, ...place }) => {
+  const catalogue = records.map(({ keys, relation: _relation, target: _target, ...place }) => {
     sourceURL(place.source)
     for (const key of keys) {
       const ids = aliases.get(key) ?? new Set<PlaceId>()
@@ -60,5 +60,5 @@ export function compileDirectory(root: string) {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const root = process.argv[2]
   if (!root) throw Error('Expected path to data/geography')
-  console.log(JSON.stringify(compileDirectory(root), null, 2))
+  process.stdout.write(JSON.stringify(compileDirectory(root), null, 2) + '\n')
 }

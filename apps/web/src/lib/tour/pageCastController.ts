@@ -120,7 +120,7 @@ export class TourCastController {
         hands: context.hands,
         hand: context.pages ? pageHand(hand) : hand,
         mark,
-        marked: result.report?.kind === 'marked',
+        marked: result.report.kind === 'marked',
       }),
     )
     if (result.travelTo) {

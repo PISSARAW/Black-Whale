@@ -34,7 +34,6 @@ import {
   smokeStep,
   takeTheCoin,
   standingIn,
-  settleTheRoom,
   MELT_STAGES,
   SMOKE_FULL,
   FLOCK_BIRDS,
@@ -1244,7 +1243,7 @@ describe("Fugetsu's tunnel", () => {
     expect(wormExit(world, roomA.id, null)).toBeNull()
     const back = wormExit(world, roomB.id, null)!
     expect(back.to).toBe(roomA.id)
-    expect(back.report).toEqual({kind:'worm-spent'})
+    expect(back.report).toEqual({ kind: 'worm-spent' })
     expect(back.world.worm).toBeNull()
   })
 
@@ -2459,12 +2458,15 @@ describe('the Guardian Spirit Beasts', () => {
       expect(first.report).toMatchObject({ kind: 'coin-taken', value: 1, gilded: 1 })
       expect(first.world.wheel).toBeNull()
       expect(takeTheCoin(first.world)).toBeNull()
-      expect(cast(first.world,'coin-growth',elsewhere.id).world.wheel).toBeNull()
+      expect(cast(first.world, 'coin-growth', elsewhere.id).world.wheel).toBeNull()
     })
 
-    it('moves an unclaimed coin without increasing its value',()=>{
-      const up=cast(EMPTY_WORLD,'coin-growth',furnished.id)
-      expect(cast(up.world,'coin-growth',elsewhere.id).world.wheel).toEqual({spaceId:elsewhere.id,coin:1})
+    it('moves an unclaimed coin without increasing its value', () => {
+      const up = cast(EMPTY_WORLD, 'coin-growth', furnished.id)
+      expect(cast(up.world, 'coin-growth', elsewhere.id).world.wheel).toEqual({
+        spaceId: elsewhere.id,
+        coin: 1,
+      })
     })
 
     it('has nothing to take once the wheel is put down', () => {

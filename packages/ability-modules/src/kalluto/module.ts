@@ -17,7 +17,6 @@ import {
   param,
   perceptionMask,
   person,
-  requiresParameter,
   requiresTarget,
   setEffectState,
   shown,

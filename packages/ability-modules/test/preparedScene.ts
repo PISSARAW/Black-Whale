@@ -11,8 +11,7 @@ export type Variant = (typeof variants)[number]
 export type Move = { action: string; parameters?: Record<string, unknown>; targets?: string[] }
 export type Encode = (
   this: Scene,
-  id: string,
-  action: string,
+  move: { id: string; action: string },
   params: Record<string, unknown>,
 ) => Record<string, unknown>
 export type Scene = { encode?: Encode; world: WorldState; variant: Variant; branch: string }
@@ -23,7 +22,7 @@ function request(scene: Scene, move: Move): AbilityContext {
   } = scene
   const targets = move.targets ?? context.targets
   const input = { ...context.parameters, ...move.parameters }
-  const parameters = scene.encode?.(context.abilityId, move.action, input) ?? input
+  const parameters = scene.encode?.({ id: context.abilityId, action: move.action }, input) ?? input
   return {
     ...context,
     actionId: move.action,

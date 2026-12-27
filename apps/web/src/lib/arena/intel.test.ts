@@ -22,7 +22,7 @@ const ability = {
   side: 'player',
   effect: 'enhance',
   zone: 'arms',
-  hatsuId: 'test-ability',
+  hatsuId: 'emperor-time',
 } as const
 
 describe('Arena observations', () => {
@@ -133,7 +133,7 @@ describe('Arena observations', () => {
     expect(combatReducer(before, ability).opponentMemory.hypothesis.knownHatsuIds).toEqual([])
     before.opponent.gyo = true
     const after = combatReducer(before, ability)
-    expect(after.opponentMemory.hypothesis.knownHatsuIds).toEqual(['test-ability'])
+    expect(after.opponentMemory.hypothesis.knownHatsuIds).toEqual(['emperor-time'])
     before.terrain = { ...before.terrain, walls: [wall] }
     expect(combatReducer(before, ability).opponentMemory.hypothesis.knownHatsuIds).toEqual([])
   })

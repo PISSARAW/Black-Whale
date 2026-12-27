@@ -471,14 +471,18 @@
     })
   }
 
-  $effect(() => bindNenLoadout(
-    briefed ? [] : availableHatsuProfiles.map(({ id }) => id),
-    $locale === 'fr' ? 'Choisissez une technique autorisée par le contrat avant la traque.' : 'Choose a technique allowed by the contract before the hunt.',
-    (id) => {
-      selectedHatsu = id
-      game = freshGame()
-    },
-  ))
+  $effect(() =>
+    bindNenLoadout(
+      briefed ? [] : availableHatsuProfiles.map(({ id }) => id),
+      $locale === 'fr'
+        ? 'Choisissez une technique autorisée par le contrat avant la traque.'
+        : 'Choose a technique allowed by the contract before the hunt.',
+      (id) => {
+        selectedHatsu = id
+        game = freshGame()
+      },
+    ),
+  )
 
   onMount(() => {
     calm = prefersReducedMotion()

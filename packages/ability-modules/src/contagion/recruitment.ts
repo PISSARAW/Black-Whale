@@ -28,7 +28,7 @@ export const recruitment = condition(
     const steps = game?.attributes.completedSteps
     if (!isEligibleInfectionGame(game?.attributes.game as MorenaGame | undefined, true))
       return 'UNMET'
-    const network = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+    const network = networkEffect(ctx)
     const members = network?.attributes.memberIds
     if (!Array.isArray(members) || members.includes(ctx.targets[0])) return 'UNMET'
     return Array.isArray(steps) &&
@@ -42,7 +42,7 @@ export const recruitment = condition(
   },
 )
 export const memberOnly = condition('member', 'Le score appartient au membre infecté', (ctx) => {
-  const member = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+  const member = networkEffect(ctx)
   return typeof member?.attributes.level === 'number' &&
     typeof member.attributes.kills === 'number' &&
     member.targets.length === 1
@@ -53,13 +53,18 @@ export const personalAbility = condition(
   'personal',
   'Une seule capacité propre au membre',
   (ctx) => {
-    const member = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+    const member = networkEffect(ctx)
     const id = member?.attributes.memberId
     if (typeof id !== 'string' || member?.attributes.awakened) return 'UNMET'
     if ((param(ctx, 'memberId') ?? id) !== id || ctx.targets.some((target) => target !== id))
       return 'UNMET'
-    return !ctx.worldState?.abilitiesByOwner[id]?.includes('contagion-awakening:' + id)
-      ? 'MET'
-      : 'UNMET'
+    return !alreadyAwakened(ctx, id) ? 'MET' : 'UNMET'
   },
 )
+
+function networkEffect(ctx: AbilityContext) {
+  return ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+}
+function alreadyAwakened(ctx: AbilityContext, id: string) {
+  return ctx.worldState?.abilitiesByOwner[id]?.includes('contagion-awakening:' + id)
+}

@@ -31,8 +31,8 @@ export function nenSurface(pathname: string) {
   if (!root || reading.has(root)) return 'practice'
   if (localGames.has(root)) return 'local'
   if (path === '/tour' || path === '/reconstruction') return 'world'
-  if (root === 'arena' || root === 'investigation' || path === '/tour/morena') return 'rules'
-  if (root === 'tour' || root === 'reconstruction') return 'local'
+  if (['arena', 'investigation'].includes(root!) || path === '/tour/morena') return 'rules'
+  if (['tour', 'reconstruction'].includes(root!)) return 'local'
   return path === '/ship' ? 'map' : 'site'
 }
 
@@ -49,8 +49,7 @@ export function usesSiteEffects(surface: NenSurface, profile: HatsuProfile) {
 export function surfaceHint(
   surface: NenSurface,
   profile: HatsuProfile,
-  fr: boolean,
-  equipped = false,
+  { fr, equipped }: { fr: boolean; equipped: boolean },
 ) {
   if (profile.kind === 'coercive-beast') return profile.rule
   if (surface === 'world' && profile.kind === 'infection')
@@ -58,6 +57,10 @@ export function surfaceHint(
       ? 'Contagion se joue à la table de Morena. La négociation, le baiser et le meurtre en sont les conditions.'
       : 'Play Contagion at Morena’s table. It requires negotiation, a kiss and a witnessed murder.'
   if (equipped) return profile.rule
+  return routeHint(surface, profile, fr)
+}
+
+function routeHint(surface: NenSurface, profile: HatsuProfile, fr: boolean) {
   if (surface === 'local')
     return fr
       ? 'Ce mode utilise ses propres commandes Nen. La technique portée reste en réserve.'
@@ -70,6 +73,10 @@ export function surfaceHint(
     return fr
       ? 'Ouvrez l’entraînement pour essayer cette technique sans modifier la page.'
       : 'Open training to try this ability without changing the page.'
+  return targetHint(surface, profile, fr)
+}
+
+function targetHint(surface: NenSurface, profile: HatsuProfile, fr: boolean) {
   if (surface === 'site' && needsMap(profile))
     return fr
       ? 'Sélectionnez un personnage sur la carte du navire.'

@@ -359,6 +359,11 @@ export function scenarioFields(ability: string, action: string | null) {
     label: labels[key] ?? key.replace(/([A-Z])/g, ' $1').toLowerCase(),
   }))
 }
+function fieldValue(input: URLSearchParams | FormData, key: string) {
+  return String(input.get('nen_' + key) ?? '')
+    .trim()
+    .slice(0, 512)
+}
 export function scenarioParameters(
   ability: string,
   action: string | null,
@@ -367,9 +372,7 @@ export function scenarioParameters(
   const values: Record<string, unknown> = {}
   const completed: string[] = []
   for (const { key, type, multiple } of scenarioFields(ability, action)) {
-    const raw = String(input.get('nen_' + key) ?? '')
-      .trim()
-      .slice(0, 512)
+    const raw = fieldValue(input, key)
     if (steps.has(key)) {
       if (raw === 'yes') completed.push(key)
       continue

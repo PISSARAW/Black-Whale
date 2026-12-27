@@ -180,8 +180,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
   'air-blow': {
     name: 'Air Blow',
     action: 'Tirer le souffle de la paume',
-    instruction:
-      'Visez un élément de la paume gauche pour reproduire le geste interrompu.',
+    instruction: 'Visez un élément de la paume gauche pour reproduire le geste interrompu.',
     rule: 'La tentative de Vincent est interrompue. Son effet et sa portée restent inconnus.',
     cost: 'Aura émise inconnue',
   },

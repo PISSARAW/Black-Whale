@@ -21,7 +21,7 @@ afterAll(() => {
     input: JSON.stringify(browserCases),
     encoding: 'utf8',
   })
-  console.info(result)
+  process.stdout.write(result)
 }, 60000)
 const abilities = ABILITY_PRESENTATIONS.map((p) => ({ id: p.abilityId }))
 function fill(params: Record<string, unknown>) {
@@ -45,7 +45,7 @@ function posted(html: string) {
   }
   return form
 }
-const submit: Encode = function (ability, action, params) {
+const submit: Encode = function ({ id: ability, action }, params) {
   const url = fill(params)
   ;(page as unknown as Writable<{ url: URL; data: object }>).set({
     url,

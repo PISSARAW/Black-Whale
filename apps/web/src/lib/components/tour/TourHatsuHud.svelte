@@ -489,8 +489,10 @@
         return say.bodyDisturbed(roomName(report.spaceId))
       case 'reshaped':
         return say.reshaped(report.metres)
-      case 'massage': return treatmentMessage(report.interrupted, $locale)
-      case 'rested': return say.rested(report.hours)
+      case 'massage':
+        return treatmentMessage(report.interrupted, $locale)
+      case 'rested':
+        return say.rested(report.hours)
       case 'mended':
         if (report.healed) return say.bodyMended(report.healed)
         return say.mended(report.spaceId ? roomName(report.spaceId) : '', report.solids)

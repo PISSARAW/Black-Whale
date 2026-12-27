@@ -368,6 +368,10 @@ export class MorenaSession {
         ...this.history,
       ].slice(0, MAX_MORENA_HISTORY)
     }
+    this.completeMembership()
+  }
+
+  private completeMembership() {
     if (
       !this.game.proxied &&
       this.game.kissed &&

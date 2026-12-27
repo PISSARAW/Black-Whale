@@ -181,14 +181,23 @@
       (selectedOrderType !== 'HATSU' || !!selectedAbilityId),
   )
 
-  $effect(() => bindNenLoadout(
-    availableHatsu.filter(({ id }) => id !== 'cats-name' && (simStore.hatsuCooldowns[id] ?? 0) <= simStore.currentTurn).map(({ id }) => id),
-    $locale === 'fr' ? 'Sélectionnez une unité. Seules ses techniques actives disponibles peuvent être préparées.' : 'Select a unit to prepare one of its available active techniques.',
-    (id) => {
-      selectedOrderType = 'HATSU'
-      selectedAbilityId = id
-    },
-  ))
+  $effect(() =>
+    bindNenLoadout(
+      availableHatsu
+        .filter(
+          ({ id }) =>
+            id !== 'cats-name' && (simStore.hatsuCooldowns[id] ?? 0) <= simStore.currentTurn,
+        )
+        .map(({ id }) => id),
+      $locale === 'fr'
+        ? 'Sélectionnez une unité. Seules ses techniques actives disponibles peuvent être préparées.'
+        : 'Select a unit to prepare one of its available active techniques.',
+      (id) => {
+        selectedOrderType = 'HATSU'
+        selectedAbilityId = id
+      },
+    ),
+  )
 
   onMount(() => {
     if (data.baseState) {

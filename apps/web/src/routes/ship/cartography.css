@@ -236,6 +236,11 @@
     font-size: 0.68rem;
   }
 }
+/* Keep the active Nen card clear of the timeline even when its selector opens. */
+body:has(.ship-workspace) .hatsu-dock.on-ship:has(.active-card) {
+  bottom: clamp(1rem, calc(var(--ship-timeline-inset, 4.5rem) + 0.5rem), 60dvh);
+}
+
 /* Leave the right-hand record and the timeline clear when Nen is idle. */
 body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.panel-open)
   .hatsu-dock.on-ship:has(.launcher) {

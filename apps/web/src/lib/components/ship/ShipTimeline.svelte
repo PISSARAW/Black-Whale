@@ -112,12 +112,35 @@
     }, 2500)
     return () => window.clearTimeout(timer)
   })
+  // The global Nen controls are fixed to the viewport, while this footer can
+  // expand, wrap, or move when the page scrolls.
+  function reserveTimeline(node: HTMLElement) {
+    const root = document.documentElement
+    function measure() {
+      const { top, bottom } = node.getBoundingClientRect()
+      const overlap = bottom > 0 ? Math.max(0, window.innerHeight - top) : 0
+      root.style.setProperty('--ship-timeline-inset', overlap + 'px')
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    window.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('resize', measure)
+    measure()
+    return {
+      destroy() {
+        observer.disconnect()
+        window.removeEventListener('scroll', measure)
+        window.removeEventListener('resize', measure)
+        root.style.removeProperty('--ship-timeline-inset')
+      },
+    }
+  }
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 <svelte:document onvisibilitychange={visibilityChanged} />
 
-<footer class="timeline" style:--progress={Math.max(0, progress) + '%'}>
+<footer use:reserveTimeline class="timeline" style:--progress={Math.max(0, progress) + '%'}>
   <div class="timeline-bar">
     <button
       class="timeline-toggle"

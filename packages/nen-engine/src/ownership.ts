@@ -16,19 +16,15 @@ function theftRefusal(id: string, label: string): AbilityConditionResult {
 
 export function theftCondition(context: AbilityContext): AbilityConditionResult | undefined {
   if (!context.worldState) return
-  const chain = context.abilityId === 'steal-chain'
-  const defaultTheft = chain && (context.actionId === undefined || context.actionId === 'activate')
-  if (context.actionId !== 'steal' && !defaultTheft) return
-  if (!chain && context.abilityId !== 'skill-hunter') return
+  if (!isTheft(context)) return
   const victim = context.targets[0]
   const id = context.parameters?.targetAbilityId
   if (!victim || typeof id !== 'string') return // the module reports the missing fields
-  const owner = context.parameters?.victimId ?? victim
-  if (owner !== victim || victim === context.actorId || context.targets.length !== 1)
+  if (!validVictim(context, victim))
     return theftRefusal('victim', 'Une seule victime distincte du voleur est requise')
   if (!context.worldState.abilitiesByOwner[victim]?.includes(id))
     return theftRefusal('ownership', 'La cible ne possède pas cette capacité')
-  if (chain && thumbOccupied(context.worldState, context.actorId))
+  if (chainOccupied(context, context.worldState))
     return theftRefusal('occupied', 'Steal Chain détient déjà une capacité')
 }
 
@@ -41,4 +37,18 @@ function thumbOccupied(world: WorldState, actorId: string) {
       effect.state !== 'ENDED' &&
       !!effect.attributes.storedAbilityId,
   )
+}
+
+function isTheft(context: AbilityContext) {
+  const chain = context.abilityId === 'steal-chain'
+  if (context.actionId === 'steal') return chain || context.abilityId === 'skill-hunter'
+  return chain && (context.actionId === undefined || context.actionId === 'activate')
+}
+function validVictim(context: AbilityContext, victim: string) {
+  const owner = context.parameters?.victimId ?? victim
+  return owner === victim && victim !== context.actorId && context.targets.length === 1
+}
+
+function chainOccupied(context: AbilityContext, world: WorldState) {
+  return context.abilityId === 'steal-chain' && thumbOccupied(world, context.actorId)
 }

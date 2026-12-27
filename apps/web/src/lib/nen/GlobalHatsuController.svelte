@@ -26,6 +26,7 @@
 
   let query = ''
   let now = Date.now()
+  let surface: ReturnType<typeof nenSurface>
 
   $: readableIds = $page.data.playable?.hatsus ?? null
   $: if (browser) setReadableHatsus(readableIds)
@@ -38,7 +39,6 @@
   )
   $: activeProfile = $activeHatsu ? localizeHatsu($activeHatsu, $locale) : null
   $: zetsuRemaining = Math.max(0, $forcedZetsuUntil - now)
-  let surface: ReturnType<typeof nenSurface>
   $: surface = nenSurface($page.url.pathname)
 
   $: blockedIds = new Set(
@@ -108,10 +108,13 @@
       <div class="active-copy">
         <span class="eyebrow">{$t.nen.activeHatsu(activeProfile.owner)}</span>
         <strong>{activeProfile.name}</strong>
-        <!-- Still in hand, and still doing nothing: the room said so, and it
-             is better said here than left for the visitor to work out. -->
         <span class="instruction" class:sealed={activeIsBlocked}>
-          {activeIsBlocked && $hatsuGate ? $hatsuGate.reason : surfaceHint(surface, activeProfile, $locale === 'fr', !!$hatsuGate?.equip)}
+          {activeIsBlocked && $hatsuGate
+            ? $hatsuGate.reason
+            : surfaceHint(surface, activeProfile, {
+                fr: $locale === 'fr',
+                equipped: !!$hatsuGate?.equip,
+              })}
         </span>
         <NenPractice />
         <GlobalHatsuActiveDetails

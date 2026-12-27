@@ -117,17 +117,20 @@ export function refreshForcedZetsu() {
 
 const selectionEvents = { link: 'hatsu_select_auto', selection: 'hatsu_select_manual' } as const
 
+function acceptsActivation(profile: HatsuProfile, source: 'selection' | 'link' | 'restore') {
+  if (!canActivateHatsu(profile.id) || hatsuById(profile.id)?.kind !== profile.kind) return false
+  if (refreshForcedZetsu() <= Date.now()) return true
+  if (source !== 'restore')
+    trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'forced-zetsu' })
+  hatsuPanelOpen.set(false)
+  return false
+}
+
 export function activateHatsu(
   profile: HatsuProfile,
   source: 'selection' | 'link' | 'restore' = 'selection',
 ) {
-  if (!canActivateHatsu(profile.id) || hatsuById(profile.id)?.kind !== profile.kind) return false
-  if (refreshForcedZetsu() > Date.now()) {
-    if (source !== 'restore')
-      trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'forced-zetsu' })
-    hatsuPanelOpen.set(false)
-    return false
-  }
+  if (!acceptsActivation(profile, source)) return false
   // A room that has said which techniques work in it is obeyed here rather
   // than only in the picker: the same activation arrives from a link, from the
   // `black-whale:activate-hatsu` event and from a remembered session, and a
@@ -137,12 +140,7 @@ export function activateHatsu(
       trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'mode-gate' })
     return false
   }
-  if (source !== 'restore' && get(tourFutureSeconds) === null)
-    trackEvent(selectionEvents[source], {
-      hatsu: profile.id,
-      kind: profile.kind,
-    })
-  if (source === 'selection') get(hatsuGate)?.equip?.(profile)
+  recordSelection(profile, source)
   parallelFutureVisible.set(profile.id === 'parallel-future')
   activeHatsu.set(profile)
   hatsuPanelOpen.set(false)
@@ -195,4 +193,13 @@ export function enterForcedZetsu() {
   hatsuPanelOpen.set(false)
   writableHatsuSession()?.removeItem(ACTIVE_HATSU_KEY)
   writableHatsuSession()?.setItem(FORCED_ZETSU_UNTIL_KEY, String(until))
+}
+
+function recordSelection(profile: HatsuProfile, source: 'link' | 'selection' | 'restore') {
+  if (source !== 'restore' && get(tourFutureSeconds) === null)
+    trackEvent(selectionEvents[source], {
+      hatsu: profile.id,
+      kind: profile.kind,
+    })
+  if (source === 'selection') get(hatsuGate)?.equip?.(profile)
 }

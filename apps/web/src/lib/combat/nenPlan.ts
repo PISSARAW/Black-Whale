@@ -54,27 +54,53 @@ const contracts = new Map(ARENA_CONTRACTS.map((contract) => [contract.id, contra
 export function arenaCastPlan(state: CombatState, cast: HatsuCast, source: 'move' | 'direct') {
   const fighter = state[cast.side]
   const id = cast.hatsuId
-  if (state.legacyHatsu) {
-    const sequence = id === 'ripper-cyclotron' || id === 'battle-cantabile-jupiter'
-    const cost = cast.cost ?? (sequence ? 6 : HATSU_COST)
-    return { cost, effect: cast.effect, allowed: fighter.aura >= cost }
+  if (state.legacyHatsu) return legacyPlan(state, cast)
+  const { cost, effect, valid } = castTerms(cast, source)
+  if (!valid) return { cost, effect, allowed: false }
+  if (!id) return { cost, effect, allowed: fighter.mode !== 'zetsu' && fighter.aura >= cost }
+  return {
+    cost,
+    effect,
+    allowed: admitsTarget(state, cast, id) && meetsConditions(state, cast, { id, cost }),
   }
+}
+
+function legacyPlan(state: CombatState, cast: HatsuCast) {
+  const id = cast.hatsuId
+  const fighter = state[cast.side]
+  const sequence = id === 'ripper-cyclotron' || id === 'battle-cantabile-jupiter'
+  const cost = cast.cost ?? (sequence ? 6 : HATSU_COST)
+  return { cost, effect: cast.effect, allowed: fighter.aura >= cost }
+}
+function castTerms(cast: HatsuCast, source: 'move' | 'direct') {
+  const id = cast.hatsuId
   const contract = id && contracts.get(id)
   const price = source === 'move' ? cast.cost : undefined
   const cost = price ?? (contract ? contract.cost : HATSU_COST)
   const directEffect = id && source === 'direct' ? arenaHatsuEffect(hatsuById(id)) : null
   const effect = directEffect ?? cast.effect
-  if (id && source === 'direct' && !directEffect) return { cost, effect, allowed: false }
-  if (!id) return { cost, effect, allowed: fighter.mode !== 'zetsu' && fighter.aura >= cost }
-  if (requiresScene(id)) return { cost, effect, allowed: false }
+  return { cost, effect, valid: !id || source !== 'direct' || !!directEffect }
+}
+function admitsTarget(state: CombatState, cast: HatsuCast, id: string) {
+  const fighter = state[cast.side]
+  if (requiresScene(id)) return false
   const rival = otherSide(cast.side)
-  if (id === 'chain-jail' && !state.roster?.[rival]) return { cost, effect, allowed: false }
-  const gap = distance(fighter.position, state[rival].position)
+  if (id === 'chain-jail' && !state.roster?.[rival]) return false
+
   if (
     needsClearPath.has(id) &&
     !lineOfSightClear(state.terrain.walls, fighter.position, state[rival].position)
   )
-    return { cost, effect, allowed: false }
+    return false
+  return true
+}
+function meetsConditions(
+  state: CombatState,
+  cast: HatsuCast,
+  { id, cost }: { id: string; cost: number },
+) {
+  const fighter = state[cast.side]
+  const gap = distance(fighter.position, state[otherSide(cast.side)].position)
   const plan = planHatsuCast(id, {
     mode: fighter.mode,
     sealed: !!fighter.forcedZetsu,
@@ -92,5 +118,5 @@ export function arenaCastPlan(state: CombatState, cast: HatsuCast, source: 'move
       { id: 'wound', met: id !== 'holy-chain' || !!fighter.openWounds || !!fighter.receivedDamage },
     ],
   })
-  return { cost, effect, allowed: plan.allowed }
+  return plan.allowed
 }

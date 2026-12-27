@@ -74,7 +74,7 @@
       </div>
       <div class="verdict" aria-live="polite">
         <small>{sites.find(([id]) => id === selected)?.[1]} · {labels[result.status]}</small>
-        {#each result.reasons as reason}
+        {#each result.reasons as reason (reason)}
           <p>Ch. {reason.chapter} · {reason.detail}</p>
         {:else}
           <p>
@@ -105,7 +105,7 @@
               : 'Clear all'}</button
         >
       </div>
-      {#each clues as clue, i}
+      {#each clues as clue, i (clue)}
         <div class="clue">
           <label
             ><input

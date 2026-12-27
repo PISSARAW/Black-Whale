@@ -34,8 +34,14 @@
       onSelect={(actionId) => (selectedActionId = actionId)}
     />
     {#if selectedAction.entry.visibility === 'available'}
-      <a href={$link(`/simulations?ability=${encodeURIComponent(abilityId)}&action=${encodeURIComponent(selectedAction.entry.id)}`)}>
-        {$locale === 'fr' ? 'Vérifier cette action dans une simulation' : 'Check this action in a simulation'}
+      <a
+        href={$link(
+          `/simulations?ability=${encodeURIComponent(abilityId)}&action=${encodeURIComponent(selectedAction.entry.id)}`,
+        )}
+      >
+        {$locale === 'fr'
+          ? 'Vérifier cette action dans une simulation'
+          : 'Check this action in a simulation'}
       </a>
     {/if}
     <NenWhyPanel plan={selectedAction.plan} text={selectedAction.text[$locale]} compact />

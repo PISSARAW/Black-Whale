@@ -53,7 +53,7 @@
       {:else}
         <select {name}>
           <option value="">—</option>
-          {#each choices as item}
+          {#each choices as item (item.id)}
             <option value={item.id} selected={value === item.id}
               >{item.name ?? item.label ?? item.id}</option
             >

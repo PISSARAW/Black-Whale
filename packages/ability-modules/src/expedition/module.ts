@@ -322,10 +322,10 @@ export const thetaAuraProjectile = defineAbility({
         requiresTarget('Un élève est testé'),
         condition('student-zetsu', 'L’élève maintient le Zetsu', (ctx) => {
           if (ctx.targets.length !== 1 || ctx.targets[0] === ctx.actorId) return 'UNMET'
-          const mode = ctx.worldState?.entities[ctx.targets[0] ?? '']?.metadata?.auraState
+          const mode = ctx.worldState?.entities[ctx.targets[0]!]?.metadata?.auraState
           if (mode !== undefined) return mode === 'ZETSU' ? 'MET' : 'UNMET'
           const declared = ctx.parameters?.targetInZetsu
-          return declared === undefined ? 'UNKNOWN' : declared === true ? 'MET' : 'UNMET'
+          return zetsuDeclaration(declared)
         }),
       ],
       effects: [
@@ -353,3 +353,7 @@ export const thetaAuraProjectile = defineAbility({
     customComponent: 'ZetsuTestView',
   }),
 })
+
+function zetsuDeclaration(value: unknown) {
+  return value === undefined ? 'UNKNOWN' : value === true ? 'MET' : 'UNMET'
+}

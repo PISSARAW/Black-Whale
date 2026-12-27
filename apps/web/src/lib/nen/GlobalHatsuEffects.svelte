@@ -163,7 +163,8 @@
 
   let surface: ReturnType<typeof nenSurface>
   $: surface = nenSurface($page.url.pathname)
-  $: siteOwnsCast = !$practiceOpen && !$hatsuGate && $activeHatsu && usesSiteEffects(surface, $activeHatsu)
+  $: siteOwnsCast =
+    !$practiceOpen && !$hatsuGate && $activeHatsu && usesSiteEffects(surface, $activeHatsu)
   $: profile = $activeHatsu && siteOwnsCast ? localizeHatsu($activeHatsu, $locale) : null
   $: visualSignature = profile
     ? { ...visualSignatureFor(profile), manifestation: manifestationFor(profile, $locale) }
@@ -196,7 +197,11 @@
   // after the technique id changes: re-selecting Parallel Future while it is
   // already active makes it visible again without changing the id, and used to
   // leave the future overlay on forever.
-  $: if ((profile?.kind === 'future' || (surface === 'world' && $activeHatsu?.kind === 'future')) && $parallelFutureVisible && $tourFutureSeconds === null)
+  $: if (
+    (profile?.kind === 'future' || (surface === 'world' && $activeHatsu?.kind === 'future')) &&
+    $parallelFutureVisible &&
+    $tourFutureSeconds === null
+  )
     armFutureVision()
 
   function armFutureVision() {
@@ -686,7 +691,8 @@
   }
 
   function recordGuardianEvent(event: MouseEvent, eventElement: Element) {
-    if (profile?.kind !== 'guardian' || eventElement.closest('[data-hatsu-ui], [data-hatsu-pass]')) return
+    if (profile?.kind !== 'guardian' || eventElement.closest('[data-hatsu-ui], [data-hatsu-pass]'))
+      return
     const target = eventElement.closest<HTMLElement>(
       'a, button, article, section, li, [role="button"], h1, h2, h3, p',
     )
@@ -1152,7 +1158,8 @@
 
   onMount(() => {
     const move = (event: PointerEvent) => {
-      if (!profile || (event.target as Element)?.closest?.('[data-hatsu-ui], [data-hatsu-pass]')) return
+      if (!profile || (event.target as Element)?.closest?.('[data-hatsu-ui], [data-hatsu-pass]'))
+        return
       cursor = { x: event.clientX, y: event.clientY }
       if (
         profile &&

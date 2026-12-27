@@ -220,9 +220,7 @@ export const silentMajority = defineAbility({
           if (!victimId || body?.kind !== 'BODY' || body.originalCharacterId !== victimId)
             return 'UNMET'
           if (!['ALIVE', 'INJURED'].includes(bodyStateOf(ctx, body.id) ?? '')) return 'UNMET'
-          return typeof seconds === 'number' && (numberParam(ctx, 'secondsElapsed') ?? 0) >= seconds
-            ? 'MET'
-            : 'UNMET'
+          return drainageStatus(seconds, numberParam(ctx, 'secondsElapsed'))
         }),
       ],
       effects: [
@@ -264,4 +262,8 @@ export const SILENT_MAJORITY_LIMITS = {
   secondsPerSnake: SECONDS_PER_SNAKE,
   secondsWithAllSnakes: SECONDS_WITH_ALL_SNAKES,
   candidatePool: CANDIDATE_POOL,
+}
+
+function drainageStatus(seconds: unknown, elapsed: number | undefined) {
+  return typeof seconds === 'number' && (elapsed ?? 0) >= seconds ? 'MET' : 'UNMET'
 }

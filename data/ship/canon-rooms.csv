@@ -15,7 +15,7 @@ tier-1-vip-casino-emergency-stair,inferred,,0,0,0,0,4,1,3,,b0cf7179e745cf25161b,
 tier-1-vip-casino-lower-hall,panel,420,1,0,12,0,4,0,4,,c3bf4fd788f8dc8d538e,26d0b9cccb74a86b313b,29401f8ccee5794480d0,66ffe2f55c0e2d659788,7013a004510ca594c63f
 tier-1-exterior-main-deck,panel,420,5,0,0,0,1,1,0,,efeddb186e4e07e9af97,4f53cda18c2baa0c0354,6cddc4dbe293f86420de,f41e4453c40f98ad4955,df9c693d8a998df177b0
 tier-1-queens-corridor,inferred,,0,0,0,0,9,0,9,,c337fcd9499317dfd361,4f53cda18c2baa0c0354,4f53cda18c2baa0c0354,f32f408c21d483ff275e,eca1bc274bd0487042ef
-tier-1-queens-living-quarters-room-01,panel,403,8,8,17,4,3,0,3,,b81836b1775ed4755d0f,af7c2d21c7e2aaad9537,1d289b5e3b1ac067c4ed,e802b7d0921b6df21af4,1f91759d1d1312a1ac7a
+tier-1-queens-living-quarters-room-01,panel,403,8,8,17,4,3,0,3,,b81836b1775ed4755d0f,af7c2d21c7e2aaad9537,ee6aba70f646cf6c096c,e802b7d0921b6df21af4,1f91759d1d1312a1ac7a
 tier-1-queens-living-quarters-room-02,map,366,0,0,11,11,3,0,3,,7953da6ad6b59426b755,73dbb0e1aed02ecdefd5,4f53cda18c2baa0c0354,9f3217f41195bc41c38a,89313129932a74e8ad59
 tier-1-queens-living-quarters-room-03,map,,0,0,11,11,3,0,3,,e756f2725ae5b89373b4,40a437033bce45c81f60,4f53cda18c2baa0c0354,60974fa9e8f779954762,f7765fecaee9bf4bff00
 tier-1-queens-living-quarters-room-04,map,,0,0,11,11,3,0,3,,27ffe367f3081d9a726d,f63c62e9ccef3a430f1b,4f53cda18c2baa0c0354,2ba32245abfea9b2b8a1,f7765fecaee9bf4bff00
@@ -319,7 +319,7 @@ tier-1-vip-jail-cell-vip,plan,350,1,0,2,2,1,1,0,,e238ce2992b61cf67a76,03f05a70c6
 tier-1-vip-jail-cell-standard,panel,350|372,1,0,5,2,1,1,0,,1017fa4f183f628dd23e,6ab90b9c70b9a9212161,6f9ded481d828c8f417c,a84ee842d10ce226df4c,5a75cf5eb7de245aeb97
 tier-1-vip-jail-cell-standard-2,plan,350,1,0,2,2,1,1,0,,30f1b0eec6ab1bec6c82,aed0f003d0df08d85842,6f9ded481d828c8f417c,b69004f952c7f3d8c8f1,bf4a73816bdba8584a03
 tier-2-ministry-of-justice-lobby,plan,400,1,1,1,1,4,0,4,,70854c4d31e5d5410ea7,0483f08b17a3ac32d1ec,bddd069d1372cc0ade3f,dc36567df0bd9cb4b5d3,0ec2eedbe67b2ed94604
-tier-2-ministry-of-justice-deputy-office,panel,400,1,1,5,0,4,0,4,,a86d32a20159342e0352,15858af44e32fe74e66a,5f494831a2987e74e880,a1011c3235ed2a8e7077,710b0f4bf150692d126e
+tier-2-ministry-of-justice-deputy-office,panel,400,1,1,5,0,4,0,4,,a86d32a20159342e0352,4db9314b33100c2f9dc5,5f494831a2987e74e880,a1011c3235ed2a8e7077,166086d5b361ffb00f92
 tier-2-ministry-of-justice-interrogation,plan,386,1,0,6,2,5,0,5,,028b5ccb0fa4399252a6,2dd051bfc19cb2dcdbf8,f4e3ef56827474d8d004,55afb31cc8053f29a5ad,0ec2eedbe67b2ed94604
 tier-2-ministry-of-justice-witness-protection,panel,400|411,2,1,13,0,5,0,5,,67535e8d35d3f4d9c2f2,7383c26ef94084d2afcf,493bd05a402a22cade2b,1fb409f9dfe4d32eb0e9,d5a10f67b852e8c54b14
 tier-2-ministry-of-justice-visitation,panel,400,1,1,7,0,6,0,6,,61d30280400ee9ff45c0,7b6b4daec3270f923e38,b1ee668b815d9c840bfe,07ccdcda8f06bdf4bcd3,61a1331743200630ff62
@@ -397,7 +397,7 @@ tier-2-heilly-secret-hideout-corridor,inferred,399,1,0,0,0,9,0,9,,9ad2f278eecd17
 tier-2-heilly-secret-hideout-laundry,panel,394|399,2,0,8,0,1,0,1,,7bacca983873f1812c73,0048e399c3b1223d0a0f,4bb92ca797e40bcae244,8f8b11fce05c815ca0a4,ab52dcea92914f64feca
 tier-2-heilly-secret-hideout-communal,panel,399,2,1,13,2,2,0,2,,ba97e5a92ca4de71e07c,815514c9b92fb0bf41ae,2361ad84ac225d0b8b7a,d580e69973077531de5f,16d00f66834d4d80bfe4
 tier-2-heilly-secret-hideout-office,panel,407,1,0,7,0,2,0,2,,a412518b2b706438d655,49b1db4f0a0d98c5c543,7c916f18da4ab2a4b114,779591d0d52adff8e54c,02e5f94018e556999ac5
-tier-1-vvip-prison-beyond-watch,panel,359,3,0,6,0,4,0,4,,40df34690087d0bb5844,2f4a7f54f550e8dcdd8f,ecc6f0832904297942f6,cbe309774ffd4907869f,8e66b8ef183f080b594b
+tier-1-vvip-prison-beyond-watch,panel,359,3,0,6,0,3,0,3,,40df34690087d0bb5844,2f4a7f54f550e8dcdd8f,ecc6f0832904297942f6,c0e0aeec0c092f3aed3e,8e66b8ef183f080b594b
 tier-1-vvip-prison-beyond-cell,panel,359,3,0,6,1,1,0,1,,3bac55ab3d6ad205c90f,9c7a3d140f6e07755e56,ecc6f0832904297942f6,9e75ea732d96b228c3e2,21951fe04bdb1446c452
 tier-5-standard-cabins-corridor,plan,,0,0,0,0,27,0,27,,9a79563b492e1a67124e,4f53cda18c2baa0c0354,4f53cda18c2baa0c0354,a1f99b27bedced1e7926,1d22ad64a5c0b0a740a9
 tier-5-standard-cabins-cabin-1,plan,,0,0,2,2,2,7,0,,49394122768f1403e3cf,59afbe384c3ec3303d72,4f53cda18c2baa0c0354,a60e43261925048fa053,1d22ad64a5c0b0a740a9

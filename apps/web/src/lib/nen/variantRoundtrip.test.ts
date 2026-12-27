@@ -18,8 +18,8 @@ export function encode(id: string, action: string, params: Record<string, unknow
 it.each(variants.filter((v) => expectedOutcomes[v.abilityId + '/' + v.actionId]))(
   'simulation form / $abilityId / $actionId commits the expected effects',
   async (v) => {
-    expect(await prepared(v, 'simulation', encode)).toBe(
-      expectedOutcomes[v.abilityId + '/' + v.actionId],
-    )
+    expect(
+      await prepared(v, 'simulation', ({ id, action }, params) => encode(id, action, params)),
+    ).toBe(expectedOutcomes[v.abilityId + '/' + v.actionId])
   },
 )

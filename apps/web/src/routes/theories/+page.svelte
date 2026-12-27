@@ -256,6 +256,10 @@
   <Catalogue {data} {rating}>
     {#snippet details(entry)}
       {@render revision(entry.current, entry.previous.length + 1, entry)}
+      <a href={$localLink('/earth?lab=1&theory=' + encodeURIComponent(entry.path) + '#evidence')}
+        >{fr ? 'Examiner les contraintes géographiques' : 'Inspect geographic constraints'} · Hunter Earth
+        ↗</a
+      >
       {#if entry.previous.length}
         <details>
           <summary

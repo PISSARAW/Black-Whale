@@ -10,10 +10,10 @@ async function load(id: number) {
   return { scene, model }
 }
 const names =
-  'survey mitene ngl rokario hass west east border beach nest clearing factory village nebaska tri-orb peijin palace esplanade stairs gungi range cave'.split(
+  'survey mitene ngl rokario hass west east border beach nest clearing factory village nebaska tri-orb peijin palace esplanade stairs gungi range cave balsa doli aguilor ininge pata quen quant setl bilgai miera roto luonton mandai taba underground-lake clinic'.split(
     ' ',
   )
-it.each(names.map((name, i) => ({ name, id: i === 21 ? 130 : i + 82 })))(
+it.each(names.map((name, i) => ({ name, id: i < 21 ? i + 82 : i === 21 ? 130 : i + 110 })))(
   'lands at $name and releases the scenery',
   async ({ name, id }) => {
     const { scene, model } = await load(id)
@@ -41,6 +41,10 @@ it.each([
   [100, -16, 19],
   [93, -24, 24],
   [87, -8, 26],
+  [132, -8, 11],
+  [134, -6, 6],
+  [142, -26, 34],
+  [147, -9, 10],
 ])('allows passage through site %i', async (id, start, end) => {
   const { model } = await load(id)
   let h = model.floor!({ x: 0, z: start })
@@ -64,6 +68,11 @@ it.each([
   [101, 0, 0],
   [102, 0, 3],
   [130, 9, 10],
+  [132, 5, 4],
+  [134, 4.7, 0],
+  [142, 3, 0],
+  [146, 0, 4],
+  [147, 4.1, 0],
 ])('blocks water, drops or solid objects at %i', async (id, x, z) => {
   const { model } = await load(id)
   expect(model.accepts({ x, z })).toBe(false)

@@ -7,7 +7,7 @@ const reviewed: Record<number, [number, string, string?]> = {
   57: [119, 'Lingon Airport'],
   82: [188, 'Kite’s research area'],
   95: [Infinity, 'Nebaska'],
-  96: [Infinity, 'Mitsumaru Hotel / Tri-Orb'],
+  96: [220, 'Mitsumaru Hotel / Tri-Orb', 'he-133'],
   111: [341, 'International Permit Agency'],
   112: [341, 'Agency basement', 'he-111'],
   113: [Infinity, 'Hoihoi Hotel'],

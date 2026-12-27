@@ -2640,5 +2640,267 @@
         "number": "Ch. 341"
       }
     ]
+  },
+  "he-132": {
+    "article": "Balsa_Islands",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "5/58/Balsa_islands.png/revision/latest/scale-to-width-down/536?cb=20221117000058",
+        "credit": "Balsa_Islands",
+        "number": "Ch. 188"
+      }
+    ]
+  },
+  "he-133": {
+    "article": "Doli_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "d/d2/Doli_City.png/revision/latest/scale-to-width-down/536?cb=20200710062844",
+        "credit": "Doli_City",
+        "number": "Ch. 200"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "5/50/Doli_City_Anime.png/revision/latest/scale-to-width-down/536?cb=20230610000003",
+        "credit": "Doli_City",
+        "number": "Ep. 85"
+      }
+    ]
+  },
+  "he-134": {
+    "article": "Aguilor",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "d/d1/Aguilor.png/revision/latest/scale-to-width-down/536?cb=20191005153308",
+        "credit": "Aguilor",
+        "number": "Ch. 201"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "6/68/Aguilor_Anime.png/revision/latest/scale-to-width-down/536?cb=20191012103428",
+        "credit": "Aguilor",
+        "number": "Ep. 86"
+      }
+    ]
+  },
+  "he-135": {
+    "article": "Ininge_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Ininge_City",
+        "number": "Ch. 218"
+      },
+      {
+        "media": "2011",
+        "kind": "map",
+        "path": "3/39/Doliquenpatamieraininge2011.png/revision/latest/scale-to-width-down/536?cb=20230624231219",
+        "credit": "Ininge_City",
+        "number": "Ep. 93"
+      }
+    ]
+  },
+  "he-136": {
+    "article": "Pata_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "e/ed/Pata_City_Manga.png/revision/latest/scale-to-width-down/536?cb=20200626043355",
+        "credit": "Pata_City",
+        "number": "Ch. 217"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "0/0f/Pata_City_Anime.png/revision/latest/scale-to-width-down/536?cb=20230706175229",
+        "credit": "Pata_City",
+        "number": "Ep. 93"
+      }
+    ]
+  },
+  "he-137": {
+    "article": "Quen_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Quen_City",
+        "number": "Ch. 218"
+      },
+      {
+        "media": "2011",
+        "kind": "map",
+        "path": "3/39/Doliquenpatamieraininge2011.png/revision/latest/scale-to-width-down/536?cb=20230624231219",
+        "credit": "Quen_City",
+        "number": "Ep. 93"
+      }
+    ]
+  },
+  "he-138": {
+    "article": "Quant_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Quant_City",
+        "number": "Ch. 218"
+      }
+    ]
+  },
+  "he-139": {
+    "article": "Setl_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Setl_City",
+        "number": "Ch. 218"
+      }
+    ]
+  },
+  "he-140": {
+    "article": "Bilgai_Desert",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Bilgai_Desert",
+        "number": "Ch. 218"
+      }
+    ]
+  },
+  "he-141": {
+    "article": "Miera_Mountains",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Miera_Mountains",
+        "number": "Ch. 218"
+      },
+      {
+        "media": "2011",
+        "kind": "map",
+        "path": "3/39/Doliquenpatamieraininge2011.png/revision/latest/scale-to-width-down/536?cb=20230624231219",
+        "credit": "Miera_Mountains",
+        "number": "Ep. 93"
+      }
+    ]
+  },
+  "he-142": {
+    "article": "Roto_Mountains",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "f/f2/Republic_of_Rokario_Locations.png/revision/latest/scale-to-width-down/536?cb=20220422200336",
+        "credit": "Roto_Mountains",
+        "number": "Ch. 218"
+      }
+    ]
+  },
+  "he-143": {
+    "article": "Luonton_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "b/ba/Luonton_City.png/revision/latest/scale-to-width-down/536?cb=20220422163718",
+        "credit": "Luonton_City",
+        "number": "Ch. 235"
+      },
+      {
+        "media": "2011",
+        "kind": "context",
+        "path": "5/53/East_Gorteau_Tank_-_Episode_100.png/revision/latest/scale-to-width-down/536?cb=20230606014846",
+        "credit": "Luonton_City",
+        "number": "Ep. 100"
+      }
+    ]
+  },
+  "he-144": {
+    "article": "Mandai_City",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "6/66/Mandai_City.png/revision/latest/scale-to-width-down/536?cb=20220422162919",
+        "credit": "Mandai_City",
+        "number": "Ch. 243"
+      },
+      {
+        "media": "2011",
+        "kind": "context",
+        "path": "c/c2/102_-_Morel_delays_the_selection.png/revision/latest/scale-to-width-down/536?cb=20131030141956",
+        "credit": "Mandai_City",
+        "number": "Ep. 102"
+      }
+    ]
+  },
+  "he-145": {
+    "article": "Taba_City",
+    "frames": [
+      {
+        "media": "2011",
+        "kind": "context",
+        "path": "3/31/Killua_phone_ep99_2011.png/revision/latest/scale-to-width-down/536?cb=20220430173036",
+        "credit": "Taba_City",
+        "number": "Ep. 99"
+      }
+    ]
+  },
+  "he-146": {
+    "article": "Underground_Lake",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "c/c7/Underground_lake_Manga.png/revision/latest/scale-to-width-down/536?cb=20221115225014",
+        "credit": "Underground_Lake",
+        "number": "Ch. 237"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "1/1c/Underground_lake.png/revision/latest/scale-to-width-down/536?cb=20181128015129",
+        "credit": "Underground_Lake",
+        "number": "Ep. 100"
+      }
+    ]
+  },
+  "he-147": {
+    "article": "Underground_Clinic",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "f/f8/Underground_Clinic_Manga.png/revision/latest/scale-to-width-down/536?cb=20221113013407",
+        "credit": "Underground_Clinic",
+        "number": "Ch. 255"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "9/95/2011_EP107_Underground_Clinic.png/revision/latest/scale-to-width-down/536?cb=20230716004712",
+        "credit": "Underground_Clinic",
+        "number": "Ep. 107"
+      }
+    ]
   }
 }

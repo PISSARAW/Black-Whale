@@ -8,7 +8,7 @@
   const water =
     kind === 'port' || kind === 'deck' || kind === 'marsh' || [47, 66, 76, 77, 107].includes(n)
   const home = [16, 21, 22, 39, 40, 63, 64, 72, 94, 131].includes(n)
-  const interior = [24, 25, 42, 43, 50, 100, 101, 105, 112, 116, 117, 131].includes(n)
+  const interior = [24, 25, 42, 43, 50, 100, 101, 105, 112, 116, 117, 131, 134, 147].includes(n)
   const urban =
     kind === 'town' && ![16, 21, 22, 35, 38, 39, 40, 63, 64, 67, 72, 89, 94, 124, 131].includes(n)
   const high = [
@@ -45,7 +45,7 @@
 >
   <svg viewBox="0 0 480 160" aria-hidden="true">
     <circle cx={72 + rand(2) * 330} cy="48" r="26" fill="#fff1c8" />
-    {#each Array(12) as _, i}
+    {#each Array(12) as _, i (i)}
       <rect
         x={rand(i) * 480 - 45}
         y={12 + rand(i + 8) * 58}
@@ -59,7 +59,7 @@
     <polygon points={ridge(0)} fill={mid} opacity=".42" />
     <polygon points={ridge(1)} fill={mid} />
     {#if urban}
-      {#each Array(32) as _, i}
+      {#each Array(32) as _, i (i)}
         {@const h = 10 + rand(i) * (high ? 76 : 30)}
         <g transform={'translate(' + i * 15 + ' ' + (126 - h) + ')'}>
           <rect
@@ -69,7 +69,7 @@
             opacity={0.65 + rand(i) * 0.35}
           />
           {#if !high}<path d="M-3 0L10 -9L23 0Z" fill={ink} />{/if}
-          {#each Array(Math.floor(h / 8)) as _, j}<path
+          {#each Array(Math.floor(h / 8)) as _, j (j)}<path
               d={'M3 ' + (j * 8 + 4) + 'h10'}
               stroke="#ffd28c"
               opacity={rand(i * 33 + j) * 0.8}
@@ -79,7 +79,7 @@
         </g>
       {/each}
     {:else if !sand && kind !== 'deck'}
-      {#each Array(56) as _, i}
+      {#each Array(56) as _, i (i)}
         <path
           d="M-12 0L-5 -13H-10L0 -36L10 -13H5L12 0Z"
           transform={'translate(' + i * 9 + ' 128) scale(' + (0.5 + rand(i) * 1.1) + ')'}
@@ -90,7 +90,7 @@
     {/if}
     <g fill={ink}>
       {#if home}
-        {#each [0, 1, 2] as i}
+        {#each [0, 1, 2] as i (i)}
           <g
             transform={'translate(' +
               (145 + i * 88) +
@@ -114,7 +114,7 @@
         <path d="M297 125V95H437V125ZM288 95L325 72H411L448 95Z" />
         <path d="M316 107H423" stroke="#ffe0a6" stroke-dasharray="9 7" stroke-width="9" />
       {:else if n === 38}
-        {#each [0, 1, 2, 3] as i}
+        {#each [0, 1, 2, 3] as i (i)}
           <rect
             x={155 + 17 * i}
             y={20 + 22 * i}
@@ -142,7 +142,7 @@
             fill="none"
             stroke-width="2"
           />
-          {#each [[228, 32], [252, 47], [223, 60], [260, 82], [214, 97]] as disk}
+          {#each [[228, 32], [252, 47], [223, 60], [260, 82], [214, 97]] as disk (disk)}
             <path
               d={'M' + disk[0] + ' ' + disk[1] + 'L240 ' + (disk[1]! + 14) + 'V' + disk[1] + 'Z'}
               fill="#bdcad2"
@@ -164,14 +164,14 @@
           /><path stroke="#febf81" stroke-width="3" d="M218 40H261M225 49H254M214 94H265" />{/if}
       {:else if kind === 'tree'}
         <path d="M216 136Q246 100 230 51L173 25L236 45L284 17L248 55Q240 90 264 136Z" />
-        {#each Array(21) as _, i}<ellipse
+        {#each Array(21) as _, i (i)}<ellipse
             cx={155 + rand(i) * 170}
             cy={23 + rand(i + 30) * 26}
             rx={24 + rand(i + 5) * 32}
             ry="17"
           />{/each}
       {:else if kind === 'palace' || n === 38 || n === 61 || n === 81}
-        {#each [0, 1, 2] as i}<g
+        {#each [0, 1, 2] as i (i)}<g
             transform={'translate(' + (178 + i * 62) + ' ' + (i === 1 ? 52 : 78) + ')'}
             ><rect x="-28" width="56" height="74" /><path d="M-39 1L0 -27L39 1Z" /><path
               stroke="#efbc7e"
@@ -195,7 +195,7 @@
     </g>
     {#if water}
       <rect y="129" width="480" height="32" fill={mid} />
-      {#each Array(50) as _, i}<rect
+      {#each Array(50) as _, i (i)}<rect
           x={rand(i) * 480}
           y={130 + rand(i + 90) * 30}
           width={rand(i + 8) * 55}
@@ -211,7 +211,7 @@
         fill-rule="evenodd"
         d="M0 0H480V160H0Z M95 135V60Q95 9 150 9H330Q385 9 385 60V135Z"
       />
-      {#each [127, 188, 292, 353] as x}
+      {#each [127, 188, 292, 353] as x (x)}
         <path d={'M' + x + ' 8v132'} stroke="#1b2b35" stroke-width={n === 42 || n === 50 ? 8 : 4} />
       {/each}
       <path d="M82 135H398M62 145H418M42 155H438" stroke="#977351" stroke-width="4" />

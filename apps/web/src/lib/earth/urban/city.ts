@@ -16,7 +16,7 @@ function style(n: number) {
     return styles.metropolis
   if ([35, 38, 39, 40, 63, 64, 89, 94, 131].includes(n)) return styles.forest
   if ([60, 61, 62].includes(n)) return styles.salvage
-  if ([8, 9, 97, 113, 128].includes(n)) return styles.eastern
+  if ([8, 9, 97, 113, 128, 143, 144, 145].includes(n)) return styles.eastern
   if ([14, 15, 19, 30, 66, 67, 106, 107, 119].includes(n) || (n >= 68 && n <= 80))
     return styles.island
   return styles.town

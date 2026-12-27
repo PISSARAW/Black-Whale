@@ -26,7 +26,7 @@ it('lands at every published destination on both projections', () => {
   const atlas = build(null)
   const near = approach(atlas)
   const size = { width: 390, height: 844 }
-  expect(atlas.pins.filter((p) => p.id.startsWith('he-'))).toHaveLength(131)
+  expect(atlas.pins.filter((p) => p.id.startsWith('he-'))).toHaveLength(147)
   for (const p of atlas.pins) {
     expect(
       p.at.every((n) => n >= 0 && n <= 1),
@@ -69,9 +69,9 @@ import { landmarks, orient } from './ground/landmarks'
 import { streetscape } from './ground/doors'
 import { clear } from './ground/move'
 
-it('starts on traversable ground for all 142 destinations', () => {
+it('starts on traversable ground for all 158 destinations', () => {
   const atlas = build(null)
-  expect(atlas.pins).toHaveLength(142)
+  expect(atlas.pins).toHaveLength(158)
   for (const p of atlas.pins) {
     const city = plan(seedId(p.id)),
       kind = terrain(p.id),
@@ -117,5 +117,28 @@ it('keeps the Black Whale and its entrances at sea on the visible crossing', () 
       ).toBe(false)
       expect(Math.hypot(at[0] - ship.at[0], at[1] - ship.at[1])).toBeLessThan(0.001)
     }
+  }
+})
+it('reveals Balsa, the regional stops and the Doli hotel at their chapters', () => {
+  const chapters = [188, 199, 201, 218, 217, 218, 218, 218, 218, 218, 218, 235, 243, 234, 237, 255]
+  for (const [index, chapter] of [...chapters, 220].entries()) {
+    const id = index === chapters.length ? 'he-096' : 'he-' + (132 + index)
+    expect(
+      build(chapter - 1).pins.some((p) => p.id === id),
+      id,
+    ).toBe(false)
+    expect(
+      build(chapter).pins.some((p) => p.id === id),
+      id,
+    ).toBe(true)
+  }
+})
+it('keeps the new mainland stops inside their countries', () => {
+  const { patches, pins } = build(null)
+  for (const p of pins) {
+    if (!/^he-1(3[3-9]|4[0-7])$/.test(p.id) && p.id !== 'he-096') continue
+    const id = p.id < 'he-143' ? 'he-085' : 'he-088'
+    const country = patches.find((r) => r.id === id && r.band === 'member')!
+    expect(inside(p.at, country.ring), p.label).toBe(true)
   }
 })

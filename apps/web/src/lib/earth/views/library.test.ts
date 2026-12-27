@@ -7,7 +7,7 @@ import type { Solid } from '../ground/scene'
 it('matches every visible destination with the Hunterpedia inventory', () => {
   const files = new Set<string>()
   const places = lookup(null, true)
-  expect(places.size).toBe(142)
+  expect(places.size).toBe(158)
   let empty = 0
   for (const id of places.keys()) {
     const item = gallery(id, null)!
@@ -18,7 +18,7 @@ it('matches every visible destination with the Hunterpedia inventory', () => {
       files.add(f.path.split('/')[2]!)
     }
   }
-  expect(files.size).toBe(252)
+  expect(files.size).toBe(270)
   expect(empty).toBe(7)
   expect(gallery('__proto__', null)).toBeNull()
 })

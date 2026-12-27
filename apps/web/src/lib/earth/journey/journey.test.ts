@@ -20,8 +20,8 @@ const a = catalogue(null, true),
   routes = corridors(a)
 const at = (n: number) => bundle(catalogue(n, false), n)
 describe('Expedition data', () => {
-  it('keeps diagrams local and includes all ten regions', () => {
-    expect(all.places.length).toBe(10)
+  it('keeps diagrams local and includes all eleven regions', () => {
+    expect(all.places.length).toBe(11)
     for (const area of all.places) {
       if (area.focus) expect(a.pins.some((p) => p.id === area.focus)).toBe(true)
       expect(new Set(area.nodes.map((n) => n.id)).size).toBe(area.nodes.length)

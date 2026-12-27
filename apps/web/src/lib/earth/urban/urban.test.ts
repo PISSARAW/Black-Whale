@@ -28,7 +28,7 @@ describe('Political atlas', () => {
       parent: 'he-034',
       focus: 'he-036',
     })
-    expect(cities).toHaveLength(16)
+    expect(cities).toHaveLength(25)
     expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length)
   })
   it('does not disclose records before chapter gates or emit dangling links', () => {

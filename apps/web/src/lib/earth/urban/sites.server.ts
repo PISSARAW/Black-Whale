@@ -17,8 +17,19 @@ const cities = [
   [97, 318, 'Peijin'],
   [103, 339, 'Swardani City'],
   [106, 339, 'Parasta'],
+  [133, 199, 'Doli City'],
+  [135, 218, 'Ininge City'],
+  [136, 217, 'Pata City'],
+  [137, 218, 'Quen City'],
+  [138, 218, 'Quant City'],
+  [139, 218, 'Setl City'],
+  [143, 235, 'Luonton City'],
+  [144, 243, 'Mandai City'],
+  [145, 234, 'Taba City'],
 ] as const
 function parentOf(n: number) {
+  if (n >= 133 && n <= 139) return 'he-085'
+  if (n >= 143 && n <= 145) return 'he-088'
   return n === 97 ? 'he-088' : n >= 68 && n <= 80 ? 'he-066' : undefined
 }
 export function directory(a: Atlas, cap: number) {

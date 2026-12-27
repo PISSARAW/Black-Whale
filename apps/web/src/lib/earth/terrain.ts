@@ -4,14 +4,16 @@ import type { Atlas, Pin, Pose, XY } from './types'
 export type GroundKind =
   'town' | 'woods' | 'desert' | 'deck' | 'tower' | 'palace' | 'tree' | 'port' | 'marsh'
 const themes: Partial<Record<GroundKind, number[]>> = {
-  woods: [1, 2, 17, 20, 27, 28, 36, 82, 84, 91, 92, 110, 120, 121, 122, 123, 126, 127, 129, 130],
-  desert: [58, 71],
+  woods: [
+    1, 2, 17, 20, 27, 28, 36, 82, 84, 91, 92, 110, 120, 121, 122, 123, 126, 127, 129, 130, 141, 142,
+  ],
+  desert: [58, 71, 140],
   deck: [109, 115, 116, 117, 118],
   tower: [29, 44, 45, 46, 77, 79],
   palace: [37, 41, 81, 98, 99, 100, 101],
   tree: [108],
-  port: [14, 15, 19, 30, 78, 90, 114, 119],
-  marsh: [18, 26, 125],
+  port: [14, 15, 19, 30, 78, 90, 114, 119, 132],
+  marsh: [18, 26, 125, 146],
 }
 const sectors: Record<string, GroundKind> = {
   sea: 'deck',

@@ -94,7 +94,7 @@ he-092	landmark	inside	he-084	Clairière de Kaito	Fourmis-chimères	Relatif	For�
 he-093	landmark	inside	he-084	Base clandestine de Gyro	Fourmis-chimères	Relatif	NGL, site de production de drogue.	Fourmis-chimères	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-094	settlement	inside	he-084	Village de Reina et Kurt	Fourmis-chimères	Relatif	NGL, près du cours d’eau où les enfants pêchent.	Fourmis-chimères	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-095	landmark	-	-	Nebaska	Fourmis-chimères	Non situé	Lieu mentionné dans un reportage sur Leol.	Fourmis-chimères	https://hxhdb.com/terms/nebaska
-he-096	building	-	-	Hôtel Mitsumaru / Tri-Orb	Fourmis-chimères	Non situé	En face d’une gare, lors de la fuite devant Palm. Ville à vérifier.	Fourmis-chimères	https://hxhdb.com/terms/tri-orb-hotel
+he-096	building	inside	he-133	Hôtel Mitsumaru / Tri-Orb	Fourmis-chimères	Relatif	Près de la gare de Doli.	220	https://hunterxhunter.fandom.com/wiki/Tri-Orb_Hotel
 he-097	city	inside	he-088	Peijin / Peijing	Fourmis-chimères	Relatif	Capitale du Gorutô Est. Position urbaine exacte à contrôler.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
 he-098	building	inside	he-088	Palais royal du Gorutô Est	Fourmis-chimères	Relatif	Secteur de Peijin, résidence de Diego puis de Meruem.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
 he-099	landmark	near	he-098	Esplanade de la sélection	Fourmis-chimères	Relatif	Devant le palais.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
@@ -130,3 +130,19 @@ he-128	building	-	-	Manoir Nostrade / Nostrade Mansion	Compléments	Non situé	E
 he-129	landmark	-	-	Dayroad Park	Compléments	Non situé	Lieu de rendez-vous évoqué.	102	https://www.hxhwiki.com/chapters/102
 he-130	landmark	-	-	Grotte de la reine	Compléments	Non situé	Abri côtier présumé, localisation à vérifier.	186	https://www.hxhwiki.com/chapters/186
 he-131	building	inside	he-064	Maison du doyen Kurta	Compléments	Relatif	Dans le village Kurta.	kurapika-1	https://daddyjim.com/hunter-x-hunter/manga-chapter/Kurapika-s-Memories-Part-One
+he-132	region	southOf	he-001	Archipel de Balsa / Balsa Islands	Fourmis-chimères	Relatif	Au sud du continent yorubien, englobe Mitene.	188	https://hunterxhunter.fandom.com/wiki/Balsa_Islands
+he-133	city	inside	he-085	Doli City	Fourmis-chimères	Relatif	Ville de Rokario proche de NGL.	199	https://hunterxhunter.fandom.com/wiki/Doli_City
+he-134	building	inside	he-133	Café Aguilor / Aguilor Café	Fourmis-chimères	Relatif	Café de Doli.	201	https://hunterxhunter.fandom.com/wiki/Aguilor
+he-135	city	inside	he-085	Ininge City	Fourmis-chimères	Relatif	Sur la carte de Kirua.	218	https://hunterxhunter.fandom.com/wiki/Ininge_City
+he-136	city	inside	he-085	Pata City	Fourmis-chimères	Relatif	Ville frontalière touchée par Cheetu.	217	https://hunterxhunter.fandom.com/wiki/Pata_City
+he-137	city	inside	he-085	Quen City	Fourmis-chimères	Relatif	Près de la frontière de NGL.	218	https://hunterxhunter.fandom.com/wiki/Quen_City
+he-138	city	inside	he-085	Quant City	Fourmis-chimères	Relatif	Proche du désert de Bilgai.	218	https://hunterxhunter.fandom.com/wiki/Quant_City
+he-139	city	inside	he-085	Setl City	Fourmis-chimères	Relatif	Proche du désert de Bilgai.	218	https://hunterxhunter.fandom.com/wiki/Setl_City
+he-140	region	inside	he-085	Désert de Bilgai / Bilgai Desert	Fourmis-chimères	Relatif	À proximité de Hass.	218	https://hunterxhunter.fandom.com/wiki/Bilgai_Desert
+he-141	region	inside	he-085	Montagnes de Miera / Miera Mountains	Fourmis-chimères	Relatif	Entre Pata et Ininge.	218	https://hunterxhunter.fandom.com/wiki/Miera_Mountains
+he-142	region	inside	he-085	Chaîne de Roto / Roto Mountains	Fourmis-chimères	Relatif	De Rokario à Hass.	218	https://hunterxhunter.fandom.com/wiki/Roto_Mountains
+he-143	city	inside	he-088	Luonton City	Fourmis-chimères	Relatif	Au sud du lieu de l’embuscade.	235	https://hunterxhunter.fandom.com/wiki/Luonton_City
+he-144	city	inside	he-088	Mandai City	Fourmis-chimères	Relatif	Point de rendez-vous.	243	https://hunterxhunter.fandom.com/wiki/Mandai_City
+he-145	city	inside	he-088	Taba City	Fourmis-chimères	Relatif	Ville mentionnée par Kirua.	234	https://hunterxhunter.fandom.com/wiki/Taba_City
+he-146	water	inside	he-088	Lac souterrain / Underground Lake	Fourmis-chimères	Relatif	Lieu de la rencontre avec Ikalgo.	237	https://hunterxhunter.fandom.com/wiki/Underground_Lake
+he-147	building	inside	he-088	Clinique souterraine / Underground Clinic	Fourmis-chimères	Relatif	Clinique clandestine.	255	https://hunterxhunter.fandom.com/wiki/Underground_Clinic

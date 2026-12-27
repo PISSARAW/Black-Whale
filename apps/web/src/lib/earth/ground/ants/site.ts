@@ -1,3 +1,7 @@
+import { doli, ininge, pata, quen, quant, setl } from './rokario'
+import { balsa, bilgai, miera, roto } from './balsa'
+import { luonton, mandai, taba } from './gorteau'
+import { aguilor, lake, clinic } from './rooms'
 import type { Scene } from 'three'
 import type { Original } from '../originals'
 import { SetPiece } from '../exam/kit'
@@ -29,6 +33,22 @@ const sites: Record<number, Site> = {
   100: ['stairs', stairs, -16, -0.23, 14],
   101: ['gungi', gungi, -3.3, 0.24, 6],
   102: ['range', range, -16, 0.15],
+  132: ['balsa', balsa, -8, 0.04, 164],
+  133: ['doli', doli, -14, -0.13],
+  134: ['aguilor', aguilor, -6, -0.03, 39],
+  135: ['ininge', ininge, -11, -0.2],
+  136: ['pata', pata, -10, -0.12],
+  137: ['quen', quen, -11, -0.08],
+  138: ['quant', quant, -15, -0.28],
+  139: ['setl', setl, -10, -0.13],
+  140: ['bilgai', bilgai, -10, -0.05, 172],
+  141: ['miera', miera, -16, -0.18, 190],
+  142: ['roto', roto, -26, -0.19, 158],
+  143: ['luonton', luonton, -10, -0.04],
+  144: ['mandai', mandai, -12, -0.22],
+  145: ['taba', taba, -6, -0.05],
+  146: ['underground-lake', lake, -7, -0.07, 34],
+  147: ['clinic', clinic, -9, -0.035, 39],
   130: ['cave', beach, 4, -0.23, 9],
 }
 export function antSite(scene: Scene, id: number): Original {

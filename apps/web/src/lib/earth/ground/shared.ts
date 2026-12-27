@@ -30,7 +30,7 @@ function expeditionPlace(id: number) {
 }
 
 function antPlace(id: number) {
-  return (id >= 82 && id <= 102) || id === 130
+  return (id >= 82 && id <= 102) || id === 130 || (id >= 132 && id <= 147)
 }
 
 function yorkPlace(id: number) {

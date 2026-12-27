@@ -166,7 +166,8 @@ function enclosed(id: number, key: string) {
   return (
     (id === 115 && !!key) ||
     [
-      25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 93, 100, 101, 104, 105, 112, 113, 116, 117, 131,
+      25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 93, 100, 101, 104, 105, 112, 113, 116, 117, 131, 134,
+      146, 147,
     ].includes(id) ||
     ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
   )

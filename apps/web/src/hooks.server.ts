@@ -168,7 +168,8 @@ export const handle: Handle = async ({ event, resolve }) => {
   // deployment that terminates TLS somewhere other than the bundled Caddy.
   response.headers.set('x-content-type-options', 'nosniff')
   response.headers.set('x-frame-options', framePolicy(event.route.id))
-  response.headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+  if (!response.headers.has('referrer-policy'))
+    response.headers.set('referrer-policy', 'strict-origin-when-cross-origin')
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()')
   if (process.env.NODE_ENV === 'production') {
     response.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains')

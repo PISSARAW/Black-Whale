@@ -16,11 +16,23 @@ export function snapshots(places: Guide, cap: number, fr: boolean) {
       origin: labels.get(l.from) ?? l.from,
       destination: labels.get(l.to) ?? l.to,
     }))
+  // Include the approach to a checkpoint even when the previous stop
+  // has an earlier editorial chapter. Keep unrelated scenes separate.
+  function stages(e: (typeof events)[number]) {
+    const current = legs.filter((l) => l.chapter === e.chapter)
+    const incoming = current.filter((l) => l.to === e.site)
+    return current.filter(
+      (l) =>
+        l.to === e.site ||
+        l.from === e.site ||
+        incoming.some((next) => next.from === l.to && next.mode === l.mode),
+    )
+  }
   return events.map((e) => ({
     ...e,
     state: stateAt(e.site === 'he-098' ? 'he-088' : e.site, e.chapter, fr),
     stays: stays.get(e.site)?.filter((s) => s.end === e.chapter && s.actor) ?? [],
-    legs: legs.filter((l) => l.chapter === e.chapter && (l.to === e.site || l.from === e.site)),
+    legs: stages(e),
   }))
 }
 export type History = ReturnType<typeof snapshots>

@@ -49,6 +49,12 @@ describe('Walking and time', () => {
     const partial = bundle(catalogue(393, true), 393)
     expect(JSON.stringify(partial)).not.toContain('ch-392-lynch-exposes')
   })
+  it('exposes every published leg at a checkpoint without advancing the spoiler cap', () => {
+    const all = bundle(full, null).history!.flatMap((e) => e.legs)
+    for (const leg of journeys) expect(all).toContainEqual(expect.objectContaining(leg))
+    const early = bundle(catalogue(8, true), 8).history!
+    expect(early.flatMap((e) => e.legs).every((l) => l.chapter <= 8)).toBe(true)
+  })
   it('flags reversed dates and excludes ordinary speed checks for Nen', () => {
     const times = { depart: { from: 1, to: 2 }, arrive: { from: 3, to: 4 } }
     const bounds = { minimumKm: 100, maximumKph: 5 }

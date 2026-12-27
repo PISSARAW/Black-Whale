@@ -99,6 +99,9 @@
           aria-pressed={tab === 'history'}
           on:click={() => toggle('history')}>{tr('World history', 'Chronologie mondiale')}</button
         >{/if}
+      {#if places.some((p) => p.nodes.some((n) => n.id === 'he-058'))}<a href="?lab=1#lab"
+          >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
+        >{/if}
     </nav>
     {#if tab === 'history' && data.history}
       <Chronicle rows={data.history} {atlas} {places} {viewer} city={openCity} />
@@ -165,6 +168,11 @@
 {/if}
 
 <style>
+  a {
+    color: #8ed8cc;
+    display: inline-block;
+    padding: 8px;
+  }
   section {
     font-size: 14px;
     margin-bottom: 12px;

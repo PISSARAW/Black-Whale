@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
+import { CHAIN_DEEP, CHAIN_GLASS, CHAIN_SHADE } from '../tour/chainTipKit'
 import { beginFight, createFight, performAuraAttack } from './engine'
 import { attackData } from './frameData'
 import { toggleEmperorTime } from './kurapikaActions'
@@ -48,9 +49,15 @@ function environment() {
 describe('Kurapika shares the visitor chain models', () => {
   it('uses hollow rectangular links and all five fully modelled ends in their original palette', () => {
     const model = createKurapikaChainModel(THREE)
-    const geometry = model.links[0].geometry as THREE.ExtrudeGeometry
-    expect(geometry.type).toBe('ExtrudeGeometry')
-    expect((geometry.parameters.shapes as THREE.Shape).holes).toHaveLength(1)
+    const geometry = model.links[0].geometry as THREE.TubeGeometry
+    expect(geometry.type).toBe('TubeGeometry')
+    const { path, radius, closed } = geometry.parameters
+    expect(closed).toBe(true)
+    const points = path.getPoints(60)
+    expect(points[0]!.distanceTo(points.at(-1)!)).toBeCloseTo(0)
+    expect(Math.min(...points.map((p) => p.length()))).toBeGreaterThan(radius)
+    const size = new THREE.Box3().setFromPoints(points).getSize(new THREE.Vector3())
+    expect(size.y).toBeGreaterThan(size.x)
     expect(model.links.every((strand) => strand.geometry === geometry)).toBe(true)
     expect(model.tips.map((tip) => tip.name)).toEqual(
       CHAIN_TIP_NAMES.map((name) => `kurapika-chain-tip:${name}`),
@@ -63,9 +70,8 @@ describe('Kurapika shares the visitor chain models', () => {
       colours.add(material.color.getHex())
       glass ||= material.opacity === 0.4
     })
-    expect(colours.has(0x1d2148)).toBe(true) // Pendulum ball, never a generic yellow cone.
-    expect(colours.has(0x4f86c6)).toBe(true)
-    expect(colours.has(0xeaf2fa)).toBe(true)
+    for (const colour of [CHAIN_SHADE, CHAIN_DEEP, CHAIN_GLASS])
+      expect(colours.has(colour)).toBe(true)
     expect(glass).toBe(true)
     model.dispose()
   })

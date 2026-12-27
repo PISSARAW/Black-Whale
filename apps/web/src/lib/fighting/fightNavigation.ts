@@ -19,6 +19,8 @@ export function fightScreen(pathname: string): FightScreen {
 /** Keep the match runtime mounted across the preparation pages. */
 export function routeTransitionKey(pathname: string): string {
   const { path, locale } = parsePathname(pathname)
+  // A language switch must preserve the visitor, camera and companions.
+  if (path === '/tour/meteor-city') return path
   if (path === '/fighting') return `${locale}:clash`
   if (FIGHT_SCREENS.some((screen) => path === `/fighting/${screen}`)) return `${locale}:clash`
   return pathname

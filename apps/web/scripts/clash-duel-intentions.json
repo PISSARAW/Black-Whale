@@ -1,0 +1,554 @@
+{
+  "chrollo--kurapika": {
+    "kurapika": "resolve",
+    "chrollo": "cold"
+  },
+  "chrollo--hisoka": {
+    "chrollo": "taunt",
+    "hisoka": "threat"
+  },
+  "kurapika--leorio": {
+    "kurapika": "warm",
+    "leorio": "bright"
+  },
+  "hisoka--kurapika": {
+    "kurapika": "threat",
+    "hisoka": "tease"
+  },
+  "kurapika--melody": {
+    "kurapika": "warm",
+    "melody": "warm"
+  },
+  "basho--kurapika": {
+    "kurapika": "warm",
+    "basho": "tease"
+  },
+  "bill--kurapika": {
+    "kurapika": "guard",
+    "bill": "resolve"
+  },
+  "kurapika--sayird": {
+    "kurapika": "solemn",
+    "sayird": "solemn"
+  },
+  "bill--sayird": {
+    "bill": "solemn",
+    "sayird": "solemn"
+  },
+  "furykov--kurapika": {
+    "kurapika": "cold",
+    "furykov": "cold"
+  },
+  "kurapika--longhi": {
+    "kurapika": "resolve",
+    "longhi": "solemn"
+  },
+  "furykov--longhi": {
+    "longhi": "cold",
+    "furykov": "cold"
+  },
+  "kurapika--mizaistom": {
+    "kurapika": "resolve",
+    "mizaistom": "resolve"
+  },
+  "hanzo--kurapika": {
+    "kurapika": "warm",
+    "hanzo": "tease"
+  },
+  "illumi--kurapika": {
+    "kurapika": "guard",
+    "illumi": "flat"
+  },
+  "kurapika--phinks": {
+    "kurapika": "solemn",
+    "phinks": "solemn"
+  },
+  "feitan--kurapika": {
+    "kurapika": "solemn",
+    "feitan": "threat"
+  },
+  "hisoka--illumi": {
+    "hisoka": "tease",
+    "illumi": "flat"
+  },
+  "hisoka--machi": {
+    "hisoka": "taunt",
+    "machi": "threat"
+  },
+  "biscuit--hisoka": {
+    "hisoka": "tease",
+    "biscuit": "tease"
+  },
+  "hisoka--leorio": {
+    "hisoka": "tease",
+    "leorio": "challenge"
+  },
+  "hanzo--hisoka": {
+    "hisoka": "tease",
+    "hanzo": "resolve"
+  },
+  "hinrigh--hisoka": {
+    "hisoka": "taunt",
+    "hinrigh": "resolve"
+  },
+  "bonolenov--hisoka": {
+    "hisoka": "threat",
+    "bonolenov": "solemn"
+  },
+  "hisoka--tserriednich": {
+    "hisoka": "tease",
+    "tserriednich": "taunt"
+  },
+  "franklin--hisoka": {
+    "hisoka": "tease",
+    "franklin": "cold"
+  },
+  "hisoka--phinks": {
+    "hisoka": "tease",
+    "phinks": "taunt"
+  },
+  "feitan--hisoka": {
+    "hisoka": "tease",
+    "feitan": "threat"
+  },
+  "hisoka--shizuku": {
+    "hisoka": "taunt",
+    "shizuku": "curious"
+  },
+  "chrollo--feitan": {
+    "chrollo": "order",
+    "feitan": "threat"
+  },
+  "chrollo--phinks": {
+    "chrollo": "warm",
+    "phinks": "solemn"
+  },
+  "chrollo--franklin": {
+    "chrollo": "warm",
+    "franklin": "warm"
+  },
+  "chrollo--machi": {
+    "chrollo": "solemn",
+    "machi": "solemn"
+  },
+  "bonolenov--chrollo": {
+    "chrollo": "order",
+    "bonolenov": "solemn"
+  },
+  "chrollo--shizuku": {
+    "chrollo": "order",
+    "shizuku": "curious"
+  },
+  "chrollo--illumi": {
+    "chrollo": "cold",
+    "illumi": "flat"
+  },
+  "chrollo--kalluto": {
+    "chrollo": "warm",
+    "kalluto": "quiet"
+  },
+  "illumi--kalluto": {
+    "illumi": "flat",
+    "kalluto": "quiet"
+  },
+  "feitan--phinks": {
+    "feitan": "taunt",
+    "phinks": "challenge"
+  },
+  "feitan--franklin": {
+    "feitan": "threat",
+    "franklin": "cold"
+  },
+  "feitan--machi": {
+    "feitan": "tease",
+    "machi": "taunt"
+  },
+  "feitan--shizuku": {
+    "feitan": "tease",
+    "shizuku": "curious"
+  },
+  "bonolenov--feitan": {
+    "feitan": "cold",
+    "bonolenov": "solemn"
+  },
+  "feitan--kalluto": {
+    "feitan": "cold",
+    "kalluto": "quiet"
+  },
+  "feitan--illumi": {
+    "feitan": "threat",
+    "illumi": "flat"
+  },
+  "franklin--phinks": {
+    "phinks": "tease",
+    "franklin": "tease"
+  },
+  "machi--phinks": {
+    "phinks": "warm",
+    "machi": "solemn"
+  },
+  "phinks--shizuku": {
+    "phinks": "challenge",
+    "shizuku": "curious"
+  },
+  "bonolenov--phinks": {
+    "phinks": "tease",
+    "bonolenov": "solemn"
+  },
+  "kalluto--phinks": {
+    "phinks": "guard",
+    "kalluto": "quiet"
+  },
+  "illumi--phinks": {
+    "phinks": "threat",
+    "illumi": "flat"
+  },
+  "franklin--machi": {
+    "franklin": "warm",
+    "machi": "warm"
+  },
+  "franklin--shizuku": {
+    "franklin": "resolve",
+    "shizuku": "curious"
+  },
+  "bonolenov--franklin": {
+    "franklin": "guard",
+    "bonolenov": "solemn"
+  },
+  "franklin--kalluto": {
+    "franklin": "guard",
+    "kalluto": "quiet"
+  },
+  "franklin--illumi": {
+    "franklin": "cold",
+    "illumi": "flat"
+  },
+  "kalluto--machi": {
+    "machi": "tease",
+    "kalluto": "quiet"
+  },
+  "illumi--machi": {
+    "machi": "threat",
+    "illumi": "flat"
+  },
+  "bonolenov--machi": {
+    "machi": "resolve",
+    "bonolenov": "solemn"
+  },
+  "machi--shizuku": {
+    "machi": "order",
+    "shizuku": "curious"
+  },
+  "bonolenov--shizuku": {
+    "bonolenov": "solemn",
+    "shizuku": "curious"
+  },
+  "bonolenov--kalluto": {
+    "bonolenov": "solemn",
+    "kalluto": "quiet"
+  },
+  "bonolenov--illumi": {
+    "bonolenov": "solemn",
+    "illumi": "flat"
+  },
+  "kalluto--shizuku": {
+    "shizuku": "curious",
+    "kalluto": "quiet"
+  },
+  "illumi--shizuku": {
+    "shizuku": "curious",
+    "illumi": "flat"
+  },
+  "benjamin--tserriednich": {
+    "benjamin": "threat",
+    "tserriednich": "taunt"
+  },
+  "benjamin--camilla": {
+    "benjamin": "threat",
+    "camilla": "order"
+  },
+  "benjamin--halkenburg": {
+    "benjamin": "resolve",
+    "halkenburg": "resolve"
+  },
+  "camilla--tserriednich": {
+    "camilla": "cold",
+    "tserriednich": "taunt"
+  },
+  "camilla--halkenburg": {
+    "camilla": "taunt",
+    "halkenburg": "solemn"
+  },
+  "halkenburg--tserriednich": {
+    "tserriednich": "taunt",
+    "halkenburg": "resolve"
+  },
+  "theta--tserriednich": {
+    "theta": "order",
+    "tserriednich": "taunt"
+  },
+  "benjamin--furykov": {
+    "benjamin": "order",
+    "furykov": "resolve"
+  },
+  "camilla--furykov": {
+    "camilla": "taunt",
+    "furykov": "resolve"
+  },
+  "camilla--musse": {
+    "camilla": "taunt",
+    "musse": "cold"
+  },
+  "benjamin--musse": {
+    "benjamin": "order",
+    "musse": "resolve"
+  },
+  "benjamin--rihan": {
+    "benjamin": "order",
+    "rihan": "cold"
+  },
+  "furykov--tserriednich": {
+    "tserriednich": "threat",
+    "furykov": "resolve"
+  },
+  "benjamin--mizaistom": {
+    "benjamin": "order",
+    "mizaistom": "resolve"
+  },
+  "biscuit--hanzo": {
+    "hanzo": "curious",
+    "biscuit": "tease"
+  },
+  "hanzo--leorio": {
+    "leorio": "guard",
+    "hanzo": "warm"
+  },
+  "illumi--leorio": {
+    "leorio": "guard",
+    "illumi": "flat"
+  },
+  "leorio--melody": {
+    "leorio": "curious",
+    "melody": "warm"
+  },
+  "basho--melody": {
+    "melody": "warm",
+    "basho": "tease"
+  },
+  "chrollo--melody": {
+    "melody": "solemn",
+    "chrollo": "cold"
+  },
+  "melody--mizaistom": {
+    "melody": "guard",
+    "mizaistom": "solemn"
+  },
+  "leorio--mizaistom": {
+    "mizaistom": "tease",
+    "leorio": "bright"
+  },
+  "gel--leorio": {
+    "gel": "guard",
+    "leorio": "warm"
+  },
+  "gel--mizaistom": {
+    "mizaistom": "curious",
+    "gel": "solemn"
+  },
+  "cluck--mizaistom": {
+    "mizaistom": "resolve",
+    "cluck": "tease"
+  },
+  "mizaistom--saiyu": {
+    "mizaistom": "curious",
+    "saiyu": "tease"
+  },
+  "beyond--mizaistom": {
+    "mizaistom": "order",
+    "beyond": "challenge"
+  },
+  "beyond--gel": {
+    "gel": "order",
+    "beyond": "bright"
+  },
+  "beyond--saiyu": {
+    "saiyu": "tease",
+    "beyond": "warm"
+  },
+  "cluck--gel": {
+    "cluck": "tease",
+    "gel": "tease"
+  },
+  "cluck--saiyu": {
+    "cluck": "tease",
+    "saiyu": "tease"
+  },
+  "gel--saiyu": {
+    "gel": "order",
+    "saiyu": "tease"
+  },
+  "hinrigh--lynch": {
+    "hinrigh": "guard",
+    "lynch": "taunt"
+  },
+  "hinrigh--zakuro": {
+    "hinrigh": "guard",
+    "zakuro": "alert"
+  },
+  "lynch--zakuro": {
+    "lynch": "challenge",
+    "zakuro": "alert"
+  },
+  "bonolenov--lynch": {
+    "bonolenov": "cold",
+    "lynch": "challenge"
+  },
+  "bonolenov--zakuro": {
+    "bonolenov": "solemn",
+    "zakuro": "alert"
+  },
+  "chrollo--hinrigh": {
+    "chrollo": "cold",
+    "hinrigh": "resolve"
+  },
+  "hinrigh--padaille": {
+    "hinrigh": "tease",
+    "padaille": "threat"
+  },
+  "hinrigh--phinks": {
+    "hinrigh": "tease",
+    "phinks": "challenge"
+  },
+  "feitan--hinrigh": {
+    "hinrigh": "cold",
+    "feitan": "threat"
+  },
+  "hinrigh--terebellum": {
+    "hinrigh": "resolve",
+    "terebellum": "threat"
+  },
+  "hinrigh--yokotani": {
+    "hinrigh": "taunt",
+    "yokotani": "taunt"
+  },
+  "luini--phinks": {
+    "luini": "tease",
+    "phinks": "challenge"
+  },
+  "feitan--luini": {
+    "luini": "taunt",
+    "feitan": "threat"
+  },
+  "luini--padaille": {
+    "luini": "tease",
+    "padaille": "challenge"
+  },
+  "luini--terebellum": {
+    "luini": "tease",
+    "terebellum": "cold"
+  },
+  "luini--voconte": {
+    "luini": "tease",
+    "voconte": "taunt"
+  },
+  "luini--yokotani": {
+    "luini": "tease",
+    "yokotani": "taunt"
+  },
+  "padaille--terebellum": {
+    "padaille": "challenge",
+    "terebellum": "threat"
+  },
+  "padaille--voconte": {
+    "padaille": "order",
+    "voconte": "taunt"
+  },
+  "padaille--yokotani": {
+    "padaille": "tease",
+    "yokotani": "taunt"
+  },
+  "terebellum--voconte": {
+    "terebellum": "order",
+    "voconte": "taunt"
+  },
+  "terebellum--yokotani": {
+    "terebellum": "guard",
+    "yokotani": "taunt"
+  },
+  "voconte--yokotani": {
+    "voconte": "cold",
+    "yokotani": "cold"
+  },
+  "illumi--mizaistom": {
+    "mizaistom": "guard",
+    "illumi": "flat"
+  },
+  "kalluto--mizaistom": {
+    "mizaistom": "guard",
+    "kalluto": "quiet"
+  },
+  "basho--halkenburg": {
+    "basho": "tease",
+    "halkenburg": "solemn"
+  },
+  "biscuit--kurapika": {
+    "kurapika": "warm",
+    "biscuit": "tease"
+  },
+  "halkenburg--leorio": {
+    "leorio": "guard",
+    "halkenburg": "warm"
+  },
+  "kurapika--saiyu": {
+    "kurapika": "resolve",
+    "saiyu": "tease"
+  },
+  "leorio--saiyu": {
+    "leorio": "tease",
+    "saiyu": "tease"
+  },
+  "gel--kurapika": {
+    "kurapika": "resolve",
+    "gel": "tease"
+  },
+  "cluck--kurapika": {
+    "kurapika": "tease",
+    "cluck": "tease"
+  },
+  "cluck--leorio": {
+    "leorio": "alert",
+    "cluck": "tease"
+  },
+  "hanzo--illumi": {
+    "illumi": "flat",
+    "hanzo": "tease"
+  },
+  "furykov--rihan": {
+    "furykov": "order",
+    "rihan": "cold"
+  },
+  "longhi--rihan": {
+    "longhi": "resolve",
+    "rihan": "cold"
+  },
+  "leorio--phinks": {
+    "leorio": "solemn",
+    "phinks": "resolve"
+  },
+  "benjamin--kurapika": {
+    "kurapika": "guard",
+    "benjamin": "order"
+  },
+  "camilla--kurapika": {
+    "kurapika": "guard",
+    "camilla": "taunt"
+  },
+  "halkenburg--kurapika": {
+    "kurapika": "guard",
+    "halkenburg": "solemn"
+  },
+  "kurapika--tserriednich": {
+    "kurapika": "threat",
+    "tserriednich": "taunt"
+  }
+}

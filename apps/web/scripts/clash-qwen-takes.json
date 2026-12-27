@@ -1,0 +1,304 @@
+{
+  "en": {
+    "benjamin": {
+      "call-luzurus": "call",
+      "call-tubeppa": "call",
+      "effort-1": "effort"
+    },
+    "beyond": {
+      "beyond--saiyu": "grounded",
+      "call-salesale": "call",
+      "call-tubeppa": "call",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "effort-2": "effort"
+    },
+    "bill": {
+      "bill--sayird": "lighter",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "pain-1": "pain"
+    },
+    "biscuit": {
+      "biscuit--kurapika": "chest",
+      "call-tubeppa": "call",
+      "selection": "steady"
+    },
+    "camilla": {
+      "camilla--musse": "steady",
+      "camilla--tserriednich": "steady",
+      "effort-0": "effort"
+    },
+    "cluck": {
+      "call-luzurus": "call",
+      "call-salesale": "call",
+      "cluck--gel": "plain",
+      "effort-1": "effort",
+      "selection": "grounded"
+    },
+    "feitan": {
+      "call-marayam": "call",
+      "call-tubeppa": "call",
+      "chrollo--feitan": "lighter",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "feitan--franklin": "lighter",
+      "feitan--kurapika": "lighter",
+      "feitan--machi": "lighter",
+      "pain-1": "pain",
+      "pain-2": "pain"
+    },
+    "furykov": {
+      "furykov--rihan": "grounded",
+      "pain-0": "pain"
+    },
+    "halkenburg": {
+      "call-zhanglei": "call",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "pain-0": "pain",
+      "pain-1": "pain"
+    },
+    "hanzo": {
+      "biscuit--hanzo": "grounded",
+      "call-luzurus": "call",
+      "call-morena": "call",
+      "call-salesale": "call",
+      "call-tubeppa": "call",
+      "call-zhanglei": "call",
+      "hanzo--illumi": "grounded",
+      "pain-0": "pain"
+    },
+    "hisoka": {
+      "call-luzurus": "call",
+      "effort-1": "effort",
+      "hisoka--shizuku": "grounded",
+      "pain-1": "pain"
+    },
+    "illumi": {
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "illumi--machi": "lighter"
+    },
+    "leorio": {
+      "call-salesale": "call",
+      "call-tubeppa": "call",
+      "cluck--leorio": "close",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "kurapika--leorio": "grounded",
+      "leorio--mizaistom": "grounded",
+      "selection": "grounded"
+    },
+    "longhi": {
+      "effort-2": "effort"
+    },
+    "lynch": {
+      "bonolenov--lynch": "steady",
+      "effort-0": "effort",
+      "pain-1": "pain"
+    },
+    "padaille": {
+      "call-tubeppa": "chest",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "hinrigh--padaille": "grounded",
+      "padaille--terebellum": "grounded",
+      "padaille--voconte": "grounded",
+      "padaille--yokotani": "grounded",
+      "pain-1": "pain",
+      "pain-2": "pain"
+    },
+    "phinks": {
+      "chrollo--phinks": "grounded",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "feitan--phinks": "grounded",
+      "franklin--phinks": "grounded",
+      "hisoka--phinks": "grounded",
+      "kalluto--phinks": "chest",
+      "pain-1": "pain",
+      "selection": "grounded"
+    },
+    "shizuku": {
+      "call-tubeppa": "call"
+    },
+    "theta": {
+      "call-luzurus": "call",
+      "call-tubeppa": "call",
+      "effort-1": "effort",
+      "pain-0": "pain"
+    },
+    "yokotani": {
+      "effort-0": "effort",
+      "pain-0": "pain"
+    },
+    "zakuro": {
+      "call-salesale": "call",
+      "effort-0": "effort",
+      "pain-2": "pain",
+      "selection": "grounded"
+    }
+  },
+  "fr": {
+    "benjamin": {
+      "call-marayam": "chest",
+      "call-morena": "chest",
+      "call-salesale": "call",
+      "effort-1": "effort",
+      "pain-1": "pain"
+    },
+    "beyond": {
+      "call-salesale": "call",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "pain-0": "pain",
+      "pain-2": "pain",
+      "selection": "close"
+    },
+    "bill": {
+      "bill--kurapika": "lighter",
+      "pain-0": "pain"
+    },
+    "biscuit": {
+      "biscuit--hisoka": "steady",
+      "biscuit--kurapika": "grounded",
+      "call-luzurus": "command",
+      "call-zhanglei": "call",
+      "selection": "grounded"
+    },
+    "camilla": {
+      "effort-0": "effort",
+      "pain-0": "pain",
+      "pain-1": "pain"
+    },
+    "cluck": {
+      "call-tubeppa": "call",
+      "call-zhanglei": "call",
+      "cluck--gel": "grounded",
+      "cluck--leorio": "grounded",
+      "cluck--mizaistom": "steady",
+      "pain-1": "pain"
+    },
+    "feitan": {
+      "call-tubeppa": "call",
+      "effort-0": "effort",
+      "effort-2": "effort",
+      "feitan--hisoka": "plain",
+      "feitan--phinks": "lighter",
+      "selection": "plain"
+    },
+    "furykov": {
+      "call-luzurus": "call",
+      "effort-2": "effort",
+      "pain-0": "pain"
+    },
+    "halkenburg": {
+      "call-luzurus": "call",
+      "call-marayam": "call",
+      "call-salesale": "call",
+      "call-tubeppa": "call",
+      "call-zhanglei": "command",
+      "effort-0": "effort",
+      "effort-2": "effort",
+      "halkenburg--leorio": "grounded",
+      "selection": "steady"
+    },
+    "hanzo": {
+      "call-luzurus": "call",
+      "call-morena": "call",
+      "effort-2": "effort",
+      "hanzo--kurapika": "grounded",
+      "pain-0": "pain",
+      "pain-1": "pain",
+      "selection": "steady"
+    },
+    "hisoka": {
+      "biscuit--hisoka": "chest",
+      "effort-2": "effort",
+      "feitan--hisoka": "lighter",
+      "hanzo--hisoka": "lighter",
+      "hinrigh--hisoka": "steady",
+      "hisoka--illumi": "grounded",
+      "hisoka--kurapika": "chest",
+      "hisoka--leorio": "grounded",
+      "hisoka--machi": "grounded",
+      "hisoka--phinks": "lighter",
+      "pain-1": "pain"
+    },
+    "illumi": {
+      "call-salesale": "call",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "pain-0": "pain",
+      "selection": "lighter"
+    },
+    "leorio": {
+      "call-morena": "call",
+      "effort-0": "effort",
+      "effort-2": "effort",
+      "gel--leorio": "lighter",
+      "illumi--leorio": "grounded",
+      "kurapika--leorio": "grounded",
+      "pain-1": "pain",
+      "pain-2": "pain",
+      "selection": "grounded"
+    },
+    "longhi": {
+      "call-tubeppa": "call"
+    },
+    "lynch": {
+      "bonolenov--lynch": "steady",
+      "call-luzurus": "call"
+    },
+    "padaille": {
+      "call-luzurus": "command",
+      "call-morena": "call",
+      "call-salesale": "call",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "hinrigh--padaille": "close",
+      "padaille--terebellum": "steady",
+      "padaille--voconte": "steady",
+      "padaille--yokotani": "close"
+    },
+    "phinks": {
+      "call-marayam": "call",
+      "call-morena": "call",
+      "call-salesale": "command",
+      "call-tubeppa": "chest",
+      "chrollo--phinks": "plain",
+      "effort-0": "effort",
+      "kalluto--phinks": "chest"
+    },
+    "shizuku": {
+      "pain-0": "pain",
+      "pain-1": "pain"
+    },
+    "theta": {
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "pain-1": "pain",
+      "pain-2": "pain"
+    },
+    "yokotani": {
+      "call-salesale": "call",
+      "call-zhanglei": "call",
+      "effort-0": "effort",
+      "effort-1": "effort",
+      "hinrigh--yokotani": "grounded",
+      "pain-1": "pain"
+    },
+    "zakuro": {
+      "call-salesale": "call",
+      "effort-1": "effort",
+      "effort-2": "effort",
+      "hinrigh--zakuro": "grounded",
+      "pain-0": "pain",
+      "pain-1": "pain"
+    }
+  }
+}

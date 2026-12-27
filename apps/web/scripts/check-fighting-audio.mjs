@@ -64,6 +64,9 @@ try {
     window.voiceStarts = []
     window.voiceBanks = 0
     window.rosterVoiceBanks = new Set()
+    const speechBytes = new WeakSet()
+    const descriptionBytes = new WeakSet()
+    const descriptionBuffers = new WeakSet()
     const rosterBytes = new WeakMap()
     const rosterBuffers = new WeakMap()
     const arrayBuffer = Response.prototype.arrayBuffer
@@ -71,13 +74,15 @@ try {
       const bytes = await arrayBuffer.call(this)
       const voice = this.url.match(/\/clash-voices\/roster\/([\w-]+)\.mp3$/)
       if (voice) rosterBytes.set(bytes, voice[1])
+      if (/\/clash-voices\/(fr|en)\.mp3$/.test(this.url)) speechBytes.add(bytes)
+      if (/\/clash-voices\/description-(fr|en)\.mp3$/.test(this.url)) descriptionBytes.add(bytes)
       return bytes
     }
     window.descriptionBanks = 0
     window.descriptionStops = 0
     window.descriptionStarts = []
     window.musicLoops = 0
-    const isDescription = (buffer) => buffer?.numberOfChannels === 1 && buffer.duration > 100
+    const isDescription = (buffer) => descriptionBuffers.has(buffer)
     const decode = AudioContext.prototype.decodeAudioData
     AudioContext.prototype.decodeAudioData = function (...args) {
       const pending = decode.apply(this, args)
@@ -88,9 +93,11 @@ try {
             rosterBuffers.set(buffer, rosterBank)
             window.rosterVoiceBanks.add(rosterBank)
           }
-          if (buffer.duration > 16 && buffer.duration < 35 && buffer.numberOfChannels === 1)
-            window.voiceBanks++
-          if (isDescription(buffer)) window.descriptionBanks++
+          if (speechBytes.has(args[0])) window.voiceBanks++
+          if (descriptionBytes.has(args[0])) {
+            descriptionBuffers.add(buffer)
+            window.descriptionBanks++
+          }
         },
         () => {},
       )

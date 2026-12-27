@@ -64,6 +64,21 @@ describe('editorial sources and their bilingual projections', () => {
     )
   })
 
+  it('hides superseded database scenes and keeps a recognised title without a source ID', async () => {
+    const source = events.find(({ id }) => id === CORRECTION)!
+    findChapters.mockResolvedValue([
+      {
+        number: 374,
+        events: [
+          { ...source, sourceId: null },
+          { id: 'legacy', title: 'Début du chapitre 374', sourceId: null },
+        ],
+      },
+    ])
+    const timeline = await loadTimeline(request('en', '/timeline'))
+    expect(timeline).toMatchObject({ chapters: [{ events: [{ publicId: CORRECTION }] }] })
+  })
+
   it.each(['en', 'fr'] as const)(
     'shows the same correction in %s after warming both loaders',
     async (locale) => {

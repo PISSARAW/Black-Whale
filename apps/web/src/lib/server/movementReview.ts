@@ -71,10 +71,21 @@ check(
   'morena-prudo borksen',
   'Le face-à-face lie les deux joueuses pendant le jeu. Le dernier contact signalé par Otocin et la proclamation bornent la partie, sans localiser la table au niveau 2.',
 )
+const gameParticipants = 'morena-prudo borksen gelato orarge voconte yokotani'
 check(
-  '408.0 409.0 410.0',
-  'morena-prudo borksen gelato orarge voconte yokotani',
-  'Yokotani apparaît également face à Nobunaga en 399.0. Aucun trajet continu ne relie ces deux rencontres. Le repaire peut avoir plusieurs accès. La salle de jeu n’est pas localisée par la balise.',
+  '408.0',
+  gameParticipants,
+  'Les positions autour de la table situent les témoins entre eux. La balise de Hinrigh ne localise pas la salle de jeu.',
+)
+check(
+  '409.0',
+  gameParticipants,
+  'Borksen entend et ressent la fermeture de la porte centrale. Morena confirme que la salle est entre les niveaux 2 et 3. La proximité du centre reste une hypothèse.',
+)
+check(
+  '410.0',
+  gameParticipants,
+  'À la réponse, les témoins se sont écartés. Ils entendent Morena puis se retournent vers Borksen. Leur retour autour de la table intervient après le choix.',
 )
 check(
   '413.1 413.2 414.3 415.0 415.1',

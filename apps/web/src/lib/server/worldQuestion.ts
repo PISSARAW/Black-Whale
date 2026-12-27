@@ -10,13 +10,13 @@ export interface WorldQuestion {
 // The chapter grammar accepts bare ranges. Protect both "room 302 to room 1014"
 // and "rooms 302 and 1014" before it can interpret them as chapter numbers.
 const roomPattern =
-  /\b(?:chambres?|pieces?|salles?|rooms?|cabins?|suites?) *(?:n(?:o|umero)? |number )?\d{1,5}\b(?: (?:et|and|to|a|au|vers) \d{1,5}\b)?/g
+  /\b(?:chambres?|pieces?|salles?|rooms?|cabins?|suites?) *(?:n(?:o|umero)? |number )?\d{1,5}\b(?: (?:et|and|to|through|a|au|vers) \d{1,5}\b)?/g
 
 export function protectRooms(text: string) {
   const rooms: string[] = []
   // A misspelt room label before a numeric range must not become a chapter cap.
   const ranges = text.replace(
-    /\b([a-z]+)(?= \d+ (?:a|to|and|et) \d+\b)/g,
+    /\b([a-z]+)(?= \d+ (?:a|au|to|through|and|et) \d+\b)/g,
     (word) =>
       ['salles', 'rooms', 'chambres'].find((label) => spellingDistance(word, label, 2) <= 2) ??
       word,

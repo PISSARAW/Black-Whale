@@ -1,0 +1,476 @@
+{
+  "395.0": {
+    "lo": 33688,
+    "hi": 36468,
+    "minElapsed": 15372,
+    "maxElapsed": 19512
+  },
+  "398.0": {
+    "lo": 33996,
+    "hi": 36608,
+    "minElapsed": 15232,
+    "maxElapsed": 19204
+  },
+  "398.1": {
+    "lo": 34358,
+    "hi": 36842,
+    "minElapsed": 14998,
+    "maxElapsed": 18842
+  },
+  "398.2": {
+    "lo": 34532,
+    "hi": 37075,
+    "minElapsed": 14765,
+    "maxElapsed": 18668
+  },
+  "398.3": {
+    "lo": 34662,
+    "hi": 37258,
+    "minElapsed": 14582,
+    "maxElapsed": 18538
+  },
+  "399.0": {
+    "lo": 34718,
+    "hi": 37345,
+    "minElapsed": 14495,
+    "maxElapsed": 18482
+  },
+  "399.1": {
+    "lo": 35108,
+    "hi": 37755,
+    "minElapsed": 14085,
+    "maxElapsed": 18092
+  },
+  "400.0": {
+    "lo": 35168,
+    "hi": 37815,
+    "minElapsed": 14025,
+    "maxElapsed": 18032
+  },
+  "404.2": {
+    "lo": 11700,
+    "hi": 15600,
+    "minElapsed": 36240,
+    "maxElapsed": 41500
+  },
+  "404.3": {
+    "lo": 28800,
+    "hi": 28859,
+    "minElapsed": 22981,
+    "maxElapsed": 24400
+  },
+  "405.0": {
+    "lo": 33580,
+    "hi": 36436,
+    "minElapsed": 15404,
+    "maxElapsed": 19620
+  },
+  "405.1": {
+    "lo": 33586,
+    "hi": 36468,
+    "minElapsed": 15372,
+    "maxElapsed": 19614
+  },
+  "405.3": {
+    "lo": 35480,
+    "hi": 38429,
+    "minElapsed": 13411,
+    "maxElapsed": 17720
+  },
+  "405.4": {
+    "lo": 35310,
+    "hi": 38353,
+    "minElapsed": 13487,
+    "maxElapsed": 17890
+  },
+  "406.0": {
+    "lo": 35760,
+    "hi": 39059,
+    "minElapsed": 12781,
+    "maxElapsed": 17440
+  },
+  "406.1": {
+    "lo": 42300,
+    "hi": 42952,
+    "minElapsed": 8888,
+    "maxElapsed": 10900
+  },
+  "406.2": {
+    "lo": 43200,
+    "hi": 46799,
+    "minElapsed": 5041,
+    "maxElapsed": 10000
+  },
+  "406.3": {
+    "lo": 43200,
+    "hi": 46799,
+    "minElapsed": 5041,
+    "maxElapsed": 10000
+  },
+  "407.0": {
+    "lo": 46800,
+    "hi": 46800,
+    "minElapsed": 5040,
+    "maxElapsed": 6400
+  },
+  "407.1": {
+    "lo": 48939,
+    "hi": 50127,
+    "minElapsed": 1713,
+    "maxElapsed": 4261
+  },
+  "408.0": {
+    "lo": 50011,
+    "hi": 50641,
+    "minElapsed": 1199,
+    "maxElapsed": 3189
+  },
+  "409.0": {
+    "lo": 51570,
+    "hi": 51827,
+    "minElapsed": 13,
+    "maxElapsed": 1630
+  },
+  "409.1": {
+    "lo": 51440,
+    "hi": 51571,
+    "minElapsed": 269,
+    "maxElapsed": 1760
+  },
+  "410.0": {
+    "lo": 51699,
+    "hi": 52082,
+    "minElapsed": -242,
+    "maxElapsed": 1501
+  },
+  "410.1": {
+    "lo": 51608,
+    "hi": 52454,
+    "minElapsed": -614,
+    "maxElapsed": 1362
+  },
+  "410.2": {
+    "lo": 53700,
+    "hi": 53700,
+    "minElapsed": -1860,
+    "maxElapsed": -500
+  },
+  "411.0": {
+    "lo": 28800,
+    "hi": 28800,
+    "minElapsed": 23040,
+    "maxElapsed": 24400
+  },
+  "411.1": {
+    "lo": 28800,
+    "hi": 28800,
+    "minElapsed": 23040,
+    "maxElapsed": 24400
+  },
+  "411.2": {
+    "lo": 28800,
+    "hi": 28800,
+    "minElapsed": 23040,
+    "maxElapsed": 24400
+  },
+  "411.3": {
+    "lo": 30600,
+    "hi": 32276,
+    "minElapsed": 19564,
+    "maxElapsed": 22600
+  },
+  "411.4": {
+    "lo": 32400,
+    "hi": 32400,
+    "minElapsed": 19440,
+    "maxElapsed": 20800
+  },
+  "411.5": {
+    "lo": 32448,
+    "hi": 33133,
+    "minElapsed": 18707,
+    "maxElapsed": 20752
+  },
+  "412.0": {
+    "lo": 33339,
+    "hi": 33375,
+    "minElapsed": 18465,
+    "maxElapsed": 19861
+  },
+  "412.2": {
+    "lo": 36000,
+    "hi": 36249,
+    "minElapsed": 15591,
+    "maxElapsed": 17200
+  },
+  "413.0": {
+    "lo": 49500,
+    "hi": 49500,
+    "minElapsed": 2340,
+    "maxElapsed": 3700
+  },
+  "413.1": {
+    "lo": 49500,
+    "hi": 49800,
+    "minElapsed": 2040,
+    "maxElapsed": 3700
+  },
+  "413.2": {
+    "lo": 49500,
+    "hi": 49800,
+    "minElapsed": 2040,
+    "maxElapsed": 3700
+  },
+  "413.3": {
+    "lo": 49564,
+    "hi": 49986,
+    "minElapsed": 1854,
+    "maxElapsed": 3636
+  },
+  "413.4": {
+    "lo": 50400,
+    "hi": 50400,
+    "minElapsed": 1440,
+    "maxElapsed": 2800
+  },
+  "413.5": {
+    "lo": 51300,
+    "hi": 51300,
+    "minElapsed": 540,
+    "maxElapsed": 1900
+  },
+  "414.0": {
+    "lo": 51000,
+    "hi": 51000,
+    "minElapsed": 840,
+    "maxElapsed": 2200
+  },
+  "414.1": {
+    "lo": 51011,
+    "hi": 51047,
+    "minElapsed": 793,
+    "maxElapsed": 2189
+  },
+  "414.2": {
+    "lo": 51000,
+    "hi": 51000,
+    "minElapsed": 840,
+    "maxElapsed": 2200
+  },
+  "414.3": {
+    "lo": 49742,
+    "hi": 49772,
+    "minElapsed": 2068,
+    "maxElapsed": 3458
+  },
+  "415.0": {
+    "lo": 49800,
+    "hi": 49800,
+    "minElapsed": 2040,
+    "maxElapsed": 3400
+  },
+  "415.1": {
+    "lo": 49895,
+    "hi": 50243,
+    "minElapsed": 1597,
+    "maxElapsed": 3305
+  },
+  "415.2": {
+    "lo": 51300,
+    "hi": 51300,
+    "minElapsed": 540,
+    "maxElapsed": 1900
+  },
+  "415.3": {
+    "lo": 51300,
+    "hi": 51359,
+    "minElapsed": 481,
+    "maxElapsed": 1900
+  },
+  "415.4": {
+    "lo": 51300,
+    "hi": 51300,
+    "minElapsed": 540,
+    "maxElapsed": 1900
+  },
+  "415.5": {
+    "lo": 51320,
+    "hi": 51346,
+    "minElapsed": 494,
+    "maxElapsed": 1880
+  },
+  "415.6": {
+    "lo": 51330,
+    "hi": 51816,
+    "minElapsed": 259,
+    "maxElapsed": 1870
+  },
+  "415.7": {
+    "lo": 51311,
+    "hi": 51659,
+    "minElapsed": 181,
+    "maxElapsed": 1889
+  },
+  "415.8": {
+    "lo": 51330,
+    "hi": 51959,
+    "minElapsed": -119,
+    "maxElapsed": 1870
+  },
+  "415.9": {
+    "lo": 50400,
+    "hi": 50459,
+    "minElapsed": 1381,
+    "maxElapsed": 2800
+  },
+  "415.10": {
+    "lo": 52500,
+    "hi": 52500,
+    "minElapsed": -660,
+    "maxElapsed": 700
+  },
+  "416.0": {
+    "lo": 51324,
+    "hi": 51342,
+    "minElapsed": 516,
+    "maxElapsed": 1858
+  },
+  "416.1": {
+    "lo": 51352,
+    "hi": 51414,
+    "minElapsed": 488,
+    "maxElapsed": 1786
+  },
+  "416.2": {
+    "lo": 51328,
+    "hi": 51620,
+    "minElapsed": 450,
+    "maxElapsed": 1668
+  },
+  "416.3": {
+    "lo": 51442,
+    "hi": 51672,
+    "minElapsed": 398,
+    "maxElapsed": 1528
+  },
+  "417.0": {
+    "lo": 51442,
+    "hi": 51677,
+    "minElapsed": 398,
+    "maxElapsed": 1528
+  },
+  "417.1": {
+    "lo": 51667,
+    "hi": 52137,
+    "minElapsed": -62,
+    "maxElapsed": 1303
+  },
+  "417.2": {
+    "lo": 51310,
+    "hi": 51360,
+    "minElapsed": 480,
+    "maxElapsed": 1890
+  },
+  "417.3": {
+    "lo": 51370,
+    "hi": 52043,
+    "minElapsed": 32,
+    "maxElapsed": 1830
+  },
+  "417.4": {
+    "lo": 51820,
+    "hi": 52515,
+    "minElapsed": -675,
+    "maxElapsed": 1150
+  },
+  "417.5": {
+    "lo": 53400,
+    "hi": 53700,
+    "minElapsed": -1860,
+    "maxElapsed": -200
+  },
+  "418.0": {
+    "lo": 50400,
+    "hi": 51281,
+    "minElapsed": 559,
+    "maxElapsed": 2800
+  },
+  "418.1": {
+    "lo": 51442,
+    "hi": 51672,
+    "minElapsed": 398,
+    "maxElapsed": 1528
+  },
+  "418.2": {
+    "lo": 51512,
+    "hi": 51972,
+    "minElapsed": 328,
+    "maxElapsed": 1228
+  },
+  "418.3": {
+    "lo": 51655,
+    "hi": 52307,
+    "minElapsed": 185,
+    "maxElapsed": 893
+  },
+  "419.0": {
+    "lo": 51673,
+    "hi": 52373,
+    "minElapsed": 167,
+    "maxElapsed": 827
+  },
+  "419.1": {
+    "lo": 51683,
+    "hi": 52403,
+    "minElapsed": 157,
+    "maxElapsed": 797
+  },
+  "419.2": {
+    "lo": 51685,
+    "hi": 52418,
+    "minElapsed": 155,
+    "maxElapsed": 782
+  },
+  "419.3": {
+    "lo": 51787,
+    "hi": 52620,
+    "minElapsed": 53,
+    "maxElapsed": 580
+  },
+  "419.4": {
+    "lo": 51807,
+    "hi": 52685,
+    "minElapsed": 20,
+    "maxElapsed": 545
+  },
+  "420.0": {
+    "lo": 51820,
+    "hi": 52715,
+    "minElapsed": 20,
+    "maxElapsed": 485
+  },
+  "420.1": {
+    "lo": 51825,
+    "hi": 52895,
+    "minElapsed": 15,
+    "maxElapsed": 305
+  },
+  "420.2": {
+    "lo": 51825,
+    "hi": 52900,
+    "minElapsed": 15,
+    "maxElapsed": 300
+  },
+  "420.3": {
+    "lo": 51840,
+    "hi": 53200,
+    "minElapsed": 0,
+    "maxElapsed": 0
+  },
+  "gathered": {
+    "lo": 51514,
+    "hi": 51846,
+    "minElapsed": 229,
+    "maxElapsed": 1456
+  }
+}

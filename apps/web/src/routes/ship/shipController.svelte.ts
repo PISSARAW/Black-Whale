@@ -163,13 +163,15 @@ export function createShipController(source: ShipSource) {
   })
 
   // Timeline slider change
-  function selectEventIndex(eventIndex: number) {
+  function selectEventIndex(eventIndex: number, moment?: string) {
     const selectedEvent = data.events[eventIndex]
     if (!selectedEvent) return
 
     const url = new URL(source.url())
     url.searchParams.set('eventId', selectedEvent.id)
     url.searchParams.delete('sequence')
+    if (moment) url.searchParams.set('moment', moment)
+    else url.searchParams.delete('moment')
     return goto(url.toString(), { keepFocus: true, replaceState: true, noScroll: true })
   }
 

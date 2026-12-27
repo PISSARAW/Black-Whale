@@ -1,3 +1,6 @@
+import deckTiming from './deckTiming.json'
+import { applyDeckReviews } from './deckReview'
+import { positionTimes } from '../positionTimes'
 import { concertSteps, sceneRank } from './concertPositions'
 import { applyReviews } from './positionReview'
 import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
@@ -28,12 +31,23 @@ const separate = new Set(
   ),
 )
 const prior: Record<string, string> = {
+  '373.1': '373.0',
+  '373.2': 'phase:373.1-1',
   '374.3': '374.2',
+  '416.1': 'phase:416.0-1',
+  '416.3': 'phase:416.1-1',
   '381.1': '381.0',
   '382.2': '382.1',
-  '382.3': '382.2',
-  '398.3': '398.2',
+  '382.3': 'phase:382.2-0',
+  '391.0': 'phase:390.5-1',
+  '391.1': 'phase:390.5-1',
+  '392.0': 'phase:391.1-0',
+  '392.1': 'phase:392.0-0',
+  '393.1': 'phase:392.0-2',
+  '409.0': 'phase:409.1-0',
+  '398.3': 'phase:398.2-0',
   '399.0': '398.3',
+  '399.1': 'phase:399.0-2',
   '385.3': '387.2',
   '415.1': '415.0',
 }
@@ -41,11 +55,12 @@ function eventKey(s: ClockScene) {
   return separate.has(s.id) ? 'scene:' + s.id : (anchors[s.id] ?? s.event ?? 'scene:' + s.id)
 }
 function windowFor(s: ClockScene, step?: Step): WorldMoment['time'] {
-  if (!s.day) return
-  const start = (s.day - 1) * 24 - 12
-  const lo = step?.clock ?? s.lo
-  const hi = step?.clock ?? s.hi
-  const exact = step?.clock != null || lo === hi
+  // Conditional windows must never seed persistence, interpolation or ordering.
+  const reference = positionTimes(s)?.reference
+  if (!reference) return
+  const start = (reference.day - 1) * 24 - 12
+  const [lo, hi] = step?.clockRange ?? [step?.clock ?? reference.lo, step?.clock ?? reference.hi]
+  const exact = lo === hi
   return {
     basis: exact ? 'stated' : 'bracketed',
     earliest: start + lo / 3600,
@@ -84,6 +99,35 @@ function extend(frame: Frame, s: ClockScene) {
   t.earliest = Math.min(t.earliest, next.earliest)
   t.latest = Math.max(t.latest!, next.latest!)
 }
+const phasePredecessors: Record<string, string[]> = {
+  'phase:416.1-1': ['phase:416.1-0'],
+  'phase:388.0-1': ['phase:388.0-0'],
+  'phase:388.0-2': ['phase:388.0-1'],
+  'phase:388.0-3': ['phase:388.0-2'],
+  'phase:388.0-4': ['phase:388.0-3'],
+  'phase:388.0-5': ['phase:388.0-4'],
+  'phase:388.0-6': ['phase:388.0-5'],
+  'phase:390.4-1': ['phase:390.4-0'],
+  'phase:390.4-2': ['phase:390.4-1'],
+  'phase:390.5-0': ['phase:390.4-2'],
+  'phase:390.5-1': ['phase:390.5-0'],
+  'phase:392.1-0': ['phase:392.0-0'],
+  'phase:392.1-1': ['phase:392.1-0'],
+  'phase:391.0-0': ['phase:391.0-3'],
+  'phase:393.3-1': ['phase:392.0-2'],
+  'phase:391.0-1': ['phase:391.0-0'],
+  'phase:391.0-2': ['phase:391.0-1'],
+  'phase:394.1-0': ['phase:394.1-2'],
+  'phase:394.1-1': ['phase:394.1-0'],
+  'phase:399.1-0': ['phase:399.1-1'],
+  'phase:399.0-1': ['phase:399.0-0'],
+  'phase:399.0-2': ['phase:399.0-1'],
+  'phase:402.0-1': ['phase:402.0-0'],
+  'phase:410.0-1': ['phase:410.0-0'],
+  'phase:413.0-0': ['406.2'],
+  'phase:413.0-1': ['phase:413.0-0'],
+  'phase:417.4-0': ['417.1', '417.3'],
+}
 function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
   for (const [i, step] of (extra[s.id] ?? []).entries()) {
     const eventId = 'phase:' + s.id + '-' + i
@@ -93,10 +137,11 @@ function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
     const phase: Frame = {
       moment: { eventId, chapter: s.chapter, time },
       scenes: [s],
-      steps: [step],
+      steps: [step, ...(step.simultaneous ?? [])],
       rank: frame.rank + (step.before ? -0.1 : 0.1),
-      after: step.before ? [...frame.after] : [s.id],
+      after: step.parallelAfter ? [step.parallelAfter] : step.before ? [...frame.after] : [s.id],
     }
+    phase.after.push(...(phasePredecessors[eventId] ?? []))
     if (step.before) frame.after.push(eventId)
     frames.set(eventId, phase)
   }
@@ -167,16 +212,19 @@ function ordered(frames: Map<string, Frame>) {
 }
 function addScene(index: Index, f: Frame, limit: number) {
   for (const step of f.steps) {
+    if (step.revealedAtChapter && step.revealedAtChapter > limit) continue
     const locationId = visiblePlace(step.place, limit)
     for (const person of step.people) {
       const rows = index.get(person) ?? []
-      const scene = f.scenes.find((s) => s.title === step.detail) ?? f.scenes[0]!
+      const scene =
+        f.scenes.find((s) => (step.sceneId ? s.id === step.sceneId : s.title === step.detail)) ??
+        f.scenes[0]!
       rows.push({
         eventId: f.moment.eventId,
         sourceId: scene.id,
         locationId,
         kind: locationId ? (step.kind ?? 'sighting') : 'break',
-        revealedAtChapter: scene.chapter,
+        revealedAtChapter: step.revealedAtChapter ?? scene.chapter,
       })
       index.set(person, rows)
     }
@@ -209,6 +257,20 @@ export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeli
   const moments = rows.length ? ordered(frames) : base.moments
   const timeline = { ...base, moments, target: frames.get(base.target.eventId)!.moment }
   const index = observations(data, base, frames)
-  applyReviews(frames, index, timeline)
-  return { timeline, frames, index }
+  const byRef = applyReviews(frames, index, timeline)
+  const deckNotes = applyDeckReviews(byRef, index, new Set(data.characters.map((p) => p.id)))
+  const deckEvent = byRef.get('420.3')?.moment.eventId
+  const sceneTimes = new Map(
+    rows.flatMap((scene) => {
+      const times = positionTimes(scene)
+      // Use the full graph only after its last chapter is visible. No change to
+      // reference times, ordering, persistence or the original chronology feed.
+      if (deckEvent && times?.simulation?.day === 12 && Object.hasOwn(deckTiming, scene.id)) {
+        const { lo, hi } = deckTiming[scene.id as keyof typeof deckTiming]
+        times.simulation = { day: 12, lo, hi }
+      }
+      return times ? [[scene.id, times] as const] : []
+    }),
+  )
+  return { timeline, frames, index, sceneTimes, deckNotes, deckEvent }
 }

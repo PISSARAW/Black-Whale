@@ -46,7 +46,12 @@ describe('canon co-presence', () => {
         locationId: 'tier-1-royal-residential-sector-room-1010',
       }),
     )
-    expect(sharedCanonEvents(chapters, 'prince-fugetsu', 'illumi')).toContainEqual(
+    expect(
+      sharedCanonEvents(chapters, 'prince-fugetsu', 'illumi').some(
+        ({ chapter }) => chapter === 380,
+      ),
+    ).toBe(false)
+    expect(sharedCanonEvents(chapters, 'botobai-gigante', 'illumi')).toContainEqual(
       expect.objectContaining({
         chapter: 380,
         locationId: 'tier-3-observation-deck',
@@ -79,6 +84,14 @@ describe('canon co-presence', () => {
     expect(new Set(shot.map(({ storyDate }) => storyDate))).toEqual(
       new Set(['Day 8 · Sunday · during the banquet']),
     )
+  })
+
+  it('does not place the reporter with the owner of the reported bridge', () => {
+    expect(
+      sharedCanonEvents(chapters, 'chiyamasi', 'onior-longbao').some(
+        ({ chapter }) => chapter === 417,
+      ),
+    ).toBe(false)
   })
 
   it('does not turn portraits, orders or adjoining rooms into meetings', () => {
@@ -120,4 +133,64 @@ describe('canon co-presence', () => {
       ),
     ).toBe(false)
   })
+})
+
+it('distinguishes simultaneous posts, escort handoffs and group departures', () => {
+  const together = (a: string, b: string, n: number) =>
+    sharedCanonEvents(chapters, a, b).some((e) => e.chapter === n)
+  expect(together('yushohi', 'chiyamasi', 413)).toBe(true)
+  expect(together('coventoba', 'saquelle', 413)).toBe(false)
+  expect(together('otocin', 'momolly', 407)).toBe(true)
+  expect(together('zakuro-custard', 'lynch-fullbokko', 406)).toBe(true)
+  expect(together('tajao', 'feitan-portor', 406)).toBe(true)
+  expect(together('prince-tyson', 'giuliano', 415)).toBe(true)
+  expect(together('seiko-hui-guo-rou', 'bachaem', 415)).toBe(true)
+  expect(together('seiko-hui-guo-rou', 'prince-fugetsu', 415)).toBe(false)
+  expect(together('butch', 'moswana', 416)).toBe(true)
+  expect(together('danjin', 'theta', 418)).toBe(false)
+  expect(together('prince-benjamin', 'coventoba', 417)).toBe(false)
+})
+
+it('keeps Bharate at the door while Rice reports to Luzurus and Ridge', () => {
+  const atReport = (a: string, b: string) =>
+    sharedCanonEvents(chapters, a, b).filter((e) => e.chapter === 414)
+  expect(atReport('bharate', 'rice')[0]?.location).toContain('Outside')
+  expect(atReport('bharate', 'prince-luzurus')).toEqual([])
+  expect(atReport('ridge', 'rice')).toHaveLength(1)
+})
+
+it('separates the interrogation from the protected suite and the post-mortem double', () => {
+  const office = (id: string) =>
+    sharedCanonEvents(chapters, 'melody', id).some(
+      (e) => e.eventId === 'day10-justice-room1010-conference',
+    )
+  expect(office('kaiser')).toBe(true)
+  for (const id of ['steiner', 'prince-fugetsu', 'prince-kacho']) expect(office(id)).toBe(false)
+  const meetings = sharedCanonEvents(chapters, 'melody', 'prince-fugetsu').filter(
+    (e) => e.chapter === 400,
+  )
+  expect(meetings.map((e) => e.eventId)).toEqual(['day10-fugetsu-room1014-visit'])
+})
+
+it('keeps the soldiers and the office scene out of the 3101 transfer', () => {
+  const atTransfer = (id: string) =>
+    sharedCanonEvents(chapters, 'tassi', id).some(
+      (e) => e.eventId === 'day10-tassi-heilly-transfer',
+    )
+  for (const id of ['morena-prudo', 'gipper', 'momolly', 'otocin', 'voconte'])
+    expect(atTransfer(id)).toBe(false)
+  for (const id of ['bille', 'matvere', 'gelato']) expect(atTransfer(id)).toBe(true)
+  expect(sharedCanonEvents(chapters, 'keni-wang', 'maizan')).toContainEqual(
+    expect.objectContaining({
+      eventId: 'day10-hinrigh-heilly-office-inspection',
+      locationId: 'tier-3-residential-standard',
+    }),
+  )
+})
+
+it('separates Wang’s investigation from Luini’s opening at the Cha-R office', () => {
+  const office = (id: string) =>
+    sharedCanonEvents(chapters, 'luini', id).filter((e) => e.chapter === 392 || e.chapter === 393)
+  expect(office('keni-wang')).toEqual([])
+  expect(office('feitan-portor').map((e) => e.chapter)).toEqual([392, 393])
 })

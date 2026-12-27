@@ -90,7 +90,8 @@ export function readShipUrlState(url: URL, locations: UrlLocation[]): ShipUrlSta
     ...(positionFilter ? { positionFilter } : {}),
     tier,
     location,
-    showEntities: url.searchParams.get('positions') !== '0',
+    showEntities:
+      url.searchParams.get('positions') !== '0' && url.searchParams.get('markers') !== '0',
     entityType: entity && ENTITY_FILTERS.has(entity) ? entity : 'all',
     factions: [...new Set(url.searchParams.getAll('faction').filter((item) => FACTIONS.has(item)))],
     beyondLineage: lineage && LINEAGE_FILTERS.has(lineage) ? lineage : 'all',
@@ -99,9 +100,10 @@ export function readShipUrlState(url: URL, locations: UrlLocation[]): ShipUrlSta
 }
 
 function writePositionFilter(next: URL, state: ShipUrlState) {
-  if (!state.showEntities) next.searchParams.set('positions', '0')
+  if (!state.showEntities && !state.positionFilter) next.searchParams.set('positions', '0')
   else if (state.positionFilter) {
     next.searchParams.set('positions', 'world')
+    if (!state.showEntities) next.searchParams.set('markers', '0')
     if (state.positionFilter !== 'ALL') next.searchParams.set('certainty', state.positionFilter)
   }
 }
@@ -113,6 +115,7 @@ export function writeShipUrlState(url: URL, state: ShipUrlState): URL {
     'location',
     'positions',
     'certainty',
+    'markers',
     'entity',
     'faction',
     'lineage',

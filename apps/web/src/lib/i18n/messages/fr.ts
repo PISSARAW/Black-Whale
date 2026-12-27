@@ -313,6 +313,11 @@ export const fr: Messages = {
         description:
           'Parcourez le vaisseau reconstruit à votre rythme, de salle en salle et de pont en pont.',
       },
+      meteor: {
+        title: 'Meteor City',
+        tag: 'Visite 3D',
+        description: 'Explorez les rues de Meteor City, traversez la forêt et survolez la grande décharge. Douze lieux à visiter librement.',
+      },
       clash: {
         title: 'Black Whale Clash',
         tag: 'Combats en temps réel · 40 personnages',
@@ -2964,6 +2969,8 @@ export const fr: Messages = {
   },
 
   layout: {
+    issueNumber: 'N°',
+    pageLoading: 'Chargement…',
     skipToContent: 'Aller au contenu principal',
     brandHome: 'Explore Black Whale — Accueil',
     brandTagline: 'Archives de la succession',

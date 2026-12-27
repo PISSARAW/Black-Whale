@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Hideout from '$lib/war/Hideout.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { warPages } from '$lib/war/pages'
   import { collectionSchema } from '$lib/seo/schema'
@@ -210,6 +211,11 @@
       </article>
     {:else}<p>{empty}</p>{/each}
   {:else if panel.view === 'cases'}
+    {#if panel.hideout.length}
+      {#key panel.hideout}
+        <Hideout clues={panel.hideout} {fr} />
+      {/key}
+    {/if}
     {#each panel.cases as file (file.key)}
       <article id={file.key}>
         <small

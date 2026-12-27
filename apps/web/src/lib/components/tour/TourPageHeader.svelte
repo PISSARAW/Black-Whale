@@ -10,10 +10,20 @@
     morenaHref: string | null
     modesTitle: string
     modesHref: string
+    primary?: { href: string; label: string }
   }
 
-  let { title, intro, counts, scale, morenaTitle, morenaHref, modesTitle, modesHref }: Props =
-    $props()
+  let {
+    title,
+    intro,
+    counts,
+    scale,
+    morenaTitle,
+    morenaHref,
+    modesTitle,
+    modesHref,
+    primary,
+  }: Props = $props()
 </script>
 
 <header class="archive-page-heading tour-heading">
@@ -22,7 +32,9 @@
     <p class="tour-hint">{$tourWords.hint}</p>
   </div>
   <div class="tour-heading-actions">
-    <a class="clash-link" href={$link('/fighting')}>{$t.tour.modes.clash.play}</a>
+    <a class="clash-link" href={primary?.href ?? $link('/fighting')}
+      >{primary?.label ?? $t.tour.modes.clash.play}</a
+    >
     <details class="about-visit">
       <summary>{$tourWords.about}</summary>
       <div class="about-content">

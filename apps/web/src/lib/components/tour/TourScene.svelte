@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { loadingInterlude } from '$lib/components/interludes/loading'
   import TourSceneFallback from './TourSceneFallback.svelte'
   import TourTouchActions from './TourTouchActions.svelte'
   import { createTourOwlFilm } from './tourOwlFilm'
@@ -5945,7 +5946,7 @@
   ></canvas>
 
   {#if !ready && !unavailable}
-    <div class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60">
+    <div class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60" use:loadingInterlude>
       {loadingLabel}
     </div>
   {/if}

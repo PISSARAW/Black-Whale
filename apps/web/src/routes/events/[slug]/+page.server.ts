@@ -10,6 +10,14 @@ import { resolveTierSlug } from '$lib/components/map/projection/tierAnchors'
 import { prisma } from '$lib/server/db'
 import type { PageServerLoad } from './$types'
 
+const legacyEventIds = new Map([
+  ['ch-406-halkenburg-s-body-dies', 'ch-404-halkenburg-s-body-dies'],
+  [
+    'ch-405-chrollo-searches-the-funeral-procession',
+    'ch-406-chrollo-searches-the-funeral-procession',
+  ],
+])
+
 interface SourceRef {
   chapterId: string
   note?: string
@@ -100,9 +108,9 @@ export const load: PageServerLoad = localizedLoad(
       readDataFile<NamedRecord[]>('characters/characters.json'),
     ])
     const spoilerLimit = readSpoilerLimit(cookies)
+    const id = legacyEventIds.get(params.slug) ?? params.slug
     const event = events.find(
-      (candidate) =>
-        candidate.id === params.slug && candidate.chapter <= (spoilerLimit ?? Infinity),
+      (candidate) => candidate.id === id && candidate.chapter <= (spoilerLimit ?? Infinity),
     )
     if (!event || !readableEvent(event.id, spoilerLimit)) throw error(404, 'Event not found')
 

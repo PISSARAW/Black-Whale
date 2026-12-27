@@ -31,8 +31,8 @@
   viewBox="0 0 1000 700"
   role="img"
   aria-label={french
-    ? 'Plan du Ministère de la Justice : hall, bureau 1010, parloir et protection VIP'
-    : 'Ministry of Justice plan: lobby, office 1010, visitation and VIP protection'}
+    ? 'Plan du Ministère de la Justice : hall, bureau judiciaire, parloir et protection VIP'
+    : 'Ministry of Justice plan: lobby, judicial office, visitation and VIP protection'}
   class="w-full h-full text-[#FFFFF0] bg-[#050505] rounded-lg border border-[#333]"
 >
   <defs>
@@ -126,8 +126,8 @@
   </text>
   <text x="500" y="54" class="sub">
     {french
-      ? 'Chap. 400 : Bureau 1010, parloir vitré et suite VIP · Agencement schématique officiel'
-      : 'Ch. 400: signed room 1010 + VIP suite details · five-story layout remains schematic'}
+      ? 'Chap. 400 : Bureau judiciaire, parloir vitré et suite VIP · Agencement schématique'
+      : 'Ch. 400: judicial office + VIP suite details · five-story layout remains schematic'}
   </text>
 
   <!-- Render all rooms based on canonical hull & spaces -->
@@ -202,7 +202,7 @@
     {french ? 'Comptoir d’enregistrement & filtrage' : 'Registration counter & security arch'}
   </text>
 
-  <!-- 2. BUREAU JUDICIAIRE / SALLE D'INTERROGATOIRE 1010 -->
+  <!-- 2. BUREAU JUDICIAIRE / SALLE D'INTERROGATOIRE -->
   <!-- Full-height legal bookcases on rear and side walls -->
   {#if rearBookcase}
     <polygon points={rearBookcase.polygon} class="bookcase" />
@@ -271,31 +271,12 @@
     <circle cx={visitorChair2.point.x} cy={visitorChair2.point.y} r="8" class="leather-seat" />
   {/if}
 
-  <!-- Door 1010 plaque on corridor -->
-  <rect
-    x={justicePoint([-0.5, -3]).x - 15}
-    y={justicePoint([-0.5, -3]).y - 4}
-    width="30"
-    height="8"
-    fill="#111"
-    stroke="#ffd700"
-    stroke-width="1.5"
-  />
-  <text
-    x={justicePoint([-0.5, -3]).x}
-    y={justicePoint([-0.5, -3]).y + 2}
-    text-anchor="middle"
-    fill="#ffd700"
-    font-size="7"
-    font-weight="bold">1010</text
-  >
 
-  <!-- Room 1010 labels (exact strings retained for tests) -->
   <text x={justicePoint([-0.5, -9.2]).x} y={justicePoint([-0.5, -9.2]).y} class="label">
     {french ? 'Bureau du vice-ministre' : "Deputy Minister's Office"}
   </text>
   <text x={justicePoint([-0.5, -8.3]).x} y={justicePoint([-0.5, -8.3]).y} class="sub">
-    Room 1010 · judicial interrogation office
+    {french ? 'Salle d’interrogatoire' : 'Judicial interrogation office'}
   </text>
   <text x={justicePoint([-0.5, -4.5]).x} y={justicePoint([-0.5, -4.5]).y} class="dim">
     {french

@@ -51,6 +51,17 @@ function buildSharedEvent(scene: CanonScene, index: number): SharedCanonEvent {
   }
 }
 
+function physicalParticipants(scene: CanonScene) {
+  const present = new Set(scene.charactersInvolved ?? [])
+  // After the escape, Kacho's double acts independently of her body.
+  if (
+    scene.eventId &&
+    ['day10-justice-room1010-conference', 'day10-fugetsu-witness-suite'].includes(scene.eventId)
+  )
+    present.delete('prince-kacho')
+  return present
+}
+
 export function sharedCanonEvents(
   chapters: readonly ChapterWithScenes[],
   firstCharacterId: string,
@@ -59,8 +70,41 @@ export function sharedCanonEvents(
   if (firstCharacterId === secondCharacterId) return []
 
   const extractEvent = (scene: CanonScene, index: number): SharedCanonEvent[] => {
-    const present = new Set(scene.charactersInvolved ?? [])
+    const present = physicalParticipants(scene)
     if (!present.has(firstCharacterId) || !present.has(secondCharacterId)) return []
+    // Bharate alerts Rice outside. Only Rice goes in to report to the prince.
+    if (
+      scene.event === 'Rice warns Luzurus that martial law is imminent' &&
+      [firstCharacterId, secondCharacterId].includes('bharate')
+    ) {
+      if (![firstCharacterId, secondCharacterId].includes('rice')) return []
+      return [
+        buildSharedEvent(
+          {
+            ...scene,
+            location: 'Tier 1 - Outside Room 1007',
+            locationId: 'tier-1-royal-residential-sector',
+          },
+          index,
+        ),
+      ]
+    }
+    // This simultaneous deployment spans separate suites. Only the pair
+    // stationed together at the door of 1009 shares a physical post.
+    if (scene.event === "Benjamin's soldiers take their pre-martial-law posts") {
+      const door = new Set(['yushohi', 'chiyamasi'])
+      if (!door.has(firstCharacterId) || !door.has(secondCharacterId)) return []
+      return [
+        buildSharedEvent(
+          {
+            ...scene,
+            location: 'Tier 1 - Royal corridor outside Room 1009',
+            locationId: 'tier-1-royal-residential-sector-corridor-outside-room-1009',
+          },
+          index,
+        ),
+      ]
+    }
     return [buildSharedEvent(scene, index)]
   }
 

@@ -61,6 +61,8 @@ export const positionCopy = {
 export function positionVisual(row: WorldPositionRow, locale: Locale) {
   const copy = positionCopy[locale]
   const chapters = row.chapters.length ? ` · ${copy.chapters} ${row.chapters.join(', ')}` : ''
+  const review = locale === 'fr' ? row.review : undefined
+  const refs = row.references?.length ? ' · ' + row.references.join(', ') : chapters
   const colors = {
     CONFIRMED: '#55d1e2',
     PROBABLE: '#f0b75e',
@@ -72,12 +74,13 @@ export function positionVisual(row: WorldPositionRow, locale: Locale) {
   return {
     color: colors[row.status],
     label: copy.labels[row.status],
-    detail:
-      (row.method === 'explicit' && row.status !== 'CONFIRMED'
-        ? locale === 'fr'
-          ? 'Les indices de la scène suggèrent ce lieu.'
-          : 'Scene evidence suggests this location.'
-        : copy.reasons[row.method]) + chapters,
+    detail: review
+      ? review + refs
+      : (row.method === 'explicit' && row.status !== 'CONFIRMED'
+          ? locale === 'fr'
+            ? 'Les indices de la scène suggèrent ce lieu.'
+            : 'Scene evidence suggests this location.'
+          : copy.reasons[row.method]) + chapters,
   }
 }
 

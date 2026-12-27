@@ -20,7 +20,8 @@ describe('theory evidence', () => {
     expect(a.states.some((s) => s.kind === 'possession' && s.sourceIds.length)).toBe(true)
     expect(result?.readerFacts.at(-1)?.eventId).toBe(result?.targetEventId)
     expect(a.position).toMatchObject({
-      status: 'POSSIBLE',
+      status: 'PROBABLE',
+      sourceIds: ['409.0'],
       locationId: 'tier-2-heilly-secret-hideout',
     })
   })

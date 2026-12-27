@@ -6,6 +6,7 @@ export type SiteBuilder = ((scene: Scene, id: number, late: boolean) => Original
 
 // Keep the ship blueprint and the stadium crowd out of unrelated destinations.
 export function prepareSite(id: number, room = '', free = true): Promise<SiteBuilder> | undefined {
+  if (examPlace(id)) return import('./exam/site').then((m) => m.examSite)
   if ([14, 15, 16, 17, 18].includes(id)) return import('./whale/island').then((m) => m.whaleIsland)
   if (id === 60 && room) return import('./meteorVisit').then((m) => m.meteorVisit(room))
   if ([114, 115, 116, 117].includes(id))
@@ -17,4 +18,8 @@ function arenaSite(id: number, room: string): Promise<SiteBuilder> {
   return room === 'ring' || (!room && id === 45)
     ? import('./ring').then((m) => m.ring)
     : import('./heavens').then((m) => m.heavens)
+}
+
+function examPlace(id: number) {
+  return id >= 19 && id <= 33
 }

@@ -17,7 +17,7 @@ export const exam: Region = {
     [28, 12, 67, 34, 'Mount Mafutatsu', 'Mont Mafutatsu'],
     [29, 21, 59, 68, 'Trick Tower', 'Tour aux astuces'],
     [30, 30, 77, 78, 'Zevil Island', 'Île de Zebiru'],
-    [31, 39, 89, 47, 'Exam hotel', 'Hôtel du comité'],
+    [31, 39, 89, 47, 'Exam hotel', 'Hôtel de l’examen'],
     [32, 148, 81, 16, 'Beeskafmarro', 'Beeskafmarro'],
     [33, 148, 92, 21, 'Dick Sakura', 'Dick Sakura'],
   ],

@@ -279,3 +279,17 @@ it('does not use a hidden area to resolve a place', async () => {
     ),
   ).toBe(false)
 })
+
+it.each([
+  ['fr', 'Lac Möbius'],
+  ['en', 'Northern forest'],
+] as const)(
+  'distinguishes the expedition sector from the atlas entry in %s for %s',
+  async (locale, query) => {
+    const response = await find(query, { locale, section: 'place' })
+    const choices = response.results.slice(0, response.ambiguousCount)
+    expect(choices).toHaveLength(2)
+    expect(new Set(choices.map((item) => resultMeta(item, locale))).size).toBe(2)
+    verifyHistory(response)
+  },
+)

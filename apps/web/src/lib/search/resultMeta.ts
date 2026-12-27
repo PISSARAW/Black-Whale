@@ -24,6 +24,8 @@ const landmarks = new Map([
 ])
 
 export function landmarkLabel(item: SearchResult, locale: Locale) {
+  if (item.id.startsWith('place:earth:sector-'))
+    return locale === 'fr' ? 'Secteur d’expédition' : 'Expedition sector'
   return landmarks.get(item.id)?.[locale === 'fr' ? 1 : 0]
 }
 

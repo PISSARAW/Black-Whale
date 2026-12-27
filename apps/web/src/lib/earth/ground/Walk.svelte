@@ -153,7 +153,7 @@
     if ([23, 24, 32, 33].includes(id)) return Math.abs(v.x) < 7.9 && v.z > 2.5 && v.z < 19.5
     return (
       (id === 115 && !!key) ||
-      [25, 31, 116, 117, 131].includes(id) ||
+      [25, 31, 41, 42, 43, 116, 117, 131].includes(id) ||
       ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
     )
   }
@@ -326,7 +326,7 @@
           ? fr
             ? 'Intérieur'
             : 'Indoors'
-          : city.s.seed >= 14 && city.s.seed <= 33
+          : city.s.seed >= 14 && city.s.seed <= 43
             ? fr
               ? 'Au sol'
               : 'On foot'

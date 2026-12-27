@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pickPlace } from './bridge/selection'
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
   export let journey: Bundle
@@ -79,7 +80,15 @@
             },
             state: (p) => (pose = p),
           })
+        if (!active) return
+        const target = pickPlace(new URLSearchParams(location.search).get('place'), atlas, journey)
         if (chosen) viewer?.choose(chosen)
+        else if (target.record) selectRecord(target.record)
+        else if (target.pin) choose(target.pin)
+        else if (target.region >= 0) {
+          const focus = atlas.pins.find((p) => p.id === journey.places[target.region]?.focus)
+          if (focus) choose(focus)
+        }
       })
       .catch(() => {
         if (active) failed = true

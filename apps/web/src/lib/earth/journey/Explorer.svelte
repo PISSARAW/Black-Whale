@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pickPlace } from '../bridge/selection'
   import { onMount } from 'svelte'
   import Chronicle from '../history/Chronicle.svelte'
   import Chart from './Chart.svelte'
@@ -78,6 +79,15 @@
     if (tab === 'lake') showZone(zone)
   }
   onMount(() => {
+    const selected = pickPlace(new URLSearchParams(location.search).get('place'), atlas, data)
+    if (selected.zone >= 0) {
+      zone = selected.zone
+      tab = 'lake'
+    } else if (selected.region >= 0) {
+      region = selected.region
+      node = selected.node
+      tab = 'places'
+    }
     if (log.length && new URLSearchParams(location.search).has('eventId')) tab = 'ship'
   })
 </script>

@@ -110,7 +110,12 @@
     {#each response.results.slice(groupSize) as item (item.id)}
       <article>
         <small>{resultMeta(item, $locale)}</small>
-        <h2><a href={$link(item.href)} onclick={() => remember(item.id)}>{item.title}</a></h2>
+        <h2>
+          <a href={$link(item.href)} onclick={() => remember(item.id)}
+            >{item.title}{#if item.id.startsWith('place:earth:')}
+              · {$locale === 'fr' ? 'Voir sur la carte' : 'View on map'} ↗{/if}</a
+          >
+        </h2>
         {#if item.excerpt}<p>{item.excerpt}</p>{/if}
       </article>
     {/each}

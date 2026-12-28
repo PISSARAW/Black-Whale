@@ -44,7 +44,10 @@
     }),
   )
   const actorLabels = $derived(
-    $theoryEdition === 'ja' || $theoryEdition === 'ar' || $theoryEdition === 'id'
+    $theoryEdition === 'ja' ||
+      $theoryEdition === 'ar' ||
+      $theoryEdition === 'id' ||
+      $theoryEdition === 'it'
       ? data.localizedContent
       : undefined,
   )
@@ -66,13 +69,15 @@
         type="search"
         maxlength="100"
         value={data.query}
-        placeholder={$theoryEdition === 'id'
-          ? 'Misalnya Kurapika atau Silent Majority'
-          : $theoryEdition === 'ar'
-            ? 'مثل كورابيكا أو الأغلبية الصامتة'
-            : $theoryEdition === 'ja'
-              ? 'クラピカ、サイレントマジョリティーなど'
-              : 'Kurapika, Silent Majority…'}
+        placeholder={$theoryEdition === 'it'
+          ? 'Ad esempio Kurapika o Silent Majority'
+          : $theoryEdition === 'id'
+            ? 'Misalnya Kurapika atau Silent Majority'
+            : $theoryEdition === 'ar'
+              ? 'مثل كورابيكا أو الأغلبية الصامتة'
+              : $theoryEdition === 'ja'
+                ? 'クラピカ、サイレントマジョリティーなど'
+                : 'Kurapika, Silent Majority…'}
         list="suggestions"
       /></label
     >

@@ -1,5 +1,8 @@
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
+import itContent from './italian/content.json'
+import itClaims from './italian/claims.json'
+import itUi from './italian/ui.json'
 import idContent from './indonesian/content.json'
 import idClaims from './indonesian/claims.json'
 import idUi from './indonesian/ui.json'
@@ -30,6 +33,9 @@ export function spanish(text: string) {
 export function portuguese(text: string) {
   return Object.hasOwn(pt, text) ? (pt as Record<string, string>)[text] : text
 }
+export function italian(text: string) {
+  return Object.hasOwn(itContent, text) ? (itContent as Record<string, string>)[text] : text
+}
 export function indonesian(text: string) {
   return Object.hasOwn(idContent, text) ? (idContent as Record<string, string>)[text] : text
 }
@@ -43,6 +49,7 @@ export function russian(text: string) {
   return Object.hasOwn(ru, text) ? (ru as Record<string, string>)[text] : text
 }
 export function translationFor(tag: string) {
+  if (tag === 'it') return italian
   if (tag === 'id') return indonesian
   if (tag === 'ar') return arabic
   if (tag === 'ja') return japanese
@@ -56,8 +63,9 @@ const claimLabels: Partial<Record<TheoryEdition, Record<string, string>>> = {
   ja: jaClaims,
   ar: arClaims,
   id: idClaims,
+  it: itClaims,
 }
-const interfaceLabels = { id: idUi, ja: jaUi, ar: arUi, ru: ruUi, es: ui, 'pt-br': ptUi }
+const interfaceLabels = { it: itUi, id: idUi, ja: jaUi, ar: arUi, ru: ruUi, es: ui, 'pt-br': ptUi }
 
 export function matchesTranslation(row: Revision, query: string, code: TheoryEdition) {
   const translate = translationFor(code)!
@@ -68,7 +76,7 @@ export function matchesTranslation(row: Revision, query: string, code: TheoryEdi
     ...row.hypotheses.flatMap((h) => [h.claim, h.test]),
   ]
   const text = parts.map((p) => (p ? translate(p.en) : ''))
-  if (code === 'ja' || code === 'ar' || code === 'id') {
+  if (claimLabels[code]) {
     for (const hypothesis of row.hypotheses) {
       text.push(claimLabels[code]?.[hypothesis.claim.en] ?? '')
       for (const actor of hypothesis.actors)

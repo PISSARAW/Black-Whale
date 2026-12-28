@@ -6,6 +6,7 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from './config'
 type Document = { path: string; profile: string; entry: { current: Revision } }
 
 const theoryLabels: Record<TheoryEdition | Locale, string> = {
+  it: 'Teoria su Hunter × Hunter',
   id: 'Teori Hunter × Hunter',
   ar: 'نظرية عن هانتر × هانتر',
   ja: 'HUNTER×HUNTER考察',

@@ -21,17 +21,19 @@
     >
     <a href={$link(warPages.network.path + cap)}
       >{$theoryEdition
-        ? $theoryEdition === 'id'
-          ? 'Aliansi'
-          : $theoryEdition === 'ar'
-            ? 'التحالفات'
-            : $theoryEdition === 'ja'
-              ? '同盟関係'
-              : $theoryEdition === 'ru'
-                ? 'Союзы'
-                : $theoryEdition === 'pt-br'
-                  ? 'Alianças'
-                  : 'Alianzas'
+        ? $theoryEdition === 'it'
+          ? 'Alleanze'
+          : $theoryEdition === 'id'
+            ? 'Aliansi'
+            : $theoryEdition === 'ar'
+              ? 'التحالفات'
+              : $theoryEdition === 'ja'
+                ? '同盟関係'
+                : $theoryEdition === 'ru'
+                  ? 'Союзы'
+                  : $theoryEdition === 'pt-br'
+                    ? 'Alianças'
+                    : 'Alianzas'
         : 'Alliances'}</a
     >
     <a href={$link(warPages.cases.path + cap)}>{fr ? 'Enquêtes à bord' : 'Cases aboard'}</a>

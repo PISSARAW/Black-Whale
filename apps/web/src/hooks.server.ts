@@ -1,4 +1,4 @@
-import { theoryEditionFor } from '$lib/i18n/theoryPath'
+import { theoryEditionFor, theoryTag } from '$lib/i18n/theoryPath'
 import { isArabicWalk, isPortugueseWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { error, type Handle, type HandleServerError } from '@sveltejs/kit'
 import { blocksPlayableRoute } from '$lib/server/playable-route-limit'
@@ -99,13 +99,10 @@ function framePolicy(route: string | null) {
 
 function stampLanguage(response: Response, path: string) {
   const edition = theoryEditionFor(path)
-  if (edition === 'ru' || edition === 'ja' || edition === 'id')
-    response.headers.set('content-language', edition)
-  if (isPortugueseWalk(path) || theoryEditionFor(path) === 'pt-br')
-    response.headers.set('content-language', 'pt-BR')
-  if (isSpanishWalk(path) || theoryEditionFor(path) === 'es')
-    response.headers.set('content-language', 'es')
-  if (isArabicWalk(path) || edition === 'ar') response.headers.set('content-language', 'ar')
+  if (edition) response.headers.set('content-language', theoryTag(edition))
+  else if (isPortugueseWalk(path)) response.headers.set('content-language', 'pt-BR')
+  else if (isSpanishWalk(path)) response.headers.set('content-language', 'es')
+  else if (isArabicWalk(path)) response.headers.set('content-language', 'ar')
 }
 
 function applyReferrerPolicy(headers: Headers) {

@@ -4,7 +4,7 @@ export function fullTheoryPath(path: string) {
     path,
   )
 }
-export type TheoryEdition = 'es' | 'pt-br' | 'ru' | 'ja' | 'ar' | 'id'
+export type TheoryEdition = 'es' | 'pt-br' | 'ru' | 'ja' | 'ar' | 'id' | 'it'
 export function theoryEditionFor(path: string): TheoryEdition | undefined {
   const code = path.split('/')[1]
   if (
@@ -13,7 +13,8 @@ export function theoryEditionFor(path: string): TheoryEdition | undefined {
       code === 'ru' ||
       code === 'ja' ||
       code === 'ar' ||
-      code === 'id') &&
+      code === 'id' ||
+      code === 'it') &&
     fullTheoryPath(path.slice(code.length + 1))
   )
     return code
@@ -22,7 +23,7 @@ export function theoryTag(code: TheoryEdition) {
   return code === 'pt-br' ? 'pt-BR' : code
 }
 export function stripTheoryEdition(path: string) {
-  return path.replace(/^\/(es|pt-br|ru|ja|ar|id)\//, '/')
+  return path.replace(/^\/(es|pt-br|ru|ja|ar|id|it)\//, '/')
 }
 export function theoryEditionLink(path: string, code: TheoryEdition) {
   const base = path.split(/[?#]/)[0]

@@ -16,6 +16,7 @@ import {
   portuguese,
   russian,
   japanese,
+  italian,
   indonesian,
   arabic,
   spanish,
@@ -28,6 +29,9 @@ import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
 
+import itContent from './italian/content.json'
+import itUi from './italian/ui.json'
+import itTitles from './editions/it.json'
 import idContent from './indonesian/content.json'
 import idUi from './indonesian/ui.json'
 import idTitles from './editions/id.json'
@@ -68,6 +72,14 @@ const arabicAbilities: Record<string, string> = {
   'Convert Hands': 'تبديل الأيدي',
 }
 describe.each([
+  {
+    code: 'it',
+    content: itContent,
+    translate: italian,
+    titlePattern: /^[A-ZÈ].+\?$/,
+    letters: 'non dimostra',
+    swap: 'non documentano',
+  },
   {
     code: 'id',
     content: idContent,
@@ -203,7 +215,7 @@ describe.each([
   })
 })
 
-it.each([ptUi, ruUi, jaUi, arUi, idUi])(
+it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi])(
   'keeps every interface key and placeholder %#',
   (dictionary) => {
     for (const key of Object.keys(esUi)) {
@@ -245,6 +257,7 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['it', itTitles, italian],
   ['id', idTitles, indonesian],
   ['ar', arTitles, arabic],
   ['ru', ruTitles, russian],
@@ -263,6 +276,7 @@ it.each([
 )
 
 it.each([
+  ['it', itContent],
   ['id', idContent],
   ['ar', ar],
   ['ru', ru],
@@ -289,6 +303,7 @@ it.each([
 
 it.each([
   ['ja', jaUi, /[ぁ-鿿]/u],
+  ['it', itUi, /[A-Za-z]/],
   ['id', idUi, /[A-Za-z]/],
   ['ar', arUi, /[ء-ي]/u],
 ] as const)(
@@ -392,4 +407,38 @@ it('separates Indonesian Arena questions from statements and disambiguates clues
   ).toContain('hipotesis redaksi')
   expect(indonesian('Ties point to a maid')).toContain('Dasi')
   expect(indonesian('A host body can fire again')).toContain('memanah')
+})
+
+it('separates Italian questions from claims and keeps the limits of the evidence', () => {
+  const entries = registryAt(theories, 420)
+  const { hypotheses } = theoryPresentation(new URL('https://example.com/it/theories/arena'), {
+    rows: entries.map((row) => row.current),
+    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+  })
+  expect(hypotheses).toHaveLength(384)
+  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
+  for (const [, , , en] of questions) expect(italian(en), en).toMatch(/\?$/)
+  expect(
+    italian(
+      'Hisoka’s post-mortem Nen restarts his heart and lungs. This revival reveals no separate curse.',
+    ),
+  ).toContain('non rivela una maledizione distinta')
+  expect(
+    italian('Myuhan’s death identifies the target. No speaker is identified by diction.'),
+  ).toContain('non basta a identificare')
+  expect(italian('A ritual may select a ruler without securing their safety afterward.')).toContain(
+    'sovrano',
+  )
+  expect(
+    italian(
+      'Pooling curses from twenty one-year-olds might bridge the gap at odds with Beyond’s human rights rhetoric.',
+    ),
+  ).toContain('venti bambini di un anno')
+  expect(
+    italian('The speaker uses ore and reads Furykov’s aura without seeing his face.'),
+  ).toContain('«ore»')
+  expect(italian('Yushohi is Benjamin’s assassin and Fugetsu lacks protection.')).toContain(
+    'al servizio di Benjamin',
+  )
+  expect(italian('Ties point to a maid')).toContain('cravatte')
 })

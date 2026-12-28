@@ -79,3 +79,38 @@ export function placeIds(text: string) {
     .filter(([, names]) => names.some((n) => haystack.includes(' ' + n + ' ')))
     .map(([id]) => Number(id))
 }
+
+function movement(text: string) {
+  const match =
+    /^(.+?) (returned to|came back to|suis revenu a|est revenu a|est retourne a|left|ai quitte|a quitte|arrived at|reached|went to|visited|entered|suis alle a|suis arrive a|est alle a|est arrive a|a rejoint|ai visite|a visite|was at|was on|was in|etais a|etait a|fought at|a combattu a) (.+)$/.exec(
+      text,
+    )
+  if (!match) return
+  const [, subject, verb, destination] = match
+  const action: Candidate['action'] = /quitte|left/.test(verb!)
+    ? 'leave'
+    : /revenu|retourne|back|returned/.test(verb!)
+      ? 'return'
+      : /was|etai|fought|combattu/.test(verb!)
+        ? 'presence'
+        : 'arrive'
+  return { subject: subject!, action, destination: destination! }
+}
+export function extract(line: Line): Candidate | undefined {
+  if (!validLine(line)) return
+  const text = normalize(line.text)
+  const move = movement(text)
+  if (!move) return
+  const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (line.speaker ?? '') : move.subject)
+  const sites = placeIds(move.destination)
+  if (!actor || sites.length !== 1) return
+  return {
+    id: line.id,
+    chapter: line.chapter,
+    actor,
+    site: sites[0]!,
+    action: move.action,
+    basis: 'personal',
+    witness: line.speaker,
+  }
+}

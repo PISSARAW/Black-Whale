@@ -1,3 +1,4 @@
+import { follow } from './cast.server'
 import type { Story } from './resolve.server'
 export const phantom: Story = {
   work: 'phantom-rouge',
@@ -47,3 +48,8 @@ export const phantom: Story = {
     },
   ],
 }
+const investigation = phantom.beats.filter((b) => b.kind !== 'memory')
+export const detectives = [
+  follow(phantom, 'gon', ['Gon', 'Gon'], investigation),
+  follow(phantom, 'killua', ['Killua', 'Kirua'], investigation),
+]

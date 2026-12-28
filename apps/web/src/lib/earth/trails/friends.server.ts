@@ -1,3 +1,4 @@
+import { scene } from './audit/scene.server'
 import { fieldwork, withdrawal, infiltration, assault } from './audit/ants.server'
 import { account } from './clues/reviewed.server'
 import { stories } from '../history/stories'
@@ -20,7 +21,15 @@ const extra: Record<string, Entry[]> = {
     ...infiltration('killua'),
     ...assault(),
     { ...p(97, 318), sourceChapter: 307 },
-    p(43, 324),
+    scene(36, 322, 'Killua returns to the family estate.', 'Kirua revient au domaine familial.'),
+    { ...p(43, 324), sourceChapter: 322 },
+    scene(106, 328, 'Killua reaches Parasta with Alluka.', 'Kirua rejoint Parasta avec Alluka.'),
+    scene(
+      107,
+      328,
+      'They board an airship at the airport.',
+      'Ils embarquent dans un dirigeable à l’aéroport.',
+    ),
     p(105, 339),
   ],
   Kurapika: [

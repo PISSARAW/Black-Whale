@@ -19,6 +19,11 @@ export const arc226 = arc(
       'Repère la chambre d’isolement dans le domaine.',
     ),
     guide(
+      point(107, 339),
+      'Follow Killua and Alluka through Parasta airport.',
+      'Suis Kirua et Alluka à l’aéroport de Parasta.',
+    ),
+    guide(
       point(105, 339, 'stop'),
       'Return to the city where Gon is hospitalized.',
       'Retourne dans la ville où Gon est hospitalisé.',

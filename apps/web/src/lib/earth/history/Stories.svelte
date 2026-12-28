@@ -138,7 +138,10 @@
   {#if periodLabel(stop, fr)}<p>{periodLabel(stop, fr)}</p>{/if}
   {#if stayIndex >= 0}
     <p>
-      {tr('Heavens Arena', 'Tour Céleste')} · {tr('Documented stay', 'Séjour documenté')}
+      {stop.visit?.venue === 'he-044' ? tr('Heavens Arena', 'Tour Céleste') : stop.label} · {tr(
+        'Documented stay',
+        'Séjour documenté',
+      )}
       {stayIndex + 1} / {stays.length}
     </p>
   {/if}

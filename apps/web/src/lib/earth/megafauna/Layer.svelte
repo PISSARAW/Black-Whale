@@ -45,7 +45,8 @@
   $: related = current && resemblance(current.id, all)
   // Fade out before the local city renderer takes over.
   $: opacity = Math.max(0, Math.min(1, (12 - pose.zoom) / 4))
-  $: project = camera({ width, height }, pose)
+  $: entries = list.map((m) => ({ m, at: locationOf(m), path: symbol(m) }))
+  $: project = opacity > 0 ? camera({ width, height }, pose) : null
   $: world = (radius({ width, height }, pose) * span) / (pose.flat ? 1.3 : 1)
   function focus(m: Motif) {
     id = m.id
@@ -55,11 +56,11 @@
 </script>
 
 <div class="field" class:submerged style:opacity>
-  {#if opacity > 0}
-    {#each list as m (m.id)}
-      {@const p = project(locationOf(m))}
+  {#if project}
+    {#each entries as { m, at, path } (m.id)}
+      {@const p = project(at)}
       {@const w = glyphWidth(m.id, mode, world, factor)}
-      {#if p.z > 0 && p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height}
+      {#if p.z > 0 && p.x >= -w / 2 && p.y >= -w / 2 && p.x <= width + w / 2 && p.y <= height + w / 2}
         <button
           class="mark"
           class:selected={m === current}
@@ -71,7 +72,7 @@
           on:click={() => focus(m)}
         >
           <svg viewBox="0 0 64 40" aria-hidden="true">
-            <path fill="currentColor" fill-rule="evenodd" d={symbol(m)} />
+            <path fill="currentColor" fill-rule="evenodd" d={path} />
           </svg>
         </button>
       {/if}

@@ -1,4 +1,9 @@
 <script lang="ts">
+  import Parallel from '../sync/Parallel.svelte'
+  import Playback from '../sync/Playback.svelte'
+  import { sequence } from '../sync/order'
+  let timed = false
+
   import Evidence from '../Evidence.svelte'
   import Trail from './Trail.svelte'
   import type { History } from './snapshot.server'
@@ -31,6 +36,13 @@
       rows.findIndex((r) => r.id === scene),
     )
   })
+  $: order = sequence(rows, timed)
+  $: cursor = order.indexOf(index)
+  function switchOrder() {
+    timed = !timed
+    const next = sequence(rows, timed)
+    if (!next.includes(index)) index = next[0] ?? index
+  }
   $: row = rows[index]!
   $: entry = atlas.directory?.find((e) => e.id === row.site && e.kind === 'city')
   $: focus = places.find((p) => p.nodes.some((n) => n.id === row.site))?.focus
@@ -39,20 +51,36 @@
 </script>
 
 <article>
+  <button aria-pressed={timed} disabled={!sequence(rows, true).length} on:click={switchOrder}
+    >{timed
+      ? tr('Voyage order · earliest bound', 'Ordre du voyage · borne initiale')
+      : tr('Chapter order', 'Ordre des chapitres')}</button
+  >
+  <Playback {atlas} {viewer} {rows} bind:index {timed} />
   <label
     >{tr('Chapter', 'Chapitre')}
     {row.chapter}
-    <input type="range" min="0" max={rows.length - 1} bind:value={index} />
+    <input
+      type="range"
+      min="0"
+      max={order.length - 1}
+      value={cursor}
+      on:input={(e) => (index = order[e.currentTarget.valueAsNumber] ?? index)}
+    />
   </label>
-  <button disabled={index === 0} on:click={() => index--} aria-label={tr('Previous', 'Précédent')}
-    >←</button
+  <button
+    disabled={cursor <= 0}
+    on:click={() => (index = order[cursor - 1] ?? index)}
+    aria-label={tr('Previous', 'Précédent')}>←</button
   >
   <select aria-label={tr('World event', 'Événement mondial')} bind:value={index}>
-    {#each rows as r, i (r.id)}<option value={i}>Ch. {r.chapter} · {r.title}</option>{/each}
+    {#each order as i (rows[i]!.id)}{@const r = rows[i]!}<option value={i}
+        >Ch. {r.chapter} · {r.title}</option
+      >{/each}
   </select>
   <button
-    disabled={index === rows.length - 1}
-    on:click={() => index++}
+    disabled={cursor === order.length - 1}
+    on:click={() => (index = order[cursor + 1] ?? index)}
     aria-label={tr('Next', 'Suivant')}>→</button
   >
   <p>
@@ -64,6 +92,7 @@
         +{/if}{#if row.until != null && row.until !== row.hours}
         – {instant(row.until, atlas.fr)}{/if}{/if}
   </p>
+  <Parallel {rows} bind:index fr={atlas.fr} />
   {#if row.state}<p>{row.state.label} · Ch. {row.state.chapter}</p>{/if}
   {#each row.stays as stay, i (i)}<p>
       {stay.actor} · {stay.continuous ? tr('Stay', 'Séjour') : tr('Sighting', 'Observation')} · {stay.start}–{stay.end}

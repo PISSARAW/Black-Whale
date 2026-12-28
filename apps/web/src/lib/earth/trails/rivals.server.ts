@@ -38,7 +38,7 @@ export const rivals = [
     [
       p(47, 119),
       p(59, 119),
-      duel,
+      tower(duel, 'hisoka'),
       event(p(115, 366), 'ch-366-chrollo-orders-the-hunt-for-hisoka'),
       earlier(p(60, 397)),
       earlier(p(61, 397)),

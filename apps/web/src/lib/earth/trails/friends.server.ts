@@ -17,6 +17,7 @@ function stages(name: string, stops: { id: string; ch: number }[]): Entry[] {
   return stops.flatMap((s) => {
     const site = Number(s.id.slice(3))
     const entry = p(site, s.ch)
+    if (name === 'Gon' && (site === 44 || site === 45)) return [tower(entry, 'with-killua')]
     if (name !== 'Killua' || (site !== 44 && site !== 45)) return [entry]
     const current = tower(entry, 'with-gon')
     if (site !== 44) return [current]

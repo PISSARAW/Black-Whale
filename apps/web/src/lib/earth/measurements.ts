@@ -1,6 +1,13 @@
 import { distanceKm } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import type { Atlas } from './types'
+export function airship(km: number) {
+  return {
+    required: km / 72,
+    scenarios: [41.7, 63.6, 65].map((speed) => ({ speed, reach: speed * 72 })),
+  }
+}
 const pairs = [
+  ['he-031', 'he-036'],
   ['he-001', 'he-002'],
   ['he-001', 'he-083'],
   ['he-002', 'he-083'],
@@ -15,6 +22,6 @@ export function baselines(atlas: Atlas, id?: string) {
       const target = atlas.pins.find((p) => p.id !== from.id && pair.includes(p.id))
       if (!target) return []
       const km = distanceKm(from.at, target.at, atlas.outer)
-      return [{ target, km }]
+      return [{ target, km, flight: pair.includes('he-031') ? airship(km) : null }]
     })
 }

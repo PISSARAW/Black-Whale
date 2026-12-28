@@ -89,6 +89,13 @@
         <summary>{tr('Model distances between pins', 'Distances simulées entre repères')}</summary>
         {#each spans as span}
           <p>→ {span.target.label} · ≈ {Math.round(span.km).toLocaleString(fr ? 'fr' : 'en')} km</p>
+          {#if span.flight}
+            <p>{tr('Airship · direct path assumption', 'Dirigeable · hypothèse du trajet direct')}
+              · 72 h ≈ {span.flight.required.toFixed(1)} km/h</p>
+            {#each span.flight.scenarios as scenario}
+              <p>{scenario.speed} km/h × 72 h ≈ {Math.round(scenario.reach)} km</p>
+            {/each}
+          {/if}
         {/each}
       </details>
     {/if}

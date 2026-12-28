@@ -136,9 +136,8 @@
   let chosen: Pin | null = null
   let record: Entry | undefined
   let opened: Entry | undefined
-  const entries = atlas.directory ?? []
-  const extras = entries.filter((e) => !atlas.pins.some((p) => p.id === e.id))
-  const entryFor = (id: string) => entries.find((e) => e.id === id)
+  import { searchIndex } from './access/search'
+  const { entryFor, find } = searchIndex(atlas)
   function selectRecord(e: Entry) {
     searching = menu = false
     const pin = atlas.pins.find((p) => p.id === e.focus)
@@ -150,25 +149,18 @@
     }
     record = e
   }
-  import { categoryLabels } from './bridge/categories'
-  const categories = categoryLabels(fr)
   let query = ''
   let failed = false
   let unavailable = false
   let layer: LayerMode = 'clouds'
   $: viewer?.layers(layer)
   let pose: Pose = { x: 0.5, y: 0.5, zoom: atlas.home, flat: true }
-  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  $: needle = fold(query.trim())
-  $: results = atlas.pins.filter((p) =>
-    fold(
-      p.label +
-        ' ' +
-        (entryFor(p.id)?.name ?? '') +
-        (p.id === 'he-047' ? ' Yorknew City York Shin' : ''),
-    ).includes(needle),
-  )
-  $: others = extras.filter((e) => fold(e.name).includes(needle))
+  $: results = find(query)
+  function visit(id: string) {
+    const entry = entryFor(id)
+    if (entry && !atlas.pins.some((p) => p.id === id)) selectRecord(entry)
+    else locate(id)
+  }
   function locate(id: string) {
     const pin = atlas.pins.find((p) => p.id === id)
     if (pin) choose(pin)
@@ -364,8 +356,7 @@
       on:input={() => (searching = true)}
       on:keydown={(e) => {
         if (e.key === 'Enter') {
-          if (results[0]) choose(results[0])
-          else if (others[0]) selectRecord(others[0])
+          if (results[0]) visit(results[0].id)
         }
       }}
       placeholder={width < 380
@@ -469,18 +460,12 @@
     hidden={local || menu || searching}
   />
   <div class="list" hidden={!searching}>
-    <small>{tr('Place index', 'Index des lieux')} · {results.length + others.length}</small>
-    {#each results as pin (pin.id)}
-      <button aria-pressed={(record?.id ?? chosen?.id) === pin.id} on:click={() => choose(pin)}
-        >{pin.label}<span>↗</span></button
-      >
-    {/each}
-    {#each others as item (item.id)}
-      <button aria-pressed={record?.id === item.id} on:click={() => selectRecord(item)}
-        >{item.name}<span>{categories[item.kind]}</span></button
-      >
-    {/each}
-    {#if !results.length && !others.length}<p>
+    <small>{tr('Place index', 'Index des lieux')} · {results.length}</small>
+    {#each results as item (item.id)}<button
+        aria-pressed={(record?.id ?? chosen?.id) === item.id}
+        on:click={() => visit(item.id)}>{item.label}<span>{item.hint}</span></button
+      >{/each}
+    {#if !results.length}<p>
         {tr('No match within your reading limit.', 'Aucun résultat dans ta limite de lecture.')}
       </p>{/if}
   </div>

@@ -1,5 +1,7 @@
 import catalogue from './catalogue.json'
-export type Gallery = (typeof catalogue)['he-014']
+export type Gallery = (typeof catalogue)['he-014'] & {
+  links?: { fr: string; en: string; url: string }[]
+}
 
 // Episode numbers do not establish a safe chapter. Only explicitly dated panels
 // can be shown in a limited edition, without outbound links to later stories.

@@ -96,6 +96,13 @@
       <small>{tr('No confirmed view of this location.', 'Aucune vue confirmée de ce lieu.')}</small>
       <a href={wiki + data.article} target="_blank" rel="noreferrer">Hunterpedia ↗</a>
     {/if}
+    {#each data.links ?? [] as link (link.url)}
+      <div>
+        <a class="source" href={link.url} target="_blank" rel="noreferrer"
+          >{tr(link.en, link.fr)} ↗</a
+        >
+      </div>
+    {/each}
   </section>
 {:else if unavailable}
   <Postcard {id} {fr} />

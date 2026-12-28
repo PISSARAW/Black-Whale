@@ -54,6 +54,13 @@
     if (!project(paths[i]!, mode).stops.length) mode = 'story'
     jump(i)
   }
+  function openStay(index: number) {
+    const first = stays[index]?.[0]
+    if (!first) return
+    const next = project(source, 'story')
+    mode = 'story'
+    jump(actor, next.stops.indexOf(first))
+  }
   function relatedStop(i: number, n: number) {
     mode = 'reading'
     jump(i, n)
@@ -138,6 +145,18 @@
       {#if observed}
         · {tr('Last observed', 'Dernière présence observée')} — {observed.label}{/if}
     </p>
+  {/if}
+  {#if stays.length > 1}
+    <details>
+      <summary>
+        {tr('All stays in chronological order', 'Tous les séjours par ordre chronologique')}
+      </summary>
+      {#each stays as group, i}
+        <button aria-current={i === stayIndex ? 'step' : undefined} on:click={() => openStay(i)}>
+          {i + 1} · {periodLabel(group[0]!, fr) || group[0]!.label} · Ch. {group[0]!.ch}
+        </button>
+      {/each}
+    </details>
   {/if}
   {#if stop.note}<p>{stop.note}</p>{/if}
   <select

@@ -34,7 +34,7 @@ const exterior = polygon(
   vertices('0,0 1000,0 1000,600 0,600', 'lake'),
 )
 const width = humanKm.width / windowKm.width
-const height = (((width * 179) / 256) * 1000) / 600
+const height = humanKm.height / windowKm.height
 const inset = {
   start: [0.5 - width / 2, 0.5 - height / 2] as Point,
   end: [0.5 + width / 2, 0.5 + height / 2] as Point,

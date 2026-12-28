@@ -4,6 +4,7 @@
   import type { Atlas } from '../types'
   import type { Trail } from '../trails/types'
   import { shared, permalink, token } from '../trails/navigation'
+  import { visits, periodLabel } from '../trails/visits'
   import { project, lastObserved, type Mode } from '../trails/chronology'
   import { focus, ticker } from '../trails/map'
   import Evidence from '../Evidence.svelte'
@@ -58,6 +59,8 @@
     jump(i, n)
   }
   $: stop = route.stops[step]!
+  $: stays = visits(source, stop)
+  $: stayIndex = stays.findIndex((group) => group.includes(stop))
   $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
   $: related = shared(paths, source, stop)
   $: last = step === route.stops.length - 1
@@ -121,7 +124,14 @@
   <progress aria-label={tr('Progress', 'Progression')} value={step + 1} max={route.stops.length}
   ></progress>
   <h2 aria-live="polite">{step + 1} / {route.stops.length} · {stop.label}</h2>
-  <p>{kinds[stop.kind]} · Ch. {stop.ch}</p>
+  <p>{kinds[stop.kind]} · {tr('Reading checkpoint', 'Repère de lecture')} · Ch. {stop.ch}</p>
+  {#if periodLabel(stop, fr)}<p>{periodLabel(stop, fr)}</p>{/if}
+  {#if stayIndex >= 0}
+    <p>
+      {tr('Heavens Arena', 'Tour Céleste')} · {tr('Documented stay', 'Séjour documenté')}
+      {stayIndex + 1} / {stays.length}
+    </p>
+  {/if}
   {#if stop.kind !== 'stop'}
     <p>
       {tr('Outside the current journey', 'Hors du déplacement en cours')}
@@ -136,7 +146,7 @@
     on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
     {#each route.stops as node, i (token(route, i))}<option value={i}>
-        {i + 1} · {node.label} · Ch. {node.ch}
+        {i + 1} · {node.label} · {kinds[node.kind]} · Ch. {node.ch}
       </option>{/each}
   </select>
   <div class="modes">

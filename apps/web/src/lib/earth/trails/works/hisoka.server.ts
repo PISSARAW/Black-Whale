@@ -1,3 +1,4 @@
+import { follow } from './cast.server'
 import type { Story, Beat } from './resolve.server'
 const reference: Beat['reference'] = ['Sui Ishida · One-shot', 'Sui Ishida · Récit court']
 export const past: Story = {
@@ -30,3 +31,23 @@ export const past: Story = {
     },
   ],
 }
+
+export const circus = [
+  follow(past, 'hisoka', ['Hisoka', 'Hisoka'], past.beats),
+  follow(
+    past,
+    'moritonio',
+    ['Moritonio', 'Moritonio'],
+    past.beats.map((b, i) =>
+      i === 0
+        ? {
+            ...b,
+            note: [
+              'The ringmaster meets Hisoka before the hotel performances.',
+              'Le directeur du cirque rencontre Hisoka avant les spectacles dans les hôtels.',
+            ],
+          }
+        : b,
+    ),
+  ),
+]

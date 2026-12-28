@@ -17,3 +17,10 @@ export function group(key: string, title: [string, string], entries: Entry[]): T
 export function arc(key: string, title: [string, string], entries: Entry[]): Trip {
   return { ...trip(key, title, entries), category: 'arc' }
 }
+
+export function earlier(
+  entry: Entry,
+  period: Omit<NonNullable<Entry['period']>, 'beforeJourney'> = {},
+): Entry {
+  return { ...entry, kind: 'memory', period: { ...period, beforeJourney: true } }
+}

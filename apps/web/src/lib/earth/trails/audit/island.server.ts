@@ -102,6 +102,16 @@ export function island(key: string, entries: Entry[]): Entry[] {
             ]
           : []),
       ]
+    if (team && site === 76)
+      entry = {
+        ...entry,
+        sourceChapter: 155,
+        visit: { venue: 'he-076', stay: 'first-challenge' },
+        note: [
+          'The first team attempts the pirates’ challenge.',
+          'La première équipe affronte les pirates.',
+        ],
+      }
     return [entry]
   })
 }

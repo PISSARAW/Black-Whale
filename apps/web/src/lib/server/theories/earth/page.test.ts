@@ -1,3 +1,4 @@
+import { escapeXml } from '../../../seo/xml'
 import { describe, expect, it, vi } from 'vitest'
 import type { RequestEvent } from '@sveltejs/kit'
 import { earthTheoryLink, earthTheoryPath } from '../../../earthTheory'
@@ -5,6 +6,8 @@ import { theoryLanguages } from '../../../seo/theoryLanguages'
 import { includeEarthStudy } from './catalogue'
 import { GET } from './page'
 import editions from './editions.json'
+import fieldwork from './fieldwork.json'
+import fieldSources from './fieldSources.json'
 import references from './references.json'
 
 vi.mock('../../effectiveLimit', () => ({
@@ -25,7 +28,10 @@ describe('Hunter Earth editorial theory', () => {
   it('covers the site languages and retains every source', () => {
     expect(Object.keys(editions).sort()).toEqual(languages.map((l) => l.code).sort())
     expect(new Set(references.map((ref) => ref.url)).size).toBe(68)
-    expect(references.every((ref) => new URL(ref.url).protocol === 'https:')).toBe(true)
+    expect(Object.keys(fieldwork).sort()).toEqual(Object.keys(editions).sort())
+    const all = [...references, ...fieldSources]
+    expect(new Set(all.map(({ url }) => url)).size).toBe(all.length)
+    expect(all.every((ref) => new URL(ref.url).protocol === 'https:')).toBe(true)
   })
   it.each(languages)(
     'renders $tag including alternates, references and calculator',
@@ -40,10 +46,32 @@ describe('Hunter Earth editorial theory', () => {
       expect(body).toContain(copy.title)
       expect(body).toContain(copy.reset)
       expect(body).toContain(copy.conclusion)
-      expect(body.match(/<h2>/g)).toHaveLength(7)
-      expect(body.match(/<li>/g)).toHaveLength(references.length)
+      expect(body.match(/<h2>/g)).toHaveLength(10)
+      expect(body.match(/<li>/g)).toHaveLength(
+        references.length + fieldSources.filter((ref) => ref.chapter <= 359).length,
+      )
       expect(body.match(/data-factor=/g)).toHaveLength(4)
       for (const other of languages) expect(body).toContain('href="' + other.path + '?chapter=359"')
+    },
+  )
+  it.each(languages)(
+    'localises the findings and respects the effective limit in $tag',
+    async ({ code, path }) => {
+      const f = fieldwork[code as keyof typeof fieldwork]
+      expect(Object.keys(f).sort()).toEqual(Object.keys(fieldwork.fr).sort())
+      for (const limit of [359, 361, 397, 398]) {
+        const html = await (await read(path + '?chapter=420', limit)).text()
+        for (const [key, value] of Object.entries(f)) {
+          expect(value.trim()).not.toBe('')
+          const expected = key === 'coast' ? limit >= 361 : key === 'fleet' ? limit >= 398 : true
+          expect(html.includes(escapeXml(value))).toBe(expected)
+        }
+        for (const source of fieldSources)
+          expect(html.includes(escapeXml(source.url))).toBe(limit >= source.chapter)
+        expect(html.includes('1 500 × 800 × 800 m')).toBe(limit >= 398)
+        expect(html).toContain('7 min 53 s')
+        expect(html).not.toContain('undefined')
+      }
     },
   )
   it('links from the atlas and finds the article in the catalogue', () => {

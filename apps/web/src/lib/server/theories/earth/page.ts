@@ -5,6 +5,8 @@ import { theoryLanguages } from '../../../seo/theoryLanguages'
 import { escapeXml as esc } from '../../../seo/xml'
 import { theoryLimit } from '../readingLimit'
 import editions from './editions.json'
+import fieldwork from './fieldwork.json'
+import fieldSources from './fieldSources.json'
 import references from './references.json'
 import css from './study.css?raw'
 import original from './original.html?raw'
@@ -33,13 +35,19 @@ function table(rows: string[][]) {
 }
 
 function links(title: string, indexes: number[]) {
+  return bibliography(
+    title,
+    indexes.map((index) => references[index]),
+  )
+}
+
+function bibliography(title: string, entries: { name: string; url: string }[]) {
   return (
     '<details><summary>' +
     esc(title) +
     '</summary><ul>' +
-    indexes
-      .map((index) => {
-        const { url, name } = references[index]
+    entries
+      .map(({ url, name }) => {
         return '<li><a href="' + esc(url) + '"><bdi>' + esc(name) + '</bdi> ↗</a></li>'
       })
       .join('') +
@@ -47,11 +55,22 @@ function links(title: string, indexes: number[]) {
   )
 }
 
-export function studyPage(code: string, suffix: string) {
+export function studyPage(code: string, suffix: string, chapter: number) {
   const language = languages.find((item) => item.code === code)
   if (!language) error(404)
   const { tag, path } = language
   const c = copy(code)
+  const f = fieldwork[code as keyof typeof fieldwork]
+  const number = (value: number, precision = 0) =>
+    new Intl.NumberFormat(tag, { maximumFractionDigits: precision }).format(value)
+  const models = [1200000, 2000000, 3000000]
+  const distance = (height: number, circumference: number) =>
+    number(Math.sqrt((circumference / Math.PI) * height + height ** 2)) + ' km'
+  const note = (chapters: string, content: string) =>
+    `<p><small>${esc(c.chapter)} <bdi>${chapters}</bdi></small> · ${esc(content)}</p>`
+  const fleet = chapter >= 398 ? note('398', f.fleet) : ''
+  const coast = chapter >= 361 ? note('361', f.coast) : ''
+
   const canonical = absoluteUrl(path)
   const root = code === 'fr' ? '/fr' : ''
   const title = esc(c.title + ' · Hunter Earth · ' + SITE_NAME)
@@ -91,7 +110,7 @@ export function studyPage(code: string, suffix: string) {
 <body><header><nav><a href="${root}/theories${suffix}">← ${esc(c.theories)}</a><a href="${root}/earth${suffix}">Hunter Earth ↗</a></nav>
 <nav dir="ltr" class="langs">${navigation}</nav></header>
 <main><article><small>Hunter Earth　/　${esc(c.hypothesis)}</small><h1>${esc(c.title)}</h1>
-<p class="by">Bruney · Explore Black Whale · <time datetime="2026-12-28">2026-12-28</time> · ${esc(c.chapter)} 359</p>
+<p class="by">Bruney · Explore Black Whale · <time datetime="2026-12-28">2026-12-28</time> · ${esc(c.chapter)} 359${chapter >= 398 ? ' · 361 · 398' : chapter >= 361 ? ' · 361' : ''}</p>
 <p class="intro">${esc(c.intro)}</p>
 <figure><svg viewBox="0 0 640 376" role="img" aria-label="${esc(c.diagram)}">
 <rect x="20" y="18" width="600" height="340" rx="12" stroke="#90c8c0" stroke-dasharray="6 4" fill="#18474e"/>
@@ -177,7 +196,44 @@ ${table([
   ['NGL – ' + c.tree, '3', '100'],
   [c.whale + ' – ' + c.palace, '3', '100'],
 ])}
-<p>${esc(c.random)}</p><p>${esc(c.conclusion)}</p>
+<p>${esc(c.random)}</p>
+${heading(7, f.horizonTitle)}
+<p>${esc(f.horizon)}</p>
+${table([
+  [c.circumference, c.tree + ' · 1 784 m', '991 m'],
+  ...models.map((km) => [number(km) + ' km', distance(1.784, km), distance(0.991, km)]),
+])}
+${coast}${fleet}
+${heading(8, f.seasons)}
+${note('182', f.shadows)}
+${note('1 · 39 · 64 · 265', f.climate)}
+${note('13 · 114 · 146', f.clock)}
+<p>${esc(f.bound)}</p>
+${heading(9, f.verdict)}
+<p>${esc(f.method)}</p>
+${table([
+  [c.circumference, 'Δφ = 360° × 19 851 / C', f.sunrise],
+  ...models.map((km, i) => [
+    number(km) + ' km',
+    number((360 * 19851) / km, 3) + '°',
+    ['13 min 09 s', '7 min 53 s', '5 min 15 s'][i],
+  ]),
+])}
+<p>${esc(f.result)}</p>
+${table([
+  [f.canon, c.tree + ' · 1 784 m', 'Kukuru · 3 722 m'],
+  ...(chapter >= 398 ? [[f.canon, 'Black Whale', '1 500 × 800 × 800 m']] : []),
+  [f.reconstruction, c.world, '≈ 29 241 × 19 851 km'],
+  [f.reconstruction, c.lake, '≈ 600 000 × 340 000 km'],
+  [f.choice, 'C ≈ 2 000 000 km', 'R ≈ 318 310 km'],
+  [f.choice, 'Ø ≈ 636 620 km', '4πR² ≈ 1.273 × 10¹² km²'],
+  [
+    f.share,
+    '29 241 × 19 851 km²',
+    '≈ ' + number((100 * 29241 * 19851 * Math.PI) / 2000000 ** 2, 3) + '%',
+  ],
+])}
+<p>${esc(c.conclusion)}</p>
 <h2>${esc(c.sources)}</h2>
 <p><a href="${root}/earth${suffix}">Hunter Earth ↗</a> · <a lang="${tag}" href="/fr${earthTheoryPath}${suffix || '?'}${suffix ? '&amp;' : ''}original=fr">${esc(c.original)}</a></p>
 ${links(c.works, [1, 2, 3, 4, 5, 6, 20, 21, 22])}
@@ -185,6 +241,10 @@ ${links(c.other, [0, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19])}
 ${links(
   c.skyTitle,
   Array.from({ length: 13 }, (_, i) => i + 23),
+)}
+${bibliography(
+  f.horizonTitle + ' · ' + f.seasons,
+  fieldSources.filter((ref) => ref.chapter <= chapter),
 )}
 ${links(c.images, references.map((_, i) => i).slice(36))}
 <p>${esc(c.names)} · anna-movies · hunter.noihjp · Springfield · RENOTE · Scribd · H-x-H Unlimited · Ameblo</p>
@@ -198,7 +258,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   if (!language) error(404)
   const suffix = chapter < latest ? '?chapter=' + chapter : ''
   const download = language.code === 'fr' && url.searchParams.get('original') === 'fr'
-  return new Response(download ? original : studyPage(language.code, suffix), {
+  return new Response(download ? original : studyPage(language.code, suffix, chapter), {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'content-language': language.tag,

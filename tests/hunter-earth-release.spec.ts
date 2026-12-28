@@ -22,3 +22,23 @@ test('Hunter Earth · keyboard search keeps the shared edition', async ({ page }
   await search.fill('Black Whale')
   await expect(earth.locator('#earth-results button')).toHaveCount(0)
 })
+
+test('Hunter Earth · answer once and finish the daily round', async ({ page }) => {
+  const earth = await openAtlas(page, '/earth?chapter=359')
+  await earth.getByRole('button', { name: 'Atlas menu', exact: true }).click()
+  const quiz = earth
+    .locator('details')
+    .filter({ has: page.locator('summary').filter({ hasText: 'Hunter challenges' }) })
+    .last()
+  await quiz.locator('summary').first().click()
+  await quiz.getByRole('button', { name: /Daily challenge/ }).click()
+  for (let i = 1; i <= 5; i++) {
+    await expect(quiz.locator('h3')).toContainText(i + '/5')
+    const choices = quiz.locator('button[aria-pressed]')
+    await choices.first().click()
+    await expect(choices.first()).toHaveAttribute('aria-pressed', 'true')
+    await expect(choices.last()).toHaveAttribute('aria-disabled', 'true')
+    await quiz.getByRole('button', { name: 'Continue', exact: true }).click()
+  }
+  await expect(quiz.locator('h3')).toHaveText(/Score · [0-5]\/5/)
+})

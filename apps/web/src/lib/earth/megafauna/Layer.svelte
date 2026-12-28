@@ -43,6 +43,8 @@
   )
   $: current = list.find((m) => m.id === id) ?? list[0]
   $: related = current && resemblance(current.id, all)
+  // Fade out before the local city renderer takes over.
+  $: opacity = Math.max(0, Math.min(1, (12 - pose.zoom) / 4))
   $: project = camera({ width, height }, pose)
   $: world = (radius({ width, height }, pose) * span) / (pose.flat ? 1.3 : 1)
   function focus(m: Motif) {
@@ -52,27 +54,29 @@
   }
 </script>
 
-<div class="field" class:submerged>
-  {#each list as m (m.id)}
-    {@const p = project(locationOf(m))}
-    {@const w = glyphWidth(m.id, mode, world, factor)}
-    {#if p.z > 0 && p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height}
-      <button
-        class="mark"
-        class:selected={m === current}
-        style:left={p.x + 'px'}
-        style:top={p.y + 'px'}
-        style:width={w + 'px'}
-        title={m[lang]}
-        aria-label={m[lang]}
-        on:click={() => focus(m)}
-      >
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path fill="currentColor" fill-rule="evenodd" d={symbol(m)} />
-        </svg>
-      </button>
-    {/if}
-  {/each}
+<div class="field" class:submerged style:opacity>
+  {#if opacity > 0}
+    {#each list as m (m.id)}
+      {@const p = project(locationOf(m))}
+      {@const w = glyphWidth(m.id, mode, world, factor)}
+      {#if p.z > 0 && p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height}
+        <button
+          class="mark"
+          class:selected={m === current}
+          style:left={p.x + 'px'}
+          style:top={p.y + 'px'}
+          style:width={w + 'px'}
+          title={m[lang]}
+          aria-label={m[lang]}
+          on:click={() => focus(m)}
+        >
+          <svg viewBox="0 0 64 40" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d={symbol(m)} />
+          </svg>
+        </button>
+      {/if}
+    {/each}
+  {/if}
 </div>
 <aside aria-label={tr('Megafauna', 'Mégafaune')}>
   <header>
@@ -230,6 +234,21 @@
     color: #8ef0ec;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .mark {
+      transition:
+        width 150ms ease,
+        color 150ms ease;
+    }
+  }
+  @media (max-width: 640px) {
+    aside {
+      top: auto;
+      bottom: 72px;
+      max-height: 34%;
+      width: calc(100% - 96px);
+    }
+  }
   .field {
     position: absolute;
     inset: 0;

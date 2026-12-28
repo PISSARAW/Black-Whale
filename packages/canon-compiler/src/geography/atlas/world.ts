@@ -1,8 +1,9 @@
+import { lakeKm, windowKm, humanKm } from './planet.js'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { compileDirectory } from '../compile.js'
 import { checkPoint, type Point } from '../coordinates.js'
-import { plot, frame, sizes, polygon, vertices, type Area } from './projection.js'
+import { frame, sizes, polygon, vertices, type Area } from './projection.js'
 import { mainlands } from './mainlands.js'
 import { islands } from './islands.js'
 import { powers } from './powers.js'
@@ -15,7 +16,10 @@ const lake = polygon(
   vertices(
     '74,239 113,165 194,116 274,87 339,94 420,135 495,138 569,115 634,83 738,96 810,119 888,186 929,266 903,309 913,379 835,453 764,474 679,503 593,470 507,455 425,469 355,505 257,486 164,446 130,398 87,346',
     'lake',
-  ),
+  ).map(([x, y]): Point => [
+    0.5 + (((x * 1000 - 501.5) / 855) * lakeKm.width) / windowKm.width,
+    0.5 + (((y * 600 - 294) / 422) * lakeKm.height) / windowKm.height,
+  ]),
 )
 const destination = polygon(
   { id: 'new-continent', place: 'he-120', source: 'voyage', view: 'lake', host: 'mobius' },
@@ -29,7 +33,12 @@ const exterior = polygon(
   { id: 'dark-window', place: 'he-110', source: 'layout', view: 'lake' },
   vertices('0,0 1000,0 1000,600 0,600', 'lake'),
 )
-const inset = { start: plot([420, 244], 'lake'), end: plot([580, 355.875], 'lake') }
+const width = humanKm.width / windowKm.width
+const height = humanKm.height / windowKm.height
+const inset = {
+  start: [0.5 - width / 2, 0.5 - height / 2] as Point,
+  end: [0.5 + width / 2, 0.5 + height / 2] as Point,
+}
 export const outerAtlas = { lake, destination, inset }
 export function toLake(p: Point): Point {
   checkPoint(frame('human'), p)

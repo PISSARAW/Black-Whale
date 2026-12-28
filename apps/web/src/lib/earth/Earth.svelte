@@ -159,7 +159,7 @@
   let unavailable = false
   let layer: LayerMode = 'clouds'
   $: viewer?.layers(layer)
-  let pose: Pose = { x: 0.5, y: 0.5, zoom: atlas.home, flat: true }
+  let pose: Pose = { x: 0.5, y: 0.5, zoom: atlas.home, flat: true, outer: atlas.outer }
   $: results = find(query)
   function visit(id: string) {
     const entry = entryFor(id)
@@ -324,12 +324,12 @@
           'Latitude, longitude et échelle angulaire simulées',
         )}
       >
-        <span style:width={bar.width + 'px'}>{bar.value}°</span> ≈ {coordinates(pose)}
+        <span style:width={bar.width + 'px'}>≈ {bar.value} km</span> ≈ {coordinates(pose)}
       </div>
       {#if measuring}<div class="notice" role="status">
           {distance == null
-            ? tr('Select two points · angular distance', 'Choisis deux points · distance angulaire')
-            : '≈ ' + distance.toFixed(3) + '°'}
+            ? tr('Select two points · model km', 'Choisis deux points · km simulés')
+            : '≈ ' + distance.toFixed(2) + ' km'}
         </div>{/if}
     {:else if failed}<span class="meter">{tr('Static map', 'Carte statique')}</span>{/if}
   </div>

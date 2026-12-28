@@ -33,9 +33,13 @@ describe('Hunter Earth editorial atlas', () => {
     expect([...atlas.unresolved, ...Object.keys(atlas.labels)].sort()).toEqual(registered.sort())
     expect(buildAtlas(root)).toEqual(atlas)
   })
-  it('uses distinct frames and preserves aspect ratio', () => {
+  it('preserves the source frame and fits the model aspect ratio', () => {
     const { start, end } = atlas.inset
-    expect(((end[0] - start[0]) * 1000) / ((end[1] - start[1]) * 600)).toBeCloseTo(256 / 179, 10)
+    expect(atlas.sizes.human).toEqual([256, 179])
+    expect(((end[0] - start[0]) * 1000) / ((end[1] - start[1]) * 600)).toBeCloseTo(
+      29241 / 19851,
+      10,
+    )
     for (const a of atlas.land)
       for (const p of a.points) {
         const q = toHuman(toLake(p))

@@ -1,3 +1,4 @@
+import { greedPixel } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { names } from './bridge/index.server'
 import type { Bundle } from './journey/bundle.server'
 import type { Atlas, Pin, XY } from './types'
@@ -10,7 +11,9 @@ import { sail } from './journey/sail'
 
 // Speculative arrival points, in pixels of the human-world drawing. Preserve
 // the reviewed catalogue and diagrams as independent sources of visibility.
+import { regionalPixels } from './regional'
 const local: Record<number, XY> = {
+  ...regionalPixels,
   9: [153, 138],
   10: [204, 49],
   11: [71, 125],
@@ -70,30 +73,8 @@ const local: Record<number, XY> = {
   131: [38.3, 121.3],
   // he-082 is inside he-008 in places.tsv. Illustrative only, no surveyed point.
   82: [207, 63],
-  89: [44, 163],
-  90: [38.1, 168],
-  91: [39.5, 162],
-  92: [42, 161],
-  93: [42.8, 165.4],
-  94: [41, 168],
   95: [161, 142],
-  96: [46.6, 162.38],
-  132: [62, 148],
-  133: [46.1, 162],
-  134: [45.55, 162.25],
-  135: [51.8, 158],
-  136: [46.8, 159.7],
-  137: [46, 165.4],
-  138: [52.5, 160.4],
-  139: [51.8, 163],
-  140: [54.2, 159.9],
-  141: [49.2, 158.7],
-  142: [54.6, 162.55],
-  143: [72.4, 160.2],
-  144: [74.2, 162.3],
-  145: [72, 163.8],
-  146: [74.3, 159.3],
-  147: [73, 161.5],
+
   153: [24.33, 84.6],
   154: [43, 85],
   155: [104.18, 139.64],
@@ -127,12 +108,6 @@ const local: Record<number, XY> = {
   183: [150.4, 141],
   184: [152, 138],
   185: [151, 135],
-  97: [75.5, 161],
-  98: [76.5, 160],
-  99: [76.6, 161.5],
-  100: [77, 160.4],
-  101: [77.3, 159.9],
-  102: [78.8, 161.7],
   103: [181, 72],
   104: [180.3, 71],
   105: [181.7, 73],
@@ -144,7 +119,6 @@ const local: Record<number, XY> = {
   113: [200, 70],
   128: [33, 132],
   129: [20, 139],
-  130: [40.3, 162.6],
 }
 const outer: Record<string, XY> = {
   118: [0.615, 0.504],
@@ -178,7 +152,8 @@ function positions(atlas: Atlas, b: Bundle) {
     const n = Number(id.slice(3))
     if (id === 'sector-mobius') return [0.492, 0.312]
     if (n === 114) return port(atlas)!
-    const p = local[n]
+    const pixel = local[n]
+    const p = pixel && n >= 155 && n <= 159 ? greedPixel(pixel) : pixel
     if (p) return convert([p[0] / 256, p[1] / 179])
     const at = fixed.get(id) ?? outer[id.startsWith('sector-') ? id.slice(7) : String(n)]
     if (!at) throw Error('Missing atlas position ' + id)

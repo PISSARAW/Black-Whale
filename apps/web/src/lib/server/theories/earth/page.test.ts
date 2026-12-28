@@ -25,6 +25,11 @@ async function read(path: string, limit?: number) {
 
 describe('Hunter Earth editorial theory', () => {
   const languages = theoryLanguages(earthTheoryPath)
+  it.each(languages)('accepts a final slash for $tag', async ({ path, tag }) => {
+    const response = await read(path + '/?chapter=359')
+    expect(response.headers.get('content-language')).toBe(tag)
+    await expect(read(path + '/', 358)).rejects.toMatchObject({ status: 404 })
+  })
   it('covers the site languages and retains every source', () => {
     expect(Object.keys(editions).sort()).toEqual(languages.map((l) => l.code).sort())
     expect(new Set(references.map((ref) => ref.url)).size).toBe(68)

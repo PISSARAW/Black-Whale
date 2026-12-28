@@ -14,7 +14,7 @@ import { navigatorZoom } from './zoom'
 import { approach, type Approach, smooth } from './urban/approach'
 import { inverse } from './nature/render'
 import { ruler, angle } from './navigation'
-import { pixelRatio } from './budget'
+import { surface } from './budget'
 import { overlay, type Overlay } from './journey/overlay'
 import { nature, type LayerMode } from './nature/client'
 import { camera, grid, radius } from './sphere'
@@ -224,10 +224,21 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     travel.zoom(change)
   }
   function resize() {
-    size = el.getBoundingClientRect()
-    const d = pixelRatio(size.width, size.height, devicePixelRatio)
-    el.width = Math.max(1, Math.round(size.width * d))
-    el.height = Math.max(1, Math.round(size.height * d))
+    const rect = el.getBoundingClientRect()
+    const target = surface(rect, devicePixelRatio)
+    if (!target) return
+    const d = target.scale
+    if (
+      size.width === rect.width &&
+      size.height === rect.height &&
+      el.width === target.width &&
+      el.height === target.height &&
+      ctx.getTransform().a === d
+    )
+      return
+    size = rect
+    if (el.width !== target.width) el.width = target.width
+    if (el.height !== target.height) el.height = target.height
     ctx.setTransform(d, 0, 0, d, 0, 0)
     update(pose)
   }

@@ -1,0 +1,162 @@
+<script lang="ts">
+  import { camera, radius, span } from '../sphere'
+  import type { Pose, XY } from '../types'
+  import { catalogue, type Motif } from './catalogue'
+  import { anchor } from './anchors'
+  import { reading, labels } from './evidence'
+  import { plates } from './sources'
+  import { glyphWidth, type Mode } from './scale'
+  export let pose: Pose
+  export let width: number
+  export let height: number
+  export let cap: number | null
+  export let fr: boolean
+  export let fly: (at: XY, zoom: number) => void
+  export let close: () => void
+  let mode: Mode = 'index'
+  let factor = 1
+  let id = ''
+  let uncertain = false
+  let expanded = true
+  const tr = (en: string, french: string) => (fr ? french : en)
+  let lang: 'fr' | 'en'
+  $: lang = fr ? 'fr' : 'en'
+  $: all = catalogue(cap)
+  $: list = all.filter((m) => uncertain || reading(m) === 'clear')
+  $: current = list.find((m) => m.id === id) ?? list[0]
+  $: project = camera({ width, height }, pose)
+  $: world = (radius({ width, height }, pose) * span) / (pose.flat ? 1.3 : 1)
+  function focus(m: Motif) {
+    id = m.id
+    expanded = true
+    fly(anchor(m.id), m.plate === 'route' ? 4 : 2.6)
+  }
+</script>
+
+<div class="field">
+  {#each list as m (m.id)}
+    {@const p = project(anchor(m.id))}
+    {@const w = glyphWidth(m.id, mode, world, factor)}
+    {#if p.z > 0 && p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height}
+      <button
+        class="mark"
+        class:selected={m === current}
+        style:left={p.x + 'px'}
+        style:top={p.y + 'px'}
+        style:width={w + 'px'}
+        title={m[lang]}
+        aria-label={m[lang]}
+        on:click={() => focus(m)}
+      >
+        {m.id}
+      </button>
+    {/if}
+  {/each}
+</div>
+<aside aria-label={tr('Megafauna', 'Mégafaune')}>
+  <header>
+    <button aria-expanded={expanded} on:click={() => (expanded = !expanded)}>
+      {expanded ? '−' : '+'}
+      {tr('Megafauna', 'Mégafaune')} · {list.length}
+    </button>
+    <button aria-label={tr('Close', 'Fermer')} on:click={close}>×</button>
+  </header>
+  {#if expanded}
+    <small>
+      {tr(
+        'Interpretive positions · actual sizes unknown',
+        'Positions interprétées · tailles réelles inconnues',
+      )}
+    </small>
+    <label>
+      <input type="checkbox" bind:checked={uncertain} />
+      {tr('Include uncertain forms', 'Inclure les formes incertaines')}
+    </label>
+    <select
+      aria-label={tr('Motif', 'Motif')}
+      value={current?.id}
+      on:change={(e) => {
+        const m = list.find((m) => m.id === e.currentTarget.value)
+        if (m) focus(m)
+      }}
+    >
+      {#each list as m}<option value={m.id}>{m.id} · {m[lang]}</option>{/each}
+    </select>
+    {#if current}
+      <button on:click={() => focus(current)}>{tr('Locate', 'Localiser')}</button>
+      <small>{plates[current.plate][lang]} · {labels[lang][reading(current)]}</small>
+    {/if}
+    <select aria-label={tr('Scale', 'Échelle')} bind:value={mode}>
+      <option value="index">{tr('Symbols', 'Symboles')}</option>
+      <option value="plate">{tr('Drawing ratios', 'Proportions du dessin')}</option>
+      <option value="study">{tr('Size study', 'Simulation de taille')}</option>
+    </select>
+    {#if mode === 'study'}<label>
+        ×{factor}<input type="range" min=".25" max="4" step=".25" bind:value={factor} />
+      </label>{/if}
+  {/if}
+</aside>
+
+<style>
+  .field {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .mark {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    background: #102c38;
+    border-radius: 50%;
+    min-height: 28px;
+    border: 1px solid #90e6da;
+    padding: 0;
+    color: white;
+  }
+  .selected,
+  .mark:hover {
+    color: #ffd78a;
+    z-index: 1;
+    border-color: currentColor;
+  }
+  aside {
+    position: absolute;
+    z-index: 4;
+    left: 12px;
+    top: 76px;
+    max-height: calc(100% - 170px);
+    overflow: auto;
+    width: min(270px, calc(100% - 86px));
+    padding: 10px;
+    background: #09202df5;
+    border: 1px solid #568184;
+    border-radius: 14px;
+    color: #ebfaf7;
+    display: grid;
+    gap: 7px;
+    font: 14px/1.35 system-ui;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+  }
+  aside button,
+  select {
+    background: #173745;
+    color: inherit;
+    border: 1px solid #456475;
+    padding: 6px;
+    border-radius: 7px;
+    font: inherit;
+    min-width: 0;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  small {
+    color: #b7d8d6;
+  }
+</style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { commentLink } from '$lib/redditComment'
   import type { Revision } from '$lib/server/theories/registry'
   import VideoPassages from './VideoPassages.svelte'
   let { row, fr }: { row: Revision; fr: boolean } = $props()
@@ -23,6 +24,9 @@
       ? 'Les repères § comptent les blocs de texte du billet, titres et listes compris, hors images seules. Ces reformulations ne changent pas le score.'
       : '§ counts text blocks in the post including headings and list items, excluding standalone images. These paraphrases do not affect the score.'}
   </p>
+  {#if review?.comment}<a href={commentLink(row.sources[0].url, review.comment)} rel="noreferrer"
+      >{fr ? 'Commentaire d’origine' : 'Original comment'} ↗</a
+    >{/if}
   {#if review?.note}<p>{review.note[lang]}</p>{/if}
   {#each row.sourceArguments ?? [] as point (point.id)}
     {#if point.passage.kind === 'text' && point.sourceUrl === row.sources[0].url}
@@ -31,7 +35,11 @@
         <strong>{labels[point.stance][lang]}</strong> · {#if section.startsWith('u/')}{fr
             ? 'Commentaire de'
             : 'Comment by'}
-        {/if}<bdi>{section}</bdi>
+        {/if}
+        {#if point.passage.comment}<a
+            href={commentLink(point.sourceUrl, point.passage.comment)}
+            rel="noreferrer">{section} ↗</a
+          >{:else}<bdi>{section}</bdi>{/if}
         <p>{point.premise[lang]} {point.reasoning[lang]}</p>
       </div>
     {/if}

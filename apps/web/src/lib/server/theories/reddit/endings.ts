@@ -245,7 +245,21 @@ export const endings: Threads = {
   },
   'bw-080': {
     post: '1yfde2f',
-    points: [],
+    points: [
+      {
+        stance: 'objection',
+        section: 'u/BigSilverr',
+        comment: '19tssmfspo2kh',
+        premise: {
+          fr: 'Le scénario fait mourir Chrollo seul face à Hisoka pour couvrir la fuite des autres.',
+          en: 'The scenario has Chrollo die fighting Hisoka alone to cover the others’ escape.',
+        },
+        reasoning: {
+          fr: 'u/BigSilverr demande quel élément du manga permet de prédire ce détail et met en doute la distinction entre cette proposition et une fiction de fans.',
+          en: 'u/BigSilverr asks what evidence predicts this specific detail and questions what distinguishes the proposal from fan fiction.',
+        },
+      },
+    ],
     note: {
       fr: 'Scénario de fans relayé du coréen, sans confirmation de la fin de Togashi. § 11–12 · Après le silence de Kurapika, Chrollo affronte Hisoka seul pour laisser fuir ses compagnons. La victoire sans sourire de Hisoka conclut la scène. Aucun indice indépendant ne prédit la mort de Chrollo.',
       en: 'Fan scenario relayed from Korean, without confirmation of Togashi’s ending. § 11–12 · After Kurapika’s silence, Chrollo faces Hisoka alone to buy time for his companions. Hisoka’s joyless victory ends the scene. No independent clue predicts Chrollo’s death.',
@@ -253,7 +267,21 @@ export const endings: Threads = {
   },
   'bw-081': {
     post: '1yfde2f',
-    points: [],
+    points: [
+      {
+        stance: 'objection',
+        section: 'u/BigSilverr',
+        comment: '19tssmfspo2kh',
+        premise: {
+          fr: 'Le scénario place un noyau rituel dans la coque du navire.',
+          en: 'The scenario places a ritual core inside the hull.',
+        },
+        reasoning: {
+          fr: 'u/BigSilverr demande quel élément du manga permet de prédire ce détail et met en doute la distinction entre cette proposition et une fiction de fans.',
+          en: 'u/BigSilverr asks what evidence predicts this specific detail and questions what distinguishes the proposal from fan fiction.',
+        },
+      },
+    ],
     note: {
       fr: 'Scénario de fans relayé du coréen, sans confirmation de la fin de Togashi. § 9–10 · La découverte des enfants infiltrés de Beyond accompagne celle d’un noyau rassemblant le Nen des princes morts dans la coque. Le récit juxtapose ces révélations sans démontrer le mécanisme de collecte.',
       en: 'Fan scenario relayed from Korean, without confirmation of Togashi’s ending. § 9–10 · The discovery of Beyond’s infiltrated children accompanies that of a hull core storing dead princes’ Nen. The story places these revelations together without demonstrating how collection works.',
@@ -315,7 +343,21 @@ export const endings: Threads = {
   },
   'bw-084': {
     post: '1yfde2f',
-    points: [],
+    points: [
+      {
+        stance: 'objection',
+        section: 'u/BigSilverr',
+        comment: '19tssmfspo2kh',
+        premise: {
+          fr: 'Le scénario attribue la mort du quatrième prince à l’effondrement du rituel de Morena.',
+          en: 'The scenario attributes the fourth prince’s death to the collapse of Morena’s ritual.',
+        },
+        reasoning: {
+          fr: 'u/BigSilverr demande quel élément du manga permet de prédire ce détail et met en doute la distinction entre cette proposition et une fiction de fans.',
+          en: 'u/BigSilverr asks what evidence predicts this specific detail and questions what distinguishes the proposal from fan fiction.',
+        },
+      },
+    ],
     note: {
       fr: 'Scénario de fans relayé du coréen, sans confirmation de la fin de Togashi. § 8 et 14 · Hisoka épargne le prince. Le récit le fait ensuite mourir dans l’effondrement du rituel de Morena pendant le sauvetage de Woble, sans préciser comment il y serait lié.',
       en: 'Fan scenario relayed from Korean, without confirmation of Togashi’s ending. § 8 and 14 · Hisoka spares the prince. The story later kills him in the collapse of Morena’s ritual during Woble’s rescue without specifying how he is connected to it.',

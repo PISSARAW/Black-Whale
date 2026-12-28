@@ -2,7 +2,7 @@ import type { Revision } from './registry'
 
 type Passage =
   | { kind: 'video' | 'transcript' | 'timed-summary'; startSeconds: number; endSeconds?: number }
-  | { kind: 'text' | 'description'; section: string }
+  | { kind: 'text' | 'description'; section: string; comment?: string }
 
 /** A paraphrase of reasoning in the cited publication, never an editorial score. */
 export interface SourceArgument {
@@ -45,15 +45,26 @@ function complete(copy: Revision['summary']) {
   return !!copy.fr.trim() && !!copy.en.trim()
 }
 
+function validComment(id?: string) {
+  return id === undefined || /^[a-z0-9]+$/.test(id)
+}
+
 export function validSourceArguments(row: Revision) {
   const review = row.redditReview
   if (review) {
     if (row.sources[0]?.platform !== 'Reddit') return false
+    if (!validComment(review.comment)) return false
     if (review.note && !complete(review.note)) return false
     if (review.supplement && !validSupplement(row, review)) return false
   }
   return validPoints(row, row.sourceArguments ?? [], (arg) => {
     const source = row.sources.find((s) => s.url === arg.sourceUrl)
+    if (
+      'comment' in arg.passage &&
+      arg.passage.comment !== undefined &&
+      (source?.platform !== 'Reddit' || !validComment(arg.passage.comment))
+    )
+      return false
     return !!source && validPassage(arg.passage, source.platform === 'YouTube')
   })
 }

@@ -1,3 +1,7 @@
+import { archiveScenes } from './fans/archiveScenes'
+import { readDataFile } from '../data-files'
+import { readableEvent } from '../eventReveals'
+import type { CuratedEvent } from '../eventSources'
 import { encounterAt, type EncounterPosition } from '@black-whale/world-model'
 import { readerFactsAt } from '../theoryContext'
 import { visiblePeople } from '../warPeople'
@@ -108,11 +112,13 @@ async function interpret(rule: Rule, chapter: number, actors: string[]) {
   return { effect, reason } as const
 }
 
+const archiveIds = new Set(archiveScenes.map((scene) => scene.eventId))
+
 type Scope = {
   chapter: number
   abilities: Awaited<ReturnType<typeof loadAbilityVisibility>>
   people: Set<string>
-  facts: Map<string, Awaited<ReturnType<typeof readerFactsAt>>[number]>
+  facts: Map<string, { eventId: string; chapter: number; href: string }>
 }
 
 function appendAbilities(
@@ -181,10 +187,11 @@ async function assessEntry(entry: Entry, scope: Scope) {
 
 export async function evaluateEntries(entries: Entry[], chapter: number) {
   if (!entries.length || !Number.isSafeInteger(chapter) || chapter < 359) return []
-  const [facts, people, abilities] = await Promise.all([
+  const [facts, people, abilities, archive] = await Promise.all([
     readerFactsAt(chapter),
     visiblePeople(chapter),
     loadAbilityVisibility(),
+    readDataFile<CuratedEvent[]>('events/events.json'),
   ])
   const scope: Scope = {
     chapter,
@@ -192,10 +199,28 @@ export async function evaluateEntries(entries: Entry[], chapter: number) {
     people: new Set(people.map((person) => person.id)),
     facts: new Map(facts.map((fact) => [fact.eventId, fact])),
   }
+  addArchiveContexts(scope, archive)
   return Promise.all(entries.map((entry) => assessEntry(entry, scope)))
 }
 
 export async function evaluateEntry(entry: Entry, chapter: number) {
   const [result] = await evaluateEntries([entry], chapter)
   return result
+}
+
+function addArchiveContexts(scope: Scope, archive: CuratedEvent[]) {
+  const { chapter } = scope
+  // The voyage clock excludes pre-departure scenes and flashbacks. Only load
+  // explicitly reviewed contexts, without inventing timestamps or positions.
+  for (const { id, chapter: number, sources } of archive) {
+    if (
+      !archiveIds.has(id) ||
+      scope.facts.has(id) ||
+      number > chapter ||
+      !readableEvent(id, chapter)
+    )
+      continue
+    if (!sources?.some((s) => s.chapterId === 'ch-' + number)) continue
+    scope.facts.set(id, { eventId: id, chapter: number, href: '/events/' + encodeURIComponent(id) })
+  }
 }

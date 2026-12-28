@@ -4,7 +4,7 @@ import { theories } from '../catalog'
 import { registryAt } from '../registry'
 import { theoryPath } from '../paths'
 import { atomicHypothesesAt } from '../atomicHypotheses'
-import { readingAt } from '../hypothesisReviews'
+import { readingAt, type ReviewedHypothesis } from '../hypothesisReviews'
 import type { AssessedHypothesis } from '../feasibility/world'
 import type { AtomicHypothesis } from '../atoms/model'
 import type { Reference, Verdict } from '../readings/model'
@@ -87,7 +87,10 @@ function buildGraph(chapter: number) {
 
 // Keep one reading limit in memory. Never serialize the whole graph to the browser.
 let cache: { chapter: number; graph: Map<string, Link[]> } | undefined
-export function crosscheck(points: AssessedHypothesis[], chapter: number): ConnectedHypothesis[] {
+export function crosscheck<T extends ReviewedHypothesis>(
+  points: T[],
+  chapter: number,
+): (T & Pick<ConnectedHypothesis, 'links' | 'distinction'>)[] {
   if (!points.length || !Number.isSafeInteger(chapter) || chapter < 359) return []
   if (cache?.chapter !== chapter) cache = { chapter, graph: buildGraph(chapter) }
   const { graph } = cache

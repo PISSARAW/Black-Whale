@@ -9,10 +9,14 @@
   let rank = $state(-1)
   let page = $state(0)
   const size = 5
-  const branches = $derived(match.links.filter((n) => rank === -1 || n.rank === rank))
+  const branches = $derived(
+    match.links.filter(
+      (n) => rank === -1 || (rank === 7 ? n.rank < 4 || n.checks || n.prompt : n.rank === rank),
+    ),
+  )
   const pages = $derived(Math.ceil(branches.length / size))
   const nodes = $derived(branches.slice(page * size, (page + 1) * size))
-  const kinds = $derived([...new Set(match.links.map((n) => n.rank))])
+  const kinds = $derived([...new Set(match.links.filter((n) => n.rank !== 6).map((n) => n.rank))])
   const evidence = $derived(match.scenes.filter((s) => s.a.length))
   function path(left: string, right: string) {
     return $link('/theories/arena?chapter=' + chapter + '&a=' + left + '&b=' + right)
@@ -22,6 +26,9 @@
     page = 0
   }
   function direction(node: Match['links'][number]) {
+    if (node.rank >= 4 && node.checks)
+      return (fr ? 'Liens entre hypothèses' : 'Claim links') + ' · ' + node.checks
+    if (node.prompt) return fr ? 'Question de comparaison' : 'Comparison question'
     if (node.rank !== 1) return labels[node.rank][lang]
     if (node.requiredBy === 'a') return fr ? 'Condition requise par A' : 'Required by A'
     return fr ? 'Dépend de A' : 'Requires A'
@@ -33,6 +40,11 @@
     <button type="button" aria-pressed={rank === -1} onclick={() => choose(-1)}
       >{fr ? 'Tous les liens' : 'All links'} · {match.links.length}</button
     >
+    {#if match.links.some((n) => n.rank < 4 || n.checks || n.prompt)}
+      <button type="button" aria-pressed={rank === 7} onclick={() => choose(7)}
+        >{fr ? 'Comparaisons ciblées' : 'Focused comparisons'}</button
+      >
+    {/if}
     {#each kinds as k (k)}
       <button type="button" aria-pressed={rank === k} onclick={() => choose(k)}
         >{labels[k][lang]} · {match.links.filter((n) => n.rank === k).length}</button

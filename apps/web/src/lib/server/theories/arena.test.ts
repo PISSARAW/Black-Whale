@@ -72,3 +72,51 @@ describe('Theory Arena', () => {
     expect(arena([], archive, { chapter: 359, left: null, right: null }).match).toBeNull()
   })
 })
+
+it('offers a documented comparison and a bilingual review for every catalogue entry', async () => {
+  const entries = registryAt(theories, 420)
+  const archive = await theoryArchive()
+  expect(entries.length).toBeGreaterThanOrEqual(155)
+  let count = 0
+  for (const entry of entries) {
+    const match = arena(entries, archive, { chapter: 420, left: entry.id, right: null }).match!
+    const side = match.sides[0]
+    expect(Boolean(match.checks.length || match.prompt || match.relation.rank < 4), entry.id).toBe(
+      true,
+    )
+    expect(side.assessment, entry.id).toEqual(
+      archive.series[entry.id].filter((s) => s.chapter <= 420).at(-1)!.assessment,
+    )
+    expect(side.points.length, entry.id).toBeGreaterThan(0)
+    for (const point of side.points) {
+      count++
+      expect(point.review?.references.length, point.id).toBeGreaterThan(0)
+      for (const field of [
+        point.claim,
+        point.test,
+        point.review!.reason,
+        point.review!.objection,
+      ]) {
+        expect(field.fr.trim() && field.en.trim(), point.id).toBeTruthy()
+      }
+    }
+  }
+  expect(count).toBeGreaterThanOrEqual(384)
+}, 15000)
+
+it('keeps questions separate from evidence and respects the edition and reading limit', async () => {
+  const forward = await compare('bw-100', 'bw-147')
+  const reverse = await compare('bw-147', 'bw-100')
+  expect(forward.prompt?.fr).toContain('casino')
+  expect(reverse.prompt).toEqual(forward.prompt)
+  expect(forward.relation.rank).toBeGreaterThanOrEqual(4)
+  const early = await compare('bw-003', 'bw-127', 419)
+  expect(early.prompt).toBeUndefined()
+  for (const side of early.sides)
+    for (const p of side.points) {
+      expect(p.since).toBeLessThanOrEqual(419)
+      expect(
+        p.review?.references.every((r) => r.number === 'volume-0' || r.number <= 419) ?? true,
+      ).toBe(true)
+    }
+})

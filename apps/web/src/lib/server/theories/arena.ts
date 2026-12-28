@@ -1,3 +1,8 @@
+import { crosscheck } from './crosschecks'
+import { reviewedHypothesesAt } from './hypothesisReviews'
+import { voyagePath } from '../voyageNotes'
+import { editorialReviewAt } from './editorialReviews'
+import { questions } from './arenaQuestions'
 import { theoryPath } from './paths'
 import { historyAt, type Archive } from './history'
 import type { registryAt } from './registry'
@@ -186,10 +191,41 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
     cards.find((c) => c.id === 'beyond-no-royal-child') ??
     cards[0]
   if (cards.length < 2) return { choices, match: null }
+  const chapter = selection.chapter
+  function dossier(card: Card) {
+    const entry = entries.find((e) => e.id === card.id)!
+    return crosscheck(reviewedHypothesesAt(entry, chapter, voyagePath), chapter)
+  }
+  const first = dossier(left)
+  const comparisons = first.flatMap((point) =>
+    point.links
+      .filter((link) => link.theory !== left.id)
+      .map((link) => ({
+        a: point.claim,
+        b: link.claim,
+        kind: link.kind,
+        reason: link.reason,
+        target: link.theory,
+      })),
+  )
+  const prompts = new Map<string, Copy>()
+  if (chapter >= 420) {
+    const key = (n: number) => 'bw-' + String(n).padStart(3, '0') + '/1'
+    for (const [a, b, fr, en] of questions) {
+      if (left.key === key(a)) prompts.set(key(b), { fr, en })
+      if (left.key === key(b)) prompts.set(key(a), { fr, en })
+    }
+  }
   const neighbours = cards
     .filter((c) => c.id !== left.id)
-    .map((card) => ({ card, link: relation(left, card) }))
-    .sort((a, b) => a.link.rank - b.link.rank || b.link.actors.length - a.link.actors.length)
+    .map((card) => {
+      const link = relation(left, card)
+      const checks = comparisons.filter((c) => c.target === card.id)
+      const prompt = prompts.get(card.key)
+      const order = link.rank < 4 ? link.rank : checks.length ? 4 : prompt ? 5 : link.rank + 2
+      return { card, link, checks, prompt, order }
+    })
+    .sort((a, b) => a.order - b.order || b.link.actors.length - a.link.actors.length)
   const selected = neighbours.find((n) => n.card.id === selection.right) ?? neighbours[0]
   const sides = [left, selected.card].map((card) => {
     const row = historyAt(
@@ -199,6 +235,11 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
     )
     return {
       id: row.id,
+      notes: editorialReviewAt(row, chapter),
+      points: (card === left ? first : dossier(card)).map(({ links, ...point }) => ({
+        ...point,
+        related: links.filter((l) => l.theory === card.id).map((l) => l.reason),
+      })),
       path: theoryPath(row.id),
       current: row.current,
       assessment: row.assessment,
@@ -213,8 +254,10 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
   })
   const evidence = sides.map((side) => side.assessment.claims.flatMap((claim) => claim.evidence))
   const links = neighbours
-    .filter((n) => n.link.rank < 6)
-    .map(({ card, link }) => ({
+    .filter((n) => n.order < 8)
+    .map(({ card, link, checks, prompt }) => ({
+      checks: checks.length,
+      prompt,
       id: card.id,
       title: card.title,
       rank: link.rank,
@@ -226,6 +269,8 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
       sides,
       links,
       relation: selected.link,
+      checks: selected.checks,
+      prompt: selected.prompt,
       scenes: compareEvidence(evidence[0], evidence[1]),
     },
   }

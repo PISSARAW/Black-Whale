@@ -16,12 +16,12 @@ export function withRedditPassages(theory: Theory): Theory {
   const source = first.sources[0]
   if (source.platform !== 'Reddit' || source.url.split('/comments/')[1]?.split('/')[0] !== post)
     throw new Error('Mismatched Reddit source for ' + theory.id)
-  const args: SourceArgument[] = points.map(({ section, ...point }, i) => ({
+  const args: SourceArgument[] = points.map(({ section, comment, ...point }, i) => ({
     ...point,
     id: 'reddit-' + (i + 1),
     hypothesisId: 'claim',
     sourceUrl: source.url,
-    passage: { kind: 'text', section },
+    passage: { kind: 'text', section, ...(comment ? { comment } : {}) },
   }))
   return {
     ...theory,

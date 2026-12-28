@@ -119,10 +119,15 @@ it('reviews 47 posts across 61 claims with separate reader attribution', () => {
   }
   expect(written).toBe(100)
   expect(readers.sort()).toEqual([
+    'u/BigSilverr',
+    'u/BigSilverr',
+    'u/BigSilverr',
     'u/Condoriano-sensei',
     'u/InariiSieg',
     'u/No_Park_6256',
+    'u/Prism_Zet',
     'u/reChrawnus',
+    'u/stephmode',
   ])
 })
 
@@ -132,7 +137,7 @@ it('keeps predictions and the same-title video separate from post evidence', () 
       .filter((r) => !r.current.sourceArguments?.length)
       .map((r) => r.id)
       .sort(),
-  ).toEqual(['bw-041', 'bw-080', 'bw-081', 'bw-084', 'bw-138', 'bw-139', 'bw-142', 'bw-150'])
+  ).toEqual(['bw-041', 'bw-142', 'bw-150'])
   for (const id of ['bw-012', 'bw-041', 'bw-042', 'bw-080', 'bw-081', 'bw-084']) {
     expect(reviewed(id).redditReview?.note?.fr).toBeTruthy()
     expect(reviewed(id).redditReview?.note?.en).toBeTruthy()

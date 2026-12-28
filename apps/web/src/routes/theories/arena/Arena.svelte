@@ -2,6 +2,7 @@
   import { absoluteUrl } from '$lib/seo/config'
   import Seo from '$lib/components/Seo.svelte'
   import { tools } from '$lib/guide/tools'
+  import Dossier from './Dossier.svelte'
   import TheoryGraph from './TheoryGraph.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
   import Picker from './Picker.svelte'
@@ -40,6 +41,13 @@
     ['Même thème', 'Same topic'],
     ['Aucun lien établi', 'No established link'],
   ]
+  const kinds = {
+    conflict: ['Contradiction conditionnelle', 'Conditional conflict'],
+    same: ['Même hypothèse', 'Same claim'],
+    requires: ['A nécessite B', 'A requires B'],
+    neededBy: ['B nécessite A', 'B requires A'],
+    reinforces: ['Renforcement mutuel', 'Mutual support'],
+  }
   const effects = {
     support: ['Indice favorable', 'Supporting clue'],
     objection: ['Objection', 'Objection'],
@@ -130,8 +138,14 @@
       >
       <a href="#graph">{fr ? 'Explorer les liens' : 'Explore connections'} ↓</a>
     </div>
-    <div class="finding">
-      <strong>{labels[relation.rank][lang]}</strong>
+    <div class="finding" id="comparison">
+      <strong
+        >{relation.rank === 6 && (match.checks.length || match.prompt)
+          ? fr
+            ? 'Comparaison ciblée'
+            : 'Focused comparison'
+          : labels[relation.rank][lang]}</strong
+      >
       {#if relation.complement}<p>{relation.complement[$locale]}</p>{/if}
       {#if relation.requiredBy}<p>
           {relation.requiredBy === 'a' ? 'A' : 'B'}
@@ -141,7 +155,27 @@
       {#if data.names.length}<p>
           {fr ? 'En commun' : 'In common'} · {data.names.join(' · ')}
         </p>{/if}
-      {#if relation.rank >= 4}
+      {#if match.prompt}<h3>{fr ? 'Question de comparaison' : 'Comparison question'}</h3>
+        <p>{match.prompt[$locale]}</p>{/if}
+      {#if match.checks.length}
+        <h3>{fr ? 'Liens entre hypothèses' : 'Links between claims'}</h3>
+        <p>
+          {fr
+            ? 'Ces liens concernent uniquement les propositions citées. Ils ne modifient pas les scores.'
+            : 'These links apply only to the claims shown. Scores are unchanged.'}
+        </p>
+        {#each match.checks as check (check)}
+          <div class="claim">
+            <small>{kinds[check.kind][lang]}</small>
+            <div class="pair">
+              <p>A · {check.a[$locale]}</p>
+              <p>B · {check.b[$locale]}</p>
+            </div>
+            <strong>{check.reason[$locale]}</strong>
+          </div>
+        {/each}
+      {/if}
+      {#if relation.rank >= 4 && !match.checks.length && !match.prompt}
         <p>
           {fr
             ? 'Aucune opposition logique documentée. Un personnage commun ne suffit pas à établir un accord.'
@@ -175,6 +209,12 @@
             <a href={source.url} rel="noreferrer">{source.author} · {source.published} ↗</a>
             {#if source.credit}<small>{source.credit[$locale]}</small>{/if}
           {/each}
+          <Dossier {side} chapter={data.chapter} />
+          <a href={$link(base + '&a=' + side.id + '#comparison')}>
+            {fr
+              ? 'Voir la comparaison proposée pour cette théorie'
+              : 'See the suggested comparison for this theory'} →
+          </a>
         </article>
       {/each}
     </div>

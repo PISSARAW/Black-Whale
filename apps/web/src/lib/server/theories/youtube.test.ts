@@ -9,21 +9,6 @@ it('indexes each video claim by channel only at its spoiler threshold', async ()
   expect(rows).toHaveLength(44)
   const sources = rows.map((row) => row.current.sources[0])
   expect(new Set(sources.map((source) => source.url)).size).toBe(26)
-  // Pre-departure scenes and the Meteor City flashback have no shipboard timestamp.
-  const outsideTimeline = [
-    'bw-095',
-    'bw-108',
-    'bw-114',
-    'bw-115',
-    'bw-116',
-    'bw-117',
-    'bw-118',
-    'bw-119',
-    'bw-120',
-    'bw-121',
-    'bw-122',
-    'bw-123',
-  ]
   for (const { id, current } of rows) {
     const [source] = current.sources
     expect(source.platform).toBe('YouTube')
@@ -36,7 +21,7 @@ it('indexes each video claim by channel only at its spoiler threshold', async ()
       registryAt(theories, current.chapter, id),
       current.chapter,
     )
-    const expected = outsideTimeline.includes(id) ? [] : [{ effect: 'context' }]
+    const expected = [{ effect: 'context' }]
     expect.soft(result.assessment.claims[0].evidence, id).toMatchObject(expected)
     expect(result.assessment.score, id).toBeNull()
   }

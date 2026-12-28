@@ -2,18 +2,48 @@ import type { Threads } from './types'
 export const december: Threads = {
   'bw-138': {
     post: '1yn42ob',
-    points: [],
+    comment: '19u9hwdpw66bp',
+    points: [
+      {
+        stance: 'support',
+        section: 'u/stephmode',
+        comment: '19u9i9int2t8k',
+        premise: {
+          fr: 'En réponse à u/AcceptableWish731, u/stephmode invoque les transferts de corps déjà observés.',
+          en: 'Replying to u/AcceptableWish731, u/stephmode points to earlier body swaps.',
+        },
+        reasoning: {
+          fr: 'Ce précédent rend plausible à ses yeux un dénouement où l’esprit du neuvième prince occupe un autre corps.',
+          en: 'That precedent makes an ending where the ninth prince inhabits another body seem plausible to the commenter.',
+        },
+      },
+    ],
     note: {
-      fr: 'u/AcceptableWish731 propose ce scénario en commentaire, sans démonstration détaillée.',
-      en: 'u/AcceptableWish731 suggests this scenario in a comment without a detailed argument.',
+      fr: 'u/AcceptableWish731 répartit les rôles entre le premier prince (Bête), le neuvième (esprit) et le troisième ou le quatrième (corps). La réponse ne justifie ni le choix de l’hôte ni le transfert de la Bête.',
+      en: 'u/AcceptableWish731 assigns the beast to the first prince, the mind to the ninth and the body to the third or fourth. The reply does not explain the choice of host or the transfer of the beast.',
     },
   },
   'bw-139': {
     post: '1yn42ob',
-    points: [],
+    comment: '19u9m20f9vptu',
+    points: [
+      {
+        stance: 'support',
+        section: 'u/Prism_Zet',
+        comment: '19u9m20f9vptu',
+        premise: {
+          fr: 'u/Prism_Zet rapproche le rituel du projet de Benjamin de réunir des pouvoirs.',
+          en: 'u/Prism_Zet draws an analogy with Benjamin’s plan to accumulate powers.',
+        },
+        reasoning: {
+          fr: 'Si le rite absorbe le Nen et les Bêtes de plusieurs princes, le nombre de participants compterait davantage que l’identité du vainqueur. Une entité pourrait ainsi régner de génération en génération.',
+          en: 'If the rite absorbs several princes’ Nen and beasts, the number of participants would matter more than the winner’s identity. One entity could then rule across generations.',
+        },
+      },
+    ],
     note: {
-      fr: 'u/Prism_Zet propose ce scénario en commentaire, sans démonstration détaillée.',
-      en: 'u/Prism_Zet suggests this scenario in a comment without a detailed argument.',
+      fr: 'Le commentaire évoque une entité. L’identifier à un ancien roi et faire du vainqueur son hôte sont des hypothèses supplémentaires de la fiche.',
+      en: 'The comment suggests an entity. Identifying it as a former king and making the winner its host are additional hypotheses tested here.',
     },
   },
   'bw-140': {
@@ -49,10 +79,11 @@ export const december: Threads = {
   },
   'bw-142': {
     post: '1yn42ob',
+    comment: '19ub9dpw5b340',
     points: [],
     note: {
-      fr: 'u/TextureSurprised propose ce scénario en commentaire, sans démonstration détaillée.',
-      en: 'u/TextureSurprised suggests this scenario in a comment without a detailed argument.',
+      fr: 'u/TextureSurprised présente la prise du corps de Rice par un homme d’Halkenburg comme une piste populaire. Le commentaire ne nomme pas cet homme et ne décrit aucun transfert.',
+      en: 'u/TextureSurprised describes a takeover of Rice by one of Halkenburg’s men as a popular theory. The comment neither names the man nor describes a transfer.',
     },
   },
   'bw-143': {
@@ -167,10 +198,11 @@ export const december: Threads = {
   },
   'bw-150': {
     post: '1yn42ob',
+    comment: '19ub9dpw5b340',
     points: [],
     note: {
-      fr: 'u/TextureSurprised propose ce scénario en commentaire, sans démonstration détaillée.',
-      en: 'u/TextureSurprised suggests this scenario in a comment without a detailed argument.',
+      fr: 'u/TextureSurprised imagine que le tatoueur du quatrième prince serait l’un des trois ravisseurs de Sarasa. Le commentaire ne donne aucun signe permettant de le reconnaître.',
+      en: 'u/TextureSurprised suggests the fourth prince’s tattoo artist was one of Sarasa’s three abductors. The comment offers no identifying feature.',
     },
   },
   'bw-151': {

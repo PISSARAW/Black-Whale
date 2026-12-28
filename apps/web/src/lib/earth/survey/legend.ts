@@ -1,0 +1,30 @@
+export const terms: Record<string, [string, string]> = {
+  unknown: ['Unlocated', 'Non situé'],
+  relative: ['Relative position', 'Position relative'],
+  area: ['Area', 'Zone'],
+  landmark: ['Landmark', 'Repère'],
+  mobile: ['Moving', 'Mobile'],
+  register: ['Place register', 'Registre des lieux'],
+  special: ['Kurapika special', 'Hors-série Kurapika'],
+  game: ['Video game', 'Jeu vidéo'],
+  anime: ['Anime', 'Anime'],
+  film: ['Film', 'Film'],
+  spinOff: ['Spin-off', 'Récit dérivé'],
+  inside: ['Inside', 'Dans'],
+  near: ['Near', 'Près de'],
+  northOf: ['North of', 'Au nord de'],
+  southOf: ['South of', 'Au sud de'],
+  eastOf: ['East of', 'À l’est de'],
+  border: ['Border', 'Frontière'],
+  startsAt: ['Starts at', 'Départ'],
+  reachableFrom: ['Accessible from', 'Accessible depuis'],
+  map: ['Map', 'Carte'],
+  plan: ['Plan', 'Plan'],
+  view: ['View', 'Vue'],
+  scene: ['Scene', 'Scène'],
+  context: ['Context', 'Contexte'],
+  none: ['No indexed manga panel', 'Aucune case du manga indexée'],
+}
+export function term(key: string, fr: boolean) {
+  return terms[key]?.[fr ? 1 : 0] ?? key
+}

@@ -4,12 +4,12 @@
   import Evidence from './Evidence.svelte'
   import type { evidence } from './evidence.server'
   import Stories from './history/Stories.svelte'
-  import { stories } from './history/stories'
   export let refs: ReturnType<typeof evidence> = {}
   let finder: HTMLInputElement
   import Explorer from './journey/Explorer.svelte'
+  export let journey: Bundle
   let plansOpen = false
-  let storyOpen = false
+  let storyOpen = !!journey.start
   let panel: HTMLDivElement
   function quick(mode: string) {
     if (measuring) measure()
@@ -116,7 +116,6 @@
   import { pickPlace } from './bridge/selection'
   import MapOptions from './MapOptions.svelte'
   import type { Bundle } from './journey/bundle.server'
-  export let journey: Bundle
   export let edition: number | null = null
   const cityModule = () => import('./urban/City.svelte')
   import type { Entry } from './urban/powers.server'
@@ -127,7 +126,7 @@
   export let atlas: Atlas
   const fr = atlas.fr
   setContext('earth-evidence', { fr, refs })
-  const paths = stories(journey.places, fr)
+  const paths = journey.trails ?? []
   const york = atlas.directory?.find(
     (e) => e.id === 'he-047' && atlas.pins.some((p) => p.id === e.id),
   )
@@ -185,7 +184,7 @@
   }
   onMount(() => {
     const params = new URLSearchParams(location.search)
-    menu = ['scene', 'eventId', 'lab'].some((k) => params.has(k))
+    menu = storyOpen || ['scene', 'eventId', 'lab'].some((k) => params.has(k))
     immersive = !params.has('lab')
     let active = true
     if (atlas.roam || atlas.pins.length) {
@@ -224,7 +223,7 @@
         else if (target.region >= 0) {
           const focus = atlas.pins.find((p) => p.id === journey.places[target.region]?.focus)
           if (focus) choose(focus)
-        } else viewer?.reveal()
+        } else if (!storyOpen) viewer?.reveal()
       })
       .catch(() => {
         if (active) failed = true
@@ -395,7 +394,7 @@
           >{tr('Explore Yorknew', 'Explorer York Shin')} ↗</button
         >{/if}
       {#if paths.length}<button on:click={() => quick('stories')}
-          >{tr('Follow a character', 'Suivre un personnage')}</button
+          >{tr('Journeys and arcs', 'Parcours et arcs')}</button
         >{/if}
     </nav>
   {/if}
@@ -419,7 +418,7 @@
     <div class="bar">
       <h1>
         {storyOpen
-          ? tr('Follow a character', 'Suivre un personnage')
+          ? tr('Journeys and arcs', 'Parcours et arcs')
           : plansOpen
             ? tr('Local maps', 'Plans locaux')
             : 'Hunter Earth'}
@@ -430,7 +429,7 @@
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
     {#if storyOpen}
-      <Stories {paths} {viewer} {atlas} />
+      <Stories {paths} {viewer} {atlas} active={menu} {cap} start={journey.start} />
     {:else if plansOpen}
       <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
     {:else}

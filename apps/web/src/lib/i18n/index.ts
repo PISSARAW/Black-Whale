@@ -1,4 +1,9 @@
-import { theoryEditionFor, theoryEditionLink, stripTheoryEdition } from './theoryPath'
+import {
+  formatTheoryChapter,
+  theoryEditionFor,
+  theoryEditionLink,
+  stripTheoryEdition,
+} from './theoryPath'
 import { portugueseMessages } from './tour/portuguese'
 import { spanishMessages } from './tour/spanish'
 import { isPortugueseWalk, isSpanishWalk, isArabicWalk, walkLink } from './tour/path'
@@ -30,8 +35,9 @@ export const portugueseWalk = derived(page, (p) => isPortugueseWalk(p.url.pathna
 export const spanishWalk = derived(page, (p) => isSpanishWalk(p.url.pathname))
 export const arabicWalk = derived(page, ($page) => isArabicWalk($page.url.pathname))
 export const theoryEdition = derived(page, (p) => theoryEditionFor(p.url.pathname))
-export const chapterAbbreviation = derived(theoryEdition, (edition) =>
-  edition === 'ru' ? 'Гл.' : edition ? 'Cap.' : 'Ch.',
+export const theoryChapter = derived(
+  theoryEdition,
+  (edition) => (chapter: number | string) => formatTheoryChapter(chapter, edition),
 )
 export const routePath = derived(page, ($page) =>
   theoryEditionFor($page.url.pathname)

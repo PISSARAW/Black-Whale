@@ -15,7 +15,8 @@ function quote(title: string, locale: Locale) {
   return locale === 'fr' ? '« ' + title + ' »' : '“' + title + '”'
 }
 
-function theoryQuestion(title: string, language: Locale | 'es' | 'pt-BR' | 'ru') {
+function theoryQuestion(title: string, language: Locale | 'es' | 'pt-BR' | 'ru' | 'ja') {
+  if (language === 'ja') return title.endsWith('？') ? title : '「' + title + '」とはどんな説？'
   if (title.endsWith('?')) return title
   if (language === 'ru') return 'В чём суть теории «' + title + '»?'
   if (language === 'pt-BR') return 'O que propõe a teoria “' + title + '”?'
@@ -27,44 +28,66 @@ function theoryQuestion(title: string, language: Locale | 'es' | 'pt-BR' | 'ru')
 
 export function theoryAnswers(
   row: Revision,
-  language: Locale | 'es' | 'pt-BR' | 'ru',
+  language: Locale | 'es' | 'pt-BR' | 'ru' | 'ja',
   page: string,
 ): CitableAnswer[] {
-  const spanish = language === 'es'
-  const pt = language === 'pt-BR'
-  const ru = language === 'ru'
-  const locale = ru || spanish || pt ? 'en' : language
+  const locale = language === 'fr' ? 'fr' : 'en'
   const fr = locale === 'fr'
   const source = row.sources[0]
   const title = row.title[locale]
   const { author, platform, published } = source
   const credit = source.credit?.[locale]
   const publication = source.originalTitle ? ' ' + quote(source.originalTitle, locale) : ''
-  const attribution = ru
-    ? 'Автор публикации' + publication + ' — ' + author + ' (' + platform + ', ' + published + ').'
-    : pt
-      ? 'Publicação de ' + author + ' em ' + platform + ' de ' + published + publication + '.'
-      : spanish
-        ? 'Publicación de ' + author + ' en ' + platform + ' del ' + published + publication + '.'
-        : fr
-          ? 'La publication' +
-            publication +
-            ' de ' +
-            author +
-            ' sur ' +
-            platform +
-            ' date du ' +
-            published +
-            '.'
-          : 'The post' +
-            publication +
-            ' by ' +
-            author +
-            ' on ' +
-            platform +
-            ' is dated ' +
-            published +
-            '.'
+  const attribution =
+    language === 'ja'
+      ? author +
+        'が' +
+        published +
+        'に' +
+        platform +
+        'で公開した' +
+        (source.originalTitle ? '「' + source.originalTitle + '」' : '投稿') +
+        'です。'
+      : language === 'ru'
+        ? 'Автор публикации' +
+          publication +
+          ' — ' +
+          author +
+          ' (' +
+          platform +
+          ', ' +
+          published +
+          ').'
+        : language === 'pt-BR'
+          ? 'Publicação de ' + author + ' em ' + platform + ' de ' + published + publication + '.'
+          : language === 'es'
+            ? 'Publicación de ' +
+              author +
+              ' en ' +
+              platform +
+              ' del ' +
+              published +
+              publication +
+              '.'
+            : fr
+              ? 'La publication' +
+                publication +
+                ' de ' +
+                author +
+                ' sur ' +
+                platform +
+                ' date du ' +
+                published +
+                '.'
+              : 'The post' +
+                publication +
+                ' by ' +
+                author +
+                ' on ' +
+                platform +
+                ' is dated ' +
+                published +
+                '.'
   return [
     {
       id: 'qa-theory',
@@ -77,6 +100,7 @@ export function theoryAnswers(
       id: 'qa-source',
       url: page + '#qa-source',
       question: {
+        ja: author + 'のどの投稿が出典ですか？',
         ru: 'На какую публикацию автора ' + author + ' ссылается теория?',
         'pt-BR': 'Qual publicação de ' + author + ' é citada?',
         es: '¿Qué publicación de ' + author + ' se cita?',

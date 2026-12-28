@@ -1,5 +1,6 @@
 <script lang="ts">
   import { theoryEdition, locale, link } from '$lib/i18n'
+  import { theoryActorLabel } from '$lib/i18n/theoryPath'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
@@ -44,7 +45,8 @@
   )
   function label(key: string, value: string) {
     if (key === 'mystery') return data.mysteries.find((m) => m.slug === value)?.question[$locale]
-    if (key === 'actor') return value.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    if (key === 'actor')
+      return theoryActorLabel(value, $theoryEdition === 'ja' ? data.localizedContent : undefined)
     if (key === 'language' && value !== 'und') return languages.of(value)
     return names[value]?.[fr ? 0 : 1] ?? value
   }
@@ -60,7 +62,9 @@
         type="search"
         maxlength="100"
         value={data.query}
-        placeholder="Kurapika, Silent Majority…"
+        placeholder={$theoryEdition === 'ja'
+          ? 'クラピカ、サイレントマジョリティーなど'
+          : 'Kurapika, Silent Majority…'}
         list="suggestions"
       /></label
     >

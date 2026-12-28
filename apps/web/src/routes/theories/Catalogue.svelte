@@ -4,7 +4,7 @@
   import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import type { Snippet } from 'svelte'
-  import { chapterAbbreviation, locale, link } from '$lib/i18n'
+  import { theoryChapter, locale, link } from '$lib/i18n'
   import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
   import type { PageData } from './$types'
   type Entry = PageData['entries'][number]
@@ -49,7 +49,7 @@
   <div class={data.view}>
     {#if data.earthStudy && data.page === 1}
       <article id="hunter-earth">
-        <small>Hunter Earth · Bruney · {$chapterAbbreviation} 359</small>
+        <small>Hunter Earth · Bruney · {$theoryChapter(359)}</small>
         <h2>
           <a
             data-sveltekit-reload
@@ -78,9 +78,7 @@
           <div class="intro">
             {#if photo}<img src={photo} loading="lazy" alt="" width="58" height="68" />{/if}
             <div>
-              <small
-                >{row.topic?.[$locale] ?? entry.id} · {$chapterAbbreviation} {row.chapter}</small
-              >
+              <small>{row.topic?.[$locale] ?? entry.id} · {$theoryChapter(row.chapter)}</small>
               <h2><a href={path}>{row.title[$locale]}</a></h2>
             </div>
           </div>

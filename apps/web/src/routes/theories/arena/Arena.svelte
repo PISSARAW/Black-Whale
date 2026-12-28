@@ -7,7 +7,7 @@
   import ScoreHistory from '../ScoreHistory.svelte'
   import Picker from './Picker.svelte'
   import EvidenceLinks from '../EvidenceLinks.svelte'
-  import { chapterAbbreviation, theoryEdition, link, locale } from '$lib/i18n'
+  import { theoryChapter, theoryEdition, link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   import './arena.css'
   let { data }: { data: PageData } = $props()
@@ -15,21 +15,25 @@
   const fr = $derived($locale === 'fr')
   const intro = $derived(
     $theoryEdition
-      ? $theoryEdition === 'ru'
-        ? 'Сравните две теории по Hunter × Hunter, их источники и аргументы с учётом прочитанных глав.'
-        : $theoryEdition === 'pt-br'
-          ? 'Compare duas teorias de Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo que você leu.'
-          : 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
+      ? $theoryEdition === 'ja'
+        ? '『HUNTER×HUNTER』の2つの考察を、読んだ話までの描写や出典、論拠に基づいて比較します。'
+        : $theoryEdition === 'ru'
+          ? 'Сравните две теории по Hunter × Hunter, их источники и аргументы с учётом прочитанных глав.'
+          : $theoryEdition === 'pt-br'
+            ? 'Compare duas teorias de Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo que você leu.'
+            : 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
       : arena[$locale][1],
   )
   const heading = $derived(
     data.feature?.[$locale] ??
       ($theoryEdition
-        ? $theoryEdition === 'ru'
-          ? 'Сравнение теорий по Hunter × Hunter'
-          : $theoryEdition === 'pt-br'
-            ? 'Comparador de teorias de Hunter × Hunter'
-            : 'Comparador de teorías de Hunter × Hunter'
+        ? $theoryEdition === 'ja'
+          ? '『HUNTER×HUNTER』考察アリーナ'
+          : $theoryEdition === 'ru'
+            ? 'Сравнение теорий по Hunter × Hunter'
+            : $theoryEdition === 'pt-br'
+              ? 'Comparador de teorias de Hunter × Hunter'
+              : 'Comparador de teorías de Hunter × Hunter'
         : fr
           ? 'Comparateur de théories Hunter × Hunter'
           : 'Hunter × Hunter theory comparison'),
@@ -115,7 +119,7 @@
     >← {fr ? 'Registre des théories' : 'Theory registry'}</a
   >
   <h1>{heading}</h1>
-  {#if !$theoryEdition}{#each ['es', 'pt-br', 'ru'] as code (code)}<a
+  {#if !$theoryEdition}{#each ['es', 'pt-br', 'ru', 'ja'] as code (code)}<a
         href={'/' +
           code +
           (data.feature?.path ?? '/theories/arena') +
@@ -123,16 +127,24 @@
           data.chapter +
           (match ? '&a=' + match.sides[0].id + '&b=' + match.sides[1].id : '')}
         hreflang={code === 'pt-br' ? 'pt-BR' : code}
-        >{code === 'ru' ? 'Русский' : code === 'es' ? 'Español' : 'Português (Brasil)'}</a
+        >{code === 'ja'
+          ? '日本語'
+          : code === 'ru'
+            ? 'Русский'
+            : code === 'es'
+              ? 'Español'
+              : 'Português (Brasil)'}</a
       >
     {/each}{/if}
   {#if data.feature}<a href={$link(base)}
       >{$theoryEdition
-        ? $theoryEdition === 'ru'
-          ? 'Арена теорий'
-          : $theoryEdition === 'pt-br'
-            ? 'Arena de teorias'
-            : 'Arena de teorías'
+        ? $theoryEdition === 'ja'
+          ? '考察アリーナ'
+          : $theoryEdition === 'ru'
+            ? 'Арена теорий'
+            : $theoryEdition === 'pt-br'
+              ? 'Arena de teorias'
+              : 'Arena de teorías'
         : 'Theory Arena'} →</a
     >{/if}
   <p>
@@ -223,8 +235,7 @@
           <small
             >{i ? 'B' : 'A'} · {side.id.startsWith('bw-')
               ? side.id.toUpperCase() + ' · '
-              : ''}V{side.version} · {$chapterAbbreviation}
-            {side.current.chapter}</small
+              : ''}V{side.version} · {$theoryChapter(side.current.chapter)}</small
           >
           <h2>
             <a href={$link(side.path + '?chapter=' + data.chapter)}>{side.current.title[$locale]}</a
@@ -296,7 +307,10 @@
     {#each visible as scene (scene)}
       <div class="scene">
         <a href={$link(scene.href + '?chapter=' + data.chapter)}
-          >{fr ? 'Chapitre' : 'Chapter'} {scene.chapter} ↗</a
+          >{#if $theoryEdition === 'ja'}{$theoryChapter(scene.chapter)}{:else}{fr
+              ? 'Chapitre'
+              : 'Chapter'}
+            {scene.chapter}{/if} ↗</a
         >
         <div class="pair">
           {#each [scene.a, scene.b] as evidence, i (i)}

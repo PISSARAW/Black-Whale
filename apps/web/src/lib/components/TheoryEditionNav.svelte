@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { routePath, theoryEdition } from '$lib/i18n'
+  const ja = $derived($theoryEdition === 'ja')
   const ru = $derived($theoryEdition === 'ru')
   const pt = $derived($theoryEdition === 'pt-br')
   const prefix = $derived('/' + $theoryEdition)
@@ -10,12 +11,16 @@
 
 <header class="theory-nav">
   <a href={prefix + '/black-whale'}>Black Whale</a>
-  <a href={prefix + '/theories' + suffix}>{ru ? 'Теории' : pt ? 'Teorias' : 'Teorías'}</a>
-  <a href={prefix + '/theories/arena' + suffix}>{ru ? 'Арена' : 'Arena'}</a>
-  <nav aria-label={ru ? 'Язык' : 'Idioma'}>
+  <a href={prefix + '/theories' + suffix}
+    >{ja ? '考察一覧' : ru ? 'Теории' : pt ? 'Teorias' : 'Teorías'}</a
+  >
+  <a href={prefix + '/theories/arena' + suffix}>{ja ? '考察アリーナ' : ru ? 'Арена' : 'Arena'}</a>
+  <nav aria-label={ja ? '言語' : ru ? 'Язык' : 'Idioma'}>
+    {#if !ja}<a href={'/ja' + $routePath + $page.url.search} hreflang="ja">日本語</a> ·
+    {/if}
     {#if !ru}<a href={'/ru' + $routePath + $page.url.search} hreflang="ru">Русский</a> ·
     {/if}
-    {#if pt || ru}<a href={'/es' + $routePath + $page.url.search} hreflang="es">Español</a> ·
+    {#if pt || ru || ja}<a href={'/es' + $routePath + $page.url.search} hreflang="es">Español</a> ·
     {/if}{#if !pt}<a href={'/pt-br' + $routePath + $page.url.search} hreflang="pt-BR"
         >Português (Brasil)</a
       >{/if} ·

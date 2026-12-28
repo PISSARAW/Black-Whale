@@ -4,11 +4,11 @@ export function fullTheoryPath(path: string) {
     path,
   )
 }
-export type TheoryEdition = 'es' | 'pt-br' | 'ru'
+export type TheoryEdition = 'es' | 'pt-br' | 'ru' | 'ja'
 export function theoryEditionFor(path: string): TheoryEdition | undefined {
   const code = path.split('/')[1]
   if (
-    (code === 'es' || code === 'pt-br' || code === 'ru') &&
+    (code === 'es' || code === 'pt-br' || code === 'ru' || code === 'ja') &&
     fullTheoryPath(path.slice(code.length + 1))
   )
     return code
@@ -17,7 +17,7 @@ export function theoryTag(code: TheoryEdition) {
   return code === 'pt-br' ? 'pt-BR' : code
 }
 export function stripTheoryEdition(path: string) {
-  return path.replace(/^\/(es|pt-br|ru)\//, '/')
+  return path.replace(/^\/(es|pt-br|ru|ja)\//, '/')
 }
 export function theoryEditionLink(path: string, code: TheoryEdition) {
   const base = path.split(/[?#]/)[0]
@@ -27,4 +27,14 @@ export function theoryEditionLink(path: string, code: TheoryEdition) {
     )
     ? '/' + code + path
     : path
+}
+
+export function formatTheoryChapter(chapter: number | string, edition?: TheoryEdition) {
+  if (edition === 'ja') return '第' + chapter + '話'
+  return (edition === 'ru' ? 'Гл. ' : edition ? 'Cap. ' : 'Ch. ') + chapter
+}
+
+export function theoryActorLabel(slug: string, labels?: Record<string, string>) {
+  const name = slug.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  return labels?.[name] ?? name
 }

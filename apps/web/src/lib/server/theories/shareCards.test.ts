@@ -1,3 +1,4 @@
+import jaTitles from './editions/ja.json'
 import { cardArt } from './cardArt'
 import { describe, it, expect } from 'vitest'
 import { GET } from '../../../routes/share/[kind]/[slug]/[asset]/+server'
@@ -120,4 +121,14 @@ describe('public share assets', () => {
     for (const svg of [cardSvg(card, 401, 'fixture'), badgeSvg(card, 401)])
       expect(svg).not.toContain('<script>')
   })
+})
+
+it('wraps Japanese theory titles without adding spaces or isolating punctuation', () => {
+  for (const title of Object.values(jaTitles)) {
+    const { rows, size } = headline(title)
+    expect(rows.join('')).toBe(title)
+    expect(rows.length).toBeLessThanOrEqual(3)
+    expect(size).toBeGreaterThanOrEqual(32)
+    for (const row of rows) expect(row).not.toMatch(/^[、。？！）」』]|[「『（]$/u)
+  }
 })

@@ -17,7 +17,7 @@
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
-  import { chapterAbbreviation, theoryEdition, locale, link as localLink } from '$lib/i18n'
+  import { theoryChapter, theoryEdition, locale, link as localLink } from '$lib/i18n'
   import { theoryMetadata } from '$lib/seo/theory'
   import EvidenceReview from './EvidenceReview.svelte'
   import type { PageData } from './$types'
@@ -139,7 +139,12 @@
   </header>
 
   <section class="assessment" id="assessment">
-    <small>{fr ? 'Plausibilité au chapitre' : 'Plausibility at chapter'} {data.chapter}</small>
+    <small
+      >{#if $theoryEdition === 'ja'}{$theoryChapter(data.chapter)}時点の確からしさ{:else}{fr
+          ? 'Plausibilité au chapitre'
+          : 'Plausibility at chapter'}
+        {data.chapter}{/if}</small
+    >
     <h2>
       {verdict[result.verdict][fr ? 0 : 1]}{#if result.score !== null}
         · {result.score}/100{/if}
@@ -282,7 +287,7 @@
     {#each data.entry.history as point (point.chapter)}
       <p>
         <a href={$localLink(data.path + '?chapter=' + point.chapter)}
-          >{$chapterAbbreviation} {point.chapter} · V{point.version}</a
+          >{$theoryChapter(point.chapter)} · V{point.version}</a
         >
         · {verdict[point.verdict][fr ? 0 : 1]}{#if point.score !== null}
           · {point.score}/100{/if}
@@ -308,11 +313,13 @@
   {#key kit.shareUrl}<ShareKit
       {kit}
       result={($theoryEdition
-        ? $theoryEdition === 'ru'
-          ? 'Оценка редакции'
-          : $theoryEdition === 'pt-br'
-            ? 'Avaliação editorial'
-            : 'Evaluación editorial'
+        ? $theoryEdition === 'ja'
+          ? '編集部の評価'
+          : $theoryEdition === 'ru'
+            ? 'Оценка редакции'
+            : $theoryEdition === 'pt-br'
+              ? 'Avaliação editorial'
+              : 'Evaluación editorial'
         : fr
           ? 'Avis éditorial'
           : 'Editorial assessment') +

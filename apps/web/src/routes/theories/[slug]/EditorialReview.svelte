@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { theoryEdition, theoryChapter } from '$lib/i18n'
   import type { EditorialReviewData } from '$lib/server/theories/editorialReviews'
   let { review, fr }: { review: EditorialReviewData; fr: boolean } = $props()
   const lang = $derived(fr ? 'fr' : 'en')
@@ -26,7 +27,12 @@
   </p>
   {#each review.notes as note (note.title.en)}
     <div class="reading">
-      <small>{fr ? 'Lecture au chapitre' : 'Reading at chapter'} {note.since}</small>
+      <small
+        >{#if $theoryEdition === 'ja'}{$theoryChapter(note.since)}時点の解釈{:else}{fr
+            ? 'Lecture au chapitre'
+            : 'Reading at chapter'}
+          {note.since}{/if}</small
+      >
       <h3>{note.title[lang]}</h3>
       <p>{note.reading[lang]}</p>
       <p>

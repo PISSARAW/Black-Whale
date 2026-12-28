@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, locale, link } from '$lib/i18n'
+  import { theoryEdition, theoryChapter, locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
@@ -17,8 +17,10 @@
   <h2>{fr ? 'Et si cette théorie était vraie ?' : 'What if this theory were true?'}</h2>
   {#if data.scenario}
     <p>
-      {fr ? 'Scénario fictif au chapitre' : 'Hypothetical scenario at chapter'}
-      {data.chapter} · {fr ? 'Les scores restent inchangés.' : 'Scores stay unchanged.'}
+      {#if $theoryEdition === 'ja'}{$theoryChapter(data.chapter)}時点の仮定のシナリオ{:else}{fr
+          ? 'Scénario fictif au chapitre'
+          : 'Hypothetical scenario at chapter'}
+        {data.chapter}{/if} · {fr ? 'Les scores restent inchangés.' : 'Scores stay unchanged.'}
     </p>
     {#each data.entry.current.hypotheses as h (h.id)}
       <p>
@@ -53,12 +55,12 @@
       <a class="actor" href={$link(person.path + '?chapter=' + data.chapter)}>{person.label}</a>
     {/each}
     {#each data.scenario.edges as edge (edge.id)}
-      <p>{$chapterAbbreviation} {edge.chapter} · <strong>{edge.label}</strong> · {edge.evidence}</p>
+      <p>{$theoryChapter(edge.chapter)} · <strong>{edge.label}</strong> · {edge.evidence}</p>
     {/each}
     {#each data.references?.events ?? [] as scene (scene.path)}
       <p>
         <a href={$link(scene.path + '?chapter=' + data.chapter)}
-          >{$chapterAbbreviation} {scene.chapter} · {scene.label}</a
+          >{$theoryChapter(scene.chapter)} · {scene.label}</a
         >
       </p>
     {/each}

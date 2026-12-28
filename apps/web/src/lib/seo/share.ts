@@ -1,4 +1,4 @@
-import { theoryTag, type TheoryEdition } from '../i18n/theoryPath'
+import { formatTheoryChapter, theoryTag, type TheoryEdition } from '../i18n/theoryPath'
 import { localizePath, type Locale } from '../i18n/config'
 import { absoluteUrl, SITE_NAME } from './config'
 import { escapeXml } from './xml'
@@ -26,7 +26,7 @@ export function shareKit(doc: Document, locale: Locale, edition?: TheoryEdition)
   const credit = doc.author + ' · ' + doc.platform
   const heading = doc.kind === 'creator' ? (fr ? 'Théories de fans' : 'Fan theories') : doc.title
   const title = heading + ' — ' + credit
-  const marker = (edition === 'ru' ? ' · Гл. ' : edition ? ' · Cap. ' : ' · Ch. ') + doc.chapter
+  const marker = ' · ' + formatTheoryChapter(doc.chapter, edition)
   const alt = title + marker + ' · ' + SITE_NAME
   const html =
     '<a href="' +

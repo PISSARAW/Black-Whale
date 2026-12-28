@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, locale, theoryEdition } from '$lib/i18n'
+  import { theoryChapter, locale, theoryEdition } from '$lib/i18n'
   import { russianPoints, scoreHistory, evidenceCounts, type Point } from './scoreHistory'
   let {
     history,
@@ -24,19 +24,19 @@
     points
       .map(
         (p) =>
-          $chapterAbbreviation +
-          ' ' +
-          p.chapter +
+          $theoryChapter(p.chapter) +
           ' · V' +
           p.version +
           ' · ' +
           (p.score ??
             ($theoryEdition
-              ? $theoryEdition === 'ru'
-                ? 'без оценки'
-                : $theoryEdition === 'pt-br'
-                  ? 'sem avaliação'
-                  : 'sin evaluar'
+              ? $theoryEdition === 'ja'
+                ? '未評価'
+                : $theoryEdition === 'ru'
+                  ? 'без оценки'
+                  : $theoryEdition === 'pt-br'
+                    ? 'sem avaliação'
+                    : 'sin evaluar'
               : fr
                 ? 'non évaluée'
                 : 'unrated')),
@@ -47,7 +47,9 @@
 
 <div class:compact>
   <div class="counts">
-    {#if $theoryEdition === 'ru'}
+    {#if $theoryEdition === 'ja'}<span
+        >評価済みの主張 · {assessment.covered}/{assessment.total}</span
+      >{:else if $theoryEdition === 'ru'}
       <span>Проверено тезисов · {assessment.covered}/{assessment.total}</span>
     {:else}
       <span
@@ -61,25 +63,34 @@
             : 'claims assessed'}</span
       >
     {/if}
-    <span class="for">+ {counts.support} {fr ? 'pour' : 'for'}</span>
-    <span class="against">− {counts.objection} {fr ? 'contre' : 'against'}</span>
-    <span>{fr ? 'Contexte' : 'Context'} · {counts.context}</span>
+    {#if $theoryEdition === 'ja'}
+      <span class="for">支持 · {counts.support}件</span>
+      <span class="against">反論 · {counts.objection}件</span>
+      <span>背景 · {counts.context}件</span>
+    {:else}
+      <span class="for">+ {counts.support} {fr ? 'pour' : 'for'}</span>
+      <span class="against">− {counts.objection} {fr ? 'contre' : 'against'}</span>
+      <span>{fr ? 'Contexte' : 'Context'} · {counts.context}</span>
+    {/if}
   </div>
   {#if points.some((p) => p.score !== null) && (!compact || points.length > 1)}
     <figure>
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
-          · {latest.delta > 0 ? '+' : ''}{latest.delta}
-          {$theoryEdition === 'ru'
-            ? russianPoints(latest.delta) + ' в гл.'
-            : $theoryEdition && Math.abs(latest.delta) === 1
-              ? $theoryEdition === 'pt-br'
-                ? 'ponto no cap.'
-                : 'punto en el cap.'
-              : fr
-                ? 'points au ch.'
-                : 'points at ch.'}
-          {latest.chapter}{/if}
+          · {#if $theoryEdition === 'ja'}{$theoryChapter(latest.chapter)}で{latest.delta > 0
+              ? '+'
+              : ''}{latest.delta}点{:else}
+            {latest.delta > 0 ? '+' : ''}{latest.delta}
+            {$theoryEdition === 'ru'
+              ? russianPoints(latest.delta) + ' в гл.'
+              : $theoryEdition && Math.abs(latest.delta) === 1
+                ? $theoryEdition === 'pt-br'
+                  ? 'ponto no cap.'
+                  : 'punto en el cap.'
+                : fr
+                  ? 'points au ch.'
+                  : 'points at ch.'}
+            {latest.chapter}{/if}{/if}
       </figcaption>
       {#if points[0].chapter !== chapter}
         <svg viewBox="0 0 320 112" role="img" aria-label={trace}>
@@ -98,14 +109,14 @@
                 stroke-width="2.5"
               />
               <circle cx={p.x} cy={p.y} r="4" fill="currentColor"
-                ><title>{$chapterAbbreviation} {p.chapter} · {p.score}/100</title></circle
+                ><title>{$theoryChapter(p.chapter)} · {p.score}/100</title></circle
               >
             {/if}
           {/each}
         </svg>
         <div class="axis">
-          <span>{$chapterAbbreviation} {points[0].chapter} · {points[0].score ?? '—'}</span><span
-            >{$chapterAbbreviation} {chapter} · {latest?.score ?? '—'}</span
+          <span>{$theoryChapter(points[0].chapter)} · {points[0].score ?? '—'}</span><span
+            >{$theoryChapter(chapter)} · {latest?.score ?? '—'}</span
           >
         </div>
       {:else}

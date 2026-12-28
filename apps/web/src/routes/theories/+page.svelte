@@ -7,7 +7,7 @@
   import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
-  import { chapterAbbreviation, theoryEdition, locale, link as localLink } from '$lib/i18n'
+  import { theoryChapter, theoryEdition, locale, link as localLink } from '$lib/i18n'
   import type { PageData } from './$types'
   import CatalogueSeo from './CatalogueSeo.svelte'
   type Full = Extract<PageData['entries'][number], { previous: unknown }>
@@ -33,11 +33,13 @@
   const fr = $derived($locale === 'fr')
   const title = $derived(
     $theoryEdition
-      ? $theoryEdition === 'ru'
-        ? 'Теории о войне за престол'
-        : $theoryEdition === 'pt-br'
-          ? 'Teorias sobre a Guerra de Sucessão'
-          : 'Teorías de la guerra de sucesión'
+      ? $theoryEdition === 'ja'
+        ? '王位継承戦の考察'
+        : $theoryEdition === 'ru'
+          ? 'Теории о войне за престол'
+          : $theoryEdition === 'pt-br'
+            ? 'Teorias sobre a Guerra de Sucessão'
+            : 'Teorías de la guerra de sucesión'
       : fr
         ? 'Théories de la guerre de succession'
         : 'Succession War theories',
@@ -73,8 +75,7 @@
   <details class="evolution">
     <summary
       >{fr ? 'Historique du score' : 'Score history'} · {fr ? 'Dernier changement' : 'Last change'} ·
-      {$chapterAbbreviation}
-      {history[0].chapter}
+      {$theoryChapter(history[0].chapter)}
       {#if history[0].delta}
         ({history[0].delta > 0 ? '+' : ''}{history[0].delta})
       {/if}
@@ -86,22 +87,24 @@
     </p>
     {#each history as point (point.chapter)}
       <div class="change">
-        <span>{$chapterAbbreviation} {point.chapter} · V{point.version}</span>
+        <span>{$theoryChapter(point.chapter)} · V{point.version}</span>
         {@render rating(point)}
         {#if point.delta !== null && point.delta !== 0}
           <strong
             >{point.delta > 0 ? '+' : ''}{point.delta}
-            {$theoryEdition === 'ru'
-              ? russianPoints(point.delta)
-              : $theoryEdition === 'pt-br'
-                ? Math.abs(point.delta) === 1
-                  ? 'ponto'
-                  : 'pontos'
-                : $theoryEdition
+            {$theoryEdition === 'ja'
+              ? '点'
+              : $theoryEdition === 'ru'
+                ? russianPoints(point.delta)
+                : $theoryEdition === 'pt-br'
                   ? Math.abs(point.delta) === 1
-                    ? 'punto'
-                    : 'puntos'
-                  : 'points'}</strong
+                    ? 'ponto'
+                    : 'pontos'
+                  : $theoryEdition
+                    ? Math.abs(point.delta) === 1
+                      ? 'punto'
+                      : 'puntos'
+                    : 'points'}</strong
           >
         {/if}
         {#if point.prerequisites.length}
@@ -124,7 +127,7 @@
         {/if}
         {#each point.added as item (item)}
           <p>
-            <a href={$localLink(item.href)}>{$chapterAbbreviation} {item.chapter} ↗</a>{effects[
+            <a href={$localLink(item.href)}>{$theoryChapter(item.chapter)} ↗</a>{effects[
               item.effect
             ][fr ? 0 : 1]} ·
             {item.reason[$locale]}
@@ -133,7 +136,7 @@
         {/each}
         {#each point.removed as item (item)}
           <p>
-            <a href={$localLink(item.href)}>{$chapterAbbreviation} {item.chapter} ↗</a>{fr
+            <a href={$localLink(item.href)}>{$theoryChapter(item.chapter)} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
@@ -169,7 +172,7 @@
   <p>{row.summary[$locale]}</p>
   {#if result}
     <div class="assessment">
-      <span>{fr ? 'Plausibilité' : 'Plausibility'} · {$chapterAbbreviation} {data.chapter}</span>
+      <span>{fr ? 'Plausibilité' : 'Plausibility'} · {$theoryChapter(data.chapter)}</span>
       {@render rating(result)}
       <small
         >{fr ? 'Hypothèses évaluées' : 'Claims assessed'} · {result.covered}/{result.total}</small
@@ -194,15 +197,14 @@
           {#if row.hypotheses.length > 1}{@render rating(assessment)}{/if}
           {#each assessment.evidence as item (item)}
             <div class="evidence">
-              <a href={$localLink(item.href)}>{$chapterAbbreviation} {item.chapter} ↗</a>
+              <a href={$localLink(item.href)}>{$theoryChapter(item.chapter)} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
               <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
             </div>
           {/each}
         {/if}
         <a href={$localLink(context(hypothesis.actors))} data-sveltekit-reload>
-          {fr ? 'Consulter les données' : 'View evidence'} · {$chapterAbbreviation}
-          {data.chapter} (JSON)
+          {fr ? 'Consulter les données' : 'View evidence'} · {$theoryChapter(data.chapter)} (JSON)
         </a>
       </li>
     {/each}
@@ -219,7 +221,8 @@
   </p>
   {#if !$theoryEdition}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a> ·
     <a href={'/pt-br/theories?chapter=' + data.chapter} hreflang="pt-BR">Português (Brasil)</a> ·
-    <a href={'/ru/theories?chapter=' + data.chapter} hreflang="ru">Русский</a>{/if}
+    <a href={'/ru/theories?chapter=' + data.chapter} hreflang="ru">Русский</a> ·
+    <a href={'/ja/theories?chapter=' + data.chapter} hreflang="ja">日本語</a>{/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>

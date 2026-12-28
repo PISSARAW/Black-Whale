@@ -13,15 +13,17 @@ export function theoryMetadata(data: Document, locale: Locale, edition?: TheoryE
     headline +
     ' · ' +
     source.author +
-    (edition === 'ru'
-      ? ' | Теория по Hunter × Hunter'
-      : edition === 'pt-br'
-        ? ' | Teoria de Hunter × Hunter'
-        : edition
-          ? ' | Teoría de Hunter × Hunter'
-          : locale === 'fr'
-            ? ' | Théorie Hunter × Hunter'
-            : ' | Hunter × Hunter theory')
+    (edition === 'ja'
+      ? ' | HUNTER×HUNTER考察'
+      : edition === 'ru'
+        ? ' | Теория по Hunter × Hunter'
+        : edition === 'pt-br'
+          ? ' | Teoria de Hunter × Hunter'
+          : edition
+            ? ' | Teoría de Hunter × Hunter'
+            : locale === 'fr'
+              ? ' | Théorie Hunter × Hunter'
+              : ' | Hunter × Hunter theory')
   const description = source.author + ' (' + source.platform + ') — ' + row.summary[locale]
   const url = absoluteUrl(edition ? '/' + edition + data.path : localizePath(data.path, locale))
   const profile = absoluteUrl(

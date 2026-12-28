@@ -1,3 +1,4 @@
+import { formatTheoryChapter, type TheoryEdition } from '../../i18n/theoryPath'
 import type { Locale } from '../../i18n/config'
 import { escapeXml } from '../../seo/xml'
 import type { Profile } from '../community/profiles'
@@ -38,7 +39,7 @@ export function creatorCard(profile: Profile, locale: Locale) {
   }
 }
 
-type Card = ReturnType<typeof theoryCard> & { chapterLabel?: string }
+type Card = ReturnType<typeof theoryCard> & { edition?: TheoryEdition }
 function units(value: string) {
   return Array.from(value).reduce(
     (n, c) =>
@@ -71,8 +72,33 @@ function balance(rows: string[]) {
   }
 }
 
-// Balance the headline at word boundaries. Keep single handles intact, including CJK.
+// Japanese titles have no spaces. Keep closing punctuation and small kana with the preceding character.
+function japaneseHeadline(title: string) {
+  const chars = Array.from(title)
+  const lines = Math.min(3, Math.ceil(chars.length / 15))
+  const rows: string[] = []
+  while (rows.length < lines - 1) {
+    let end = Math.ceil(chars.length / (lines - rows.length))
+    while (
+      end < chars.length &&
+      (/[「『（]/u.test(chars[end - 1]) ||
+        /[、。？！）」』ゃゅょャュョッァィゥェォー]/u.test(chars[end]))
+    )
+      end++
+    rows.push(chars.splice(0, end).join(''))
+  }
+  rows.push(chars.join(''))
+  const maxSize = [0, 60, 50, 37][lines]
+  return { rows, size: Math.min(maxSize, Math.floor(750 / Math.max(...rows.map(units)))) }
+}
+
 export function headline(title: string) {
+  if (title.endsWith('？') && /[ぁ-ヿ]/u.test(title)) return japaneseHeadline(title)
+  return wordHeadline(title)
+}
+
+// Keep single creator handles intact, including CJK.
+function wordHeadline(title: string) {
   const words = title.split(' ')
   let rows = [title]
   for (const size of [68, 58, 50, 45, 41, 37, 33]) {
@@ -128,7 +154,7 @@ export function badgeSvg(card: Card, chapter: number) {
       '<rect x="1" y="1" width="358" height="82" rx="18" fill="#fff9ee" stroke="#dcac52" stroke-width="2"/>',
       whale(41, 42, 29),
       text('BLACK WHALE', 82, { y: 23, size: 13, max: 155, bold: true }),
-      text((card.chapterLabel ?? 'Ch.') + ' ' + chapter, 342, {
+      text(formatTheoryChapter(chapter, card.edition), 342, {
         y: 23,
         size: 12,
         max: 70,
@@ -157,7 +183,7 @@ export function cardSvg(card: Card, chapter: number, art: string) {
       whale(231, 180, 28),
       text('BLACK WHALE', 274, { y: 190, size: 28, max: 260, bold: true }),
       text(card.label, 560, { y: 188, size: 21, max: 276, color: '#87550d', bold: true }),
-      text((card.chapterLabel ?? 'Ch.') + ' ' + chapter, 988, {
+      text(formatTheoryChapter(chapter, card.edition), 988, {
         y: 188,
         size: 22,
         max: 140,

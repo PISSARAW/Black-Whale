@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, theoryEdition } from '$lib/i18n'
+  import { theoryChapter, theoryEdition } from '$lib/i18n'
   import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
   import type { Rating } from '$lib/server/theories/credibility'
   let {
@@ -87,7 +87,7 @@
             <p>
               {#if rating.decision}
                 <a href={chapterHref(rating.decision.href)}
-                  >{$chapterAbbreviation} {rating.decision.chapter}</a
+                  >{$theoryChapter(rating.decision.chapter)}</a
                 >
                 · {rating.decision.reason[lang]}
               {:else}
@@ -108,8 +108,9 @@
                   · {fr ? 'Renfort' : 'Support'} +3{/if}
                 {#if rating.encounter}
                   · <a href={chapterHref('/events/' + encodeURIComponent(rating.encounter.eventId))}
-                    >{fr ? 'Même pièce' : 'Same room'} · {$chapterAbbreviation}
-                    {rating.encounter.chapter}</a
+                    >{fr ? 'Même pièce' : 'Same room'} · {$theoryChapter(
+                      rating.encounter.chapter,
+                    )}</a
                   >
                 {/if}
               {/if}
@@ -139,8 +140,7 @@
                   ? 'Réfutée'
                   : 'Refuted'}</strong
             >
-            <a href={chapterHref(rating.decision.href)}
-              >{$chapterAbbreviation} {rating.decision.chapter}</a
+            <a href={chapterHref(rating.decision.href)}>{$theoryChapter(rating.decision.chapter)}</a
             >
           </div>
           <p>{rating.decision.reason[lang]}</p>
@@ -149,13 +149,13 @@
             <strong class={point.review.verdict}>{labels[point.review.verdict][lang]}</strong>
             {#each point.review.references as ref (ref.number)}
               {#if ref.path}
-                <a href={chapterHref(ref.path)}>{$chapterAbbreviation} {ref.number}</a>
+                <a href={chapterHref(ref.path)}>{$theoryChapter(ref.number)}</a>
               {:else if ref.number === 'volume-0'}
                 <span
                   >{fr ? 'Volume 0 · Le passé de Kurapika' : 'Volume 0 · Kurapika’s Memories'}</span
                 >
               {:else}
-                <span>{$chapterAbbreviation} {ref.number}</span>
+                <span>{$theoryChapter(ref.number)}</span>
               {/if}
             {/each}
           </div>
@@ -175,11 +175,13 @@
         <div class="objection">
           <strong
             >{$theoryEdition
-              ? $theoryEdition === 'ru'
-                ? 'Модель мира'
-                : $theoryEdition === 'pt-br'
-                  ? 'Modelo do mundo'
-                  : 'Modelo del mundo'
+              ? $theoryEdition === 'ja'
+                ? '作中の制約'
+                : $theoryEdition === 'ru'
+                  ? 'Модель мира'
+                  : $theoryEdition === 'pt-br'
+                    ? 'Modelo do mundo'
+                    : 'Modelo del mundo'
               : 'World Model'} · {outcomes[result.status][lang]}</strong
           >
           <p>{result.label[lang]}</p>
@@ -187,15 +189,14 @@
             {#if ref.eventId}
               <small
                 ><a href={chapterHref('/events/' + encodeURIComponent(ref.eventId))}
-                  >{$chapterAbbreviation} {ref.chapter}</a
+                  >{$theoryChapter(ref.chapter)}</a
                 ></small
               >
             {:else if result.measurement}<small
-                ><a href={chapterHref('/chapters/' + ref.chapter)}
-                  >{$chapterAbbreviation} {ref.chapter}</a
+                ><a href={chapterHref('/chapters/' + ref.chapter)}>{$theoryChapter(ref.chapter)}</a
                 ></small
               >
-            {:else}<small>{$chapterAbbreviation} {ref.chapter} {ref.clock}</small>{/if}
+            {:else}<small>{$theoryChapter(ref.chapter)} {ref.clock}</small>{/if}
           {/each}
           {#if result.measurement && result.status === 'unknown'}
             {#if !result.measurement.applicable && !result.measurement.missing.length && !result.measurement.conflicts.length}
@@ -245,7 +246,13 @@
                   {#if link.common.length}
                     <small
                       >{fr ? 'Références communes' : 'Shared references'} · {link.common
-                        .map((n) => (n === 'volume-0' ? 'Vol. 0' : $chapterAbbreviation + ' ' + n))
+                        .map((n) =>
+                          n === 'volume-0'
+                            ? $theoryEdition === 'ja'
+                              ? '第0巻'
+                              : 'Vol. 0'
+                            : $theoryChapter(n),
+                        )
                         .join(', ')}</small
                     >
                   {/if}

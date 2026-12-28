@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, locale, link } from '$lib/i18n'
+  import { theoryChapter, locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   type Match = NonNullable<PageData['match']>
   let { match, chapter, labels }: { match: Match; chapter: number; labels: string[][] } = $props()
@@ -60,7 +60,7 @@
           <summary>{fr ? 'Scènes citées' : 'Cited scenes'} · {evidence.length}</summary>
           {#each evidence as scene (scene)}
             <a href={$link(scene.href + '?chapter=' + chapter)}
-              >{$chapterAbbreviation} {scene.chapter} · {scene.a[0].reason[$locale]}</a
+              >{$theoryChapter(scene.chapter)} · {scene.a[0].reason[$locale]}</a
             >
           {/each}
         </details>

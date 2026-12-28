@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, locale, link } from '$lib/i18n'
+  import { theoryChapter, locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   import EvidenceLinks from '../EvidenceLinks.svelte'
   let { entry, suffix }: { entry: PageData['entry']; suffix: string } = $props()
@@ -50,7 +50,7 @@
         class:negative={accepts(item.effect, 2)}
       >
         <strong>{effects[item.effect][fr ? 0 : 1]}</strong> ·
-        <a href={$link(item.href + suffix)}>{$chapterAbbreviation} {item.chapter} ↗</a>
+        <a href={$link(item.href + suffix)}>{$theoryChapter(item.chapter)} ↗</a>
         <p>{item.reason[$locale]}</p>
         <EvidenceLinks links={item.links} {suffix} />
       </div>

@@ -8,6 +8,7 @@ self.onmessage = ({
   data,
 }: MessageEvent<{ atlas: Atlas; resolution: number } | RequestFrame | { tiles: Address }>) => {
   if ('atlas' in data) {
+    if (data.resolution > 192) self.postMessage({ draft: layers(data.atlas, 160) })
     world = layers(data.atlas, data.resolution)
     cache = tileCache(world)
     self.postMessage({ ready: world })

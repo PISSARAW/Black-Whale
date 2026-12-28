@@ -88,8 +88,15 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     refresh()
     schedule(0)
   }
-  function receive({ data }: MessageEvent<Frame | { mosaic: Mosaic }>) {
+  function receive({ data }: MessageEvent<Frame | { mosaic: Mosaic } | { draft: Layers }>) {
     if (closed) return
+    if ('draft' in data) {
+      if (!ready) {
+        quick = preview(data.draft)
+        refresh()
+      }
+      return
+    }
     if ('mosaic' in data) {
       if (live && stream.receive(data.mosaic.at)) {
         live.detail(data.mosaic)

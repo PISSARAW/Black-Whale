@@ -1,4 +1,4 @@
-import { expeditions } from './clues/expeditions.server'
+import { beyondHistory, expeditions } from './clues/expeditions.server'
 import { islandHistory } from './clues/family.server'
 import { point as p, trip, event } from './define.server'
 const lake = p(109, 344, 'context'),
@@ -14,6 +14,7 @@ export const association = [
     'beyond',
     ['Beyond Netero', 'Beyond Netero'],
     [
+      beyondHistory,
       announcement,
       p(104, 346, 'context'),
       event(p(115, 412), 'ch-412-beyond-meets-judge-cleapatro'),

@@ -24,6 +24,7 @@ export function validLine(line: Line) {
     !!line.id.trim() &&
     typeof line.text === 'string' &&
     (line.speaker === undefined || typeof line.speaker === 'string') &&
+    (line.medium === undefined || line.medium === 'dialogue' || line.medium === 'record') &&
     line.text.length <= 2000 &&
     !!line.text.trim() &&
     Number.isSafeInteger(line.chapter) &&
@@ -113,7 +114,13 @@ export function extract(line: Line): Candidate | undefined {
     )
   const witness = report?.[1] ?? line.speaker
   if (report && line.speaker && normalize(line.speaker) !== report[1]) return
-  const statement = report?.[2] ?? text
+  const scene =
+    line.medium === 'record'
+      ? /^(?:at|in|a) ([^,]+), (.+?) (?:reveals|demonstrates|explains|announces|affronte|revele|annonce) /i.exec(
+          line.text,
+        )
+      : null
+  const statement = scene ? normalize(scene[2] + ' was at ' + scene[1]) : (report?.[2] ?? text)
   const move =
     movement(statement) ??
     (line.medium === 'record'

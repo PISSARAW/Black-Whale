@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { daylight, clockText } from './life/solar'
+  let day = 8
   import type { Atlas, Pose } from './types'
   import { centres, geographic, rad } from './geography'
   export let atlas: Atlas
@@ -10,6 +12,7 @@
     location.assign(url.href)
   }
   $: position = geographic([pose.x, pose.y], atlas.outer, atlas.centre)
+  $: sun = daylight(position[1], day)
 </script>
 
 <details class="model">
@@ -22,12 +25,21 @@
     </select>
   </label>
   <p>{tr('Camera latitude', 'Latitude de la caméra')} ≈ {(position[1]/rad).toFixed(2)}°</p>
+  <label>{tr('Compare day of year', 'Comparer le jour de l’année')} · {day}
+    <input type="range" min="1" max="365" bind:value={day} />
+  </label>
+  <p>{tr('Daylight', 'Durée du jour')} ≈ {sun.hours.toFixed(2)} h
+    {#if sun.rise !== null && sun.set !== null}
+      · {tr('Local solar time', 'Heure solaire locale')} {clockText(sun.rise)} – {clockText(sun.set)}
+    {/if}
+  </p>
 </details>
 
 <style>
   .model { padding: .65rem 1rem; font-size: .85rem; line-height: 1.5; }
   summary, select { cursor: pointer; }
   label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; }
+  input { max-width: 40%; }
   select { font: inherit; color: inherit; background: #142a39; padding: .3rem; border-radius: .4rem; }
   p { margin: .4rem 0; }
 </style>

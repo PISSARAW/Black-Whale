@@ -113,7 +113,12 @@ export function extract(line: Line): Candidate | undefined {
     )
   const witness = report?.[1] ?? line.speaker
   if (report && line.speaker && normalize(line.speaker) !== report[1]) return
-  const move = movement(report?.[2] ?? text)
+  const statement = report?.[2] ?? text
+  const move =
+    movement(statement) ??
+    (line.medium === 'record'
+      ? movement(statement.replace(/^(.+?) (?:vs|versus|contre) .+? (?:at|a) /, '$1 fought at '))
+      : undefined)
   if (!move) return
   const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (witness ?? '') : move.subject)
   const sites = placeIds(move.destination)
@@ -125,7 +130,12 @@ export function extract(line: Line): Candidate | undefined {
     actor,
     site: sites[0]!,
     action: move.action,
-    basis: witness && actorKey(witness) === actor ? 'personal' : 'reported',
+    basis:
+      line.medium === 'record'
+        ? 'archive'
+        : witness && actorKey(witness) === actor
+          ? 'personal'
+          : 'reported',
     witness,
   }
 }

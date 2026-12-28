@@ -15,6 +15,7 @@
 
   export let atlas: Atlas
   export let viewer: Viewer
+  export let walk: ((id: string) => void) | undefined = undefined
   export let closePanel: () => void = () => {}
   const tr = (en: string, fr: string) => atlas.fr ? fr : en
   const graph = transport(atlas)
@@ -36,6 +37,7 @@
   let island = false
   let showAll = false
   $: options = { modes: enabled, priority, island, closed }
+  $: arrival = end != null && graph.nodes.get(end)?.city ? 'he-' + String(end).padStart(3, '0') : ''
   $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
     ? findRoute(graph, start, end, options, via) : undefined
@@ -112,6 +114,9 @@
       </label>
       <div aria-live="polite">
         {#if result}
+          {#if arrival && walk}
+            <button on:click={() => { open = false; walk?.(arrival) }}>{tr('Walk at destination', 'Explorer l’arrivée à pied')}</button>
+          {/if}
           <a download="hunter-earth.txt" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(ticket(result, departure, atlas.fr, name, labels))}>
             {tr('Save itinerary', 'Enregistrer l’itinéraire')}
           </a>

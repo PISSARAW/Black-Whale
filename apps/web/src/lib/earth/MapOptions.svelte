@@ -23,6 +23,10 @@
   export let unavailable: boolean
   export let locate: (id: string) => void
   export let enter: (e: Entry) => void
+  function walk(id: string) {
+    const city = atlas.directory?.find(e => e.id === id && e.kind === 'city')
+    if (city) enter(city)
+  }
   $: route = course(atlas)
   const tr = (en: string, fr: string) => (atlas.fr ? fr : en)
 </script>
@@ -44,7 +48,7 @@
     >{tr('Human world', 'Monde humain')}</button
   >
 </div>
-{#if viewer}<Studio {atlas} {journey} {viewer} /><Transport {atlas} {viewer} {closePanel} /><Planner {atlas} {viewer} /><Controls
+{#if viewer}<Studio {atlas} {journey} {viewer} /><Transport {atlas} {viewer} {closePanel} {walk} /><Planner {atlas} {viewer} /><Controls
     {atlas}
   />{/if}
 <Quiz {atlas} {locate} />

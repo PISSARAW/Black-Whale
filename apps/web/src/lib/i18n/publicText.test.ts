@@ -4,6 +4,12 @@ import { localizedVoyageLabel, matchTextPattern, textPatterns } from './publicTe
 import { localizedLoad, pageTranslations } from '$lib/server/localized-load'
 
 describe('public text localization', () => {
+  it('keeps the Shanha checkpoint as a noun and the standalone action as a verb', () => {
+    expect(publicText('Shanha · Investigation', 'en')).toBe('Shanha · Investigation')
+    expect(publicText('Shanha · Enquête', 'fr')).toBe('Shanha · Enquête')
+    expect(publicText('Investigation', 'en')).toBe('Investigate')
+  })
+
   it('localizes room labels and keeps surrounding spacing', () => {
     expect(publicText(' Kitchen ', 'fr')).toBe(' Cuisine ')
     expect(publicText('Cuisine', 'en')).toBe('Kitchen')

@@ -1,3 +1,4 @@
+import { sites } from './sites'
 import type { Sector } from './guide.server'
 export function brion(fr: boolean): Sector[] {
   return [
@@ -5,7 +6,7 @@ export function brion(fr: boolean): Sector[] {
       id: 'wood',
       scene: 'wood',
       chapter: 344,
-      at: [0.5, 0.19],
+      at: sites.wood,
       name: fr ? 'Forêt du nord' : 'Northern forest',
       note: fr
         ? 'Repère de l’expédition au nord du lac, avant la cité antique.'
@@ -15,7 +16,7 @@ export function brion(fr: boolean): Sector[] {
       id: 'brion',
       scene: 'maze',
       chapter: 344,
-      at: [0.5, 0.09],
+      at: sites.brion,
       name: fr ? 'Brion · cité labyrinthique' : 'Brion · labyrinth city',
       note: fr
         ? 'Environ 400 km au nord du repère forestier. La distance ne suffit pas à calibrer le globe. Brion garde la cité.'

@@ -1,10 +1,11 @@
+import { sites } from './sites'
 import type { Sector } from './guide.server'
 export function pap(fr: boolean): Sector {
   return {
     id: 'pap',
     chapter: 344,
     scene: 'ridge',
-    at: [0.835, 0.17],
+    at: sites.pap,
     name: fr ? 'Pap · chaîne du nord-est' : 'Pap · northeastern range',
     note: fr
       ? 'Expédition vers la pierre énergétique. La chaîne montagneuse longe le nord-est du lac. Relief et passage simulés.'

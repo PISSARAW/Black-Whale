@@ -2,7 +2,7 @@ import type { Pose, XY, Atlas } from '../types'
 import type { Project } from '../sphere'
 import { shoreline } from './coasts'
 import { limit, duration } from './waters'
-import { sail } from './sail'
+import { sail, track } from './sail'
 import { harbour } from './port'
 import { surface } from './weather'
 export type Overlay = {
@@ -20,7 +20,7 @@ type Pen = CanvasRenderingContext2D
 function stroke(c: Pen, line: XY[], project: Project) {
   c.beginPath()
   let active = false
-  for (const p of line) {
+  for (const p of track(line)) {
     const v = project(p)
     if (v.z > 0) {
       if (active) c.lineTo(v.x, v.y)

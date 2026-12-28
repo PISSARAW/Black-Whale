@@ -1,3 +1,4 @@
+import { geographic } from './geography'
 import {
   distanceKm,
   humanKm,
@@ -10,8 +11,8 @@ import type { Pose, Size, XY } from './types'
 import type { Project } from './sphere'
 
 const deg = 180 / Math.PI
-export function coordinates(p: Pose) {
-  const [lon, lat] = spherical([p.x, p.y], p.outer ?? true)
+export function coordinates(p: Pose, centre = 30) {
+  const [lon, lat] = geographic([p.x, p.y], p.outer ?? true, centre)
   return (lat * deg).toFixed(2) + '° / ' + (lon * deg).toFixed(2) + '°'
 }
 export function scaleBar(p: Pose, size: Size) {

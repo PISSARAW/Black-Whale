@@ -1,5 +1,6 @@
 <script lang="ts">
   import { baselines, dimensions } from './measurements'
+  import { basisLabel, positionBasis } from './provenance'
   import Editor from './community/Editor.svelte'
   import SurveyCard from './survey/SurveyCard.svelte'
   import type { Atlas, Pin } from './types'
@@ -28,6 +29,7 @@
   const title = (id: string) =>
     entries.find((e) => e.id === id)?.name ?? atlas.pins.find((p) => p.id === id)?.label
   $: activeId = record?.id ?? chosen?.id
+  $: activePin = atlas.pins.find((pin) => pin.id === activeId)
   $: sizeNote = dimensions(activeId, cap, fr)
   $: spans = baselines(atlas, activeId)
   const groups = {
@@ -85,7 +87,8 @@
           >{/if}<button on:click={descend}>{tr('Descend to ground', 'Descendre au sol')} ↗</button>
       </article>
     {/if}
-    {#if sizeNote}<p>{sizeNote}</p>{/if}
+    {#if activePin}<small>{basisLabel(positionBasis(activePin), fr)}</small>{/if}
+    {#if sizeNote}<p>{basisLabel('reported', fr)} · {sizeNote}</p>{/if}
     {#if spans.length}
       <details>
         <summary>{tr('Model distances between pins', 'Distances simulées entre repères')}</summary>

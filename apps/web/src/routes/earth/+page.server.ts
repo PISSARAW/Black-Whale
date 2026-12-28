@@ -1,3 +1,4 @@
+import { centreLatitude } from '$lib/earth/geography'
 import { trails } from '$lib/earth/trails/index.server'
 import { selection } from '$lib/earth/trails/navigation'
 import { annotate } from '$lib/earth/survey/project.server'
@@ -24,6 +25,7 @@ export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
   const journey = bundle(atlas, cap)
   const available = isAvailable(url.searchParams, names(atlas, journey), journey)
   const world = explorable(atlas, journey)
+  world.centre = centreLatitude(url.searchParams.get('latitude'))
   const refs = evidence(world, journey, cap)
   const paths = trails({ atlas: world, journey, cap })
   const start = selection(paths, url.searchParams)

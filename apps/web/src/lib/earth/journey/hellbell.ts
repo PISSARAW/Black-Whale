@@ -1,10 +1,11 @@
+import { sites } from './sites'
 import type { Sector } from './guide.server'
 export function hellbell(fr: boolean): Sector {
   return {
     id: 'hellbell',
     chapter: 344,
     scene: 'marsh',
-    at: [0.82, 0.82],
+    at: sites.hellbell,
     name: fr ? 'Hellbell · marais du sud-est' : 'Hellbell · southeastern marshes',
     note: fr
       ? 'Expédition à la recherche du riz Nitro. Les chenaux du marais sont imaginés.'

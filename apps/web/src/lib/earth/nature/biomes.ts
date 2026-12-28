@@ -19,10 +19,12 @@ export const colors = {
   rainforest: [32, 90, 68],
 } as const
 export function biome(z: number, heat: number, wet: number): keyof typeof colors {
-  if (z > 0.73 || heat < 0.13) return 'snow'
-  if (z > 0.58) return 'rock'
+  // A low heat index approximates freezing. Dry slopes can expose rock
+  // below the permanent summit cap even when neighbouring slopes are white.
+  if (z > 0.82 || heat < 0.12 || (heat < 0.25 && wet > 0.4)) return 'snow'
+  if (z > 0.65 || (z > 0.48 && wet < 0.32)) return 'rock'
   if (z < 0.13 && wet > 0.76) return 'marsh'
-  if (heat < 0.31) return 'taiga'
+  if (heat < 0.38) return wet < 0.34 ? 'steppe' : 'taiga'
   return vegetation(heat, wet)
 }
 function vegetation(heat: number, wet: number): keyof typeof colors {

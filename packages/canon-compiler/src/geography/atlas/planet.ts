@@ -12,6 +12,12 @@ export function sphereModel(circumferenceKm: number = scenarios[1]) {
   return {
     circumferenceKm,
     radiusKm,
+    dropKm(tangentKm: number) {
+      if (!Number.isFinite(tangentKm) || tangentKm < 0 || tangentKm > radiusKm)
+        throw new RangeError('Outside tangent domain')
+      // Rationalized to avoid cancellation for metre-scale observations.
+      return tangentKm ** 2 / (radiusKm + Math.sqrt(radiusKm ** 2 - tangentKm ** 2))
+    },
     horizonKm(heightKm: number) {
       if (!Number.isFinite(heightKm) || heightKm < 0) throw new RangeError('Invalid height')
       return Math.sqrt(heightKm * (2 * radiusKm + heightKm))

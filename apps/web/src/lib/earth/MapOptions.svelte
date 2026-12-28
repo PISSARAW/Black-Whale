@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Quiz from './practice/Quiz.svelte'
   import Panel from './export/Panel.svelte'
   import Hub from './community/Hub.svelte'
   import Studio from './cinema/Studio.svelte'
@@ -44,6 +45,7 @@
 {#if viewer}<Studio {atlas} {journey} {viewer} /><Planner {atlas} {viewer} /><Controls
     {atlas}
   />{/if}
+<Quiz {atlas} {locate} />
 <Panel {atlas} trails={journey.trails} />
 <Hub {atlas} {locate} {viewer} />
 <Index {atlas} {locate} />

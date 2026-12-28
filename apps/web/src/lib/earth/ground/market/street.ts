@@ -1,3 +1,4 @@
+import { shopkeeper } from './staff'
 import { block, shell, type Part } from './geometry'
 import { facade } from './facades'
 import { furnish } from './interiors'
@@ -13,6 +14,7 @@ export function street(shops: Shop[]) {
     shell(parts, s)
     facade(parts, s)
     furnish(parts, s)
+    shopkeeper(parts, s)
   }
   for (const side of [-1, 1]) {
     for (const z of [-18, -6, 6, 18]) {

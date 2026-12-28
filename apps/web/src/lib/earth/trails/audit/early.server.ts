@@ -100,6 +100,30 @@ function expand(key: string, e: Entry): Entry[] {
       e,
       scene(40, 43, 'Killua rejoins his friends.', 'Kirua retrouve ses amis.'),
     ]
+  if (key === 'troupe' && e.site === 47)
+    return [
+      {
+        ...scene(
+          44,
+          55,
+          'Machi treats Hisoka here. This only locates one member.',
+          'Machi soigne Hisoka ici. Seule sa présence est établie.',
+        ),
+        kind: 'context',
+      },
+      e,
+    ]
+  if (key === 'arc-arena' && e.site === 44)
+    return [
+      e,
+      scene(
+        44,
+        47,
+        'Hisoka blocks the corridor before registration.',
+        'Hisoka bloque le couloir avant l’inscription.',
+      ),
+      scene(44, 52, 'Kastro faces Hisoka again.', 'Kastro retrouve Hisoka pour la revanche.'),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

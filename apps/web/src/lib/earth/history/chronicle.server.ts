@@ -9,6 +9,8 @@ export type Moment = {
   label: string
   actor?: string
   event?: string
+  basis?: 'stated' | 'derived' | 'bracketed'
+  community?: boolean
   hours?: number
   until?: number | null
   archive: boolean
@@ -54,6 +56,8 @@ export function chronicle(places: Guide, cap: number, fr: boolean): Moment[] {
       title: e.title,
       event: e.id,
       actor: subject(e.chapter, e.sequence),
+      basis: e.time?.basis,
+      community: e.time?.source === 'community',
       hours: e.time?.earliest,
       until: e.time?.latest,
       label: names.get(site) ?? (fr ? 'Lieu incertain' : 'Unlocated'),

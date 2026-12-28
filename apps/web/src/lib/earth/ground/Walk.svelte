@@ -4,7 +4,7 @@
   let resume: ReturnType<typeof returnPoint> | undefined
   import { streetFlight } from './neighborhood/profiles'
   import { frameGuard } from './frameGuard'
-  import Weather from './Weather.svelte'
+  import WeatherPanel from '../life/WeatherPanel.svelte'
   import { localWeather, approachLevel } from './daylight'
   import { originalView, cameraPath } from './originalView'
   import { prepareSite, type SiteBuilder } from './shared'
@@ -53,7 +53,8 @@
   export let name = ''
   export let room = ''
   const climate = city.anchor?.region
-  let auto = climate?.auto ?? false
+  import { settings } from '../life/settings'
+  const controls = settings(climate)
   const arena = [44, 45, 46].includes(city.s.seed)
   const inRing = arena && (room === 'ring' || (!room && city.s.seed === 45))
   let cabin = ''
@@ -84,20 +85,18 @@
   const keys = new SvelteSet<string>()
   let canvas: HTMLCanvasElement,
     inside = false,
-    rain = climate?.rain ?? false,
     run = false,
     failed = false
   let audio: ReturnType<typeof ambience> | undefined
   let drag: number | undefined
   let look =
-      city.s.seed === 77
-        ? -0.19
-        : ['tree', 'tower', 'palace'].includes(kind)
-          ? -0.42
-          : city.s.seed === 60 && historicSites
-            ? -0.32
-            : 0,
-    night = climate?.night ?? false
+    city.s.seed === 77
+      ? -0.19
+      : ['tree', 'tower', 'palace'].includes(kind)
+        ? -0.42
+        : city.s.seed === 60 && historicSites
+          ? -0.32
+          : 0
   function rotate(e: PointerEvent) {
     if (drag === undefined) return
     v.yaw -= (e.clientX - drag) * 0.005
@@ -113,7 +112,7 @@
     } else audio = ambience()
   }
   let humid = false
-  $: audio?.set(auto ? humid : rain, inside)
+  $: audio?.set($controls.auto ? humid : $controls.rain, inside)
   import type { ViewStop } from './originals'
   let stops: ViewStop[] = []
   let index = 1
@@ -190,7 +189,7 @@
     inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
     metres = Math.floor(v.walked)
     const { rise, lag, pitch, yaw, roll, offset } = flightView(dt, seconds, calm)
-    const weather = localWeather(city, { seconds, dt }, { night, rain, auto })
+    const weather = localWeather(city, { seconds, dt }, $controls)
     humid = weather.rain
     return {
       ...v,
@@ -226,7 +225,6 @@
   }
   function generated() {
     canvas.dataset.source = 'generated'
-
     if (zoomTo && !wild) orient(city, v, historicSites)
     const extra = historicSites ? landmarks(city) : []
     const scenery = wild ? outdoors(city, kind) : extra
@@ -276,10 +274,9 @@
       approachZoom = integrated && !calm ? approachLevel(approachZoom, zoom, dt) : zoom
       seconds += dt
       last = now
-      view.paint(
-        step(dt, seconds, calm),
-        agents && !extent ? activity(agents(calm ? 0 : seconds)) : [],
-      )
+      const eye = step(dt, seconds, calm)
+      const moving = agents && !extent && $controls.activity
+      view.paint(eye, moving ? activity(agents(eye.seconds)) : [])
       if (nav) {
         status = nav.status()
         cabin = status.title
@@ -404,7 +401,7 @@
     {/each}
     {#if onViews}<button on:click={onViews}>Images</button>{/if}
     <button aria-pressed={run} on:click={() => (run = !run)}>{fr ? 'Courir' : 'Sprint'}</button>
-    <Weather {fr} bind:auto bind:night bind:rain />
+    <WeatherPanel {fr} {controls} />
     <button aria-pressed={!!audio} on:click={sound}>{fr ? 'Son' : 'Sound'}</button>
   </footer>
   {#if !integrated}<p>

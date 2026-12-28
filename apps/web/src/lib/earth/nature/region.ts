@@ -11,6 +11,7 @@ export type Region = {
   auto: boolean
   night: boolean
   rain: boolean
+  voyage?: number
   elapsed: number
 }
 export type Anchor = { island?: boolean; at: XY; id: string; region: Region }

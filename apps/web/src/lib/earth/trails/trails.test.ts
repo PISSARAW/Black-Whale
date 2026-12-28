@@ -10,9 +10,9 @@ function view(cap: number | null, fr = true) {
   const atlas = explorable(base, journey)
   return { atlas, journey, paths: trails({ atlas, journey, cap }) }
 }
-it('has fourteen individual and seven collective manga journeys', () => {
+it('has individual and seven collective manga journeys', () => {
   const { paths } = view(null)
-  expect(paths.filter((p) => !p.work && p.category === 'person')).toHaveLength(14)
+  expect(paths.filter((p) => !p.work && p.category === 'person')).toHaveLength(33)
   expect(paths.filter((p) => p.category === 'group')).toHaveLength(7)
   expect(new Set(paths.map((p) => p.key)).size).toBe(paths.length)
 })

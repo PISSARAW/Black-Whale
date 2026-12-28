@@ -1,3 +1,4 @@
+import { medical } from './passengers/zodiacs.server'
 import { archive } from './audit/archive.server'
 import { scene } from './audit/scene.server'
 import { fieldwork, withdrawal, infiltration, assault } from './audit/ants.server'
@@ -102,7 +103,7 @@ const extra: Record<string, Entry[]> = {
       'memory',
     ),
   ],
-  Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding],
+  Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding, medical],
 }
 function stages(name: string, stops: { id: string; ch: number }[]): Entry[] {
   return stops.flatMap((s) => {

@@ -1,3 +1,4 @@
+import { feather } from './transition'
 import type { Atlas, XY } from '../types'
 import type { Layers } from './landscape'
 import { lookup } from './render'
@@ -23,7 +24,17 @@ export function region(atlas: Atlas) {
   return value
 }
 export function sample(layers: Layers, x: number, y: number) {
-  const { tile, u, v } = lookup(layers, x, y)
+  const point = lookup(layers, x, y)
+  const result = channels(point)
+  if (!layers.outer || point.tile !== layers.local) return result
+  const weight = feather(point.u, point.v)
+  if (weight >= 1) return result
+  const base = channels({ tile: layers.outer, u: x, v: y })
+  for (const key of Object.keys(result) as (keyof typeof result)[])
+    result[key] = mix(base[key], result[key], weight)
+  return result
+}
+function channels({ tile, u, v }: ReturnType<typeof lookup>) {
   const { width: w, height: h, rgba, elevation } = tile
   const a = Math.max(0, Math.min(w - 1, u * w - 0.5)),
     b = Math.max(0, Math.min(h - 1, v * h - 0.5))

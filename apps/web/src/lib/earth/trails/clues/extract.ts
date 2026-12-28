@@ -29,3 +29,34 @@ export function validLine(line: Line) {
     line.chapter > 0
   )
 }
+
+export function normalize(text: string) {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/['’]/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+const actors: Record<string, string[]> = {
+  killua: ['killua', 'kirua'],
+  hisoka: ['hisoka'],
+  ging: ['ging'],
+  gon: ['gon'],
+  netero: ['isaac netero', 'netero'],
+  beyond: ['beyond netero', 'beyond'],
+  chrollo: ['chrollo', 'kuroro'],
+  kurapika: ['kurapika'],
+  leorio: ['leorio', 'leolio'],
+  kite: ['kite', 'kaito'],
+  biscuit: ['biscuit', 'bisky'],
+  illumi: ['illumi', 'irumi'],
+  pariston: ['pariston'],
+  meruem: ['meruem'],
+  troupe: ['phantom troupe', 'brigade fantome'],
+}
+export function actorKey(name: string) {
+  const key = normalize(name)
+  return Object.keys(actors).find((k) => actors[k]!.includes(key))
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { earthTheoryLink } from '../earthTheory'
+  import Model from './Model.svelte'
   import Navigation from './Navigation.svelte'
   import { setContext } from 'svelte'
   import Evidence from './Evidence.svelte'
@@ -320,11 +321,11 @@
         class="readout"
         class:muted={local}
         title={tr(
-          'Simulated latitude, longitude and angular scale',
-          'Latitude, longitude et échelle angulaire simulées',
+          'Simulated latitude, longitude and model scale',
+          'Latitude, longitude et échelle kilométrique simulées',
         )}
       >
-        <span style:width={bar.width + 'px'}>≈ {bar.value} km</span> ≈ {coordinates(pose)}
+        <span style:width={bar.width + 'px'}>≈ {bar.value} km</span> ≈ {coordinates(pose, atlas.centre)}
       </div>
       {#if measuring}<div class="notice" role="status">
           {distance == null
@@ -431,6 +432,7 @@
       >
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
+    {#if !storyOpen && !plansOpen}<Model {atlas} {pose} />{/if}
     {#if theoryLink && !storyOpen && !plansOpen}
       <a class="earth-theory" data-sveltekit-reload href={theoryLink}>
         {tr('How we reconstructed the world', 'Sur quoi repose la reconstruction du monde ?')} ↗

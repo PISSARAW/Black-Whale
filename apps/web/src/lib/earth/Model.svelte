@@ -1,0 +1,33 @@
+<script lang="ts">
+  import type { Atlas, Pose } from './types'
+  import { centres, geographic, rad } from './geography'
+  export let atlas: Atlas
+  export let pose: Pose
+  const tr = (en: string, fr: string) => atlas.fr ? fr : en
+  function change(latitude: string) {
+    const url = new URL(location.href)
+    url.searchParams.set('latitude', latitude)
+    location.assign(url.href)
+  }
+  $: position = geographic([pose.x, pose.y], atlas.outer, atlas.centre)
+</script>
+
+<details class="model">
+  <summary>{tr('World simulation', 'Simulation du monde')}</summary>
+  <label>{tr('Human centre · reloads map', 'Centre humain · recharge la carte')}
+    <select value={atlas.centre ?? 30} on:change={(e) => change(e.currentTarget.value)}>
+      {#each centres as value}
+        <option {value}>{Math.abs(value)}° {value > 0 ? 'N' : value < 0 ? 'S' : ''}</option>
+      {/each}
+    </select>
+  </label>
+  <p>{tr('Camera latitude', 'Latitude de la caméra')} ≈ {(position[1]/rad).toFixed(2)}°</p>
+</details>
+
+<style>
+  .model { padding: .65rem 1rem; font-size: .85rem; line-height: 1.5; }
+  summary, select { cursor: pointer; }
+  label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; }
+  select { font: inherit; color: inherit; background: #142a39; padding: .3rem; border-radius: .4rem; }
+  p { margin: .4rem 0; }
+</style>

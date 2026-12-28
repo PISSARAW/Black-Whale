@@ -16,14 +16,18 @@ import { air } from './air'
 function sheltered(v: Eye, model?: Original) {
   return !!(model?.indoor || v.inside || (model?.nav && !model.nav.outside))
 }
-export function environment(scene: Scene, city: LocatedCity, model?: Original) {
+export function environment(
+  scene: Scene,
+  city: LocatedCity,
+  { model, cpu }: { model?: Original; cpu?: boolean } = {},
+) {
   const blocks = model && !model.indoor ? neighborhood(scene, city.s.seed) : undefined
   const backdrop = horizon(scene, city.anchor, model)
   const approach = approachTerrain(city.anchor)
   scene.traverse((o) => {
     if (o.userData.streamsDetails) o.userData.earthSeed = city.s.seed
   })
-  const surfaces = finishes(scene, city.s.seed)
+  const surfaces = finishes(scene, city.s.seed, cpu)
   const street = isCity(city.s.seed) && !model?.indoor
   const trim = street ? joinery(scene, city.s.seed) : undefined
   const trees = street ? canopy(scene) : undefined

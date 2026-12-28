@@ -1,3 +1,4 @@
+import { cpuRendering } from '../budget'
 import { resize } from './resolution'
 import { environment } from './environment'
 import {
@@ -67,7 +68,7 @@ export function renderStreet(
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.normalBias = 0.09
   sun.shadow.bias = -0.0002
-  renderer.shadowMap.enabled = true
+  renderer.shadowMap.enabled = !cpuRendering(gl)
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.needsUpdate = true
   const ambient = new HemisphereLight(0xe4f6ff, 0xd4b996, 1.8)
@@ -99,7 +100,7 @@ export function renderStreet(
     solids.filter((s) => s.color !== '#ffe19a'),
   )
   upload(lamps, lights)
-  const world = city ? environment(scene, city) : undefined
+  const world = city ? environment(scene, city, { cpu: cpuRendering(gl) }) : undefined
   const sky = new Color()
   scene.background = sky
   const mist = new Fog(0xffffff, 20, 190)

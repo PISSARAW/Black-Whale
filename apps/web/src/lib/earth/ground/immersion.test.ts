@@ -80,3 +80,14 @@ it('limits pixel cost in flight and restores detail on landing', () => {
   expect(w * h).toBeGreaterThan(a * b)
   expect(w / h).toBeCloseTo(1920 / 1080, 2)
 })
+
+it('reduces software rendering cost without changing the viewport aspect ratio', () => {
+  const size = (level: number) => resolution(1280, 720, { level, ratio: 1, cpu: true })
+  const [a, b] = size(31)
+  const [w, h] = size(100)
+  expect(a * b).toBeLessThanOrEqual(91000)
+  expect(w * h).toBeGreaterThan(a * b)
+  expect(w * h).toBeLessThanOrEqual(181000)
+  expect(w / h).toBeCloseTo(1280 / 720, 2)
+  expect(resolution(1280, 720, { level: 100, ratio: 1 })).toEqual([1280, 720])
+})

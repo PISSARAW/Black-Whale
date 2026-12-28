@@ -74,6 +74,8 @@ test('continuous zoom reaches the street and reverses without a dialog', async (
   page,
   isMobile,
 }) => {
+  // Includes both animated transitions on a software renderer.
+  test.setTimeout(120_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (message) => {
@@ -256,11 +258,14 @@ test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', asyn
   await page.mouse.click(540, 370)
   await expect(panel.locator('.meter')).toHaveText(/×54.0/)
   await expect
-    .poll(async () => {
-      await page.mouse.move(690, 210)
-      await page.mouse.move(695, 210)
-      return (await panel.locator('.hover').allTextContents()).join('')
-    })
+    .poll(
+      async () => {
+        await page.mouse.move(690, 210)
+        await page.mouse.move(695, 210)
+        return (await panel.locator('.hover').allTextContents()).join('')
+      },
+      { timeout: 25000 },
+    )
     .toContain('1001')
   await page.mouse.click(695, 210)
   const suite = 'tour/tier-1-royal-residential-sector-room-1001'
@@ -284,6 +289,7 @@ test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', asyn
 test('York Shin restores manual weather and interrupts the flyover at the globe', async ({
   page,
 }) => {
+  test.setTimeout(120_000)
   await page.goto('/fr/earth?place=he-047')
   const panel = page.locator('.earth')
   await expect(panel.locator('.meter')).toHaveText(/31.3/)

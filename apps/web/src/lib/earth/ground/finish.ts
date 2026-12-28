@@ -169,7 +169,7 @@ function eligible(mat: Material) {
     !mat.map
   )
 }
-export function finishes(root: Object3D, seed: number) {
+export function finishes(root: Object3D, seed: number, cpu = false) {
   const blocks = root instanceof Scene && isCity(seed) ? streetBlocks(root) : undefined
   const night = { value: 0 }
   const photos = root instanceof Scene ? photographs(!!blocks) : undefined
@@ -186,7 +186,8 @@ export function finishes(root: Object3D, seed: number) {
       })
       return
     }
-    if (restore.has(mat) || !eligible(mat)) return
+    // Retain original material colours and custom shaders on software WebGL.
+    if (cpu || restore.has(mat) || !eligible(mat)) return
     const hook = mat.onBeforeCompile,
       key = mat.customProgramCacheKey
     const signature = key.call(mat)
@@ -240,7 +241,7 @@ export function finishes(root: Object3D, seed: number) {
   })
   return {
     frame(v: Eye, inside: boolean) {
-      if ((v.level ?? 100) >= 40) photos?.request()
+      if (!cpu && (v.level ?? 100) >= 40) photos?.request()
       night.value = v.darkness ?? Number(!!v.night)
       clock.value = inside ? 0 : (v.seconds ?? 0)
       wet.value = inside ? 0 : (v.mist ?? Number(v.rain))

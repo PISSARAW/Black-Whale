@@ -35,7 +35,8 @@ export function navigatorZoom(atlas: Atlas, read: () => Frame, update: (p: Pose)
   }
   function tick(now: number) {
     const { pose } = read()
-    const dt = clamp(now - last, 1, 45)
+    // Keep zoom responsive on slow frames without jumping after tab suspension.
+    const dt = clamp(now - last, 1, 250)
     last = now
     const delta = Math.log(target / pose.zoom)
     const speed = pose.zoom < 20 ? 0.0028 : 0.0012

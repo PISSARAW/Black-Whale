@@ -15,7 +15,7 @@ it.each(ids)(
     const scene = new Scene()
     const build = (await prepareSite(seed)) ?? builder(seed)
     const model = build!(scene, seed, true)
-    const env = environment(scene, { s: { seed } } as LocatedCity, model)
+    const env = environment(scene, { s: { seed } } as LocatedCity, { model })
     try {
       const mesh = scene.getObjectByName('street-pedestrians')
       expect(mesh).toBeInstanceOf(InstancedMesh)

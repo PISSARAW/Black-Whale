@@ -1,3 +1,4 @@
+import { cpuRendering } from '../budget'
 import { isCity } from './neighborhood/profiles'
 import { align } from './geography'
 import { mappedExterior } from './horizon'
@@ -39,11 +40,11 @@ export function originalView(
   renderer.localClippingEnabled = true
   if (scene.children.some((o) => o instanceof Light && o.castShadow)) {
     renderer.shadowMap.type = PCFShadowMap
-    renderer.shadowMap.enabled = true
+    renderer.shadowMap.enabled = !cpuRendering(gl)
     renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.needsUpdate = true
   }
-  const world = environment(scene, city, model)
+  const world = environment(scene, city, { model, cpu: cpuRendering(gl) })
   const skyMesh = scene.getObjectByName('earth-sky')
   const lights = scene.children
     .filter((l): l is Light => l instanceof Light)

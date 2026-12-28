@@ -3,7 +3,7 @@ import fragment from './globe.glsl?raw'
 import type { Layers } from './landscape'
 import type { Pose, Size } from '../types'
 import { radius } from '../projection-scale'
-import { pixelRatio } from '../budget'
+import { cpuRendering, pixelRatio } from '../budget'
 const vertex = `#version 300 es
 void main(){
   vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));
@@ -22,6 +22,7 @@ export function gpu(world: Layers) {
   const context = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false })
   if (!context) return
   const gl = context
+  const cpu = cpuRendering(gl)
   const program = gl.createProgram()!
   for (const s of [
     shader(gl, gl.VERTEX_SHADER, vertex),
@@ -84,7 +85,7 @@ export function gpu(world: Layers) {
     draw(p: Pose, size: Size, options: { cloud: boolean; time: number }) {
       if (gl.isContextLost()) return
       const now = performance.now()
-      const budget = now - previous < 180 ? 520000 : 1700000
+      const budget = cpu ? 180000 : now - previous < 180 ? 520000 : 1700000
       previous = now
       const scale = Math.min(
         pixelRatio(size.width, size.height, devicePixelRatio),

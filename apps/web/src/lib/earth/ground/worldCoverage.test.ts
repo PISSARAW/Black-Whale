@@ -55,7 +55,7 @@ it.each(sites.map((pin) => [pin.id, pin] as const))(
     const camera = new PerspectiveCamera()
     scene.fog = new Fog(0xffffff, 1, 100)
     const base = scene.children.length
-    const site = environment(scene, city, model)
+    const site = environment(scene, city, { model })
     const eye: Eye = {
       x,
       z,

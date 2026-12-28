@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Editor from './community/Editor.svelte'
   import SurveyCard from './survey/SurveyCard.svelte'
   import type { Atlas, Pin } from './types'
   import type { Entry } from './urban/powers.server'
@@ -87,6 +88,12 @@
     {#if chosen?.id === 'he-115' && cap === null}<ShipHint {fr} />{/if}
     {#if !hidden && (record || chosen) && !(record?.id ?? chosen?.id)?.startsWith('free-')}
       {#key record?.id ?? chosen?.id}
+        <details>
+          <summary>{tr('Add a contribution', 'Ajouter une contribution')}</summary><Editor
+            {atlas}
+            id={record?.id ?? chosen!.id}
+          />
+        </details>
         <SurveyCard {atlas} id={record?.id ?? chosen!.id} />
         <Evidence
           id={record?.id ?? chosen!.id}

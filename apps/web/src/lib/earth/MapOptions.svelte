@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Hub from './community/Hub.svelte'
   import Studio from './cinema/Studio.svelte'
   import Planner from './geo/Planner.svelte'
   import Controls from './life/Controls.svelte'
@@ -42,6 +43,7 @@
 {#if viewer}<Studio {atlas} {journey} {viewer} /><Planner {atlas} {viewer} /><Controls
     {atlas}
   />{/if}
+<Hub {atlas} {locate} {viewer} />
 <Index {atlas} {locate} />
 <Explorer {locate} {atlas} data={journey} {viewer} openCity={enter} />
 {#if unavailable}<p role="status">

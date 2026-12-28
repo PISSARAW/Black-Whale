@@ -1,4 +1,4 @@
-import { point as p, trip, event } from './define.server'
+import { earlier, point as p, trip, event } from './define.server'
 const lake = p(109, 344, 'context'),
   gate = p(121, 344, 'planned')
 const announcement = event(
@@ -21,6 +21,6 @@ export const association = [
   trip(
     'netero',
     ['Isaac Netero', 'Isaac Netero'],
-    [p(31, 39), p(84, 318), p(98, 318), p(102, 318), p(110, 344, 'memory')],
+    [p(31, 39), p(84, 318), p(98, 318), p(102, 318), earlier(p(110, 344))],
   ),
 ]

@@ -1,4 +1,4 @@
-import { point as p, trip, event } from './define.server'
+import { guide, tower, earlier, point as p, trip, event } from './define.server'
 const duel = event(p(45, 351), 'ch-351-hisoka-and-chrollo-begin-their-death-match')
 export const rivals = [
   trip(
@@ -8,10 +8,27 @@ export const rivals = [
       p(25, 9),
       p(26, 9),
       p(30, 39),
-      p(45, 63),
+      tower(
+        guide(
+          p(44, 47),
+          'Hisoka blocks the way to floor 200.',
+          'Hisoka bloque le passage au 200e étage.',
+        ),
+        'exam-year',
+      ),
+      tower(
+        guide(
+          earlier(p(44, 52), { yearsEarlier: 2 }),
+          'First fight against Kastro, recalled before the rematch.',
+          'Premier combat contre Kastro, évoqué avant la revanche.',
+        ),
+        'first-kastro',
+      ),
+      tower(guide(p(44, 52), 'Rematch against Kastro.', 'Revanche contre Kastro.'), 'exam-year'),
+      tower(guide(p(45, 63), 'Fight against Gon.', 'Combat contre Gon.'), 'exam-year'),
       p(47, 119),
       p(76, 185),
-      duel,
+      tower(duel, 'chrollo'),
       event(p(115, 405), 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino'),
     ],
   ),
@@ -21,10 +38,10 @@ export const rivals = [
     [
       p(47, 119),
       p(59, 119),
-      duel,
+      tower(duel, 'hisoka'),
       event(p(115, 366), 'ch-366-chrollo-orders-the-hunt-for-hisoka'),
-      p(60, 397, 'memory'),
-      p(61, 397, 'memory'),
+      earlier(p(60, 397)),
+      earlier(p(61, 397)),
     ],
   ),
   trip(

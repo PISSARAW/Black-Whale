@@ -10,13 +10,22 @@ export function resolve(trips: Trip[], { atlas, journey, cap }: Edition): Trail[
   const locale = atlas.fr ? 1 : 0
   function stop(e: Entry): Step[] {
     const pin = pins.get(code(e.site))
-    if (!pin || e.from < 1) return []
+    if (!pin || !Number.isSafeInteger(e.from) || e.from < 1) return []
     const scene = e.event ? events.get(e.event) : 0
     if (scene === undefined) return []
     const ch = Math.max(pin.chapter, e.from, scene)
-    if (ch > (cap ?? Infinity)) return []
+    if (!Number.isSafeInteger(ch) || ch > (cap ?? Infinity)) return []
     return [
-      { id: pin.id, label: pin.label, ch, kind: e.kind, note: e.note?.[locale], event: e.event },
+      {
+        period: e.period,
+        visit: e.visit,
+        id: pin.id,
+        label: pin.label,
+        ch,
+        kind: e.kind,
+        note: e.note?.[locale],
+        event: e.event,
+      },
     ]
   }
   return trips.flatMap((t) => {

@@ -100,3 +100,24 @@ it('cancels the next automatic jump when paused or unmounted', () => {
     vi.useRealTimers()
   }
 })
+
+it.each([true, false])('offers a return to the ship during a narrative flashback fr=%s', (fr) => {
+  const { atlas, journey, paths } = edition(397, fr)
+  const actor = paths.findIndex((r) => r.key === 'chrollo')
+  const step = paths[actor]!.stops.findIndex((s) => s.kind === 'memory')
+  const page = render(Stories, {
+    props: {
+      atlas,
+      journey: { ...journey, start: { actor, step } },
+      paths,
+      viewer: undefined,
+      active: true,
+      cap: 397,
+    },
+    context: new Map([['earth-evidence', { fr, refs: {} }]]),
+  }).body
+  expect(page).toContain(
+    fr ? 'Revenir à la dernière position observée' : 'Return to the last observed position',
+  )
+  expect(page).toContain('Black Whale')
+})

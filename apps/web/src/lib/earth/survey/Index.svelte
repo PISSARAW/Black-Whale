@@ -21,6 +21,11 @@
 <details bind:open>
   <summary>{fr ? 'Registre géographique' : 'Geographic register'} · {pins.length}</summary>
   {#if open}
+    <p>
+      {fr
+        ? '? Position inconnue · Pointillés sur les pays = tracés hypothétiques'
+        : '? Unknown position · Dashed country borders are hypothetical'}
+    </p>
     <input
       type="search"
       aria-label={fr ? 'Lieu' : 'Place'}

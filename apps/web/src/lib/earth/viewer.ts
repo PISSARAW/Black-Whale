@@ -115,7 +115,9 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     const border = ['nation', 'member'].includes(patch.band)
     ctx.strokeStyle = border ? '#ead6a4bb' : world.image ? '#b3e1d04d' : '#93c4b1'
     ctx.lineWidth = active ? 1.6 : 0.85
+    if (border) ctx.setLineDash([5, 3])
     ctx.stroke(path)
+    if (border) ctx.setLineDash([])
   }
   function drawZones(r: number, project: ReturnType<typeof camera>) {
     targets = []

@@ -31,7 +31,7 @@ export const mentors = [
       { ...p(91, 318), sourceChapter: 213 },
       { ...p(88, 318), sourceChapter: 216 },
       { ...p(98, 318), sourceChapter: 216 },
-      p(101, 318),
+      { ...p(101, 318), sourceChapter: 246 },
       p(102, 318),
       p(98, 318),
     ],

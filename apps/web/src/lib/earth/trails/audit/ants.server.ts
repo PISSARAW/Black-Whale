@@ -47,3 +47,23 @@ export function withdrawal(): Entry[] {
     ),
   ]
 }
+
+export function infiltration(actor: 'gon' | 'killua'): Entry[] {
+  const crossing = scene(
+    88,
+    230,
+    'Gon and Killua enter East Gorteau by river, then split up.',
+    'Gon et Kirua entrent au Gorutô Est par la rivière puis se séparent.',
+  )
+  if (actor === 'gon') return [crossing]
+  return [
+    crossing,
+    scene(146, 237, 'Killua encounters Ikalgo below ground.', 'Kirua rencontre Ikalgo sous terre.'),
+    scene(
+      147,
+      255,
+      'Killua wakes in the clinic with Ikalgo nearby.',
+      'Kirua se réveille à la clinique près d’Ikalgo.',
+    ),
+  ]
+}

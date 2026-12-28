@@ -1,19 +1,14 @@
+import { track } from '../journey/sail'
 import { offshoreRing } from '../../../../../../packages/canon-compiler/src/geography/atlas/voyage'
 import { corridors } from '../journey/corridors'
-import type { Atlas, XY } from '../types'
+import type { Atlas } from '../types'
 import type { Project } from '../sphere'
 export function course(atlas: Atlas) {
   const ship = atlas.pins.find((p) => p.id === 'he-115')
   if (!ship || !atlas.pins.some((p) => p.id === 'he-120')) return
   const route = corridors(atlas)[0]
   if (!route) return
-  const points: XY[] = []
-  for (const [i, a] of route.slice(0, -1).entries()) {
-    const b = route[i + 1]!
-    for (let j = 0; j < 20; j++)
-      points.push([a[0] + ((b[0] - a[0]) * j) / 20, a[1] + ((b[1] - a[1]) * j) / 20])
-  }
-  points.push(route.at(-1)!)
+  const points = track(route)
   return { points, ship: ship.at, boundary: offshoreRing() }
 }
 export function chart(

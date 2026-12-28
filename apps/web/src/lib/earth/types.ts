@@ -15,6 +15,7 @@ export type Pin = {
   chapter: number
 }
 export type Atlas = {
+  limit?: number | null
   roam?: boolean
   directory?: Entry[]
   fr: boolean

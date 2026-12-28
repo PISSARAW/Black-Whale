@@ -1,3 +1,4 @@
+import { paintTransport, fitTrip, type Overlay as TransportLayer } from './geo/transport/map'
 import { frames } from './access/frame'
 import { compare, type Comparison } from './community/compare'
 import { slate } from './cinema/slate'
@@ -115,6 +116,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   let local = false
   let measuring = false
   let comparison: Comparison | undefined
+  let transit: TransportLayer | undefined
   let sketch: Diagram | undefined
   let shot: Shot | undefined
   let restore: Pose | undefined
@@ -199,6 +201,8 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     ctx.globalAlpha = 1
     if (!shot) ruler(ctx, points, project)
     if (!shot && comparison) compare(ctx, project, comparison)
+    if (transit && !shot && !synced && !measuring && !sketch && !layer)
+      paintTransport(ctx, project, transit)
     if (!shot && sketch) diagram(ctx, project, sketch)
     const active = shot
       ? shot.journeys
@@ -316,6 +320,17 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     },
     compare(value?: Comparison) {
       comparison = value
+      queue.refresh()
+    },
+    transport(value?: TransportLayer, fit = false) {
+      transit = value
+      if (fit && value) {
+        const target = fitTrip(value.active.length ? value.active : value.background, pose, size)
+        if (target) {
+          travel.stop()
+          motion.start(pose, target)
+        }
+      }
       queue.refresh()
     },
     sketch(value?: Diagram) {

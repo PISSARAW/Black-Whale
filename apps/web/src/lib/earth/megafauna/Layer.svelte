@@ -3,7 +3,7 @@
   import type { Pose, XY } from '../types'
   import { catalogue, type Motif } from './catalogue'
   import { anchor } from './anchors'
-  import { reading, labels } from './evidence'
+  import { reading, labels, resemblance } from './evidence'
   import { plates } from './sources'
   import {
     humanKm,
@@ -42,6 +42,7 @@
     (m) => (!submerged || m.group === 'sea') && (uncertain || reading(m) === 'clear'),
   )
   $: current = list.find((m) => m.id === id) ?? list[0]
+  $: related = current && resemblance(current.id, all)
   $: project = camera({ width, height }, pose)
   $: world = (radius({ width, height }, pose) * span) / (pose.flat ? 1.3 : 1)
   function focus(m: Motif) {
@@ -130,6 +131,33 @@
       {#each list as m}<option value={m.id}>{m.id} · {m[lang]}</option>{/each}
     </select>
     {#if current}
+      <div class="profile">
+        <svg width="66" height="42" viewBox="0 0 64 40" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d={symbol(current)} />
+        </svg>
+        <span>
+          {current.id} · {current[lang]}<br />
+          <small>
+            {current.group === 'sea'
+              ? tr('Lake', 'Lac')
+              : current.group === 'land'
+                ? tr('Shore and sky', 'Rives et ciel')
+                : tr('Environment', 'Milieu')} · {tr('Descriptive name', 'Nom descriptif')}
+          </small>
+        </span>
+      </div>
+      {#if related}
+        <button
+          on:click={() => {
+            if (related) {
+              uncertain = true
+              focus(related)
+            }
+          }}
+        >
+          {tr('Possible resemblance', 'Ressemblance possible')} · {related[lang]}
+        </button>
+      {/if}
       <button on:click={() => focus(current)}>{tr('Locate', 'Localiser')}</button>
       <small>{plates[current.plate][lang]} · {labels[lang][reading(current)]}</small>
     {/if}
@@ -173,6 +201,12 @@
 </aside>
 
 <style>
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #edc56e;
+  }
   .bars span {
     display: block;
     height: 5px;

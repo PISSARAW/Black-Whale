@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { course } from './styles/expedition'
+  import { menu, vector } from './styles/modes'
   import Index from './survey/Index.svelte'
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
@@ -13,6 +15,7 @@
   export let unavailable: boolean
   export let locate: (id: string) => void
   export let enter: (e: Entry) => void
+  $: route = course(atlas)
   const tr = (en: string, fr: string) => (atlas.fr ? fr : en)
 </script>
 
@@ -23,9 +26,7 @@
       bind:value={layer}
       disabled={unavailable}
     >
-      <option value="clouds">{tr('Relief and clouds', 'Relief et nuages')}</option>
-      <option value="terrain">{tr('Relief', 'Relief')}</option>
-      <option value="political">{tr('Political map', 'Carte politique')}</option>
+      {#each menu(atlas.fr) as mode (mode.id)}<option value={mode.id}>{mode.label}</option>{/each}
     </select>
   {/if}
   {#if atlas.outer}<button disabled={!viewer} on:click={() => viewer?.home(1)}
@@ -43,7 +44,24 @@
       'Relief indisponible. Carte politique active.',
     )}
   </p>{/if}
-{#if viewer && layer !== 'political' && atlas.patches.length}
+{#if viewer && layer === 'expedition'}
+  {#if route}
+    <p class="note">
+      {tr(
+        'Gold dashes show a hypothetical crossing. The turquoise ring marks the estimated ship position for this reading limit.',
+        'Les pointillés dorés indiquent une traversée hypothétique. Le cercle turquoise situe le navire selon la limite de lecture.',
+      )}
+    </p>
+    <button on:click={() => viewer?.flyTo([0.586, 0.424], 3.7)}
+      >{tr('Frame the crossing', 'Cadrer la traversée')}</button
+    >
+  {:else}
+    <p class="note">
+      {tr('No route available in this edition.', 'Aucun itinéraire disponible dans cette édition.')}
+    </p>
+  {/if}
+{/if}
+{#if viewer && !vector(layer) && atlas.patches.length}
   <p class="note">
     {tr(
       'Simulated landscape. Mountains, rivers, vegetation and weather are illustrative.',

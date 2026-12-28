@@ -9,20 +9,35 @@ export function normalize(p: Pose): Pose {
 }
 export function pan(p: Pose, size: Size, [dx, dy]: XY) {
   const r = radius(size, p)
-  const k = p.flat ? 1.3 : 1
-  return normalize({ ...p, x: p.x - (dx * k) / (r * span), y: p.y - (dy * k) / (r * vertical) })
+  if (!(r > 0)) return p
+  const horizontal = p.flat ? 2 : span * Math.cos((0.5 - p.y) * vertical)
+  return normalize({
+    ...p,
+    x: p.x - dx / (r * horizontal),
+    y: p.y - dy / (r * (p.flat ? 1.2 : vertical)),
+  })
 }
 export function zoomAt(pose: Pose, size: Size, change: { at: XY; factor: number }) {
   const { at, factor } = change
+  if (!(radius(size, pose) > 0) || !Number.isFinite(factor) || factor <= 0) return pose
   const focus = inverse(size, pose)(...at)
   let next = normalize({ ...pose, zoom: pose.zoom * factor })
   if (!focus) return next
-  for (let i = 0; i < 4; i++) {
+  let best = next,
+    error = Infinity
+  for (let i = 0; i < 10; i++) {
     const after = inverse(size, next)(...at)
     if (!after) break
-    next = normalize({ ...next, x: next.x + focus[0] - after[0], y: next.y + focus[1] - after[1] })
+    const dx = focus[0] - after[0],
+      dy = focus[1] - after[1]
+    const residual = Math.hypot(dx, dy)
+    if (residual >= error) break
+    best = next
+    error = residual
+    if (error < 1e-12) break
+    next = normalize({ ...next, x: next.x + dx, y: next.y + dy })
   }
-  return next
+  return best
 }
 type Controls = {
   zoom: (change: { factor: number; at?: XY }) => void

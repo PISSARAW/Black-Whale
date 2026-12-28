@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { menu } from './styles/modes'
   import './cockpit.css'
   import './atlas-ui.css'
   import type { Viewer } from './viewer'
@@ -36,9 +37,7 @@
     <label class="layers" title={tr('Map layers', 'Calques')}>
       <span>{tr('Layers', 'Calques')}</span>
       <select aria-label={tr('Map layers', 'Calques')} bind:value={layer}>
-        <option value="clouds">{tr('Relief and clouds', 'Relief et nuages')}</option>
-        <option value="terrain">{tr('Relief', 'Relief')}</option>
-        <option value="political">{tr('Political map', 'Carte politique')}</option>
+        {#each menu(fr) as mode (mode.id)}<option value={mode.id}>{mode.label}</option>{/each}
       </select>
     </label>
   {/if}

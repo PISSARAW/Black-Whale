@@ -1,10 +1,12 @@
+import { vector, type LayerMode } from '../styles/modes'
+import { quality, renderScale } from './quality'
 import { address, requests, type Mosaic } from './tiles'
 import { region } from './region'
 import { gpu } from './gpu'
 import { preview } from './preview'
 import type { Layers } from './landscape'
 import type { Atlas, Pose, Size } from '../types'
-export type LayerMode = 'terrain' | 'clouds' | 'political'
+export type { LayerMode } from '../styles/modes'
 type Frame = {
   ready?: Layers
   token: number
@@ -25,9 +27,21 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let live: ReturnType<typeof gpu>
   let quick: ReturnType<typeof preview> | undefined
   const stream = requests((tiles) => worker?.postMessage({ tiles }))
+  let level: number | undefined
+  function refine() {
+    if (!live || !last) return
+    if (document.hidden || vector(mode)) {
+      stream.view()
+      return
+    }
+    const tile = address(last.pose, last.size, level)
+    level = tile?.n
+    stream.view(tile)
+  }
   let fine = false
   let last: { pose: Pose; size: Size } | undefined
   const buffer = document.createElement('canvas')
+  const budget = quality(matchMedia('(max-width: 640px)').matches, navigator.hardwareConcurrency)
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   function stop() {
     window.clearTimeout(timer)
@@ -47,13 +61,10 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     if (!calm.matches && mode === 'clouds' && zoom < 31) schedule(450)
   }
   function resolution(size: Size) {
-    return Math.min(
-      fine ? devicePixelRatio : 1,
-      Math.sqrt((fine ? 1800000 : 210000) / (size.width * size.height)),
-    )
+    return renderScale(size, fine ? budget.pixels : 210000, fine ? devicePixelRatio : 1)
   }
   function send() {
-    if (!worker || !ready || busy || !last || document.hidden || mode === 'political') return
+    if (!worker || !ready || busy || !last || document.hidden || vector(mode)) return
     if (live) {
       animate(last.pose.zoom)
       return
@@ -85,12 +96,19 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       live = undefined
     }
     ready = true
-    if (live && last) stream.view(address(last.pose, last.size))
+    refine()
     refresh()
     schedule(0)
   }
-  function receive({ data }: MessageEvent<Frame | { mosaic: Mosaic }>) {
+  function receive({ data }: MessageEvent<Frame | { mosaic: Mosaic } | { draft: Layers }>) {
     if (closed) return
+    if ('draft' in data) {
+      if (!ready) {
+        quick = preview(data.draft)
+        refresh()
+      }
+      return
+    }
     if ('mosaic' in data) {
       if (live && stream.receive(data.mosaic.at)) {
         live.detail(data.mosaic)
@@ -106,6 +124,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   }
   function paintFrame(data: Frame) {
     busy = false
+    if (document.hidden) return
     if (token !== data.token) {
       schedule(30)
       return
@@ -131,7 +150,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       worker.onmessageerror = fallback
       worker.postMessage({
         atlas: { ...atlas, directory: undefined, pins: [] },
-        resolution: matchMedia('(max-width: 640px)').matches ? 384 : 768,
+        resolution: budget.width,
       })
     } catch {
       queueMicrotask(fallback)
@@ -144,14 +163,18 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     schedule(live ? 450 : 60)
   }
   if (atlas.patches.length) init()
-  const resume = () => schedule(0)
+  const resume = () => {
+    refine()
+    if (document.hidden) window.clearTimeout(timer)
+    else schedule(0)
+  }
   document.addEventListener('visibilitychange', resume)
   return {
     get image() {
-      return mode !== 'political' && !!(current || quick)
+      return !vector(mode) && !!(current || quick)
     },
     draw(ctx: CanvasRenderingContext2D, pose: Pose, size: Size) {
-      if (mode === 'political') return
+      if (vector(mode)) return
       if (live) {
         const surface = live.draw(pose, size, {
           cloud: mode === 'clouds',
@@ -171,12 +194,13 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     view(pose: Pose, size: Size) {
       region(atlas).flat = pose.flat
       last = { pose, size }
-      if (live) stream.view(address(pose, size))
+      refine()
       invalidate()
     },
     mode(value: LayerMode) {
       if (mode === value) return
       mode = value
+      refine()
       region(atlas).clouds = mode === 'clouds'
       current = undefined
       invalidate()

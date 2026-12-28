@@ -8,12 +8,14 @@ export type Address = { x: number; y: number; n: number }
 export type Mosaic = { at: Address; pixels: Uint8Array<ArrayBuffer> }
 const side = 128
 export const extent = side * 3
-export function address(p: Pose, size: Size) {
-  if (p.zoom < 4 || p.zoom >= 40) return
+export function address(p: Pose, size: Size, previous?: number) {
+  if (p.zoom < 4 || p.zoom >= 40 || Math.min(size.width, size.height) <= 0) return
   const diameter = radius(size, p) * (p.flat ? 1.2 : 1.56)
+  const scale = diameter / Math.max(size.width, size.height)
   const n =
-    2 **
-    Math.max(2, Math.min(9, Math.floor(Math.log2(diameter / Math.max(size.width, size.height)))))
+    previous && scale >= previous * 0.92 && scale < previous * 2.16
+      ? previous
+      : 2 ** Math.max(2, Math.min(9, Math.floor(Math.log2(scale))))
   return { x: Math.floor(p.x * n) - 1, y: Math.floor(p.y * n) - 1, n }
 }
 export const key = ({ x, y, n }: Address) => [n, x, y].join('/')

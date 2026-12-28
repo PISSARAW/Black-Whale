@@ -29,6 +29,16 @@ export const arc225 = arc(
       'Explore la fourmilière royale et retrouve le parcours de Meruem.',
     ),
     guide(
+      point(60, 224),
+      'Switch to the Spiders defending Meteor City.',
+      'Retrouve les membres de la Brigade qui défendent Meteor City.',
+    ),
+    guide(
+      point(162, 225),
+      'Follow the group into Zazan’s stronghold.',
+      'Suis le groupe dans le palais de Zazan.',
+    ),
+    guide(
       point(88, 318, 'stop'),
       'Cross the region to East Gorteau.',
       'Traverse la région en direction de Gorutô Est.',

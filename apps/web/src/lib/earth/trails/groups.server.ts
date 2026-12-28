@@ -8,8 +8,15 @@ export const groups = [
     [
       p(47, 119),
       p(59, 119),
-      p(60, 224),
-      p(162, 224),
+      {
+        ...p(60, 224),
+        sourceChapter: 224,
+        note: [
+          'A detachment returns to Meteor City. Chrollo is not placed with it.',
+          'Une partie de la Brigade revient à Meteor City. La présence de Chrollo n’est pas établie.',
+        ],
+      },
+      { ...p(162, 224), sourceChapter: 225 },
       event(p(115, 377), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
       earlier(p(62, 397)),
       earlier(p(61, 397)),

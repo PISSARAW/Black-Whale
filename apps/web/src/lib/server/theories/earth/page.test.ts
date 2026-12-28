@@ -52,6 +52,7 @@ describe('Hunter Earth editorial theory', () => {
       expect(body).toContain(copy.reset)
       expect(body).toContain(copy.conclusion)
       expect(body.match(/<h2>/g)).toHaveLength(10)
+      for (const section of [4, 7, 9]) expect(body).toContain('id="study-' + section + '"')
       expect(body.match(/<li>/g)).toHaveLength(
         references.length + fieldSources.filter((ref) => ref.chapter <= 359).length,
       )

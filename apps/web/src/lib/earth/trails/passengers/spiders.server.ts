@@ -1,0 +1,75 @@
+import { scene } from '../audit/scene.server'
+import { archive } from '../audit/archive.server'
+import { trip } from '../define.server'
+import { fourthDay } from './manifest.server'
+const york = scene(
+  47,
+  71,
+  'The Troupe regroups in Yorknew for the auction.',
+  'La Brigade se rassemble à York Shin pour les enchères.',
+)
+const nest = [
+  scene(
+    60,
+    224,
+    'A detachment investigates the colony in Meteor City.',
+    'Un détachement enquête sur la colonie à Meteor City.',
+  ),
+  scene(
+    162,
+    225,
+    'The detachment splits up in Zazan’s nest.',
+    'Le groupe se sépare dans le repaire de Zazan.',
+  ),
+]
+const interrogation = archive(
+  115,
+  'ch-371-the-phantom-troupe-subdues-the-buor-men',
+  'Four Spiders question the mafia aboard the ship.',
+  'Quatre membres de la Brigade interrogent les mafieux à bord.',
+)
+const office = fourthDay(
+  'In the Cha-R office with Ken’i Wang.',
+  'Dans le bureau des Cha-R avec Ken’i Wang.',
+)
+const room = archive(
+  115,
+  'ch-395-the-phantom-troupe-probes-room-3101',
+  'The trio investigates room 3101.',
+  'Le trio enquête sur la chambre 3101.',
+)
+export const spiders = [
+  trip('phinks', ['Phinks', 'Phinks'], [york, ...nest, interrogation, office, room]),
+  trip(
+    'feitan',
+    ['Feitan', 'Feitan'],
+    [
+      york,
+      ...nest,
+      interrogation,
+      fourthDay('At the hangar entrance.', 'À l’entrée du hangar.'),
+      room,
+    ],
+  ),
+  trip(
+    'franklin',
+    ['Franklin', 'Franklin'],
+    [york, interrogation, fourthDay('In the Tier 5 canteen.', 'À la cantine du pont 5.')],
+  ),
+  trip(
+    'nobunaga',
+    ['Nobunaga', 'Nobunaga'],
+    [
+      york,
+      interrogation,
+      office,
+      room,
+      archive(
+        115,
+        'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout',
+        'Nobunaga enters the hideout with Hinrigh.',
+        'Nobunaga entre dans la cachette avec Hinrigh.',
+      ),
+    ],
+  ),
+]

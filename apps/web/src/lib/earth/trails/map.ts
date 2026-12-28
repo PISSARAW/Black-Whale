@@ -11,7 +11,10 @@ export function focus(
   const { route, step } = selection
   const pin = atlas.pins.find((p) => p.id === route.stops[step]!.id)
   if (!pin) return
-  const snapshot = selection.scene ? frame(atlas, selection.scene) : undefined
+  const snapshot =
+    selection.scene && route.stops[step]!.kind === 'stop'
+      ? frame(atlas, selection.scene)
+      : undefined
   if (snapshot?.target && snapshot.overlay?.route) {
     viewer.choose(null)
     viewer.show()

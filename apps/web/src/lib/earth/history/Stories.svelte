@@ -217,7 +217,7 @@
   <a href={permalink(source, source.stops.indexOf(stop), cap)}>
     {tr('Link to this stop', 'Lien vers cette étape')}
   </a>
-  {#if scene?.hours != null}<p>
+  {#if stop.kind === 'stop' && scene?.hours != null}<p>
       {tr(
         'Estimated position at the start of the time range',
         'Position estimée au début de la plage horaire',

@@ -121,10 +121,37 @@ export const arc228 = arc(
       'The signal identifies Tier 2. The investigators test it from other decks.',
       'Le signal désigne le pont 2. Les enquêteurs le mesurent depuis d’autres ponts.',
     ),
+    archive(
+      116,
+      'ch-401-longhi-offers-kurapika-a-binding-alliance',
+      'Longhi discusses an alliance with Kurapika.',
+      'Longhi discute d’une alliance avec Kurapika.',
+    ),
+    archive(
+      115,
+      'ch-404-halkenburg-takes-balsamilco-s-body',
+      'Track the host body separately from Halkenburg’s original body.',
+      'Distingue le corps occupé du corps d’origine de Halkenburg.',
+      'context',
+    ),
     guide(
       event(point(115, 405, 'stop'), 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino'),
       'Follow the casino lead on Tier 1.',
       'Suis la piste du casino au premier niveau.',
+    ),
+    archive(
+      115,
+      'ch-406-chrollo-searches-the-funeral-procession',
+      'Chrollo searches the procession on Tier 3.',
+      'Chrollo parcourt le cortège au pont 3.',
+    ),
+    earlier(
+      archive(
+        8,
+        'ch-408-morena-reveals-her-goal-and-origins',
+        'Morena recalls her childhood in Kakin. No town is established.',
+        'Morena évoque son enfance à Kakin. La ville reste inconnue.',
+      ),
     ),
     guide(
       event(point(116, 412, 'stop'), 'ch-412-kurapika-postpones-the-second-nen-class'),

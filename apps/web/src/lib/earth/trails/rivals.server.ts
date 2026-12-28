@@ -55,6 +55,7 @@ export const rivals = [
   trip(
     'chrollo',
     ['Chrollo', 'Chrollo'],
+
     [
       p(47, 119),
       p(59, 119),
@@ -92,6 +93,12 @@ export const rivals = [
           'Sarasa’s death shapes the future Troupe. The marker covers the city.',
           'La mort de Sarasa marque la future Brigade. Le repère couvre la ville.',
         ),
+      ),
+      archive(
+        115,
+        'ch-406-chrollo-searches-the-funeral-procession',
+        'Chrollo searches the funeral procession on Tier 3.',
+        'Chrollo explore le cortège funéraire au pont 3.',
       ),
     ],
   ),

@@ -1,3 +1,4 @@
+import { greedPixel } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { names } from './bridge/index.server'
 import type { Bundle } from './journey/bundle.server'
 import type { Atlas, Pin, XY } from './types'
@@ -178,7 +179,8 @@ function positions(atlas: Atlas, b: Bundle) {
     const n = Number(id.slice(3))
     if (id === 'sector-mobius') return [0.492, 0.312]
     if (n === 114) return port(atlas)!
-    const p = local[n]
+    const pixel = local[n]
+    const p = pixel && n >= 155 && n <= 159 ? greedPixel(pixel) : pixel
     if (p) return convert([p[0] / 256, p[1] / 179])
     const at = fixed.get(id) ?? outer[id.startsWith('sector-') ? id.slice(7) : String(n)]
     if (!at) throw Error('Missing atlas position ' + id)

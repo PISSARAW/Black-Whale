@@ -1,3 +1,4 @@
+import { greedPixel } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { greed } from './journey/greed.server'
 import { code } from './journey/region'
 import type { Atlas, XY } from './types'
@@ -42,5 +43,5 @@ export function regions(a: Atlas, cap: number, convert: (p: XY) => XY) {
   if (cap < 185) return
   const anchor = a.pins.find((p) => p.id === 'he-066')!
   anchor.zoom = a.outer ? 31.25 : 21
-  for (const [id, , , , en, fr] of greed.nodes) add(id, a.fr ? fr : en, island[id]!)
+  for (const [id, , , , en, fr] of greed.nodes) add(id, a.fr ? fr : en, greedPixel(island[id]!))
 }

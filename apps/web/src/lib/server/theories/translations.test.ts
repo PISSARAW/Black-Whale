@@ -23,6 +23,7 @@ import ptUi from './portuguese/ui.json'
 import esUi from './spanish/ui.json'
 import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
+import ruTitles from './editions/ru.json'
 
 describe.each([
   {
@@ -168,6 +169,16 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
       'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
     ),
   ).toContain('Tuffdy, morto por Hanzo')
+})
+
+it('uses the same Russian titles for every revision in the archive and the Arena', () => {
+  const titles: Record<string, string> = ruTitles
+  for (const theory of theories) {
+    theory.versions.forEach((version, index) => {
+      const key = theory.id + '/' + (index + 1)
+      expect(titles[key], key).toBe(russian(version.title.en))
+    })
+  }
 })
 
 it('keeps Russian source credits, chapter and room numbers and named techniques intact', () => {

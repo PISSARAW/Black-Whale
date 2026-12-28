@@ -47,18 +47,20 @@
 
 <div class:compact>
   <div class="counts">
-    <span
-      >{assessment.covered}/{assessment.total}
-      {$theoryEdition && assessment.total === 1
-        ? $theoryEdition === 'ru'
-          ? 'гипотеза проверена'
-          : $theoryEdition === 'pt-br'
+    {#if $theoryEdition === 'ru'}
+      <span>Проверено тезисов · {assessment.covered}/{assessment.total}</span>
+    {:else}
+      <span
+        >{assessment.covered}/{assessment.total}
+        {$theoryEdition && assessment.total === 1
+          ? $theoryEdition === 'pt-br'
             ? 'hipótese avaliada'
             : 'hipótesis evaluada'
-        : fr
-          ? 'hypothèses évaluées'
-          : 'claims assessed'}</span
-    >
+          : fr
+            ? 'hypothèses évaluées'
+            : 'claims assessed'}</span
+      >
+    {/if}
     <span class="for">+ {counts.support} {fr ? 'pour' : 'for'}</span>
     <span class="against">− {counts.objection} {fr ? 'contre' : 'against'}</span>
     <span>{fr ? 'Contexte' : 'Context'} · {counts.context}</span>

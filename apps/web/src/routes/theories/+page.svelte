@@ -34,7 +34,7 @@
   const title = $derived(
     $theoryEdition
       ? $theoryEdition === 'ru'
-        ? 'Теории о войне за наследство'
+        ? 'Теории о войне за престол'
         : $theoryEdition === 'pt-br'
           ? 'Teorias sobre a Guerra de Sucessão'
           : 'Teorías de la guerra de sucesión'

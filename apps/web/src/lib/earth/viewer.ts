@@ -1,3 +1,4 @@
+import { live } from './life/live'
 import { tint } from './styles/surface'
 import { political } from './styles/political'
 import { paper } from './styles/ink'
@@ -118,6 +119,10 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     },
     events.unavailable,
   )
+  const simulation = live(atlas, () => {
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(paint)
+  })
   function paintRegion(path: Path2D, patch: Atlas['patches'][number]) {
     const active = chosen?.id === patch.id && patch.band !== 'ocean'
     if (!world.image || active) {
@@ -166,6 +171,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     if (world.image) tint(ctx, size, style)
     drawZones(r, project)
     roads(ctx, project, pose.zoom)
+    if (style !== 'manga' && style !== 'political') simulation.paint(ctx, project, { pose, size })
     if ((!world.image && style !== 'manga') || style === 'expedition') grid(ctx, project)
     if (style === 'expedition' && !layer?.route) chart(ctx, project, crossing)
     if (!pose.flat && style !== 'manga') shade(ctx, size, r)
@@ -300,6 +306,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       update(normalize({ ...pose, flat: !pose.flat }))
     },
     destroy() {
+      simulation.destroy()
       world.destroy()
       off()
       observer.disconnect()

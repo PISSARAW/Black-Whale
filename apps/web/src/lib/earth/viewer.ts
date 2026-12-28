@@ -1,3 +1,6 @@
+import { slate } from './cinema/slate'
+import type { Shot } from './cinema/shot'
+import { diagram, type Diagram } from './geo/draw'
 import type { Frame } from './sync/frame'
 import { live } from './life/live'
 import { tint } from './styles/surface'
@@ -109,6 +112,9 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   const approachCity = approach(atlas)
   let local = false
   let measuring = false
+  let sketch: Diagram | undefined
+  let shot: Shot | undefined
+  let restore: Pose | undefined
   let points: XY[] = []
   let raf = 0
   let layer: Overlay | undefined
@@ -126,7 +132,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     raf = requestAnimationFrame(paint)
   })
   function paintRegion(path: Path2D, patch: Atlas['patches'][number]) {
-    const active = chosen?.id === patch.id && patch.band !== 'ocean'
+    const active = !shot && chosen?.id === patch.id && patch.band !== 'ocean'
     if (!world.image || active) {
       ctx.fillStyle = active ? (world.image ? '#ffcd6044' : '#b99654') : fill(patch)
       ctx.fill(path)
@@ -160,7 +166,8 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   function paint() {
     const r = radius(size, pose),
       project = camera(size, pose)
-    const city = measuring ? undefined : approachCity(project, { pose, size })
+    const city =
+      shot || measuring || sketch?.pick ? undefined : approachCity(project, { pose, size })
     if (insideCity(city)) return
     ctx.clearRect(0, 0, size.width, size.height)
     ctx.save()
@@ -175,7 +182,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     roads(ctx, project, pose.zoom)
     if (style !== 'manga' && style !== 'political') simulation.paint(ctx, project, { pose, size })
     if ((!world.image && style !== 'manga') || style === 'expedition') grid(ctx, project)
-    if (style === 'expedition' && !layer?.route && !synced) chart(ctx, project, crossing)
+    if (style === 'expedition' && !layer?.route && !synced && !shot) chart(ctx, project, crossing)
     if (!pose.flat && style !== 'manga') shade(ctx, size, r)
     ctx.restore()
     ctx.font = '500 13px system-ui'
@@ -187,11 +194,19 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       measure: (s) => ctx.measureText(s).width,
     })
     ctx.globalAlpha = city ? 1 - smooth(23, 30, city.zoom) : 1
-    drawLabels(ctx, labels, chosen?.id)
+    if (!shot || shot.labels) drawLabels(ctx, labels, shot ? undefined : chosen?.id)
     ctx.globalAlpha = 1
-    ruler(ctx, points, project)
-    const active = synced ? synced.overlay : layer
+    if (!shot) ruler(ctx, points, project)
+    if (!shot && sketch) diagram(ctx, project, sketch)
+    const active = shot
+      ? shot.journeys
+        ? (shot.overlay ?? layer)
+        : undefined
+      : synced
+        ? synced.overlay
+        : layer
     if (active) overlay(ctx, active, { project, pose, atlas })
+    if (shot?.coordinates) slate(ctx, size, pose)
   }
   function update(p: Pose) {
     pose = p
@@ -224,6 +239,12 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     else update(pose)
   }
   function pick(p: XY) {
+    if (shot) return
+    if (sketch?.pick && !measuring) {
+      const at = inverse(size, pose)(p[0], p[1])
+      if (at && at.every((n) => n >= 0 && n <= 1)) sketch.pick(at)
+      return
+    }
     if (local) return events.target?.(p, true)
     if (measuring) {
       const at = inverse(size, pose)(p[0], p[1])
@@ -268,6 +289,23 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
         update(opening)
         motion.start(opening, globe)
       }
+    },
+    canvas: el,
+    direct(value?: Shot) {
+      motion.stop()
+      travel.stop()
+      if (value && !shot) restore = pose
+      shot = value
+      if (value) update(normalize(value.pose))
+      else if (restore) {
+        update(restore)
+        restore = undefined
+      }
+    },
+    sketch(value?: Diagram) {
+      sketch = value
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(paint)
     },
     measure(enabled: boolean) {
       motion.stop()

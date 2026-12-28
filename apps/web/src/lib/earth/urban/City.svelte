@@ -40,8 +40,13 @@
     const w = el.clientWidth,
       h = el.clientHeight,
       d = Math.min(devicePixelRatio, 2)
-    el.width = w * d
-    el.height = h * d
+    if (el.width !== Math.round(w * d) || el.height !== Math.round(h * d)) {
+      el.width = Math.round(w * d)
+      el.height = Math.round(h * d)
+    } else {
+      c.resetTransform()
+      c.clearRect(0, 0, el.width, el.height)
+    }
     k = Math.min(w / 900, h / 530) * zoom
     c.setTransform(k * d, 0, 0, k * d, (w / 2 - dx * k) * d, (h / 2 - dy * k) * d)
     draw(c, city, zoom)

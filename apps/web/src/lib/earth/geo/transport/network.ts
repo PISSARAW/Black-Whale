@@ -17,5 +17,10 @@ export function transport(atlas: Atlas): Graph {
     [68, 161],
     [71, 161],
   ])
+  b.line('road', 47, 150, 151, 57, 58)
+  b.line('road', 47, 57)
+  b.line('road', 47, 151)
+  b.connect('road', 58, 65, [[34, 131]])
+  b.line('road', 65, 175)
   return { nodes: b.nodes, edges: b.edges }
 }

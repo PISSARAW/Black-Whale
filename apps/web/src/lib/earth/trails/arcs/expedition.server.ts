@@ -46,6 +46,11 @@ export const arc227 = arc(
       'context',
     ),
     guide(
+      event(point(44, 357, 'context'), 'ch-357-hisoka-resurrects-and-changes-the-hunt'),
+      'The duel ends here. The subsequent killings are not located at this pin.',
+      'Le duel se termine ici. Les meurtres suivants ne sont pas attribués à cette tour.',
+    ),
+    guide(
       point(114, 359, 'stop'),
       'Locate the departure harbour. Its position on the coast is illustrative.',
       'Repère le port de départ. Sa position sur la côte est illustrative.',

@@ -1,3 +1,4 @@
+import { archive } from './audit/archive.server'
 import { account } from './clues/reviewed.server'
 import { guide, tower, earlier, point as p, trip, event } from './define.server'
 const duel = event(p(45, 351), 'ch-351-hisoka-and-chrollo-begin-their-death-match')
@@ -39,6 +40,15 @@ export const rivals = [
       p(47, 119),
       p(76, 185),
       tower(duel, 'chrollo'),
+      tower(
+        archive(
+          45,
+          'ch-356-chrollo-kills-hisoka',
+          'The explosions end the match.',
+          'Les explosions mettent fin au combat.',
+        ),
+        'chrollo',
+      ),
       event(p(115, 405), 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino'),
     ],
   ),
@@ -49,6 +59,15 @@ export const rivals = [
       p(47, 119),
       p(59, 119),
       tower(duel, 'hisoka'),
+      tower(
+        archive(
+          45,
+          'ch-356-chrollo-kills-hisoka',
+          'Chrollo wins the duel in the same arena.',
+          'Chrollo remporte le duel dans la même arène.',
+        ),
+        'hisoka',
+      ),
       event(p(115, 366), 'ch-366-chrollo-orders-the-hunt-for-hisoka'),
       earlier(p(60, 397)),
       earlier(p(61, 397)),

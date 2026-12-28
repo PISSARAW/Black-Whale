@@ -38,6 +38,9 @@
   $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
     ? findRoute(graph, start, end, options, via) : undefined
+  $: alternative = result && start != null && end != null
+    ? findRoute(graph, start, end, {...options, priority: priority === 'time' ? 'distance' : 'time'}, via)
+    : undefined
   let progress = 0
   $: marker = result && cursor(result, progress / 1000, atlas.outer)
   $: overlay = { cursor: marker?.at, active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
@@ -109,6 +112,12 @@
       <div aria-live="polite">
         {#if result}
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
+          {#if alternative}
+            {#if Math.abs(result.hours - alternative.hours) > 0.001 || Math.abs(result.km - alternative.km) > 0.001}
+              <p>{priority === 'time' ? tr('Shortest','Distance minimale') : tr('Fastest','Durée minimale')}
+                · {format.format(alternative.km)} km · {format.format(alternative.hours)} h</p>
+            {:else}<p>{tr('Both criteria give the same totals.', 'Les deux critères donnent les mêmes totaux.')}</p>{/if}
+          {/if}
           <p>{tr('Mode changes', 'Changements de mode')} · {result.changes}</p>
           {#if result.stages.some(s => s.restricted)}<p>{tr('Includes the fictional island ferry.', 'Inclut le ferry fictif de l’île.')}</p>{/if}
           {#if marker}

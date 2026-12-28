@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Controls from './life/Controls.svelte'
   import { course } from './styles/expedition'
   import { menu, vector } from './styles/modes'
   import Index from './survey/Index.svelte'
@@ -36,6 +37,7 @@
     >{tr('Human world', 'Monde humain')}</button
   >
 </div>
+{#if viewer}<Controls {atlas} />{/if}
 <Index {atlas} {locate} />
 <Explorer {locate} {atlas} data={journey} {viewer} openCity={enter} />
 {#if unavailable}<p role="status">

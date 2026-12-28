@@ -1,3 +1,4 @@
+import { follow } from './cast.server'
 import type { Story, Beat } from './resolve.server'
 function arena(reference: Beat['reference'], note: Beat['note']): Beat {
   return { site: 44, visit: { venue: 'he-044', stay: 'battle-olympia' }, reference, note }
@@ -36,3 +37,22 @@ export const mission: Story = {
     ),
   ],
 }
+export const spectators = [
+  follow(mission, 'gon', ['Gon', 'Gon'], mission.beats),
+  follow(mission, 'killua', ['Killua', 'Kirua'], mission.beats.slice(0, 3)),
+  follow(
+    mission,
+    'kurapika',
+    ['Kurapika', 'Kurapika'],
+    [
+      arena(
+        ['Escort', 'Escorte'],
+        ['Kurapika accompanies Neon to the tournament.', 'Kurapika accompagne Neon au tournoi.'],
+      ),
+      arena(
+        ['Shura', 'Shura'],
+        ['Kurapika faces Shura inside the tower.', 'Kurapika affronte Shura dans la tour.'],
+      ),
+    ],
+  ),
+]

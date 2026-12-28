@@ -1,3 +1,4 @@
+import { islandPoint } from './voyage.js'
 import { lakeKm, windowKm, humanKm } from './planet.js'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -26,7 +27,7 @@ const destination = polygon(
   vertices(
     '689,239 707,251 717,279 713,304 728,322 720,341 693,347 671,338 665,316 674,302 671,271',
     'lake',
-  ),
+  ).map(islandPoint),
 )
 // Only the area between the view clipping boundary and the lake is drawn as land.
 const exterior = polygon(

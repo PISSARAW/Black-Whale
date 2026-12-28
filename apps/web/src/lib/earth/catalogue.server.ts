@@ -1,3 +1,4 @@
+import { islandPoint } from '../../../../../packages/canon-compiler/src/geography/atlas/voyage'
 import { regions } from './regions.server'
 import { directory } from './urban/sites.server'
 import { mainlands } from '../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
@@ -81,7 +82,7 @@ export function catalogue(limit: number | null, fr: boolean): Atlas {
   }
   if (cap >= 359) {
     patch(outerAtlas.destination, 'land')
-    pin('he-120', [0.695, 0.49], { group: 'world', zoom: 4, chapter: 359 })
+    pin('he-120', islandPoint([0.695, 0.49]), { group: 'world', zoom: 12, chapter: 359 })
   }
   function loadLand() {
     for (const a of [...mainlands, ...islands]) {

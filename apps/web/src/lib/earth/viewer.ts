@@ -211,8 +211,8 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     if (shot?.coordinates) slate(ctx, size, pose)
   }
   function update(p: Pose) {
-    pose = p
-    world.view(p, size)
+    pose = { ...p, outer: atlas.outer }
+    world.view(pose, size)
     events.state(pose)
     queue.refresh()
   }

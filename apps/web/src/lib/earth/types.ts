@@ -25,5 +25,5 @@ export type Atlas = {
   pins: Pin[]
   home: number
 }
-export type Pose = { x: number; y: number; zoom: number; flat: boolean }
+export type Pose = { outer?: boolean; x: number; y: number; zoom: number; flat: boolean }
 export type Size = { width: number; height: number }

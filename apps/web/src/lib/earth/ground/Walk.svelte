@@ -2,6 +2,7 @@
   import { flyby } from './flyby'
   import { returnPoint } from './geography'
   let resume: ReturnType<typeof returnPoint> | undefined
+  import { market, shopAt, trades } from './market/plan'
   import { streetFlight } from './neighborhood/profiles'
   import { frameGuard } from './frameGuard'
   import WeatherPanel from '../life/WeatherPanel.svelte'
@@ -23,6 +24,7 @@
   import type { GroundKind } from '../terrain'
   export let kind: GroundKind = 'town'
   export let canPlan = true
+  export let switchMarket: ((enabled: boolean) => void) | undefined = undefined
   export let switchArena: ((view: string) => void) | undefined = undefined
   export let onViews: (() => void) | undefined = undefined
   import { smooth } from '../urban/approach'
@@ -52,6 +54,7 @@
   export let paused = false
   export let name = ''
   export let room = ''
+  const shops = room === 'market' ? market(city.s.seed) : []
   const climate = city.anchor?.region
   import { settings } from '../life/settings'
   const controls = settings(climate)
@@ -186,7 +189,13 @@
       enabled: !calm,
     })
     height = easeWalkingGround(height, space.floor(v), dt)
-    inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
+    if (extent && shops.length) {
+      const shop = shopAt(shops, v)
+      inside = !!shop
+      cabin = shop ? trades[shop.trade]![fr ? 1 : 0] : fr ? 'Marché simulé' : 'Simulated market'
+    } else {
+      inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
+    }
     metres = Math.floor(v.walked)
     const { rise, lag, pitch, yaw, roll, offset } = flightView(dt, seconds, calm)
     const weather = localWeather(city, { seconds, dt }, $controls)
@@ -262,7 +271,7 @@
       last = performance.now(),
       seconds = 0
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    approachZoom = integrated && !calm ? Math.min(zoom, 28) : zoom
+    approachZoom = integrated && !calm && !shops.length ? Math.min(zoom, 28) : zoom
     const interval = frameInterval(navigator.hardwareConcurrency, innerWidth)
     const idle = frameGuard(canvas, interval, climate)
     function frame(now: number) {
@@ -341,6 +350,10 @@
     {#if !above && stops[index]}<button on:click={() => visit(stops[index]!)}
         >{stops[index]?.label[fr ? 1 : 0]}</button
       >{/if}
+    {#if switchMarket && !above && extent}
+      <button on:click={() => switchMarket?.(!shops.length)}
+        >{shops.length ? (fr ? 'Retour au quartier' : 'Return to district') : (fr ? 'Marché simulé' : 'Simulated market')}</button>
+    {/if}
     {#if arena && switchArena && extent}
       <button on:click={() => switchArena?.(inRing ? 'outside' : 'ring')}
         >{inRing
@@ -378,14 +391,14 @@
             ? '?space=' + (status?.source ?? canvas.dataset.source ?? '').slice(5)
             : '?deck=tier-1')}>{fr ? 'Visite complète' : 'Full tour'} ↗</a
       >
-    {:else if extent && city.s.seed >= 60 && city.s.seed <= 62}
+    {:else if !shops.length && extent && city.s.seed >= 60 && city.s.seed <= 62}
       <a
         href={(fr ? '/fr' : '') +
           '/tour/meteor-city?lieu=' +
           (room || ['quartier', 'abords', 'decharge'][city.s.seed - 60])}
         >{fr ? 'Visite complète' : 'Full tour'} ↗</a
       >
-    {:else if extent && city.s.seed >= 66 && city.s.seed <= 81}
+    {:else if !shops.length && extent && city.s.seed >= 66 && city.s.seed <= 81}
       <a href={(fr ? '/fr' : '') + '/greed-island'}>Greed Island ↗</a>
     {:else if canPlan && !extent}<button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button
       >{/if}

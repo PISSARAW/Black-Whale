@@ -7,6 +7,7 @@ export type SiteBuilder = ((scene: Scene, id: number, late: boolean) => Original
 
 // Keep the ship blueprint and the stadium crowd out of unrelated destinations.
 export function prepareSite(id: number, room = '', free = true): Promise<SiteBuilder> | undefined {
+  if (room === 'market') return import('./market/site').then((m) => m.marketSite)
   if (greedPlace(id)) return import('./greed/site').then((m) => m.greedSite)
   if (sectorName(id)) return import('./sectors/site').then((m) => m.sectorSite)
   if (expeditionPlace(id)) return import('./expedition/site').then((m) => m.expeditionSite)

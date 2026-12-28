@@ -27,9 +27,17 @@
     nen: 'Nen',
   }
   import { onMount } from 'svelte'
+  let suffix = ''
+  const timing = {
+    stated: tr('Stated time', 'Horaire indiqué'),
+    derived: tr('Derived time', 'Horaire déduit'),
+    bracketed: tr('Bounded by other scenes', 'Encadré par d’autres scènes'),
+  }
   let index = 0
   onMount(() => {
     const q = new URLSearchParams(location.search)
+    const requested = q.get('chapter')
+    if (requested && /^[1-9]\d{0,5}$/.test(requested)) suffix = '&chapter=' + requested
     const scene = q.get('scene') ?? q.get('eventId')
     index = Math.max(
       0,
@@ -92,6 +100,18 @@
         +{/if}{#if row.until != null && row.until !== row.hours}
         – {instant(row.until, atlas.fr)}{/if}{/if}
   </p>
+  {#if row.basis}
+    <p>
+      {timing[row.basis]}{#if row.community}
+        · {tr('Community source', 'Source communautaire')}{/if}
+    </p>
+  {/if}
+  {#if timed}<p>
+      {tr(
+        'Ranges are sorted by their earliest possible time. Overlap alone does not establish simultaneity.',
+        'Les intervalles sont classés par leur début possible. Un chevauchement ne prouve pas la simultanéité.',
+      )}
+    </p>{/if}
   <Parallel {rows} bind:index fr={atlas.fr} />
   {#if row.state}<p>{row.state.label} · Ch. {row.state.chapter}</p>{/if}
   {#each row.stays as stay, i (i)}<p>
@@ -110,10 +130,10 @@
       >{tr('Locate region', 'Cadrer la région')}</button
     >{/if}
   {#if entry}<button on:click={() => city(entry!)}>{tr('Street map', 'Plan urbain')}</button>{/if}
-  {#if row.event}<a href={path('earth') + '?scene=' + encodeURIComponent(row.id)}
+  {#if row.event}<a href={path('earth') + '?scene=' + encodeURIComponent(row.id) + suffix}
       >{tr('Scene link', 'Lien de scène')} ↗</a
     > <a href={path('timeline') + '#event-' + row.event}>Timeline ↗</a>{/if}
-  {#if row.hours != null}<a href={path('earth') + eventQuery}>Black Whale ↗</a><a
+  {#if row.hours != null}<a href={path('earth') + eventQuery + suffix}>Black Whale ↗</a><a
       href={path('ship') + eventQuery}>Ship ↗</a
     ><a href={path('tour') + eventQuery}>Tour ↗</a>{/if}
   {#if row.actor}<a href={path('characters/' + row.actor)}>{row.actor} ↗</a>{/if}

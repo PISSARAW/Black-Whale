@@ -1,6 +1,7 @@
+import { officers } from './zodiacs.server'
 import type { Edition } from '../resolve.server'
 import { manifest } from './manifest.server'
 import { spiders } from './spiders.server'
 export function passengers(edition: Edition) {
-  return manifest([...spiders], edition)
+  return manifest([...spiders, ...officers], edition)
 }

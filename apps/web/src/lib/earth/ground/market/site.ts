@@ -51,8 +51,11 @@ export function marketSite(scene: Scene, id: number) {
     stops,
     names: ['Simulated market', 'Marché simulé'] as [string, string],
     accepts: walkable(parts),
-    frame(_camera: unknown, eye: { x: number; z: number; seconds?: number }) {
-      walkers.update(eye.seconds ?? 0, eye)
+    frame(
+      _camera: unknown,
+      eye: { x: number; z: number; marketSeconds?: number; marketActivity?: boolean },
+    ) {
+      walkers.update(eye.marketSeconds ?? 1, eye, eye.marketActivity)
     },
     dispose() {
       walkers.dispose()

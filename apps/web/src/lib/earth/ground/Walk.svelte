@@ -209,6 +209,8 @@
       pitch,
       ...weather,
       seconds: calm ? 0 : weather.seconds,
+      marketSeconds: calm ? 1 : seconds,
+      marketActivity: $controls.activity,
       level: integrated ? approachZoom : 100,
       inside,
       roll: head.bob.roll + roll,

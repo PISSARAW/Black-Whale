@@ -22,7 +22,9 @@ export function residents(root: Group, city: number) {
   let slot = 0
   for (const p of people) for (const b of p.parts) mesh.setColorAt(slot++, color.setHex(b.color))
   root.add(mesh)
-  function update(seconds: number, eye?: { x: number; z: number }) {
+  function update(seconds: number, eye?: { x: number; z: number }, enabled = true) {
+    mesh.visible = enabled
+    if (!enabled) return
     let k = 0
     people.forEach(({ parts, scale }, i) => {
       const p = routine(seconds, i)

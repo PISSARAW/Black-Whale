@@ -303,3 +303,53 @@
     min-width: calc(100% - 88px);
   }
 }
+
+.earth :is(.panel, .list, .card) :is(button, input, textarea, select, summary, a):focus-visible {
+  outline: 3px solid #65d8ff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #102f45;
+}
+.earth :is(.card, .list, .panel) {
+  scroll-padding: 10px;
+  overflow-wrap: anywhere;
+}
+.earth .card form textarea {
+  color: #f8fafd;
+}
+@media (pointer: coarse) {
+  .earth :is(.panel, .card, .list) :is(button, summary, select, input:not([type='checkbox'])) {
+    min-height: 44px;
+  }
+  .earth :is(.panel, .card) :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .earth :is(.panel, .card) summary {
+    padding-block: 11px;
+  }
+  .earth :is(.finder, .dock, .tools) button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-height: 440px) {
+  .earth.immersive {
+    min-height: 0;
+  }
+  .earth:has(.mobile-nav) :is(.panel, .list, .card):not([hidden]) {
+    top: 64px;
+    bottom: calc(65px + env(safe-area-inset-bottom));
+    max-height: none;
+    width: calc(100% - 16px);
+  }
+  .earth:has(.mobile-nav):has(:is(.panel, .list, .card):not([hidden])) .tools {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .earth :is(button, input, summary, select, a):focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .earth :is(button, select) {
+    border: 1px solid ButtonText;
+  }
+}

@@ -1,3 +1,4 @@
+import { arc223 } from './arcs/yorknew.server'
 import { arc222 } from './arcs/arena.server'
 import { arc221 } from './arcs/zoldyck.server'
 import { arc220 } from './arcs/exam.server'
@@ -18,6 +19,7 @@ export function trails(edition: Edition) {
       arc220,
       arc221,
       arc222,
+      arc223,
     ],
     edition,
   )

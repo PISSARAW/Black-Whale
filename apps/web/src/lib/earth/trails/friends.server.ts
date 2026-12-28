@@ -21,6 +21,18 @@ const extra: Record<string, Entry[]> = {
       'Gon rencontre Ging dans la salle de l’élection.',
     ),
     { ...p(108, 339), sourceChapter: 338 },
+    scene(
+      14,
+      345,
+      'Gon returns to Whale Island. Ging is only heard on the phone.',
+      'Gon retourne sur l’île de la Baleine. Ging est au téléphone.',
+    ),
+    scene(
+      16,
+      345,
+      'Gon has dinner with Mito and his great-grandmother.',
+      'Gon dîne avec Mito et son arrière-grand-mère.',
+    ),
   ],
   Killua: [
     ...fieldwork(),

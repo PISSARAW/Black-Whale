@@ -116,8 +116,8 @@
   }
 
   import { pickPlace } from './bridge/selection'
-  import MapOptions from './MapOptions.svelte'
   import type { Bundle } from './journey/bundle.server'
+  import Tools from './access/Tools.svelte'
   export let edition: number | null = null
   const cityModule = () => import('./urban/City.svelte')
   import type { Entry } from './urban/powers.server'
@@ -431,8 +431,11 @@
       <Stories {paths} {viewer} {atlas} active={menu} {cap} {journey} />
     {:else if plansOpen}
       <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
-    {:else}
-      <MapOptions {atlas} {journey} {viewer} {unavailable} {locate} {enter} bind:layer />
+    {:else}<Tools
+        active={menu}
+        props={{ atlas, journey, viewer, unavailable, locate, enter }}
+        bind:layer
+      />
     {/if}
   </div>
   {#if showViews && local && city}

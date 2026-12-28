@@ -1,4 +1,4 @@
-import { shipwreck } from './anime.server'
+import { shipwreck, applicants } from './anime.server'
 import { mission, spectators } from './mission.server'
 import { phantom, detectives } from './phantom.server'
 import type { Edition } from '../resolve.server'
@@ -15,6 +15,7 @@ const stories = [
   mission,
   ...spectators,
   shipwreck,
+  ...applicants,
 ]
 export function companion(edition: Edition) {
   return resolveWorks(stories, edition)

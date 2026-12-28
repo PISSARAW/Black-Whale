@@ -1,3 +1,4 @@
+import { follow } from './cast.server'
 import type { Beat, Story } from './resolve.server'
 function episode(n: number, site: number, note: Beat['note']): Beat {
   return { site, note, reference: ['1999 · Episode ' + n, '1999 · Épisode ' + n] }
@@ -28,3 +29,38 @@ export const shipwreck: Story = {
     ]),
   ],
 }
+const arrival = shipwreck.beats.slice(0, 2)
+export const applicants = [
+  follow(
+    shipwreck,
+    'gon',
+    ['Gon', 'Gon'],
+    [
+      ...arrival,
+      episode(20, 171, [
+        'Gon helps Leorio underwater off the island. Hisoka then saves Gon.',
+        'Gon aide Léolio sous l’eau près de l’île. Hisoka sauve ensuite Gon.',
+      ]),
+      episode(21, 30, [
+        'Gon trains with his fishing rod to take Hisoka’s badge.',
+        'Gon s’entraîne à la canne à pêche pour prendre le badge d’Hisoka.',
+      ]),
+    ],
+  ),
+  follow(
+    shipwreck,
+    'kurapika',
+    ['Kurapika', 'Kurapika'],
+    [
+      ...arrival,
+      episode(19, 171, [
+        'Kurapika and Hanzo lead the remaining applicants.',
+        'Kurapika et Hanzo dirigent les candidats restés sur l’île.',
+      ]),
+      episode(20, 172, [
+        'Kurapika loses consciousness during the escape.',
+        'Kurapika perd connaissance pendant la fuite.',
+      ]),
+    ],
+  ),
+]

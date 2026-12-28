@@ -62,6 +62,32 @@ export const arc228 = arc(
       'Fugetsu emerges on Tier 3 through Magical Worm.',
       'Fugetsu débouche au pont 3 grâce à son tunnel de Nen.',
     ),
+    archive(
+      115,
+      'ch-383-kacho-and-fugetsu-attempt-to-escape',
+      'The ship marks the launch point. The lifeboat position is unknown.',
+      'Le bateau indique le départ du canot. Sa position en mer reste inconnue.',
+      'context',
+    ),
+    archive(
+      115,
+      'ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale',
+      'Fugetsu returns with the guardian beast. Kacho’s body remains in the boat.',
+      'Fugetsu revient avec la bête gardienne. Le corps de Kacho reste dans le canot.',
+    ),
+    archive(
+      115,
+      'ch-390-xi-yu-clashes-with-heil-ly-on-tier-3',
+      'The Xi-Yu confront the Heil-Ly on Tier 3.',
+      'Les Xi-Yu affrontent les Heil-Ly au pont 3.',
+    ),
+    archive(
+      115,
+      'ch-392-lynch-exposes-the-false-hisoka',
+      'The figure seen by Lynch cannot locate the real Hisoka.',
+      'La silhouette vue par Lynch ne permet pas de situer le véritable Hisoka.',
+      'context',
+    ),
     guide(
       event(point(115, 400, 'stop'), 'ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2'),
       'Move the investigation to Tier 2.',

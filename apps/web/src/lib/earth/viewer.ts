@@ -13,7 +13,7 @@ import { islandRoads } from './island'
 import { navigatorZoom } from './zoom'
 import { approach, type Approach, smooth } from './urban/approach'
 import { inverse } from './nature/render'
-import { ruler, angle } from './navigation'
+import { ruler, distanceKm } from './navigation'
 import { surface } from './budget'
 import { overlay, type Overlay } from './journey/overlay'
 import { nature, type LayerMode } from './nature/client'
@@ -262,7 +262,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       const at = inverse(size, pose)(p[0], p[1])
       if (!at) return
       points = points.length === 1 ? [...points, at] : [at]
-      events.distance(points.length === 2 ? angle(points[0]!, at) : null)
+      events.distance(points.length === 2 ? distanceKm(points[0]!, at, atlas.outer) : null)
       paint()
       return
     }

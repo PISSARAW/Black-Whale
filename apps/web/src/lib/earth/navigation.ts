@@ -1,27 +1,35 @@
+import {
+  distanceKm,
+  humanKm,
+  planet,
+  spherical,
+  windowKm,
+} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { radius, span, vertical } from './projection-scale'
 import type { Pose, Size, XY } from './types'
 import type { Project } from './sphere'
 
 const deg = 180 / Math.PI
 export function coordinates(p: Pose) {
-  const lat = (0.5 - p.y) * vertical * deg
-  const lon = (p.x - 0.5) * span * deg
-  return lat.toFixed(2) + '° / ' + lon.toFixed(2) + '°'
+  const [lon, lat] = spherical([p.x, p.y], p.outer ?? true)
+  return (lat * deg).toFixed(2) + '° / ' + (lon * deg).toFixed(2) + '°'
 }
 export function scaleBar(p: Pose, size: Size) {
-  const pixels = (radius(size, p) * (p.flat ? 2 / span : 1)) / deg
+  const outer = p.outer ?? true
+  const [, latitude] = spherical([p.x, p.y], outer)
+  const width = (outer ? windowKm : humanKm).width
+  const pixels =
+    (radius(size, p) * (p.flat ? 2 : span * Math.cos((0.5 - p.y) * vertical))) /
+    (width * Math.cos(latitude))
+  if (!(pixels > 0)) return { width: 0, value: 0 }
   const step = 10 ** Math.floor(Math.log10(95 / pixels))
   const value = ([5, 2, 1].find((n) => n * step * pixels <= 95) ?? 1) * step
   return { width: value * pixels, value: +value.toPrecision(2) }
 }
-export function angle(a: XY, b: XY) {
-  const h =
-    Math.sin(((a[1] - b[1]) * vertical) / 2) ** 2 +
-    Math.cos((a[1] - 0.5) * vertical) *
-      Math.cos((b[1] - 0.5) * vertical) *
-      Math.sin(((a[0] - b[0]) * span) / 2) ** 2
-  return 2 * deg * Math.asin(Math.sqrt(Math.min(1, h)))
+export function angle(a: XY, b: XY, outer = true) {
+  return (distanceKm(a, b, outer) / planet.radiusKm) * deg
 }
+export { distanceKm }
 export function ruler(ctx: CanvasRenderingContext2D, points: XY[], project: Project) {
   const visible = points.map(project).filter((p) => p.z >= 0)
   ctx.save()

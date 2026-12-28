@@ -1,3 +1,5 @@
+import { seconds } from '../life/clock'
+import type { XY } from '../types'
 import type { LocatedCity } from '../urban/cache'
 import { smooth } from '../urban/approach'
 import { hash } from '../nature/field'
@@ -31,10 +33,12 @@ export function localWeather(
   if (!anchor) return conditions(time.seconds, city.s.seed, controls)
   const { region, at } = anchor
   Object.assign(region, controls)
-  region.elapsed += time.dt
-  const weather = conditions(region.elapsed, city.s.seed, controls)
+  return climate(seconds(region, time.dt), at, controls)
+}
+export function climate(elapsed: number, at: XY, controls: Parameters<typeof conditions>[2]) {
+  const weather = conditions(elapsed, 0, controls)
   if (controls.auto) {
-    const front = Math.sin(region.elapsed * 0.086 + at[0] * 22 + at[1] * 14)
+    const front = Math.sin(elapsed * 0.086 + at[0] * 22 + at[1] * 14)
     weather.mist = smooth(0.14, 0.92, front)
     weather.rain = weather.mist > 0.5
   }

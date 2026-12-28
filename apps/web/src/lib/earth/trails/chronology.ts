@@ -14,3 +14,12 @@ export function project(path: Trail, mode: Mode): Trail {
         : ordered
   return { ...path, stops }
 }
+
+// A camera target can be a remembered or proposed place, never a new observation.
+export function lastObserved(path: Trail, index: number): Step | undefined {
+  for (let i = index; i >= 0; i--) {
+    const stop = path.stops[i]
+    if (stop?.kind === 'stop') return stop
+  }
+  return undefined
+}

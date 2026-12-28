@@ -133,12 +133,7 @@ function expand(key: string, e: Entry): Entry[] {
         'Gon returns to Whale Island with Killua.',
         'Gon retourne sur l’île de la Baleine avec Kirua.',
       ),
-      scene(
-        16,
-        65,
-        'Mito tells the boys about Ging.',
-        'Mito raconte le passé de Ging aux garçons.',
-      ),
+      scene(16, 64, 'Gon and Killua stay with Mito.', 'Gon et Kirua séjournent chez Mito.'),
     ]
   if (key === 'kurapika' && e.site === 40)
     return [
@@ -207,13 +202,11 @@ function expand(key: string, e: Entry): Entry[] {
       ),
     ]
   if (key === 'chrollo' && e.site === 59)
-    return [
-      {
-        ...e,
-        sourceChapter: 104,
-        note: ['Chrollo reads fortunes at the hideout.', 'Chrollo lit les prédictions au repaire.'],
-      },
-    ]
+    e = {
+      ...e,
+      sourceChapter: 104,
+      note: ['Chrollo reads fortunes at the hideout.', 'Chrollo lit les prédictions au repaire.'],
+    }
   if (key === 'hisoka' && e.site === 47)
     return [
       e,
@@ -222,6 +215,25 @@ function expand(key: string, e: Entry): Entry[] {
         106,
         'The Troupe examines Hisoka’s fortune.',
         'La Brigade examine la prédiction de Hisoka.',
+      ),
+    ]
+  if (
+    (key === 'chrollo' || key === 'arc-yorknew' || key === 'kurapika') &&
+    e.site === (key === 'kurapika' ? 49 : 59)
+  )
+    return [
+      e,
+      scene(
+        56,
+        113,
+        'The pursuit reaches the hotel during the storm.',
+        'La poursuite atteint l’hôtel sous l’orage.',
+      ),
+      scene(
+        57,
+        117,
+        'The hostage exchange moves to the airship at Lingon.',
+        'L’échange des otages se poursuit à bord du dirigeable à Lingon.',
       ),
     ]
   return [e]

@@ -13,11 +13,12 @@ export function resolve(trips: Trip[], { atlas, journey, cap }: Edition): Trail[
     if (!pin || !Number.isSafeInteger(e.from) || e.from < 1) return []
     const scene = e.event ? events.get(e.event) : 0
     if (scene === undefined) return []
-    const ch = Math.max(pin.chapter, e.from, scene)
+    const ch = Math.max(pin.chapter, e.from, scene, e.sourceChapter ?? 0)
     if (!Number.isSafeInteger(ch) || ch > (cap ?? Infinity)) return []
     return [
       {
         period: e.period,
+        sourceChapter: e.sourceChapter,
         clue: e.clue,
         visit: e.visit,
         id: pin.id,

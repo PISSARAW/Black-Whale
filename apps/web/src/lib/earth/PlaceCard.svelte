@@ -82,6 +82,7 @@
       </article>
     {/if}
     {#if record || chosen}{#key record?.id ?? chosen?.id}<Bookmark
+          {cap}
           id={record?.id ?? chosen!.id}
           {fr}
         />{/key}{/if}

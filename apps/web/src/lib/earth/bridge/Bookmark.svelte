@@ -3,6 +3,8 @@
   import { edit, readBook, save, type Book } from './book'
   export let id: string
   export let fr: boolean
+  export let cap: number | null = null
+  $: href = '?place=' + encodeURIComponent(id) + (cap === null ? '' : '&chapter=' + cap)
   let b: Book = { favorites: [], recent: [], trail: [] }
   let ok = true
   function update(list: keyof Book) {
@@ -29,7 +31,7 @@
   <button aria-pressed={b.trail.includes(id)} on:click={() => update('trail')}
     >{b.trail.includes(id) ? '−' : '+'} {fr ? 'Parcours' : 'Route'}</button
   >
-  <a href={'?place=' + encodeURIComponent(id)}>{fr ? 'Lien du lieu' : 'Place link'} ↗</a><a
+  <a {href}>{fr ? 'Lien du lieu' : 'Place link'} ↗</a><a
     href={(fr ? '/fr' : '') + '/hunter#earth-book'}>Hunter ID ↗</a
   >
   {#if !ok}<small>{fr ? 'Stockage indisponible' : 'Storage unavailable'}</small>{/if}

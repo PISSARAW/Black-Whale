@@ -24,12 +24,13 @@
   const firstLine = graph.edges.find(e => e.from === start || e.to === start)
   let end = graph.nodes.has(133) && start !== 133 ? 133 :
     firstLine?.from === start ? firstLine?.to : firstLine?.from
+  let closed: number | undefined
   let via: number | undefined
   let enabled: Mode[] = modes.slice()
   let priority: Options['priority'] = 'time'
   let island = false
   let showAll = false
-  $: options = { modes: enabled, priority, island }
+  $: options = { modes: enabled, priority, island, closed }
   $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
     ? findRoute(graph, start, end, options, via) : undefined
@@ -59,6 +60,11 @@
         <select bind:value={priority}>
           <option value="time">{tr('Fastest','Durée minimale')}</option>
           <option value="distance">{tr('Shortest','Distance minimale')}</option>
+        </select>
+      </label>
+      <label>{tr('Simulate a closed stop','Simuler la fermeture d’un arrêt')}
+        <select bind:value={closed}><option value={undefined}>{tr('None','Aucune')}</option>
+          {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}
         </select>
       </label>
       <fieldset>

@@ -30,15 +30,17 @@
           ' · ' +
           (p.score ??
             ($theoryEdition
-              ? $theoryEdition === 'ar'
-                ? 'بلا تقييم'
-                : $theoryEdition === 'ja'
-                  ? '未評価'
-                  : $theoryEdition === 'ru'
-                    ? 'без оценки'
-                    : $theoryEdition === 'pt-br'
-                      ? 'sem avaliação'
-                      : 'sin evaluar'
+              ? $theoryEdition === 'id'
+                ? 'Belum dinilai'
+                : $theoryEdition === 'ar'
+                  ? 'بلا تقييم'
+                  : $theoryEdition === 'ja'
+                    ? '未評価'
+                    : $theoryEdition === 'ru'
+                      ? 'без оценки'
+                      : $theoryEdition === 'pt-br'
+                        ? 'sem avaliação'
+                        : 'sin evaluar'
               : fr
                 ? 'non évaluée'
                 : 'unrated')),
@@ -49,7 +51,9 @@
 
 <div class:compact>
   <div class="counts">
-    {#if $theoryEdition === 'ar'}<span
+    {#if $theoryEdition === 'id'}<span
+        >Hipotesis yang dinilai · {assessment.covered}/{assessment.total}</span
+      >{:else if $theoryEdition === 'ar'}<span
         >الفرضيات المقيّمة · <bdi dir="ltr">{assessment.covered}/{assessment.total}</bdi></span
       >{:else if $theoryEdition === 'ja'}<span
         >評価済みの主張 · {assessment.covered}/{assessment.total}</span
@@ -67,7 +71,11 @@
             : 'claims assessed'}</span
       >
     {/if}
-    {#if $theoryEdition === 'ar'}
+    {#if $theoryEdition === 'id'}
+      <span class="for">Dukungan · {counts.support}</span>
+      <span class="against">Sanggahan · {counts.objection}</span>
+      <span>Konteks · {counts.context}</span>
+    {:else if $theoryEdition === 'ar'}
       <span class="for">تأييد · {counts.support}</span>
       <span class="against">اعتراض · {counts.objection}</span>
       <span>سياق · {counts.context}</span>
@@ -85,7 +93,11 @@
     <figure>
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
-          · {#if $theoryEdition === 'ar'}{$theoryChapter(latest.chapter)} ·
+          · {#if $theoryEdition === 'id'}{$theoryChapter(latest.chapter)} · {latest.delta > 0
+              ? '+'
+              : ''}{latest.delta} poin{:else if $theoryEdition === 'ar'}{$theoryChapter(
+              latest.chapter,
+            )} ·
             <bdi dir="ltr">{latest.delta > 0 ? '+' : ''}{latest.delta}</bdi
             >{:else if $theoryEdition === 'ja'}{$theoryChapter(latest.chapter)}で{latest.delta > 0
               ? '+'

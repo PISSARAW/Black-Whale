@@ -15,15 +15,17 @@
   title={title + ' · Hunter × Hunter'}
   canonicalPath="/theories"
   description={$theoryEdition
-    ? $theoryEdition === 'ar'
-      ? 'قارن نظريات القرّاء حول صراع الخلافة في «هانتر × هانتر» ومصادرها وشواهد المانغا حتى الفصل الذي تختاره.'
-      : $theoryEdition === 'ja'
-        ? '『HUNTER×HUNTER』の王位継承戦をめぐるファンの考察を、指定した話までの原作描写や出典と照らし合わせて比較できます。'
-        : $theoryEdition === 'ru'
-          ? 'Сравните теории поклонников Hunter × Hunter о войне за престол, их источники и свидетельства из манги до выбранной главы включительно.'
-          : $theoryEdition === 'pt-br'
-            ? 'Compare teorias de fãs sobre a Guerra de Sucessão em Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo escolhido.'
-            : 'Compara teorías de fans sobre la guerra de sucesión de Hunter × Hunter, sus fuentes y los indicios del manga hasta el capítulo elegido.'
+    ? $theoryEdition === 'id'
+      ? 'Bandingkan teori penggemar tentang Perang Suksesi di Hunter × Hunter, sumbernya, dan bukti dari manga hingga bab yang kamu pilih.'
+      : $theoryEdition === 'ar'
+        ? 'قارن نظريات القرّاء حول صراع الخلافة في «هانتر × هانتر» ومصادرها وشواهد المانغا حتى الفصل الذي تختاره.'
+        : $theoryEdition === 'ja'
+          ? '『HUNTER×HUNTER』の王位継承戦をめぐるファンの考察を、指定した話までの原作描写や出典と照らし合わせて比較できます。'
+          : $theoryEdition === 'ru'
+            ? 'Сравните теории поклонников Hunter × Hunter о войне за престол, их источники и свидетельства из манги до выбранной главы включительно.'
+            : $theoryEdition === 'pt-br'
+              ? 'Compare teorias de fãs sobre a Guerra de Sucessão em Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo escolhido.'
+              : 'Compara teorías de fans sobre la guerra de sucesión de Hunter × Hunter, sus fuentes y los indicios del manga hasta el capítulo elegido.'
     : fr
       ? 'Comparez les théories de fans sur la guerre de succession de Hunter × Hunter, leurs sources et les indices du manga jusqu’au chapitre choisi.'
       : 'Compare Hunter × Hunter Succession War fan theories, their sources and manga evidence through your chosen chapter.'}

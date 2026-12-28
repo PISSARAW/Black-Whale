@@ -99,7 +99,8 @@ function framePolicy(route: string | null) {
 
 function stampLanguage(response: Response, path: string) {
   const edition = theoryEditionFor(path)
-  if (edition === 'ru' || edition === 'ja') response.headers.set('content-language', edition)
+  if (edition === 'ru' || edition === 'ja' || edition === 'id')
+    response.headers.set('content-language', edition)
   if (isPortugueseWalk(path) || theoryEditionFor(path) === 'pt-br')
     response.headers.set('content-language', 'pt-BR')
   if (isSpanishWalk(path) || theoryEditionFor(path) === 'es')

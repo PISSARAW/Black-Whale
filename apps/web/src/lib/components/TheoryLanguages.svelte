@@ -16,18 +16,20 @@
 <details>
   <summary
     >{$theoryEdition
-      ? $theoryEdition === 'ar'
-        ? 'لغات أخرى'
-        : $theoryEdition === 'ja'
-          ? 'ほかの言語'
-          : $theoryEdition === 'ru'
-            ? 'Другие языки'
-            : $theoryEdition === 'pt-br'
-              ? 'Outros idiomas'
-              : 'Otros idiomas'
+      ? $theoryEdition === 'id'
+        ? 'Bahasa lain'
+        : $theoryEdition === 'ar'
+          ? 'لغات أخرى'
+          : $theoryEdition === 'ja'
+            ? 'ほかの言語'
+            : $theoryEdition === 'ru'
+              ? 'Другие языки'
+              : $theoryEdition === 'pt-br'
+                ? 'Outros idiomas'
+                : 'Otros idiomas'
       : $locale === 'fr'
-        ? 'Espagnol, portugais, russe, japonais, arabe et 5 éditions abrégées'
-        : 'Spanish, Portuguese, Russian, Japanese, Arabic and 5 short editions'}</summary
+        ? 'Espagnol, portugais, russe, japonais, arabe, indonésien et 4 éditions abrégées'
+        : 'Spanish, Portuguese, Russian, Japanese, Arabic, Indonesian and 4 short editions'}</summary
   >
   <nav data-sveltekit-reload>
     {#each editions as edition (edition.code)}

@@ -128,19 +128,21 @@
   {/if}
   <meta
     property="og:locale"
-    content={$theoryEdition === 'ar'
-      ? 'ar_SA'
-      : $theoryEdition === 'ja'
-        ? 'ja_JP'
-        : $theoryEdition === 'ru'
-          ? 'ru_RU'
-          : $portugueseWalk || $theoryEdition === 'pt-br'
-            ? 'pt_BR'
-            : $spanishWalk || $theoryEdition
-              ? 'es_ES'
-              : $arabicWalk
-                ? 'ar_SA'
-                : LOCALE_TAGS[$locale].openGraph}
+    content={$theoryEdition === 'id'
+      ? 'id_ID'
+      : $theoryEdition === 'ar'
+        ? 'ar_SA'
+        : $theoryEdition === 'ja'
+          ? 'ja_JP'
+          : $theoryEdition === 'ru'
+            ? 'ru_RU'
+            : $portugueseWalk || $theoryEdition === 'pt-br'
+              ? 'pt_BR'
+              : $spanishWalk || $theoryEdition
+                ? 'es_ES'
+                : $arabicWalk
+                  ? 'ar_SA'
+                  : LOCALE_TAGS[$locale].openGraph}
   />
   {#each alternates.filter((alternate) => $portugueseWalk || $spanishWalk || $arabicWalk || alternate.locale !== $locale) as alternate (alternate.locale)}
     <meta property="og:locale:alternate" content={LOCALE_TAGS[alternate.locale].openGraph} />

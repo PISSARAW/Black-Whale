@@ -1,7 +1,7 @@
 import type { Locale } from '../i18n/config'
 import type { Revision } from '../server/theories/registry'
 
-type TheoryLanguage = Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar'
+type TheoryLanguage = Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar' | 'id'
 type Source = Revision['sources'][number]
 export type AnswerItem = { title: Revision['title']; source: Source }
 export type CitableAnswer = {
@@ -20,28 +20,30 @@ function theoryQuestion(title: string, language: TheoryLanguage) {
   if (language === 'ar') return title.endsWith('؟') ? title : 'ما مضمون نظرية «' + title + '»؟'
   if (language === 'ja') return title.endsWith('？') ? title : '「' + title + '」とはどんな説？'
   if (title.endsWith('?')) return title
-  if (language === 'ru') return 'В чём суть теории «' + title + '»?'
-  if (language === 'pt-BR') return 'O que propõe a teoria “' + title + '”?'
-  if (language === 'es') return '¿Qué propone la teoría «' + title + '»?'
-  return language === 'fr'
-    ? 'Que dit la théorie ' + quote(title, language) + ' ?'
-    : 'What does the theory ' + quote(title, language) + ' suggest?'
+  const questions = {
+    id: 'Apa isi teori “' + title + '”?',
+    ru: 'В чём суть теории «' + title + '»?',
+    'pt-BR': 'O que propõe a teoria “' + title + '”?',
+    es: '¿Qué propone la teoría «' + title + '»?',
+    fr: 'Que dit la théorie ' + quote(title, 'fr') + ' ?',
+    en: 'What does the theory ' + quote(title, 'en') + ' suggest?',
+  }
+  return questions[language]
+}
+
+function arabicAttribution({ author, platform, published, originalTitle }: Source) {
+  const title = originalTitle ? ' بعنوان «' + originalTitle + '»' : ''
+  return 'نشر ' + author + ' هذا المحتوى على ' + platform + ' بتاريخ ' + published + title + '.'
 }
 
 function sourceAttribution(source: Source, language: TheoryLanguage, locale: Locale) {
   const { author, platform, published } = source
   const publication = source.originalTitle ? ' ' + quote(source.originalTitle, locale) : ''
-  return language === 'ar'
-    ? 'نشر ' +
-        author +
-        ' هذا المحتوى على ' +
-        platform +
-        ' بتاريخ ' +
-        published +
-        (source.originalTitle ? ' بعنوان «' + source.originalTitle + '»' : '') +
-        '.'
-    : language === 'ja'
-      ? author +
+  if (language === 'id')
+    return 'Publikasi ' + author + ' di ' + platform + ' pada ' + published + publication + '.'
+  if (language === 'ar') return arabicAttribution(source)
+  return language === 'ja'
+    ? author +
         'が' +
         published +
         'に' +
@@ -49,46 +51,39 @@ function sourceAttribution(source: Source, language: TheoryLanguage, locale: Loc
         'で公開した' +
         (source.originalTitle ? '「' + source.originalTitle + '」' : '投稿') +
         'です。'
-      : language === 'ru'
-        ? 'Автор публикации' +
-          publication +
-          ' — ' +
-          author +
-          ' (' +
-          platform +
-          ', ' +
-          published +
-          ').'
-        : language === 'pt-BR'
-          ? 'Publicação de ' + author + ' em ' + platform + ' de ' + published + publication + '.'
-          : language === 'es'
-            ? 'Publicación de ' +
-              author +
-              ' en ' +
-              platform +
-              ' del ' +
-              published +
+    : language === 'ru'
+      ? 'Автор публикации' +
+        publication +
+        ' — ' +
+        author +
+        ' (' +
+        platform +
+        ', ' +
+        published +
+        ').'
+      : language === 'pt-BR'
+        ? 'Publicação de ' + author + ' em ' + platform + ' de ' + published + publication + '.'
+        : language === 'es'
+          ? 'Publicación de ' + author + ' en ' + platform + ' del ' + published + publication + '.'
+          : language === 'fr'
+            ? 'La publication' +
               publication +
+              ' de ' +
+              author +
+              ' sur ' +
+              platform +
+              ' date du ' +
+              published +
               '.'
-            : language === 'fr'
-              ? 'La publication' +
-                publication +
-                ' de ' +
-                author +
-                ' sur ' +
-                platform +
-                ' date du ' +
-                published +
-                '.'
-              : 'The post' +
-                publication +
-                ' by ' +
-                author +
-                ' on ' +
-                platform +
-                ' is dated ' +
-                published +
-                '.'
+            : 'The post' +
+              publication +
+              ' by ' +
+              author +
+              ' on ' +
+              platform +
+              ' is dated ' +
+              published +
+              '.'
 }
 
 export function theoryAnswers(
@@ -114,6 +109,7 @@ export function theoryAnswers(
       id: 'qa-source',
       url: page + '#qa-source',
       question: {
+        id: 'Publikasi mana dari ' + author + ' yang dirujuk?',
         ar: 'ما المنشور الذي استُشهد به من أعمال ' + author + '؟',
         ja: author + 'のどの投稿が出典ですか？',
         ru: 'На какую публикацию автора ' + author + ' ссылается теория?',

@@ -5,27 +5,22 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from './config'
 
 type Document = { path: string; profile: string; entry: { current: Revision } }
 
+const theoryLabels: Record<TheoryEdition | Locale, string> = {
+  id: 'Teori Hunter × Hunter',
+  ar: 'نظرية عن هانتر × هانتر',
+  ja: 'HUNTER×HUNTER考察',
+  ru: 'Теория по Hunter × Hunter',
+  'pt-br': 'Teoria de Hunter × Hunter',
+  es: 'Teoría de Hunter × Hunter',
+  fr: 'Théorie Hunter × Hunter',
+  en: 'Hunter × Hunter theory',
+}
+
 export function theoryMetadata(data: Document, locale: Locale, edition?: TheoryEdition) {
   const row = data.entry.current
   const source = row.sources[0]
   const headline = row.title[locale]
-  const title =
-    headline +
-    ' · ' +
-    source.author +
-    (edition === 'ar'
-      ? ' | نظرية عن هانتر × هانتر'
-      : edition === 'ja'
-        ? ' | HUNTER×HUNTER考察'
-        : edition === 'ru'
-          ? ' | Теория по Hunter × Hunter'
-          : edition === 'pt-br'
-            ? ' | Teoria de Hunter × Hunter'
-            : edition
-              ? ' | Teoría de Hunter × Hunter'
-              : locale === 'fr'
-                ? ' | Théorie Hunter × Hunter'
-                : ' | Hunter × Hunter theory')
+  const title = headline + ' · ' + source.author + ' | ' + theoryLabels[edition ?? locale]
   const description = source.author + ' (' + source.platform + ') — ' + row.summary[locale]
   const url = absoluteUrl(edition ? '/' + edition + data.path : localizePath(data.path, locale))
   const profile = absoluteUrl(

@@ -313,15 +313,17 @@
   {#key kit.shareUrl}<ShareKit
       {kit}
       result={($theoryEdition
-        ? $theoryEdition === 'ar'
-          ? 'تقييم فريق التحرير'
-          : $theoryEdition === 'ja'
-            ? '編集部の評価'
-            : $theoryEdition === 'ru'
-              ? 'Оценка редакции'
-              : $theoryEdition === 'pt-br'
-                ? 'Avaliação editorial'
-                : 'Evaluación editorial'
+        ? $theoryEdition === 'id'
+          ? 'Penilaian redaksi'
+          : $theoryEdition === 'ar'
+            ? 'تقييم فريق التحرير'
+            : $theoryEdition === 'ja'
+              ? '編集部の評価'
+              : $theoryEdition === 'ru'
+                ? 'Оценка редакции'
+                : $theoryEdition === 'pt-br'
+                  ? 'Avaliação editorial'
+                  : 'Evaluación editorial'
         : fr
           ? 'Avis éditorial'
           : 'Editorial assessment') +

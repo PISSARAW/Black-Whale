@@ -44,7 +44,9 @@
     }),
   )
   const actorLabels = $derived(
-    $theoryEdition === 'ja' || $theoryEdition === 'ar' ? data.localizedContent : undefined,
+    $theoryEdition === 'ja' || $theoryEdition === 'ar' || $theoryEdition === 'id'
+      ? data.localizedContent
+      : undefined,
   )
   function label(key: string, value: string) {
     if (key === 'mystery') return data.mysteries.find((m) => m.slug === value)?.question[$locale]
@@ -64,11 +66,13 @@
         type="search"
         maxlength="100"
         value={data.query}
-        placeholder={$theoryEdition === 'ar'
-          ? 'مثل كورابيكا أو الأغلبية الصامتة'
-          : $theoryEdition === 'ja'
-            ? 'クラピカ、サイレントマジョリティーなど'
-            : 'Kurapika, Silent Majority…'}
+        placeholder={$theoryEdition === 'id'
+          ? 'Misalnya Kurapika atau Silent Majority'
+          : $theoryEdition === 'ar'
+            ? 'مثل كورابيكا أو الأغلبية الصامتة'
+            : $theoryEdition === 'ja'
+              ? 'クラピカ、サイレントマジョリティーなど'
+              : 'Kurapika, Silent Majority…'}
         list="suggestions"
       /></label
     >

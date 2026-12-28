@@ -1,5 +1,8 @@
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
+import idContent from './indonesian/content.json'
+import idClaims from './indonesian/claims.json'
+import idUi from './indonesian/ui.json'
 import ar from './arabic/content.json'
 import arClaims from './arabic/claims.json'
 import arUi from './arabic/ui.json'
@@ -27,6 +30,9 @@ export function spanish(text: string) {
 export function portuguese(text: string) {
   return Object.hasOwn(pt, text) ? (pt as Record<string, string>)[text] : text
 }
+export function indonesian(text: string) {
+  return Object.hasOwn(idContent, text) ? (idContent as Record<string, string>)[text] : text
+}
 export function arabic(text: string) {
   return Object.hasOwn(ar, text) ? (ar as Record<string, string>)[text] : text
 }
@@ -37,6 +43,7 @@ export function russian(text: string) {
   return Object.hasOwn(ru, text) ? (ru as Record<string, string>)[text] : text
 }
 export function translationFor(tag: string) {
+  if (tag === 'id') return indonesian
   if (tag === 'ar') return arabic
   if (tag === 'ja') return japanese
   if (tag === 'ru') return russian
@@ -48,8 +55,9 @@ export function translationFor(tag: string) {
 const claimLabels: Partial<Record<TheoryEdition, Record<string, string>>> = {
   ja: jaClaims,
   ar: arClaims,
+  id: idClaims,
 }
-const interfaceLabels = { ja: jaUi, ar: arUi, ru: ruUi, es: ui, 'pt-br': ptUi }
+const interfaceLabels = { id: idUi, ja: jaUi, ar: arUi, ru: ruUi, es: ui, 'pt-br': ptUi }
 
 export function matchesTranslation(row: Revision, query: string, code: TheoryEdition) {
   const translate = translationFor(code)!
@@ -60,7 +68,7 @@ export function matchesTranslation(row: Revision, query: string, code: TheoryEdi
     ...row.hypotheses.flatMap((h) => [h.claim, h.test]),
   ]
   const text = parts.map((p) => (p ? translate(p.en) : ''))
-  if (code === 'ja' || code === 'ar') {
+  if (code === 'ja' || code === 'ar' || code === 'id') {
     for (const hypothesis of row.hypotheses) {
       text.push(claimLabels[code]?.[hypothesis.claim.en] ?? '')
       for (const actor of hypothesis.actors)

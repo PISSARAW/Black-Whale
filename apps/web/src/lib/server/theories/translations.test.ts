@@ -16,6 +16,7 @@ import {
   portuguese,
   russian,
   japanese,
+  indonesian,
   arabic,
   spanish,
 } from './translations'
@@ -27,6 +28,9 @@ import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
 
+import idContent from './indonesian/content.json'
+import idUi from './indonesian/ui.json'
+import idTitles from './editions/id.json'
 import ar from './arabic/content.json'
 import arUi from './arabic/ui.json'
 import arTitles from './editions/ar.json'
@@ -64,6 +68,14 @@ const arabicAbilities: Record<string, string> = {
   'Convert Hands': 'تبديل الأيدي',
 }
 describe.each([
+  {
+    code: 'id',
+    content: idContent,
+    translate: indonesian,
+    titlePattern: /^(?:Apakah|Bisakah|Akankah|Adakah|Benarkah|Mungkinkah) .+\?$/,
+    letters: 'tidak membuktikan',
+    swap: 'tidak menunjukkan',
+  },
   {
     code: 'ar',
     content: ar,
@@ -191,13 +203,16 @@ describe.each([
   })
 })
 
-it.each([ptUi, ruUi, jaUi, arUi])('keeps every interface key and placeholder %#', (dictionary) => {
-  for (const key of Object.keys(esUi)) {
-    const value = (dictionary as Record<string, string>)[key]
-    expect(value?.trim(), key).toBeTruthy()
-    expect(value.match(/ZXARG\d+ZX/g), key).toEqual(key.match(/ZXARG\d+ZX/g))
-  }
-})
+it.each([ptUi, ruUi, jaUi, arUi, idUi])(
+  'keeps every interface key and placeholder %#',
+  (dictionary) => {
+    for (const key of Object.keys(esUi)) {
+      const value = (dictionary as Record<string, string>)[key]
+      expect(value?.trim(), key).toBeTruthy()
+      expect(value.match(/ZXARG\d+ZX/g), key).toEqual(key.match(/ZXARG\d+ZX/g))
+    }
+  },
+)
 
 it('preserves Portuguese chapter and room references, credits and named abilities', () => {
   const anchors =
@@ -230,6 +245,7 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['id', idTitles, indonesian],
   ['ar', arTitles, arabic],
   ['ru', ruTitles, russian],
   ['ja', jaTitles, japanese],
@@ -247,6 +263,7 @@ it.each([
 )
 
 it.each([
+  ['id', idContent],
   ['ar', ar],
   ['ru', ru],
   ['ja', ja],
@@ -272,6 +289,7 @@ it.each([
 
 it.each([
   ['ja', jaUi, /[ぁ-鿿]/u],
+  ['id', idUi, /[A-Za-z]/],
   ['ar', arUi, /[ء-ي]/u],
 ] as const)(
   'uses searchable %s character names in every catalogue suggestion',
@@ -346,4 +364,32 @@ it('preserves Arabic Nen mechanics and distinguishes conjecture from source clai
     ),
   ).toContain('استنتاج إضافي')
   expect(arabic('It leaves the body')).toContain('الهالة')
+})
+
+it('separates Indonesian Arena questions from statements and disambiguates clues', () => {
+  const entries = registryAt(theories, 420)
+  const { hypotheses } = theoryPresentation(new URL('https://example.com/id/theories/arena'), {
+    rows: entries.map((row) => row.current),
+    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+  })
+  expect(hypotheses).toHaveLength(384)
+  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
+  for (const [, , , en] of questions) expect(indonesian(en), en).toMatch(/\?$/)
+  expect(
+    indonesian(
+      'A baby swap would leave two trails. Who cares for the baby entrusted to Kurapika, and where could the princess have been hidden?',
+    ),
+  ).toContain('dipercayakan kepada Kurapika')
+  expect(
+    indonesian(
+      'A second vision would start exactly as the first ends. Benjamin remains in A with its persistent body.',
+    ),
+  ).toContain('Menurut dugaan ini')
+  expect(
+    indonesian(
+      'The video links Oito and Beyond through visual composition and sequencing. Woble’s paternity is an editorial inference beyond the link suggested in the passage.',
+    ),
+  ).toContain('hipotesis redaksi')
+  expect(indonesian('Ties point to a maid')).toContain('Dasi')
+  expect(indonesian('A host body can fire again')).toContain('memanah')
 })

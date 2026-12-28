@@ -17,8 +17,8 @@ export const mission: Story = {
     arena(
       ['Siege', 'Siège'],
       [
-        'The Shadow takes control of the tower during the tournament.',
-        'Les Ombres prennent le contrôle de la tour pendant le tournoi.',
+        'The Shadow takes control of the tower before the first bout.',
+        'Les Ombres prennent le contrôle de la tour avant le premier combat.',
       ],
     ),
     arena(
@@ -39,7 +39,21 @@ export const mission: Story = {
 }
 export const spectators = [
   follow(mission, 'gon', ['Gon', 'Gon'], mission.beats),
-  follow(mission, 'killua', ['Killua', 'Kirua'], mission.beats.slice(0, 3)),
+  follow(
+    mission,
+    'killua',
+    ['Killua', 'Kirua'],
+    [
+      ...mission.beats.slice(0, 3),
+      arena(
+        ['Rooftop', 'Toit'],
+        [
+          'Killua joins Gon on the roof and speaks to Rengoku.',
+          'Kirua rejoint Gon sur le toit et parle à Rengoku.',
+        ],
+      ),
+    ],
+  ),
   follow(
     mission,
     'kurapika',

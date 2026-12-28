@@ -43,6 +43,11 @@ it.each([true, false])('renders guided arcs with localized instructions fr=%s', 
     }).body
     expect(page).toContain(fr ? 'Arcs guidés' : 'Guided arcs')
     expect(page).toContain('trail=' + route.key)
+    if (route.work) {
+      expect(page).toContain(route.stops[0]!.reference!)
+      expect(page).not.toContain('Ch. 0')
+      expect(page).toContain(fr ? 'Œuvre' : 'Work')
+    }
     for (const [step] of route.stops.entries())
       expect(selection(paths, new URLSearchParams(permalink(route, step, null)))).toEqual({
         actor,

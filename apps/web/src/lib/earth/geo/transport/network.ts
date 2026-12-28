@@ -65,5 +65,12 @@ export function transport(atlas: Atlas): Graph {
     ],
     true,
   )
+  // Only Lingon and Parasta are labelled airports. Other nodes represent
+  // hypothetical airship calls, not newly asserted airports.
+  b.line('air', 57, 23, 36, 107, 178)
+  b.line('air', 57, 107)
+  b.line('air', 57, 133)
+  b.line('air', 97, 107)
+  b.line('air', 31, 36)
   return { nodes: b.nodes, edges: b.edges }
 }

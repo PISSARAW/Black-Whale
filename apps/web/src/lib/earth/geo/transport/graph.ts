@@ -1,3 +1,4 @@
+import { leg } from '../sphere'
 import type { Atlas, XY } from '../../types'
 import { distanceKm } from '../../navigation'
 import { fromHuman } from '../../survey/frame'
@@ -43,7 +44,8 @@ export function builder(atlas: Atlas) {
     const a = stop(from),
       b = stop(to)
     if (!a || !b || from === to) return
-    const points = [a.at, ...via.map(pixel), b.at]
+    const points =
+      mode === 'air' ? leg(a.at, b.at, 32, atlas.outer) : [a.at, ...via.map(pixel), b.at]
     const km = points
       .slice(1)
       .reduce((sum, p, i) => sum + distanceKm(points[i]!, p, atlas.outer), 0)

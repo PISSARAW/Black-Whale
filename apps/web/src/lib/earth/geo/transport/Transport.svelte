@@ -4,6 +4,7 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
+  import { coverage } from './coverage'
   import { colors } from './map'
   import { allowed, rates, modes, type Options } from './cost'
   import type { Mode } from './graph'
@@ -28,6 +29,7 @@
   let island = false
   let showAll = false
   $: options = { modes: enabled, priority, island }
+  $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
     ? findRoute(graph, start, end, options) : undefined
   $: overlay = { active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
@@ -69,11 +71,20 @@
         </label>
       {/if}
       <label><input type="checkbox" bind:checked={showAll} />{tr('Show all enabled lines','Afficher toutes les lignes activées')}</label>
+      {#if stats.possible}
+        <p>{stats.links} {tr('links','liaisons')} · {stats.served}/{stats.total} {tr('cities linked to another city','villes reliées à une autre ville')}
+          · {stats.pairs}/{stats.possible} {tr('city pairs','couples de villes')}</p>
+      {/if}
       <div aria-live="polite">
         {#if result}
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
+          <p>{tr('Mode changes', 'Changements de mode')} · {result.changes}</p>
+          {#if result.stages.some(s => s.restricted)}<p>{tr('Includes the fictional island ferry.', 'Inclut le ferry fictif de l’île.')}</p>{/if}
           <ol>{#each result.stages as stage}
-            <li>{labels[stage.mode]} · {name(stage.from)} → {name(stage.to)}</li>
+            <li><span style:color={colors[stage.mode]}>{labels[stage.mode]}</span> · {name(stage.from)} → {name(stage.to)}
+              <br />{format.format(stage.km)} km · {format.format(stage.hours)} h
+              {#if stage.delay} · {tr('includes','dont')} {stage.delay * 60} min {tr('waiting','d’attente')}{/if}
+            </li>
           {/each}</ol>
         {:else if start === end}<p>{tr('Choose two different stops.', 'Choisis deux arrêts différents.')}</p>
         {:else}<p>{tr('No connection in this edition with these modes.', 'Aucune liaison dans cette édition avec ces modes.')}</p>{/if}
@@ -89,5 +100,6 @@
   label, select { display: block; margin: .4rem 0; }
   select { width: 100%; color: inherit; background: #102837; padding: .45rem; border-radius: .4rem; }
   fieldset { border: 1px solid #ffffff36; border-radius: .4rem; min-width: 0; }
+  li { margin-bottom: .5rem; }
   ol { padding-inline-start: 1.3rem; max-height: 28vh; overflow: auto; }
 </style>

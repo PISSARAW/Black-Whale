@@ -9,8 +9,13 @@ export function normalize(p: Pose): Pose {
 }
 export function pan(p: Pose, size: Size, [dx, dy]: XY) {
   const r = radius(size, p)
-  const k = p.flat ? 1.3 : 1
-  return normalize({ ...p, x: p.x - (dx * k) / (r * span), y: p.y - (dy * k) / (r * vertical) })
+  if (!(r > 0)) return p
+  const horizontal = p.flat ? 2 : span * Math.cos((0.5 - p.y) * vertical)
+  return normalize({
+    ...p,
+    x: p.x - dx / (r * horizontal),
+    y: p.y - dy / (r * (p.flat ? 1.2 : vertical)),
+  })
 }
 export function zoomAt(pose: Pose, size: Size, change: { at: XY; factor: number }) {
   const { at, factor } = change

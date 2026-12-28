@@ -1,3 +1,4 @@
+import { feather } from './transition'
 import { inverse, lookup } from './render'
 import type { Layers, Tile } from './landscape'
 import type { Pose, Size } from '../types'
@@ -38,12 +39,22 @@ export function preview(world: Layers) {
     if (canvas.width !== width) canvas.width = width
     if (canvas.height !== height) canvas.height = height
     const image = ctx.createImageData(width, height)
+    const scratch = new Uint8ClampedArray(4)
     const project = inverse({ width, height }, pose)
     for (let i = 0; i < width * height; i++) {
       const p = project((i % width) + 0.5, Math.floor(i / width) + 0.5)
       if (!p || outside(p)) continue
       const { tile, u, v } = lookup(world, p[0], p[1])
       filtered(tile, [u, v], { data: image.data, i })
+      const weight = feather(u, v)
+      if (world.outer && tile === world.local && weight < 1) {
+        filtered(world.outer, [p[0], p[1]], { data: scratch, i: 0 })
+        for (let j = 0; j < 3; j++) {
+          const k = 4 * i + j
+          image.data[k] = scratch[j]! * (1 - weight) + image.data[k]! * weight
+        }
+      }
+      image.data[4 * i + 3] = 255 * feather(p[0], p[1], world.outer ? 0.084 : 0.036)
     }
     ctx.putImageData(image, 0, 0)
     return canvas

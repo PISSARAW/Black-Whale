@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { menu } from './styles/modes'
   import Index from './survey/Index.svelte'
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
@@ -23,9 +24,7 @@
       bind:value={layer}
       disabled={unavailable}
     >
-      <option value="clouds">{tr('Relief and clouds', 'Relief et nuages')}</option>
-      <option value="terrain">{tr('Relief', 'Relief')}</option>
-      <option value="political">{tr('Political map', 'Carte politique')}</option>
+      {#each menu(atlas.fr) as mode (mode.id)}<option value={mode.id}>{mode.label}</option>{/each}
     </select>
   {/if}
   {#if atlas.outer}<button disabled={!viewer} on:click={() => viewer?.home(1)}

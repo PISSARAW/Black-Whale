@@ -24,6 +24,7 @@
   const firstLine = graph.edges.find(e => e.from === start || e.to === start)
   let end = graph.nodes.has(133) && start !== 133 ? 133 :
     firstLine?.from === start ? firstLine?.to : firstLine?.from
+  let via: number | undefined
   let enabled: Mode[] = modes.slice()
   let priority: Options['priority'] = 'time'
   let island = false
@@ -31,7 +32,7 @@
   $: options = { modes: enabled, priority, island }
   $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
-    ? findRoute(graph, start, end, options) : undefined
+    ? findRoute(graph, start, end, options, via) : undefined
   $: overlay = { active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
   $: viewer.transport(open ? overlay : undefined)
   onDestroy(() => viewer.transport())
@@ -44,6 +45,11 @@
       <p>{tr('Simulated services and timetables. Some locations are speculative.', 'Liaisons et durées simulées. Certains lieux ont une position hypothétique.')}</p>
       <label>{tr('From','Départ')}
         <select bind:value={start}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
+      </label>
+      <label>{tr('Via','Étape obligatoire')}
+        <select bind:value={via}><option value={undefined}>{tr('None','Aucune')}</option>
+          {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}
+        </select>
       </label>
       <button on:click={() => { const swap = start; start = end; end = swap }}>{tr('Reverse','Inverser')}</button>
       <label>{tr('To','Arrivée')}

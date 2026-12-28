@@ -57,6 +57,16 @@
   }
   let mode: Mode = start ? 'reading' : 'story'
   $: source = paths[actor]!
+  const titles = workLabels(fr)
+  $: shelves = [...new Set(paths.map((p) => p.work ?? ('manga' as const)))]
+  $: shelf = source.work ?? 'manga'
+  function changeWork(key: string) {
+    const i = paths.findIndex((p) => (p.work ?? 'manga') === key && p.category === 'arc')
+    if (i >= 0) {
+      mode = 'story'
+      jump(i)
+    }
+  }
   $: route = project(source, mode)
   $: observed = lastObserved(route, step)
   function changeMode(next: Mode) {
@@ -123,13 +133,23 @@
 </script>
 
 <div use:ticker={{ running: playing && active, step, next: advance }}>
+  {#if shelves.length > 1}
+    <label>
+      {tr('Work', 'Œuvre')}
+      <select value={shelf} on:change={(e) => changeWork(e.currentTarget.value)}>
+        {#each shelves as key}<option value={key}>{titles[key]}</option>{/each}
+      </select>
+    </label>
+  {/if}
   <label>
     {tr('Choose a journey', 'Choisir un parcours')}
     <select value={actor} on:change={(e) => changeActor(+e.currentTarget.value)}>
       {#each Object.entries(labels) as [kind, title] (kind)}
-        {#if paths.some((path) => path.category === kind)}
+        {#if paths.some((path) => (path.work ?? 'manga') === shelf && path.category === kind)}
           <optgroup label={title}>
-            {#each paths as path, i (path.key)}{#if path.category === kind}<option value={i}>
+            {#each paths as path, i (path.key)}{#if (path.work ?? 'manga') === shelf && path.category === kind}<option
+                  value={i}
+                >
                   {path.name}
                 </option>{/if}{/each}
           </optgroup>
@@ -233,7 +253,7 @@
     </a>{/if}
   {#if source.work}
     <p>
-      {workLabels(fr)[source.work]} · {tr(
+      {titles[source.work]} · {tr(
         'Camera flights are illustrative.',
         'Les vols de la caméra sont simulés.',
       )}

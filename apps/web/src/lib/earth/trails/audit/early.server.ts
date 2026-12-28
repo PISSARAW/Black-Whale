@@ -140,6 +140,46 @@ function expand(key: string, e: Entry): Entry[] {
         'Mito raconte le passé de Ging aux garçons.',
       ),
     ]
+  if (key === 'kurapika' && e.site === 40)
+    return [
+      e,
+      scene(
+        128,
+        67,
+        'Kurapika attends the bodyguard selection. The city is unspecified.',
+        'Kurapika se présente au recrutement des gardes. La ville reste inconnue.',
+      ),
+    ]
+  if (key === 'kurapika' && e.site === 47)
+    return [
+      {
+        ...e,
+        sourceChapter: 71,
+        note: [
+          'Gon says Kurapika arrived the previous day.',
+          'Gon indique que Kurapika est arrivé la veille.',
+        ],
+        clue: {
+          id: 'gon-yorknew',
+          actor: key,
+          site: 47,
+          chapter: 71,
+          witness: 'Gon',
+          basis: 'reported',
+          action: 'arrive',
+        },
+      },
+    ]
+  if (key === 'arc-yorknew' && e.site === 47)
+    return [
+      e,
+      scene(
+        58,
+        75,
+        'Follow the robbers to the desert. The entire Troupe is not shown here.',
+        'Suis les voleurs dans le désert. Seule une partie de la Brigade y est montrée.',
+      ),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

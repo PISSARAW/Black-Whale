@@ -24,6 +24,7 @@ const doli: XY = [46.1, 162]
 const pata = offset(doli, 179, 20)
 const ininge = offset(doli, 316, 55)
 
+const palace: XY = [76.5, 160]
 // The group label belongs on the northern island, distinct from Mitene.
 export const regionalPixels: Record<number, XY> = {
   132: [62, 147],
@@ -47,4 +48,16 @@ export const regionalPixels: Record<number, XY> = {
   93: [42.8, 165.4],
   94: [41, 168],
   130: [40.3, 162.6],
+  // Schematic separation only, not a floor survey.
+  97: offset(palace, 2, 245),
+  98: palace,
+  99: offset(palace, 0.25, 180),
+  100: offset(palace, 0.025, 130),
+  101: offset(palace, 0.06, 80),
+  102: [78.8, 161.7],
+  143: [72.4, 160.2],
+  144: [74.2, 162.3],
+  145: [72, 163.8],
+  146: [74.3, 159.3],
+  147: [73, 161.5],
 }

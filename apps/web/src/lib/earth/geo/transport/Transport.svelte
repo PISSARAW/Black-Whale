@@ -4,6 +4,10 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
+  import { ticket } from './ticket'
+  import { cursor } from './cursor'
+  import { connections } from './connections'
+  import { schedule, stamp } from './schedule'
   import { coverage } from './coverage'
   import { colors } from './map'
   import { allowed, rates, modes, type Options } from './cost'
@@ -11,6 +15,7 @@
 
   export let atlas: Atlas
   export let viewer: Viewer
+  export let walk: ((id: string) => void) | undefined = undefined
   export let closePanel: () => void = () => {}
   const tr = (en: string, fr: string) => atlas.fr ? fr : en
   const graph = transport(atlas)
@@ -20,19 +25,28 @@
   const name = (id: number) => graph.nodes.get(id)!.label
   const labels = {road:tr('Road','Route'),rail:tr('Rail','Train'),ferry:tr('Ferry','Ferry'),air:tr('Airship','Dirigeable')}
   let open = false
+  let departure = 8
   let start = graph.nodes.has(47) ? 47 : stops[0]?.id
   const firstLine = graph.edges.find(e => e.from === start || e.to === start)
   let end = graph.nodes.has(133) && start !== 133 ? 133 :
     firstLine?.from === start ? firstLine?.to : firstLine?.from
+  let closed: number | undefined
+  let via: number | undefined
   let enabled: Mode[] = modes.slice()
   let priority: Options['priority'] = 'time'
   let island = false
   let showAll = false
-  $: options = { modes: enabled, priority, island }
+  $: options = { modes: enabled, priority, island, closed }
+  $: arrival = end != null && graph.nodes.get(end)?.city ? 'he-' + String(end).padStart(3, '0') : ''
   $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
-    ? findRoute(graph, start, end, options) : undefined
-  $: overlay = { active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
+    ? findRoute(graph, start, end, options, via) : undefined
+  $: alternative = result && start != null && end != null
+    ? findRoute(graph, start, end, {...options, priority: priority === 'time' ? 'distance' : 'time'}, via)
+    : undefined
+  let progress = 0
+  $: marker = result && cursor(result, progress / 1000, atlas.outer)
+  $: overlay = { cursor: marker?.at, active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
   $: viewer.transport(open ? overlay : undefined)
   onDestroy(() => viewer.transport())
 </script>
@@ -45,6 +59,19 @@
       <label>{tr('From','Départ')}
         <select bind:value={start}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
       </label>
+      {#if start != null}
+        <details>
+          <summary>{tr('Direct links from here','Liaisons directes au départ')}</summary>
+          {#each connections(graph, start, options) as link}
+            <button on:click={() => { end = link.id; via = undefined }}>{labels[link.mode]} · {name(link.id)} · {format.format(link.km)} km</button>
+          {:else}<p>{tr('No active service','Aucune desserte active')}</p>{/each}
+        </details>
+      {/if}
+      <label>{tr('Via','Étape obligatoire')}
+        <select bind:value={via}><option value={undefined}>{tr('None','Aucune')}</option>
+          {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}
+        </select>
+      </label>
       <button on:click={() => { const swap = start; start = end; end = swap }}>{tr('Reverse','Inverser')}</button>
       <label>{tr('To','Arrivée')}
         <select bind:value={end}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
@@ -53,6 +80,11 @@
         <select bind:value={priority}>
           <option value="time">{tr('Fastest','Durée minimale')}</option>
           <option value="distance">{tr('Shortest','Distance minimale')}</option>
+        </select>
+      </label>
+      <label>{tr('Simulate a closed stop','Simuler la fermeture d’un arrêt')}
+        <select bind:value={closed}><option value={undefined}>{tr('None','Aucune')}</option>
+          {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}
         </select>
       </label>
       <fieldset>
@@ -75,14 +107,40 @@
         <p>{stats.links} {tr('links','liaisons')} · {stats.served}/{stats.total} {tr('cities linked to another city','villes reliées à une autre ville')}
           · {stats.pairs}/{stats.possible} {tr('city pairs','couples de villes')}</p>
       {/if}
+      <label>{tr('Departure hour · single clock','Heure de départ · horloge commune')}
+        <select bind:value={departure}>{#each Array.from({length: 24}, (_, i) => i) as hour}
+          <option value={hour}>{stamp(hour, atlas.fr)}</option>
+        {/each}</select>
+      </label>
       <div aria-live="polite">
         {#if result}
+          {#if arrival && walk}
+            <button on:click={() => { open = false; walk?.(arrival) }}>{tr('Walk at destination', 'Explorer l’arrivée à pied')}</button>
+          {/if}
+          <a download="hunter-earth.txt" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(ticket(result, departure, atlas.fr, name, labels))}>
+            {tr('Save itinerary', 'Enregistrer l’itinéraire')}
+          </a>
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
+          {#if alternative}
+            {#if Math.abs(result.hours - alternative.hours) > 0.001 || Math.abs(result.km - alternative.km) > 0.001}
+              <p>{priority === 'time' ? tr('Shortest','Distance minimale') : tr('Fastest','Durée minimale')}
+                · {format.format(alternative.km)} km · {format.format(alternative.hours)} h</p>
+            {:else}<p>{tr('Both criteria give the same totals.', 'Les deux critères donnent les mêmes totaux.')}</p>{/if}
+          {/if}
           <p>{tr('Mode changes', 'Changements de mode')} · {result.changes}</p>
           {#if result.stages.some(s => s.restricted)}<p>{tr('Includes the fictional island ferry.', 'Inclut le ferry fictif de l’île.')}</p>{/if}
-          <ol>{#each result.stages as stage}
+          {#if marker}
+            <label>{tr('Journey time', 'Heure du trajet')} · {stamp(departure + result.hours * progress / 1000, atlas.fr)}
+              <input type="range" min="0" max="1000" bind:value={progress} />
+            </label>
+            <p>{marker.waiting ? tr('Waiting', 'Attente') : labels[marker.stage.mode]} · {name(marker.stage.from)} → {name(marker.stage.to)}</p>
+          {/if}
+          <ol>{#each schedule(result, departure) as {stage, depart, arrive}}
             <li><span style:color={colors[stage.mode]}>{labels[stage.mode]}</span> · {name(stage.from)} → {name(stage.to)}
-              <br />{format.format(stage.km)} km · {format.format(stage.hours)} h
+              <br />{stamp(depart, atlas.fr)} → {stamp(arrive, atlas.fr)}<br />{format.format(stage.km)} km · {format.format(stage.hours)} h
+              <button on:click={() => { viewer.transport({active: [stage], background: result?.stages ?? []}, true); closePanel() }}>
+                {tr('View this leg', 'Voir ce tronçon')}
+              </button>
               {#if stage.delay} · {tr('includes','dont')} {stage.delay * 60} min {tr('waiting','d’attente')}{/if}
             </li>
           {/each}</ol>
@@ -96,6 +154,7 @@
 
 <style>
   details { margin: .65rem 0; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+  a { display:block; color:inherit; text-decoration:underline; padding-block:.4rem; }
   summary, select, button { cursor: pointer; }
   label, select { display: block; margin: .4rem 0; }
   select { width: 100%; color: inherit; background: #102837; padding: .45rem; border-radius: .4rem; }

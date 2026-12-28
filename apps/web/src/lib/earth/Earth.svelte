@@ -32,10 +32,10 @@
   export let cap: number | null = null
   $: destination = chosen?.id
   $: if (destination) room = ''
-  let arenaView = ''
+  let sceneView = ''
   $: currentSite = city?.pin.id
-  $: if (currentSite) arenaView = ''
-  $: selectedRoom = arenaView || (city?.pin.id === destination ? room : '')
+  $: if (currentSite) sceneView = ''
+  $: selectedRoom = sceneView || (city?.pin.id === destination ? room : '')
   import { prepareSite } from './ground/shared'
   $: if (chosen && typeof window !== 'undefined')
     prepareSite(Number(seedId(chosen.id).slice(3)))?.catch(() => {})
@@ -289,9 +289,15 @@
             bind:this={walker}
             freeShip={cap === null}
             room={selectedRoom}
+            switchMarket={entryFor(city.pin.id)?.kind === 'city'
+              ? (enabled: boolean) => {
+                  sceneView = enabled ? 'market' : ''
+                  zoomTo(100)
+                }
+              : undefined}
             switchArena={atlas.pins.some((p) => p.id === 'he-045')
               ? (view: string) => {
-                  arenaView = view
+                  sceneView = view
                   zoomTo(100)
                 }
               : undefined}

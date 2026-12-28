@@ -28,5 +28,11 @@ export function transport(atlas: Atlas): Graph {
   b.connect('road', 60, 44, [[78, 42]])
   b.line('road', 114, 103, 106, 107)
   b.connect('road', 173, 178, [[220, 132]])
+  // Stations are catalogue records. All rail services are hypothetical.
+  b.line('rail', 150, 151, 58)
+  b.line('rail', 23, 32)
+  b.line('rail', 133, 135, 138)
+  b.line('rail', 103, 106)
+  b.line('rail', 143, 97)
   return { nodes: b.nodes, edges: b.edges }
 }

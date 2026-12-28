@@ -1,6 +1,7 @@
+import { account } from './clues/reviewed.server'
 import { stories } from '../history/stories'
 import type { Guide } from '../journey/guide.server'
-import { earlier, guide, tower, event, point as p, trip } from './define.server'
+import { tower, event, point as p, trip } from './define.server'
 import type { Entry } from './types'
 const boarding = event(p(115, 359), 'ch-359-ship-departs')
 const extra: Record<string, Entry[]> = {
@@ -24,10 +25,19 @@ function stages(name: string, stops: { id: string; ch: number }[]): Entry[] {
     return [
       current,
       tower(
-        guide(
-          earlier(entry, { age: [6, 8] }),
-          'Killua recalls entering at six and reaching floor 200 at eight.',
-          'Kirua raconte être arrivé à six ans et avoir atteint le 200e étage à huit ans.',
+        account(
+          {
+            id: 'killua-training',
+            chapter: 44,
+            speaker: 'Killua',
+            text: 'I was at Heavens Arena from ages 6 to 8.',
+          },
+          'killua',
+          44,
+          [
+            'Killua recalls entering at six and reaching floor 200 at eight.',
+            'Kirua raconte être arrivé à six ans et avoir atteint le 200e étage à huit ans.',
+          ],
         ),
         'childhood',
       ),

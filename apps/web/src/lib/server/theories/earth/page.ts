@@ -1,3 +1,7 @@
+import {
+  humanKm,
+  scenarios,
+} from '../../../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { error, type RequestHandler } from '@sveltejs/kit'
 import { earthTheoryChapter, earthTheoryPath } from '../../../earthTheory'
 import { absoluteUrl, SITE_NAME } from '../../../seo/config'
@@ -63,7 +67,7 @@ export function studyPage(code: string, suffix: string, chapter: number) {
   const f = fieldwork[code as keyof typeof fieldwork]
   const number = (value: number, precision = 0) =>
     new Intl.NumberFormat(tag, { maximumFractionDigits: precision }).format(value)
-  const models = [1200000, 2000000, 3000000]
+  const models = scenarios
   const distance = (height: number, circumference: number) =>
     number(Math.sqrt((circumference / Math.PI) * height + height ** 2)) + ' km'
   const note = (chapters: string, content: string) =>
@@ -84,7 +88,7 @@ export function studyPage(code: string, suffix: string, chapter: number) {
     )
     .join('')
   const format = new Intl.NumberFormat(tag, { maximumFractionDigits: 0 })
-  const base = 29241
+  const base = humanKm.width
   const calculator = [
     [c.world, 1],
     [c.limit + ' · ' + c.radius, 77.69 / 43],
@@ -215,7 +219,7 @@ ${table([
   [c.circumference, 'Δφ = 360° × 19 851 / C', f.sunrise],
   ...models.map((km, i) => [
     number(km) + ' km',
-    number((360 * 19851) / km, 3) + '°',
+    number((360 * humanKm.height) / km, 3) + '°',
     ['13 min 09 s', '7 min 53 s', '5 min 15 s'][i],
   ]),
 ])}
@@ -230,7 +234,7 @@ ${table([
   [
     f.share,
     '29 241 × 19 851 km²',
-    '≈ ' + number((100 * 29241 * 19851 * Math.PI) / 2000000 ** 2, 3) + '%',
+    '≈ ' + number((100 * humanKm.width * humanKm.height * Math.PI) / models[1] ** 2, 3) + '%',
   ],
 ])}
 <p>${esc(c.conclusion)}</p>

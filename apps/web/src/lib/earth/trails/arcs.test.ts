@@ -24,7 +24,7 @@ function edition(cap: number | null, fr = true) {
 }
 it.each([true, false])('renders guided arcs with localized instructions fr=%s', (fr) => {
   const { atlas, journey, paths } = edition(null, fr)
-  expect(paths.filter((p) => !p.work)).toHaveLength(37)
+  expect(paths.filter((p) => !p.work)).toHaveLength(38)
   const arcs = paths.filter((t) => t.category === 'arc')
   expect(arcs.filter((p) => !p.work)).toHaveLength(9)
   for (const route of arcs) {

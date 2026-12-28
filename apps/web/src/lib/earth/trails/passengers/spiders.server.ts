@@ -53,6 +53,26 @@ export const lookout = fourthDay(
   'Irumi et Karuto occupent le poste d’observation du pont 3.',
 )
 export const spiders = [
+  trip(
+    'machi',
+    ['Machi', 'Machi'],
+    [
+      scene(
+        44,
+        55,
+        'Machi treats Hisoka after the Kastro fight.',
+        'Machi soigne Hisoka après le combat contre Kastro.',
+      ),
+      york,
+      archive(
+        44,
+        'ch-357-hisoka-resurrects-and-changes-the-hunt',
+        'Machi witnesses Hisoka’s revival.',
+        'Machi assiste au retour à la vie d’Hisoka.',
+      ),
+      fourthDay('In the fifth-class cabins.', 'Dans les cabines de cinquième classe.'),
+    ],
+  ),
   trip('shizuku', ['Shizuku', 'Shizuku'], [york, ...nest, pair, passage]),
   trip('bonolenov', ['Bonolenov', 'Bonolenov'], [york, ...nest, pair, passage]),
   trip('kalluto', ['Kalluto', 'Karuto'], [...nest, lookout]),

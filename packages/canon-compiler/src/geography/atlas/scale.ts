@@ -1,4 +1,4 @@
-import { greed } from './islands.js'
+import { greedMarker } from './islands.js'
 import { pixels, sizes, type Area } from './projection.js'
 export function imageArea(area: Area) {
   const ring = area.points.map((p) => pixels(p, area.view))
@@ -12,7 +12,7 @@ export function imageArea(area: Area) {
 export function sensitivity(areaKm2: number, iconEnlargement: number) {
   if (![areaKm2, iconEnlargement].every((x) => Number.isFinite(x) && x > 0))
     throw Error('Invalid scale input')
-  const kmPerUnit = Math.sqrt(areaKm2 / imageArea(greed)) * iconEnlargement
+  const kmPerUnit = Math.sqrt(areaKm2 / imageArea(greedMarker)) * iconEnlargement
   const [width, height] = sizes.human.map((n) => Math.round(n * kmPerUnit))
   if (!width || !height || ![width, height].every(Number.isSafeInteger))
     throw Error('Unusable scale')

@@ -6,9 +6,14 @@ export const begerosse = polygon(
     '138,123 146,129 154,127 159,131 171,128 177,130 183,136 182,146 176,151 165,152 162,155 151,152 144,155 138,149',
   ),
 )
+// Keep the raw marker independent of the model used by the viewer.
+export const greedMarker = polygon(
+  { id: 'greed-marker', source: 'world' },
+  vertices('104,137 107,136 108,139 105,141 103,140'),
+)
 export const greed = polygon(
   { id: 'greed', place: 'he-066', source: 'world' },
-  vertices('104,137 107,136 108,139 105,141 103,140').map((p) => plot(greedPixel(pixels(p)))),
+  greedMarker.points.slice(0, -1).map((p) => plot(greedPixel(pixels(p)))),
 )
 // Unlabelled island silhouettes carry no invented country identity.
 // Balsa / Barusa is a regional grouping, not a second country polygon.

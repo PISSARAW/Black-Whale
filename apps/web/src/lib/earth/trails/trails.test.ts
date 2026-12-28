@@ -12,7 +12,7 @@ function view(cap: number | null, fr = true) {
 }
 it('has individual and seven collective manga journeys', () => {
   const { paths } = view(null)
-  expect(paths.filter((p) => !p.work && p.category === 'person')).toHaveLength(29)
+  expect(paths.filter((p) => !p.work && p.category === 'person')).toHaveLength(32)
   expect(paths.filter((p) => p.category === 'group')).toHaveLength(7)
   expect(new Set(paths.map((p) => p.key)).size).toBe(paths.length)
 })

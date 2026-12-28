@@ -23,3 +23,13 @@ export function offshoreRing(): Point[] {
     ])
   })
 }
+
+// The onward party rounds the south. The relay coordinates are illustrative.
+export const relay = offset(39200, 900)
+export const onward = [
+  explorers,
+  offset(26400, -1000),
+  offset(31000, -3000),
+  offset(36000, -2400),
+  relay,
+]

@@ -1,3 +1,4 @@
+import { relay } from '../../../../../packages/canon-compiler/src/geography/atlas/voyage'
 import { greedPixel } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { names } from './bridge/index.server'
 import type { Bundle } from './journey/bundle.server'
@@ -122,7 +123,7 @@ const local: Record<number, XY> = {
   129: [20, 139],
 }
 const outer: Record<string, XY> = {
-  119: [0.656, 0.461],
+  119: relay,
   121: [0.527, 0.23],
   122: [0.828, 0.16],
   123: [0.51, 0.18],

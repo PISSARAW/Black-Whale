@@ -28,8 +28,8 @@ export function destination(a: Atlas): Sector[] {
             ? 'Nouveau Continent · carte des explorateurs'
             : 'New Continent · explorers’ chart',
           note: a.fr
-            ? 'Destination civile distincte du Continent caché. Le point de débarquement sur la côte ouest est un choix de simulation.'
-            : 'The civilian destination is separate from the Dark Continent. The west-coast landing is a simulation choice.',
+            ? 'Destination civile distincte du Continent caché. Le point de débarquement sur la côte ouest est un choix de simulation. Le tracé violet contourne ensuite l’île par le sud vers le relais hypothétique de Nov.'
+            : 'The civilian destination is separate from the Dark Continent. The west-coast landing is a simulation choice. The purple line continues south around the island towards Knov’s hypothetical relay.',
         },
       ]
     : []

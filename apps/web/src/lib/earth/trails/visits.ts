@@ -15,3 +15,18 @@ export function visits(path: Trail, current: Step) {
   }
   return [...stays.values()]
 }
+
+export function periodLabel(step: Step, fr: boolean) {
+  const age = step.period?.age
+  if (age) {
+    const duration = age[1] - age[0]
+    return fr
+      ? `De ${age[0]} à ${age[1]} ans · environ ${duration} ans`
+      : `Ages ${age[0]}–${age[1]} · about ${duration} years`
+  }
+  const years = step.period?.yearsEarlier
+  if (years) return fr ? `${years} ans auparavant` : `${years} years earlier`
+  if (step.period?.beforeJourney)
+    return fr ? 'Avant le parcours principal' : 'Before the main journey'
+  return ''
+}

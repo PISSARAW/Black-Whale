@@ -1,3 +1,4 @@
+import { greedPixel } from '../../../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import type { Atlas } from '../../types'
 import { roads } from '../../island'
 import { builder, type Graph } from './graph'
@@ -38,5 +39,31 @@ export function transport(atlas: Atlas): Graph {
   b.dock(-2, 15, [38, 154])
   b.dock(-3, 89, [36, 164])
   b.dock(-4, 47, [16, 142])
+  b.dock(-5, 78, greedPixel([103, 140]))
+  b.connect('ferry', -1, -4, [
+    [4, 98],
+    [2, 118],
+    [12, 142],
+  ])
+  b.connect('ferry', -4, -2, [
+    [17, 149],
+    [17, 160],
+    [34, 160],
+  ])
+  b.connect('ferry', -2, -3, [[35, 158]])
+  // Counterfactual only. No ordinary public service to the game is implied.
+  b.connect(
+    'ferry',
+    -3,
+    -5,
+    [
+      [35, 175],
+      [67, 175],
+      [89, 170],
+      [94, 158],
+      [101, 147],
+    ],
+    true,
+  )
   return { nodes: b.nodes, edges: b.edges }
 }

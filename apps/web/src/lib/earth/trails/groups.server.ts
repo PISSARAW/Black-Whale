@@ -1,0 +1,54 @@
+import { point as p, group, event } from './define.server'
+const ocean = p(109, 344, 'context'),
+  ship = event(p(115, 359), 'ch-359-ship-departs')
+export const groups = [
+  group(
+    'troupe',
+    ['Phantom Troupe', 'Brigade Fantôme'],
+    [
+      p(47, 119),
+      p(59, 119),
+      p(60, 224),
+      p(162, 224),
+      event(p(115, 377), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
+      p(62, 397, 'memory'),
+      p(61, 397, 'memory'),
+    ],
+  ),
+  group(
+    'zoldyck',
+    ['Zoldyck family', 'Famille Zoldik'],
+    [p(36, 43), p(41, 43), p(47, 119), p(43, 324), p(105, 339)],
+  ),
+  group(
+    'zodiacs',
+    ['Zodiacs', 'Zodiaques'],
+    [p(104, 339), p(111, 341, 'context'), ocean, ship, p(120, 359, 'planned')],
+  ),
+  group(
+    'ants',
+    ['Chimera Ants', 'Fourmis-Chimères'],
+    [p(130, 186), p(84, 190), p(91, 318), p(98, 318), p(101, 318)],
+  ),
+  group(
+    'kakin-army',
+    ['Kakin army', 'Armée de Kakin'],
+    [p(8, 346, 'context'), p(114, 359), ship, p(116, 366, 'context')],
+  ),
+  group(
+    'v5',
+    ['V5', 'V5'],
+    [
+      p(111, 342, 'context'),
+      p(112, 342, 'context'),
+      p(126, 344, 'memory'),
+      p(127, 344, 'memory'),
+      p(8, 346, 'context'),
+    ],
+  ),
+  group(
+    'beyond-team',
+    ['Beyond’s team', 'Équipe de Beyond'],
+    [p(8, 347, 'context'), p(109, 347, 'context'), p(121, 347, 'planned'), p(110, 347, 'planned')],
+  ),
+]

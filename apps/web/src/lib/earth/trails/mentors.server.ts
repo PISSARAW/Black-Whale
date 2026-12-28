@@ -4,7 +4,20 @@ export const mentors = [
   trip(
     'biscuit',
     ['Biscuit', 'Biscuit'],
-    [p(71, 185), p(70, 185), p(76, 185), p(133, 218, 'context'), p(115, 366)],
+    [
+      p(71, 185),
+      p(70, 185),
+      p(76, 185),
+      {
+        ...p(133, 218, 'context'),
+        sourceChapter: 201,
+        note: [
+          'The training period is associated with Doli. Exact lodging unknown.',
+          'La période d’entraînement est associée à Doli. Hébergement exact inconnu.',
+        ],
+      },
+      p(115, 366),
+    ],
   ),
   trip(
     'kite',

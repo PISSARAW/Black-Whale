@@ -1,4 +1,4 @@
-import { windowKm } from './planet.js'
+import { windowKm, normalized, planet } from './planet.js'
 import type { Point } from '../coordinates.js'
 // East and north offsets in the study frame (not distances from Kakin).
 export function offset(east: number, north: number): Point {
@@ -10,3 +10,16 @@ export function islandPoint([x, y]: Point): Point {
   return offset(26800 + (1000 * x - 665) * 90, 2700 + (316 - 600 * y) * 90)
 }
 export const passengers = offset(32100, 5100)
+
+export const offshoreKm = 52831
+// Small circle around the model origin, separate from the day-21 stop.
+export function offshoreRing(): Point[] {
+  const d = offshoreKm / planet.radiusKm
+  return Array.from({ length: 129 }, (_, i) => {
+    const bearing = (i * 2 * Math.PI) / 128
+    return normalized([
+      Math.atan2(Math.sin(bearing) * Math.sin(d), Math.cos(d)),
+      Math.asin(Math.sin(d) * Math.cos(bearing)),
+    ])
+  })
+}

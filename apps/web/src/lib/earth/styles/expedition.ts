@@ -1,3 +1,4 @@
+import { offshoreRing } from '../../../../../../packages/canon-compiler/src/geography/atlas/voyage'
 import { corridors } from '../journey/corridors'
 import type { Atlas, XY } from '../types'
 import type { Project } from '../sphere'
@@ -13,7 +14,7 @@ export function course(atlas: Atlas) {
       points.push([a[0] + ((b[0] - a[0]) * j) / 20, a[1] + ((b[1] - a[1]) * j) / 20])
   }
   points.push(route.at(-1)!)
-  return { points, ship: ship.at }
+  return { points, ship: ship.at, boundary: offshoreRing() }
 }
 export function chart(
   c: CanvasRenderingContext2D,
@@ -22,6 +23,20 @@ export function chart(
 ) {
   if (!route) return
   c.save()
+  c.beginPath()
+  c.setLineDash([2, 5])
+  c.lineWidth = 1.5
+  c.strokeStyle = '#8fd7ef'
+  let drawing = false
+  for (const at of route.boundary) {
+    const p = project(at)
+    if (p.z > 0) {
+      if (drawing) c.lineTo(p.x, p.y)
+      else c.moveTo(p.x, p.y)
+    }
+    drawing = p.z > 0
+  }
+  c.stroke()
   c.beginPath()
   let active = false
   for (const at of route.points) {

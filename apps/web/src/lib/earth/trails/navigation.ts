@@ -1,7 +1,7 @@
 import type { Trail, Step } from './types'
 export function shared(paths: Trail[], current: Trail, at: Step) {
   return paths.flatMap((route, actor) => {
-    if (route === current) return []
+    if (route === current || route.work !== current.work) return []
     const step = route.stops.findIndex((s) => s.id === at.id)
     return step < 0 ? [] : [{ actor, step, name: route.name, key: route.key }]
   })

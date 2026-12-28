@@ -6,7 +6,7 @@ export function sky(region: Region) {
   const buffer = document.createElement('canvas')
   const c = buffer.getContext('2d')
   return (ctx: CanvasRenderingContext2D, view: { pose: Pose; size: Size }, time: number) => {
-    if (!c || !(region.auto || region.night || region.rain)) return
+    if (!c || !(region.auto || region.night || region.rain || region.voyage != null)) return
     const { size, pose } = view
     const scale = 64 / Math.max(1, size.width, size.height)
     const width = Math.max(1, Math.round(size.width * scale)),

@@ -1,3 +1,4 @@
+import type { Frame } from './sync/frame'
 import { live } from './life/live'
 import { tint } from './styles/surface'
 import { political } from './styles/political'
@@ -111,6 +112,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   let points: XY[] = []
   let raf = 0
   let layer: Overlay | undefined
+  let synced: Frame | undefined
   const world = nature(
     atlas,
     () => {
@@ -173,7 +175,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     roads(ctx, project, pose.zoom)
     if (style !== 'manga' && style !== 'political') simulation.paint(ctx, project, { pose, size })
     if ((!world.image && style !== 'manga') || style === 'expedition') grid(ctx, project)
-    if (style === 'expedition' && !layer?.route) chart(ctx, project, crossing)
+    if (style === 'expedition' && !layer?.route && !synced) chart(ctx, project, crossing)
     if (!pose.flat && style !== 'manga') shade(ctx, size, r)
     ctx.restore()
     ctx.font = '500 13px system-ui'
@@ -188,7 +190,8 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     drawLabels(ctx, labels, chosen?.id)
     ctx.globalAlpha = 1
     ruler(ctx, points, project)
-    if (layer) overlay(ctx, layer, { project, pose, atlas })
+    const active = synced ? synced.overlay : layer
+    if (active) overlay(ctx, active, { project, pose, atlas })
   }
   function update(p: Pose) {
     pose = p
@@ -272,6 +275,10 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       points = []
       events.distance(null)
       paint()
+    },
+    synchronize(value?: Frame) {
+      synced = value
+      simulation.seek(value?.hours)
     },
     show(value?: Overlay) {
       layer = value

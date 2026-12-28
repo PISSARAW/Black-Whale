@@ -11,6 +11,7 @@ export function create(region: Region) {
     },
     seek(hours?: number) {
       fixed = hours !== undefined && Number.isFinite(hours) && hours >= 0 ? hours * 7.5 : undefined
+      region.voyage = fixed
     },
     tick(now: number, paused: boolean) {
       if (!paused && last !== undefined && fixed === undefined)
@@ -28,6 +29,7 @@ export function clock(region: Region) {
   return value
 }
 export function release(region: Region) {
+  delete region.voyage
   clocks.delete(region)
 }
 export function seconds(region: Region, dt: number) {

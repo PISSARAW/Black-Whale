@@ -34,6 +34,10 @@ export function live(atlas: Atlas, refresh: () => void) {
   }
   frame = requestAnimationFrame(run)
   return {
+    seek(hours?: number) {
+      timer.seek(hours)
+      refresh()
+    },
     paint(c: CanvasRenderingContext2D, project: Project, view: { pose: Pose; size: Size }) {
       air(c, view, timer.time)
       if (activity) cities(c, project, { zoom: view.pose.zoom, time: timer.time })

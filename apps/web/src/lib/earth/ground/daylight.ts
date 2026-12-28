@@ -33,10 +33,14 @@ export function localWeather(
   if (!anchor) return conditions(time.seconds, city.s.seed, controls)
   const { region, at } = anchor
   Object.assign(region, controls)
-  return climate(seconds(region, time.dt), at, controls)
+  return climate(seconds(region, time.dt), at, region)
 }
 export function climate(elapsed: number, at: XY, controls: Parameters<typeof conditions>[2]) {
   const weather = conditions(elapsed, 0, controls)
+  if ('voyage' in controls && controls.voyage != null) {
+    weather.darkness = conditions(elapsed, 0, { ...controls, auto: true }).darkness
+    weather.night = weather.darkness > 0.5
+  }
   if (controls.auto) {
     const front = Math.sin(elapsed * 0.086 + at[0] * 22 + at[1] * 14)
     weather.mist = smooth(0.14, 0.92, front)

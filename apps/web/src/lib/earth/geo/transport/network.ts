@@ -26,5 +26,7 @@ export function transport(atlas: Atlas): Graph {
   b.line('road', 23, 31)
   b.line('road', 36, 60)
   b.connect('road', 60, 44, [[78, 42]])
+  b.line('road', 114, 103, 106, 107)
+  b.connect('road', 173, 178, [[220, 132]])
   return { nodes: b.nodes, edges: b.edges }
 }

@@ -132,3 +132,18 @@ function timing(text: string): Partial<Candidate> {
   if (/\b(twice|deux fois|2 fois)\b/.test(text)) period.count = 2
   return period
 }
+
+export function review(lines: Line[], cap: number) {
+  const candidates: Candidate[] = []
+  const pending: string[] = []
+  const ids = new Map<string, number>()
+  if (!Number.isSafeInteger(cap) || cap < 1) return { candidates, pending }
+  const visible = lines.filter((line) => validLine(line) && line.chapter <= cap)
+  for (const line of visible) ids.set(line.id, 1 + (ids.get(line.id) ?? 0))
+  for (const line of visible) {
+    const candidate = extract(line)
+    if (ids.get(line.id) !== 1 || !candidate) pending.push(line.id)
+    else candidates.push(candidate)
+  }
+  return { candidates, pending }
+}

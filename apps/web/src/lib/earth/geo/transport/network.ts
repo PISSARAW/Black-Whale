@@ -8,5 +8,14 @@ export function transport(atlas: Atlas): Graph {
   b.line('road', 89, 133, 137, 136, 135, 138, 139, 133)
   b.line('road', 133, 136)
   b.line('road', 135, 139)
+  b.line('road', 143, 145, 144, 97, 143)
+  b.line('road', 143, 144)
+  b.connect('road', 138, 143, [
+    [56, 160],
+    [61, 158],
+    [65, 160],
+    [68, 161],
+    [71, 161],
+  ])
   return { nodes: b.nodes, edges: b.edges }
 }

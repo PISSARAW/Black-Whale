@@ -15,7 +15,7 @@
     air: tr('Flight', 'Vol'),
     foot: tr('Walking', 'Marche'),
     boat: tr('Boat', 'Bateau'),
-    road: tr('Greed Island roads', 'Routes de Greed Island'),
+    road: tr('Road network', 'Réseau routier'),
   }
   const errors: Record<string, string> = {
     water: tr('Water crossing', 'Eau à franchir'),

@@ -20,7 +20,7 @@ export function plan(atlas: Atlas, points: XY[], rules: Rules) {
   if (points.length < 2 || points.length > 12) return
   const classify = inspect(atlas),
     layers = region(atlas).layers,
-    graph = network(atlas)
+    graph = rules.mode === 'road' ? network(atlas) : undefined
   function evaluate(path: XY[]) {
     return estimate({ ...profile(path, layers, atlas.outer), ...classify(path) }, rules)
   }
@@ -28,7 +28,7 @@ export function plan(atlas: Atlas, points: XY[], rules: Rules) {
   let detours = 0
   for (const [i, b] of points.slice(1).entries()) {
     const a = points[i]!
-    if (rules.mode === 'road') {
+    if (graph) {
       const road = drive(graph, a, b)
       if (!road) return
       route.push(...road.slice(1))

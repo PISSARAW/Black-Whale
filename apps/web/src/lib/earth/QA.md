@@ -29,3 +29,27 @@ Contrôle local WebKitGTK à 447 px sur la route isolée en anglais. La sélecti
 - Marcher avec les flèches à travers les portes turquoise. Suivre les passages dorés ou appuyer sur E pour franchir la liaison indiquée. À pied, monter au pont 1-C puis descendre au 5 et remonter au 1-C avec les boutons de pont ou Page précédente et Page suivante. Chaque trajet doit montrer les marches en 3D. Appuyer sur E pour suspendre ou reprendre la marche automatique. Avancer puis reculer avec les flèches et vérifier le retour au même palier. Remonter au globe. Vérifier la réapparition de la coque et la continuité du canevas.
 - Vérifier les accès directs au quai de Kakin, aux quartiers des princes et au théâtre avec les repères he-114, he-116 et he-117. Vérifier également l’arène de Clash (he-045), le bureau du doyen (he-131) et les arrivées de Meteor City (he-060).
 - Avec une limite de lecture, la liste complète des pièces reste masquée. Les espaces de Meteor City sont proposés à partir du chapitre 397.
+
+## Recette de publication P290 à P309
+
+Depuis la racine du dépôt, après installation des dépendances du projet, lancer les vérifications suivantes.
+
+```sh
+pnpm --filter @black-whale/web exec vitest run src/lib/earth/validation
+pnpm --filter @black-whale/web exec vitest run src/lib/earth
+pnpm exec playwright test tests/hunter-earth.spec.ts tests/hunter-earth-release.spec.ts --project=chromium --project=mobile --workers=1
+```
+
+Le dernier contrôle nécessite les navigateurs Playwright Chromium et WebKit et les services de test configurés à la racine. Conserver la trace Playwright en cas d’échec. La simple découverte des scénarios avec `--list` ne valide aucune interaction.
+
+| Contrôle                     | Résultat attendu                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Édition intégrale            | 185 lieux enregistrés et 11 secteurs simulés. Les 35 lieux non situés ont des coordonnées vides dans le registre exporté.              |
+| Chapitres 343 et 344         | Passage du monde humain au cadre étendu. Les coordonnées humaines restent réversibles.                                                 |
+| Chapitres 358 et 359         | Apparition du Black Whale et de la traversée estimée. Comparer le repère du navire au tracé exporté.                                   |
+| Lien de lieu au chapitre 190 | La limite figure dans le lien. Avec une limite personnelle à 39, York Shin reste masquée.                                              |
+| Contributions                | Vérifier le retour dans la même édition après rechargement et l’absence de la note privée dans le fichier de propositions.             |
+| Défis                        | Terminer cinq questions, revoir les erreurs et vérifier la progression locale lors du retour dans Hunter ID.                           |
+| Impression et export         | Vérifier visuellement les étiquettes, les sources et la numérotation commune des cartes. Ouvrir les PNG de 1920 × 1080 et 3840 × 2160. |
+
+Pour la recette sur appareil physique, relever le SHA, le navigateur, la taille d’écran, la langue et la limite de lecture. En portrait puis en paysage, essayer la recherche au clavier, le zoom tactile, les annonces du lecteur d’écran et le partage natif. Consigner séparément les résultats observés, les échecs et les cas non exécutés. La cohérence du registre ne certifie pas l’exactitude des coordonnées dans le manga.

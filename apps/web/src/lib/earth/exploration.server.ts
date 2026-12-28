@@ -7,6 +7,7 @@ import { west } from '../../../../../packages/canon-compiler/src/geography/atlas
 import { toLake } from '../../../../../packages/canon-compiler/src/geography/atlas/world'
 import { port } from './journey/port'
 import { corridors } from './journey/corridors'
+import { limit } from './journey/waters'
 import { sail } from './journey/sail'
 
 // Speculative arrival points, in pixels of the human-world drawing. Preserve
@@ -121,7 +122,6 @@ const local: Record<number, XY> = {
   129: [20, 139],
 }
 const outer: Record<string, XY> = {
-  118: [0.615, 0.504],
   119: [0.656, 0.461],
   121: [0.527, 0.23],
   122: [0.828, 0.16],
@@ -130,7 +130,7 @@ const outer: Record<string, XY> = {
   125: [0.815, 0.83],
   126: [0.365, 0.143],
   127: [0.117, 0.666],
-  sea: [0.586, 0.424],
+
   ai: [0.36, 0.15],
   zobae: [0.11, 0.66],
   wild: [0.69, 0.105],
@@ -143,6 +143,7 @@ function positions(atlas: Atlas, b: Bundle) {
   // them from each other and from the quay, even at departure.
   const route = corridors(atlas)[0]
   if (route) {
+    fixed.set('he-118', sail(route, limit).at)
     const hours = Math.max(1, b.log.at(-1)?.from ?? 0)
     for (const [offset, id] of ['he-115', 'he-116', 'he-117'].entries())
       fixed.set(id, sail(route, hours + offset).at)

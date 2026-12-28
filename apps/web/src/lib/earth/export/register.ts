@@ -9,6 +9,7 @@ export function register(a: Atlas, s: Selection) {
     visibilityChapter: p.chapter,
     edition: a.limit ?? 'all',
     frame: a.outer ? 'world' : 'human',
+    origin: p.survey?.origin ?? 'simulation',
     precision: p.survey?.precision ?? 'estimated',
     x: position(p)?.[0] ?? null,
     y: position(p)?.[1] ?? null,

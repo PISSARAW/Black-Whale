@@ -1,4 +1,5 @@
 export const terms: Record<string, [string, string]> = {
+  simulation: ['Simulation', 'Simulation'],
   unknown: ['Unlocated', 'Non situé'],
   relative: ['Relative position', 'Position relative'],
   area: ['Area', 'Zone'],

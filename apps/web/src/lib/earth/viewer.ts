@@ -1,3 +1,4 @@
+import { compare, type Comparison } from './community/compare'
 import { slate } from './cinema/slate'
 import type { Shot } from './cinema/shot'
 import { diagram, type Diagram } from './geo/draw'
@@ -112,6 +113,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   const approachCity = approach(atlas)
   let local = false
   let measuring = false
+  let comparison: Comparison | undefined
   let sketch: Diagram | undefined
   let shot: Shot | undefined
   let restore: Pose | undefined
@@ -197,6 +199,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     if (!shot || shot.labels) drawLabels(ctx, labels, shot ? undefined : chosen?.id)
     ctx.globalAlpha = 1
     if (!shot) ruler(ctx, points, project)
+    if (!shot && comparison) compare(ctx, project, comparison)
     if (!shot && sketch) diagram(ctx, project, sketch)
     const active = shot
       ? shot.journeys
@@ -301,6 +304,11 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
         update(restore)
         restore = undefined
       }
+    },
+    compare(value?: Comparison) {
+      comparison = value
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(paint)
     },
     sketch(value?: Diagram) {
       sketch = value

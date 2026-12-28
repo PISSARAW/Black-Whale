@@ -57,3 +57,33 @@ features.push(
     'M5 34V15H20V6H38V20H56V34Z',
   ),
 )
+features.push(
+  feature(
+    5,
+    'Arbre-Monde',
+    'World Tree',
+    [0.51, 0.055],
+    'M22 39L28 17Q-4 19 9 9L34 1L58 7Q66 20 37 17L45 39Z',
+  ),
+  feature(
+    9,
+    'Champignons',
+    'Mushrooms',
+    [0.162, 0.24],
+    'M5 21Q19 -12 32 21H22V37H15V21ZM33 17Q46 -9 61 17H51V30H43V17Z',
+  ),
+  feature(
+    10,
+    'Œufs possibles',
+    'Possible eggs',
+    [0.495, 0.154],
+    'M9 29Q15 -11 29 23Q30 39 9 29ZM34 29Q39 0 54 24Q52 39 34 29Z',
+  ),
+  feature(
+    13,
+    'Palmeraie',
+    'Palm grove',
+    [0.294, 0.211],
+    'M28 37L32 16L4 23L23 10L11 3L32 8L48 1L42 11L61 20L37 16L36 37Z',
+  ),
+)

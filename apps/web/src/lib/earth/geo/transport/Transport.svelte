@@ -4,6 +4,7 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
+  import { schedule, stamp } from './schedule'
   import { coverage } from './coverage'
   import { colors } from './map'
   import { allowed, rates, modes, type Options } from './cost'
@@ -20,6 +21,7 @@
   const name = (id: number) => graph.nodes.get(id)!.label
   const labels = {road:tr('Road','Route'),rail:tr('Rail','Train'),ferry:tr('Ferry','Ferry'),air:tr('Airship','Dirigeable')}
   let open = false
+  let departure = 8
   let start = graph.nodes.has(47) ? 47 : stops[0]?.id
   const firstLine = graph.edges.find(e => e.from === start || e.to === start)
   let end = graph.nodes.has(133) && start !== 133 ? 133 :
@@ -87,14 +89,19 @@
         <p>{stats.links} {tr('links','liaisons')} · {stats.served}/{stats.total} {tr('cities linked to another city','villes reliées à une autre ville')}
           · {stats.pairs}/{stats.possible} {tr('city pairs','couples de villes')}</p>
       {/if}
+      <label>{tr('Departure hour · single clock','Heure de départ · horloge commune')}
+        <select bind:value={departure}>{#each Array.from({length: 24}, (_, i) => i) as hour}
+          <option value={hour}>{stamp(hour, atlas.fr)}</option>
+        {/each}</select>
+      </label>
       <div aria-live="polite">
         {#if result}
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
           <p>{tr('Mode changes', 'Changements de mode')} · {result.changes}</p>
           {#if result.stages.some(s => s.restricted)}<p>{tr('Includes the fictional island ferry.', 'Inclut le ferry fictif de l’île.')}</p>{/if}
-          <ol>{#each result.stages as stage}
+          <ol>{#each schedule(result, departure) as {stage, depart, arrive}}
             <li><span style:color={colors[stage.mode]}>{labels[stage.mode]}</span> · {name(stage.from)} → {name(stage.to)}
-              <br />{format.format(stage.km)} km · {format.format(stage.hours)} h
+              <br />{stamp(depart, atlas.fr)} → {stamp(arrive, atlas.fr)}<br />{format.format(stage.km)} km · {format.format(stage.hours)} h
               {#if stage.delay} · {tr('includes','dont')} {stage.delay * 60} min {tr('waiting','d’attente')}{/if}
             </li>
           {/each}</ol>

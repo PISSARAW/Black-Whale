@@ -54,6 +54,9 @@
     if (!project(paths[i]!, mode).stops.length) mode = 'story'
     jump(i)
   }
+  function resumeObservation() {
+    if (observed) jump(actor, route.stops.indexOf(observed))
+  }
   function openStay(index: number) {
     const first = stays[index]?.[0]
     if (!first) return
@@ -146,6 +149,11 @@
         · {tr('Last observed', 'Dernière présence observée')} — {observed.label}{/if}
     </p>
   {/if}
+  {#if observed && stop.kind === 'memory'}
+    <button on:click={resumeObservation}>
+      {tr('Return to the last observed position', 'Revenir à la dernière position observée')}
+    </button>
+  {/if}
   {#if stays.length > 1}
     <details>
       <summary>
@@ -164,7 +172,7 @@
     value={step}
     on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
-    {#each route.stops as node, i (token(route, i))}<option value={i}>
+    {#each route.stops as node, i (token(source, source.stops.indexOf(node)))}<option value={i}>
         {i + 1} · {node.label} · {kinds[node.kind]} · Ch. {node.ch}
       </option>{/each}
   </select>

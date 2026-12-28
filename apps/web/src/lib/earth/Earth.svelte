@@ -141,6 +141,21 @@
   let viewer: Viewer | undefined
   let chosen: Pin | null = null
   let record: Entry | undefined
+  let fauna = false
+  let faunaModule: Promise<typeof import('./megafauna/Layer.svelte')> | undefined
+  $: faunaLimit = Math.min(cap ?? Infinity, edition ?? Infinity, atlas.limit ?? Infinity)
+  $: canExplore = atlas.outer && faunaLimit >= 338 && !!viewer
+  function exploreFauna() {
+    faunaModule ??= import('./megafauna/Layer.svelte')
+    viewer?.show()
+    viewer?.choose(null)
+    chosen = null
+    record = undefined
+    menu = searching = false
+    fauna = true
+    const stop = faunaLimit >= 359 && journey.sectors.find((s) => s.id === 'sea')
+    viewer?.flyTo((stop && stop.at) || [0.5, 0.42], stop ? 3 : 1.4)
+  }
   let opened: Entry | undefined
   import { searchIndex } from './access/search'
   const { entryFor, find } = searchIndex(atlas)
@@ -240,6 +255,7 @@
   on:keydown={(e) => {
     if (e.key === 'Escape') {
       if (showViews) showViews = false
+      else if (fauna && !menu && !searching && !opened && !chosen && !measuring) fauna = false
       else dismiss()
     }
   }}
@@ -318,11 +334,11 @@
       {/key}
     {/if}
     {#if viewer}
-      <span class="meter"
-        >{local ? '3D' : pose.flat ? tr('Map', 'Carte') : tr('Globe', 'Globe')} ×{pose.zoom.toFixed(
+      <span class="meter">
+        {local ? '3D' : pose.flat ? tr('Map', 'Carte') : tr('Globe', 'Globe')} ×{pose.zoom.toFixed(
           1,
-        )}</span
-      >
+        )}
+      </span>
       <div
         class="readout"
         class:muted={local}
@@ -331,7 +347,10 @@
           'Latitude, longitude et échelle kilométrique simulées',
         )}
       >
-        <span style:width={bar.width + 'px'}>≈ {bar.value} km</span> ≈ {coordinates(pose, atlas.centre)}
+        <span style:width={bar.width + 'px'}>≈ {bar.value} km</span> ≈ {coordinates(
+          pose,
+          atlas.centre,
+        )}
       </div>
       {#if measuring}<div class="notice" role="status">
           {distance == null
@@ -341,10 +360,37 @@
     {:else if failed}<span class="meter">{tr('Static map', 'Carte statique')}</span>{/if}
   </div>
 
+  {#if canExplore && fauna && faunaModule && !menu && !searching && !local && !chosen && !record && !measuring && !opened}
+    {#await faunaModule then mod}
+      <svelte:component
+        this={mod.default}
+        {pose}
+        {width}
+        {height}
+        {fr}
+        cap={faunaLimit === Infinity ? null : faunaLimit}
+        fly={(at: import('./types').XY, zoom: number) => viewer?.flyTo(at, zoom)}
+        close={() => {
+          fauna = false
+          canvas.focus()
+        }}
+      />
+    {:catch}
+      <button
+        class="earth-theory"
+        on:click={() => {
+          faunaModule = undefined
+          exploreFauna()
+        }}
+      >
+        {tr('Retry', 'Réessayer')}
+      </button>
+    {/await}
+  {/if}
   {#if edition}
-    <a class="edition-reset" href={(fr ? '/fr' : '') + '/earth'}
-      >Ch. {edition} · {tr('Restore atlas', 'Restaurer l’atlas')} ×</a
-    >
+    <a class="edition-reset" href={(fr ? '/fr' : '') + '/earth'}>
+      Ch. {edition} · {tr('Restore atlas', 'Restaurer l’atlas')} ×
+    </a>
   {/if}
   <div class="finder">
     <button
@@ -356,8 +402,10 @@
         storyOpen = plansOpen = false
         searching = false
       }}
-      title={tr('Atlas menu', 'Menu de l’atlas')}><span class="atlas-menu"></span></button
+      title={tr('Atlas menu', 'Menu de l’atlas')}
     >
+      <span class="atlas-menu"></span>
+    </button>
     <input
       bind:this={finder}
       type="search"
@@ -383,9 +431,12 @@
         : tr('Search Hunter Earth', 'Rechercher un lieu')}
       aria-label={tr('Find a place', 'Rechercher un lieu')}
     />
-    {#if searching || record || chosen}<button aria-label={tr('Close', 'Fermer')} on:click={dismiss}
-        >×</button
-      >{/if}
+    {#if searching || record || chosen}<button
+        aria-label={tr('Close', 'Fermer')}
+        on:click={dismiss}
+      >
+        ×
+      </button>{/if}
   </div>
   <Navigation
     {viewer}
@@ -400,12 +451,12 @@
   />
   {#if !local && !menu && !searching && !opened && !measuring && !chosen && !record}
     <nav class="launch" aria-label={tr('Quick access', 'Accès rapides')}>
-      {#if york}<button class="york" on:click={() => york && enter(york)}
-          >{tr('Explore Yorknew', 'Explorer York Shin')} ↗</button
-        >{/if}
-      {#if paths.length}<button on:click={() => quick('stories')}
-          >{tr('Journeys and arcs', 'Parcours et arcs')}</button
-        >{/if}
+      {#if york}<button class="york" on:click={() => york && enter(york)}>
+          {tr('Explore Yorknew', 'Explorer York Shin')} ↗
+        </button>{/if}
+      {#if paths.length}<button on:click={() => quick('stories')}>
+          {tr('Journeys and arcs', 'Parcours et arcs')}
+        </button>{/if}
     </nav>
   {/if}
   {#if !local && !opened && !measuring}
@@ -415,13 +466,16 @@
           menu = false
           searching = true
           finder.focus()
-        }}>{tr('Search', 'Recherche')}</button
+        }}
       >
-      {#if journey.places.length}<button on:click={() => quick('plans')}
-          >{tr('Maps', 'Plans')}</button
-        >{/if}
-      {#if paths.length}<button on:click={() => quick('stories')}>{tr('Stories', 'Récits')}</button
-        >{/if}
+        {tr('Search', 'Recherche')}
+      </button>
+      {#if journey.places.length}<button on:click={() => quick('plans')}>
+          {tr('Maps', 'Plans')}
+        </button>{/if}
+      {#if paths.length}<button on:click={() => quick('stories')}>
+          {tr('Stories', 'Récits')}
+        </button>{/if}
     </nav>
   {/if}
   <div class="panel" bind:this={panel} hidden={!menu} use:panelFocus={menu} id="earth-panel">
@@ -433,11 +487,19 @@
             ? tr('Local maps', 'Plans locaux')
             : 'Hunter Earth'}
       </h1>
-      <button aria-label={tr('Close panel', 'Fermer le panneau')} on:click={() => (menu = false)}
-        >×</button
-      >
+      <button aria-label={tr('Close panel', 'Fermer le panneau')} on:click={() => (menu = false)}>
+        ×
+      </button>
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
+    {#if canExplore && !storyOpen && !plansOpen}
+      <button class="earth-theory" on:click={exploreFauna}>
+        {tr('Megafauna', 'Mégafaune')} · {faunaLimit >= 359 &&
+        journey.sectors.some((s) => s.id === 'sea')
+          ? tr('From the Black Whale resupply point', 'Depuis le ravitaillement du Black Whale')
+          : 'Mobius'}
+      </button>
+    {/if}
     {#if !storyOpen && !plansOpen}<Model {atlas} {pose} {cap} />{/if}
     {#if theoryLink && !storyOpen && !plansOpen}
       <a class="earth-theory" data-sveltekit-reload href={theoryLink}>
@@ -450,7 +512,15 @@
       <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
     {:else}<Tools
         active={menu}
-        props={{ atlas, journey, viewer, unavailable, locate, enter, closePanel: () => (menu = false) }}
+        props={{
+          atlas,
+          journey,
+          viewer,
+          unavailable,
+          locate,
+          enter,
+          closePanel: () => (menu = false),
+        }}
         bind:layer
       />
     {/if}
@@ -504,9 +574,9 @@
         {atlas}
         {fr}
         close={leave}
-      />{:catch}<button on:click={() => (opened = undefined)}
-        >{tr('Plan unavailable · Close', 'Plan indisponible · Fermer')}</button
-      >{/await}{/if}
+      />{:catch}<button on:click={() => (opened = undefined)}>
+        {tr('Plan unavailable · Close', 'Plan indisponible · Fermer')}
+      </button>{/await}{/if}
 </section>
 
 <style>

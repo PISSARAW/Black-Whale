@@ -24,3 +24,8 @@ export function earlier(
 ): Entry {
   return { ...entry, kind: 'memory', period: { ...period, beforeJourney: true } }
 }
+
+// A floor change or a new match alone does not establish a departure.
+export function tower(entry: Entry, stay: string): Entry {
+  return { ...entry, visit: { venue: 'he-044', stay } }
+}

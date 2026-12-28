@@ -18,6 +18,7 @@ export function resolve(trips: Trip[], { atlas, journey, cap }: Edition): Trail[
     return [
       {
         period: e.period,
+        visit: e.visit,
         id: pin.id,
         label: pin.label,
         ch,

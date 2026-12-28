@@ -2,6 +2,7 @@ export type Category = 'person' | 'group' | 'arc'
 export type Kind = 'stop' | 'context' | 'planned' | 'memory'
 export type Step = {
   period?: Period
+  visit?: Visit
   id: string
   ch: number
   label: string
@@ -12,6 +13,7 @@ export type Step = {
 export type Trail = { key: string; category: Category; name: string; stops: Step[] }
 export type Entry = {
   period?: Period
+  visit?: Visit
   site: number
   from: number
   kind: Kind
@@ -26,3 +28,4 @@ export type Period = {
   age?: [number, number]
   yearsEarlier?: number
 }
+export type Visit = { venue: string; stay: string }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Progress from '../practice/Progress.svelte'
   import { onMount } from 'svelte'
   import { readBook, readable, save, edit, type Book } from './book'
   export let fr: boolean
@@ -22,6 +23,7 @@
 <details id="earth-book">
   <summary>Hunter Earth · {fr ? 'Sur cet appareil' : 'On this device'}</summary>
   <a href={(fr ? '/fr' : '') + '/earth'}>{fr ? 'Ouvrir l’atlas' : 'Open atlas'} ↗</a>
+  <Progress {fr} ids={labels.map(([id]) => id)} />
   {#each lists as list, i (list)}<h3>{titles[i]} · {shown[list].length}</h3>
     <ol>
       {#each shown[list] as id (id)}<li>

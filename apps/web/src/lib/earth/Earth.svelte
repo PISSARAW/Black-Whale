@@ -5,6 +5,8 @@
   import type { evidence } from './evidence.server'
   import Stories from './history/Stories.svelte'
   export let refs: ReturnType<typeof evidence> = {}
+  import Results from './access/Results.svelte'
+  let resultList: Results | undefined
   let finder: HTMLInputElement
   import Explorer from './journey/Explorer.svelte'
   export let journey: Bundle
@@ -114,8 +116,9 @@
   }
 
   import { pickPlace } from './bridge/selection'
-  import MapOptions from './MapOptions.svelte'
   import type { Bundle } from './journey/bundle.server'
+  import { panelFocus } from './access/focus'
+  import Tools from './access/Tools.svelte'
   export let edition: number | null = null
   const cityModule = () => import('./urban/City.svelte')
   import type { Entry } from './urban/powers.server'
@@ -136,9 +139,8 @@
   let chosen: Pin | null = null
   let record: Entry | undefined
   let opened: Entry | undefined
-  const entries = atlas.directory ?? []
-  const extras = entries.filter((e) => !atlas.pins.some((p) => p.id === e.id))
-  const entryFor = (id: string) => entries.find((e) => e.id === id)
+  import { searchIndex } from './access/search'
+  const { entryFor, find } = searchIndex(atlas)
   function selectRecord(e: Entry) {
     searching = menu = false
     const pin = atlas.pins.find((p) => p.id === e.focus)
@@ -150,25 +152,18 @@
     }
     record = e
   }
-  import { categoryLabels } from './bridge/categories'
-  const categories = categoryLabels(fr)
   let query = ''
   let failed = false
   let unavailable = false
   let layer: LayerMode = 'clouds'
   $: viewer?.layers(layer)
   let pose: Pose = { x: 0.5, y: 0.5, zoom: atlas.home, flat: true }
-  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  $: needle = fold(query.trim())
-  $: results = atlas.pins.filter((p) =>
-    fold(
-      p.label +
-        ' ' +
-        (entryFor(p.id)?.name ?? '') +
-        (p.id === 'he-047' ? ' Yorknew City York Shin' : ''),
-    ).includes(needle),
-  )
-  $: others = extras.filter((e) => fold(e.name).includes(needle))
+  $: results = find(query)
+  function visit(id: string) {
+    const entry = entryFor(id)
+    if (entry && !atlas.pins.some((p) => p.id === id)) selectRecord(entry)
+    else locate(id)
+  }
   function locate(id: string) {
     const pin = atlas.pins.find((p) => p.id === id)
     if (pin) choose(pin)
@@ -346,6 +341,7 @@
     <button
       aria-label={tr('Atlas menu', 'Menu de l’atlas')}
       aria-expanded={menu}
+      aria-controls="earth-panel"
       on:click={() => {
         menu = !menu
         storyOpen = plansOpen = false
@@ -356,6 +352,7 @@
     <input
       bind:this={finder}
       type="search"
+      aria-controls={searching ? 'earth-results' : undefined}
       bind:value={query}
       on:focus={() => {
         searching = true
@@ -363,9 +360,13 @@
       }}
       on:input={() => (searching = true)}
       on:keydown={(e) => {
+        if (e.isComposing) return
+        if (e.key === 'ArrowDown' && searching) {
+          e.preventDefault()
+          resultList?.first()
+        }
         if (e.key === 'Enter') {
-          if (results[0]) choose(results[0])
-          else if (others[0]) selectRecord(others[0])
+          if (results[0]) visit(results[0].id)
         }
       }}
       placeholder={width < 380
@@ -414,7 +415,7 @@
         >{/if}
     </nav>
   {/if}
-  <div class="panel" bind:this={panel} hidden={!menu}>
+  <div class="panel" bind:this={panel} hidden={!menu} use:panelFocus={menu} id="earth-panel">
     <div class="bar">
       <h1>
         {storyOpen
@@ -432,8 +433,11 @@
       <Stories {paths} {viewer} {atlas} active={menu} {cap} {journey} />
     {:else if plansOpen}
       <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
-    {:else}
-      <MapOptions {atlas} {journey} {viewer} {unavailable} {locate} {enter} bind:layer />
+    {:else}<Tools
+        active={menu}
+        props={{ atlas, journey, viewer, unavailable, locate, enter }}
+        bind:layer
+      />
     {/if}
   </div>
   {#if showViews && local && city}
@@ -468,22 +472,14 @@
     bind:room
     hidden={local || menu || searching}
   />
-  <div class="list" hidden={!searching}>
-    <small>{tr('Place index', 'Index des lieux')} · {results.length + others.length}</small>
-    {#each results as pin (pin.id)}
-      <button aria-pressed={(record?.id ?? chosen?.id) === pin.id} on:click={() => choose(pin)}
-        >{pin.label}<span>↗</span></button
-      >
-    {/each}
-    {#each others as item (item.id)}
-      <button aria-pressed={record?.id === item.id} on:click={() => selectRecord(item)}
-        >{item.name}<span>{categories[item.kind]}</span></button
-      >
-    {/each}
-    {#if !results.length && !others.length}<p>
-        {tr('No match within your reading limit.', 'Aucun résultat dans ta limite de lecture.')}
-      </p>{/if}
-  </div>
+  {#if searching}{#key query}<Results
+        bind:this={resultList}
+        {fr}
+        {finder}
+        items={results}
+        {visit}
+        selected={record?.id ?? chosen?.id}
+      />{/key}{/if}
 
   {#if opened}{#await cityModule()}<p role="status">
         {tr('Loading city…', 'Chargement du plan…')}

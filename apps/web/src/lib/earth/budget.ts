@@ -21,3 +21,14 @@ export function cpuRendering(gl: WebGLRenderingContext | WebGL2RenderingContext)
   cpuContexts.set(gl, cpu)
   return cpu
 }
+
+export function surface(size: { width: number; height: number }, ratio: number) {
+  const { width, height } = size
+  if (!(width > 0 && height > 0)) return
+  const scale = pixelRatio(width, height, ratio)
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+    scale,
+  }
+}

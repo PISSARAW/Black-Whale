@@ -1,3 +1,4 @@
+import { frames } from './access/frame'
 import { compare, type Comparison } from './community/compare'
 import { slate } from './cinema/slate'
 import type { Shot } from './cinema/shot'
@@ -13,7 +14,7 @@ import { navigatorZoom } from './zoom'
 import { approach, type Approach, smooth } from './urban/approach'
 import { inverse } from './nature/render'
 import { ruler, angle } from './navigation'
-import { pixelRatio } from './budget'
+import { surface } from './budget'
 import { overlay, type Overlay } from './journey/overlay'
 import { nature, type LayerMode } from './nature/client'
 import { camera, grid, radius } from './sphere'
@@ -118,20 +119,18 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   let shot: Shot | undefined
   let restore: Pose | undefined
   let points: XY[] = []
-  let raf = 0
+  const queue = frames(paint)
   let layer: Overlay | undefined
   let synced: Frame | undefined
   const world = nature(
     atlas,
     () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(paint)
+      queue.refresh()
     },
     events.unavailable,
   )
   const simulation = live(atlas, () => {
-    cancelAnimationFrame(raf)
-    raf = requestAnimationFrame(paint)
+    queue.refresh()
   })
   function paintRegion(path: Path2D, patch: Atlas['patches'][number]) {
     const active = !shot && chosen?.id === patch.id && patch.band !== 'ocean'
@@ -215,8 +214,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     pose = p
     world.view(p, size)
     events.state(pose)
-    cancelAnimationFrame(raf)
-    raf = requestAnimationFrame(paint)
+    queue.refresh()
   }
   const motion = flight(update)
   const travel = navigatorZoom(atlas, () => ({ pose, size, measuring, chosen }), update)
@@ -226,10 +224,21 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     travel.zoom(change)
   }
   function resize() {
-    size = el.getBoundingClientRect()
-    const d = pixelRatio(size.width, size.height, devicePixelRatio)
-    el.width = Math.max(1, Math.round(size.width * d))
-    el.height = Math.max(1, Math.round(size.height * d))
+    const rect = el.getBoundingClientRect()
+    const target = surface(rect, devicePixelRatio)
+    if (!target) return
+    const d = target.scale
+    if (
+      size.width === rect.width &&
+      size.height === rect.height &&
+      el.width === target.width &&
+      el.height === target.height &&
+      ctx.getTransform().a === d
+    )
+      return
+    size = rect
+    if (el.width !== target.width) el.width = target.width
+    if (el.height !== target.height) el.height = target.height
     ctx.setTransform(d, 0, 0, d, 0, 0)
     update(pose)
   }
@@ -307,13 +316,11 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     },
     compare(value?: Comparison) {
       comparison = value
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(paint)
+      queue.refresh()
     },
     sketch(value?: Diagram) {
       sketch = value
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(paint)
+      queue.refresh()
     },
     measure(enabled: boolean) {
       motion.stop()
@@ -328,8 +335,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     },
     show(value?: Overlay) {
       layer = value
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(paint)
+      queue.refresh()
     },
     flyTo([x, y]: XY, zoom: number) {
       travel.stop()
@@ -365,7 +371,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       observer.disconnect()
       travel.stop()
       motion.stop()
-      cancelAnimationFrame(raf)
+      queue.destroy()
     },
   }
 }

@@ -19,20 +19,21 @@ export function live(atlas: Atlas, refresh: () => void) {
     refresh()
   })
   function run(now: number) {
-    timer.tick(now, document.hidden || reduced.matches)
-    if (
-      state.auto &&
-      !timer.synchronized &&
-      !reduced.matches &&
-      !document.hidden &&
-      now - last > 350
-    ) {
+    timer.tick(now, false)
+    if (state.auto && !timer.synchronized && now - last > 350) {
       last = now
       refresh()
     }
     frame = requestAnimationFrame(run)
   }
-  frame = requestAnimationFrame(run)
+  function resume() {
+    cancelAnimationFrame(frame)
+    timer.tick(performance.now(), true)
+    if (!document.hidden && !reduced.matches) frame = requestAnimationFrame(run)
+  }
+  document.addEventListener('visibilitychange', resume)
+  reduced.addEventListener('change', resume)
+  resume()
   return {
     seek(hours?: number) {
       timer.seek(hours)
@@ -44,6 +45,8 @@ export function live(atlas: Atlas, refresh: () => void) {
     },
     destroy() {
       cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange', resume)
+      reduced.removeEventListener('change', resume)
       unsubscribe()
       release(state)
     },

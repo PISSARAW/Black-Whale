@@ -50,6 +50,7 @@ type Controls = {
 }
 const dist = ([a, b]: XY, [x, y]: XY) => Math.hypot(x - a, y - b)
 function keyboard(e: KeyboardEvent, c: Controls, size: Size) {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.defaultPrevented) return
   const delta: Record<string, XY> = {
     ArrowLeft: [50, 0],
     ArrowRight: [-50, 0],
@@ -74,6 +75,7 @@ export function controls(el: HTMLCanvasElement, c: Controls) {
   el.addEventListener(
     'wheel',
     (e) => {
+      if (e.ctrlKey || e.metaKey || !e.deltaY) return
       e.preventDefault()
       // Browsers can merge several pixel deltas into one event during a heavy frame.
       const step = e.deltaMode ? clamp(e.deltaY * 16, -222, 222) : e.deltaY
@@ -88,7 +90,7 @@ export function controls(el: HTMLCanvasElement, c: Controls) {
   el.addEventListener(
     'pointerdown',
     (e) => {
-      if (e.button !== 0) return
+      if (e.button !== 0 || points.size >= 2) return
       el.setPointerCapture(e.pointerId)
       points.set(e.pointerId, [e.clientX, e.clientY])
       travel = points.size > 1 ? 10 : 0
@@ -108,7 +110,9 @@ export function controls(el: HTMLCanvasElement, c: Controls) {
       if (other) {
         const rect = el.getBoundingClientRect()
         const at: XY = [(other[0] + after[0]) / 2 - rect.left, (other[1] + after[1]) / 2 - rect.top]
-        c.zoom({ at, factor: dist(after, other) / Math.max(1, dist(before, other)) })
+        const a = dist(before, other),
+          b = dist(after, other)
+        if (a >= 2 && b >= 2) c.zoom({ at, factor: clamp(b / a, 0.5, 2) })
       } else {
         const delta: XY = [after[0] - before[0], after[1] - before[1]]
         if (!c.turn(delta)) c.move(pan(p, el.getBoundingClientRect(), delta))

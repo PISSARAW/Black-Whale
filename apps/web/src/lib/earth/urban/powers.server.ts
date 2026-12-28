@@ -1,4 +1,5 @@
-import type { Atlas, Patch, XY } from '../types'
+import { adjacent } from '../survey/borders'
+import type { Atlas } from '../types'
 export type Entry = {
   id: string
   name: string
@@ -15,15 +16,7 @@ const titles = [
   ['Ochima Federation', 'Fédération d’Ochima'],
   ['Kakin Empire', 'Empire de Kakin'],
 ]
-function edges({ ring }: Patch) {
-  const key = ([x, y]: XY) => x.toFixed(8) + ',' + y.toFixed(8)
-  return ring.slice(1).map((p, i) => [key(ring[i]!), key(p)].sort().join('/'))
-}
-// Only shared segments count. A single contact point is not a land border.
-export function neighbours(p: Patch, all: Patch[]) {
-  const sides = new Set(edges(p))
-  return all.filter((q) => q !== p && edges(q).some((e) => sides.has(e))).map((q) => q.id)
-}
+export const neighbours = adjacent
 export function powersIndex(a: Atlas): Entry[] {
   const areas = a.patches.filter((p) => p.band === 'nation')
   return areas.map((p) => {

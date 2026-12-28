@@ -4,6 +4,7 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
+  import { ticket } from './ticket'
   import { cursor } from './cursor'
   import { connections } from './connections'
   import { schedule, stamp } from './schedule'
@@ -111,6 +112,9 @@
       </label>
       <div aria-live="polite">
         {#if result}
+          <a download="hunter-earth.txt" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(ticket(result, departure, atlas.fr, name, labels))}>
+            {tr('Save itinerary', 'Enregistrer l’itinéraire')}
+          </a>
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
           {#if alternative}
             {#if Math.abs(result.hours - alternative.hours) > 0.001 || Math.abs(result.km - alternative.km) > 0.001}
@@ -145,6 +149,7 @@
 
 <style>
   details { margin: .65rem 0; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+  a { display:block; color:inherit; text-decoration:underline; padding-block:.4rem; }
   summary, select, button { cursor: pointer; }
   label, select { display: block; margin: .4rem 0; }
   select { width: 100%; color: inherit; background: #102837; padding: .45rem; border-radius: .4rem; }

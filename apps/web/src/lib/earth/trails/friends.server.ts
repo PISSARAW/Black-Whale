@@ -1,4 +1,4 @@
-import { fieldwork } from './audit/ants.server'
+import { fieldwork, withdrawal } from './audit/ants.server'
 import { account } from './clues/reviewed.server'
 import { stories } from '../history/stories'
 import type { Guide } from '../journey/guide.server'
@@ -6,8 +6,8 @@ import { tower, event, point as p, trip } from './define.server'
 import type { Entry } from './types'
 const boarding = event(p(115, 359), 'ch-359-ship-departs')
 const extra: Record<string, Entry[]> = {
-  Gon: [...fieldwork(), p(98, 318), p(105, 339), p(108, 339)],
-  Killua: [...fieldwork(), p(98, 318), p(43, 324), p(105, 339)],
+  Gon: [...fieldwork(), ...withdrawal(), p(98, 318), p(105, 339), p(108, 339)],
+  Killua: [...fieldwork(), ...withdrawal(), p(98, 318), p(43, 324), p(105, 339)],
   Kurapika: [
     p(104, 343, 'context'),
     boarding,

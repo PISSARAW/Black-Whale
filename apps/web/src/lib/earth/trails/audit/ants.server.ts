@@ -24,3 +24,26 @@ export function fieldwork(): Entry[] {
     { ...point(84, 190), sourceChapter: 189 },
   ]
 }
+
+export function withdrawal(): Entry[] {
+  return [
+    scene(
+      92,
+      198,
+      'Pitou separates the two boys from Kite.',
+      'Pitou sépare les deux garçons de Kaito.',
+    ),
+    scene(
+      89,
+      199,
+      'Killua carries Gon back to the checkpoint.',
+      'Kirua ramène Gon au poste-frontière en le portant.',
+    ),
+    scene(
+      133,
+      199,
+      'The boys regroup in Doli, outside NGL.',
+      'Les garçons se regroupent à Doli, hors de NGL.',
+    ),
+  ]
+}

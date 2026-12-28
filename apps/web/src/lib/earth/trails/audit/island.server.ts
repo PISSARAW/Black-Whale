@@ -1,6 +1,12 @@
 import { point } from '../define.server'
 import { scene } from './scene.server'
 import type { Entry } from '../types'
+const exit = scene(
+  79,
+  185,
+  'Elena checks the selected cards before departure.',
+  'Elena vérifie les cartes choisies avant le départ.',
+)
 export function island(key: string, entries: Entry[]): Entry[] {
   const boys = key === 'gon' || key === 'killua'
   // The regional guide omits the island until 185. Resolve each independently
@@ -128,8 +134,37 @@ export function island(key: string, entries: Entry[]): Entry[] {
         ),
         visit: { venue: 'he-076', stay: 'dodgeball' },
       }
-      return key === 'hisoka' ? [aiai, rematch] : [entry, aiai, rematch]
+      if (key === 'hisoka') return [aiai, rematch]
+      const coast = [entry, aiai, rematch]
+      if (guided) return coast
+      const scout = scene(
+        80,
+        183,
+        'Killua uses Drift to discover Limeiro before regrouping.',
+        'Kirua découvre Limeiro avec Dérive avant de rejoindre les autres.',
+      )
+      const arrival = scene(
+        80,
+        183,
+        'The trio travels to Limeiro together.',
+        'Le trio rejoint Limeiro ensemble.',
+      )
+      const castle = scene(
+        81,
+        key === 'gon' ? 183 : 184,
+        'The final reward is collected at the castle.',
+        'La récompense finale est remise au château.',
+      )
+      return [
+        ...coast,
+        ...(key === 'killua' ? [scout] : []),
+        arrival,
+        castle,
+        ...(boys ? [exit] : []),
+      ]
     }
+    if (guided && site === 80) return [{ ...entry, sourceChapter: 183 }]
+    if (guided && site === 81) return [{ ...entry, sourceChapter: 184 }, exit]
     return [entry]
   })
 }

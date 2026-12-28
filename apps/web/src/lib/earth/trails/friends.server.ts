@@ -1,3 +1,6 @@
+import { archive } from './audit/archive.server'
+import { scene } from './audit/scene.server'
+import { fieldwork, withdrawal, infiltration, assault } from './audit/ants.server'
 import { account } from './clues/reviewed.server'
 import { stories } from '../history/stories'
 import type { Guide } from '../journey/guide.server'
@@ -5,14 +8,101 @@ import { tower, event, point as p, trip } from './define.server'
 import type { Entry } from './types'
 const boarding = event(p(115, 359), 'ch-359-ship-departs')
 const extra: Record<string, Entry[]> = {
-  Gon: [p(82, 188), p(84, 190), p(98, 318), p(105, 339), p(108, 339)],
-  Killua: [p(82, 188), p(84, 190), p(98, 318), p(43, 324), p(105, 339)],
-  Kurapika: [
-    p(104, 343, 'context'),
-    boarding,
-    event(p(116, 366), 'ch-366-the-fourteen-suites-one-by-one'),
+  Gon: [
+    ...fieldwork(),
+    ...withdrawal(),
+    ...infiltration('gon'),
+    ...assault(),
+    { ...p(105, 339), sourceChapter: 333 },
+    scene(
+      104,
+      335,
+      'Gon meets Ging at the election hall.',
+      'Gon rencontre Ging dans la salle de l’élection.',
+    ),
+    { ...p(108, 339), sourceChapter: 338 },
+    scene(
+      14,
+      345,
+      'Gon returns to Whale Island. Ging is only heard on the phone.',
+      'Gon retourne sur l’île de la Baleine. Ging est au téléphone.',
+    ),
+    scene(
+      16,
+      345,
+      'Gon has dinner with Mito and his great-grandmother.',
+      'Gon dîne avec Mito et son arrière-grand-mère.',
+    ),
   ],
-  Leorio: [p(104, 339), p(105, 339), boarding],
+  Killua: [
+    ...fieldwork(),
+    ...withdrawal(),
+    ...infiltration('killua'),
+    ...assault(),
+    { ...p(97, 318), sourceChapter: 307 },
+    scene(36, 322, 'Killua returns to the family estate.', 'Kirua revient au domaine familial.'),
+    { ...p(43, 324), sourceChapter: 322 },
+    scene(106, 328, 'Killua reaches Parasta with Alluka.', 'Kirua rejoint Parasta avec Alluka.'),
+    scene(
+      107,
+      328,
+      'They board an airship at the airport.',
+      'Ils embarquent dans un dirigeable à l’aéroport.',
+    ),
+    { ...p(105, 339), sourceChapter: 333 },
+    {
+      ...scene(
+        108,
+        338,
+        'Killua says goodbye near the tree. He does not climb it with Gon.',
+        'Kirua prend congé au pied de l’arbre. Gon poursuit seul son ascension.',
+      ),
+      kind: 'context',
+    },
+  ],
+  Kurapika: [
+    archive(
+      104,
+      'ch-343-leorio-and-kurapika-are-recruited-as-zodiacs',
+      'Recruitment establishes membership, not physical attendance.',
+      'Le recrutement établit une affiliation. La présence au siège reste incertaine.',
+      'context',
+    ),
+    boarding,
+    archive(
+      116,
+      'ch-360-kurapika-interrogates-the-detail',
+      'Kurapika questions the guards in suite 1014.',
+      'Kurapika interroge les gardes dans la suite 1014.',
+    ),
+    event(p(116, 366), 'ch-366-the-fourteen-suites-one-by-one'),
+    archive(
+      116,
+      'ch-366-kurapika-brings-the-woble-camp-home',
+      'Kurapika returns with Oito after visiting Zhang Lei.',
+      'Kurapika revient avec Oito après leur visite à Zhang Lei.',
+    ),
+    archive(
+      116,
+      'ch-369-kurapika-lays-down-the-rules-of-the-nen-class',
+      'Kurapika begins teaching Nen in suite 1014.',
+      'Kurapika commence son cours de Nen dans la suite 1014.',
+    ),
+    archive(
+      116,
+      'ch-412-kurapika-postpones-the-second-nen-class',
+      'Kurapika postpones the lesson.',
+      'Kurapika reporte le cours.',
+    ),
+    archive(
+      116,
+      'ch-415-kurapika-and-oito-prepare-a-message-for-the-mainland',
+      'The postcards are prepared on board before martial law. There is no return to the mainland.',
+      'Les cartes sont préparées à bord avant la loi martiale. Aucun retour à terre n’est établi.',
+      'memory',
+    ),
+  ],
+  Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding],
 }
 function stages(name: string, stops: { id: string; ch: number }[]): Entry[] {
   return stops.flatMap((s) => {

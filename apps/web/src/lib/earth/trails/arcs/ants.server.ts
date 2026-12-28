@@ -19,9 +19,24 @@ export const arc225 = arc(
       'Situe NGL dans l’archipel de Mitene.',
     ),
     guide(
-      point(91, 318, 'stop'),
+      point(134, 201, 'context'),
+      'Aguilor Café is a reference in Doli. The trial against Knuckle is not located inside it.',
+      'Le café Aguilor sert de repère à Doli. Le combat contre Knuckle n’est pas localisé dans le café.',
+    ),
+    guide(
+      { ...point(91, 318), sourceChapter: 213 },
       'Visit the royal nest and switch to Meruem’s route.',
       'Explore la fourmilière royale et retrouve le parcours de Meruem.',
+    ),
+    guide(
+      point(60, 224),
+      'Switch to the Spiders defending Meteor City.',
+      'Retrouve les membres de la Brigade qui défendent Meteor City.',
+    ),
+    guide(
+      point(162, 225),
+      'Follow the group into Zazan’s stronghold.',
+      'Suis le groupe dans le palais de Zazan.',
     ),
     guide(
       point(88, 318, 'stop'),
@@ -34,24 +49,29 @@ export const arc225 = arc(
       'Observe l’esplanade de la sélection en approchant du palais.',
     ),
     guide(
-      point(98, 318, 'stop'),
+      { ...point(101, 318), sourceChapter: 246 },
+      'Meruem plays Komugi before the invasion.',
+      'Meruem joue contre Komugi avant l’assaut.',
+    ),
+    guide(
+      { ...point(98, 318), sourceChapter: 264 },
       'Enter the royal complex and compare the assault routes.',
       'Entre dans le complexe royal et compare les parcours de l’assaut.',
     ),
     guide(
-      point(100, 318, 'stop'),
+      { ...point(100, 318), sourceChapter: 267 },
       'The central stairs bring the groups into the same building.',
       'L’escalier central relie les secteurs du bâtiment où convergent les groupes.',
     ),
     guide(
-      point(102, 318, 'stop'),
+      { ...point(102, 318), sourceChapter: 298 },
       'Follow Netero and Meruem away from the palace.',
       'Suis Netero et Meruem loin du palais.',
     ),
     guide(
-      point(101, 318, 'stop'),
-      'Return to the palace for the final game of Gungi.',
-      'Reviens au palais pour la dernière partie de gungi.',
+      { ...point(98, 318), sourceChapter: 304 },
+      'Meruem returns to the palace. The final game is not placed in the original Gungi room.',
+      'Meruem revient au palais. La dernière partie n’est pas localisée dans la salle de gungi initiale.',
     ),
   ],
 )

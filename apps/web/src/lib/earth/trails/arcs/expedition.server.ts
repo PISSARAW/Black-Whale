@@ -1,3 +1,4 @@
+import { archive } from '../audit/archive.server'
 import { arc, guide, point, event } from '../define.server'
 export const arc227 = arc(
   'arc-expedition',
@@ -23,8 +24,37 @@ export const arc227 = arc(
       'Return to Kakin for the political origin of the voyage.',
       'Reviens à Kakin pour comprendre l’origine politique du voyage.',
     ),
+    archive(
+      104,
+      'ch-346-kurapika-exposes-the-risk-of-a-zodiac-mole',
+      'The Zodiacs divide their duties. The headquarters marker is contextual.',
+      'Les Zodiaques se partagent les missions. Le siège sert de repère.',
+      'context',
+    ),
+    archive(
+      8,
+      'ch-349-the-fourteen-princes-enter-the-succession-contest',
+      'Kakin holds the succession ritual. Its exact venue is unspecified.',
+      'Kakin organise le rituel de succession. Son lieu exact reste inconnu.',
+      'context',
+    ),
+    archive(
+      104,
+      'ch-350-kurapika-recruits-guards-for-the-younger-princes',
+      'Kurapika recruits guards. Their separate journeys remain unknown.',
+      'Kurapika recrute les gardes. Leurs itinéraires individuels restent inconnus.',
+      'context',
+    ),
     guide(
-      point(114, 359, 'stop'),
+      event(point(44, 357, 'context'), 'ch-357-hisoka-resurrects-and-changes-the-hunt'),
+      'The duel ends here. The subsequent killings are not located at this pin.',
+      'Le duel se termine ici. Les meurtres suivants ne sont pas attribués à cette tour.',
+    ),
+    guide(
+      event(
+        { ...point(114, 359), sourceChapter: 358 },
+        'ch-358-the-eve-festival-closes-and-the-ship-is-opened',
+      ),
       'Locate the departure harbour. Its position on the coast is illustrative.',
       'Repère le port de départ. Sa position sur la côte est illustrative.',
     ),

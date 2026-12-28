@@ -8,8 +8,9 @@ function route(key: string, cap: number) {
   return edition(cap).journey.trails.find((t) => t.key === key)!
 }
 it.each(['chrollo', 'troupe'])('keeps %s aboard through the childhood flashback', (key) => {
-  const before = route(key, 396)
+  const before = route(key, 395)
   expect(project(before, 'memories').stops).toHaveLength(0)
+  expect(project(route(key, 396), 'memories').stops.map((s) => s.id)).toEqual(['he-060'])
   const path = route(key, 397)
   expect(project(path, 'story').stops[0]?.kind).toBe('memory')
   expect(project(path, 'physical').stops.at(-1)?.id).toBe('he-115')

@@ -1,0 +1,22 @@
+# Relevé géographique des chapitres 186 à 420
+
+Le relevé couvre des scènes sélectionnées des parcours existants. Une étape peut être partagée par plusieurs parcours. Une scène déjà présente peut recevoir une référence plus précise sans créer de nouvelle visite.
+
+## Sources et décisions
+
+Les références des chapitres 186 à 339 proviennent des [résumés de chapitres](https://www.hxhwiki.com/chapters/186) et du registre `data/geography/places.tsv`. Remplacer le numéro final de l’URL par le chapitre recherché. Les résumés sont secondaires et peuvent diverger. Aucun contrôle exhaustif des planches ou des dialogues n’a été réalisé.
+
+| Phases  | Chapitres | Décision                                                                                                                                                                                                                                                                                                |
+| ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 370–371 | 186–199   | [Frontière](https://daddyjim.com/hunter-x-hunter/manga-chapter/Chapter-189), [retraite](https://www.hxhwiki.com/chapters/199). Kaito ne suit pas les garçons à Doli.                                                                                                                                    |
+| 372–374 | 200–229   | Le café reste un repère. [Départ du roi](https://www.hxhwiki.com/chapters/214) et changement de pays. La mission contre Zazan concerne un détachement.                                                                                                                                                  |
+| 375–377 | 230–318   | [Traversée](https://www.hxhwiki.com/chapters/230), [lac](https://www.hxhwiki.com/chapters/237), [clinique](https://www.hxhwiki.com/chapters/255), [retour au palais](https://www.hxhwiki.com/chapters/304). Les souvenirs du dojo de Netero au chapitre 265 ne fournissent aucune coordonnée.           |
+| 378–379 | 319–339   | [Aéroport de Parasta](https://daddyjim.com/hunter-x-hunter/manga-chapter/Chapter-328), hôpital, élections et [Arbre-Monde](https://www.hxhwiki.com/chapters/338). La séparation près de l’arbre ne place pas Kirua au sommet.                                                                           |
+| 380–382 | 340–357   | Dossiers de l’Association, préparatifs et duel. Le [retour chez Mito](https://daddyjim.com/hunter-x-hunter/manga-chapter/Chapter-345) a été recoupé avec [un second résumé](https://supercorona.wordpress.com/2021/05/16/hunter-x-hunter-chapter-345-summary-signature/). L’appel ne localise pas Ging. |
+| 383–385 | 358–394   | Port, suites, passages de Nen, canot et usurpation. Le signalement de Lynch reste masqué avant le chapitre 405.                                                                                                                                                                                         |
+| 386–388 | 395–420   | La projection des enfants est accessible au chapitre 396 à l’échelle de Meteor City. Les lieux intérieurs attendent leur propre seuil. Le souvenir de Morena reste à l’échelle du pays. Le pont extérieur concerne Tserriednich.                                                                        |
+| 389     | 186–420   | Contrôles de navigation, de provenance, de langue et de limites de lecture.                                                                                                                                                                                                                             |
+
+Pour 340 à 420, la source de travail principale est le catalogue interne `data/events/events.json`. Chaque identifiant lié au parcours doit être disponible dans l’édition filtrée. Le chapitre de scène et le seuil du lieu peuvent différer. Les scènes en mer situent parfois un personnage à l’échelle du navire uniquement. Les mentions de ponts et de suites précisent alors le texte sans inventer de coordonnées.
+
+Les tests vérifient la cohérence interne des parcours. Ils ne valident ni la géographie réelle des lieux fictifs ni les intervalles non observés.

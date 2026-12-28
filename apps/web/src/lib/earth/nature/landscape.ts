@@ -33,9 +33,15 @@ export function layers(atlas: Atlas, width = 768) {
   const base: Patch[] = [],
     local: Patch[] = []
   function unpack([x, y]: XY): XY {
-    if (!box) return [x, y]
+    // Remove round-trip noise before a shoreline exactly on a pixel centre
+    // is classified. Both chapter frames must rasterize the same cells.
+    const stable = (v: number) => Math.round(v * 1e12) / 1e12
+    if (!box) return [stable(x), stable(y)]
     const { start, end } = box
-    return [(x - start[0]) / (end[0] - start[0]), (y - start[1]) / (end[1] - start[1])]
+    return [
+      stable((x - start[0]) / (end[0] - start[0])),
+      stable((y - start[1]) / (end[1] - start[1])),
+    ]
   }
   for (const p of atlas.patches) {
     if (p.band === 'ocean' || p.id === 'he-120') base.push(p)

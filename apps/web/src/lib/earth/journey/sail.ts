@@ -43,7 +43,7 @@ export function sail(route: XY[], hours: number) {
   const a = route[i]!,
     b = route[i + 1]!,
     t = Math.min(1, d / (segments[i] || 1))
-  const at = along(a, b, t)
+  const at = fraction === 1 ? route[route.length - 1]! : along(a, b, t)
   return {
     at,
     i,

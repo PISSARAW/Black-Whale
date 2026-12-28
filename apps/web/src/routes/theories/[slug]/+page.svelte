@@ -17,7 +17,7 @@
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
-  import { chapterAbbreviation, spanishTheory, locale, link as localLink } from '$lib/i18n'
+  import { chapterAbbreviation, theoryEdition, locale, link as localLink } from '$lib/i18n'
   import { theoryMetadata } from '$lib/seo/theory'
   import EvidenceReview from './EvidenceReview.svelte'
   import type { PageData } from './$types'
@@ -42,7 +42,7 @@
     ),
   )
   const result = $derived(data.entry.assessment)
-  const meta = $derived(theoryMetadata(data, $locale, $spanishTheory))
+  const meta = $derived(theoryMetadata(data, $locale, $theoryEdition))
   const chapter = $derived('?chapter=' + data.chapter)
   const suffix = $derived(data.historical ? chapter : '')
   const groups = $derived([
@@ -53,7 +53,7 @@
   ])
   const authorPath = $derived(data.profile + (data.historical ? chapter : ''))
   const date = $derived(
-    new Intl.DateTimeFormat($spanishTheory ? 'es' : $locale, {
+    new Intl.DateTimeFormat($theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale), {
       dateStyle: 'long',
       timeZone: 'UTC',
     }),
@@ -77,10 +77,12 @@
         historical: data.historical,
       },
       $locale,
-      $spanishTheory,
+      $theoryEdition,
     ),
   )
-  const answers = $derived(theoryAnswers(row, $spanishTheory ? 'es' : $locale, kit.url))
+  const answers = $derived(
+    theoryAnswers(row, $theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale), kit.url),
+  )
 </script>
 
 <svelte:head>
@@ -305,13 +307,15 @@
   {/each}
   {#key kit.shareUrl}<ShareKit
       {kit}
-      result={($spanishTheory
-        ? 'Evaluación editorial'
+      result={($theoryEdition
+        ? $theoryEdition === 'pt-br'
+          ? 'Avaliação editorial'
+          : 'Evaluación editorial'
         : fr
           ? 'Avis éditorial'
           : 'Editorial assessment') +
         ' · ' +
-        ($spanishTheory
+        ($theoryEdition
           ? data.localizedContent?.[verdict[result.verdict][1]]
           : verdict[result.verdict][fr ? 0 : 1]) +
         (result.score === null ? '' : ' · ' + result.score + '/100')}

@@ -1,4 +1,4 @@
-import { spanish } from './spanish'
+import { translationFor } from './translations'
 import { error, type Cookies } from '@sveltejs/kit'
 import { absoluteUrl, SITE_NAME } from '../../seo/config'
 import { theoryLanguages } from '../../seo/theoryLanguages'
@@ -35,7 +35,7 @@ function directory(rows: Row[], ctx: Context) {
 }
 
 function references(row: Row, ctx: Context) {
-  const es = ctx.tag === 'es'
+  const translate = translationFor(ctx.tag)
   const info = [row.id.toUpperCase(), 'v' + row.version, ctx.copy.chapter + ' ' + row.chapter]
   const sources = row.sources.map((source) => {
     const label = [source.author, source.platform, source.published, source.originalTitle]
@@ -45,12 +45,12 @@ function references(row: Row, ctx: Context) {
     return (
       '- ' +
       link(label, source.url) +
-      (credit ? (es ? ' — ' + plain(spanish(credit)) : ' — EN · ' + plain(credit)) : '')
+      (credit ? (translate ? ' — ' + plain(translate(credit)) : ' — EN · ' + plain(credit)) : '')
     )
   })
   return [
     info.join(' · '),
-    es ? plain(spanish(row.summary)) : 'EN · ' + plain(row.summary),
+    translate ? plain(translate(row.summary)) : 'EN · ' + plain(row.summary),
     sources.join('\n'),
   ]
 }

@@ -4,15 +4,24 @@ export function fullTheoryPath(path: string) {
     path,
   )
 }
-export function spanishTheoryPath(path: string) {
-  return path.startsWith('/es/') && fullTheoryPath(path.slice(3))
+export type TheoryEdition = 'es' | 'pt-br'
+export function theoryEditionFor(path: string): TheoryEdition | undefined {
+  const code = path.split('/')[1]
+  if ((code === 'es' || code === 'pt-br') && fullTheoryPath(path.slice(code.length + 1)))
+    return code
 }
-export function spanishTheoryLink(path: string) {
+export function theoryTag(code: TheoryEdition) {
+  return code === 'pt-br' ? 'pt-BR' : 'es'
+}
+export function stripTheoryEdition(path: string) {
+  return path.replace(/^\/(es|pt-br)\//, '/')
+}
+export function theoryEditionLink(path: string, code: TheoryEdition) {
   const base = path.split(/[?#]/)[0]
   return fullTheoryPath(base) ||
-    /^\/theories\/(?:creators\/[^/]+|answers\.json|graph\.jsonld|sources\.md|[^/]+\/source\.md)$/.test(
+    /^\/theories\/(?:hunter-earth|creators\/[^/]+|answers\.json|graph\.jsonld|sources\.md|[^/]+\/source\.md)$/.test(
       base,
     )
-    ? '/es' + path
+    ? '/' + code + path
     : path
 }

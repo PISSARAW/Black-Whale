@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, spanishTheory } from '$lib/i18n'
+  import { chapterAbbreviation, theoryEdition } from '$lib/i18n'
   import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
   import type { Rating } from '$lib/server/theories/credibility'
   let {
@@ -174,9 +174,11 @@
         <p><strong>{fr ? 'Critère de vérification' : 'Test'}</strong> · {point.test[lang]}</p>
         <div class="objection">
           <strong
-            >{$spanishTheory ? 'Modelo del mundo' : 'World Model'} · {outcomes[result.status][
-              lang
-            ]}</strong
+            >{$theoryEdition
+              ? $theoryEdition === 'pt-br'
+                ? 'Modelo do mundo'
+                : 'Modelo del mundo'
+              : 'World Model'} · {outcomes[result.status][lang]}</strong
           >
           <p>{result.label[lang]}</p>
           {#each result.anchors as ref, index (index)}

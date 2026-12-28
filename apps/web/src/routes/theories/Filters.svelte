@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { spanishTheory, locale, link } from '$lib/i18n'
+  import { theoryEdition, locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
@@ -38,7 +38,9 @@
   }
   const count = $derived(Object.keys(data.filters).length)
   const languages = $derived(
-    new Intl.DisplayNames([$spanishTheory ? 'es' : $locale], { type: 'language' }),
+    new Intl.DisplayNames([$theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale)], {
+      type: 'language',
+    }),
   )
   function label(key: string, value: string) {
     if (key === 'mystery') return data.mysteries.find((m) => m.slug === value)?.question[$locale]

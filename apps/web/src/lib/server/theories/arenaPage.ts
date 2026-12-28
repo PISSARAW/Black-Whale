@@ -1,4 +1,4 @@
-import { theoryPresentation } from '$lib/server/theories/spanish'
+import { theoryPresentation } from '$lib/server/theories/translations'
 import { error, type ServerLoad } from '@sveltejs/kit'
 import { visiblePeople } from '../warPeople'
 import { theories } from './catalog'

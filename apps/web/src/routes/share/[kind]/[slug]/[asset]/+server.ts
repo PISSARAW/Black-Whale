@@ -1,4 +1,4 @@
-import { spanish } from '$lib/server/theories/spanish'
+import { translationFor } from '$lib/server/theories/translations'
 import { cardArt } from '$lib/server/theories/cardArt'
 import { error } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'
@@ -28,15 +28,10 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
   const { chapter, profiles } = await directory(url, cookies)
   const card = findCard(profiles, { kind, slug }, locale)
   if (!card) error(404)
-  const es = isSpanishCard(kind, url)
-  if (es) {
-    Object.assign(card, { chapterLabel: 'Cap.' })
-    card.title = spanish(card.title)
-    card.label = 'TEORÍA DE FANS'
-    card.footer = 'Descubre la teoría'
-  }
+  const lang = cardLanguage(kind, url)
+  if (lang) localizeCard(card, lang)
   const badge = asset === 'badge.svg'
-  const language = es ? 'es' : locale
+  const language = lang ?? locale
   const body = badge
     ? badgeSvg(card, chapter)
     : await cardPng(cardSvg(card, chapter, await cardArt()))
@@ -51,10 +46,19 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
   })
 }
 
-function isSpanishCard(kind: string, url: URL) {
-  return kind === 'theory' && url.searchParams.get('lang') === 'es'
+function cardLanguage(kind: string, url: URL) {
+  const lang = url.searchParams.get('lang')
+  return kind === 'theory' && (lang === 'es' || lang === 'pt-BR') ? lang : undefined
 }
 
 function responseBody(body: string | Uint8Array) {
   return typeof body === 'string' ? body : new Uint8Array(body)
+}
+
+function localizeCard(card: NonNullable<ReturnType<typeof findCard>>, lang: 'pt-BR' | 'es') {
+  const pt = lang === 'pt-BR'
+  Object.assign(card, { chapterLabel: 'Cap.' })
+  card.title = translationFor(lang)!(card.title)
+  card.label = pt ? 'TEORIA DE FÃS' : 'TEORÍA DE FANS'
+  card.footer = pt ? 'Conheça a teoria' : 'Descubre la teoría'
 }

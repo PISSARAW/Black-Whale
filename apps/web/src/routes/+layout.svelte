@@ -1,7 +1,7 @@
 <script lang="ts">
   import { trackNavigation } from '$lib/search/currentView'
   import AlertBadge from '$lib/alerts/AlertBadge.svelte'
-  import SpanishTheoryNav from '$lib/components/SpanishTheoryNav.svelte'
+  import TheoryEditionNav from '$lib/components/TheoryEditionNav.svelte'
   import ArabicShell from '$lib/i18n/tour/ArabicShell.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import AppGrid from '$lib/search/AppGrid.svelte'
@@ -24,7 +24,7 @@
   import {
     portugueseWalk,
     spanishWalk,
-    spanishTheory,
+    theoryEdition,
     arabicWalk,
     link,
     locale,
@@ -130,8 +130,8 @@
 <svelte:window onkeydown={handleKeydown} />
 <Analytics websiteId={data.analyticsWebsiteId} />
 
-{#if $spanishTheory}
-  <SpanishTheoryNav />
+{#if $theoryEdition}
+  <TheoryEditionNav />
   <main id="main-content"><slot /></main>
 {:else if localizedWalk}
   <ArabicShell portuguese={$portugueseWalk} spanish={$spanishWalk}><slot /></ArabicShell>

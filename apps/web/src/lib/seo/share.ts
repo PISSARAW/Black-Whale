@@ -1,3 +1,4 @@
+import { theoryTag, type TheoryEdition } from '../i18n/theoryPath'
 import { localizePath, type Locale } from '../i18n/config'
 import { absoluteUrl, SITE_NAME } from './config'
 import { escapeXml } from './xml'
@@ -12,12 +13,12 @@ type Document = {
   title: string
 }
 
-export function shareKit(doc: Document, locale: Locale, spanish = false) {
+export function shareKit(doc: Document, locale: Locale, edition?: TheoryEdition) {
   const fr = locale === 'fr'
   const slug = doc.path.split('/').at(-1)
   const base = '/share/' + doc.kind + '/' + slug + '/'
-  const chapter = '?chapter=' + doc.chapter + (spanish ? '&lang=es' : '')
-  const pagePath = spanish ? '/es' + doc.path : localizePath(doc.path, locale)
+  const chapter = '?chapter=' + doc.chapter + (edition ? '&lang=' + theoryTag(edition) : '')
+  const pagePath = edition ? '/' + edition + doc.path : localizePath(doc.path, locale)
   const url = absoluteUrl(pagePath + (doc.historical ? '?chapter=' + doc.chapter : ''))
   const version = doc.kind === 'theory' ? '&v=gold2' : '&v=gold1'
   const card = absoluteUrl(localizePath(base + 'card.png', locale) + chapter + version)
@@ -25,7 +26,7 @@ export function shareKit(doc: Document, locale: Locale, spanish = false) {
   const credit = doc.author + ' · ' + doc.platform
   const heading = doc.kind === 'creator' ? (fr ? 'Théories de fans' : 'Fan theories') : doc.title
   const title = heading + ' — ' + credit
-  const marker = (spanish ? ' · Cap. ' : ' · Ch. ') + doc.chapter
+  const marker = (edition ? ' · Cap. ' : ' · Ch. ') + doc.chapter
   const alt = title + marker + ' · ' + SITE_NAME
   const html =
     '<a href="' +

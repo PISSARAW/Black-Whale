@@ -4,7 +4,7 @@
   import { DEFAULT_IMAGE, SITE_NAME, TWITTER_CARD, absoluteUrl, pageTitle } from '$lib/seo/config'
   import { fullTheoryPath } from '$lib/i18n/theoryPath'
   import {
-    spanishTheory,
+    theoryEdition,
     portugueseWalk,
     spanishWalk,
     arabicWalk,
@@ -55,7 +55,7 @@
   // distinct documents — the canonical always points at the bare path.
   let canonical = $derived(
     absoluteUrl(
-      $spanishTheory
+      $theoryEdition
         ? $page.url.pathname
         : canonicalPath
           ? localizePath(canonicalPath, $locale)
@@ -95,6 +95,7 @@
   {/each}
   {#if fullTheoryPath($routePath) && ($routePath === '/theories' || $routePath.startsWith('/theories/arena'))}
     <link rel="alternate" hreflang="es" href={absoluteUrl('/es' + $routePath)} />
+    <link rel="alternate" hreflang="pt-BR" href={absoluteUrl('/pt-br' + $routePath)} />
   {/if}
   {#if $routePath === '/tour' && !canonicalPath}
     <link rel="alternate" hreflang="pt-BR" href={absoluteUrl('/pt-br/tour')} />
@@ -125,9 +126,9 @@
   {/if}
   <meta
     property="og:locale"
-    content={$portugueseWalk
+    content={$portugueseWalk || $theoryEdition === 'pt-br'
       ? 'pt_BR'
-      : $spanishWalk || $spanishTheory
+      : $spanishWalk || $theoryEdition
         ? 'es_ES'
         : $arabicWalk
           ? 'ar_SA'

@@ -1,10 +1,11 @@
+import { theoryTag, type TheoryEdition } from '../i18n/theoryPath'
 import { localizePath, type Locale } from '../i18n/config'
 import type { Revision } from '../server/theories/registry'
 import { absoluteUrl, SITE_NAME, SITE_URL } from './config'
 
 type Document = { path: string; profile: string; entry: { current: Revision } }
 
-export function theoryMetadata(data: Document, locale: Locale, spanish = false) {
+export function theoryMetadata(data: Document, locale: Locale, edition?: TheoryEdition) {
   const row = data.entry.current
   const source = row.sources[0]
   const headline = row.title[locale]
@@ -12,14 +13,18 @@ export function theoryMetadata(data: Document, locale: Locale, spanish = false) 
     headline +
     ' · ' +
     source.author +
-    (spanish
-      ? ' | Teoría de Hunter × Hunter'
-      : locale === 'fr'
-        ? ' | Théorie Hunter × Hunter'
-        : ' | Hunter × Hunter theory')
+    (edition === 'pt-br'
+      ? ' | Teoria de Hunter × Hunter'
+      : edition
+        ? ' | Teoría de Hunter × Hunter'
+        : locale === 'fr'
+          ? ' | Théorie Hunter × Hunter'
+          : ' | Hunter × Hunter theory')
   const description = source.author + ' (' + source.platform + ') — ' + row.summary[locale]
-  const url = absoluteUrl(spanish ? '/es' + data.path : localizePath(data.path, locale))
-  const profile = absoluteUrl(spanish ? '/es' + data.profile : localizePath(data.profile, locale))
+  const url = absoluteUrl(edition ? '/' + edition + data.path : localizePath(data.path, locale))
+  const profile = absoluteUrl(
+    edition ? '/' + edition + data.profile : localizePath(data.profile, locale),
+  )
   const citation = row.sources.map((item) => ({
     '@type': 'CreativeWork',
     name: item.originalTitle ?? headline,
@@ -41,7 +46,7 @@ export function theoryMetadata(data: Document, locale: Locale, spanish = false) 
       headline,
       description,
       url,
-      inLanguage: spanish ? 'es' : locale,
+      inLanguage: edition ? theoryTag(edition) : locale,
       mainEntityOfPage: url,
       author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
       about: { '@type': 'CreativeWorkSeries', name: 'Hunter × Hunter' },

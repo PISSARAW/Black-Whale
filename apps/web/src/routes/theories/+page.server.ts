@@ -1,5 +1,5 @@
-import { theoryPresentation, matchesSpanish } from '$lib/server/theories/spanish'
-import { spanishTheoryPath } from '$lib/i18n/theoryPath'
+import { theoryPresentation, matchesTranslation } from '$lib/server/theories/translations'
+import { theoryEditionFor } from '$lib/i18n/theoryPath'
 import { includeEarthStudy } from '$lib/server/theories/earth/catalogue'
 import { visibleComparisons } from '$lib/server/theories/comparisons'
 import { discover } from '$lib/server/theories/discovery'
@@ -109,7 +109,8 @@ function searchMatches(
   url: URL,
 ) {
   const matches = new Set((query ? registryAt(theories, chapter, query) : visible).map((r) => r.id))
-  if (query && spanishTheoryPath(url.pathname))
-    for (const row of visible) if (matchesSpanish(row.current, query)) matches.add(row.id)
+  const code = theoryEditionFor(url.pathname)
+  if (query && code)
+    for (const row of visible) if (matchesTranslation(row.current, query, code)) matches.add(row.id)
   return matches
 }

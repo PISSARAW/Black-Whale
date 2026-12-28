@@ -6,7 +6,7 @@
   import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
-  import { chapterAbbreviation, spanishTheory, locale, link as localLink } from '$lib/i18n'
+  import { chapterAbbreviation, theoryEdition, locale, link as localLink } from '$lib/i18n'
   import type { PageData } from './$types'
   import CatalogueSeo from './CatalogueSeo.svelte'
   type Full = Extract<PageData['entries'][number], { previous: unknown }>
@@ -31,14 +31,16 @@
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const title = $derived(
-    $spanishTheory
-      ? 'Teorías de la guerra de sucesión'
+    $theoryEdition
+      ? $theoryEdition === 'pt-br'
+        ? 'Teorias sobre a Guerra de Sucessão'
+        : 'Teorías de la guerra de sucesión'
       : fr
         ? 'Théories de la guerre de succession'
         : 'Succession War theories',
   )
   const date = $derived(
-    new Intl.DateTimeFormat($spanishTheory ? 'es' : $locale, {
+    new Intl.DateTimeFormat($theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale), {
       dateStyle: 'long',
       timeZone: 'UTC',
     }),
@@ -86,7 +88,15 @@
         {#if point.delta !== null && point.delta !== 0}
           <strong
             >{point.delta > 0 ? '+' : ''}{point.delta}
-            {$spanishTheory ? (Math.abs(point.delta) === 1 ? 'punto' : 'puntos') : 'points'}</strong
+            {$theoryEdition === 'pt-br'
+              ? Math.abs(point.delta) === 1
+                ? 'ponto'
+                : 'pontos'
+              : $theoryEdition
+                ? Math.abs(point.delta) === 1
+                  ? 'punto'
+                  : 'puntos'
+                : 'points'}</strong
           >
         {/if}
         {#if point.prerequisites.length}
@@ -202,8 +212,8 @@
       ? 'Recherchez une théorie Hunter × Hunter par auteur ou personnage. Suivez son évolution chapitre par chapitre et comparez les indices du manga avec les objections des fans.'
       : 'Search the Hunter × Hunter theory database by creator or character. Track each theory chapter by chapter and compare manga evidence with fan objections.'}
   </p>
-  {#if !$spanishTheory}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a
-    >{/if}
+  {#if !$theoryEdition}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a> ·
+    <a href={'/pt-br/theories?chapter=' + data.chapter} hreflang="pt-BR">Português (Brasil)</a>{/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>

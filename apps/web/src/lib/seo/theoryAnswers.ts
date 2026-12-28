@@ -15,8 +15,9 @@ function quote(title: string, locale: Locale) {
   return locale === 'fr' ? '« ' + title + ' »' : '“' + title + '”'
 }
 
-function theoryQuestion(title: string, language: Locale | 'es') {
+function theoryQuestion(title: string, language: Locale | 'es' | 'pt-BR') {
   if (title.endsWith('?')) return title
+  if (language === 'pt-BR') return 'O que propõe a teoria “' + title + '”?'
   if (language === 'es') return '¿Qué propone la teoría «' + title + '»?'
   return language === 'fr'
     ? 'Que dit la théorie ' + quote(title, language) + ' ?'
@@ -25,38 +26,41 @@ function theoryQuestion(title: string, language: Locale | 'es') {
 
 export function theoryAnswers(
   row: Revision,
-  language: Locale | 'es',
+  language: Locale | 'es' | 'pt-BR',
   page: string,
 ): CitableAnswer[] {
   const spanish = language === 'es'
-  const locale = spanish ? 'en' : language
+  const pt = language === 'pt-BR'
+  const locale = spanish || pt ? 'en' : language
   const fr = locale === 'fr'
   const source = row.sources[0]
   const title = row.title[locale]
   const { author, platform, published } = source
   const credit = source.credit?.[locale]
   const publication = source.originalTitle ? ' ' + quote(source.originalTitle, locale) : ''
-  const attribution = spanish
-    ? 'Publicación de ' + author + ' en ' + platform + ' del ' + published + publication + '.'
-    : fr
-      ? 'La publication' +
-        publication +
-        ' de ' +
-        author +
-        ' sur ' +
-        platform +
-        ' date du ' +
-        published +
-        '.'
-      : 'The post' +
-        publication +
-        ' by ' +
-        author +
-        ' on ' +
-        platform +
-        ' is dated ' +
-        published +
-        '.'
+  const attribution = pt
+    ? 'Publicação de ' + author + ' em ' + platform + ' de ' + published + publication + '.'
+    : spanish
+      ? 'Publicación de ' + author + ' en ' + platform + ' del ' + published + publication + '.'
+      : fr
+        ? 'La publication' +
+          publication +
+          ' de ' +
+          author +
+          ' sur ' +
+          platform +
+          ' date du ' +
+          published +
+          '.'
+        : 'The post' +
+          publication +
+          ' by ' +
+          author +
+          ' on ' +
+          platform +
+          ' is dated ' +
+          published +
+          '.'
   return [
     {
       id: 'qa-theory',
@@ -68,11 +72,12 @@ export function theoryAnswers(
     {
       id: 'qa-source',
       url: page + '#qa-source',
-      question: spanish
-        ? '¿Qué publicación de ' + author + ' se cita?'
-        : fr
-          ? 'Quelle publication de ' + author + ' est citée ?'
-          : 'Which post by ' + author + ' is cited?',
+      question: {
+        'pt-BR': 'Qual publicação de ' + author + ' é citada?',
+        es: '¿Qué publicación de ' + author + ' se cita?',
+        fr: 'Quelle publication de ' + author + ' est citée ?',
+        en: 'Which post by ' + author + ' is cited?',
+      }[language],
       answer: attribution,
       citations: [source.url],
     },

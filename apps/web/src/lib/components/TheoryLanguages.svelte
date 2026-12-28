@@ -2,7 +2,7 @@
   import { absoluteUrl } from '$lib/seo/config'
   import { theoryLanguages } from '$lib/seo/theoryLanguages'
   import { isLocale } from '$lib/i18n/config'
-  import { locale, spanishTheory } from '$lib/i18n'
+  import { locale, theoryEdition } from '$lib/i18n'
   let { path, suffix }: { path: string; suffix: string } = $props()
   const editions = $derived(theoryLanguages(path).filter(({ code }) => !isLocale(code)))
 </script>
@@ -15,17 +15,18 @@
 
 <details>
   <summary
-    >{$spanishTheory
-      ? 'Otros idiomas'
+    >{$theoryEdition
+      ? $theoryEdition === 'pt-br'
+        ? 'Outros idiomas'
+        : 'Otros idiomas'
       : $locale === 'fr'
-        ? 'Espagnol et 9 éditions abrégées'
-        : 'Spanish and 9 short editions'}</summary
+        ? 'Espagnol, portugais et 8 éditions abrégées'
+        : 'Spanish, Portuguese and 8 short editions'}</summary
   >
   <nav data-sveltekit-reload>
     {#each editions as edition (edition.code)}
-      {#if !$spanishTheory || edition.code !== 'es'}<a
-          href={edition.path + suffix}
-          hreflang={edition.tag}>{edition.tag}</a
+      {#if edition.code !== $theoryEdition}<a href={edition.path + suffix} hreflang={edition.tag}
+          >{edition.tag}</a
         >{/if}
     {/each}
   </nav>

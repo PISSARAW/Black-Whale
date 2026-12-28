@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, locale, spanishTheory } from '$lib/i18n'
+  import { chapterAbbreviation, locale, theoryEdition } from '$lib/i18n'
   import { scoreHistory, evidenceCounts, type Point } from './scoreHistory'
   let {
     history,
@@ -30,7 +30,14 @@
           ' · V' +
           p.version +
           ' · ' +
-          (p.score ?? ($spanishTheory ? 'sin evaluar' : fr ? 'non évaluée' : 'unrated')),
+          (p.score ??
+            ($theoryEdition
+              ? $theoryEdition === 'pt-br'
+                ? 'sem avaliação'
+                : 'sin evaluar'
+              : fr
+                ? 'non évaluée'
+                : 'unrated')),
       )
       .join(', '),
   )
@@ -40,8 +47,10 @@
   <div class="counts">
     <span
       >{assessment.covered}/{assessment.total}
-      {$spanishTheory && assessment.total === 1
-        ? 'hipótesis evaluada'
+      {$theoryEdition && assessment.total === 1
+        ? $theoryEdition === 'pt-br'
+          ? 'hipótese avaliada'
+          : 'hipótesis evaluada'
         : fr
           ? 'hypothèses évaluées'
           : 'claims assessed'}</span
@@ -55,8 +64,10 @@
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
           · {latest.delta > 0 ? '+' : ''}{latest.delta}
-          {$spanishTheory && Math.abs(latest.delta) === 1
-            ? 'punto en el cap.'
+          {$theoryEdition && Math.abs(latest.delta) === 1
+            ? $theoryEdition === 'pt-br'
+              ? 'ponto no cap.'
+              : 'punto en el cap.'
             : fr
               ? 'points au ch.'
               : 'points at ch.'}

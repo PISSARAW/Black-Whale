@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { chapterAbbreviation, spanishTheory, locale, link } from '$lib/i18n'
+  import { chapterAbbreviation, theoryEdition, locale, link } from '$lib/i18n'
   import { parallelTimelinePath } from '$lib/reading/storylines'
   import { warPages } from '$lib/war/pages'
   import type { PageData } from './$types'
@@ -19,7 +19,9 @@
     <a href={$link(parallelTimelinePath(data.chapter))}
       >{fr ? 'Chronologie parallèle' : 'Parallel timeline'}</a
     >
-    <a href={$link(warPages.network.path + cap)}>{$spanishTheory ? 'Alianzas' : 'Alliances'}</a>
+    <a href={$link(warPages.network.path + cap)}
+      >{$theoryEdition ? ($theoryEdition === 'pt-br' ? 'Alianças' : 'Alianzas') : 'Alliances'}</a
+    >
     <a href={$link(warPages.cases.path + cap)}>{fr ? 'Enquêtes à bord' : 'Cases aboard'}</a>
   </div>
   {#if person}

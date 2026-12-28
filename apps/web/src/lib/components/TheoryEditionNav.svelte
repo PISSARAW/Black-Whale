@@ -1,15 +1,21 @@
 <script lang="ts">
   import { page } from '$app/stores'
-  import { routePath } from '$lib/i18n'
+  import { routePath, theoryEdition } from '$lib/i18n'
+  const pt = $derived($theoryEdition === 'pt-br')
+  const prefix = $derived('/' + $theoryEdition)
   const chapter = $derived($page.url.searchParams.get('chapter'))
   const suffix = $derived(chapter ? '?chapter=' + encodeURIComponent(chapter) : '')
 </script>
 
 <header class="theory-nav">
-  <a href="/es/black-whale">Black Whale</a>
-  <a href={'/es/theories' + suffix}>Teorías</a>
-  <a href={'/es/theories/arena' + suffix}>Arena</a>
+  <a href={prefix + '/black-whale'}>Black Whale</a>
+  <a href={prefix + '/theories' + suffix}>{pt ? 'Teorias' : 'Teorías'}</a>
+  <a href={prefix + '/theories/arena' + suffix}>Arena</a>
   <nav aria-label="Idioma">
+    {#if pt}<a href={'/es' + $routePath + $page.url.search} hreflang="es">Español</a>{:else}<a
+        href={'/pt-br' + $routePath + $page.url.search}
+        hreflang="pt-BR">Português (Brasil)</a
+      >{/if} ·
     <a href={$routePath + $page.url.search} hreflang="en">English</a> ·
     <a href={'/fr' + $routePath + $page.url.search} hreflang="fr">Français</a>
   </nav>

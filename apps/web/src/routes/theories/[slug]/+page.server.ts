@@ -1,4 +1,4 @@
-import { theoryPresentation } from '$lib/server/theories/spanish'
+import { theoryPresentation } from '$lib/server/theories/translations'
 import { crosscheck } from '$lib/server/theories/crosschecks'
 import { withFeasibility } from '$lib/server/theories/feasibility/world'
 import { reviewedHypothesesAt } from '$lib/server/theories/hypothesisReviews'

@@ -49,7 +49,7 @@
   <div class={data.view}>
     {#if data.earthStudy && data.page === 1}
       <article id="hunter-earth">
-        <small>Hunter Earth · Bruney · Ch. 359</small>
+        <small>Hunter Earth · Bruney · {$chapterAbbreviation} 359</small>
         <h2>
           <a
             data-sveltekit-reload

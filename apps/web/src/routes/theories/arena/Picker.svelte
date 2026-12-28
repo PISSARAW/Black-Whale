@@ -26,15 +26,17 @@
     <input
       type="search"
       bind:value={query}
-      placeholder={$theoryEdition === 'it'
-        ? 'Titolo, autore o ID'
-        : $theoryEdition === 'id'
-          ? 'Judul, penulis, atau ID'
-          : $theoryEdition === 'ar'
-            ? 'العنوان أو المؤلف أو المعرّف'
-            : fr
-              ? 'Titre, auteur ou identifiant'
-              : 'Title, author or ID'}
+      placeholder={$theoryEdition === 'de'
+        ? 'Titel, Autor oder ID'
+        : $theoryEdition === 'it'
+          ? 'Titolo, autore o ID'
+          : $theoryEdition === 'id'
+            ? 'Judul, penulis, atau ID'
+            : $theoryEdition === 'ar'
+              ? 'العنوان أو المؤلف أو المعرّف'
+              : fr
+                ? 'Titre, auteur ou identifiant'
+                : 'Title, author or ID'}
     />
   </label>
   <label

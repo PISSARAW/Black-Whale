@@ -175,19 +175,21 @@
         <div class="objection">
           <strong
             >{$theoryEdition
-              ? $theoryEdition === 'it'
-                ? 'Vincoli del mondo narrativo'
-                : $theoryEdition === 'id'
-                  ? 'Batasan dunia cerita'
-                  : $theoryEdition === 'ar'
-                    ? 'قيود عالم القصة'
-                    : $theoryEdition === 'ja'
-                      ? '作中の制約'
-                      : $theoryEdition === 'ru'
-                        ? 'Модель мира'
-                        : $theoryEdition === 'pt-br'
-                          ? 'Modelo do mundo'
-                          : 'Modelo del mundo'
+              ? $theoryEdition === 'de'
+                ? 'Grenzen der erzählten Welt'
+                : $theoryEdition === 'it'
+                  ? 'Vincoli del mondo narrativo'
+                  : $theoryEdition === 'id'
+                    ? 'Batasan dunia cerita'
+                    : $theoryEdition === 'ar'
+                      ? 'قيود عالم القصة'
+                      : $theoryEdition === 'ja'
+                        ? '作中の制約'
+                        : $theoryEdition === 'ru'
+                          ? 'Модель мира'
+                          : $theoryEdition === 'pt-br'
+                            ? 'Modelo do mundo'
+                            : 'Modelo del mundo'
               : 'World Model'} · {outcomes[result.status][lang]}</strong
           >
           <p>{result.label[lang]}</p>
@@ -254,15 +256,17 @@
                       >{fr ? 'Références communes' : 'Shared references'} · {link.common
                         .map((n) =>
                           n === 'volume-0'
-                            ? $theoryEdition === 'it'
-                              ? 'Volume 0'
-                              : $theoryEdition === 'id'
-                                ? 'Jilid 0'
-                                : $theoryEdition === 'ar'
-                                  ? 'المجلد 0'
-                                  : $theoryEdition === 'ja'
-                                    ? '第0巻'
-                                    : 'Vol. 0'
+                            ? $theoryEdition === 'de'
+                              ? 'Band 0'
+                              : $theoryEdition === 'it'
+                                ? 'Volume 0'
+                                : $theoryEdition === 'id'
+                                  ? 'Jilid 0'
+                                  : $theoryEdition === 'ar'
+                                    ? 'المجلد 0'
+                                    : $theoryEdition === 'ja'
+                                      ? '第0巻'
+                                      : 'Vol. 0'
                             : $theoryChapter(n),
                         )
                         .join(', ')}</small

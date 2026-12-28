@@ -16,6 +16,7 @@ import {
   portuguese,
   russian,
   japanese,
+  german,
   italian,
   indonesian,
   arabic,
@@ -29,6 +30,9 @@ import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
 
+import deContent from './german/content.json'
+import deUi from './german/ui.json'
+import deTitles from './editions/de.json'
 import itContent from './italian/content.json'
 import itUi from './italian/ui.json'
 import itTitles from './editions/it.json'
@@ -72,6 +76,14 @@ const arabicAbilities: Record<string, string> = {
   'Convert Hands': 'تبديل الأيدي',
 }
 describe.each([
+  {
+    code: 'de',
+    content: deContent,
+    translate: german,
+    titlePattern: /^[A-ZÄÖÜ].+\?$/,
+    letters: 'belegt keine',
+    swap: 'belegen keine',
+  },
   {
     code: 'it',
     content: itContent,
@@ -215,7 +227,7 @@ describe.each([
   })
 })
 
-it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi])(
+it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi])(
   'keeps every interface key and placeholder %#',
   (dictionary) => {
     for (const key of Object.keys(esUi)) {
@@ -257,6 +269,7 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['de', deTitles, german],
   ['it', itTitles, italian],
   ['id', idTitles, indonesian],
   ['ar', arTitles, arabic],
@@ -276,6 +289,7 @@ it.each([
 )
 
 it.each([
+  ['de', deContent],
   ['it', itContent],
   ['id', idContent],
   ['ar', ar],
@@ -303,6 +317,7 @@ it.each([
 
 it.each([
   ['ja', jaUi, /[ぁ-鿿]/u],
+  ['de', deUi, /[A-Za-z]/],
   ['it', itUi, /[A-Za-z]/],
   ['id', idUi, /[A-Za-z]/],
   ['ar', arUi, /[ء-ي]/u],
@@ -441,4 +456,39 @@ it('separates Italian questions from claims and keeps the limits of the evidence
     'al servizio di Benjamin',
   )
   expect(italian('Ties point to a maid')).toContain('cravatte')
+})
+
+it('keeps German hypotheses declarative and preserves the limits of the evidence', () => {
+  const entries = registryAt(theories, 420)
+  const { hypotheses } = theoryPresentation(new URL('https://example.com/de/theories/arena'), {
+    rows: entries.map((row) => row.current),
+    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+  })
+  expect(hypotheses).toHaveLength(384)
+  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
+  for (const [, , , en] of questions) expect(german(en), en).toMatch(/\?$/)
+  expect(
+    german('Myuhan’s death identifies the target. No speaker is identified by diction.'),
+  ).toContain('verrät nicht, wer spricht')
+  expect(german('A tie sends Halkenburg himself')).toContain('gleichem Abstand')
+  expect(
+    german('A counter requiring death risks the book closing before Chrollo returns.'),
+  ).toContain('Gegenangriff')
+  expect(
+    german(
+      'Pooling curses from twenty one-year-olds might bridge the gap at odds with Beyond’s human rights rhetoric.',
+    ),
+  ).toContain('zwanzig einjährigen Kindern')
+  expect(
+    german('The speaker uses ore and reads Furykov’s aura without seeing his face.'),
+  ).toContain('„ore“')
+  expect(german('Yushohi is Benjamin’s assassin and Fugetsu lacks protection.')).toContain(
+    'in Benjamins Diensten',
+  )
+  expect(
+    german(
+      'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
+    ),
+  ).toContain('Keiner von beiden ist als Kind Beyonds identifiziert')
+  expect(german('Urgency at the Bureau cannot diagnose infection.')).toContain('Justizbehörde')
 })

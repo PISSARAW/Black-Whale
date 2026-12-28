@@ -1,7 +1,7 @@
 import type { Locale } from '../i18n/config'
 import type { Revision } from '../server/theories/registry'
 
-type TheoryLanguage = Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar' | 'id' | 'it'
+type TheoryLanguage = Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar' | 'id' | 'it' | 'de'
 type Source = Revision['sources'][number]
 export type AnswerItem = { title: Revision['title']; source: Source }
 export type CitableAnswer = {
@@ -21,6 +21,7 @@ function theoryQuestion(title: string, language: TheoryLanguage) {
   if (language === 'ja') return title.endsWith('？') ? title : '「' + title + '」とはどんな説？'
   if (title.endsWith('?')) return title
   const questions = {
+    de: 'Was besagt die Theorie „' + title + '“?',
     it: 'Che cosa sostiene la teoria «' + title + '»?',
     id: 'Apa isi teori “' + title + '”?',
     ru: 'В чём суть теории «' + title + '»?',
@@ -53,6 +54,14 @@ function sourceAttribution(source: Source, language: TheoryLanguage, locale: Loc
       'です。'
     )
   return {
+    de:
+      (source.originalTitle ? '„' + source.originalTitle + '“ von ' : 'Beitrag von ') +
+      author +
+      ' auf ' +
+      platform +
+      ' (' +
+      published +
+      ').',
     it: 'Pubblicazione di ' + author + ' su ' + platform + ' del ' + published + publication + '.',
     id: 'Publikasi ' + author + ' di ' + platform + ' pada ' + published + publication + '.',
     ru:
@@ -105,6 +114,7 @@ export function theoryAnswers(
       id: 'qa-source',
       url: page + '#qa-source',
       question: {
+        de: 'Welcher Beitrag von ' + author + ' wird zitiert?',
         it: 'Quale pubblicazione di ' + author + ' viene citata?',
         id: 'Publikasi mana dari ' + author + ' yang dirujuk?',
         ar: 'ما المنشور الذي استُشهد به من أعمال ' + author + '؟',

@@ -31,25 +31,19 @@
   }
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
-  const title = $derived(
-    $theoryEdition
-      ? $theoryEdition === 'it'
-        ? 'Teorie sulla guerra di successione'
-        : $theoryEdition === 'id'
-          ? 'Teori Perang Suksesi'
-          : $theoryEdition === 'ar'
-            ? 'نظريات صراع الخلافة'
-            : $theoryEdition === 'ja'
-              ? '王位継承戦の考察'
-              : $theoryEdition === 'ru'
-                ? 'Теории о войне за престол'
-                : $theoryEdition === 'pt-br'
-                  ? 'Teorias sobre a Guerra de Sucessão'
-                  : 'Teorías de la guerra de sucesión'
-      : fr
-        ? 'Théories de la guerre de succession'
-        : 'Succession War theories',
-  )
+  const titles = {
+    de: 'Theorien zum Thronfolgekrieg',
+    it: 'Teorie sulla guerra di successione',
+    id: 'Teori Perang Suksesi',
+    ar: 'نظريات صراع الخلافة',
+    ja: '王位継承戦の考察',
+    ru: 'Теории о войне за престол',
+    'pt-br': 'Teorias sobre a Guerra de Sucessão',
+    es: 'Teorías de la guerra de sucesión',
+    fr: 'Théories de la guerre de succession',
+    en: 'Succession War theories',
+  }
+  const title = $derived(titles[$theoryEdition ?? $locale])
   const date = $derived(
     new Intl.DateTimeFormat($theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale), {
       dateStyle: 'long',
@@ -98,27 +92,31 @@
         {#if point.delta !== null && point.delta !== 0}
           <strong
             >{point.delta > 0 ? '+' : ''}{point.delta}
-            {$theoryEdition === 'it'
+            {$theoryEdition === 'de'
               ? Math.abs(point.delta) === 1
-                ? 'punto'
-                : 'punti'
-              : $theoryEdition === 'id'
-                ? 'poin'
-                : $theoryEdition === 'ar'
-                  ? 'نقطة'
-                  : $theoryEdition === 'ja'
-                    ? '点'
-                    : $theoryEdition === 'ru'
-                      ? russianPoints(point.delta)
-                      : $theoryEdition === 'pt-br'
-                        ? Math.abs(point.delta) === 1
-                          ? 'ponto'
-                          : 'pontos'
-                        : $theoryEdition
+                ? 'Punkt'
+                : 'Punkte'
+              : $theoryEdition === 'it'
+                ? Math.abs(point.delta) === 1
+                  ? 'punto'
+                  : 'punti'
+                : $theoryEdition === 'id'
+                  ? 'poin'
+                  : $theoryEdition === 'ar'
+                    ? 'نقطة'
+                    : $theoryEdition === 'ja'
+                      ? '点'
+                      : $theoryEdition === 'ru'
+                        ? russianPoints(point.delta)
+                        : $theoryEdition === 'pt-br'
                           ? Math.abs(point.delta) === 1
-                            ? 'punto'
-                            : 'puntos'
-                          : 'points'}</strong
+                            ? 'ponto'
+                            : 'pontos'
+                          : $theoryEdition
+                            ? Math.abs(point.delta) === 1
+                              ? 'punto'
+                              : 'puntos'
+                            : 'points'}</strong
           >
         {/if}
         {#if point.prerequisites.length}
@@ -244,6 +242,9 @@
     >
     ·
     <a data-sveltekit-reload href={'/it/theories?chapter=' + data.chapter} hreflang="it">Italiano</a
+    >
+    ·
+    <a data-sveltekit-reload href={'/de/theories?chapter=' + data.chapter} hreflang="de">Deutsch</a
     >{/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>

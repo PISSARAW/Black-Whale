@@ -1,5 +1,8 @@
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
+import deContent from './german/content.json'
+import deClaims from './german/claims.json'
+import deUi from './german/ui.json'
 import itContent from './italian/content.json'
 import itClaims from './italian/claims.json'
 import itUi from './italian/ui.json'
@@ -33,6 +36,9 @@ export function spanish(text: string) {
 export function portuguese(text: string) {
   return Object.hasOwn(pt, text) ? (pt as Record<string, string>)[text] : text
 }
+export function german(text: string) {
+  return Object.hasOwn(deContent, text) ? (deContent as Record<string, string>)[text] : text
+}
 export function italian(text: string) {
   return Object.hasOwn(itContent, text) ? (itContent as Record<string, string>)[text] : text
 }
@@ -49,6 +55,7 @@ export function russian(text: string) {
   return Object.hasOwn(ru, text) ? (ru as Record<string, string>)[text] : text
 }
 export function translationFor(tag: string) {
+  if (tag === 'de') return german
   if (tag === 'it') return italian
   if (tag === 'id') return indonesian
   if (tag === 'ar') return arabic
@@ -64,8 +71,18 @@ const claimLabels: Partial<Record<TheoryEdition, Record<string, string>>> = {
   ar: arClaims,
   id: idClaims,
   it: itClaims,
+  de: deClaims,
 }
-const interfaceLabels = { it: itUi, id: idUi, ja: jaUi, ar: arUi, ru: ruUi, es: ui, 'pt-br': ptUi }
+const interfaceLabels = {
+  de: deUi,
+  it: itUi,
+  id: idUi,
+  ja: jaUi,
+  ar: arUi,
+  ru: ruUi,
+  es: ui,
+  'pt-br': ptUi,
+}
 
 export function matchesTranslation(row: Revision, query: string, code: TheoryEdition) {
   const translate = translationFor(code)!

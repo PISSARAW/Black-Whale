@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { routePath, theoryEdition } from '$lib/i18n'
+  const de = $derived($theoryEdition === 'de')
   const it = $derived($theoryEdition === 'it')
   const id = $derived($theoryEdition === 'id')
   const ar = $derived($theoryEdition === 'ar')
@@ -15,37 +16,55 @@
 <header class="theory-nav">
   <a href={prefix + '/black-whale'}>{ar ? 'الحوت الأسود' : 'Black Whale'}</a>
   <a href={prefix + '/theories' + suffix}
-    >{it
-      ? 'Catalogo delle teorie'
-      : id
-        ? 'Katalog teori'
-        : ar
-          ? 'فهرس النظريات'
-          : ja
-            ? '考察一覧'
-            : ru
-              ? 'Теории'
-              : pt
-                ? 'Teorias'
-                : 'Teorías'}</a
+    >{de
+      ? 'Theorienkatalog'
+      : it
+        ? 'Catalogo delle teorie'
+        : id
+          ? 'Katalog teori'
+          : ar
+            ? 'فهرس النظريات'
+            : ja
+              ? '考察一覧'
+              : ru
+                ? 'Теории'
+                : pt
+                  ? 'Teorias'
+                  : 'Teorías'}</a
   >
   <a href={prefix + '/theories/arena' + suffix}
-    >{it
-      ? 'Arena delle teorie'
-      : id
-        ? 'Arena Teori'
-        : ar
-          ? 'ساحة النظريات'
-          : ja
-            ? '考察アリーナ'
-            : ru
-              ? 'Арена'
-              : 'Arena'}</a
+    >{de
+      ? 'Theorien-Arena'
+      : it
+        ? 'Arena delle teorie'
+        : id
+          ? 'Arena Teori'
+          : ar
+            ? 'ساحة النظريات'
+            : ja
+              ? '考察アリーナ'
+              : ru
+                ? 'Арена'
+                : 'Arena'}</a
   >
   <nav
     data-sveltekit-reload
-    aria-label={it ? 'Lingua' : id ? 'Bahasa' : ar ? 'اللغة' : ja ? '言語' : ru ? 'Язык' : 'Idioma'}
+    aria-label={de
+      ? 'Sprache'
+      : it
+        ? 'Lingua'
+        : id
+          ? 'Bahasa'
+          : ar
+            ? 'اللغة'
+            : ja
+              ? '言語'
+              : ru
+                ? 'Язык'
+                : 'Idioma'}
   >
+    {#if !de}<a href={'/de' + $routePath + $page.url.search} hreflang="de">Deutsch</a> ·
+    {/if}
     {#if !it}<a href={'/it' + $routePath + $page.url.search} hreflang="it">Italiano</a> ·
     {/if}
     {#if !id}<a href={'/id' + $routePath + $page.url.search} hreflang="id">Bahasa Indonesia</a> ·

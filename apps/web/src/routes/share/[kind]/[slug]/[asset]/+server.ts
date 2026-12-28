@@ -49,7 +49,8 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
 function cardLanguage(kind: string, url: URL) {
   const lang = url.searchParams.get('lang')
   return kind === 'theory' &&
-    (lang === 'it' ||
+    (lang === 'de' ||
+      lang === 'it' ||
       lang === 'id' ||
       lang === 'ar' ||
       lang === 'ja' ||
@@ -65,6 +66,7 @@ function responseBody(body: string | Uint8Array) {
 }
 
 const cardText = {
+  de: { label: 'FANTHEORIE', footer: 'Theorie lesen' },
   it: { label: 'TEORIA DEI FAN', footer: 'Leggi la teoria' },
   id: { label: 'TEORI PENGGEMAR', footer: 'Baca teori' },
   ar: { label: 'نظرية من القرّاء', footer: 'اقرأ النظرية' },

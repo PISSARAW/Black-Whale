@@ -20,6 +20,18 @@
   const points = $derived(scoreHistory(history, chapter))
   const counts = $derived(evidenceCounts(assessment.claims))
   const latest = $derived(points.at(-1))
+  const unrated = {
+    de: 'Ohne Wertung',
+    it: 'Senza valutazione',
+    id: 'Belum dinilai',
+    ar: 'بلا تقييم',
+    ja: '未評価',
+    ru: 'без оценки',
+    'pt-br': 'sem avaliação',
+    es: 'sin evaluar',
+    fr: 'non évaluée',
+    en: 'unrated',
+  }
   const trace = $derived(
     points
       .map(
@@ -28,24 +40,7 @@
           ' · V' +
           p.version +
           ' · ' +
-          (p.score ??
-            ($theoryEdition
-              ? $theoryEdition === 'it'
-                ? 'Senza valutazione'
-                : $theoryEdition === 'id'
-                  ? 'Belum dinilai'
-                  : $theoryEdition === 'ar'
-                    ? 'بلا تقييم'
-                    : $theoryEdition === 'ja'
-                      ? '未評価'
-                      : $theoryEdition === 'ru'
-                        ? 'без оценки'
-                        : $theoryEdition === 'pt-br'
-                          ? 'sem avaliação'
-                          : 'sin evaluar'
-              : fr
-                ? 'non évaluée'
-                : 'unrated')),
+          (p.score ?? unrated[$theoryEdition ?? $locale]),
       )
       .join(', '),
   )
@@ -53,7 +48,9 @@
 
 <div class:compact>
   <div class="counts">
-    {#if $theoryEdition === 'it'}<span
+    {#if $theoryEdition === 'de'}<span
+        >Bewertete Thesen · {assessment.covered}/{assessment.total}</span
+      >{:else if $theoryEdition === 'it'}<span
         >Ipotesi valutate · {assessment.covered}/{assessment.total}</span
       >{:else if $theoryEdition === 'id'}<span
         >Hipotesis yang dinilai · {assessment.covered}/{assessment.total}</span
@@ -75,7 +72,11 @@
             : 'claims assessed'}</span
       >
     {/if}
-    {#if $theoryEdition === 'it'}
+    {#if $theoryEdition === 'de'}
+      <span class="for">Dafür · {counts.support}</span>
+      <span class="against">Dagegen · {counts.objection}</span>
+      <span>Kontext · {counts.context}</span>
+    {:else if $theoryEdition === 'it'}
       <span class="for">A favore · {counts.support}</span>
       <span class="against">Contro · {counts.objection}</span>
       <span>Contesto · {counts.context}</span>
@@ -101,7 +102,13 @@
     <figure>
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
-          · {#if $theoryEdition === 'it'}{$theoryChapter(latest.chapter)} · {latest.delta > 0
+          · {#if $theoryEdition === 'de'}{$theoryChapter(latest.chapter)} · {latest.delta > 0
+              ? '+'
+              : ''}{latest.delta}
+            {Math.abs(latest.delta) === 1
+              ? 'Punkt'
+              : 'Punkte'}{:else if $theoryEdition === 'it'}{$theoryChapter(latest.chapter)} · {latest.delta >
+            0
               ? '+'
               : ''}{latest.delta}
             {Math.abs(latest.delta) === 1

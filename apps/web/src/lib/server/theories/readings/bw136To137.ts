@@ -40,8 +40,8 @@ export const bw136To137: ReadingIndex = {
   'bw-136-1-claim-alive': [
     undecided(
       [416, 417],
-      'Salkov connaît le plan mais ignore encore où commence l’illusion.',
-      'Salkov knows the plan but still lacks the illusion’s starting point.',
+      'Salkov connaît le plan, mais il ignore encore à quel moment l’illusion commence.',
+      'Salkov knows the plan but still cannot tell when the illusion begins.',
     ).withObjection(
       'La confiance préalable du prince pourrait être démentie par un coup supplémentaire imprévu.',
       'The prince’s advance confidence could be undone by an unexpected extra blow.',

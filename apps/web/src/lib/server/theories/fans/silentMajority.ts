@@ -92,8 +92,8 @@ export const silentMajority: FanEntry[] = [
     chapter: 410,
     title: { fr: 'Belerainte serait le seul suspect qui reste', en: 'Belerainte alone had access' },
     summary: {
-      fr: 'MAY compare les affectations des gardes et la distance qui les sépare de la poupée. Belerainte pourrait avoir eu accès aux victimes des deux séries d’attaques.',
-      en: 'MAY compares duty assignments and distance to the doll across both attacks.',
+      fr: 'MAY compare les affectations des gardes et leur distance à la poupée lors des deux vagues d’attaques. Belerainte aurait pu approcher les deux groupes de victimes.',
+      en: 'MAY compares the guards’ assignments and their distance from the doll during both waves of attacks. Belerainte may have been able to reach both groups of victims.',
     },
     source: {
       platform: 'note',

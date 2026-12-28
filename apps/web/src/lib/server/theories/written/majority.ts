@@ -267,8 +267,8 @@ export const majority: WrittenSet = {
       {
         stance: 'support',
         premise: {
-          fr: 'Belerainte a accès aux hommes de Sevanti. Les gardes du neuvième ont peu de liens avec les reines et peu de raisons d’être en 1012.',
-          en: 'Belerainte has access to Sevanti’s staff. The ninth’s guards lack queen contacts and reasons to visit 1012.',
+          fr: 'Belerainte peut approcher les hommes de Sevanti. Les gardes du neuvième prince côtoient peu les reines et ont peu de raisons de se rendre dans la chambre 1012.',
+          en: 'Belerainte can reach Sevanti’s staff. The ninth prince’s guards have little contact with the queens and few reasons to visit room 1012.',
         },
         reasoning: {
           fr: 'Son cercle inclut poupée et Barrigen sans Muhan, contrairement à Slakka. MAY écarte aussi une double personnalité de Shimano.',

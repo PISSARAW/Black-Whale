@@ -1,5 +1,8 @@
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
+import esClaims from './spanish/claims.json'
+import ptClaims from './portuguese/claims.json'
+import ruClaims from './russian/claims.json'
 import zhContent from './chinese/content.json'
 import zhClaims from './chinese/claims.json'
 import zhUi from './chinese/ui.json'
@@ -84,7 +87,10 @@ export function translationFor(tag: string) {
 }
 
 // The same English text can be a question in the catalogue and a premise in a comparison.
-const claimLabels: Partial<Record<TheoryEdition, Record<string, string>>> = {
+const claimLabels: Record<TheoryEdition, Record<string, string>> = {
+  es: esClaims,
+  'pt-br': ptClaims,
+  ru: ruClaims,
   ja: jaClaims,
   ar: arClaims,
   id: idClaims,
@@ -115,12 +121,9 @@ export function matchesTranslation(row: Revision, query: string, code: TheoryEdi
     ...row.hypotheses.flatMap((h) => [h.claim, h.test]),
   ]
   const text = parts.map((p) => (p ? translate(p.en) : ''))
-  if (claimLabels[code]) {
-    for (const hypothesis of row.hypotheses) {
-      text.push(claimLabels[code]?.[hypothesis.claim.en] ?? '')
-      for (const actor of hypothesis.actors)
-        text.push(theoryActorLabel(actor, interfaceLabels[code]))
-    }
+  for (const hypothesis of row.hypotheses) {
+    text.push(claimLabels[code][hypothesis.claim.en] ?? '')
+    for (const actor of hypothesis.actors) text.push(theoryActorLabel(actor, interfaceLabels[code]))
   }
   return foldSearch(text.join(' ')).includes(foldSearch(query))
 }
@@ -142,7 +145,7 @@ export function theoryPresentation<T extends object>(
   const claims = new WeakMap<object, object>()
   function translateFields(fields: Record<string, unknown>) {
     if (typeof fields.en === 'string' && typeof fields.fr === 'string') {
-      const claim = variants?.[fields.en]
+      const claim = variants[fields.en]
       if (claim) claims.set(fields, { ...fields, en: claim })
       fields.en = translate(fields.en)
     }

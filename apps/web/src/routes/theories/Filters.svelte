@@ -43,20 +43,9 @@
       type: 'language',
     }),
   )
-  const actorLabels = $derived(
-    $theoryEdition === 'ja' ||
-      $theoryEdition === 'ar' ||
-      $theoryEdition === 'id' ||
-      $theoryEdition === 'it' ||
-      $theoryEdition === 'de' ||
-      $theoryEdition === 'ko' ||
-      $theoryEdition === 'zh'
-      ? data.localizedContent
-      : undefined,
-  )
   function label(key: string, value: string) {
     if (key === 'mystery') return data.mysteries.find((m) => m.slug === value)?.question[$locale]
-    if (key === 'actor') return theoryActorLabel(value, actorLabels)
+    if (key === 'actor') return theoryActorLabel(value, data.localizedContent)
     if (key === 'language' && value !== 'und') return languages.of(value)
     return names[value]?.[fr ? 0 : 1] ?? value
   }

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { publicText } from '../../i18n/publicText'
+import esTitles from './editions/es.json'
+import ptTitles from './editions/pt-br.json'
 import { questions } from './arenaQuestions'
 import { readings } from './readings'
 import { editorialReviewAt } from './editorialReviews'
@@ -253,6 +256,34 @@ describe.each([
     expect(translate('Separate royal household scenes document no swap agreement.')).toContain(swap)
   })
 
+  it('keeps all hypotheses declarative even when they share the catalogue title', () => {
+    const { hypotheses } = theoryPresentation(
+      new URL('https://example.com' + prefix + '/theories/arena'),
+      {
+        rows: rows.map((row) => row.current),
+        hypotheses: rows.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+      },
+    )
+    expect(hypotheses).toHaveLength(384)
+    for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/[?？؟]$/u)
+    for (const [, , , en] of questions) expect(translate(en), en).toMatch(/[?？؟]$/u)
+  })
+
+  it('localizes descriptive ability labels in scene and evidence links', () => {
+    for (const label of [
+      "Camilla's Guardian Coercion",
+      'Collaborative Drug Synthesis',
+      'Room 1013 Isolation',
+    ]) {
+      const { label: localized } = theoryPresentation(
+        new URL('https://example.com' + prefix + '/theories/arena'),
+        { label },
+      )
+      expect(localized).not.toBe(label)
+      expect(localized).toBe(translate(label))
+    }
+  })
+
   it('keeps localized links without changing chapter, anchor or comparison', () => {
     for (const path of [
       ...theoryRoutes(),
@@ -286,7 +317,8 @@ describe.each([
 it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi, zhUi])(
   'keeps every interface key and placeholder %#',
   (dictionary) => {
-    for (const key of Object.keys(esUi)) {
+    expect(Object.keys(dictionary).sort()).toEqual(Object.keys(zhUi).sort())
+    for (const key of Object.keys(zhUi)) {
       const value = (dictionary as Record<string, string>)[key]
       expect(value?.trim(), key).toBeTruthy()
       expect(value.match(/ZXARG\d+ZX/g), key).toEqual(key.match(/ZXARG\d+ZX/g))
@@ -296,7 +328,7 @@ it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi, zhUi])(
 
 it('preserves Portuguese chapter and room references, credits and named abilities', () => {
   const anchors =
-    /\b(?:\d{3,4}|TSK-17|MAY|TextureSurprised|Gallery Fake|Order Stamp|Metamorphosen|Black Voice|Moonlight Act|Convert Hands)\b|沐易部落|덕바비/g
+    /\b(?:\d{3,4}|TSK-17|MAY|Zenobi|Curarpikt|bretzeloid|TextureSurprised|Gallery Fake|Order Stamp|Metamorphosen|Black Voice|Moonlight Act|Convert Hands)\b|沐易部落|덕바비/g
   for (const [source, text] of Object.entries(pt)) {
     const actual = text.match(anchors) ?? []
     for (const anchor of source.match(anchors) ?? []) expect(actual, source).toContain(anchor)
@@ -325,6 +357,8 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['es', esTitles, spanish],
+  ['pt-br', ptTitles, portuguese],
   ['zh', zhTitles, chinese],
   ['ko', koTitles, korean],
   ['de', deTitles, german],
@@ -347,6 +381,8 @@ it.each([
 )
 
 it.each([
+  ['es', es],
+  ['pt-br', pt],
   ['zh', zhContent],
   ['ko', koContent],
   ['de', deContent],
@@ -359,7 +395,7 @@ it.each([
   'keeps %s source credits, chapter and room numbers and named techniques intact',
   (code, content) => {
     const markers =
-      /\b(?:\d{3,4}|TSK-17|MAY|TextureSurprised|Gallery Fake|Order Stamp|Metamorphosen|Black Voice|Moonlight Act|Convert Hands|OneEyedKing|The Hunter Society|Nrick21|Yollix|RVANIME|Lizlo|Gouste)\b|Matsuri\+\+|沐易部落|덕바비/g
+      /\b(?:\d{3,4}|TSK-17|MAY|Zenobi|Curarpikt|bretzeloid|TextureSurprised|Gallery Fake|Order Stamp|Metamorphosen|Black Voice|Moonlight Act|Convert Hands|OneEyedKing|The Hunter Society|Nrick21|Yollix|RVANIME|Lizlo|Gouste)\b|Matsuri\+\+|沐易部落|덕바비/g
     for (const [source, text] of Object.entries(content)) {
       const normalized = code === 'ja' ? text.replaceAll('20万人', '200,000人') : text
       for (const marker of source.match(markers) ?? [])
@@ -380,6 +416,9 @@ it.each([
 )
 
 it.each([
+  ['es', esUi, /[A-Za-z]/],
+  ['pt-br', ptUi, /[A-Za-z]/],
+  ['ru', ruUi, /[а-яё]/iu],
   ['ja', jaUi, /[ぁ-鿿]/u],
   ['zh', zhUi, /\p{Script=Han}/u],
   ['ko', koUi, /[가-힣]/u],
@@ -616,4 +655,25 @@ it('keeps Traditional Chinese hypotheses declarative and preserves the limits of
   expect(
     chinese('Elimination by range singles out Belerainte only if he can reach both groups.'),
   ).toContain('得先確認')
+})
+
+it('localizes character roles without replacing native names or source credits', () => {
+  const artist = 'Tatoueur de Tserriednich'
+  expect(publicText(artist, 'fr')).toBe(artist)
+  expect(publicText(artist, 'en')).toBe('Tserriednich’s tattoo artist')
+  for (const labels of [esUi, ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi, zhUi]) {
+    expect(publicText(artist, 'en', labels)).toBe(labels['Tserriednich Tattoo Artist'])
+    expect(publicText('Silent Majority User', 'en', labels)).not.toBe('Silent Majority User')
+  }
+})
+
+it('preserves the distinction between reaching victims and controlling the doll', () => {
+  expect(russian('Belerainte alone had access')).toContain('жертвам обеих серий нападений')
+  expect(spanish('Belerainte alone had access')).toContain('víctimas')
+  expect(portuguese('Belerainte alone had access')).toContain('vítimas')
+  expect(
+    spanish(
+      'The post notes Woble’s hair and absence from a group cover. Benjamin’s child is of unspecified sex.',
+    ),
+  ).toContain('no aparece en una portada')
 })

@@ -64,7 +64,11 @@
 {#if home && data.comparisons.length}
   <header>
     <h2>{fr ? 'Théories à comparer' : 'Theory comparisons'}</h2>
-    <a href={href('/theories/arena')}>Theory Arena →</a>
+    <a href={href('/theories/arena')}
+      >{fr
+        ? 'Arène des théories →'
+        : (data.localizedContent?.['Theory Arena →'] ?? 'Theory Arena →')}</a
+    >
   </header>
   <div class="rail">
     {#each data.comparisons as item (item.slug)}

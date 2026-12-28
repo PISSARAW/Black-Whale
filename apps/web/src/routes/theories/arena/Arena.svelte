@@ -14,6 +14,9 @@
   let { data }: { data: PageData } = $props()
   const arena = tools.find((tool) => tool.path === '/theories/arena')!
   const fr = $derived($locale === 'fr')
+  const arenaName = $derived(
+    fr ? 'Arène des théories' : (data.localizedContent?.['Theory Arena'] ?? 'Theory Arena'),
+  )
   const intro = $derived(
     $theoryEdition
       ? $theoryEdition === 'zh'
@@ -113,7 +116,7 @@
 </script>
 
 <Seo
-  title={heading + ' · Theory Arena'}
+  title={heading + ' · ' + arenaName}
   {description}
   translateJsonLd={false}
   jsonLd={{
@@ -155,29 +158,9 @@
         hreflang={tag}>{name}</a
       >
     {/each}{/if}
-  {#if data.feature}<a href={$link(base)}
-      >{$theoryEdition
-        ? $theoryEdition === 'zh'
-          ? '推論擂台'
-          : $theoryEdition === 'ko'
-            ? '가설 아레나'
-            : $theoryEdition === 'de'
-              ? 'Theorien-Arena'
-              : $theoryEdition === 'it'
-                ? 'Arena delle teorie'
-                : $theoryEdition === 'id'
-                  ? 'Arena Teori'
-                  : $theoryEdition === 'ar'
-                    ? 'ساحة النظريات'
-                    : $theoryEdition === 'ja'
-                      ? '考察アリーナ'
-                      : $theoryEdition === 'ru'
-                        ? 'Арена теорий'
-                        : $theoryEdition === 'pt-br'
-                          ? 'Arena de teorias'
-                          : 'Arena de teorías'
-        : 'Theory Arena'} →</a
-    >{/if}
+  {#if data.feature}
+    <a href={$link(base)}>{arenaName} {$theoryEdition === 'ar' ? '←' : '→'}</a>
+  {/if}
   <p>
     {fr
       ? 'Confrontez deux théories avec les seuls indices disponibles à votre chapitre.'

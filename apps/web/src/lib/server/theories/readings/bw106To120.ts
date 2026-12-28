@@ -100,8 +100,8 @@ export const bw106To120: ReadingIndex = {
     ),
     undecided(
       [418],
-      'Le corps écrasé est une prédiction. Le vrai prince ne cesse pas de vivre.',
-      'The crushed body is a prediction. The real prince never dies.',
+      'Le prince n’est écrasé que dans la vision. Dans la scène réelle, il reste en vie.',
+      'The prince is crushed only in the vision. He remains alive throughout the actual scene.',
     ).withObjection(
       'La mise en scène du cercueil explique comment faire croire à un retour à la vie sans décès physique.',
       'The staged coffin could create the impression of revival without physical death.',

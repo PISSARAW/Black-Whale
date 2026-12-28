@@ -24,6 +24,21 @@
     group: tr('Groups', 'Groupes'),
     arc: tr('Guided arcs', 'Arcs guidés'),
   }
+  const sources = {
+    personal: tr('Personal account', 'Témoignage direct'),
+    reported: tr('Reported by another person', 'Témoignage indirect'),
+    archive: tr('Historical record', 'Archive'),
+  }
+  const actions = {
+    leave: tr('Departure', 'Départ'),
+    return: tr('Return', 'Retour'),
+    arrive: tr('Arrival', 'Arrivée'),
+    presence: tr('Presence', 'Présence'),
+  }
+  function witness(name: string) {
+    if (name === 'Grandmother') return tr('Mito’s grandmother', 'Grand-mère de Mito')
+    return fr && name === 'Killua' ? 'Kirua' : name
+  }
   const kinds = {
     stop: tr('Story stop', 'Étape du récit'),
     context: tr('Context only', 'Lieu de contexte'),
@@ -138,7 +153,10 @@
   {#if periodLabel(stop, fr)}<p>{periodLabel(stop, fr)}</p>{/if}
   {#if stayIndex >= 0}
     <p>
-      {tr('Heavens Arena', 'Tour Céleste')} · {tr('Documented stay', 'Séjour documenté')}
+      {stop.visit?.venue === 'he-044' ? tr('Heavens Arena', 'Tour Céleste') : stop.label} · {tr(
+        'Documented stay',
+        'Séjour documenté',
+      )}
       {stayIndex + 1} / {stays.length}
     </p>
   {/if}
@@ -166,6 +184,14 @@
       {/each}
     </details>
   {/if}
+  {#if stop.clue}
+    <p>
+      <strong>{sources[stop.clue.basis]}</strong>
+      {#if stop.clue.witness}
+        · {witness(stop.clue.witness)}{/if}
+      · {actions[stop.clue.action]} · Source ch. {stop.clue.chapter}
+    </p>
+  {/if}
   {#if stop.note}<p>{stop.note}</p>{/if}
   <select
     aria-label={tr('Story stop', 'Étape du récit')}
@@ -173,7 +199,7 @@
     on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
     {#each route.stops as node, i (token(source, source.stops.indexOf(node)))}<option value={i}>
-        {i + 1} · {node.label} · {kinds[node.kind]} · Ch. {node.ch}
+        {i + 1} · {node.label} · {node.clue ? actions[node.clue.action] : kinds[node.kind]} · Ch. {node.ch}
       </option>{/each}
   </select>
   <div class="modes">

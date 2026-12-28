@@ -1,5 +1,8 @@
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
+import koContent from './korean/content.json'
+import koClaims from './korean/claims.json'
+import koUi from './korean/ui.json'
 import deContent from './german/content.json'
 import deClaims from './german/claims.json'
 import deUi from './german/ui.json'
@@ -36,6 +39,9 @@ export function spanish(text: string) {
 export function portuguese(text: string) {
   return Object.hasOwn(pt, text) ? (pt as Record<string, string>)[text] : text
 }
+export function korean(text: string) {
+  return Object.hasOwn(koContent, text) ? (koContent as Record<string, string>)[text] : text
+}
 export function german(text: string) {
   return Object.hasOwn(deContent, text) ? (deContent as Record<string, string>)[text] : text
 }
@@ -54,15 +60,20 @@ export function japanese(text: string) {
 export function russian(text: string) {
   return Object.hasOwn(ru, text) ? (ru as Record<string, string>)[text] : text
 }
+const translators = {
+  ko: korean,
+  de: german,
+  it: italian,
+  id: indonesian,
+  ar: arabic,
+  ja: japanese,
+  ru: russian,
+  es: spanish,
+  'pt-br': portuguese,
+} satisfies Record<TheoryEdition, typeof korean>
 export function translationFor(tag: string) {
-  if (tag === 'de') return german
-  if (tag === 'it') return italian
-  if (tag === 'id') return indonesian
-  if (tag === 'ar') return arabic
-  if (tag === 'ja') return japanese
-  if (tag === 'ru') return russian
-  if (tag === 'es') return spanish
-  if (tag === 'pt-BR' || tag === 'pt-br') return portuguese
+  const code = tag === 'pt-BR' ? 'pt-br' : tag
+  return Object.hasOwn(translators, code) ? translators[code as TheoryEdition] : undefined
 }
 
 // The same English text can be a question in the catalogue and a premise in a comparison.
@@ -71,9 +82,11 @@ const claimLabels: Partial<Record<TheoryEdition, Record<string, string>>> = {
   ar: arClaims,
   id: idClaims,
   it: itClaims,
+  ko: koClaims,
   de: deClaims,
 }
 const interfaceLabels = {
+  ko: koUi,
   de: deUi,
   it: itUi,
   id: idUi,

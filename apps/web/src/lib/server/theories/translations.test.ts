@@ -16,6 +16,7 @@ import {
   portuguese,
   russian,
   japanese,
+  korean,
   german,
   italian,
   indonesian,
@@ -30,8 +31,11 @@ import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
 
+import koContent from './korean/content.json'
 import deContent from './german/content.json'
+import koUi from './korean/ui.json'
 import deUi from './german/ui.json'
+import koTitles from './editions/ko.json'
 import deTitles from './editions/de.json'
 import itContent from './italian/content.json'
 import itUi from './italian/ui.json'
@@ -45,6 +49,21 @@ import arTitles from './editions/ar.json'
 import ja from './japanese/content.json'
 import jaUi from './japanese/ui.json'
 import jaTitles from './editions/ja.json'
+
+const koreanAbilities: Record<string, string> = {
+  'Emperor Time': '엠퍼러 타임',
+  'Bungee Gum': '번지껌',
+  'Love Dial': '사랑의 다이얼',
+  'Silent Majority': '사일런트 머저리티',
+  Contagion: '컨테이전',
+  'Without You': '위드아웃 유',
+  'Gallery Fake': '갤러리 페이크',
+  'Order Stamp': '오더 스탬프',
+  Metamorphosen: '메타모르포젠',
+  'Black Voice': '블랙 보이스',
+  'Moonlight Act': '문라이트 액트',
+  'Convert Hands': '컨버트 핸즈',
+}
 
 const japaneseAbilities: Record<string, string> = {
   'Emperor Time': 'エンペラータイム',
@@ -76,6 +95,14 @@ const arabicAbilities: Record<string, string> = {
   'Convert Hands': 'تبديل الأيدي',
 }
 describe.each([
+  {
+    code: 'ko',
+    content: koContent,
+    translate: korean,
+    titlePattern: /[가-힣].*\?$/u,
+    letters: '볼 수 없다',
+    swap: '확인되지 않는다',
+  },
   {
     code: 'de',
     content: deContent,
@@ -184,6 +211,7 @@ describe.each([
       expect(localized, en).not.toMatch(/<unk>|ZXARG|\bno no\b/)
       for (const token of tokens(en)) {
         if (code === 'ar') expect(localized, en).toContain(arabicAbilities[token] ?? token)
+        else if (code === 'ko') expect(localized, en).toContain(koreanAbilities[token] ?? token)
         else if (code === 'ja') expect(localized, en).toContain(japaneseAbilities[token] ?? token)
         else expect(tokens(localized), en).toContain(token)
       }
@@ -227,7 +255,7 @@ describe.each([
   })
 })
 
-it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi])(
+it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi])(
   'keeps every interface key and placeholder %#',
   (dictionary) => {
     for (const key of Object.keys(esUi)) {
@@ -269,6 +297,7 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['ko', koTitles, korean],
   ['de', deTitles, german],
   ['it', itTitles, italian],
   ['id', idTitles, indonesian],
@@ -289,6 +318,7 @@ it.each([
 )
 
 it.each([
+  ['ko', koContent],
   ['de', deContent],
   ['it', itContent],
   ['id', idContent],
@@ -308,7 +338,9 @@ it.each([
             ? (arabicAbilities[marker] ?? marker)
             : code === 'ja'
               ? (japaneseAbilities[marker] ?? marker)
-              : marker,
+              : code === 'ko'
+                ? (koreanAbilities[marker] ?? marker)
+                : marker,
         )
       if (code === 'ru') expect(text, source).not.toMatch(/[Вв] (?:3\d\d|4[01]\d|420) году/)
     }
@@ -317,6 +349,7 @@ it.each([
 
 it.each([
   ['ja', jaUi, /[ぁ-鿿]/u],
+  ['ko', koUi, /[가-힣]/u],
   ['de', deUi, /[A-Za-z]/],
   ['it', itUi, /[A-Za-z]/],
   ['id', idUi, /[A-Za-z]/],
@@ -491,4 +524,44 @@ it('keeps German hypotheses declarative and preserves the limits of the evidence
     ),
   ).toContain('Keiner von beiden ist als Kind Beyonds identifiziert')
   expect(german('Urgency at the Bureau cannot diagnose infection.')).toContain('Justizbehörde')
+})
+
+it('keeps Korean hypotheses declarative and preserves the limits of the evidence', () => {
+  const entries = registryAt(theories, 420)
+  const { hypotheses } = theoryPresentation(new URL('https://example.com/ko/theories/arena'), {
+    rows: entries.map((row) => row.current),
+    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+  })
+  expect(hypotheses).toHaveLength(384)
+  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
+  for (const [, , , en] of questions) expect(korean(en), en).toMatch(/\?$/)
+  expect(
+    korean('A counter requiring death risks the book closing before Chrollo returns.'),
+  ).toContain('반격 능력')
+  expect(
+    korean(
+      'Pooling curses from twenty one-year-olds might bridge the gap at odds with Beyond’s human rights rhetoric.',
+    ),
+  ).toContain('한 살배기 아이 스무 명')
+  expect(
+    korean('The speaker uses ore and reads Furykov’s aura without seeing his face.'),
+  ).toContain('오레(俺)')
+  expect(korean('Yushohi is Benjamin’s assassin and Fugetsu lacks protection.')).toContain(
+    '벤자민 휘하의 암살자',
+  )
+  expect(
+    korean(
+      'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
+    ),
+  ).toContain('누구도 비욘드의 자식으로 확인되지 않았다')
+  expect(korean('Urgency at the Bureau cannot diagnose infection.')).toContain('사법국')
+  expect(korean('Cause of death following the gift')).toContain('생명력')
+  expect(
+    korean('Myuhan’s death identifies the target. No speaker is identified by diction.'),
+  ).toContain('말투만으로 화자를 특정할 수는 없다')
+  expect(
+    korean(
+      'The comment suggests an entity. Identifying it as a former king and making the winner its host are additional hypotheses tested here.',
+    ),
+  ).toContain('추가 가설')
 })

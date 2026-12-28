@@ -48,7 +48,8 @@
       $theoryEdition === 'ar' ||
       $theoryEdition === 'id' ||
       $theoryEdition === 'it' ||
-      $theoryEdition === 'de'
+      $theoryEdition === 'de' ||
+      $theoryEdition === 'ko'
       ? data.localizedContent
       : undefined,
   )
@@ -70,17 +71,19 @@
         type="search"
         maxlength="100"
         value={data.query}
-        placeholder={$theoryEdition === 'de'
-          ? 'Zum Beispiel Kurapika oder Silent Majority'
-          : $theoryEdition === 'it'
-            ? 'Ad esempio Kurapika o Silent Majority'
-            : $theoryEdition === 'id'
-              ? 'Misalnya Kurapika atau Silent Majority'
-              : $theoryEdition === 'ar'
-                ? 'مثل كورابيكا أو الأغلبية الصامتة'
-                : $theoryEdition === 'ja'
-                  ? 'クラピカ、サイレントマジョリティーなど'
-                  : 'Kurapika, Silent Majority…'}
+        placeholder={$theoryEdition === 'ko'
+          ? '예: 크라피카, 사일런트 머저리티'
+          : $theoryEdition === 'de'
+            ? 'Zum Beispiel Kurapika oder Silent Majority'
+            : $theoryEdition === 'it'
+              ? 'Ad esempio Kurapika o Silent Majority'
+              : $theoryEdition === 'id'
+                ? 'Misalnya Kurapika atau Silent Majority'
+                : $theoryEdition === 'ar'
+                  ? 'مثل كورابيكا أو الأغلبية الصامتة'
+                  : $theoryEdition === 'ja'
+                    ? 'クラピカ、サイレントマジョリティーなど'
+                    : 'Kurapika, Silent Majority…'}
         list="suggestions"
       /></label
     >

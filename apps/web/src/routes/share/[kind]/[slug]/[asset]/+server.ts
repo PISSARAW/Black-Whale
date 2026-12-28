@@ -48,17 +48,8 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
 
 function cardLanguage(kind: string, url: URL) {
   const lang = url.searchParams.get('lang')
-  return kind === 'theory' &&
-    (lang === 'de' ||
-      lang === 'it' ||
-      lang === 'id' ||
-      lang === 'ar' ||
-      lang === 'ja' ||
-      lang === 'ru' ||
-      lang === 'es' ||
-      lang === 'pt-BR')
-    ? lang
-    : undefined
+  if (kind === 'theory' && lang && Object.hasOwn(cardText, lang))
+    return lang as keyof typeof cardText
 }
 
 function responseBody(body: string | Uint8Array) {
@@ -66,6 +57,7 @@ function responseBody(body: string | Uint8Array) {
 }
 
 const cardText = {
+  ko: { label: '팬 가설', footer: '가설 읽기' },
   de: { label: 'FANTHEORIE', footer: 'Theorie lesen' },
   it: { label: 'TEORIA DEI FAN', footer: 'Leggi la teoria' },
   id: { label: 'TEORI PENGGEMAR', footer: 'Baca teori' },

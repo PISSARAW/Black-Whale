@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { theoryEditionNames } from '$lib/i18n/theoryPath'
   import { russianPoints } from './scoreHistory'
   import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
@@ -32,6 +33,7 @@
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const titles = {
+    ko: '왕위 계승전 가설',
     de: 'Theorien zum Thronfolgekrieg',
     it: 'Teorie sulla guerra di successione',
     id: 'Teori Perang Suksesi',
@@ -92,31 +94,33 @@
         {#if point.delta !== null && point.delta !== 0}
           <strong
             >{point.delta > 0 ? '+' : ''}{point.delta}
-            {$theoryEdition === 'de'
-              ? Math.abs(point.delta) === 1
-                ? 'Punkt'
-                : 'Punkte'
-              : $theoryEdition === 'it'
+            {$theoryEdition === 'ko'
+              ? '점'
+              : $theoryEdition === 'de'
                 ? Math.abs(point.delta) === 1
-                  ? 'punto'
-                  : 'punti'
-                : $theoryEdition === 'id'
-                  ? 'poin'
-                  : $theoryEdition === 'ar'
-                    ? 'نقطة'
-                    : $theoryEdition === 'ja'
-                      ? '点'
-                      : $theoryEdition === 'ru'
-                        ? russianPoints(point.delta)
-                        : $theoryEdition === 'pt-br'
-                          ? Math.abs(point.delta) === 1
-                            ? 'ponto'
-                            : 'pontos'
-                          : $theoryEdition
+                  ? 'Punkt'
+                  : 'Punkte'
+                : $theoryEdition === 'it'
+                  ? Math.abs(point.delta) === 1
+                    ? 'punto'
+                    : 'punti'
+                  : $theoryEdition === 'id'
+                    ? 'poin'
+                    : $theoryEdition === 'ar'
+                      ? 'نقطة'
+                      : $theoryEdition === 'ja'
+                        ? '点'
+                        : $theoryEdition === 'ru'
+                          ? russianPoints(point.delta)
+                          : $theoryEdition === 'pt-br'
                             ? Math.abs(point.delta) === 1
-                              ? 'punto'
-                              : 'puntos'
-                            : 'points'}</strong
+                              ? 'ponto'
+                              : 'pontos'
+                            : $theoryEdition
+                              ? Math.abs(point.delta) === 1
+                                ? 'punto'
+                                : 'puntos'
+                              : 'points'}</strong
           >
         {/if}
         {#if point.prerequisites.length}
@@ -231,21 +235,16 @@
       ? 'Recherchez une théorie Hunter × Hunter par auteur ou personnage. Suivez son évolution chapitre par chapitre et comparez les indices du manga avec les objections des fans.'
       : 'Search the Hunter × Hunter theory database by creator or character. Track each theory chapter by chapter and compare manga evidence with fan objections.'}
   </p>
-  {#if !$theoryEdition}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a> ·
-    <a href={'/pt-br/theories?chapter=' + data.chapter} hreflang="pt-BR">Português (Brasil)</a> ·
-    <a href={'/ru/theories?chapter=' + data.chapter} hreflang="ru">Русский</a> ·
-    <a href={'/ja/theories?chapter=' + data.chapter} hreflang="ja">日本語</a> ·
-    <a data-sveltekit-reload href={'/ar/theories?chapter=' + data.chapter} hreflang="ar">العربية</a>
-    ·
-    <a data-sveltekit-reload href={'/id/theories?chapter=' + data.chapter} hreflang="id"
-      >Bahasa Indonesia</a
-    >
-    ·
-    <a data-sveltekit-reload href={'/it/theories?chapter=' + data.chapter} hreflang="it">Italiano</a
-    >
-    ·
-    <a data-sveltekit-reload href={'/de/theories?chapter=' + data.chapter} hreflang="de">Deutsch</a
-    >{/if}
+  {#if !$theoryEdition}
+    {#each Object.entries(theoryEditionNames) as [code, name], i (code)}
+      {i ? ' · ' : ''}
+      <a
+        data-sveltekit-reload
+        href={'/' + code + '/theories?chapter=' + data.chapter}
+        hreflang={code === 'pt-br' ? 'pt-BR' : code}>{name}</a
+      >
+    {/each}
+  {/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>

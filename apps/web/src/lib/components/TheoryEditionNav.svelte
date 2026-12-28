@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { routePath, theoryEdition } from '$lib/i18n'
+  const ko = $derived($theoryEdition === 'ko')
   const de = $derived($theoryEdition === 'de')
   const it = $derived($theoryEdition === 'it')
   const id = $derived($theoryEdition === 'id')
@@ -14,55 +15,63 @@
 </script>
 
 <header class="theory-nav">
-  <a href={prefix + '/black-whale'}>{ar ? 'الحوت الأسود' : 'Black Whale'}</a>
+  <a href={prefix + '/black-whale'}>{ko ? '블랙웨일호' : ar ? 'الحوت الأسود' : 'Black Whale'}</a>
   <a href={prefix + '/theories' + suffix}
-    >{de
-      ? 'Theorienkatalog'
-      : it
-        ? 'Catalogo delle teorie'
-        : id
-          ? 'Katalog teori'
-          : ar
-            ? 'فهرس النظريات'
-            : ja
-              ? '考察一覧'
-              : ru
-                ? 'Теории'
-                : pt
-                  ? 'Teorias'
-                  : 'Teorías'}</a
+    >{ko
+      ? '가설 목록'
+      : de
+        ? 'Theorienkatalog'
+        : it
+          ? 'Catalogo delle teorie'
+          : id
+            ? 'Katalog teori'
+            : ar
+              ? 'فهرس النظريات'
+              : ja
+                ? '考察一覧'
+                : ru
+                  ? 'Теории'
+                  : pt
+                    ? 'Teorias'
+                    : 'Teorías'}</a
   >
   <a href={prefix + '/theories/arena' + suffix}
-    >{de
-      ? 'Theorien-Arena'
-      : it
-        ? 'Arena delle teorie'
-        : id
-          ? 'Arena Teori'
-          : ar
-            ? 'ساحة النظريات'
-            : ja
-              ? '考察アリーナ'
-              : ru
-                ? 'Арена'
-                : 'Arena'}</a
+    >{ko
+      ? '가설 아레나'
+      : de
+        ? 'Theorien-Arena'
+        : it
+          ? 'Arena delle teorie'
+          : id
+            ? 'Arena Teori'
+            : ar
+              ? 'ساحة النظريات'
+              : ja
+                ? '考察アリーナ'
+                : ru
+                  ? 'Арена'
+                  : 'Arena'}</a
   >
   <nav
     data-sveltekit-reload
-    aria-label={de
-      ? 'Sprache'
-      : it
-        ? 'Lingua'
-        : id
-          ? 'Bahasa'
-          : ar
-            ? 'اللغة'
-            : ja
-              ? '言語'
-              : ru
-                ? 'Язык'
-                : 'Idioma'}
+    aria-label={ko
+      ? '언어'
+      : de
+        ? 'Sprache'
+        : it
+          ? 'Lingua'
+          : id
+            ? 'Bahasa'
+            : ar
+              ? 'اللغة'
+              : ja
+                ? '言語'
+                : ru
+                  ? 'Язык'
+                  : 'Idioma'}
   >
+    {#if !ko}<a href={'/ko' + $routePath + $page.url.search} hreflang="ko">한국어</a> ·
+    {/if}
     {#if !de}<a href={'/de' + $routePath + $page.url.search} hreflang="de">Deutsch</a> ·
     {/if}
     {#if !it}<a href={'/it' + $routePath + $page.url.search} hreflang="it">Italiano</a> ·
@@ -87,6 +96,11 @@
 </header>
 
 <style>
+  .theory-nav:lang(ko),
+  .theory-nav:lang(ko) + :global(main) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
   .theory-nav {
     display: flex;
     flex-wrap: wrap;

@@ -1,3 +1,4 @@
+import { lakeKm, windowKm } from './planet.js'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { compileDirectory } from '../compile.js'
@@ -15,7 +16,10 @@ const lake = polygon(
   vertices(
     '74,239 113,165 194,116 274,87 339,94 420,135 495,138 569,115 634,83 738,96 810,119 888,186 929,266 903,309 913,379 835,453 764,474 679,503 593,470 507,455 425,469 355,505 257,486 164,446 130,398 87,346',
     'lake',
-  ),
+  ).map(([x, y]): Point => [
+    0.5 + (((x * 1000 - 501.5) / 855) * lakeKm.width) / windowKm.width,
+    0.5 + (((y * 600 - 294) / 422) * lakeKm.height) / windowKm.height,
+  ]),
 )
 const destination = polygon(
   { id: 'new-continent', place: 'he-120', source: 'voyage', view: 'lake', host: 'mobius' },

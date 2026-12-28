@@ -1,3 +1,4 @@
+import { coolingC } from './nature/thermal'
 import {
   distanceKm,
   planet,
@@ -32,7 +33,15 @@ export function baselines(atlas: Atlas, id?: string) {
 export function dimensions(id: string | undefined, cap: number | null, fr: boolean) {
   const tr = (en: string, french: string) => (fr ? french : en)
   if (id === 'he-115' && (cap === null || cap >= 398)) return '1 500 × 800 × 800 m'
-  if (id === 'he-036') return tr('Elevation', 'Altitude') + ' · 3 722 m'
+  if (id === 'he-036')
+    return (
+      tr('Elevation', 'Altitude') +
+      ' · 3 722 m · ' +
+      tr('Model cooling', 'Refroidissement simulé') +
+      ' ≈ −' +
+      Math.round(coolingC(3722)) +
+      ' °C'
+    )
   const metres = id === 'he-108' ? 1784 : id === 'he-044' ? 991 : 0
   if (!metres) return ''
   const horizon = Math.round(planet.horizonKm(metres / 1000))

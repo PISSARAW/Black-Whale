@@ -1,3 +1,4 @@
+import { temperatureC, terrainMetres } from './thermal'
 import { geographic } from '../geography'
 import { unit, noise, type Field } from './field'
 import type { Coast } from './coast'
@@ -16,12 +17,8 @@ export function climate(f: Field, c: Coast, rivers: Drainage, outer = false, cen
     const upstream = f.elevation[i - Math.min(x, 12)]!
     const rainShadow = unit(upstream - f.elevation[i]!)
     const river = unit(rivers.flow[i]! / 110)
-    heat[i] = unit(
-      1 -
-        0.7 * Math.sin(latitude) ** 2 -
-        0.65 * f.elevation[i]! +
-        0.19 * (noise(x / 80, y / 72) - 0.5),
-    )
+    const celsius = temperatureC(latitude, terrainMetres(f.elevation[i]!))
+    heat[i] = unit((celsius + 10) / 40 + 0.12 * (noise(x / 80, y / 72) - 0.5))
     moisture[i] = unit(
       noise(x / 74 + 71, y / 62) * 0.91 +
         0.2 * Math.exp(-c.distance[i]! / 10) +

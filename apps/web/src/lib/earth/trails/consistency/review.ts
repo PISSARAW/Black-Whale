@@ -1,13 +1,21 @@
+import { interruptions } from './stays'
+import type { Stay } from '../../history/stays'
 import { timing } from './timing'
 import type { Moment } from '../../history/chronicle.server'
 import type { Trail } from '../types'
 import { observations } from './observations'
 import { disjoint } from './places'
-export type Reason = 'location' | 'missing' | 'reversed' | 'estimated' | 'simultaneous'
+export type Reason = 'location' | 'missing' | 'reversed' | 'estimated' | 'simultaneous' | 'stay'
 export type Finding = { reason: Reason; from: number; to: number }
-export function review(path: Trail, history: readonly Moment[]) {
+export function review(path: Trail, history: readonly (Moment & { stays?: Stay[] })[]) {
   const rows = observations(path, history)
   const findings: Finding[] = []
+  for (const index of interruptions(
+    path.key,
+    rows,
+    history.flatMap((m) => m.stays ?? []),
+  ))
+    findings.push({ reason: 'stay', from: index, to: index })
   for (const { index, scene, stop } of rows) {
     if (stop.event && !scene) findings.push({ reason: 'missing', from: index, to: index })
     else if (scene && disjoint(scene.site, stop.id))

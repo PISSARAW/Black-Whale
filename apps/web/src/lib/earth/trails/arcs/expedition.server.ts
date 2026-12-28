@@ -51,7 +51,10 @@ export const arc227 = arc(
       'Le duel se termine ici. Les meurtres suivants ne sont pas attribués à cette tour.',
     ),
     guide(
-      point(114, 359, 'stop'),
+      event(
+        { ...point(114, 359), sourceChapter: 358 },
+        'ch-358-the-eve-festival-closes-and-the-ship-is-opened',
+      ),
       'Locate the departure harbour. Its position on the coast is illustrative.',
       'Repère le port de départ. Sa position sur la côte est illustrative.',
     ),

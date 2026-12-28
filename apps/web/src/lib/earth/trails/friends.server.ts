@@ -57,7 +57,19 @@ const extra: Record<string, Entry[]> = {
       'context',
     ),
     boarding,
+    archive(
+      116,
+      'ch-360-kurapika-interrogates-the-detail',
+      'Kurapika questions the guards in suite 1014.',
+      'Kurapika interroge les gardes dans la suite 1014.',
+    ),
     event(p(116, 366), 'ch-366-the-fourteen-suites-one-by-one'),
+    archive(
+      116,
+      'ch-366-kurapika-brings-the-woble-camp-home',
+      'Kurapika returns with Oito after visiting Zhang Lei.',
+      'Kurapika revient avec Oito après leur visite à Zhang Lei.',
+    ),
   ],
   Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding],
 }

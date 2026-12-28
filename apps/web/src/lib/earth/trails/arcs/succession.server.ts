@@ -4,7 +4,10 @@ export const arc228 = arc(
   ['Succession War', 'Guerre de Succession'],
   [
     guide(
-      point(114, 359, 'stop'),
+      event(
+        { ...point(114, 359), sourceChapter: 358 },
+        'ch-358-the-eve-festival-closes-and-the-ship-is-opened',
+      ),
       'Start on the Kakin coast and identify the departure point.',
       'Pars de la côte de Kakin et repère le point de départ.',
     ),

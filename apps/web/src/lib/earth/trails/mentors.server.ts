@@ -1,3 +1,4 @@
+import { archive } from './audit/archive.server'
 import { fieldwork } from './audit/ants.server'
 import { earlier, point as p, trip } from './define.server'
 export const mentors = [
@@ -17,6 +18,12 @@ export const mentors = [
         ],
       },
       p(115, 366),
+      archive(
+        116,
+        'ch-366-the-fourteen-suites-one-by-one',
+        'Biscuit is among Marayam’s guards in suite 1013.',
+        'Biscuit fait partie de la garde de Marayam dans la suite 1013.',
+      ),
     ],
   ),
   trip(

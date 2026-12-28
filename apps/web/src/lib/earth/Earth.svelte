@@ -5,6 +5,8 @@
   import type { evidence } from './evidence.server'
   import Stories from './history/Stories.svelte'
   export let refs: ReturnType<typeof evidence> = {}
+  import Results from './access/Results.svelte'
+  let resultList: Results | undefined
   let finder: HTMLInputElement
   import Explorer from './journey/Explorer.svelte'
   export let journey: Bundle
@@ -348,6 +350,7 @@
     <input
       bind:this={finder}
       type="search"
+      aria-controls={searching ? 'earth-results' : undefined}
       bind:value={query}
       on:focus={() => {
         searching = true
@@ -355,6 +358,11 @@
       }}
       on:input={() => (searching = true)}
       on:keydown={(e) => {
+        if (e.isComposing) return
+        if (e.key === 'ArrowDown' && searching) {
+          e.preventDefault()
+          resultList?.first()
+        }
         if (e.key === 'Enter') {
           if (results[0]) visit(results[0].id)
         }
@@ -459,16 +467,14 @@
     bind:room
     hidden={local || menu || searching}
   />
-  <div class="list" hidden={!searching}>
-    <small>{tr('Place index', 'Index des lieux')} · {results.length}</small>
-    {#each results as item (item.id)}<button
-        aria-pressed={(record?.id ?? chosen?.id) === item.id}
-        on:click={() => visit(item.id)}>{item.label}<span>{item.hint}</span></button
-      >{/each}
-    {#if !results.length}<p>
-        {tr('No match within your reading limit.', 'Aucun résultat dans ta limite de lecture.')}
-      </p>{/if}
-  </div>
+  {#if searching}{#key query}<Results
+        bind:this={resultList}
+        {fr}
+        {finder}
+        items={results}
+        {visit}
+        selected={record?.id ?? chosen?.id}
+      />{/key}{/if}
 
   {#if opened}{#await cityModule()}<p role="status">
         {tr('Loading city…', 'Chargement du plan…')}

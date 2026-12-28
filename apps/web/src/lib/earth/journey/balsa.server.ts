@@ -1,11 +1,11 @@
 import type { Region } from './region'
 export const balsa: Region = {
-  en: 'Balsa Islands',
-  fr: 'Archipel de Balsa',
+  en: 'Balsa Islands (Barusa)',
+  fr: 'Archipel de Balsa (Barusa)',
   kind: 'island',
   focus: 83,
   nodes: [
-    [132, 188, 48, 13, 'Balsa Islands', 'Archipel de Balsa'],
+    [132, 188, 48, 13, 'Balsa Islands (Barusa)', 'Archipel de Balsa (Barusa)'],
     [133, 199, 20, 53, 'Doli City', 'Doli City'],
     [134, 201, 29, 65, 'Aguilor Café', 'Café Aguilor'],
     [135, 218, 55, 29, 'Ininge City', 'Ininge City'],

@@ -11,7 +11,9 @@ import { sail } from './journey/sail'
 
 // Speculative arrival points, in pixels of the human-world drawing. Preserve
 // the reviewed catalogue and diagrams as independent sources of visibility.
+import { regionalPixels } from './regional'
 const local: Record<number, XY> = {
+  ...regionalPixels,
   9: [153, 138],
   10: [204, 49],
   11: [71, 125],
@@ -79,7 +81,7 @@ const local: Record<number, XY> = {
   94: [41, 168],
   95: [161, 142],
   96: [46.6, 162.38],
-  132: [62, 148],
+
   133: [46.1, 162],
   134: [45.55, 162.25],
   135: [51.8, 158],

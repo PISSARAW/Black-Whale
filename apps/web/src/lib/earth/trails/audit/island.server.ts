@@ -12,18 +12,30 @@ export function island(key: string, entries: Entry[]): Entry[] {
   // The regional guide omits the island until 185. Resolve each independently
   // so already visible shops and Killua's mainland detour survive earlier caps.
   if (boys && !entries.some((e) => e.site === 70)) {
-    entries = entries.flatMap((e) => (e.site === 51 ? [e, point(68, 185), point(70, 185)] : [e]))
+    entries = entries.flatMap((e) => (e.site === 59 ? [e, point(68, 185), point(70, 185)] : [e]))
   }
   return entries.flatMap((entry): Entry[] => {
     const site = entry.site
-    if (boys && site === 51)
+    if (boys && site === 59)
       return [
         entry,
+        scene(
+          56,
+          113,
+          'The boys are taken hostage again at the hotel.',
+          'Les garçons sont de nouveau pris en otage à l’hôtel.',
+        ),
         scene(
           48,
           121,
           'Gon and Killua approach Battera at the auction.',
           'Gon et Kirua abordent Battera aux enchères.',
+        ),
+        scene(
+          151,
+          126,
+          'The recruits assemble at Tarsetol station.',
+          'Les recrues se rassemblent à la gare de Tarsetol.',
         ),
         scene(
           152,

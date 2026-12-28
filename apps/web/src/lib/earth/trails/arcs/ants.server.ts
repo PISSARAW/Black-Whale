@@ -49,6 +49,11 @@ export const arc225 = arc(
       'Observe l’esplanade de la sélection en approchant du palais.',
     ),
     guide(
+      { ...point(101, 318), sourceChapter: 246 },
+      'Meruem plays Komugi before the invasion.',
+      'Meruem joue contre Komugi avant l’assaut.',
+    ),
+    guide(
       { ...point(98, 318), sourceChapter: 264 },
       'Enter the royal complex and compare the assault routes.',
       'Entre dans le complexe royal et compare les parcours de l’assaut.',
@@ -59,14 +64,14 @@ export const arc225 = arc(
       'L’escalier central relie les secteurs du bâtiment où convergent les groupes.',
     ),
     guide(
-      point(102, 318, 'stop'),
+      { ...point(102, 318), sourceChapter: 298 },
       'Follow Netero and Meruem away from the palace.',
       'Suis Netero et Meruem loin du palais.',
     ),
     guide(
-      point(101, 318, 'stop'),
-      'Return to the palace for the final game of Gungi.',
-      'Reviens au palais pour la dernière partie de gungi.',
+      { ...point(98, 318), sourceChapter: 304 },
+      'Meruem returns to the palace. The final game is not placed in the original Gungi room.',
+      'Meruem revient au palais. La dernière partie n’est pas localisée dans la salle de gungi initiale.',
     ),
   ],
 )

@@ -30,10 +30,10 @@ export const mentors = [
     [
       { ...p(91, 318), sourceChapter: 213 },
       { ...p(88, 318), sourceChapter: 216 },
-      { ...p(98, 318), sourceChapter: 216 },
+      { ...p(98, 318), sourceChapter: 216, visit: { venue: 'he-098', stay: 'occupation' } },
       { ...p(101, 318), sourceChapter: 246 },
-      p(102, 318),
-      p(98, 318),
+      { ...p(102, 318), sourceChapter: 298 },
+      { ...p(98, 318), sourceChapter: 304, visit: { venue: 'he-098', stay: 'return' } },
     ],
   ),
 ]

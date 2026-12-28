@@ -19,6 +19,7 @@ const extra: Record<string, Entry[]> = {
     ...withdrawal(),
     ...infiltration('killua'),
     ...assault(),
+    { ...p(97, 318), sourceChapter: 307 },
     p(43, 324),
     p(105, 339),
   ],

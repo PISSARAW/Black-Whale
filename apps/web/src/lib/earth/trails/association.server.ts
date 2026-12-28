@@ -24,6 +24,12 @@ export const association = [
   trip(
     'netero',
     ['Isaac Netero', 'Isaac Netero'],
-    [p(31, 39), p(84, 318), { ...p(98, 318), sourceChapter: 268 }, p(102, 318), ...expeditions],
+    [
+      p(31, 39),
+      p(84, 318),
+      { ...p(98, 318), sourceChapter: 268 },
+      { ...p(102, 318), sourceChapter: 298 },
+      ...expeditions,
+    ],
   ),
 ]

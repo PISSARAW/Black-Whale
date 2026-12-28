@@ -3,6 +3,7 @@
   import Panel from './export/Panel.svelte'
   import Hub from './community/Hub.svelte'
   import Studio from './cinema/Studio.svelte'
+  import Transport from './geo/transport/Transport.svelte'
   import Planner from './geo/Planner.svelte'
   import Controls from './life/Controls.svelte'
   import { course } from './styles/expedition'
@@ -42,7 +43,7 @@
     >{tr('Human world', 'Monde humain')}</button
   >
 </div>
-{#if viewer}<Studio {atlas} {journey} {viewer} /><Planner {atlas} {viewer} /><Controls
+{#if viewer}<Studio {atlas} {journey} {viewer} /><Transport {atlas} {viewer} /><Planner {atlas} {viewer} /><Controls
     {atlas}
   />{/if}
 <Quiz {atlas} {locate} />

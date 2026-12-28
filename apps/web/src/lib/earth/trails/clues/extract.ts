@@ -112,7 +112,7 @@ export function extract(line: Line): Candidate | undefined {
     /^(.+?) (?:says|said|reports|recalls|confirms|raconte|rapporte|dit|confirme) (?:that |que |qu )?(.+)$/.exec(
       text,
     )
-  const witness = report?.[1] ?? line.speaker
+  const witness = line.speaker ?? report?.[1]
   if (report && line.speaker && normalize(line.speaker) !== report[1]) return
   const scene =
     line.medium === 'record'
@@ -128,6 +128,13 @@ export function extract(line: Line): Candidate | undefined {
       : undefined)
   if (!move) return
   const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (witness ?? '') : move.subject)
+  // Avoid attributing a place mentioned by a second clause to the first actor.
+  if (
+    /\b(and|but|et|mais|before|after|near|towards|vers|pres de|avant|apres|without|sans)\b/.test(
+      move.destination,
+    )
+  )
+    return
   const sites = placeIds(move.destination)
   if (!actor || sites.length !== 1) return
   return {

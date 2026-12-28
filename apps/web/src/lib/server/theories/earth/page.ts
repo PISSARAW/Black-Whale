@@ -254,7 +254,7 @@ ${links(c.images, references.map((_, i) => i).slice(36))}
 export const GET: RequestHandler = async ({ url, cookies }) => {
   const { chapter, latest } = await theoryLimit(url, cookies)
   if (chapter < earthTheoryChapter) error(404)
-  const language = languages.find((item) => item.path === url.pathname)
+  const language = languages.find((item) => item.path === url.pathname.replace(/\/$/, ''))
   if (!language) error(404)
   const suffix = chapter < latest ? '?chapter=' + chapter : ''
   const download = language.code === 'fr' && url.searchParams.get('original') === 'fr'

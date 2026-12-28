@@ -119,7 +119,16 @@ export function island(key: string, entries: Entry[]): Entry[] {
         'The group and Hisoka meet up in Aiai.',
         'Le groupe et Hisoka se retrouvent à Aiai.',
       )
-      return key === 'hisoka' ? [aiai, { ...entry, sourceChapter: 163 }] : [entry, aiai]
+      const rematch = {
+        ...scene(
+          76,
+          163,
+          'The new team faces Razor at dodgeball.',
+          'La nouvelle équipe affronte Razor à la balle au prisonnier.',
+        ),
+        visit: { venue: 'he-076', stay: 'dodgeball' },
+      }
+      return key === 'hisoka' ? [aiai, rematch] : [entry, aiai, rematch]
     }
     return [entry]
   })

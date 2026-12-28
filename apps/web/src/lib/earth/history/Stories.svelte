@@ -330,8 +330,8 @@
       </p>
       <p>
         {tr(
-          'Checks cover observed stops only. Untimed travel cannot be verified from chapter numbers or map distances.',
-          'Seules les présences observées sont contrôlées. Sans horaires, les chapitres et les distances sur la carte ne permettent pas de vérifier la durée du trajet.',
+          'Checks cover observed stops only. No complete travel network is available. The map cannot establish minimum journey times.',
+          'Seules les présences observées sont contrôlées. Le réseau de transport est incomplet. La carte ne suffit pas à établir les durées minimales de trajet.',
         )}
       </p>
       {#each report.findings as finding}

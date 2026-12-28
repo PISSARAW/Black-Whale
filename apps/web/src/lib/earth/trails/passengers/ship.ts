@@ -1,8 +1,8 @@
+import { project } from '../chronology'
 import type { Step, Trail } from '../types'
 export function aboard(s: Step) {
   return s.kind === 'stop' && ['he-115', 'he-116', 'he-117'].includes(s.id)
 }
-import { project } from '../chronology'
 
 export function beforeVoyage(path: Trail) {
   if (path.category !== 'person' || path.work) return

@@ -126,3 +126,27 @@ it.each([true, false])('offers a return to the ship during a narrative flashback
   )
   expect(page).toContain('Black Whale')
 })
+it.each([true, false])('renders only disclosed memories and reports coverage fr=%s', (fr) => {
+  function panel(cap: number) {
+    const { atlas, journey, paths } = edition(cap, fr)
+    const actor = paths.findIndex((p) => p.key === 'morena')
+    return render(Stories, {
+      props: {
+        atlas,
+        journey: { ...journey, start: { actor, step: 0 } },
+        paths,
+        viewer: undefined,
+        active: true,
+        cap,
+      },
+      context: new Map([['earth-evidence', { fr, refs: {} }]]),
+    }).body
+  }
+  const early = panel(407),
+    late = panel(408)
+  expect(early).toContain(fr ? 'Avant le Black Whale' : 'Before the Black Whale')
+  expect(early).not.toContain('Ch. 408')
+  expect(late).toContain('Ch. 408')
+  expect(late).toContain(fr ? 'Cohérence du parcours' : 'Journey checks')
+  expect(late).toContain(fr ? 'Le réseau de transport est incomplet' : 'No complete travel network')
+})

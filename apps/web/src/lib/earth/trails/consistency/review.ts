@@ -3,7 +3,7 @@ import type { Moment } from '../../history/chronicle.server'
 import type { Trail } from '../types'
 import { observations } from './observations'
 import { disjoint } from './places'
-export type Reason = 'location' | 'missing' | 'reversed' | 'estimated'
+export type Reason = 'location' | 'missing' | 'reversed' | 'estimated' | 'simultaneous'
 export type Finding = { reason: Reason; from: number; to: number }
 export function review(path: Trail, history: readonly Moment[]) {
   const rows = observations(path, history)

@@ -1,4 +1,5 @@
-import { polygon, vertices } from './projection.js'
+import { greedPixel } from './planet.js'
+import { polygon, vertices, plot, pixels } from './projection.js'
 export const begerosse = polygon(
   { id: 'begerosse-island', source: 'world' },
   vertices(
@@ -7,7 +8,7 @@ export const begerosse = polygon(
 )
 export const greed = polygon(
   { id: 'greed', place: 'he-066', source: 'world' },
-  vertices('104,137 107,136 108,139 105,141 103,140'),
+  vertices('104,137 107,136 108,139 105,141 103,140').map((p) => plot(greedPixel(pixels(p)))),
 )
 // Unlabelled island silhouettes carry no invented country identity.
 const shapes = {

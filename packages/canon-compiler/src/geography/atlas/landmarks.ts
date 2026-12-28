@@ -1,3 +1,4 @@
+import { greedPixel } from './planet.js'
 import { plot, type Area } from './projection.js'
 import { greed } from './islands.js'
 import { north, west, yorbian } from './mainlands.js'
@@ -19,5 +20,5 @@ export const landmarks = [
   anchor('he-036', north, [40, 29]),
   anchor('he-044', north, [90, 51]),
   anchor('he-047', yorbian, [18, 139]),
-  anchor('he-066', greed, [105, 138]),
+  anchor('he-066', greed, greedPixel([105, 138])),
 ]

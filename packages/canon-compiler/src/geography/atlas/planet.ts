@@ -40,3 +40,11 @@ export function distanceKm(a: Point, b: Point, outer = true, model = planet) {
   const h = Math.sin((v - y) / 2) ** 2 + Math.cos(y) * Math.cos(v) * Math.sin((u - x) / 2) ** 2
   return 2 * model.radiusKm * Math.asin(Math.sqrt(Math.max(0, Math.min(1, h))))
 }
+
+// A five-pixel source envelope. Preserve relative positions about its centre.
+export function greedPixel([x, y]: Point): Point {
+  return [
+    105.5 + ((x - 105.5) * greedKm * 256) / (5 * humanKm.width),
+    138.5 + ((y - 138.5) * greedKm * 179) / (5 * humanKm.height),
+  ]
+}

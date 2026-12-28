@@ -73,6 +73,33 @@ function expand(key: string, e: Entry): Entry[] {
         'Netero présente le tableau de la phase finale.',
       ),
     ]
+  if (trio && e.site === 38)
+    return [
+      scene(
+        36,
+        39,
+        'The three approach the mountain after landing in Padokea.',
+        'Le trio rejoint la montagne après son arrivée en Padokia.',
+      ),
+      e,
+      scene(
+        39,
+        40,
+        'Zebro explains how to enter the estate.',
+        'Zebro explique comment entrer dans le domaine.',
+      ),
+    ]
+  if (key === 'killua' && e.site === 41)
+    return [
+      scene(
+        42,
+        42,
+        'Milluki confronts Killua before the conversation with Silva.',
+        'Kirua retrouve Milluki avant sa conversation avec Silva.',
+      ),
+      e,
+      scene(40, 43, 'Killua rejoins his friends.', 'Kirua retrouve ses amis.'),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

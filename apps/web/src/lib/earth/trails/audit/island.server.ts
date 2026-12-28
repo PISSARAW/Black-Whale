@@ -46,6 +46,17 @@ export function island(key: string, entries: Entry[]): Entry[] {
           : []),
       ]
     if (team && site === 71) return [{ ...entry, sourceChapter: 136 }]
+    if (key === 'troupe' && site === 59)
+      return [
+        entry,
+        scene(
+          66,
+          145,
+          'Razor expels the members who entered by sea. The beach is unspecified.',
+          'Razor expulse les membres arrivés par la mer. La plage reste inconnue.',
+        ),
+      ]
+    if (team && site === 70) entry = { ...entry, sourceChapter: 140 }
     return [entry]
   })
 }

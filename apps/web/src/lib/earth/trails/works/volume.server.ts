@@ -1,3 +1,4 @@
+import { follow } from './cast.server'
 import type { Beat, Story } from './resolve.server'
 const first: Beat['reference'] = ['Volume 0 · Part 1', 'Volume 0 · Partie 1']
 const second: Beat['reference'] = ['Volume 0 · Part 2', 'Volume 0 · Partie 2']
@@ -65,3 +66,18 @@ export const volume: Story = {
     },
   ],
 }
+
+export const childhood = [
+  follow(
+    volume,
+    'kurapika',
+    ['Kurapika', 'Kurapika'],
+    volume.beats.filter((b) => b.kind !== 'context'),
+  ),
+  follow(
+    volume,
+    'pairo',
+    ['Pairo', 'Pairo'],
+    volume.beats.filter((b) => b.site !== 131 && b.kind !== 'context'),
+  ),
+]

@@ -1,3 +1,4 @@
+import { arc221 } from './arcs/zoldyck.server'
 import { arc220 } from './arcs/exam.server'
 import { friends } from './friends.server'
 import { rivals } from './rivals.server'
@@ -7,7 +8,15 @@ import { groups } from './groups.server'
 import { resolve, type Edition } from './resolve.server'
 export function trails(edition: Edition) {
   return resolve(
-    [...friends(edition.journey.places), ...rivals, ...association, ...mentors, ...groups, arc220],
+    [
+      ...friends(edition.journey.places),
+      ...rivals,
+      ...association,
+      ...mentors,
+      ...groups,
+      arc220,
+      arc221,
+    ],
     edition,
   )
 }

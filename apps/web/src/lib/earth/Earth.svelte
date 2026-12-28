@@ -117,6 +117,7 @@
 
   import { pickPlace } from './bridge/selection'
   import type { Bundle } from './journey/bundle.server'
+  import { panelFocus } from './access/focus'
   import Tools from './access/Tools.svelte'
   export let edition: number | null = null
   const cityModule = () => import('./urban/City.svelte')
@@ -340,6 +341,7 @@
     <button
       aria-label={tr('Atlas menu', 'Menu de l’atlas')}
       aria-expanded={menu}
+      aria-controls="earth-panel"
       on:click={() => {
         menu = !menu
         storyOpen = plansOpen = false
@@ -413,7 +415,7 @@
         >{/if}
     </nav>
   {/if}
-  <div class="panel" bind:this={panel} hidden={!menu}>
+  <div class="panel" bind:this={panel} hidden={!menu} use:panelFocus={menu} id="earth-panel">
     <div class="bar">
       <h1>
         {storyOpen

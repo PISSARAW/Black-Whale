@@ -76,6 +76,19 @@ const extra: Record<string, Entry[]> = {
       'Kurapika begins teaching Nen in suite 1014.',
       'Kurapika commence son cours de Nen dans la suite 1014.',
     ),
+    archive(
+      116,
+      'ch-412-kurapika-postpones-the-second-nen-class',
+      'Kurapika postpones the lesson.',
+      'Kurapika reporte le cours.',
+    ),
+    archive(
+      116,
+      'ch-415-kurapika-and-oito-prepare-a-message-for-the-mainland',
+      'The postcards are prepared on board before martial law. There is no return to the mainland.',
+      'Les cartes sont préparées à bord avant la loi martiale. Aucun retour à terre n’est établi.',
+      'memory',
+    ),
   ],
   Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding],
 }

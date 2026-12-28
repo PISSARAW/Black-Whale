@@ -24,6 +24,12 @@ export const mentors = [
         'Biscuit is among Marayam’s guards in suite 1013.',
         'Biscuit fait partie de la garde de Marayam dans la suite 1013.',
       ),
+      archive(
+        116,
+        'ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space',
+        'Biscuit remains with Marayam inside the Nen space.',
+        'Biscuit reste avec Marayam dans l’espace de Nen.',
+      ),
     ],
   ),
   trip(

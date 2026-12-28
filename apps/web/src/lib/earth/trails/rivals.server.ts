@@ -50,6 +50,12 @@ export const rivals = [
         'chrollo',
       ),
       event(p(115, 405), 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino'),
+      archive(
+        115,
+        'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino',
+        'Hisoka is seen in the casino. The prediction is not a second encounter.',
+        'Hisoka est au casino. La prédiction ne constitue pas une deuxième rencontre.',
+      ),
     ],
   ),
   trip(

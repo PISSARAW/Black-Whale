@@ -153,15 +153,58 @@ export const arc228 = arc(
         'Morena évoque son enfance à Kakin. La ville reste inconnue.',
       ),
     ),
+    archive(
+      116,
+      'ch-411-kurapika-opens-the-second-nen-class',
+      'The second class opens in the residential sector.',
+      'Le second cours commence dans le secteur résidentiel.',
+    ),
     guide(
       event(point(116, 412, 'stop'), 'ch-412-kurapika-postpones-the-second-nen-class'),
       'Return to the guards for the postponed Nen lesson.',
       'Retrouve les gardes lors du report du cours de Nen.',
     ),
+    archive(
+      115,
+      'ch-413-benjamin-proclaims-martial-law',
+      'The proclamation affects the ship. It does not locate every soldier.',
+      'La proclamation concerne le navire. Elle ne localise pas chaque soldat.',
+      'context',
+    ),
+    archive(
+      116,
+      'ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space',
+      'Biscuit stays inside the isolated space of suite 1013.',
+      'Biscuit reste dans l’espace isolé de la suite 1013.',
+    ),
+    archive(
+      116,
+      'ch-416-benjamin-breaches-room-1004-and-shoots-tserriednich',
+      'Benjamin enters suite 1004. The shot alone does not establish a death.',
+      'Benjamin entre dans la suite 1004. Le tir ne suffit pas à établir un décès.',
+    ),
+    archive(
+      116,
+      'ch-418-tserriednich-leaves-room-1004-through-route-a',
+      'Follow Tserriednich out of room 1004 via route A.',
+      'Suis Tserriednich à la sortie de la suite 1004 par la voie A.',
+    ),
+    archive(
+      115,
+      'ch-419-tserriednich-reaches-the-vip-casino-after-route-a-is-retracted',
+      'Tserriednich reaches the VIP casino.',
+      'Tserriednich atteint le casino VIP.',
+    ),
     guide(
       event(point(115, 420, 'stop'), 'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino'),
       'Open the VIP casino encounter and compare the overlapping scenes.',
       'Ouvre la rencontre au casino VIP et compare les scènes dont les horaires se chevauchent.',
+    ),
+    archive(
+      115,
+      'ch-420-tserriednich-descends-the-emergency-stair-and-reaches-the-exterior-deck',
+      'Tserriednich takes the emergency stairs to the exterior deck. Hisoka is not placed there.',
+      'Tserriednich gagne le pont extérieur par l’escalier de secours. La présence de Hisoka à cet endroit reste inconnue.',
     ),
   ],
 )

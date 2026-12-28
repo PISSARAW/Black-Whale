@@ -1,6 +1,9 @@
 <script lang="ts">
   import { daylight, clockText } from './life/solar'
+  import { scenarios, sphereModel } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
   let day = 8
+  let height = 100
+  $: models = scenarios.map(km => sphereModel(km))
   import type { Atlas, Pose } from './types'
   import { centres, geographic, rad } from './geography'
   export let atlas: Atlas
@@ -33,6 +36,14 @@
       · {tr('Local solar time', 'Heure solaire locale')} {clockText(sun.rise)} – {clockText(sun.set)}
     {/if}
   </p>
+  <label>{tr('Observer height', 'Hauteur de l’observateur')} · {height} m
+    <input type="range" min="0" max="5000" bind:value={height} />
+  </label>
+  <p>{tr('Horizon without refraction · drop at 5 km', 'Horizon sans réfraction · écart à la tangente à 5 km')}</p>
+  {#each models as model}
+    <p>{model.circumferenceKm / 1000000} M km · {model.horizonKm(height / 1000).toFixed(1)} km
+      · {(model.dropKm(5) * 100000).toFixed(1)} cm</p>
+  {/each}
 </details>
 
 <style>

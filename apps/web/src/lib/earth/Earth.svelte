@@ -429,7 +429,7 @@
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
     {#if storyOpen}
-      <Stories {paths} {viewer} {atlas} active={menu} {cap} start={journey.start} />
+      <Stories {paths} {viewer} {atlas} active={menu} {cap} {journey} />
     {:else if plansOpen}
       <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
     {:else}

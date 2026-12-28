@@ -11,7 +11,10 @@
   export let atlas: Atlas
   export let active: boolean
   export let cap: number | null
-  export let start: { actor: number; step: number } | undefined
+  import type { Bundle } from '../journey/bundle.server'
+  import { instant } from '../journey/story'
+  export let journey: Bundle
+  const start = journey.start
   const fr = atlas.fr
   const tr = (en: string, french: string) => (fr ? french : en)
   const labels = {
@@ -30,10 +33,14 @@
     playing = false
   $: route = paths[actor]!
   $: stop = route.stops[step]!
+  $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
   $: related = shared(paths, route, stop)
   $: last = step === route.stops.length - 1
-  $: if (viewer && active) focus(viewer, atlas, { route, step })
-  else if (viewer) viewer.show()
+  $: if (viewer && active) focus(viewer, atlas, { route, step, scene })
+  else if (viewer) {
+    viewer.synchronize()
+    viewer.show()
+  }
   $: if (!active || last) playing = false
   function jump(i: number, n = 0) {
     playing = false
@@ -55,6 +62,7 @@
     document.addEventListener('visibilitychange', pause)
     return () => {
       document.removeEventListener('visibilitychange', pause)
+      viewer?.synchronize()
       viewer?.show()
     }
   })
@@ -100,6 +108,12 @@
     >
   </div>
   <a href={permalink(route, step, cap)}>{tr('Link to this stop', 'Lien vers cette étape')}</a>
+  {#if scene?.hours != null}<p>
+      {tr(
+        'Estimated position at the start of the time range',
+        'Position estimée au début de la plage horaire',
+      )} · {instant(scene.hours, fr)}
+    </p>{/if}
   {#if stop.event}<a
       href={'?scene=' + encodeURIComponent(stop.event) + (cap === null ? '' : '&chapter=' + cap)}
       >{tr('Open scene', 'Ouvrir la scène')} ↗</a

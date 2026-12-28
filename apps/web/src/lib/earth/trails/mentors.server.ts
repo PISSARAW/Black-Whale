@@ -1,0 +1,14 @@
+import { point as p, trip } from './define.server'
+export const mentors = [
+  trip(
+    'biscuit',
+    ['Biscuit', 'Biscuit'],
+    [p(71, 185), p(70, 185), p(76, 185), p(133, 218, 'context'), p(115, 366)],
+  ),
+  trip('kite', ['Kite', 'Kaito'], [p(14, 1, 'memory'), p(82, 188), p(84, 190), p(92, 318)]),
+  trip(
+    'meruem',
+    ['Meruem', 'Meruem'],
+    [p(91, 318), p(98, 318), p(101, 318), p(102, 318), p(98, 318)],
+  ),
+]

@@ -1,3 +1,4 @@
+import { radius } from './projection-scale'
 import type { Atlas, Patch, Pose, Size, XY } from './types'
 import type { Project } from './sphere'
 type Extent = { center: XY; diagonal: number }
@@ -39,7 +40,7 @@ export function zones(atlas: Atlas) {
   return (pose: Pose, size: Size, project: Project) => {
     const scale = pose.zoom / atlas.home
     const step = pose.flat ? 1 : pose.zoom < 3 ? 0.025 : pose.zoom < 12 ? 0.01 : 0.003
-    const r = Math.min(size.width, size.height) * 0.45 * pose.zoom
+    const r = radius(size, pose)
     return index.flatMap((item) => {
       const { band } = item.patch
       if (band === 'member' && scale < 2) return []

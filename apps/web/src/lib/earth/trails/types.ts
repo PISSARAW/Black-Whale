@@ -2,6 +2,7 @@ import type { Candidate } from './clues/extract'
 export type Category = 'person' | 'group' | 'arc'
 export type Kind = 'stop' | 'context' | 'planned' | 'memory'
 export type Step = {
+  reference?: string
   period?: Period
   sourceChapter?: number
   clue?: Candidate
@@ -13,7 +14,14 @@ export type Step = {
   note?: string
   event?: string
 }
-export type Trail = { key: string; category: Category; name: string; stops: Step[] }
+export type Trail = {
+  key: string
+  category: Category
+  name: string
+  stops: Step[]
+  work?: Work
+  character?: string
+}
 export type Entry = {
   period?: Period
   sourceChapter?: number
@@ -34,3 +42,6 @@ export type Period = {
   yearsEarlier?: number
 }
 export type Visit = { venue: string; stay: string }
+
+// Missing work means the numbered manga, including its own flashbacks.
+export type Work = 'volume-zero' | 'hisoka-past' | 'phantom-rouge' | 'last-mission' | 'anime-1999'

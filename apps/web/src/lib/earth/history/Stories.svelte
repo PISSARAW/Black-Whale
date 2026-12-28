@@ -1,5 +1,7 @@
 <script lang="ts">
   import { labels as workLabels, reference } from '../trails/works/labels'
+  import { review } from '../trails/consistency/review'
+  import { reasons } from '../trails/consistency/labels'
   import { beforeVoyage } from '../trails/passengers/ship'
   import { onMount } from 'svelte'
   import type { Viewer } from '../viewer'
@@ -99,6 +101,8 @@
   $: stays = visits(source, stop)
   $: stayIndex = stays.findIndex((group) => group.includes(stop))
   $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
+  const explanation = reasons(fr)
+  $: report = review(source, journey.history ?? [])
   $: crossing = beforeVoyage(source)
   $: passengers = paths.flatMap((p, i) => (beforeVoyage(p) ? [i] : []))
   $: alternatives = counterparts(paths, source)
@@ -312,6 +316,31 @@
       {/if}
       {#each passengers as i}
         <button aria-pressed={i === actor} on:click={() => openJourney(i)}>{paths[i]!.name}</button>
+      {/each}
+    </details>
+  {/if}
+  {#if report.total > 1}
+    <details>
+      <summary>
+        {tr('Journey checks', 'Cohérence du parcours')} · {report.findings.length}
+        {tr('to review', 'à vérifier')}
+      </summary>
+      <p>
+        {tr('Observations with time bounds', 'Présences avec horaires bornés')} · {report.timed} / {report.total}
+      </p>
+      <p>
+        {tr(
+          'Checks cover observed stops only. Untimed travel cannot be verified from chapter numbers or map distances.',
+          'Seules les présences observées sont contrôlées. Sans horaires, les chapitres et les distances sur la carte ne permettent pas de vérifier la durée du trajet.',
+        )}
+      </p>
+      {#each report.findings as finding}
+        <p>{explanation[finding.reason]}</p>
+        {#each [...new Set([finding.from, finding.to])] as n}
+          <button on:click={() => relatedStop(actor, n)}>
+            {source.stops[n]!.label} · {reference(source.stops[n]!)}
+          </button>
+        {/each}
       {/each}
     </details>
   {/if}

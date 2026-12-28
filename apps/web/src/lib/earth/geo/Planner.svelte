@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { planet } from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
   import { onMount } from 'svelte'
   import type { Atlas, XY } from '../types'
   import type { Viewer } from '../viewer'
@@ -14,7 +15,7 @@
     air: tr('Flight', 'Vol'),
     foot: tr('Walking', 'Marche'),
     boat: tr('Boat', 'Bateau'),
-    road: tr('Greed Island roads', 'Routes de Greed Island'),
+    road: tr('Road network', 'Réseau routier'),
   }
   const errors: Record<string, string> = {
     water: tr('Water crossing', 'Eau à franchir'),
@@ -32,7 +33,7 @@
   let selected = 0,
     stops: { at: XY; name: string }[] = []
   let mode: Mode = 'air',
-    radius = 6371,
+    radius = planet.radiusKm,
     speed = 650,
     avoid = false,
     closed = false,
@@ -46,14 +47,14 @@
   }
   $: points = stops.map((s) => s.at)
   $: valid = radius > 0 && radius <= 1000000 && speed > 0 && speed <= 100000
-  $: square = polygon ? area(points, radius) : undefined
+  $: square = polygon ? area(points, radius, atlas.outer) : undefined
   $: result =
     open && !polygon && valid
       ? plan(atlas, points, { mode, speed, radius, avoid, closed, ceiling: ceiling / 100 })
       : undefined
   $: path =
     polygon && points.length >= 3
-      ? points.flatMap((p, i) => leg(p, points[(i + 1) % points.length]!, 24))
+      ? points.flatMap((p, i) => leg(p, points[(i + 1) % points.length]!, 24, atlas.outer))
       : (result?.points ?? [])
   $: if (viewer)
     viewer.sketch(
@@ -90,7 +91,7 @@
     </p>
     <label
       >{tr('Radius in km', 'Rayon en km')}
-      <input type="number" min="1" max="1000000" bind:value={radius} /></label
+      <input type="number" min="1" step="any" max="1000000" bind:value={radius} /></label
     >
     <label
       ><input type="checkbox" bind:checked={polygon} />{tr(
@@ -157,7 +158,7 @@
         )}</label
       >
       {#if points.length > 1}
-        <p>{tr('Direct', 'Direct')} · {length(points).toFixed(3)}°</p>
+        <p>{tr('Direct', 'Direct')} · {length(points, atlas.outer).toFixed(3)}°</p>
         {#if !valid}<p>{tr('Check radius and speed', 'Vérifie le rayon et la vitesse')}</p>
         {:else if result}
           <p role="status">

@@ -444,7 +444,7 @@
       <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
     {:else}<Tools
         active={menu}
-        props={{ atlas, journey, viewer, unavailable, locate, enter }}
+        props={{ atlas, journey, viewer, unavailable, locate, enter, closePanel: () => (menu = false) }}
         bind:layer
       />
     {/if}

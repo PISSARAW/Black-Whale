@@ -12,7 +12,7 @@ export type Track = {
   heights: number[]
   known: boolean
 }
-export function profile(points: XY[], layers?: Layers): Track {
+export function profile(points: XY[], layers?: Layers, outer = true): Track {
   const known = !!layers && points.every(([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1)
   const heights: number[] = []
   let water = 0,
@@ -27,7 +27,7 @@ export function profile(points: XY[], layers?: Layers): Track {
     peak = Math.max(peak, h)
     if (!i) continue
     climb += Math.max(0, h - heights[i - 1]!)
-    const d = angle(points[i - 1]!, p)
+    const d = angle(points[i - 1]!, p, outer)
     degrees += d
     if (s && layers) {
       const q = points[i - 1]!

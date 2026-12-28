@@ -4,6 +4,7 @@
   import type { Atlas } from '../types'
   import type { Trail } from '../trails/types'
   import { shared, permalink, token } from '../trails/navigation'
+  import { project, lastObserved, type Mode } from '../trails/chronology'
   import { focus, ticker } from '../trails/map'
   import Evidence from '../Evidence.svelte'
   export let paths: Trail[]
@@ -31,10 +32,34 @@
   let actor = start?.actor ?? 0,
     step = start?.step ?? 0,
     playing = false
-  $: route = paths[actor]!
+  const modes: Record<Mode, string> = {
+    story: tr('Story chronology', 'Ordre chronologique'),
+    reading: tr('Narrative order', 'Ordre du récit'),
+    physical: tr('Observed stops', 'Présences observées'),
+    memories: tr('Flashbacks', 'Souvenirs'),
+  }
+  let mode: Mode = start ? 'reading' : 'story'
+  $: source = paths[actor]!
+  $: route = project(source, mode)
+  $: observed = lastObserved(route, step)
+  function changeMode(next: Mode) {
+    const target = project(source, next)
+    if (!target.stops.length) return
+    playing = false
+    mode = next
+    step = 0
+  }
+  function changeActor(i: number) {
+    if (!project(paths[i]!, mode).stops.length) mode = 'story'
+    jump(i)
+  }
+  function relatedStop(i: number, n: number) {
+    mode = 'reading'
+    jump(i, n)
+  }
   $: stop = route.stops[step]!
   $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
-  $: related = shared(paths, route, stop)
+  $: related = shared(paths, source, stop)
   $: last = step === route.stops.length - 1
   $: if (viewer && active) focus(viewer, atlas, { route, step, scene })
   else if (viewer) {
@@ -69,17 +94,27 @@
 </script>
 
 <div use:ticker={{ running: playing && active, step, next: advance }}>
-  <label
-    >{tr('Choose a journey', 'Choisir un parcours')}
-    <select value={actor} on:change={(e) => jump(+e.currentTarget.value)}>
+  <label>
+    {tr('Choose a journey', 'Choisir un parcours')}
+    <select value={actor} on:change={(e) => changeActor(+e.currentTarget.value)}>
       {#each Object.entries(labels) as [kind, title] (kind)}
         {#if paths.some((path) => path.category === kind)}
           <optgroup label={title}>
-            {#each paths as path, i (path.key)}{#if path.category === kind}<option value={i}
-                  >{path.name}</option
-                >{/if}{/each}
+            {#each paths as path, i (path.key)}{#if path.category === kind}<option value={i}>
+                  {path.name}
+                </option>{/if}{/each}
           </optgroup>
         {/if}
+      {/each}
+    </select>
+  </label>
+  <label>
+    {tr('Timeline', 'Chronologie')}
+    <select value={mode} on:change={(e) => changeMode(e.currentTarget.value as Mode)}>
+      {#each Object.keys(modes) as key}
+        <option value={key} disabled={!project(source, key as Mode).stops.length}>
+          {modes[key as Mode]}
+        </option>
       {/each}
     </select>
   </label>
@@ -87,27 +122,37 @@
   ></progress>
   <h2 aria-live="polite">{step + 1} / {route.stops.length} · {stop.label}</h2>
   <p>{kinds[stop.kind]} · Ch. {stop.ch}</p>
+  {#if stop.kind !== 'stop'}
+    <p>
+      {tr('Outside the current journey', 'Hors du déplacement en cours')}
+      {#if observed}
+        · {tr('Last observed', 'Dernière présence observée')} — {observed.label}{/if}
+    </p>
+  {/if}
   {#if stop.note}<p>{stop.note}</p>{/if}
   <select
     aria-label={tr('Story stop', 'Étape du récit')}
     value={step}
     on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
-    {#each route.stops as node, i (token(route, i))}<option value={i}
-        >{i + 1} · {node.label} · Ch. {node.ch}</option
-      >{/each}
+    {#each route.stops as node, i (token(route, i))}<option value={i}>
+        {i + 1} · {node.label} · Ch. {node.ch}
+      </option>{/each}
   </select>
   <div class="modes">
-    <button disabled={!step} on:click={() => jump(actor, step - 1)}
-      >← {tr('Previous', 'Précédent')}</button
-    >
-    <button aria-pressed={playing} on:click={play}
-      >{playing ? 'Pause' : last ? tr('Replay', 'Rejouer') : tr('Play', 'Lecture')}</button
-    >
-    <button disabled={last} on:click={() => jump(actor, step + 1)}>{tr('Next', 'Suivant')} →</button
-    >
+    <button disabled={!step} on:click={() => jump(actor, step - 1)}>
+      ← {tr('Previous', 'Précédent')}
+    </button>
+    <button aria-pressed={playing} on:click={play}>
+      {playing ? 'Pause' : last ? tr('Replay', 'Rejouer') : tr('Play', 'Lecture')}
+    </button>
+    <button disabled={last} on:click={() => jump(actor, step + 1)}>
+      {tr('Next', 'Suivant')} →
+    </button>
   </div>
-  <a href={permalink(route, step, cap)}>{tr('Link to this stop', 'Lien vers cette étape')}</a>
+  <a href={permalink(source, source.stops.indexOf(stop), cap)}>
+    {tr('Link to this stop', 'Lien vers cette étape')}
+  </a>
   {#if scene?.hours != null}<p>
       {tr(
         'Estimated position at the start of the time range',
@@ -116,8 +161,9 @@
     </p>{/if}
   {#if stop.event}<a
       href={'?scene=' + encodeURIComponent(stop.event) + (cap === null ? '' : '&chapter=' + cap)}
-      >{tr('Open scene', 'Ouvrir la scène')} ↗</a
-    >{/if}
+    >
+      {tr('Open scene', 'Ouvrir la scène')} ↗
+    </a>{/if}
   <p>
     {tr(
       'Chapters are reading checkpoints. Camera flights are illustrative.',
@@ -127,18 +173,18 @@
   <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
   {#if related.length}
     <details>
-      <summary
-        >{tr('Same place in other journeys', 'Ce lieu dans les autres parcours')} · {related.length}</summary
-      >
+      <summary>
+        {tr('Same place in other journeys', 'Ce lieu dans les autres parcours')} · {related.length}
+      </summary>
       <p>
         {tr(
           'A shared location does not establish a meeting.',
           'Un lieu commun ne prouve pas une rencontre.',
         )}
       </p>
-      {#each related as item (item.key)}<button on:click={() => jump(item.actor, item.step)}
-          >{item.name}</button
-        >{/each}
+      {#each related as item (item.key)}<button on:click={() => relatedStop(item.actor, item.step)}>
+          {item.name}
+        </button>{/each}
     </details>
   {/if}
 </div>

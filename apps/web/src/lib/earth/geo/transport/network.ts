@@ -34,5 +34,9 @@ export function transport(atlas: Atlas): Graph {
   b.line('rail', 133, 135, 138)
   b.line('rail', 103, 106)
   b.line('rail', 143, 97)
+  b.dock(-1, 19, [9, 84])
+  b.dock(-2, 15, [38, 154])
+  b.dock(-3, 89, [36, 164])
+  b.dock(-4, 47, [16, 142])
   return { nodes: b.nodes, edges: b.edges }
 }

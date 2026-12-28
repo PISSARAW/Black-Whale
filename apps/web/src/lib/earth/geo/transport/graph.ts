@@ -30,6 +30,15 @@ export function builder(atlas: Atlas) {
       approximate: pin.survey?.precision === 'unknown' || !!pin.estimated,
     }
   }
+  // Negative identifiers are model-only docks. Never expose a dock before
+  // its shore-side reference is visible in this edition.
+  function dock(id: number, anchor: number, point: XY) {
+    const place = stop(anchor)
+    if (!place) return
+    const label = (atlas.fr ? 'Quai simulé · ' : 'Model dock · ') + place.label
+    nodes.set(id, { id, label, at: pixel(point), approximate: true, city: false })
+    connect('road', anchor, id)
+  }
   function connect(mode: Mode, from: number, to: number, via: XY[] = [], restricted = false) {
     const a = stop(from),
       b = stop(to)
@@ -46,7 +55,7 @@ export function builder(atlas: Atlas) {
   function line(mode: Mode, ...ids: number[]) {
     for (let i = 1; i < ids.length; i++) connect(mode, ids[i - 1]!, ids[i]!)
   }
-  return { nodes, edges, connect, line, stop, pixel }
+  return { nodes, edges, connect, line, stop, pixel, dock }
 }
 export type Builder = ReturnType<typeof builder>
 export type Graph = Pick<Builder, 'nodes' | 'edges'>

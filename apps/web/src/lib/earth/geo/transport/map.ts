@@ -1,3 +1,4 @@
+import type { XY } from '../../types'
 import type { Link, Mode } from './graph'
 import type { Project } from '../../sphere'
 import type { Pose, Size } from '../../types'
@@ -8,7 +9,7 @@ export const colors: Record<Mode, string> = {
   ferry: '#5dd9ff',
   air: '#aff5b9',
 }
-export type Overlay = { background: Link[]; active: Link[] }
+export type Overlay = { background: Link[]; active: Link[]; cursor?: XY }
 export function paintTransport(ctx: CanvasRenderingContext2D, project: Project, layer: Overlay) {
   ctx.save()
   ctx.lineJoin = 'round'
@@ -60,6 +61,18 @@ export function paintTransport(ctx: CanvasRenderingContext2D, project: Project, 
     if (p.z > 0) {
       ctx.fillStyle = '#fff'
       ctx.fillRect(p.x - 5, p.y - 5, 10, 10)
+    }
+  }
+  if (layer.cursor) {
+    const p = project(layer.cursor)
+    if (p.z > 0) {
+      ctx.beginPath()
+      ctx.arc(p.x, p.y, 7, 0, Math.PI * 2)
+      ctx.fillStyle = '#ffdc59'
+      ctx.fill()
+      ctx.strokeStyle = '#16202a'
+      ctx.lineWidth = 2
+      ctx.stroke()
     }
   }
   ctx.restore()

@@ -4,6 +4,7 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
+  import { cursor } from './cursor'
   import { connections } from './connections'
   import { schedule, stamp } from './schedule'
   import { coverage } from './coverage'
@@ -37,7 +38,9 @@
   $: stats = coverage(atlas, graph, options)
   $: result = open && start != null && end != null && start !== end
     ? findRoute(graph, start, end, options, via) : undefined
-  $: overlay = { active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
+  let progress = 0
+  $: marker = result && cursor(result, progress / 1000, atlas.outer)
+  $: overlay = { cursor: marker?.at, active: result?.stages ?? [], background: showAll ? graph.edges.filter(e=>allowed(e,options)) : [] }
   $: viewer.transport(open ? overlay : undefined)
   onDestroy(() => viewer.transport())
 </script>
@@ -108,6 +111,12 @@
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
           <p>{tr('Mode changes', 'Changements de mode')} · {result.changes}</p>
           {#if result.stages.some(s => s.restricted)}<p>{tr('Includes the fictional island ferry.', 'Inclut le ferry fictif de l’île.')}</p>{/if}
+          {#if marker}
+            <label>{tr('Journey time', 'Heure du trajet')} · {stamp(departure + result.hours * progress / 1000, atlas.fr)}
+              <input type="range" min="0" max="1000" bind:value={progress} />
+            </label>
+            <p>{marker.waiting ? tr('Waiting', 'Attente') : labels[marker.stage.mode]} · {name(marker.stage.from)} → {name(marker.stage.to)}</p>
+          {/if}
           <ol>{#each schedule(result, departure) as {stage, depart, arrive}}
             <li><span style:color={colors[stage.mode]}>{labels[stage.mode]}</span> · {name(stage.from)} → {name(stage.to)}
               <br />{stamp(depart, atlas.fr)} → {stamp(arrive, atlas.fr)}<br />{format.format(stage.km)} km · {format.format(stage.hours)} h

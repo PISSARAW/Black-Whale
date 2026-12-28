@@ -73,12 +73,6 @@ const local: Record<number, XY> = {
   131: [38.3, 121.3],
   // he-082 is inside he-008 in places.tsv. Illustrative only, no surveyed point.
   82: [207, 63],
-  89: [44, 163],
-  90: [38.1, 168],
-  91: [39.5, 162],
-  92: [42, 161],
-  93: [42.8, 165.4],
-  94: [41, 168],
   95: [161, 142],
 
   143: [72.4, 160.2],
@@ -136,7 +130,6 @@ const local: Record<number, XY> = {
   113: [200, 70],
   128: [33, 132],
   129: [20, 139],
-  130: [40.3, 162.6],
 }
 const outer: Record<string, XY> = {
   118: [0.615, 0.504],

@@ -39,4 +39,12 @@ export const regionalPixels: Record<number, XY> = {
   140: [54.2, 159.9],
   141: [(pata[0] + ininge[0]) / 2, (pata[1] + ininge[1]) / 2],
   142: [54.6, 162.55],
+  // Shared border vertex, then midpoint of the south-west beach segment.
+  89: [44.6, 163],
+  90: [37.5, 168.5],
+  91: [39.5, 162],
+  92: [42, 161],
+  93: [42.8, 165.4],
+  94: [41, 168],
+  130: [40.3, 162.6],
 }

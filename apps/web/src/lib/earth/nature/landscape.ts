@@ -7,12 +7,12 @@ import { drainage } from './drainage'
 import { climate } from './climate'
 import { texture } from './biomes'
 
-export function landscape(width: number, patches: Patch[], outer: boolean) {
+export function landscape(width: number, patches: Patch[], outer: boolean, centre = 30) {
   const height = Math.round(width * (outer ? 0.6 : 179 / 256))
   const f = landforms(ranges(field({ width, height }, patches, outer)))
   const c = coast(f)
   const rivers = drainage(f)
-  const weather = climate(f, c, rivers)
+  const weather = climate(f, c, rivers, outer, centre)
   const clouds = new Uint8Array(width * height)
   for (let i = 0; i < clouds.length; i++) {
     const x = (i % width) / width,
@@ -49,8 +49,8 @@ export function layers(atlas: Atlas, width = 768) {
   }
   return {
     box,
-    local: landscape(width, local, false),
-    outer: box ? landscape(width, base, true) : null,
+    local: landscape(width, local, false, atlas.centre),
+    outer: box ? landscape(width, base, true, atlas.centre) : null,
   }
 }
 export type Layers = ReturnType<typeof layers>

@@ -1,4 +1,4 @@
-import { point as p, trip, event } from './define.server'
+import { earlier, point as p, trip, event } from './define.server'
 const duel = event(p(45, 351), 'ch-351-hisoka-and-chrollo-begin-their-death-match')
 export const rivals = [
   trip(
@@ -23,8 +23,8 @@ export const rivals = [
       p(59, 119),
       duel,
       event(p(115, 366), 'ch-366-chrollo-orders-the-hunt-for-hisoka'),
-      p(60, 397, 'memory'),
-      p(61, 397, 'memory'),
+      earlier(p(60, 397)),
+      earlier(p(61, 397)),
     ],
   ),
   trip(

@@ -1,3 +1,4 @@
+import { account } from './clues/reviewed.server'
 import { guide, tower, earlier, point as p, trip, event } from './define.server'
 const duel = event(p(45, 351), 'ch-351-hisoka-and-chrollo-begin-their-death-match')
 export const rivals = [
@@ -17,10 +18,19 @@ export const rivals = [
         'exam-year',
       ),
       tower(
-        guide(
-          earlier(p(44, 52), { yearsEarlier: 2 }),
-          'First fight against Kastro, recalled before the rematch.',
-          'Premier combat contre Kastro, évoqué avant la revanche.',
+        account(
+          {
+            id: 'arena-first-kastro',
+            chapter: 52,
+            medium: 'record',
+            text: 'Hisoka vs Kastro at Heavens Arena 2 years earlier.',
+          },
+          'hisoka',
+          44,
+          [
+            'First fight against Kastro, recalled before the rematch.',
+            'Premier combat contre Kastro, évoqué avant la revanche.',
+          ],
         ),
         'first-kastro',
       ),

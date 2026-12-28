@@ -1,3 +1,4 @@
+import { annotate } from '$lib/earth/survey/project.server'
 import { evidence } from '$lib/earth/evidence.server'
 import { explorable } from '$lib/earth/exploration.server'
 import { edition } from '$lib/earth/history/edition'
@@ -21,11 +22,12 @@ export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
   const journey = bundle(atlas, cap)
   const available = isAvailable(url.searchParams, names(atlas, journey), journey)
   const world = explorable(atlas, journey)
+  const refs = evidence(world, journey, cap)
   return {
-    refs: evidence(world, journey, cap),
+    refs,
     report,
     cap,
-    atlas: world,
+    atlas: annotate(world, cap, refs),
     journey,
     available,
     edition: cap !== spoilerFilter.limit ? cap : null,

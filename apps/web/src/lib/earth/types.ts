@@ -1,3 +1,4 @@
+import type { Survey } from './survey/project.server'
 import type { Entry } from './urban/powers.server'
 export type XY = readonly [number, number]
 export type Band = 'ocean' | 'land' | 'nation' | 'member' | 'isle'
@@ -9,6 +10,7 @@ export type Pin = {
   group: 'world' | 'country' | 'site' | 'continent'
   zoom: number
   estimated?: boolean
+  survey?: Survey
   island?: boolean
   chapter: number
 }

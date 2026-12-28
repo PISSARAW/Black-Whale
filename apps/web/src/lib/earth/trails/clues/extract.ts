@@ -60,3 +60,22 @@ export function actorKey(name: string) {
   const key = normalize(name)
   return Object.keys(actors).find((k) => actors[k]!.includes(key))
 }
+
+const places: Record<number, string[]> = {
+  14: ['whale island', 'ile de la baleine'],
+  44: ['heaven s arena', 'heavens arena', 'tour celeste'],
+  47: ['yorknew', 'york shin'],
+  60: ['meteor city', 'etoile filante'],
+  104: ['hunter headquarters', 'siege de l association'],
+  110: ['dark continent', 'continent noir', 'continent cache'],
+  114: ['port de kakin', 'kakin port'],
+  115: ['black whale'],
+  126: ['minbo expedition site', 'site de l expedition de minbo'],
+  127: ['metallion site', 'site de recolte du metallion'],
+}
+export function placeIds(text: string) {
+  const haystack = ' ' + normalize(text) + ' '
+  return Object.entries(places)
+    .filter(([, names]) => names.some((n) => haystack.includes(' ' + n + ' ')))
+    .map(([id]) => Number(id))
+}

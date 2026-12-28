@@ -24,7 +24,28 @@ export function island(key: string, entries: Entry[]): Entry[] {
     const team = boys || key === 'biscuit' || guided
     if ((boys || guided) && site === 67)
       return [{ ...entry, sourceChapter: key === 'killua' ? 128 : 127 }]
-    if ((boys || guided) && site === 68) return [{ ...entry, sourceChapter: 129 }]
+    if ((boys || guided) && site === 68) entry = { ...entry, sourceChapter: 129 }
+    if ((boys || guided) && site === 68)
+      return [
+        entry,
+        scene(
+          157,
+          134,
+          'Gon and Killua sell cards before leaving town.',
+          'Gon et Kirua vendent des cartes avant de quitter la ville.',
+        ),
+        ...(boys
+          ? [
+              scene(
+                71,
+                136,
+                'Biscuit joins the boys in the canyon.',
+                'Biscuit rejoint les garçons dans le canyon.',
+              ),
+            ]
+          : []),
+      ]
+    if (team && site === 71) return [{ ...entry, sourceChapter: 136 }]
     return [entry]
   })
 }

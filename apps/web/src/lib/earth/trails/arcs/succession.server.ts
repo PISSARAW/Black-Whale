@@ -1,0 +1,57 @@
+import { arc, guide, point, event } from '../define.server'
+export const arc228 = arc(
+  'arc-succession',
+  ['Succession War', 'Guerre de Succession'],
+  [
+    guide(
+      point(114, 359, 'stop'),
+      'Start on the Kakin coast and identify the departure point.',
+      'Pars de la côte de Kakin et repère le point de départ.',
+    ),
+    guide(
+      event(point(115, 359, 'stop'), 'ch-359-ship-departs'),
+      'Board the Black Whale and open the scene of the departure horn.',
+      'Monte à bord du Black Whale et ouvre la scène du signal de départ.',
+    ),
+    guide(
+      event(point(116, 360, 'stop'), 'ch-360-kurapika-interrogates-the-detail'),
+      'Follow Kurapika’s questioning of the guards.',
+      'Suis l’interrogatoire des gardes par Kurapika.',
+    ),
+    guide(
+      event(point(116, 366, 'stop'), 'ch-366-the-fourteen-suites-one-by-one'),
+      'Compare the fourteen suites in the royal sector.',
+      'Compare les quatorze suites du secteur royal.',
+    ),
+    guide(
+      event(point(115, 366, 'stop'), 'ch-366-chrollo-orders-the-hunt-for-hisoka'),
+      'Shift to Chrollo’s search on the lower decks.',
+      'Rejoins la piste de Chrollo sur les ponts inférieurs.',
+    ),
+    guide(
+      event(point(115, 377, 'stop'), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
+      'Follow the search as the Troupe splits up.',
+      'Suis les recherches au moment où la Brigade se sépare.',
+    ),
+    guide(
+      event(point(115, 400, 'stop'), 'ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2'),
+      'Move the investigation to Tier 2.',
+      'Déplace l’enquête vers le deuxième niveau.',
+    ),
+    guide(
+      event(point(115, 405, 'stop'), 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino'),
+      'Follow the casino lead on Tier 1.',
+      'Suis la piste du casino au premier niveau.',
+    ),
+    guide(
+      event(point(116, 412, 'stop'), 'ch-412-kurapika-postpones-the-second-nen-class'),
+      'Return to the guards for the postponed Nen lesson.',
+      'Retrouve les gardes lors du report du cours de Nen.',
+    ),
+    guide(
+      event(point(115, 420, 'stop'), 'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino'),
+      'Open the VIP casino encounter and compare the overlapping scenes.',
+      'Ouvre la rencontre au casino VIP et compare les scènes dont les horaires se chevauchent.',
+    ),
+  ],
+)

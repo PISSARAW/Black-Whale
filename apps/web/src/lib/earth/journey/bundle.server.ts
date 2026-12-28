@@ -1,3 +1,4 @@
+import type { Trail } from '../trails/types'
 import { references } from '../bridge/register.server'
 import { snapshots } from '../history/snapshot.server'
 import type { Atlas } from '../types'
@@ -16,4 +17,7 @@ export function bundle(a: Atlas, limit: number | null) {
     log: logbook(cap),
   }
 }
-export type Bundle = ReturnType<typeof bundle>
+export type Bundle = ReturnType<typeof bundle> & {
+  trails?: Trail[]
+  start?: { actor: number; step: number }
+}

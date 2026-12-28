@@ -1,3 +1,5 @@
+import { trails } from '$lib/earth/trails/index.server'
+import { selection } from '$lib/earth/trails/navigation'
 import { annotate } from '$lib/earth/survey/project.server'
 import { evidence } from '$lib/earth/evidence.server'
 import { explorable } from '$lib/earth/exploration.server'
@@ -23,13 +25,16 @@ export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
   const available = isAvailable(url.searchParams, names(atlas, journey), journey)
   const world = explorable(atlas, journey)
   const refs = evidence(world, journey, cap)
+  const paths = trails({ atlas: world, journey, cap })
+  const start = selection(paths, url.searchParams)
+  const requested = url.searchParams.has('trail') || url.searchParams.has('stop')
   return {
     refs,
     report,
     cap,
     atlas: annotate(world, cap, refs),
-    journey,
-    available,
+    journey: { ...journey, trails: paths, start },
+    available: available && (!requested || !!start),
     edition: cap !== spoilerFilter.limit ? cap : null,
   }
 }

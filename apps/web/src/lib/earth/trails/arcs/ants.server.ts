@@ -1,0 +1,57 @@
+import { arc, guide, point } from '../define.server'
+export const arc225 = arc(
+  'arc-ants',
+  ['Chimera Ants', 'Fourmis-Chimères'],
+  [
+    guide(
+      point(130, 186, 'stop'),
+      'Start with the Queen’s shelter and the first signs of the colony.',
+      'Commence par le refuge de la reine et les premiers signes de la colonie.',
+    ),
+    guide(
+      point(82, 188, 'stop'),
+      'Switch to Kite’s fieldwork in Kakin. The marker is approximate.',
+      'Rejoins la zone de recherche de Kaito à Kakin. Le repère est approximatif.',
+    ),
+    guide(
+      point(84, 190, 'stop'),
+      'Find NGL in the Mitene group of islands.',
+      'Situe NGL dans l’archipel de Mitene.',
+    ),
+    guide(
+      point(91, 318, 'stop'),
+      'Visit the royal nest and switch to Meruem’s route.',
+      'Explore la fourmilière royale et retrouve le parcours de Meruem.',
+    ),
+    guide(
+      point(88, 318, 'stop'),
+      'Cross the region to East Gorteau.',
+      'Traverse la région en direction de Gorutô Est.',
+    ),
+    guide(
+      point(99, 318, 'stop'),
+      'Look at the selection square from the palace approach.',
+      'Observe l’esplanade de la sélection en approchant du palais.',
+    ),
+    guide(
+      point(98, 318, 'stop'),
+      'Enter the royal complex and compare the assault routes.',
+      'Entre dans le complexe royal et compare les parcours de l’assaut.',
+    ),
+    guide(
+      point(100, 318, 'stop'),
+      'The central stairs bring the groups into the same building.',
+      'L’escalier central relie les secteurs du bâtiment où convergent les groupes.',
+    ),
+    guide(
+      point(102, 318, 'stop'),
+      'Follow Netero and Meruem away from the palace.',
+      'Suis Netero et Meruem loin du palais.',
+    ),
+    guide(
+      point(101, 318, 'stop'),
+      'Return to the palace for the final game of Gungi.',
+      'Reviens au palais pour la dernière partie de gungi.',
+    ),
+  ],
+)

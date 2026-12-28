@@ -1,48 +1,171 @@
 <script lang="ts">
-  import type { stories } from './stories'
+  import { onMount } from 'svelte'
   import type { Viewer } from '../viewer'
   import type { Atlas } from '../types'
+  import type { Trail } from '../trails/types'
+  import { shared, permalink, token } from '../trails/navigation'
+  import { focus, ticker } from '../trails/map'
   import Evidence from '../Evidence.svelte'
-  export let paths: ReturnType<typeof stories>
+  export let paths: Trail[]
   export let viewer: Viewer | undefined
   export let atlas: Atlas
+  export let active: boolean
+  export let cap: number | null
+  import type { Bundle } from '../journey/bundle.server'
+  import { instant } from '../journey/story'
+  export let journey: Bundle
+  const start = journey.start
   const fr = atlas.fr
-  let actor = 0,
-    step = 0
+  const tr = (en: string, french: string) => (fr ? french : en)
+  const labels = {
+    person: tr('Characters', 'Personnages'),
+    group: tr('Groups', 'Groupes'),
+    arc: tr('Guided arcs', 'Arcs guidés'),
+  }
+  const kinds = {
+    stop: tr('Story stop', 'Étape du récit'),
+    context: tr('Context only', 'Lieu de contexte'),
+    planned: tr('Planned destination', 'Destination envisagée'),
+    memory: tr('Flashback', 'Retour en arrière'),
+  }
+  let actor = start?.actor ?? 0,
+    step = start?.step ?? 0,
+    playing = false
   $: route = paths[actor]!
   $: stop = route.stops[step]!
-  $: pin = atlas.pins.find((p) => p.id === stop.id)
-  $: if (pin && viewer) viewer.choose(pin)
+  $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
+  $: related = shared(paths, route, stop)
+  $: last = step === route.stops.length - 1
+  $: if (viewer && active) focus(viewer, atlas, { route, step, scene })
+  else if (viewer) {
+    viewer.synchronize()
+    viewer.show()
+  }
+  $: if (!active || last) playing = false
+  function jump(i: number, n = 0) {
+    playing = false
+    actor = i
+    step = n
+  }
+  function advance() {
+    if (!last && active && !document.hidden) step++
+    else playing = false
+  }
+  function play() {
+    if (last) step = 0
+    playing = !playing
+  }
+  onMount(() => {
+    const pause = () => {
+      if (document.hidden) playing = false
+    }
+    document.addEventListener('visibilitychange', pause)
+    return () => {
+      document.removeEventListener('visibilitychange', pause)
+      viewer?.synchronize()
+      viewer?.show()
+    }
+  })
 </script>
 
-<label
-  >{fr ? 'Personnage' : 'Character'}
-  <select bind:value={actor} on:change={() => (step = 0)}>
-    {#each paths as path, i (path.name)}<option value={i}>{path.name}</option>{/each}
-  </select></label
->
-<h2 aria-live="polite">{step + 1} / {route.stops.length} · {stop.label}</h2>
-<select aria-label={fr ? 'Étape du récit' : 'Story stop'} bind:value={step}>
-  {#each route.stops as node, i (node.id)}<option value={i}>{node.label} · Ch. {node.ch}</option
-    >{/each}
-</select>
-<div class="modes">
-  <button disabled={!step} on:click={() => step--}>← {fr ? 'Précédent' : 'Previous'}</button>
-  <button disabled={step === route.stops.length - 1} on:click={() => step++}
-    >{fr ? 'Suivant' : 'Next'} →</button
+<div use:ticker={{ running: playing && active, step, next: advance }}>
+  <label
+    >{tr('Choose a journey', 'Choisir un parcours')}
+    <select value={actor} on:change={(e) => jump(+e.currentTarget.value)}>
+      {#each Object.entries(labels) as [kind, title] (kind)}
+        {#if paths.some((path) => path.category === kind)}
+          <optgroup label={title}>
+            {#each paths as path, i (path.key)}{#if path.category === kind}<option value={i}
+                  >{path.name}</option
+                >{/if}{/each}
+          </optgroup>
+        {/if}
+      {/each}
+    </select>
+  </label>
+  <progress aria-label={tr('Progress', 'Progression')} value={step + 1} max={route.stops.length}
+  ></progress>
+  <h2 aria-live="polite">{step + 1} / {route.stops.length} · {stop.label}</h2>
+  <p>{kinds[stop.kind]} · Ch. {stop.ch}</p>
+  {#if stop.note}<p>{stop.note}</p>{/if}
+  <select
+    aria-label={tr('Story stop', 'Étape du récit')}
+    value={step}
+    on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
+    {#each route.stops as node, i (token(route, i))}<option value={i}
+        >{i + 1} · {node.label} · Ch. {node.ch}</option
+      >{/each}
+  </select>
+  <div class="modes">
+    <button disabled={!step} on:click={() => jump(actor, step - 1)}
+      >← {tr('Previous', 'Précédent')}</button
+    >
+    <button aria-pressed={playing} on:click={play}
+      >{playing ? 'Pause' : last ? tr('Replay', 'Rejouer') : tr('Play', 'Lecture')}</button
+    >
+    <button disabled={last} on:click={() => jump(actor, step + 1)}>{tr('Next', 'Suivant')} →</button
+    >
+  </div>
+  <a href={permalink(route, step, cap)}>{tr('Link to this stop', 'Lien vers cette étape')}</a>
+  {#if scene?.hours != null}<p>
+      {tr(
+        'Estimated position at the start of the time range',
+        'Position estimée au début de la plage horaire',
+      )} · {instant(scene.hours, fr)}
+    </p>{/if}
+  {#if stop.event}<a
+      href={'?scene=' + encodeURIComponent(stop.event) + (cap === null ? '' : '&chapter=' + cap)}
+      >{tr('Open scene', 'Ouvrir la scène')} ↗</a
+    >{/if}
+  <p>
+    {tr(
+      'Chapters are reading checkpoints. Camera flights are illustrative.',
+      'Les chapitres sont des repères de lecture. Les vols de la caméra sont simulés.',
+    )}
+  </p>
+  <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {#if related.length}
+    <details>
+      <summary
+        >{tr('Same place in other journeys', 'Ce lieu dans les autres parcours')} · {related.length}</summary
+      >
+      <p>
+        {tr(
+          'A shared location does not establish a meeting.',
+          'Un lieu commun ne prouve pas une rencontre.',
+        )}
+      </p>
+      {#each related as item (item.key)}<button on:click={() => jump(item.actor, item.step)}
+          >{item.name}</button
+        >{/each}
+    </details>
+  {/if}
 </div>
-<p>
-  {fr
-    ? 'Sélection de lieux dans l’ordre du récit. Les déplacements du globe sont simulés.'
-    : 'Selected story locations. Camera movements are simulated.'}
-</p>
-<Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
 
 <style>
-  select {
+  select,
+  progress {
     display: block;
     width: 100%;
     margin: 8px 0;
+    accent-color: #e6bf77;
+  }
+  details {
+    margin: 0.65rem 0;
+  }
+  summary {
+    cursor: pointer;
+  }
+  a {
+    display: inline-block;
+    margin: 0.5rem 0.7rem 0.25rem 0;
+    color: #8ed8cc;
+  }
+  button {
+    margin: 0.2rem;
+  }
+  p {
+    line-height: 1.45;
   }
 </style>

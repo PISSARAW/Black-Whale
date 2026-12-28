@@ -1,3 +1,4 @@
+import { arc222 } from './arcs/arena.server'
 import { arc221 } from './arcs/zoldyck.server'
 import { arc220 } from './arcs/exam.server'
 import { friends } from './friends.server'
@@ -16,6 +17,7 @@ export function trails(edition: Edition) {
       ...groups,
       arc220,
       arc221,
+      arc222,
     ],
     edition,
   )

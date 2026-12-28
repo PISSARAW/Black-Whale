@@ -1,11 +1,21 @@
 <script lang="ts">
   import { trades, type Shop } from './plan'
+  import { merchant } from './merchants'
+  import { specialty } from './specialties'
+  import { opposite } from './neighbours'
+  export let city: number
+  export let current: Shop | undefined
+  $: seller = current && merchant(city, current.trade, fr)
+  $: product = current && specialty(current.trade, fr)
+  $: neighbour = current && opposite(shops, current, fr)
+  let story = false
   export let shops: Shop[]
   export let fr: boolean
   export let go: (index: number) => void
   export let clearKeys: () => void
   let panel: HTMLDialogElement
   function open() {
+    story = false
     clearKeys()
     panel.showModal()
   }
@@ -15,12 +25,21 @@
   }
 </script>
 
-<button on:click={open}>{fr ? 'Guide du marché' : 'Market guide'}</button>
+<button on:click={open}>{seller ? (fr ? 'Parler à ' : 'Talk to ') + seller.name : fr ? 'Guide du marché' : 'Market guide'}</button>
 <dialog bind:this={panel} aria-label={fr ? 'Marché simulé' : 'Simulated market'}>
   <header>
     <strong>{fr ? 'Marché simulé' : 'Simulated market'}</strong>
     <button on:click={() => panel.close()}>{fr ? 'Fermer' : 'Close'}</button>
   </header>
+  {#if seller && product}
+    <p><strong>{seller.name}</strong> · {seller.welcome}</p>
+    <button aria-expanded={story} on:click={() => (story = !story)}>{product.item} {story ? '−' : '+'}</button>
+    {#if story}<p>{product.story}</p>{/if}
+    {#if neighbour}
+      <p>{neighbour.text}</p>
+      <button on:click={() => neighbour && jump(neighbour.other)}>{neighbour.label} ↗</button>
+    {/if}
+  {/if}
   <p>{fr ? 'Rejoindre une devanture' : 'Go to a storefront'}</p>
   <div class="grid">
     {#each shops as shop}

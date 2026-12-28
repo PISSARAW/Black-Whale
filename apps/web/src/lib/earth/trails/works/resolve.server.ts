@@ -2,7 +2,14 @@ import type { Edition } from '../resolve.server'
 import type { Kind, Trail, Work, Visit } from '../types'
 import { code } from '../../journey/region'
 type Text = [string, string]
-export type Beat = { site: number; reference: Text; note: Text; kind?: Kind; visit?: Visit }
+export type Beat = {
+  site: number
+  reference: Text
+  note: Text
+  kind?: Kind
+  visit?: Visit
+  period?: import('../types').Period
+}
 export type Story = { work: Work; title: Text; beats: Beat[]; character?: string }
 
 // Non-serialised works have no manga chapter. A missing pin must not connect
@@ -24,6 +31,7 @@ export function resolveWorks(stories: Story[], { atlas, cap }: Edition): Trail[]
           reference: b.reference[lang],
           note: b.note[lang],
           visit: b.visit,
+          period: b.period,
         },
       ]
     })

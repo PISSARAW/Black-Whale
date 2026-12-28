@@ -8,6 +8,7 @@ export const volume: Story = {
   beats: [
     {
       site: 64,
+      visit: { venue: 'he-064', stay: 'home' },
       reference: first,
       note: [
         'Kurapika grows up in the hidden Kurta village.',
@@ -26,6 +27,7 @@ export const volume: Story = {
       site: 63,
       reference: first,
       kind: 'memory',
+      period: { beforeJourney: true },
       note: [
         'Kurapika and Pairo remember helping Sheila in the forest. The exact clearing is unknown.',
         'Kurapika et Pairo se souviennent d’avoir aidé Sheila dans la forêt. La clairière reste inconnue.',
@@ -49,6 +51,7 @@ export const volume: Story = {
     },
     {
       site: 64,
+      visit: { venue: 'he-064', stay: 'homecoming' },
       reference: second,
       note: [
         'The boys return to the village. Kurapika obtains permission to leave.',

@@ -1,3 +1,4 @@
+import { excluded, type Network } from './transfer'
 import { interruptions } from './stays'
 import type { Stay } from '../../history/stays'
 import { timing } from './timing'
@@ -5,9 +6,14 @@ import type { Moment } from '../../history/chronicle.server'
 import type { Trail } from '../types'
 import { observations } from './observations'
 import { disjoint } from './places'
-export type Reason = 'location' | 'missing' | 'reversed' | 'estimated' | 'simultaneous' | 'stay'
+export type Reason =
+  'location' | 'missing' | 'reversed' | 'estimated' | 'simultaneous' | 'stay' | 'transfer'
 export type Finding = { reason: Reason; from: number; to: number }
-export function review(path: Trail, history: readonly (Moment & { stays?: Stay[] })[]) {
+export function review(
+  path: Trail,
+  history: readonly (Moment & { stays?: Stay[] })[],
+  network?: Network,
+) {
   const rows = observations(path, history)
   const findings: Finding[] = []
   for (const index of interruptions(
@@ -23,7 +29,7 @@ export function review(path: Trail, history: readonly (Moment & { stays?: Stay[]
   }
   for (const [i, a] of rows.entries()) {
     for (const b of rows.slice(i + 1)) {
-      const reason = timing(a, b)
+      const reason = timing(a, b) ?? (excluded(a, b, network) ? 'transfer' : undefined)
       if (reason) findings.push({ reason, from: a.index, to: b.index })
     }
   }

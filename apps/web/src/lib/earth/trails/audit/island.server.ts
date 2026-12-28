@@ -1,7 +1,13 @@
+import { point } from '../define.server'
 import { scene } from './scene.server'
 import type { Entry } from '../types'
 export function island(key: string, entries: Entry[]): Entry[] {
   const boys = key === 'gon' || key === 'killua'
+  // The regional guide omits the island until 185. Resolve each independently
+  // so already visible shops and Killua's mainland detour survive earlier caps.
+  if (boys && !entries.some((e) => e.site === 70)) {
+    entries = entries.flatMap((e) => (e.site === 51 ? [e, point(68, 185), point(70, 185)] : [e]))
+  }
   return entries.flatMap((entry): Entry[] => {
     const site = entry.site
     if (boys && site === 51)
@@ -57,6 +63,45 @@ export function island(key: string, entries: Entry[]): Entry[] {
         ),
       ]
     if (team && site === 70) entry = { ...entry, sourceChapter: 140 }
+    if (team && site === 70)
+      return [
+        entry,
+        scene(
+          159,
+          146,
+          'The shopkeeper explains how to leave the game.',
+          'Le marchand explique comment quitter le jeu.',
+        ),
+        scene(78, 146, 'Only Killua leaves at this port.', 'Seul Kirua quitte le jeu à ce port.'),
+        ...(key === 'killua' || guided
+          ? [
+              scene(
+                19,
+                146,
+                'Killua chooses Dolle to register for the exam.',
+                'Kirua choisit Dôllé pour s’inscrire à l’examen.',
+              ),
+              scene(
+                32,
+                148,
+                'The Kiriko take Killua to the exam city.',
+                'Les Kiriko conduisent Kirua dans la ville de l’examen.',
+              ),
+              scene(
+                33,
+                148,
+                'The shop conceals the access to the exam hall.',
+                'La boutique dissimule l’accès à la salle d’examen.',
+              ),
+              scene(
+                67,
+                149,
+                'Killua rejoins the game after passing.',
+                'Kirua revient dans le jeu après sa réussite.',
+              ),
+            ]
+          : []),
+      ]
     return [entry]
   })
 }

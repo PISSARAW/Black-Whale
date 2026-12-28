@@ -4,7 +4,7 @@
   import type { Viewer } from '../viewer'
   import type { Atlas } from '../types'
   import type { Trail } from '../trails/types'
-  import { shared, permalink, token } from '../trails/navigation'
+  import { counterparts, shared, permalink, token } from '../trails/navigation'
   import { visits, periodLabel } from '../trails/visits'
   import { project, lastObserved, type Mode } from '../trails/chronology'
   import { focus, ticker } from '../trails/map'
@@ -98,6 +98,11 @@
   $: stays = visits(source, stop)
   $: stayIndex = stays.findIndex((group) => group.includes(stop))
   $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
+  $: alternatives = counterparts(paths, source)
+  function openJourney(i: number) {
+    mode = 'story'
+    jump(i)
+  }
   $: related = shared(paths, source, stop)
   $: last = step === route.stops.length - 1
   $: if (viewer && active) focus(viewer, atlas, { route, step, scene })
@@ -266,6 +271,16 @@
       )}
     </p>
     <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {/if}
+  {#if alternatives.length}
+    <details>
+      <summary>
+        {tr('This character in other works', 'Ce personnage dans les autres œuvres')}
+      </summary>
+      {#each alternatives as other}
+        <button on:click={() => openJourney(other.actor)}>{titles[other.work]}</button>
+      {/each}
+    </details>
   {/if}
   {#if related.length}
     <details>

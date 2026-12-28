@@ -2,7 +2,8 @@
   import { flyby } from './flyby'
   import { returnPoint } from './geography'
   let resume: ReturnType<typeof returnPoint> | undefined
-  import { market, shopAt, trades } from './market/plan'
+  import Guide from './market/Guide.svelte'
+  import { market, shopAt, trades, type Shop } from './market/plan'
   import { streetFlight } from './neighborhood/profiles'
   import { frameGuard } from './frameGuard'
   import WeatherPanel from '../life/WeatherPanel.svelte'
@@ -60,6 +61,7 @@
   const controls = settings(climate)
   const arena = [44, 45, 46].includes(city.s.seed)
   const inRing = arena && (room === 'ring' || (!room && city.s.seed === 45))
+  let currentShop: Shop | undefined
   let cabin = ''
   let approachZoom = zoom
   $: integrated = !!zoomTo
@@ -132,6 +134,7 @@
     else nav?.level(key === 'PageUp' ? -1 : 1)
   }
   function key(e: KeyboardEvent, down: boolean) {
+    if (e.target instanceof Element && e.target.closest('dialog')) return
     if (!active || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)
       return
     if (nav && ['PageUp', 'PageDown', 'e', 'E'].includes(e.key)) {
@@ -191,6 +194,7 @@
     height = easeWalkingGround(height, space.floor(v), dt)
     if (extent && shops.length) {
       const shop = shopAt(shops, v)
+      if (currentShop !== shop) currentShop = shop
       inside = !!shop
       cabin = shop ? trades[shop.trade]![fr ? 1 : 0] : fr ? 'Marché simulé' : 'Simulated market'
     } else {
@@ -352,6 +356,19 @@
     {#if !above && stops[index]}<button on:click={() => visit(stops[index]!)}
         >{stops[index]?.label[fr ? 1 : 0]}</button
       >{/if}
+    {#if shops.length && !above && extent}
+      <Guide {shops} {fr} visitor={v} current={currentShop} city={city.s.seed}
+        clearKeys={() => keys.clear()}
+        go={(i) => {
+          const stop = stops[i]
+          if (stop) {
+            index = i
+            visit(stop)
+            currentShop = undefined
+          }
+        }}
+      />
+    {/if}
     {#if switchMarket && !above && extent}
       <button on:click={() => switchMarket?.(!shops.length)}
         >{shops.length ? (fr ? 'Retour au quartier' : 'Return to district') : (fr ? 'Marché simulé' : 'Simulated market')}</button>

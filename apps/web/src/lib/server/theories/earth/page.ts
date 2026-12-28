@@ -1,6 +1,7 @@
 import {
   humanKm,
   scenarios,
+  sphereModel,
 } from '../../../../../../../packages/canon-compiler/src/geography/atlas/planet'
 import { error, type RequestHandler } from '@sveltejs/kit'
 import { earthTheoryChapter, earthTheoryPath } from '../../../earthTheory'
@@ -69,7 +70,7 @@ export function studyPage(code: string, suffix: string, chapter: number) {
     new Intl.NumberFormat(tag, { maximumFractionDigits: precision }).format(value)
   const models = scenarios
   const distance = (height: number, circumference: number) =>
-    number(Math.sqrt((circumference / Math.PI) * height + height ** 2)) + ' km'
+    number(sphereModel(circumference).horizonKm(height)) + ' km'
   const note = (chapters: string, content: string) =>
     `<p><small>${esc(c.chapter)} <bdi>${chapters}</bdi></small> · ${esc(content)}</p>`
   const fleet = chapter >= 398 ? note('398', f.fleet) : ''

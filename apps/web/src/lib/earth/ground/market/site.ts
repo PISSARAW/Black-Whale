@@ -10,6 +10,7 @@ import {
   type Scene,
 } from 'three'
 import { market, trades } from './plan'
+import { residents } from './crowd'
 import { street } from './street'
 import { walkable } from './geometry'
 import { signage } from './signs'
@@ -28,6 +29,7 @@ export function marketSite(scene: Scene, id: number) {
     mesh.setColorAt(i, tint.setHex(b.color))
   })
   root.add(mesh)
+  const walkers = residents(root, id)
   const disposeSigns = signage(root, shops)
   const light = new HemisphereLight(0xfff4df, 0xad9890, 1.85)
   const sun = new DirectionalLight(0xffe6bf, 1.95)
@@ -49,7 +51,14 @@ export function marketSite(scene: Scene, id: number) {
     stops,
     names: ['Simulated market', 'Marché simulé'] as [string, string],
     accepts: walkable(parts),
+    frame(
+      _camera: unknown,
+      eye: { x: number; z: number; marketSeconds?: number; marketActivity?: boolean },
+    ) {
+      walkers.update(eye.marketSeconds ?? 1, eye, eye.marketActivity)
+    },
     dispose() {
+      walkers.dispose()
       scene.remove(root, sun, light)
       disposeSigns()
       mesh.dispose()

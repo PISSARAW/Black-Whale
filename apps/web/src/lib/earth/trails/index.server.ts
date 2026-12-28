@@ -1,0 +1,12 @@
+import { friends } from './friends.server'
+import { rivals } from './rivals.server'
+import { mentors } from './mentors.server'
+import { association } from './association.server'
+import { groups } from './groups.server'
+import { resolve, type Edition } from './resolve.server'
+export function trails(edition: Edition) {
+  return resolve(
+    [...friends(edition.journey.places), ...rivals, ...association, ...mentors, ...groups],
+    edition,
+  )
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { labels as workLabels, reference } from '../trails/works/labels'
+  import { beforeVoyage } from '../trails/passengers/ship'
   import { onMount } from 'svelte'
   import type { Viewer } from '../viewer'
   import type { Atlas } from '../types'
@@ -98,6 +99,8 @@
   $: stays = visits(source, stop)
   $: stayIndex = stays.findIndex((group) => group.includes(stop))
   $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
+  $: crossing = beforeVoyage(source)
+  $: passengers = paths.flatMap((p, i) => (beforeVoyage(p) ? [i] : []))
   $: alternatives = counterparts(paths, source)
   function openJourney(i: number) {
     mode = 'story'
@@ -271,6 +274,46 @@
       )}
     </p>
     <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {/if}
+  {#if shelf === 'manga' && passengers.length}
+    <details>
+      <summary>
+        {tr('Before the Black Whale', 'Avant le Black Whale')} · {passengers.length}
+      </summary>
+      {#if crossing}
+        <p>{tr('Last observed on land', 'Dernière présence observée à terre')}</p>
+        {#if crossing.last}
+          {@const land = crossing.last}
+          <button on:click={() => relatedStop(actor, source.stops.indexOf(land))}>
+            {land.label} · {reference(land)}
+          </button>
+        {:else}
+          <p>
+            {tr('No confirmed stop in this edition.', 'Aucune étape confirmée dans cette édition.')}
+          </p>
+        {/if}
+        {#each crossing.memories as memory}
+          <button on:click={() => relatedStop(actor, source.stops.indexOf(memory))}>
+            {kinds.memory} · {memory.label} · {reference(memory)}
+          </button>
+        {/each}
+        {@const firstAtSea = crossing.first}
+        <button on:click={() => relatedStop(actor, source.stops.indexOf(firstAtSea))}>
+          {tr('First observation aboard', 'Première présence observée à bord')} · {reference(
+            firstAtSea,
+          )}
+        </button>
+        <p>
+          {tr(
+            'The boarding time and route may be unknown.',
+            'L’heure d’embarquement et le trajet peuvent être inconnus.',
+          )}
+        </p>
+      {/if}
+      {#each passengers as i}
+        <button aria-pressed={i === actor} on:click={() => openJourney(i)}>{paths[i]!.name}</button>
+      {/each}
+    </details>
   {/if}
   {#if alternatives.length}
     <details>

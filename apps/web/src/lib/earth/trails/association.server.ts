@@ -11,7 +11,13 @@ export const association = [
   trip(
     'ging',
     ['Ging', 'Ging'],
-    [...islandHistory, { ...p(104, 339), sourceChapter: 319 }, p(108, 339), lake, gate],
+    [
+      ...islandHistory,
+      { ...p(104, 339), sourceChapter: 319 },
+      { ...p(108, 339), sourceChapter: 338 },
+      lake,
+      gate,
+    ],
   ),
   trip(
     'pariston',

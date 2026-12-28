@@ -12,8 +12,14 @@ const extra: Record<string, Entry[]> = {
     ...withdrawal(),
     ...infiltration('gon'),
     ...assault(),
-    p(105, 339),
-    p(108, 339),
+    { ...p(105, 339), sourceChapter: 333 },
+    scene(
+      104,
+      335,
+      'Gon meets Ging at the election hall.',
+      'Gon rencontre Ging dans la salle de l’élection.',
+    ),
+    { ...p(108, 339), sourceChapter: 338 },
   ],
   Killua: [
     ...fieldwork(),
@@ -30,14 +36,23 @@ const extra: Record<string, Entry[]> = {
       'They board an airship at the airport.',
       'Ils embarquent dans un dirigeable à l’aéroport.',
     ),
-    p(105, 339),
+    { ...p(105, 339), sourceChapter: 333 },
+    {
+      ...scene(
+        108,
+        338,
+        'Killua says goodbye near the tree. He does not climb it with Gon.',
+        'Kirua prend congé au pied de l’arbre. Gon poursuit seul son ascension.',
+      ),
+      kind: 'context',
+    },
   ],
   Kurapika: [
     p(104, 343, 'context'),
     boarding,
     event(p(116, 366), 'ch-366-the-fourteen-suites-one-by-one'),
   ],
-  Leorio: [p(104, 339), p(105, 339), boarding],
+  Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding],
 }
 function stages(name: string, stops: { id: string; ch: number }[]): Entry[] {
   return stops.flatMap((s) => {

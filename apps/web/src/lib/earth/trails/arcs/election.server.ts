@@ -19,7 +19,7 @@ export const arc226 = arc(
       'Repère la chambre d’isolement dans le domaine.',
     ),
     guide(
-      point(107, 339),
+      { ...point(107, 339), sourceChapter: 328 },
       'Follow Killua and Alluka through Parasta airport.',
       'Suis Kirua et Alluka à l’aéroport de Parasta.',
     ),
@@ -34,7 +34,7 @@ export const arc226 = arc(
       'Reviens au siège pour le dénouement de l’élection.',
     ),
     guide(
-      point(108, 339, 'stop'),
+      { ...point(108, 339), sourceChapter: 338 },
       'End at the World Tree. Compare the journeys of Gon and Ging.',
       'Termine à l’Arbre-Monde. Compare les parcours de Gon et de Ging.',
     ),

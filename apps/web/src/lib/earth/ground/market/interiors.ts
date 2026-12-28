@@ -12,6 +12,22 @@ export function furnish(parts: Part[], s: Shop) {
   const box = local(parts, s)
   const wood = 0x78523e,
     stock = goods[s.trade]!
+  // Back counter display stays clear of the service aisle.
+  box(12.81, 1.73, 0, 0.12, 3.46, 9.7, s.accent, true)
+  box(12.7, 0.54, 0, 0.14, 1.08, 9.7, wood, true)
+  box(12.57, 1.1, 0, 0.4, 0.08, 9.7, 0xe0b17a, true)
+  for (const side of [-1, 1]) {
+    box(12.68, 2.1, side * 3.48, 0.16, 2, 2.3, wood, true)
+    for (let row = 0; row < 3; row++) {
+      const y = 1.19 + row * 0.63
+      box(12.39, y, side * 3.48, 0.56, 0.07, 2.3, 0xe0b17a, true)
+      for (let i = 0; i < 5; i++) {
+        const h = 0.29 + ((row + i) % 3) * 0.08
+        box(12.4, y + 0.04 + h / 2, side * (2.63 + i * 0.42), 0.28, h, 0.31, stock[(row + i) % 4]!)
+      }
+    }
+    box(9, 3.5, side * 2.7, 7.7, 0.06, 0.24, 0xffe6bc)
+  }
   box(10, 0.5, 1.65, 1, 1, 4, wood, true)
   box(10, 1.04, 1.65, 1.14, 0.1, 4.15, 0xe0b17a)
   box(10, 1.26, 0.4, 0.45, 0.33, 0.51, 0x35424b)

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { baselines } from './measurements'
   import Editor from './community/Editor.svelte'
   import SurveyCard from './survey/SurveyCard.svelte'
   import type { Atlas, Pin } from './types'
@@ -26,6 +27,8 @@
   const entries = atlas.directory ?? []
   const title = (id: string) =>
     entries.find((e) => e.id === id)?.name ?? atlas.pins.find((p) => p.id === id)?.label
+  $: activeId = record?.id ?? chosen?.id
+  $: spans = baselines(atlas, activeId)
   const groups = {
     world: tr('World', 'Monde'),
     country: tr('Country', 'Pays'),
@@ -80,6 +83,14 @@
             >{tr('Descend to Masadora', 'Descendre à Masadora')} ↗</button
           >{/if}<button on:click={descend}>{tr('Descend to ground', 'Descendre au sol')} ↗</button>
       </article>
+    {/if}
+    {#if spans.length}
+      <details>
+        <summary>{tr('Model distances between pins', 'Distances simulées entre repères')}</summary>
+        {#each spans as span}
+          <p>→ {span.target.label} · ≈ {Math.round(span.km).toLocaleString(fr ? 'fr' : 'en')} km</p>
+        {/each}
+      </details>
     {/if}
     {#if record || chosen}{#key record?.id ?? chosen?.id}<Bookmark
           {cap}

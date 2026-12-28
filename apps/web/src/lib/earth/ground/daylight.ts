@@ -1,3 +1,4 @@
+import { sunlight, type SkyFrame } from '../life/solar'
 import { seconds } from '../life/clock'
 import type { XY } from '../types'
 import type { LocatedCity } from '../urban/cache'
@@ -35,10 +36,14 @@ export function localWeather(
   Object.assign(region, controls)
   return climate(seconds(region, time.dt), at, region)
 }
-export function climate(elapsed: number, at: XY, controls: Parameters<typeof conditions>[2]) {
+export function climate(
+  elapsed: number,
+  at: XY,
+  controls: Parameters<typeof conditions>[2] & SkyFrame,
+) {
   const weather = conditions(elapsed, 0, controls)
-  if ('voyage' in controls && controls.voyage != null) {
-    weather.darkness = conditions(elapsed, 0, { ...controls, auto: true }).darkness
+  if (controls.auto || controls.voyage != null) {
+    weather.darkness = 1 - smooth(-0.12, 0.12, sunlight(elapsed, at, controls))
     weather.night = weather.darkness > 0.5
   }
   if (controls.auto) {

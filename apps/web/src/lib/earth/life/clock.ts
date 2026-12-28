@@ -1,3 +1,4 @@
+import { secondsPerHour } from './solar'
 import type { Region } from '../nature/region'
 const clocks = new WeakMap<Region, ReturnType<typeof create>>()
 export function create(region: Region) {
@@ -10,7 +11,10 @@ export function create(region: Region) {
       return fixed !== undefined
     },
     seek(hours?: number) {
-      fixed = hours !== undefined && Number.isFinite(hours) && hours >= 0 ? hours * 7.5 : undefined
+      fixed =
+        hours !== undefined && Number.isFinite(hours) && hours >= 0
+          ? hours * secondsPerHour
+          : undefined
       region.voyage = fixed
     },
     tick(now: number, paused: boolean) {

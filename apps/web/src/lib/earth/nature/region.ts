@@ -1,17 +1,19 @@
+import { geographic } from '../geography'
+import { port } from '../journey/port'
+import type { SkyFrame } from '../life/solar'
 import { feather } from './transition'
 import type { Atlas, XY } from '../types'
 import type { Layers } from './landscape'
 import { lookup } from './render'
 import { mix, unit } from './field'
 
-export type Region = {
+export type Region = SkyFrame & {
   flat?: boolean
   clouds?: boolean
   layers?: Layers
   auto: boolean
   night: boolean
   rain: boolean
-  voyage?: number
   elapsed: number
 }
 export type Anchor = { island?: boolean; at: XY; id: string; region: Region }
@@ -19,7 +21,17 @@ const regions = new WeakMap<Atlas, Region>()
 export function region(atlas: Atlas) {
   let value = regions.get(atlas)
   if (!value) {
-    value = { auto: false, night: false, rain: false, elapsed: 0 }
+    const start = port(atlas)
+    const noon = start ? geographic(start, atlas.outer, atlas.centre)[0] : 0
+    value = {
+      noon,
+      outer: atlas.outer,
+      centre: atlas.centre,
+      auto: false,
+      night: false,
+      rain: false,
+      elapsed: 0,
+    }
     regions.set(atlas, value)
   }
   return value

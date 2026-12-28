@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { position } from '../export/sheet'
   import type { Atlas } from '../types'
   import { labels, kinds, type Note } from './model'
   import { read, write } from './book'
@@ -14,7 +15,8 @@
     x = original?.point?.[0],
     y = original?.point?.[1]
   let status = ''
-  const at = atlas.pins.find((p) => p.id === id)?.at
+  const pin = atlas.pins.find((p) => p.id === id)
+  const at = pin && position(pin)
   function save() {
     try {
       const b = read(atlas)
@@ -73,7 +75,8 @@
         'Edition grid from top left, 0 to 1',
         'Grille de cette édition depuis le coin haut gauche, de 0 à 1',
       )}
-      {at?.map((n) => n.toFixed(5)).join(' / ') ?? ''}</small
+      {at?.map((n) => n.toFixed(5)).join(' / ') ??
+        tr('No documented position', 'Position non documentée')}</small
     >
     <label>X <input required type="number" min="0" max="1" step="any" bind:value={x} /></label>
     <label>Y <input required type="number" min="0" max="1" step="any" bind:value={y} /></label>{/if}

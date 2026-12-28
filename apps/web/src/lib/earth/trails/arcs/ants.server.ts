@@ -49,12 +49,12 @@ export const arc225 = arc(
       'Observe l’esplanade de la sélection en approchant du palais.',
     ),
     guide(
-      point(98, 318, 'stop'),
+      { ...point(98, 318), sourceChapter: 264 },
       'Enter the royal complex and compare the assault routes.',
       'Entre dans le complexe royal et compare les parcours de l’assaut.',
     ),
     guide(
-      point(100, 318, 'stop'),
+      { ...point(100, 318), sourceChapter: 267 },
       'The central stairs bring the groups into the same building.',
       'L’escalier central relie les secteurs du bâtiment où convergent les groupes.',
     ),

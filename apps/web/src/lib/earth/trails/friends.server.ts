@@ -1,4 +1,4 @@
-import { fieldwork, withdrawal, infiltration } from './audit/ants.server'
+import { fieldwork, withdrawal, infiltration, assault } from './audit/ants.server'
 import { account } from './clues/reviewed.server'
 import { stories } from '../history/stories'
 import type { Guide } from '../journey/guide.server'
@@ -10,7 +10,7 @@ const extra: Record<string, Entry[]> = {
     ...fieldwork(),
     ...withdrawal(),
     ...infiltration('gon'),
-    p(98, 318),
+    ...assault(),
     p(105, 339),
     p(108, 339),
   ],
@@ -18,7 +18,7 @@ const extra: Record<string, Entry[]> = {
     ...fieldwork(),
     ...withdrawal(),
     ...infiltration('killua'),
-    p(98, 318),
+    ...assault(),
     p(43, 324),
     p(105, 339),
   ],

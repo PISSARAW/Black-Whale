@@ -67,3 +67,15 @@ export function infiltration(actor: 'gon' | 'killua'): Entry[] {
     ),
   ]
 }
+
+export function assault(): Entry[] {
+  return [
+    { ...point(98, 318), sourceChapter: 264 },
+    scene(
+      100,
+      267,
+      'Gon and Killua get past Youpi on the stairs.',
+      'Gon et Kirua passent Youpi dans l’escalier.',
+    ),
+  ]
+}

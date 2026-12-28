@@ -52,6 +52,27 @@ function expand(key: string, e: Entry): Entry[] {
       scene(28, 12, 'Netero oversees the new test.', 'Netero supervise la nouvelle épreuve.'),
       e,
     ]
+  if (key === 'hisoka' && e.site === 30)
+    return [
+      scene(
+        29,
+        23,
+        'Hisoka finished the tower first and draws first.',
+        'Premier à terminer la tour, Hisoka tire au sort en premier.',
+      ),
+      e,
+      scene(31, 33, 'Hisoka joins the finalists.', 'Hisoka rejoint les finalistes.'),
+    ]
+  if ((trio || key === 'killua') && e.site === 30)
+    return [
+      e,
+      scene(
+        31,
+        33,
+        'Netero presents the final tournament bracket.',
+        'Netero présente le tableau de la phase finale.',
+      ),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

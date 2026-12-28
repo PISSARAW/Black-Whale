@@ -4,11 +4,13 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
-  import { allowed, modes, type Options } from './cost'
+  import { colors } from './map'
+  import { allowed, rates, modes, type Options } from './cost'
   import type { Mode } from './graph'
 
   export let atlas: Atlas
   export let viewer: Viewer
+  export let closePanel: () => void = () => {}
   const tr = (en: string, fr: string) => atlas.fr ? fr : en
   const graph = transport(atlas)
   const stops = [...graph.nodes.values()].sort((a,b) =>
@@ -18,7 +20,9 @@
   const labels = {road:tr('Road','Route'),rail:tr('Rail','Train'),ferry:tr('Ferry','Ferry'),air:tr('Airship','Dirigeable')}
   let open = false
   let start = graph.nodes.has(47) ? 47 : stops[0]?.id
-  let end = stops.find(s => s.id !== start)?.id
+  const firstLine = graph.edges.find(e => e.from === start || e.to === start)
+  let end = graph.nodes.has(133) && start !== 133 ? 133 :
+    firstLine?.from === start ? firstLine?.to : firstLine?.from
   let enabled: Mode[] = modes.slice()
   let priority: Options['priority'] = 'time'
   let island = false
@@ -43,6 +47,28 @@
       <label>{tr('To','Arrivée')}
         <select bind:value={end}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
       </label>
+      <label>{tr('Optimize for', 'Privilégier')}
+        <select bind:value={priority}>
+          <option value="time">{tr('Fastest','Durée minimale')}</option>
+          <option value="distance">{tr('Shortest','Distance minimale')}</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>{tr('Allowed modes', 'Modes autorisés')}</legend>
+        {#each modes as mode}
+          {#if graph.edges.some(edge => edge.mode === mode)}
+            <label><input type="checkbox" bind:group={enabled} value={mode} />
+              <span style:color={colors[mode]}>{labels[mode]}</span> · {rates[mode]} km/h
+            </label>
+          {/if}
+        {/each}
+      </fieldset>
+      {#if graph.edges.some(edge => edge.restricted)}
+        <label><input type="checkbox" bind:checked={island} />
+          {tr('Allow a fictional ferry to Greed Island', 'Autoriser un ferry fictif vers Greed Island')}
+        </label>
+      {/if}
+      <label><input type="checkbox" bind:checked={showAll} />{tr('Show all enabled lines','Afficher toutes les lignes activées')}</label>
       <div aria-live="polite">
         {#if result}
           <strong>{format.format(result.km)} km · {format.format(result.hours)} h</strong>
@@ -52,7 +78,7 @@
         {:else if start === end}<p>{tr('Choose two different stops.', 'Choisis deux arrêts différents.')}</p>
         {:else}<p>{tr('No connection in this edition with these modes.', 'Aucune liaison dans cette édition avec ces modes.')}</p>{/if}
       </div>
-      <button disabled={!result && !showAll} on:click={() => viewer.transport(overlay, true)}>{tr('Frame on map','Cadrer sur la carte')}</button>
+      <button disabled={!result && !overlay.background.length} on:click={() => { viewer.transport(overlay, true); closePanel() }}>{tr('Frame on map','Cadrer sur la carte')}</button>
     {/if}
   </details>
 {/if}
@@ -62,5 +88,6 @@
   summary, select, button { cursor: pointer; }
   label, select { display: block; margin: .4rem 0; }
   select { width: 100%; color: inherit; background: #102837; padding: .45rem; border-radius: .4rem; }
+  fieldset { border: 1px solid #ffffff36; border-radius: .4rem; min-width: 0; }
   ol { padding-inline-start: 1.3rem; max-height: 28vh; overflow: auto; }
 </style>

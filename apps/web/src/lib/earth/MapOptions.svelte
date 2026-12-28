@@ -17,6 +17,7 @@
   import type { LayerMode } from './nature/client'
   export let viewer: Viewer | undefined
   export let atlas: Atlas
+  export let closePanel: () => void = () => {}
   export let journey: Bundle
   export let layer: LayerMode
   export let unavailable: boolean
@@ -43,7 +44,7 @@
     >{tr('Human world', 'Monde humain')}</button
   >
 </div>
-{#if viewer}<Studio {atlas} {journey} {viewer} /><Transport {atlas} {viewer} /><Planner {atlas} {viewer} /><Controls
+{#if viewer}<Studio {atlas} {journey} {viewer} /><Transport {atlas} {viewer} {closePanel} /><Planner {atlas} {viewer} /><Controls
     {atlas}
   />{/if}
 <Quiz {atlas} {locate} />

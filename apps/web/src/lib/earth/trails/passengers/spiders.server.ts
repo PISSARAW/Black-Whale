@@ -38,7 +38,24 @@ const room = archive(
   'The trio investigates room 3101.',
   'Le trio enquête sur la chambre 3101.',
 )
+const pair = archive(
+  115,
+  'ch-377-the-phantom-troupe-divides-the-search-for-hisoka',
+  'Shizuku and Bonolenov join Chrollo.',
+  'Shizuku et Bonolenov rejoignent Chrollo.',
+)
+const passage = fourthDay(
+  'In the central passage with Chrollo.',
+  'Dans le passage central avec Chrollo.',
+)
+export const lookout = fourthDay(
+  'Illumi and Kalluto occupy the observation post on Tier 3.',
+  'Irumi et Karuto occupent le poste d’observation du pont 3.',
+)
 export const spiders = [
+  trip('shizuku', ['Shizuku', 'Shizuku'], [york, ...nest, pair, passage]),
+  trip('bonolenov', ['Bonolenov', 'Bonolenov'], [york, ...nest, pair, passage]),
+  trip('kalluto', ['Kalluto', 'Karuto'], [...nest, lookout]),
   trip('phinks', ['Phinks', 'Phinks'], [york, ...nest, interrogation, office, room]),
   trip(
     'feitan',

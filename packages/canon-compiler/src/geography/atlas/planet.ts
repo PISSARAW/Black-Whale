@@ -1,3 +1,4 @@
+import type { Point } from '../coordinates.js'
 // Working hypotheses, never a calibration of the original illustrations.
 export const humanKm = { width: 29241, height: 19851 } as const
 export const lakeKm = { width: 600000, height: 340000 } as const
@@ -18,3 +19,24 @@ export function sphereModel(circumferenceKm: number = scenarios[1]) {
   }
 }
 export const planet = sphereModel()
+
+export const windowRadians = { width: 2.6, height: 1.56 }
+export const windowKm = {
+  width: windowRadians.width * planet.radiusKm,
+  height: windowRadians.height * planet.radiusKm,
+}
+// The centre is a simulation origin. Longitude east, latitude north, in radians.
+export function spherical([x, y]: Point, outer = true, model = planet): Point {
+  const frame = outer ? windowKm : humanKm
+  return [((x - 0.5) * frame.width) / model.radiusKm, ((0.5 - y) * frame.height) / model.radiusKm]
+}
+export function normalized([lon, lat]: Point, outer = true, model = planet): Point {
+  const frame = outer ? windowKm : humanKm
+  return [0.5 + (lon * model.radiusKm) / frame.width, 0.5 - (lat * model.radiusKm) / frame.height]
+}
+export function distanceKm(a: Point, b: Point, outer = true, model = planet) {
+  const [x, y] = spherical(a, outer, model),
+    [u, v] = spherical(b, outer, model)
+  const h = Math.sin((v - y) / 2) ** 2 + Math.cos(y) * Math.cos(v) * Math.sin((u - x) / 2) ** 2
+  return 2 * model.radiusKm * Math.asin(Math.sqrt(Math.max(0, Math.min(1, h))))
+}

@@ -432,7 +432,7 @@
       >
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
-    {#if !storyOpen && !plansOpen}<Model {atlas} {pose} />{/if}
+    {#if !storyOpen && !plansOpen}<Model {atlas} {pose} {cap} />{/if}
     {#if theoryLink && !storyOpen && !plansOpen}
       <a class="earth-theory" data-sveltekit-reload href={theoryLink}>
         {tr('How we reconstructed the world', 'Sur quoi repose la reconstruction du monde ?')} ↗

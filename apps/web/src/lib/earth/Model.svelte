@@ -4,10 +4,13 @@
   let day = 8
   let height = 100
   $: models = scenarios.map(km => sphereModel(km))
+  import { earthTheoryLink } from '../earthTheory'
   import type { Atlas, Pose } from './types'
   import { centres, geographic, rad } from './geography'
   export let atlas: Atlas
   export let pose: Pose
+  export let cap: number | null
+  $: study = earthTheoryLink(atlas.fr, cap)
   const tr = (en: string, fr: string) => atlas.fr ? fr : en
   function change(latitude: string) {
     const url = new URL(location.href)
@@ -44,10 +47,17 @@
     <p>{model.circumferenceKm / 1000000} M km · {model.horizonKm(height / 1000).toFixed(1)} km
       · {(model.dropKm(5) * 100000).toFixed(1)} cm</p>
   {/each}
+  <p>{tr('The latitude, 24-hour day, 23.44° tilt and 6.5 °C/km cooling rate are assumptions. The map uses the 2 million km model.', 'La latitude, le jour de 24 h, l’inclinaison de 23,44° et la baisse de 6,5 °C/km sont des hypothèses. La carte utilise le modèle de 2 millions de km.')}</p>
+  {#if study}
+    <a data-sveltekit-reload href={study + '#study-4'}>{tr('Charts and voyage · ch. 342, 349, 359', 'Cartes et traversée · ch. 342, 349, 359')}</a>
+    <a data-sveltekit-reload href={study + '#study-7'}>{tr('Horizon and visibility', 'Horizon et visibilité')}</a>
+    <a data-sveltekit-reload href={study + '#study-9'}>{tr('Latitude and uncertainty', 'Latitude et incertitudes')}</a>
+  {/if}
 </details>
 
 <style>
   .model { padding: .65rem 1rem; font-size: .85rem; line-height: 1.5; }
+  a { display: block; color: inherit; text-decoration: underline; padding-block: .3rem; }
   summary, select { cursor: pointer; }
   label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; }
   input { max-width: 40%; }

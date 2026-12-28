@@ -102,7 +102,8 @@ export function studyPage(code: string, suffix: string, chapter: number) {
         `<div>${esc(name)} <bdi><output for="width" data-factor="${factor}">${format.format(base * factor)}</output> km</bdi></div>`,
     )
     .join('')
-  const heading = (n: number, name: string) => `<h2><span>0${n}</span> ${esc(name)}</h2>`
+  const heading = (n: number, name: string) =>
+    `<h2><span id="study-${n}">0${n}</span> ${esc(name)}</h2>`
   return `<!doctype html>
 <html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

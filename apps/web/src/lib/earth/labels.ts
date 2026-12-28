@@ -50,6 +50,11 @@ export function drawLabels(ctx: CanvasRenderingContext2D, labels: Label[], selec
     ctx.strokeText(pin.label, x, y)
     ctx.fillStyle = active ? '#ffe49a' : '#fff'
     ctx.fillText(pin.label, x, y)
+    if (pin.survey?.precision === 'unknown') {
+      ctx.strokeText('?', x - w / 2 + 5, y)
+      ctx.fillText('?', x - w / 2 + 5, y)
+      continue
+    }
     if (active || pin.group === 'site') {
       ctx.beginPath()
       ctx.arc(x - w / 2 + 5, y, active ? 5 : 3, 0, Math.PI * 2)

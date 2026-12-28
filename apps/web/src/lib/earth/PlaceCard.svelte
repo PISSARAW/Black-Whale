@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SurveyCard from './survey/SurveyCard.svelte'
   import type { Atlas, Pin } from './types'
   import type { Entry } from './urban/powers.server'
   import Bookmark from './bridge/Bookmark.svelte'
@@ -86,6 +87,7 @@
     {#if chosen?.id === 'he-115' && cap === null}<ShipHint {fr} />{/if}
     {#if !hidden && (record || chosen) && !(record?.id ?? chosen?.id)?.startsWith('free-')}
       {#key record?.id ?? chosen?.id}
+        <SurveyCard {atlas} id={record?.id ?? chosen!.id} />
         <Evidence
           id={record?.id ?? chosen!.id}
           label={record?.name ?? chosen!.label}

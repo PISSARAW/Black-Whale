@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Index from './survey/Index.svelte'
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
   import type { Entry } from './urban/powers.server'
@@ -34,6 +35,7 @@
     >{tr('Human world', 'Monde humain')}</button
   >
 </div>
+<Index {atlas} {locate} />
 <Explorer {locate} {atlas} data={journey} {viewer} openCity={enter} />
 {#if unavailable}<p role="status">
     {tr(

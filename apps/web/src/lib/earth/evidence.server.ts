@@ -1,3 +1,4 @@
+import { distinct } from './survey/support'
 import { gallery } from './views/library.server'
 import type { Atlas } from './types'
 import type { Bundle } from './journey/bundle.server'
@@ -25,7 +26,7 @@ export function evidence(atlas: Atlas, journey: Bundle, cap: number | null) {
           ]
         : []
     })
-    if (frames?.length) result[id] = frames
+    if (frames?.length) result[id] = distinct(frames)
   }
   return result
 }

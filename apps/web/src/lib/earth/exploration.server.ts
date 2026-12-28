@@ -68,7 +68,8 @@ const local: Record<number, XY> = {
   64: [37.5, 120.8],
   65: [43, 124],
   131: [38.3, 121.3],
-  82: [61, 45],
+  // he-082 is inside he-008 in places.tsv. Illustrative only, no surveyed point.
+  82: [207, 63],
   89: [44, 163],
   90: [38.1, 168],
   91: [39.5, 162],

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from 'playwright/test'
 async function openAtlas(page: Page, path: string) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -60,4 +61,30 @@ test('Hunter Earth · private notes stay in their reading edition', async ({ pag
   await earth.getByRole('button', { name: 'Atlas menu', exact: true }).click()
   await earth.locator('summary').filter({ hasText: 'Community notebook' }).click()
   await expect(earth.locator('#earth-panel')).not.toContainText('Private field note')
+})
+
+test('Hunter Earth · preview and PNG sizes respect the selected edition', async ({
+  page,
+  isMobile,
+}) => {
+  const earth = await openAtlas(page, '/earth?chapter=39')
+  await earth.getByRole('button', { name: 'Atlas menu', exact: true }).click()
+  await earth.locator('summary').filter({ hasText: 'Export & print' }).click()
+  const preview = earth.getByAltText('Atlas preview')
+  await expect(preview).toBeVisible()
+  await preview.evaluate(async (el) => {
+    await (el as HTMLImageElement).decode()
+  })
+  expect(decodeURIComponent((await preview.getAttribute('src')) ?? '')).not.toContain('Yorknew')
+  const width = isMobile ? 1920 : 3840
+  await earth
+    .getByLabel('PNG', { exact: true })
+    .selectOption({ label: width === 1920 ? '1920 × 1080' : '3840 × 2160' })
+  await earth.getByRole('button', { name: 'Prepare PNG', exact: true }).click()
+  const ready = earth.getByRole('button', { name: 'Download PNG', exact: true })
+  await expect(ready).toBeVisible({ timeout: 20000 })
+  const [download] = await Promise.all([page.waitForEvent('download'), ready.click()])
+  const bytes = await readFile(await download.path())
+  expect(bytes.subarray(1, 4).toString()).toBe('PNG')
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([width, (width * 9) / 16])
 })

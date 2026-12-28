@@ -29,6 +29,10 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let level: number | undefined
   function refine() {
     if (!live || !last) return
+    if (document.hidden || mode === 'political') {
+      stream.view()
+      return
+    }
     const tile = address(last.pose, last.size, level)
     level = tile?.n
     stream.view(tile)
@@ -119,6 +123,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   }
   function paintFrame(data: Frame) {
     busy = false
+    if (document.hidden) return
     if (token !== data.token) {
       schedule(30)
       return
@@ -157,7 +162,11 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     schedule(live ? 450 : 60)
   }
   if (atlas.patches.length) init()
-  const resume = () => schedule(0)
+  const resume = () => {
+    refine()
+    if (document.hidden) window.clearTimeout(timer)
+    else schedule(0)
+  }
   document.addEventListener('visibilitychange', resume)
   return {
     get image() {
@@ -190,6 +199,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     mode(value: LayerMode) {
       if (mode === value) return
       mode = value
+      refine()
       region(atlas).clouds = mode === 'clouds'
       current = undefined
       invalidate()

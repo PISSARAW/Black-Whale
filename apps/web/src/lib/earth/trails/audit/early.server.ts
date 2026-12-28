@@ -124,6 +124,22 @@ function expand(key: string, e: Entry): Entry[] {
       ),
       scene(44, 52, 'Kastro faces Hisoka again.', 'Kastro retrouve Hisoka pour la revanche.'),
     ]
+  if ((key === 'gon' || key === 'killua') && e.site === 45 && e.from === 63)
+    return [
+      e,
+      scene(
+        14,
+        64,
+        'Gon returns to Whale Island with Killua.',
+        'Gon retourne sur l’île de la Baleine avec Kirua.',
+      ),
+      scene(
+        16,
+        65,
+        'Mito tells the boys about Ging.',
+        'Mito raconte le passé de Ging aux garçons.',
+      ),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

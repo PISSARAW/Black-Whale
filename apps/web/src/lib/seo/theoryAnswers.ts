@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n/config'
 import type { Revision } from '../server/theories/registry'
 
+type TheoryLanguage = Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar'
 type Source = Revision['sources'][number]
 export type AnswerItem = { title: Revision['title']; source: Source }
 export type CitableAnswer = {
@@ -15,7 +16,8 @@ function quote(title: string, locale: Locale) {
   return locale === 'fr' ? '« ' + title + ' »' : '“' + title + '”'
 }
 
-function theoryQuestion(title: string, language: Locale | 'es' | 'pt-BR' | 'ru' | 'ja') {
+function theoryQuestion(title: string, language: TheoryLanguage) {
+  if (language === 'ar') return title.endsWith('؟') ? title : 'ما مضمون نظرية «' + title + '»؟'
   if (language === 'ja') return title.endsWith('？') ? title : '「' + title + '」とはどんな説？'
   if (title.endsWith('?')) return title
   if (language === 'ru') return 'В чём суть теории «' + title + '»?'
@@ -26,20 +28,19 @@ function theoryQuestion(title: string, language: Locale | 'es' | 'pt-BR' | 'ru' 
     : 'What does the theory ' + quote(title, language) + ' suggest?'
 }
 
-export function theoryAnswers(
-  row: Revision,
-  language: Locale | 'es' | 'pt-BR' | 'ru' | 'ja',
-  page: string,
-): CitableAnswer[] {
-  const locale = language === 'fr' ? 'fr' : 'en'
-  const fr = locale === 'fr'
-  const source = row.sources[0]
-  const title = row.title[locale]
+function sourceAttribution(source: Source, language: TheoryLanguage, locale: Locale) {
   const { author, platform, published } = source
-  const credit = source.credit?.[locale]
   const publication = source.originalTitle ? ' ' + quote(source.originalTitle, locale) : ''
-  const attribution =
-    language === 'ja'
+  return language === 'ar'
+    ? 'نشر ' +
+        author +
+        ' هذا المحتوى على ' +
+        platform +
+        ' بتاريخ ' +
+        published +
+        (source.originalTitle ? ' بعنوان «' + source.originalTitle + '»' : '') +
+        '.'
+    : language === 'ja'
       ? author +
         'が' +
         published +
@@ -69,7 +70,7 @@ export function theoryAnswers(
               published +
               publication +
               '.'
-            : fr
+            : language === 'fr'
               ? 'La publication' +
                 publication +
                 ' de ' +
@@ -88,6 +89,19 @@ export function theoryAnswers(
                 ' is dated ' +
                 published +
                 '.'
+}
+
+export function theoryAnswers(
+  row: Revision,
+  language: TheoryLanguage,
+  page: string,
+): CitableAnswer[] {
+  const locale = language === 'fr' ? 'fr' : 'en'
+  const source = row.sources[0]
+  const title = row.title[locale]
+  const { author } = source
+  const credit = source.credit?.[locale]
+  const attribution = sourceAttribution(source, language, locale)
   return [
     {
       id: 'qa-theory',
@@ -100,6 +114,7 @@ export function theoryAnswers(
       id: 'qa-source',
       url: page + '#qa-source',
       question: {
+        ar: 'ما المنشور الذي استُشهد به من أعمال ' + author + '؟',
         ja: author + 'のどの投稿が出典ですか？',
         ru: 'На какую публикацию автора ' + author + ' ссылается теория?',
         'pt-BR': 'Qual publicação de ' + author + ' é citada?',

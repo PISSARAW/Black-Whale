@@ -104,7 +104,7 @@ function stampLanguage(response: Response, path: string) {
     response.headers.set('content-language', 'pt-BR')
   if (isSpanishWalk(path) || theoryEditionFor(path) === 'es')
     response.headers.set('content-language', 'es')
-  if (isArabicWalk(path)) response.headers.set('content-language', 'ar')
+  if (isArabicWalk(path) || edition === 'ar') response.headers.set('content-language', 'ar')
 }
 
 function applyReferrerPolicy(headers: Headers) {
@@ -140,7 +140,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     () =>
       resolve(event, {
         transformPageChunk: ({ html }) =>
-          isArabicWalk(event.url.pathname)
+          isArabicWalk(event.url.pathname) || theoryEditionFor(event.url.pathname) === 'ar'
             ? html.replace('lang="%lang%"', 'lang="ar" dir="rtl"')
             : html.replace(
                 '%lang%',

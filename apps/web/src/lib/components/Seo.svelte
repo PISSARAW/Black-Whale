@@ -95,6 +95,7 @@
   {/each}
   {#if fullTheoryPath($routePath) && ($routePath === '/theories' || $routePath.startsWith('/theories/arena'))}
     <link rel="alternate" hreflang="es" href={absoluteUrl('/es' + $routePath)} />
+    <link rel="alternate" hreflang="ar" href={absoluteUrl('/ar' + $routePath)} />
     <link rel="alternate" hreflang="ru" href={absoluteUrl('/ru' + $routePath)} />
     <link rel="alternate" hreflang="pt-BR" href={absoluteUrl('/pt-br' + $routePath)} />
   {/if}
@@ -127,17 +128,19 @@
   {/if}
   <meta
     property="og:locale"
-    content={$theoryEdition === 'ja'
-      ? 'ja_JP'
-      : $theoryEdition === 'ru'
-        ? 'ru_RU'
-        : $portugueseWalk || $theoryEdition === 'pt-br'
-          ? 'pt_BR'
-          : $spanishWalk || $theoryEdition
-            ? 'es_ES'
-            : $arabicWalk
-              ? 'ar_SA'
-              : LOCALE_TAGS[$locale].openGraph}
+    content={$theoryEdition === 'ar'
+      ? 'ar_SA'
+      : $theoryEdition === 'ja'
+        ? 'ja_JP'
+        : $theoryEdition === 'ru'
+          ? 'ru_RU'
+          : $portugueseWalk || $theoryEdition === 'pt-br'
+            ? 'pt_BR'
+            : $spanishWalk || $theoryEdition
+              ? 'es_ES'
+              : $arabicWalk
+                ? 'ar_SA'
+                : LOCALE_TAGS[$locale].openGraph}
   />
   {#each alternates.filter((alternate) => $portugueseWalk || $spanishWalk || $arabicWalk || alternate.locale !== $locale) as alternate (alternate.locale)}
     <meta property="og:locale:alternate" content={LOCALE_TAGS[alternate.locale].openGraph} />

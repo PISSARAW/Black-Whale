@@ -33,13 +33,15 @@
   const fr = $derived($locale === 'fr')
   const title = $derived(
     $theoryEdition
-      ? $theoryEdition === 'ja'
-        ? '王位継承戦の考察'
-        : $theoryEdition === 'ru'
-          ? 'Теории о войне за престол'
-          : $theoryEdition === 'pt-br'
-            ? 'Teorias sobre a Guerra de Sucessão'
-            : 'Teorías de la guerra de sucesión'
+      ? $theoryEdition === 'ar'
+        ? 'نظريات صراع الخلافة'
+        : $theoryEdition === 'ja'
+          ? '王位継承戦の考察'
+          : $theoryEdition === 'ru'
+            ? 'Теории о войне за престол'
+            : $theoryEdition === 'pt-br'
+              ? 'Teorias sobre a Guerra de Sucessão'
+              : 'Teorías de la guerra de sucesión'
       : fr
         ? 'Théories de la guerre de succession'
         : 'Succession War theories',
@@ -92,19 +94,21 @@
         {#if point.delta !== null && point.delta !== 0}
           <strong
             >{point.delta > 0 ? '+' : ''}{point.delta}
-            {$theoryEdition === 'ja'
-              ? '点'
-              : $theoryEdition === 'ru'
-                ? russianPoints(point.delta)
-                : $theoryEdition === 'pt-br'
-                  ? Math.abs(point.delta) === 1
-                    ? 'ponto'
-                    : 'pontos'
-                  : $theoryEdition
+            {$theoryEdition === 'ar'
+              ? 'نقطة'
+              : $theoryEdition === 'ja'
+                ? '点'
+                : $theoryEdition === 'ru'
+                  ? russianPoints(point.delta)
+                  : $theoryEdition === 'pt-br'
                     ? Math.abs(point.delta) === 1
-                      ? 'punto'
-                      : 'puntos'
-                    : 'points'}</strong
+                      ? 'ponto'
+                      : 'pontos'
+                    : $theoryEdition
+                      ? Math.abs(point.delta) === 1
+                        ? 'punto'
+                        : 'puntos'
+                      : 'points'}</strong
           >
         {/if}
         {#if point.prerequisites.length}
@@ -222,7 +226,9 @@
   {#if !$theoryEdition}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a> ·
     <a href={'/pt-br/theories?chapter=' + data.chapter} hreflang="pt-BR">Português (Brasil)</a> ·
     <a href={'/ru/theories?chapter=' + data.chapter} hreflang="ru">Русский</a> ·
-    <a href={'/ja/theories?chapter=' + data.chapter} hreflang="ja">日本語</a>{/if}
+    <a href={'/ja/theories?chapter=' + data.chapter} hreflang="ja">日本語</a> ·
+    <a data-sveltekit-reload href={'/ar/theories?chapter=' + data.chapter} hreflang="ar">العربية</a
+    >{/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>

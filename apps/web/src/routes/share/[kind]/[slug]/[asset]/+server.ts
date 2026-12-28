@@ -48,7 +48,8 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
 
 function cardLanguage(kind: string, url: URL) {
   const lang = url.searchParams.get('lang')
-  return kind === 'theory' && (lang === 'ja' || lang === 'ru' || lang === 'es' || lang === 'pt-BR')
+  return kind === 'theory' &&
+    (lang === 'ar' || lang === 'ja' || lang === 'ru' || lang === 'es' || lang === 'pt-BR')
     ? lang
     : undefined
 }
@@ -59,25 +60,29 @@ function responseBody(body: string | Uint8Array) {
 
 function localizeCard(
   card: NonNullable<ReturnType<typeof findCard>>,
-  lang: 'pt-BR' | 'es' | 'ru' | 'ja',
+  lang: 'pt-BR' | 'es' | 'ru' | 'ja' | 'ar',
 ) {
   const pt = lang === 'pt-BR'
   Object.assign(card, { edition: lang === 'pt-BR' ? 'pt-br' : lang })
   card.title = translationFor(lang)!(card.title)
   card.label =
-    lang === 'ja'
-      ? 'ファン考察'
-      : lang === 'ru'
-        ? 'ТЕОРИЯ ФАНАТОВ'
-        : pt
-          ? 'TEORIA DE FÃS'
-          : 'TEORÍA DE FANS'
+    lang === 'ar'
+      ? 'نظرية من القرّاء'
+      : lang === 'ja'
+        ? 'ファン考察'
+        : lang === 'ru'
+          ? 'ТЕОРИЯ ФАНАТОВ'
+          : pt
+            ? 'TEORIA DE FÃS'
+            : 'TEORÍA DE FANS'
   card.footer =
-    lang === 'ja'
-      ? '考察を読む'
-      : lang === 'ru'
-        ? 'Читать теорию'
-        : pt
-          ? 'Conheça a teoria'
-          : 'Descubre la teoría'
+    lang === 'ar'
+      ? 'اقرأ النظرية'
+      : lang === 'ja'
+        ? '考察を読む'
+        : lang === 'ru'
+          ? 'Читать теорию'
+          : pt
+            ? 'Conheça a teoria'
+            : 'Descubre la teoría'
 }

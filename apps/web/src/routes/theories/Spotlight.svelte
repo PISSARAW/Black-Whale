@@ -157,7 +157,7 @@
   }
   img {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: 0;
     height: 100%;
     width: 40%;
@@ -165,6 +165,9 @@
     mask-image: linear-gradient(to left, black, transparent 85%);
     z-index: -1;
     opacity: 0.85;
+  }
+  :global([dir='rtl']) img {
+    mask-image: linear-gradient(to right, black, transparent 85%);
   }
   span {
     display: block;

@@ -30,13 +30,15 @@
           ' · ' +
           (p.score ??
             ($theoryEdition
-              ? $theoryEdition === 'ja'
-                ? '未評価'
-                : $theoryEdition === 'ru'
-                  ? 'без оценки'
-                  : $theoryEdition === 'pt-br'
-                    ? 'sem avaliação'
-                    : 'sin evaluar'
+              ? $theoryEdition === 'ar'
+                ? 'بلا تقييم'
+                : $theoryEdition === 'ja'
+                  ? '未評価'
+                  : $theoryEdition === 'ru'
+                    ? 'без оценки'
+                    : $theoryEdition === 'pt-br'
+                      ? 'sem avaliação'
+                      : 'sin evaluar'
               : fr
                 ? 'non évaluée'
                 : 'unrated')),
@@ -47,7 +49,9 @@
 
 <div class:compact>
   <div class="counts">
-    {#if $theoryEdition === 'ja'}<span
+    {#if $theoryEdition === 'ar'}<span
+        >الفرضيات المقيّمة · <bdi dir="ltr">{assessment.covered}/{assessment.total}</bdi></span
+      >{:else if $theoryEdition === 'ja'}<span
         >評価済みの主張 · {assessment.covered}/{assessment.total}</span
       >{:else if $theoryEdition === 'ru'}
       <span>Проверено тезисов · {assessment.covered}/{assessment.total}</span>
@@ -63,7 +67,11 @@
             : 'claims assessed'}</span
       >
     {/if}
-    {#if $theoryEdition === 'ja'}
+    {#if $theoryEdition === 'ar'}
+      <span class="for">تأييد · {counts.support}</span>
+      <span class="against">اعتراض · {counts.objection}</span>
+      <span>سياق · {counts.context}</span>
+    {:else if $theoryEdition === 'ja'}
       <span class="for">支持 · {counts.support}件</span>
       <span class="against">反論 · {counts.objection}件</span>
       <span>背景 · {counts.context}件</span>
@@ -77,7 +85,9 @@
     <figure>
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
-          · {#if $theoryEdition === 'ja'}{$theoryChapter(latest.chapter)}で{latest.delta > 0
+          · {#if $theoryEdition === 'ar'}{$theoryChapter(latest.chapter)} ·
+            <bdi dir="ltr">{latest.delta > 0 ? '+' : ''}{latest.delta}</bdi
+            >{:else if $theoryEdition === 'ja'}{$theoryChapter(latest.chapter)}で{latest.delta > 0
               ? '+'
               : ''}{latest.delta}点{:else}
             {latest.delta > 0 ? '+' : ''}{latest.delta}

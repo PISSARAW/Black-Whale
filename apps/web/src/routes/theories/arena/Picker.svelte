@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale } from '$lib/i18n'
+  import { locale, theoryEdition } from '$lib/i18n'
   import { foldSearch } from '$lib/search/text'
   import type { PageData } from './$types'
   let {
@@ -26,7 +26,11 @@
     <input
       type="search"
       bind:value={query}
-      placeholder={fr ? 'Titre, auteur ou identifiant' : 'Title, author or ID'}
+      placeholder={$theoryEdition === 'ar'
+        ? 'العنوان أو المؤلف أو المعرّف'
+        : fr
+          ? 'Titre, auteur ou identifiant'
+          : 'Title, author or ID'}
     />
   </label>
   <label

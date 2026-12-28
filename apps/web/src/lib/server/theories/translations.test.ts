@@ -16,6 +16,7 @@ import {
   portuguese,
   russian,
   japanese,
+  arabic,
   spanish,
 } from './translations'
 import pt from './portuguese/content.json'
@@ -26,6 +27,9 @@ import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
 
+import ar from './arabic/content.json'
+import arUi from './arabic/ui.json'
+import arTitles from './editions/ar.json'
 import ja from './japanese/content.json'
 import jaUi from './japanese/ui.json'
 import jaTitles from './editions/ja.json'
@@ -45,7 +49,29 @@ const japaneseAbilities: Record<string, string> = {
   'Convert Hands': 'コンバートハンズ',
 }
 
+const arabicAbilities: Record<string, string> = {
+  'Emperor Time': 'وقت الإمبراطور',
+  'Bungee Gum': 'بانجي غام',
+  'Love Dial': 'هاتف الحب',
+  'Silent Majority': 'الأغلبية الصامتة',
+  Contagion: 'العدوى',
+  'Without You': 'من دونك',
+  'Gallery Fake': 'معرض النسخ',
+  'Order Stamp': 'ختم الأوامر',
+  Metamorphosen: 'ميتامورفوزن',
+  'Black Voice': 'الصوت الأسود',
+  'Moonlight Act': 'قانون ضوء القمر',
+  'Convert Hands': 'تبديل الأيدي',
+}
 describe.each([
+  {
+    code: 'ar',
+    content: ar,
+    translate: arabic,
+    titlePattern: /[ء-ي].*؟$/u,
+    letters: 'لا يثبت',
+    swap: 'لا توثّق',
+  },
   {
     code: 'ja',
     content: ja,
@@ -121,7 +147,8 @@ describe.each([
       expect(localized.trim(), en).not.toBe('')
       expect(localized, en).not.toMatch(/<unk>|ZXARG|\bno no\b/)
       for (const token of tokens(en)) {
-        if (code === 'ja') expect(localized, en).toContain(japaneseAbilities[token] ?? token)
+        if (code === 'ar') expect(localized, en).toContain(arabicAbilities[token] ?? token)
+        else if (code === 'ja') expect(localized, en).toContain(japaneseAbilities[token] ?? token)
         else expect(tokens(localized), en).toContain(token)
       }
     }
@@ -164,7 +191,7 @@ describe.each([
   })
 })
 
-it.each([ptUi, ruUi, jaUi])('keeps every interface key and placeholder %#', (dictionary) => {
+it.each([ptUi, ruUi, jaUi, arUi])('keeps every interface key and placeholder %#', (dictionary) => {
   for (const key of Object.keys(esUi)) {
     const value = (dictionary as Record<string, string>)[key]
     expect(value?.trim(), key).toBeTruthy()
@@ -203,6 +230,7 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['ar', arTitles, arabic],
   ['ru', ruTitles, russian],
   ['ja', jaTitles, japanese],
 ] as const)(
@@ -219,6 +247,7 @@ it.each([
 )
 
 it.each([
+  ['ar', ar],
   ['ru', ru],
   ['ja', ja],
 ] as const)(
@@ -230,24 +259,34 @@ it.each([
       const normalized = code === 'ja' ? text.replaceAll('20万人', '200,000人') : text
       for (const marker of source.match(markers) ?? [])
         expect(normalized, source).toContain(
-          code === 'ja' ? (japaneseAbilities[marker] ?? marker) : marker,
+          code === 'ar'
+            ? (arabicAbilities[marker] ?? marker)
+            : code === 'ja'
+              ? (japaneseAbilities[marker] ?? marker)
+              : marker,
         )
       if (code === 'ru') expect(text, source).not.toMatch(/[Вв] (?:3\d\d|4[01]\d|420) году/)
     }
   },
 )
 
-it('uses searchable Japanese character names in every catalogue suggestion', () => {
-  const rows = registryAt(theories, 420)
-  const names = new Map<string, (typeof rows)[number]>()
-  for (const row of rows)
-    for (const h of row.current.hypotheses) for (const id of h.actors) names.set(id, row)
-  for (const [id, row] of names) {
-    const name = theoryActorLabel(id, jaUi)
-    expect(name, id).toMatch(/[ぁ-鿿]/u)
-    expect(matchesTranslation(row.current, name, 'ja'), name).toBe(true)
-  }
-})
+it.each([
+  ['ja', jaUi, /[ぁ-鿿]/u],
+  ['ar', arUi, /[ء-ي]/u],
+] as const)(
+  'uses searchable %s character names in every catalogue suggestion',
+  (code, labels, pattern) => {
+    const rows = registryAt(theories, 420)
+    const names = new Map<string, (typeof rows)[number]>()
+    for (const row of rows)
+      for (const h of row.current.hypotheses) for (const id of h.actors) names.set(id, row)
+    for (const [id, row] of names) {
+      const name = theoryActorLabel(id, labels)
+      expect(name, id).toMatch(pattern)
+      expect(matchesTranslation(row.current, name, code), name).toBe(true)
+    }
+  },
+)
 
 it('preserves qualifications and distinguishes Japanese editorial inferences from the cited predictions', () => {
   expect(
@@ -278,4 +317,33 @@ it('presents Japanese titles as questions and the hypotheses under test as state
     for (const h of row.hypotheses) expect(h.claim.en, row.title.en).not.toMatch(/[?？]$/u)
   }
   expect(japanese('Ties point to a maid')).toContain('ネクタイ')
+})
+
+it('distinguishes questions from Arabic hypotheses without losing uncertainty or the necktie clue', () => {
+  const entries = registryAt(theories, 420)
+  const { hypotheses } = theoryPresentation(new URL('https://example.com/ar/theories/arena'), {
+    rows: entries.map((row) => row.current),
+    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+  })
+  expect(hypotheses).toHaveLength(384)
+  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/[?؟]$/u)
+  for (const [, , , en] of questions) expect(arabic(en), en).toMatch(/؟$/u)
+  expect(arabic('Ties point to a maid')).toContain('ربطات العنق')
+  expect(
+    arabic('The first class victims are students. A later attack on Woble remains possible.'),
+  ).toContain('ممكنًا')
+})
+
+it('preserves Arabic Nen mechanics and distinguishes conjecture from source claims', () => {
+  expect(arabic('A host body can fire again')).toContain('سهم')
+  expect(arabic('A host body can fire again')).not.toContain('إطلاق النار')
+  expect(arabic('This possibility lacks a clear order to act against Fugetsu.')).toContain(
+    'غياب ما يثبت',
+  )
+  expect(
+    arabic(
+      'The video presents Borksen as a possible threat or savior for Kakin. A literal shipwreck is an extrapolation in this entry.',
+    ),
+  ).toContain('استنتاج إضافي')
+  expect(arabic('It leaves the body')).toContain('الهالة')
 })

@@ -15,25 +15,29 @@
   const fr = $derived($locale === 'fr')
   const intro = $derived(
     $theoryEdition
-      ? $theoryEdition === 'ja'
-        ? '『HUNTER×HUNTER』の2つの考察を、読んだ話までの描写や出典、論拠に基づいて比較します。'
-        : $theoryEdition === 'ru'
-          ? 'Сравните две теории по Hunter × Hunter, их источники и аргументы с учётом прочитанных глав.'
-          : $theoryEdition === 'pt-br'
-            ? 'Compare duas teorias de Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo que você leu.'
-            : 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
+      ? $theoryEdition === 'ar'
+        ? 'قارن بين نظريتين عن «هانتر × هانتر» واستعرض مصادرهما وحججهما وشواهد المانغا حتى الفصل الذي بلغته.'
+        : $theoryEdition === 'ja'
+          ? '『HUNTER×HUNTER』の2つの考察を、読んだ話までの描写や出典、論拠に基づいて比較します。'
+          : $theoryEdition === 'ru'
+            ? 'Сравните две теории по Hunter × Hunter, их источники и аргументы с учётом прочитанных глав.'
+            : $theoryEdition === 'pt-br'
+              ? 'Compare duas teorias de Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo que você leu.'
+              : 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
       : arena[$locale][1],
   )
   const heading = $derived(
     data.feature?.[$locale] ??
       ($theoryEdition
-        ? $theoryEdition === 'ja'
-          ? '『HUNTER×HUNTER』考察アリーナ'
-          : $theoryEdition === 'ru'
-            ? 'Сравнение теорий по Hunter × Hunter'
-            : $theoryEdition === 'pt-br'
-              ? 'Comparador de teorias de Hunter × Hunter'
-              : 'Comparador de teorías de Hunter × Hunter'
+        ? $theoryEdition === 'ar'
+          ? 'ساحة نظريات هانتر × هانتر'
+          : $theoryEdition === 'ja'
+            ? '『HUNTER×HUNTER』考察アリーナ'
+            : $theoryEdition === 'ru'
+              ? 'Сравнение теорий по Hunter × Hunter'
+              : $theoryEdition === 'pt-br'
+                ? 'Comparador de teorias de Hunter × Hunter'
+                : 'Comparador de teorías de Hunter × Hunter'
         : fr
           ? 'Comparateur de théories Hunter × Hunter'
           : 'Hunter × Hunter theory comparison'),
@@ -119,7 +123,8 @@
     >← {fr ? 'Registre des théories' : 'Theory registry'}</a
   >
   <h1>{heading}</h1>
-  {#if !$theoryEdition}{#each ['es', 'pt-br', 'ru', 'ja'] as code (code)}<a
+  {#if !$theoryEdition}{#each ['es', 'pt-br', 'ru', 'ja', 'ar'] as code (code)}<a
+        data-sveltekit-reload
         href={'/' +
           code +
           (data.feature?.path ?? '/theories/arena') +
@@ -127,24 +132,28 @@
           data.chapter +
           (match ? '&a=' + match.sides[0].id + '&b=' + match.sides[1].id : '')}
         hreflang={code === 'pt-br' ? 'pt-BR' : code}
-        >{code === 'ja'
-          ? '日本語'
-          : code === 'ru'
-            ? 'Русский'
-            : code === 'es'
-              ? 'Español'
-              : 'Português (Brasil)'}</a
+        >{code === 'ar'
+          ? 'العربية'
+          : code === 'ja'
+            ? '日本語'
+            : code === 'ru'
+              ? 'Русский'
+              : code === 'es'
+                ? 'Español'
+                : 'Português (Brasil)'}</a
       >
     {/each}{/if}
   {#if data.feature}<a href={$link(base)}
       >{$theoryEdition
-        ? $theoryEdition === 'ja'
-          ? '考察アリーナ'
-          : $theoryEdition === 'ru'
-            ? 'Арена теорий'
-            : $theoryEdition === 'pt-br'
-              ? 'Arena de teorias'
-              : 'Arena de teorías'
+        ? $theoryEdition === 'ar'
+          ? 'ساحة النظريات'
+          : $theoryEdition === 'ja'
+            ? '考察アリーナ'
+            : $theoryEdition === 'ru'
+              ? 'Арена теорий'
+              : $theoryEdition === 'pt-br'
+                ? 'Arena de teorias'
+                : 'Arena de teorías'
         : 'Theory Arena'} →</a
     >{/if}
   <p>

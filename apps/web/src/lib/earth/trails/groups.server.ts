@@ -1,4 +1,4 @@
-import { point as p, group, event } from './define.server'
+import { earlier, point as p, group, event } from './define.server'
 const ocean = p(109, 344, 'context'),
   ship = event(p(115, 359), 'ch-359-ship-departs')
 export const groups = [
@@ -11,8 +11,8 @@ export const groups = [
       p(60, 224),
       p(162, 224),
       event(p(115, 377), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
-      p(62, 397, 'memory'),
-      p(61, 397, 'memory'),
+      earlier(p(62, 397)),
+      earlier(p(61, 397)),
     ],
   ),
   group(
@@ -41,8 +41,8 @@ export const groups = [
     [
       p(111, 342, 'context'),
       p(112, 342, 'context'),
-      p(126, 344, 'memory'),
-      p(127, 344, 'memory'),
+      earlier(p(126, 344)),
+      earlier(p(127, 344)),
       p(8, 346, 'context'),
     ],
   ),

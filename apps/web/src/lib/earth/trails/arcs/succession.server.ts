@@ -1,5 +1,5 @@
 import { archive } from '../audit/archive.server'
-import { arc, guide, point, event } from '../define.server'
+import { earlier, arc, guide, point, event } from '../define.server'
 export const arc228 = arc(
   'arc-succession',
   ['Succession War', 'Guerre de Succession'],
@@ -88,10 +88,38 @@ export const arc228 = arc(
       'La silhouette vue par Lynch ne permet pas de situer le véritable Hisoka.',
       'context',
     ),
+    archive(
+      115,
+      'ch-395-the-phantom-troupe-probes-room-3101',
+      'The Spiders investigate the trap around room 3101.',
+      'La Brigade examine le piège autour de la chambre 3101.',
+    ),
+    earlier(
+      archive(
+        60,
+        'ch-396-the-future-spiders-perform-in-meteor-city',
+        'The children organise a screening in Meteor City.',
+        'Les enfants organisent une projection à Meteor City.',
+      ),
+    ),
+    earlier(
+      archive(
+        60,
+        'ch-397-sarasa-s-murder-shapes-the-phantom-troupe',
+        'The childhood account continues in Meteor City.',
+        'Le récit de l’enfance se poursuit à Meteor City.',
+      ),
+    ),
+    archive(
+      115,
+      'ch-398-the-heil-ly-hideout-is-traced-to-tier-2',
+      'Hinrigh enters with the transmitter. Its signal will help identify the deck.',
+      'Hinrigh entre avec la balise. Son signal aidera à identifier le pont.',
+    ),
     guide(
       event(point(115, 400, 'stop'), 'ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2'),
-      'Move the investigation to Tier 2.',
-      'Déplace l’enquête vers le deuxième niveau.',
+      'The signal identifies Tier 2. The investigators test it from other decks.',
+      'Le signal désigne le pont 2. Les enquêteurs le mesurent depuis d’autres ponts.',
     ),
     guide(
       event(point(115, 405, 'stop'), 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino'),

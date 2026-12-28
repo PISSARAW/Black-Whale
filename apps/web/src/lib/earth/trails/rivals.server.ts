@@ -69,8 +69,30 @@ export const rivals = [
         'hisoka',
       ),
       event(p(115, 366), 'ch-366-chrollo-orders-the-hunt-for-hisoka'),
-      earlier(p(60, 397)),
-      earlier(p(61, 397)),
+      earlier(
+        archive(
+          60,
+          'ch-396-the-future-spiders-perform-in-meteor-city',
+          'The children organise a screening in Meteor City.',
+          'Les enfants organisent une projection à Meteor City.',
+        ),
+      ),
+      earlier(
+        archive(
+          61,
+          'ch-396-the-future-spiders-perform-in-meteor-city',
+          'The children perform in the church.',
+          'Les enfants jouent dans l’église.',
+        ),
+      ),
+      earlier(
+        archive(
+          60,
+          'ch-397-sarasa-s-murder-shapes-the-phantom-troupe',
+          'Sarasa’s death shapes the future Troupe. The marker covers the city.',
+          'La mort de Sarasa marque la future Brigade. Le repère couvre la ville.',
+        ),
+      ),
     ],
   ),
   trip(

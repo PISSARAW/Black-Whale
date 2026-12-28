@@ -1,3 +1,4 @@
+import { archive } from '../audit/archive.server'
 import { arc, guide, point, event } from '../define.server'
 export const arc228 = arc(
   'arc-succession',
@@ -31,10 +32,35 @@ export const arc228 = arc(
       'Shift to Chrollo’s search on the lower decks.',
       'Rejoins la piste de Chrollo sur les ponts inférieurs.',
     ),
+    archive(
+      116,
+      'ch-369-kurapika-lays-down-the-rules-of-the-nen-class',
+      'The guards assemble for the first Nen lesson.',
+      'Les gardes se réunissent pour le premier cours de Nen.',
+    ),
+    archive(
+      116,
+      'ch-375-marayam-s-room-is-isolated',
+      'The Nen space isolates suite 1013. Its doorway cannot establish an ordinary route.',
+      'Le Nen isole la suite 1013. Sa porte ne permet pas de déduire un trajet ordinaire.',
+      'context',
+    ),
     guide(
       event(point(115, 377, 'stop'), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
       'Follow the search as the Troupe splits up.',
       'Suis les recherches au moment où la Brigade se sépare.',
+    ),
+    archive(
+      115,
+      'ch-379-luini-escapes-the-tier-5-warehouse',
+      'Luini escapes from Tier 5. The destination is unknown.',
+      'Luini s’échappe du dépôt du pont 5. Sa destination reste inconnue.',
+    ),
+    archive(
+      115,
+      'ch-380-fugetsu-emerges-alone-on-tier-3',
+      'Fugetsu emerges on Tier 3 through Magical Worm.',
+      'Fugetsu débouche au pont 3 grâce à son tunnel de Nen.',
     ),
     guide(
       event(point(115, 400, 'stop'), 'ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2'),

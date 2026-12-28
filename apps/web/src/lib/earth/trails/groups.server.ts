@@ -1,3 +1,4 @@
+import { archive } from './audit/archive.server'
 import { earlier, point as p, group, event } from './define.server'
 const ocean = p(109, 344, 'context'),
   ship = event(p(115, 359), 'ch-359-ship-departs')
@@ -17,6 +18,12 @@ export const groups = [
         ],
       },
       { ...p(162, 224), sourceChapter: 225 },
+      archive(
+        115,
+        'ch-371-the-phantom-troupe-subdues-the-buor-men',
+        'Franklin, Phinks, Feitan and Nobunaga question the mafia.',
+        'Franklin, Phinks, Feitan et Nobunaga interrogent les mafieux.',
+      ),
       event(p(115, 377), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
       earlier(p(62, 397)),
       earlier(p(61, 397)),

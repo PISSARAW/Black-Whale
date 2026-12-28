@@ -70,6 +70,12 @@ const extra: Record<string, Entry[]> = {
       'Kurapika returns with Oito after visiting Zhang Lei.',
       'Kurapika revient avec Oito après leur visite à Zhang Lei.',
     ),
+    archive(
+      116,
+      'ch-369-kurapika-lays-down-the-rules-of-the-nen-class',
+      'Kurapika begins teaching Nen in suite 1014.',
+      'Kurapika commence son cours de Nen dans la suite 1014.',
+    ),
   ],
   Leorio: [{ ...p(104, 339), sourceChapter: 325 }, p(105, 339), boarding],
 }

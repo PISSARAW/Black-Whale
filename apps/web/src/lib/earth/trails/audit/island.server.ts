@@ -20,6 +20,11 @@ export function island(key: string, entries: Entry[]): Entry[] {
           'Les joueurs sélectionnés rejoignent le château de Battera.',
         ),
       ]
+    const guided = key === 'arc-greed'
+    const team = boys || key === 'biscuit' || guided
+    if ((boys || guided) && site === 67)
+      return [{ ...entry, sourceChapter: key === 'killua' ? 128 : 127 }]
+    if ((boys || guided) && site === 68) return [{ ...entry, sourceChapter: 129 }]
     return [entry]
   })
 }

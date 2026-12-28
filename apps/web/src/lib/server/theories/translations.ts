@@ -1,5 +1,8 @@
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
+import zhContent from './chinese/content.json'
+import zhClaims from './chinese/claims.json'
+import zhUi from './chinese/ui.json'
 import koContent from './korean/content.json'
 import koClaims from './korean/claims.json'
 import koUi from './korean/ui.json'
@@ -39,6 +42,9 @@ export function spanish(text: string) {
 export function portuguese(text: string) {
   return Object.hasOwn(pt, text) ? (pt as Record<string, string>)[text] : text
 }
+export function chinese(text: string) {
+  return Object.hasOwn(zhContent, text) ? (zhContent as Record<string, string>)[text] : text
+}
 export function korean(text: string) {
   return Object.hasOwn(koContent, text) ? (koContent as Record<string, string>)[text] : text
 }
@@ -61,6 +67,7 @@ export function russian(text: string) {
   return Object.hasOwn(ru, text) ? (ru as Record<string, string>)[text] : text
 }
 const translators = {
+  zh: chinese,
   ko: korean,
   de: german,
   it: italian,
@@ -72,7 +79,7 @@ const translators = {
   'pt-br': portuguese,
 } satisfies Record<TheoryEdition, typeof korean>
 export function translationFor(tag: string) {
-  const code = tag === 'pt-BR' ? 'pt-br' : tag
+  const code = tag === 'zh-Hant' ? 'zh' : tag === 'pt-BR' ? 'pt-br' : tag
   return Object.hasOwn(translators, code) ? translators[code as TheoryEdition] : undefined
 }
 
@@ -82,10 +89,12 @@ const claimLabels: Partial<Record<TheoryEdition, Record<string, string>>> = {
   ar: arClaims,
   id: idClaims,
   it: itClaims,
+  zh: zhClaims,
   ko: koClaims,
   de: deClaims,
 }
 const interfaceLabels = {
+  zh: zhUi,
   ko: koUi,
   de: deUi,
   it: itUi,

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { theoryTag } from '$lib/i18n/theoryPath'
   import AtomicHypotheses from './AtomicHypotheses.svelte'
   import EditorialReview from './EditorialReview.svelte'
   import WrittenPassages from './WrittenPassages.svelte'
@@ -53,7 +54,7 @@
   ])
   const authorPath = $derived(data.profile + (data.historical ? chapter : ''))
   const date = $derived(
-    new Intl.DateTimeFormat($theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale), {
+    new Intl.DateTimeFormat($theoryEdition ? theoryTag($theoryEdition) : $locale, {
       dateStyle: 'long',
       timeZone: 'UTC',
     }),
@@ -81,7 +82,7 @@
     ),
   )
   const answers = $derived(
-    theoryAnswers(row, $theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale), kit.url),
+    theoryAnswers(row, $theoryEdition ? theoryTag($theoryEdition) : $locale, kit.url),
   )
 </script>
 
@@ -313,23 +314,25 @@
   {#key kit.shareUrl}<ShareKit
       {kit}
       result={($theoryEdition
-        ? $theoryEdition === 'ko'
-          ? '편집부 평가'
-          : $theoryEdition === 'de'
-            ? 'Einschätzung der Redaktion'
-            : $theoryEdition === 'it'
-              ? 'Valutazione della redazione'
-              : $theoryEdition === 'id'
-                ? 'Penilaian redaksi'
-                : $theoryEdition === 'ar'
-                  ? 'تقييم فريق التحرير'
-                  : $theoryEdition === 'ja'
-                    ? '編集部の評価'
-                    : $theoryEdition === 'ru'
-                      ? 'Оценка редакции'
-                      : $theoryEdition === 'pt-br'
-                        ? 'Avaliação editorial'
-                        : 'Evaluación editorial'
+        ? $theoryEdition === 'zh'
+          ? '編輯評估'
+          : $theoryEdition === 'ko'
+            ? '편집부 평가'
+            : $theoryEdition === 'de'
+              ? 'Einschätzung der Redaktion'
+              : $theoryEdition === 'it'
+                ? 'Valutazione della redazione'
+                : $theoryEdition === 'id'
+                  ? 'Penilaian redaksi'
+                  : $theoryEdition === 'ar'
+                    ? 'تقييم فريق التحرير'
+                    : $theoryEdition === 'ja'
+                      ? '編集部の評価'
+                      : $theoryEdition === 'ru'
+                        ? 'Оценка редакции'
+                        : $theoryEdition === 'pt-br'
+                          ? 'Avaliação editorial'
+                          : 'Evaluación editorial'
         : fr
           ? 'Avis éditorial'
           : 'Editorial assessment') +

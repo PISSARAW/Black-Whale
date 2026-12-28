@@ -57,6 +57,7 @@ function responseBody(body: string | Uint8Array) {
 }
 
 const cardText = {
+  'zh-Hant': { label: '讀者推論', footer: '閱讀推論' },
   ko: { label: '팬 가설', footer: '가설 읽기' },
   de: { label: 'FANTHEORIE', footer: 'Theorie lesen' },
   it: { label: 'TEORIA DEI FAN', footer: 'Leggi la teoria' },
@@ -69,6 +70,8 @@ const cardText = {
 }
 
 function localizeCard(card: NonNullable<ReturnType<typeof findCard>>, lang: keyof typeof cardText) {
-  Object.assign(card, cardText[lang], { edition: lang === 'pt-BR' ? 'pt-br' : lang })
+  Object.assign(card, cardText[lang], {
+    edition: lang === 'zh-Hant' ? 'zh' : lang === 'pt-BR' ? 'pt-br' : lang,
+  })
   card.title = translationFor(lang)!(card.title)
 }

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { routePath, theoryEdition } from '$lib/i18n'
+  import { theoryEditions } from '$lib/i18n/theoryPath'
+  const zh = $derived($theoryEdition === 'zh')
   const ko = $derived($theoryEdition === 'ko')
   const de = $derived($theoryEdition === 'de')
   const it = $derived($theoryEdition === 'it')
@@ -15,81 +17,76 @@
 </script>
 
 <header class="theory-nav">
-  <a href={prefix + '/black-whale'}>{ko ? '블랙웨일호' : ar ? 'الحوت الأسود' : 'Black Whale'}</a>
+  <a href={prefix + '/black-whale'}
+    >{zh ? '黑鯨號' : ko ? '블랙웨일호' : ar ? 'الحوت الأسود' : 'Black Whale'}</a
+  >
   <a href={prefix + '/theories' + suffix}
-    >{ko
-      ? '가설 목록'
-      : de
-        ? 'Theorienkatalog'
-        : it
-          ? 'Catalogo delle teorie'
-          : id
-            ? 'Katalog teori'
-            : ar
-              ? 'فهرس النظريات'
-              : ja
-                ? '考察一覧'
-                : ru
-                  ? 'Теории'
-                  : pt
-                    ? 'Teorias'
-                    : 'Teorías'}</a
+    >{zh
+      ? '推論總覽'
+      : ko
+        ? '가설 목록'
+        : de
+          ? 'Theorienkatalog'
+          : it
+            ? 'Catalogo delle teorie'
+            : id
+              ? 'Katalog teori'
+              : ar
+                ? 'فهرس النظريات'
+                : ja
+                  ? '考察一覧'
+                  : ru
+                    ? 'Теории'
+                    : pt
+                      ? 'Teorias'
+                      : 'Teorías'}</a
   >
   <a href={prefix + '/theories/arena' + suffix}
-    >{ko
-      ? '가설 아레나'
-      : de
-        ? 'Theorien-Arena'
-        : it
-          ? 'Arena delle teorie'
-          : id
-            ? 'Arena Teori'
-            : ar
-              ? 'ساحة النظريات'
-              : ja
-                ? '考察アリーナ'
-                : ru
-                  ? 'Арена'
-                  : 'Arena'}</a
+    >{zh
+      ? '推論擂台'
+      : ko
+        ? '가설 아레나'
+        : de
+          ? 'Theorien-Arena'
+          : it
+            ? 'Arena delle teorie'
+            : id
+              ? 'Arena Teori'
+              : ar
+                ? 'ساحة النظريات'
+                : ja
+                  ? '考察アリーナ'
+                  : ru
+                    ? 'Арена'
+                    : 'Arena'}</a
   >
   <nav
     data-sveltekit-reload
-    aria-label={ko
-      ? '언어'
-      : de
-        ? 'Sprache'
-        : it
-          ? 'Lingua'
-          : id
-            ? 'Bahasa'
-            : ar
-              ? 'اللغة'
-              : ja
-                ? '言語'
-                : ru
-                  ? 'Язык'
-                  : 'Idioma'}
+    aria-label={zh
+      ? '語言'
+      : ko
+        ? '언어'
+        : de
+          ? 'Sprache'
+          : it
+            ? 'Lingua'
+            : id
+              ? 'Bahasa'
+              : ar
+                ? 'اللغة'
+                : ja
+                  ? '言語'
+                  : ru
+                    ? 'Язык'
+                    : 'Idioma'}
   >
-    {#if !ko}<a href={'/ko' + $routePath + $page.url.search} hreflang="ko">한국어</a> ·
-    {/if}
-    {#if !de}<a href={'/de' + $routePath + $page.url.search} hreflang="de">Deutsch</a> ·
-    {/if}
-    {#if !it}<a href={'/it' + $routePath + $page.url.search} hreflang="it">Italiano</a> ·
-    {/if}
-    {#if !id}<a href={'/id' + $routePath + $page.url.search} hreflang="id">Bahasa Indonesia</a> ·
-    {/if}
-    {#if !ar}<a href={'/ar' + $routePath + $page.url.search} hreflang="ar">العربية</a> ·
-    {/if}
-    {#if !ja}<a href={'/ja' + $routePath + $page.url.search} hreflang="ja">日本語</a> ·
-    {/if}
-    {#if !ru}<a href={'/ru' + $routePath + $page.url.search} hreflang="ru">Русский</a> ·
-    {/if}
-    {#if $theoryEdition !== 'es'}<a href={'/es' + $routePath + $page.url.search} hreflang="es"
-        >Español</a
-      > ·
-    {/if}{#if !pt}<a href={'/pt-br' + $routePath + $page.url.search} hreflang="pt-BR"
-        >Português (Brasil)</a
-      >{/if} ·
+    {#each theoryEditions as { code, tag, name } (code)}
+      {#if code !== $theoryEdition}<a
+          href={'/' + code + $routePath + $page.url.search}
+          hreflang={tag}>{name}</a
+        > ·
+      {/if}
+    {/each}
     <a href={$routePath + $page.url.search} hreflang="en">English</a> ·
     <a href={'/fr' + $routePath + $page.url.search} hreflang="fr">Français</a>
   </nav>

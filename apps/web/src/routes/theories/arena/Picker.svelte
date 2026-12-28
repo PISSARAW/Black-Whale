@@ -26,19 +26,21 @@
     <input
       type="search"
       bind:value={query}
-      placeholder={$theoryEdition === 'ko'
-        ? '제목, 작성자 또는 ID'
-        : $theoryEdition === 'de'
-          ? 'Titel, Autor oder ID'
-          : $theoryEdition === 'it'
-            ? 'Titolo, autore o ID'
-            : $theoryEdition === 'id'
-              ? 'Judul, penulis, atau ID'
-              : $theoryEdition === 'ar'
-                ? 'العنوان أو المؤلف أو المعرّف'
-                : fr
-                  ? 'Titre, auteur ou identifiant'
-                  : 'Title, author or ID'}
+      placeholder={$theoryEdition === 'zh'
+        ? '標題、作者或 ID'
+        : $theoryEdition === 'ko'
+          ? '제목, 작성자 또는 ID'
+          : $theoryEdition === 'de'
+            ? 'Titel, Autor oder ID'
+            : $theoryEdition === 'it'
+              ? 'Titolo, autore o ID'
+              : $theoryEdition === 'id'
+                ? 'Judul, penulis, atau ID'
+                : $theoryEdition === 'ar'
+                  ? 'العنوان أو المؤلف أو المعرّف'
+                  : fr
+                    ? 'Titre, auteur ou identifiant'
+                    : 'Title, author or ID'}
     />
   </label>
   <label

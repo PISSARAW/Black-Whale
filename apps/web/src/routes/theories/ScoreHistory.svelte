@@ -21,6 +21,7 @@
   const counts = $derived(evidenceCounts(assessment.claims))
   const latest = $derived(points.at(-1))
   const unrated = {
+    zh: '尚未評分',
     ko: '미평가',
     de: 'Ohne Wertung',
     it: 'Senza valutazione',
@@ -49,7 +50,9 @@
 
 <div class:compact>
   <div class="counts">
-    {#if $theoryEdition === 'ko'}<span>평가한 주장 · {assessment.covered}/{assessment.total}</span
+    {#if $theoryEdition === 'zh'}<span>已評估的主張 · {assessment.covered}/{assessment.total}</span
+      >{:else if $theoryEdition === 'ko'}<span
+        >평가한 주장 · {assessment.covered}/{assessment.total}</span
       >{:else if $theoryEdition === 'de'}<span
         >Bewertete Thesen · {assessment.covered}/{assessment.total}</span
       >{:else if $theoryEdition === 'it'}<span
@@ -74,7 +77,11 @@
             : 'claims assessed'}</span
       >
     {/if}
-    {#if $theoryEdition === 'ko'}
+    {#if $theoryEdition === 'zh'}
+      <span class="for">支持 · {counts.support}</span>
+      <span class="against">反駁 · {counts.objection}</span>
+      <span>背景 · {counts.context}</span>
+    {:else if $theoryEdition === 'ko'}
       <span class="for">지지 · {counts.support}</span>
       <span class="against">반론 · {counts.objection}</span>
       <span>맥락 · {counts.context}</span>
@@ -108,7 +115,11 @@
     <figure>
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
-          · {#if $theoryEdition === 'ko'}{$theoryChapter(latest.chapter)} · {latest.delta > 0
+          · {#if $theoryEdition === 'zh'}{$theoryChapter(latest.chapter)} · {latest.delta > 0
+              ? '+'
+              : ''}{latest.delta} 分{:else if $theoryEdition === 'ko'}{$theoryChapter(
+              latest.chapter,
+            )} · {latest.delta > 0
               ? '+'
               : ''}{latest.delta}점{:else if $theoryEdition === 'de'}{$theoryChapter(
               latest.chapter,

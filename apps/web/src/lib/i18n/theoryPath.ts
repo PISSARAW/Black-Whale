@@ -14,6 +14,7 @@ export const theoryEditionNames = {
   it: 'Italiano',
   de: 'Deutsch',
   ko: '한국어',
+  zh: '繁體中文',
 } as const
 export type TheoryEdition = keyof typeof theoryEditionNames
 export function theoryEditionFor(path: string): TheoryEdition | undefined {
@@ -22,10 +23,17 @@ export function theoryEditionFor(path: string): TheoryEdition | undefined {
     return code as TheoryEdition
 }
 export function theoryTag(code: TheoryEdition) {
+  if (code === 'zh') return 'zh-Hant'
   return code === 'pt-br' ? 'pt-BR' : code
 }
+export const theoryEditions = (Object.keys(theoryEditionNames) as TheoryEdition[]).map((code) => ({
+  code,
+  tag: theoryTag(code),
+  name: theoryEditionNames[code],
+}))
+
 export function stripTheoryEdition(path: string) {
-  return path.replace(/^\/(es|pt-br|ru|ja|ar|id|it|de|ko)\//, '/')
+  return path.replace(/^\/(es|pt-br|ru|ja|ar|id|it|de|ko|zh)\//, '/')
 }
 export function theoryEditionLink(path: string, code: TheoryEdition) {
   const base = path.split(/[?#]/)[0]
@@ -42,6 +50,7 @@ export function formatTheoryChapter(chapter: number | string, edition?: TheoryEd
   if (edition === 'de') return 'Kap. ' + chapter
   if (edition === 'id') return 'Bab ' + chapter
   if (edition === 'ar') return 'الفصل ' + chapter
+  if (edition === 'zh') return '第 ' + chapter + ' 話'
   if (edition === 'ja') return '第' + chapter + '話'
   return (edition === 'ru' ? 'Гл. ' : edition ? 'Cap. ' : 'Ch. ') + chapter
 }
@@ -49,4 +58,19 @@ export function formatTheoryChapter(chapter: number | string, edition?: TheoryEd
 export function theoryActorLabel(slug: string, labels?: Record<string, string>) {
   const name = slug.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   return labels?.[name] ?? name
+}
+
+export const theoryCatalogueTitles = {
+  zh: '王位繼承戰推論',
+  ko: '왕위 계승전 가설',
+  de: 'Theorien zum Thronfolgekrieg',
+  it: 'Teorie sulla guerra di successione',
+  id: 'Teori Perang Suksesi',
+  ar: 'نظريات صراع الخلافة',
+  ja: '王位継承戦の考察',
+  ru: 'Теории о войне за престол',
+  'pt-br': 'Teorias sobre a Guerra de Sucessão',
+  es: 'Teorías de la guerra de sucesión',
+  fr: 'Théories de la guerre de succession',
+  en: 'Succession War theories',
 }

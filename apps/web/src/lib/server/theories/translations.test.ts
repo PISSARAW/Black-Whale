@@ -16,6 +16,7 @@ import {
   portuguese,
   russian,
   japanese,
+  chinese,
   korean,
   german,
   italian,
@@ -31,10 +32,13 @@ import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
 
+import zhContent from './chinese/content.json'
 import koContent from './korean/content.json'
 import deContent from './german/content.json'
+import zhUi from './chinese/ui.json'
 import koUi from './korean/ui.json'
 import deUi from './german/ui.json'
+import zhTitles from './editions/zh.json'
 import koTitles from './editions/ko.json'
 import deTitles from './editions/de.json'
 import itContent from './italian/content.json'
@@ -49,6 +53,21 @@ import arTitles from './editions/ar.json'
 import ja from './japanese/content.json'
 import jaUi from './japanese/ui.json'
 import jaTitles from './editions/ja.json'
+
+const chineseAbilities: Record<string, string> = {
+  'Emperor Time': '絕對時間',
+  'Bungee Gum': '伸縮自在的愛',
+  'Love Dial': '戀愛撥號',
+  'Silent Majority': '沉默的多數',
+  Contagion: '戀之病',
+  'Without You': '兩人季節',
+  'Gallery Fake': '神的左手惡魔的右手',
+  'Order Stamp': '人類的證明',
+  Metamorphosen: '變身',
+  'Black Voice': '攜帶他人的命運',
+  'Moonlight Act': '月光條例',
+  'Convert Hands': '轉校生',
+}
 
 const koreanAbilities: Record<string, string> = {
   'Emperor Time': '엠퍼러 타임',
@@ -95,6 +114,14 @@ const arabicAbilities: Record<string, string> = {
   'Convert Hands': 'تبديل الأيدي',
 }
 describe.each([
+  {
+    code: 'zh',
+    content: zhContent,
+    translate: chinese,
+    titlePattern: /[\p{Script=Han}].*？$/u,
+    letters: '不能證明',
+    swap: '並未顯示',
+  },
   {
     code: 'ko',
     content: koContent,
@@ -211,6 +238,7 @@ describe.each([
       expect(localized, en).not.toMatch(/<unk>|ZXARG|\bno no\b/)
       for (const token of tokens(en)) {
         if (code === 'ar') expect(localized, en).toContain(arabicAbilities[token] ?? token)
+        else if (code === 'zh') expect(localized, en).toContain(chineseAbilities[token] ?? token)
         else if (code === 'ko') expect(localized, en).toContain(koreanAbilities[token] ?? token)
         else if (code === 'ja') expect(localized, en).toContain(japaneseAbilities[token] ?? token)
         else expect(tokens(localized), en).toContain(token)
@@ -255,7 +283,7 @@ describe.each([
   })
 })
 
-it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi])(
+it.each([ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi, zhUi])(
   'keeps every interface key and placeholder %#',
   (dictionary) => {
     for (const key of Object.keys(esUi)) {
@@ -297,6 +325,7 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
 })
 
 it.each([
+  ['zh', zhTitles, chinese],
   ['ko', koTitles, korean],
   ['de', deTitles, german],
   ['it', itTitles, italian],
@@ -318,6 +347,7 @@ it.each([
 )
 
 it.each([
+  ['zh', zhContent],
   ['ko', koContent],
   ['de', deContent],
   ['it', itContent],
@@ -340,7 +370,9 @@ it.each([
               ? (japaneseAbilities[marker] ?? marker)
               : code === 'ko'
                 ? (koreanAbilities[marker] ?? marker)
-                : marker,
+                : code === 'zh'
+                  ? (chineseAbilities[marker] ?? marker)
+                  : marker,
         )
       if (code === 'ru') expect(text, source).not.toMatch(/[Вв] (?:3\d\d|4[01]\d|420) году/)
     }
@@ -349,6 +381,7 @@ it.each([
 
 it.each([
   ['ja', jaUi, /[ぁ-鿿]/u],
+  ['zh', zhUi, /\p{Script=Han}/u],
   ['ko', koUi, /[가-힣]/u],
   ['de', deUi, /[A-Za-z]/],
   ['it', itUi, /[A-Za-z]/],
@@ -564,4 +597,23 @@ it('keeps Korean hypotheses declarative and preserves the limits of the evidence
       'The comment suggests an entity. Identifying it as a former king and making the winner its host are additional hypotheses tested here.',
     ),
   ).toContain('추가 가설')
+})
+
+it('keeps Traditional Chinese hypotheses declarative and preserves the limits of the evidence', () => {
+  const entries = registryAt(theories, 420)
+  const { hypotheses } = theoryPresentation(new URL('https://example.com/zh/theories/arena'), {
+    rows: entries.map((row) => row.current),
+    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
+  })
+  expect(hypotheses).toHaveLength(384)
+  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/[?？]$/u)
+  for (const [, , , en] of questions) expect(chinese(en), en).toMatch(/？$/u)
+  expect(chinese('The doll relays its view')).toContain('操縱者')
+  expect(chinese('A believed lie goes unnoticed')).toContain('信以為真')
+  expect(chinese('Belerainte alone had access')).toContain('兩次襲擊的受害者')
+  expect(chinese('Belerainte can reach both groups')).toContain('兩批受害者')
+  expect(chinese('The Troupe might not have killed the Kurta clan')).toContain('旅團')
+  expect(
+    chinese('Elimination by range singles out Belerainte only if he can reach both groups.'),
+  ).toContain('得先確認')
 })

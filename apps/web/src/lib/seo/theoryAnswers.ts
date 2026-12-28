@@ -1,7 +1,8 @@
 import type { Locale } from '../i18n/config'
 import type { Revision } from '../server/theories/registry'
 
-type TheoryLanguage = Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar' | 'id' | 'it' | 'de' | 'ko'
+type TheoryLanguage =
+  Locale | 'es' | 'pt-BR' | 'ru' | 'ja' | 'ar' | 'id' | 'it' | 'de' | 'ko' | 'zh-Hant'
 type Source = Revision['sources'][number]
 export type AnswerItem = { title: Revision['title']; source: Source }
 export type CitableAnswer = {
@@ -21,6 +22,7 @@ function theoryQuestion(title: string, language: TheoryLanguage) {
   if (language === 'ja') return title.endsWith('？') ? title : '「' + title + '」とはどんな説？'
   if (title.endsWith('?')) return title
   const questions = {
+    'zh-Hant': '「' + title + '」這則推論的內容是什麼？',
     ko: '‘' + title + '’ 가설은 어떤 내용인가요?',
     de: 'Was besagt die Theorie „' + title + '“?',
     it: 'Che cosa sostiene la teoria «' + title + '»?',
@@ -55,6 +57,14 @@ function sourceAttribution(source: Source, language: TheoryLanguage, locale: Loc
       'です。'
     )
   return {
+    'zh-Hant':
+      author +
+      ' 於 ' +
+      published +
+      ' 在 ' +
+      platform +
+      ' 發表的' +
+      (source.originalTitle ? '〈' + source.originalTitle + '〉。' : '貼文。'),
     ko:
       author +
       ' 님이 ' +
@@ -123,6 +133,7 @@ export function theoryAnswers(
       id: 'qa-source',
       url: page + '#qa-source',
       question: {
+        'zh-Hant': '引用了 ' + author + ' 的哪一篇作品？',
         ko: author + ' 님의 어떤 자료를 인용했나요?',
         de: 'Welcher Beitrag von ' + author + ' wird zitiert?',
         it: 'Quale pubblicazione di ' + author + ' viene citata?',

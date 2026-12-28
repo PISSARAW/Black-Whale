@@ -16,26 +16,28 @@
 <details>
   <summary
     >{$theoryEdition
-      ? $theoryEdition === 'ko'
-        ? '다른 언어'
-        : $theoryEdition === 'de'
-          ? 'Weitere Sprachen'
-          : $theoryEdition === 'it'
-            ? 'Altre lingue'
-            : $theoryEdition === 'id'
-              ? 'Bahasa lain'
-              : $theoryEdition === 'ar'
-                ? 'لغات أخرى'
-                : $theoryEdition === 'ja'
-                  ? 'ほかの言語'
-                  : $theoryEdition === 'ru'
-                    ? 'Другие языки'
-                    : $theoryEdition === 'pt-br'
-                      ? 'Outros idiomas'
-                      : 'Otros idiomas'
+      ? $theoryEdition === 'zh'
+        ? '其他語言'
+        : $theoryEdition === 'ko'
+          ? '다른 언어'
+          : $theoryEdition === 'de'
+            ? 'Weitere Sprachen'
+            : $theoryEdition === 'it'
+              ? 'Altre lingue'
+              : $theoryEdition === 'id'
+                ? 'Bahasa lain'
+                : $theoryEdition === 'ar'
+                  ? 'لغات أخرى'
+                  : $theoryEdition === 'ja'
+                    ? 'ほかの言語'
+                    : $theoryEdition === 'ru'
+                      ? 'Другие языки'
+                      : $theoryEdition === 'pt-br'
+                        ? 'Outros idiomas'
+                        : 'Otros idiomas'
       : $locale === 'fr'
-        ? 'Espagnol, portugais, russe, japonais, arabe, indonésien, italien, allemand, coréen et une édition abrégée'
-        : 'Spanish, Portuguese, Russian, Japanese, Arabic, Indonesian, Italian, German, Korean and one short edition'}</summary
+        ? 'Espagnol, portugais, russe, japonais, arabe, indonésien, italien, allemand, coréen et chinois traditionnel'
+        : 'Spanish, Portuguese, Russian, Japanese, Arabic, Indonesian, Italian, German, Korean and Traditional Chinese'}</summary
   >
   <nav data-sveltekit-reload>
     {#each editions as edition (edition.code)}

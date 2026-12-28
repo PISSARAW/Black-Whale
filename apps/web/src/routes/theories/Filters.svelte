@@ -1,6 +1,6 @@
 <script lang="ts">
   import { theoryEdition, locale, link } from '$lib/i18n'
-  import { theoryActorLabel } from '$lib/i18n/theoryPath'
+  import { theoryTag, theoryActorLabel } from '$lib/i18n/theoryPath'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
@@ -39,7 +39,7 @@
   }
   const count = $derived(Object.keys(data.filters).length)
   const languages = $derived(
-    new Intl.DisplayNames([$theoryEdition === 'pt-br' ? 'pt-BR' : ($theoryEdition ?? $locale)], {
+    new Intl.DisplayNames([$theoryEdition ? theoryTag($theoryEdition) : $locale], {
       type: 'language',
     }),
   )
@@ -49,7 +49,8 @@
       $theoryEdition === 'id' ||
       $theoryEdition === 'it' ||
       $theoryEdition === 'de' ||
-      $theoryEdition === 'ko'
+      $theoryEdition === 'ko' ||
+      $theoryEdition === 'zh'
       ? data.localizedContent
       : undefined,
   )
@@ -71,19 +72,21 @@
         type="search"
         maxlength="100"
         value={data.query}
-        placeholder={$theoryEdition === 'ko'
-          ? '예: 크라피카, 사일런트 머저리티'
-          : $theoryEdition === 'de'
-            ? 'Zum Beispiel Kurapika oder Silent Majority'
-            : $theoryEdition === 'it'
-              ? 'Ad esempio Kurapika o Silent Majority'
-              : $theoryEdition === 'id'
-                ? 'Misalnya Kurapika atau Silent Majority'
-                : $theoryEdition === 'ar'
-                  ? 'مثل كورابيكا أو الأغلبية الصامتة'
-                  : $theoryEdition === 'ja'
-                    ? 'クラピカ、サイレントマジョリティーなど'
-                    : 'Kurapika, Silent Majority…'}
+        placeholder={$theoryEdition === 'zh'
+          ? '例如：酷拉皮卡、沉默的多數'
+          : $theoryEdition === 'ko'
+            ? '예: 크라피카, 사일런트 머저리티'
+            : $theoryEdition === 'de'
+              ? 'Zum Beispiel Kurapika oder Silent Majority'
+              : $theoryEdition === 'it'
+                ? 'Ad esempio Kurapika o Silent Majority'
+                : $theoryEdition === 'id'
+                  ? 'Misalnya Kurapika atau Silent Majority'
+                  : $theoryEdition === 'ar'
+                    ? 'مثل كورابيكا أو الأغلبية الصامتة'
+                    : $theoryEdition === 'ja'
+                      ? 'クラピカ、サイレントマジョリティーなど'
+                      : 'Kurapika, Silent Majority…'}
         list="suggestions"
       /></label
     >

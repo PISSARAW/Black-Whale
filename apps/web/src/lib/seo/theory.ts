@@ -6,6 +6,7 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from './config'
 type Document = { path: string; profile: string; entry: { current: Revision } }
 
 const theoryLabels: Record<TheoryEdition | Locale, string> = {
+  zh: '《獵人》讀者推論',
   ko: '헌터×헌터 가설',
   de: 'Theorie zu Hunter × Hunter',
   it: 'Teoria su Hunter × Hunter',

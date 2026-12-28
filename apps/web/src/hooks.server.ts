@@ -97,12 +97,32 @@ function framePolicy(route: string | null) {
   return route === '/tiktok/profile' ? 'SAMEORIGIN' : 'DENY'
 }
 
-function stampLanguage(response: Response, path: string) {
+function editionLanguage(path: string) {
   const edition = theoryEditionFor(path)
-  if (edition) response.headers.set('content-language', theoryTag(edition))
-  else if (isPortugueseWalk(path)) response.headers.set('content-language', 'pt-BR')
-  else if (isSpanishWalk(path)) response.headers.set('content-language', 'es')
-  else if (isArabicWalk(path)) response.headers.set('content-language', 'ar')
+  if (edition) return theoryTag(edition)
+  if (isPortugueseWalk(path)) return 'pt-BR'
+  if (isSpanishWalk(path)) return 'es'
+  if (isArabicWalk(path)) return 'ar'
+}
+
+function localizeHtml(html: string, lang: string) {
+  return lang === 'ar'
+    ? html.replace('lang="%lang%"', 'lang="ar" dir="rtl"')
+    : html.replace('%lang%', lang)
+}
+
+function applyCachePolicy(response: Response, method: string, path: string) {
+  // Cacheability, decided once for the whole app. A route that already said
+  // something for itself keeps it: `/sitemap.xml` and `/robots.txt` know their
+  // own lifetimes, and `/health` must never be stored at all.
+  if (!response.headers.has('cache-control')) {
+    const policy = cachePolicyFor({ method, path })
+    response.headers.set('cache-control', policy.cacheControl)
+    // The reader's spoiler cap travels in a cookie, so it has to be part of
+    // any shared cache's key or a capped reader could be served someone
+    // else's canon. See `lib/server/httpCache.ts`.
+    if (policy.vary) response.headers.append('vary', policy.vary)
+  }
 }
 
 function applyReferrerPolicy(headers: Headers) {
@@ -133,26 +153,16 @@ export const handle: Handle = async ({ event, resolve }) => {
     )
   }
 
+  const language = editionLanguage(event.url.pathname)
+  const lang = language ?? LOCALE_TAGS[locale].html
   const response = await resolveCanonPublication(
     { locale, path, method: event.request.method },
     () =>
       resolve(event, {
-        transformPageChunk: ({ html }) =>
-          isArabicWalk(event.url.pathname) || theoryEditionFor(event.url.pathname) === 'ar'
-            ? html.replace('lang="%lang%"', 'lang="ar" dir="rtl"')
-            : html.replace(
-                '%lang%',
-                isPortugueseWalk(event.url.pathname) ||
-                  theoryEditionFor(event.url.pathname) === 'pt-br'
-                  ? 'pt-BR'
-                  : isSpanishWalk(event.url.pathname) ||
-                      theoryEditionFor(event.url.pathname) === 'es'
-                    ? 'es'
-                    : (theoryEditionFor(event.url.pathname) ?? LOCALE_TAGS[locale].html),
-              ),
+        transformPageChunk: ({ html }) => localizeHtml(html, lang),
       }),
   )
-  stampLanguage(response, event.url.pathname)
+  if (language) response.headers.set('content-language', language)
   for (const discovery of discoverySources(event.request)) {
     log.info('discovery visit', {
       ...discovery,
@@ -162,17 +172,7 @@ export const handle: Handle = async ({ event, resolve }) => {
       status: response.status,
     })
   }
-  // Cacheability, decided once for the whole app. A route that already said
-  // something for itself keeps it: `/sitemap.xml` and `/robots.txt` know their
-  // own lifetimes, and `/health` must never be stored at all.
-  if (!response.headers.has('cache-control')) {
-    const policy = cachePolicyFor({ method: event.request.method, path })
-    response.headers.set('cache-control', policy.cacheControl)
-    // The reader's spoiler cap travels in a cookie, so it has to be part of
-    // any shared cache's key or a capped reader could be served someone
-    // else's canon. See `lib/server/httpCache.ts`.
-    if (policy.vary) response.headers.append('vary', policy.vary)
-  }
+  applyCachePolicy(response, event.request.method, path)
   // Set here as well as at the proxy, so the guarantees still hold in a
   // deployment that terminates TLS somewhere other than the bundled Caddy.
   response.headers.set('x-content-type-options', 'nosniff')

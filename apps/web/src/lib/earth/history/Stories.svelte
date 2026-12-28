@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { labels as workLabels, reference } from '../trails/works/labels'
   import { onMount } from 'svelte'
   import type { Viewer } from '../viewer'
   import type { Atlas } from '../types'
@@ -149,7 +150,7 @@
   <progress aria-label={tr('Progress', 'Progression')} value={step + 1} max={route.stops.length}
   ></progress>
   <h2 aria-live="polite">{step + 1} / {route.stops.length} · {stop.label}</h2>
-  <p>{kinds[stop.kind]} · {tr('Reading checkpoint', 'Repère de lecture')} · Ch. {stop.ch}</p>
+  <p>{kinds[stop.kind]} · {tr('Reading checkpoint', 'Repère de lecture')} · {reference(stop)}</p>
   {#if periodLabel(stop, fr)}<p>{periodLabel(stop, fr)}</p>{/if}
   {#if stayIndex >= 0}
     <p>
@@ -179,7 +180,7 @@
       </summary>
       {#each stays as group, i}
         <button aria-current={i === stayIndex ? 'step' : undefined} on:click={() => openStay(i)}>
-          {i + 1} · {periodLabel(group[0]!, fr) || group[0]!.label} · Ch. {group[0]!.ch}
+          {i + 1} · {periodLabel(group[0]!, fr) || group[0]!.label} · {reference(group[0]!)}
         </button>
       {/each}
     </details>
@@ -200,7 +201,9 @@
     on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
     {#each route.stops as node, i (token(source, source.stops.indexOf(node)))}<option value={i}>
-        {i + 1} · {node.label} · {node.clue ? actions[node.clue.action] : kinds[node.kind]} · Ch. {node.ch}
+        {i + 1} · {node.label} · {node.clue ? actions[node.clue.action] : kinds[node.kind]} · {reference(
+          node,
+        )}
       </option>{/each}
   </select>
   <div class="modes">
@@ -228,13 +231,22 @@
     >
       {tr('Open scene', 'Ouvrir la scène')} ↗
     </a>{/if}
-  <p>
-    {tr(
-      'Chapters are reading checkpoints. Camera flights are illustrative.',
-      'Les chapitres sont des repères de lecture. Les vols de la caméra sont simulés.',
-    )}
-  </p>
-  <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {#if source.work}
+    <p>
+      {workLabels(fr)[source.work]} · {tr(
+        'Camera flights are illustrative.',
+        'Les vols de la caméra sont simulés.',
+      )}
+    </p>
+  {:else}
+    <p>
+      {tr(
+        'Chapters are reading checkpoints. Camera flights are illustrative.',
+        'Les chapitres sont des repères de lecture. Les vols de la caméra sont simulés.',
+      )}
+    </p>
+    <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {/if}
   {#if related.length}
     <details>
       <summary>

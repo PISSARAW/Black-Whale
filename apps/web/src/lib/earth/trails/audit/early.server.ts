@@ -196,6 +196,34 @@ function expand(key: string, e: Entry): Entry[] {
         'Nobunaga surveille les deux captifs avant leur évasion.',
       ),
     ]
+  if (key === 'chrollo' && e.site === 47)
+    return [
+      e,
+      scene(
+        49,
+        98,
+        'Chrollo confronts Zeno and Silva at the auction building.',
+        'Chrollo affronte Zeno et Silva dans le bâtiment des enchères.',
+      ),
+    ]
+  if (key === 'chrollo' && e.site === 59)
+    return [
+      {
+        ...e,
+        sourceChapter: 104,
+        note: ['Chrollo reads fortunes at the hideout.', 'Chrollo lit les prédictions au repaire.'],
+      },
+    ]
+  if (key === 'hisoka' && e.site === 47)
+    return [
+      e,
+      scene(
+        59,
+        106,
+        'The Troupe examines Hisoka’s fortune.',
+        'La Brigade examine la prédiction de Hisoka.',
+      ),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

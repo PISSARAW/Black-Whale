@@ -3,7 +3,7 @@ import type { Atlas } from './types'
 import type { Project } from './sphere'
 
 // Illustrative roads follow the same projected points as the town labels.
-const roads = [
+export const roads = [
   [78, 67, 68, 71, 70, 69, 78],
   [69, 79, 72, 73, 74, 75, 70, 72],
   [75, 76, 77, 80, 75],

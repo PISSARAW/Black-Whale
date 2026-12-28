@@ -5,7 +5,11 @@
   import { anchor } from './anchors'
   import { reading, labels } from './evidence'
   import { plates } from './sources'
-  import { glyphWidth, type Mode } from './scale'
+  import {
+    humanKm,
+    greedKm,
+  } from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+  import { ranges, glyphWidth, type Mode } from './scale'
   import { phenomena } from './phenomena'
   import { glyphs } from './glyphs'
   let submerged = false
@@ -23,7 +27,10 @@
   export let fly: (at: XY, zoom: number) => void
   export let close: () => void
   let mode: Mode = 'index'
+  let reference = 1
+  $: range = current && ranges[current.id]
   let factor = 1
+  $: multiplier = mode === 'study' ? factor : 1
   let id = ''
   let uncertain = false
   let expanded = true
@@ -134,10 +141,47 @@
     {#if mode === 'study'}<label>
         ×{factor}<input type="range" min=".25" max="4" step=".25" bind:value={factor} />
       </label>{/if}
+    {#if mode !== 'index'}
+      {#if current && range}
+        {@const upper = range[1] * multiplier}
+        <select aria-label={tr('Reference', 'Référence')} bind:value={reference}>
+          <option value={1}>{tr('Human world', 'Monde humain')}</option>
+          <option value={greedKm / humanKm.width}>Greed Island</option>
+        </select>
+
+        <small>
+          {current.id} ≈ {((range[0] * multiplier) / reference).toFixed(2)}–{(
+            upper / reference
+          ).toFixed(2)} × {tr('reference width', 'la largeur de référence')}
+        </small>
+        <div class="bars">
+          <span style:width={(100 * upper) / Math.max(upper, reference) + '%'}></span><span
+            style:width={(100 * reference) / Math.max(upper, reference) + '%'}
+          ></span>
+        </div>
+        <small>
+          {tr(
+            'Drawing estimate (upper bound) / atlas reference · symbols clamped for readability',
+            'Estimation graphique (borne haute) / référence de l’atlas · symboles bornés pour la lisibilité',
+          )}
+        </small>
+      {:else}<small>
+          {tr('No width estimate · fixed symbol', 'Largeur non estimée · symbole fixe')}
+        </small>{/if}
+    {/if}
   {/if}
 </aside>
 
 <style>
+  .bars span {
+    display: block;
+    height: 5px;
+    margin: 3px 0;
+    background: #edc56e;
+  }
+  .bars span + span {
+    background: #87d4cb;
+  }
   .submerged {
     background: linear-gradient(#0086a333, #001629b0);
   }

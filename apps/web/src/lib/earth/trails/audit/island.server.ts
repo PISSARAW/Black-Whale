@@ -112,6 +112,15 @@ export function island(key: string, entries: Entry[]): Entry[] {
           'La première équipe affronte les pirates.',
         ],
       }
+    if ((team || key === 'hisoka') && site === 76) {
+      const aiai = scene(
+        74,
+        159,
+        'The group and Hisoka meet up in Aiai.',
+        'Le groupe et Hisoka se retrouvent à Aiai.',
+      )
+      return key === 'hisoka' ? [aiai, { ...entry, sourceChapter: 163 }] : [entry, aiai]
+    }
     return [entry]
   })
 }

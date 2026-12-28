@@ -113,6 +113,7 @@ export function extract(line: Line): Candidate | undefined {
   if (!actor || sites.length !== 1) return
   return {
     id: line.id,
+    ...timing(text),
     chapter: line.chapter,
     actor,
     site: sites[0]!,
@@ -120,4 +121,14 @@ export function extract(line: Line): Candidate | undefined {
     basis: 'personal',
     witness: line.speaker,
   }
+}
+
+function timing(text: string): Partial<Candidate> {
+  const ages = /(?:from age|from ages|de) (\d{1,3}) (?:to|a) (\d{1,3})(?: ans)?\b/.exec(text)
+  const offset = /\b(\d{1,3}) (?:years (?:earlier|ago)|ans (?:auparavant|plus tot))\b/.exec(text)
+  const period: Partial<Candidate> = {}
+  if (ages && Number(ages[1]) <= Number(ages[2])) period.age = [Number(ages[1]), Number(ages[2])]
+  if (offset && Number(offset[1]) > 0) period.yearsEarlier = Number(offset[1])
+  if (/\b(twice|deux fois|2 fois)\b/.test(text)) period.count = 2
+  return period
 }

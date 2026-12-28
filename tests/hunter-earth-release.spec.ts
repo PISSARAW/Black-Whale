@@ -42,3 +42,22 @@ test('Hunter Earth · answer once and finish the daily round', async ({ page }) 
   }
   await expect(quiz.locator('h3')).toHaveText(/Score · [0-5]\/5/)
 })
+
+test('Hunter Earth · private notes stay in their reading edition', async ({ page }) => {
+  const earth = await openAtlas(page, '/earth?chapter=190&place=he-047')
+  const card = earth.locator('.card')
+  await card.getByText('Add a contribution', { exact: true }).click()
+  await card.getByLabel('Reason or note').fill('Private field note')
+  await card.getByRole('button', { name: 'Save locally' }).click()
+  await expect(card.getByText('Saved locally', { exact: true })).toBeVisible()
+  await earth.getByRole('button', { name: 'Atlas menu', exact: true }).click()
+  await earth.locator('summary').filter({ hasText: 'Community notebook' }).click()
+  await expect(earth.locator('#earth-panel')).toContainText('Private field note')
+  await expect(earth.locator('#earth-panel a[download="hunter-earth-proposals.json"]')).toHaveCount(
+    0,
+  )
+  await openAtlas(page, '/earth?chapter=39')
+  await earth.getByRole('button', { name: 'Atlas menu', exact: true }).click()
+  await earth.locator('summary').filter({ hasText: 'Community notebook' }).click()
+  await expect(earth.locator('#earth-panel')).not.toContainText('Private field note')
+})

@@ -4,6 +4,7 @@
   import type { Viewer } from '../../viewer'
   import { transport } from './network'
   import { findRoute } from './route'
+  import { connections } from './connections'
   import { schedule, stamp } from './schedule'
   import { coverage } from './coverage'
   import { colors } from './map'
@@ -49,6 +50,14 @@
       <label>{tr('From','Départ')}
         <select bind:value={start}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
       </label>
+      {#if start != null}
+        <details>
+          <summary>{tr('Direct links from here','Liaisons directes au départ')}</summary>
+          {#each connections(graph, start, options) as link}
+            <button on:click={() => { end = link.id; via = undefined }}>{labels[link.mode]} · {name(link.id)} · {format.format(link.km)} km</button>
+          {:else}<p>{tr('No active service','Aucune desserte active')}</p>{/each}
+        </details>
+      {/if}
       <label>{tr('Via','Étape obligatoire')}
         <select bind:value={via}><option value={undefined}>{tr('None','Aucune')}</option>
           {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}

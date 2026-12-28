@@ -15,9 +15,11 @@
   title={title + ' · Hunter × Hunter'}
   canonicalPath="/theories"
   description={$theoryEdition
-    ? $theoryEdition === 'pt-br'
-      ? 'Compare teorias de fãs sobre a Guerra de Sucessão em Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo escolhido.'
-      : 'Compara teorías de fans sobre la guerra de sucesión de Hunter × Hunter, sus fuentes y los indicios del manga hasta el capítulo elegido.'
+    ? $theoryEdition === 'ru'
+      ? 'Сравните теории поклонников Hunter × Hunter о войне за наследство, их источники и свидетельства из манги до выбранной главы включительно.'
+      : $theoryEdition === 'pt-br'
+        ? 'Compare teorias de fãs sobre a Guerra de Sucessão em Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo escolhido.'
+        : 'Compara teorías de fans sobre la guerra de sucesión de Hunter × Hunter, sus fuentes y los indicios del manga hasta el capítulo elegido.'
     : fr
       ? 'Comparez les théories de fans sur la guerre de succession de Hunter × Hunter, leurs sources et les indices du manga jusqu’au chapitre choisi.'
       : 'Compare Hunter × Hunter Succession War fan theories, their sources and manga evidence through your chosen chapter.'}

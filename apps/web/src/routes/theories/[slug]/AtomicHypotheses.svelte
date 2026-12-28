@@ -175,9 +175,11 @@
         <div class="objection">
           <strong
             >{$theoryEdition
-              ? $theoryEdition === 'pt-br'
-                ? 'Modelo do mundo'
-                : 'Modelo del mundo'
+              ? $theoryEdition === 'ru'
+                ? 'Модель мира'
+                : $theoryEdition === 'pt-br'
+                  ? 'Modelo do mundo'
+                  : 'Modelo del mundo'
               : 'World Model'} · {outcomes[result.status][lang]}</strong
           >
           <p>{result.label[lang]}</p>

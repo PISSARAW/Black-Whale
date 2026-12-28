@@ -4,17 +4,20 @@ export function fullTheoryPath(path: string) {
     path,
   )
 }
-export type TheoryEdition = 'es' | 'pt-br'
+export type TheoryEdition = 'es' | 'pt-br' | 'ru'
 export function theoryEditionFor(path: string): TheoryEdition | undefined {
   const code = path.split('/')[1]
-  if ((code === 'es' || code === 'pt-br') && fullTheoryPath(path.slice(code.length + 1)))
+  if (
+    (code === 'es' || code === 'pt-br' || code === 'ru') &&
+    fullTheoryPath(path.slice(code.length + 1))
+  )
     return code
 }
 export function theoryTag(code: TheoryEdition) {
-  return code === 'pt-br' ? 'pt-BR' : 'es'
+  return code === 'pt-br' ? 'pt-BR' : code
 }
 export function stripTheoryEdition(path: string) {
-  return path.replace(/^\/(es|pt-br)\//, '/')
+  return path.replace(/^\/(es|pt-br|ru)\//, '/')
 }
 export function theoryEditionLink(path: string, code: TheoryEdition) {
   const base = path.split(/[?#]/)[0]

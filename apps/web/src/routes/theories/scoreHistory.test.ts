@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { scoreHistory, evidenceCounts } from './scoreHistory'
+import { russianPoints, scoreHistory, evidenceCounts } from './scoreHistory'
 const point = (chapter: number, score: number | null, version = 1) => ({
   chapter,
   score,
@@ -30,4 +30,15 @@ describe('Score history', () => {
       ]),
     ).toEqual({ support: 1, objection: 1, context: 0 })
   })
+})
+
+it('inflects Russian point changes including negative values and teens', () => {
+  expect([-21, 2, 5, 11, 12, 24].map(russianPoints)).toEqual([
+    'балл',
+    'балла',
+    'баллов',
+    'баллов',
+    'баллов',
+    'балла',
+  ])
 })

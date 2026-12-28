@@ -308,9 +308,11 @@
   {#key kit.shareUrl}<ShareKit
       {kit}
       result={($theoryEdition
-        ? $theoryEdition === 'pt-br'
-          ? 'Avaliação editorial'
-          : 'Evaluación editorial'
+        ? $theoryEdition === 'ru'
+          ? 'Оценка редакции'
+          : $theoryEdition === 'pt-br'
+            ? 'Avaliação editorial'
+            : 'Evaluación editorial'
         : fr
           ? 'Avis éditorial'
           : 'Editorial assessment') +

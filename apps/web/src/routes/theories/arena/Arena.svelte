@@ -15,17 +15,21 @@
   const fr = $derived($locale === 'fr')
   const intro = $derived(
     $theoryEdition
-      ? $theoryEdition === 'pt-br'
-        ? 'Compare duas teorias de Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo que você leu.'
-        : 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
+      ? $theoryEdition === 'ru'
+        ? 'Сравните две теории по Hunter × Hunter, их источники и аргументы с учётом прочитанных глав.'
+        : $theoryEdition === 'pt-br'
+          ? 'Compare duas teorias de Hunter × Hunter, suas fontes e as pistas do mangá até o capítulo que você leu.'
+          : 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
       : arena[$locale][1],
   )
   const heading = $derived(
     data.feature?.[$locale] ??
       ($theoryEdition
-        ? $theoryEdition === 'pt-br'
-          ? 'Comparador de teorias de Hunter × Hunter'
-          : 'Comparador de teorías de Hunter × Hunter'
+        ? $theoryEdition === 'ru'
+          ? 'Сравнение теорий по Hunter × Hunter'
+          : $theoryEdition === 'pt-br'
+            ? 'Comparador de teorias de Hunter × Hunter'
+            : 'Comparador de teorías de Hunter × Hunter'
         : fr
           ? 'Comparateur de théories Hunter × Hunter'
           : 'Hunter × Hunter theory comparison'),
@@ -111,22 +115,24 @@
     >← {fr ? 'Registre des théories' : 'Theory registry'}</a
   >
   <h1>{heading}</h1>
-  {#if !$theoryEdition}{#each ['es', 'pt-br'] as code (code)}<a
+  {#if !$theoryEdition}{#each ['es', 'pt-br', 'ru'] as code (code)}<a
         href={'/' +
           code +
           (data.feature?.path ?? '/theories/arena') +
           '?chapter=' +
           data.chapter +
           (match ? '&a=' + match.sides[0].id + '&b=' + match.sides[1].id : '')}
-        hreflang={code === 'es' ? 'es' : 'pt-BR'}
-        >{code === 'es' ? 'Español' : 'Português (Brasil)'}</a
+        hreflang={code === 'pt-br' ? 'pt-BR' : code}
+        >{code === 'ru' ? 'Русский' : code === 'es' ? 'Español' : 'Português (Brasil)'}</a
       >
     {/each}{/if}
   {#if data.feature}<a href={$link(base)}
       >{$theoryEdition
-        ? $theoryEdition === 'pt-br'
-          ? 'Arena de teorias'
-          : 'Arena de teorías'
+        ? $theoryEdition === 'ru'
+          ? 'Арена теорий'
+          : $theoryEdition === 'pt-br'
+            ? 'Arena de teorias'
+            : 'Arena de teorías'
         : 'Theory Arena'} →</a
     >{/if}
   <p>

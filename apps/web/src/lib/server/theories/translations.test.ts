@@ -10,13 +10,29 @@ import { registryAt } from './registry'
 import { visibleComparisons } from './comparisons'
 import { theoryRoutes } from './paths'
 import { theoryEditionLink, theoryEditionFor } from '../../i18n/theoryPath'
-import { matchesTranslation, theoryPresentation, portuguese, spanish } from './translations'
+import {
+  matchesTranslation,
+  theoryPresentation,
+  portuguese,
+  russian,
+  spanish,
+} from './translations'
 import pt from './portuguese/content.json'
 import es from './spanish/content.json'
 import ptUi from './portuguese/ui.json'
 import esUi from './spanish/ui.json'
+import ru from './russian/content.json'
+import ruUi from './russian/ui.json'
 
 describe.each([
+  {
+    code: 'ru',
+    content: ru,
+    translate: russian,
+    titlePattern: /[а-яё].*\?$/i,
+    letters: 'не доказывает',
+    swap: 'не подтверждают',
+  },
   {
     code: 'pt-br',
     content: pt,
@@ -116,9 +132,9 @@ describe.each([
   })
 })
 
-it('keeps interface placeholders and covers every Spanish interface key in Portuguese', () => {
+it.each([ptUi, ruUi])('keeps every interface key and placeholder %#', (dictionary) => {
   for (const key of Object.keys(esUi)) {
-    const value = (ptUi as Record<string, string>)[key]
+    const value = (dictionary as Record<string, string>)[key]
     expect(value?.trim(), key).toBeTruthy()
     expect(value.match(/ZXARG\d+ZX/g), key).toEqual(key.match(/ZXARG\d+ZX/g))
   }
@@ -152,4 +168,13 @@ it('preserves uncertainty and attribution in the Portuguese readings', () => {
       'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
     ),
   ).toContain('Tuffdy, morto por Hanzo')
+})
+
+it('keeps Russian source credits, chapter and room numbers and named techniques intact', () => {
+  const markers =
+    /\b(?:\d{3,4}|TSK-17|MAY|TextureSurprised|Gallery Fake|Order Stamp|Metamorphosen|Black Voice|Moonlight Act|Convert Hands|OneEyedKing|The Hunter Society|Nrick21|Yollix|RVANIME|Lizlo|Gouste)\b|Matsuri\+\+|沐易部落|덕바비/g
+  for (const [source, text] of Object.entries(ru)) {
+    for (const marker of source.match(markers) ?? []) expect(text, source).toContain(marker)
+    expect(text, source).not.toMatch(/[Вв] (?:3\d\d|4[01]\d|420) году/)
+  }
 })

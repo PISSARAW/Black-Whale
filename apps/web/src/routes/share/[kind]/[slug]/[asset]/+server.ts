@@ -48,17 +48,19 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
 
 function cardLanguage(kind: string, url: URL) {
   const lang = url.searchParams.get('lang')
-  return kind === 'theory' && (lang === 'es' || lang === 'pt-BR') ? lang : undefined
+  return kind === 'theory' && (lang === 'ru' || lang === 'es' || lang === 'pt-BR')
+    ? lang
+    : undefined
 }
 
 function responseBody(body: string | Uint8Array) {
   return typeof body === 'string' ? body : new Uint8Array(body)
 }
 
-function localizeCard(card: NonNullable<ReturnType<typeof findCard>>, lang: 'pt-BR' | 'es') {
+function localizeCard(card: NonNullable<ReturnType<typeof findCard>>, lang: 'pt-BR' | 'es' | 'ru') {
   const pt = lang === 'pt-BR'
-  Object.assign(card, { chapterLabel: 'Cap.' })
+  Object.assign(card, { chapterLabel: lang === 'ru' ? 'Гл.' : 'Cap.' })
   card.title = translationFor(lang)!(card.title)
-  card.label = pt ? 'TEORIA DE FÃS' : 'TEORÍA DE FANS'
-  card.footer = pt ? 'Conheça a teoria' : 'Descubre la teoría'
+  card.label = lang === 'ru' ? 'ТЕОРИЯ ФАНАТОВ' : pt ? 'TEORIA DE FÃS' : 'TEORÍA DE FANS'
+  card.footer = lang === 'ru' ? 'Читать теорию' : pt ? 'Conheça a teoria' : 'Descubre la teoría'
 }

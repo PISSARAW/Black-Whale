@@ -98,6 +98,7 @@ function framePolicy(route: string | null) {
 }
 
 function stampLanguage(response: Response, path: string) {
+  if (theoryEditionFor(path) === 'ru') response.headers.set('content-language', 'ru')
   if (isPortugueseWalk(path) || theoryEditionFor(path) === 'pt-br')
     response.headers.set('content-language', 'pt-BR')
   if (isSpanishWalk(path) || theoryEditionFor(path) === 'es')
@@ -148,7 +149,9 @@ export const handle: Handle = async ({ event, resolve }) => {
                   : isSpanishWalk(event.url.pathname) ||
                       theoryEditionFor(event.url.pathname) === 'es'
                     ? 'es'
-                    : LOCALE_TAGS[locale].html,
+                    : theoryEditionFor(event.url.pathname) === 'ru'
+                      ? 'ru'
+                      : LOCALE_TAGS[locale].html,
               ),
       }),
   )

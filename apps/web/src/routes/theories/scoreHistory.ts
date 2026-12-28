@@ -28,3 +28,9 @@ export function evidenceCounts(claims: { evidence: Evidence[] }[]) {
     context: count('context'),
   }
 }
+
+const russianPlurals = new Intl.PluralRules('ru')
+export function russianPoints(delta: number) {
+  const form = russianPlurals.select(delta)
+  return form === 'one' ? 'балл' : form === 'few' ? 'балла' : 'баллов'
+}

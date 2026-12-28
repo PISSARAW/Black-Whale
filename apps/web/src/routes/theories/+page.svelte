@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { russianPoints } from './scoreHistory'
   import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import Spotlight from './Spotlight.svelte'
@@ -32,9 +33,11 @@
   const fr = $derived($locale === 'fr')
   const title = $derived(
     $theoryEdition
-      ? $theoryEdition === 'pt-br'
-        ? 'Teorias sobre a Guerra de Sucessão'
-        : 'Teorías de la guerra de sucesión'
+      ? $theoryEdition === 'ru'
+        ? 'Теории о войне за наследство'
+        : $theoryEdition === 'pt-br'
+          ? 'Teorias sobre a Guerra de Sucessão'
+          : 'Teorías de la guerra de sucesión'
       : fr
         ? 'Théories de la guerre de succession'
         : 'Succession War theories',
@@ -88,15 +91,17 @@
         {#if point.delta !== null && point.delta !== 0}
           <strong
             >{point.delta > 0 ? '+' : ''}{point.delta}
-            {$theoryEdition === 'pt-br'
-              ? Math.abs(point.delta) === 1
-                ? 'ponto'
-                : 'pontos'
-              : $theoryEdition
+            {$theoryEdition === 'ru'
+              ? russianPoints(point.delta)
+              : $theoryEdition === 'pt-br'
                 ? Math.abs(point.delta) === 1
-                  ? 'punto'
-                  : 'puntos'
-                : 'points'}</strong
+                  ? 'ponto'
+                  : 'pontos'
+                : $theoryEdition
+                  ? Math.abs(point.delta) === 1
+                    ? 'punto'
+                    : 'puntos'
+                  : 'points'}</strong
           >
         {/if}
         {#if point.prerequisites.length}
@@ -213,7 +218,8 @@
       : 'Search the Hunter × Hunter theory database by creator or character. Track each theory chapter by chapter and compare manga evidence with fan objections.'}
   </p>
   {#if !$theoryEdition}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a> ·
-    <a href={'/pt-br/theories?chapter=' + data.chapter} hreflang="pt-BR">Português (Brasil)</a>{/if}
+    <a href={'/pt-br/theories?chapter=' + data.chapter} hreflang="pt-BR">Português (Brasil)</a> ·
+    <a href={'/ru/theories?chapter=' + data.chapter} hreflang="ru">Русский</a>{/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>

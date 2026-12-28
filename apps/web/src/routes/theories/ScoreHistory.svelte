@@ -1,6 +1,6 @@
 <script lang="ts">
   import { chapterAbbreviation, locale, theoryEdition } from '$lib/i18n'
-  import { scoreHistory, evidenceCounts, type Point } from './scoreHistory'
+  import { russianPoints, scoreHistory, evidenceCounts, type Point } from './scoreHistory'
   let {
     history,
     chapter,
@@ -32,9 +32,11 @@
           ' · ' +
           (p.score ??
             ($theoryEdition
-              ? $theoryEdition === 'pt-br'
-                ? 'sem avaliação'
-                : 'sin evaluar'
+              ? $theoryEdition === 'ru'
+                ? 'без оценки'
+                : $theoryEdition === 'pt-br'
+                  ? 'sem avaliação'
+                  : 'sin evaluar'
               : fr
                 ? 'non évaluée'
                 : 'unrated')),
@@ -48,9 +50,11 @@
     <span
       >{assessment.covered}/{assessment.total}
       {$theoryEdition && assessment.total === 1
-        ? $theoryEdition === 'pt-br'
-          ? 'hipótese avaliada'
-          : 'hipótesis evaluada'
+        ? $theoryEdition === 'ru'
+          ? 'гипотеза проверена'
+          : $theoryEdition === 'pt-br'
+            ? 'hipótese avaliada'
+            : 'hipótesis evaluada'
         : fr
           ? 'hypothèses évaluées'
           : 'claims assessed'}</span
@@ -64,13 +68,15 @@
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
           · {latest.delta > 0 ? '+' : ''}{latest.delta}
-          {$theoryEdition && Math.abs(latest.delta) === 1
-            ? $theoryEdition === 'pt-br'
-              ? 'ponto no cap.'
-              : 'punto en el cap.'
-            : fr
-              ? 'points au ch.'
-              : 'points at ch.'}
+          {$theoryEdition === 'ru'
+            ? russianPoints(latest.delta) + ' в гл.'
+            : $theoryEdition && Math.abs(latest.delta) === 1
+              ? $theoryEdition === 'pt-br'
+                ? 'ponto no cap.'
+                : 'punto en el cap.'
+              : fr
+                ? 'points au ch.'
+                : 'points at ch.'}
           {latest.chapter}{/if}
       </figcaption>
       {#if points[0].chapter !== chapter}

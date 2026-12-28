@@ -30,7 +30,9 @@ export const portugueseWalk = derived(page, (p) => isPortugueseWalk(p.url.pathna
 export const spanishWalk = derived(page, (p) => isSpanishWalk(p.url.pathname))
 export const arabicWalk = derived(page, ($page) => isArabicWalk($page.url.pathname))
 export const theoryEdition = derived(page, (p) => theoryEditionFor(p.url.pathname))
-export const chapterAbbreviation = derived(theoryEdition, (edition) => (edition ? 'Cap.' : 'Ch.'))
+export const chapterAbbreviation = derived(theoryEdition, (edition) =>
+  edition === 'ru' ? 'Гл.' : edition ? 'Cap.' : 'Ch.',
+)
 export const routePath = derived(page, ($page) =>
   theoryEditionFor($page.url.pathname)
     ? stripTheoryEdition($page.url.pathname)

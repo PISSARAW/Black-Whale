@@ -20,7 +20,13 @@
       >{fr ? 'Chronologie parallèle' : 'Parallel timeline'}</a
     >
     <a href={$link(warPages.network.path + cap)}
-      >{$theoryEdition ? ($theoryEdition === 'pt-br' ? 'Alianças' : 'Alianzas') : 'Alliances'}</a
+      >{$theoryEdition
+        ? $theoryEdition === 'ru'
+          ? 'Союзы'
+          : $theoryEdition === 'pt-br'
+            ? 'Alianças'
+            : 'Alianzas'
+        : 'Alliances'}</a
     >
     <a href={$link(warPages.cases.path + cap)}>{fr ? 'Enquêtes à bord' : 'Cases aboard'}</a>
   </div>

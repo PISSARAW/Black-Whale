@@ -1,3 +1,4 @@
+import { arc228 } from './arcs/succession.server'
 import { arc227 } from './arcs/expedition.server'
 import { arc226 } from './arcs/election.server'
 import { arc225 } from './arcs/ants.server'
@@ -28,6 +29,7 @@ export function trails(edition: Edition) {
       arc225,
       arc226,
       arc227,
+      arc228,
     ],
     edition,
   )

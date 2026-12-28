@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { earthTheoryPath } from '$lib/earthTheory'
   import Favorite from './Favorite.svelte'
   import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
@@ -34,16 +35,36 @@
 
 <div id="results" tabindex="-1">
   <header>
-    <strong role="status">{fr ? 'Résultats' : 'Results'} · {data.total}</strong>
+    <strong role="status">
+      {fr ? 'Résultats' : 'Results'} · {data.total + Number(data.earthStudy)}
+    </strong>
     <nav aria-label={fr ? 'Affichage' : 'View'}>
       {#each Object.entries(modes) as [key, label] (key)}
-        <a href={route(data.page, key)} aria-current={key === data.view ? 'true' : undefined}
-          >{label[fr ? 0 : 1]}</a
-        >
+        <a href={route(data.page, key)} aria-current={key === data.view ? 'true' : undefined}>
+          {label[fr ? 0 : 1]}
+        </a>
       {/each}
     </nav>
   </header>
   <div class={data.view}>
+    {#if data.earthStudy && data.page === 1}
+      <article id="hunter-earth">
+        <small>Hunter Earth · Bruney · Ch. 359</small>
+        <h2>
+          <a
+            data-sveltekit-reload
+            href={$link(earthTheoryPath + (data.historical ? '?chapter=' + data.chapter : ''))}
+          >
+            {fr ? 'Le monde au milieu du lac' : 'The world in the middle of the lake'}
+          </a>
+        </h2>
+        <p>
+          {fr
+            ? 'Comment les cartes de Greed Island et la traversée du Black Whale nous aident à reconstruire le monde de Hunter × Hunter. Comparez les trois échelles du lac Mobius.'
+            : 'How Greed Island maps and the Black Whale voyage inform our reconstruction of the Hunter × Hunter world. Compare three scales for Lake Mobius.'}
+        </p>
+      </article>
+    {/if}
     {#each data.entries as entry (entry.id)}
       {@const row = entry.current}
       {@const source = row.sources[0]}
@@ -78,36 +99,40 @@
             />{/if}
         {/if}
         <footer>
-          <a href={$link(entry.path + '?chapter=' + data.chapter + '&whatif=1#whatif')}
-            >{fr ? 'Et si…' : 'What if…'}</a
-          >
+          <a href={$link(entry.path + '?chapter=' + data.chapter + '&whatif=1#whatif')}>
+            {fr ? 'Et si…' : 'What if…'}
+          </a>
           <Favorite id={entry.id} title={row.title[$locale]} />
           <a href={path}>{fr ? 'Voir la fiche' : 'View theory'} →</a>
-          <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
-            >{fr ? 'Comparer' : 'Compare'}</a
-          >
+          <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}>
+            {fr ? 'Comparer' : 'Compare'}
+          </a>
           <a
             href={$link(
               '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
-            )}>{fr ? 'Voter et suivre' : 'Vote and follow'}</a
+            )}
           >
-          {#if entry.discussionCount}<a href={path + '#discussion-x'}>X ({entry.discussionCount})</a
-            >{/if}
+            {fr ? 'Voter et suivre' : 'Vote and follow'}
+          </a>
+          {#if entry.discussionCount}<a href={path + '#discussion-x'}>
+              X ({entry.discussionCount})
+            </a>{/if}
         </footer>
       </article>
-    {:else}
-      <p role="status">{fr ? 'Aucun résultat à ce chapitre.' : 'No results at this chapter.'}</p>
     {/each}
+    {#if !data.entries.length && !data.earthStudy}
+      <p role="status">{fr ? 'Aucun résultat à ce chapitre.' : 'No results at this chapter.'}</p>
+    {/if}
   </div>
   {#if data.pages > 1}
     <nav class="pages" aria-label="Pagination">
-      {#if data.page > 1}<a rel="prev" href={route(data.page - 1)}
-          >← {fr ? 'Précédent' : 'Previous'}</a
-        >{/if}
+      {#if data.page > 1}<a rel="prev" href={route(data.page - 1)}>
+          ← {fr ? 'Précédent' : 'Previous'}
+        </a>{/if}
       <b>{data.page} / {data.pages}</b>
-      {#if data.page < data.pages}<a rel="next" href={route(data.page + 1)}
-          >{fr ? 'Suivant' : 'Next'} →</a
-        >{/if}
+      {#if data.page < data.pages}<a rel="next" href={route(data.page + 1)}>
+          {fr ? 'Suivant' : 'Next'} →
+        </a>{/if}
     </nav>
   {/if}
 </div>

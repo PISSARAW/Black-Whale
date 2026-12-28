@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { earthTheoryLink } from '../earthTheory'
   import Navigation from './Navigation.svelte'
   import { setContext } from 'svelte'
   import Evidence from './Evidence.svelte'
@@ -128,6 +129,7 @@
   import type { Viewer } from './viewer'
   export let atlas: Atlas
   const fr = atlas.fr
+  $: theoryLink = earthTheoryLink(fr, cap)
   setContext('earth-evidence', { fr, refs })
   const paths = journey.trails ?? []
   const york = atlas.directory?.find(
@@ -429,6 +431,11 @@
       >
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
+    {#if theoryLink && !storyOpen && !plansOpen}
+      <a class="earth-theory" data-sveltekit-reload href={theoryLink}>
+        {tr('How we reconstructed the world', 'Sur quoi repose la reconstruction du monde ?')} ↗
+      </a>
+    {/if}
     {#if storyOpen}
       <Stories {paths} {viewer} {atlas} active={menu} {cap} {journey} />
     {:else if plansOpen}
@@ -493,3 +500,13 @@
         >{tr('Plan unavailable · Close', 'Plan indisponible · Fermer')}</button
       >{/await}{/if}
 </section>
+
+<style>
+  .earth-theory {
+    display: block;
+    margin: 0.4rem 1rem 0.85rem;
+    color: inherit;
+    font-size: 0.875rem;
+    text-underline-offset: 0.2em;
+  }
+</style>

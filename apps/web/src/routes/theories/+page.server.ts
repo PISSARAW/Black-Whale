@@ -1,3 +1,4 @@
+import { includeEarthStudy } from '$lib/server/theories/earth/catalogue'
 import { visibleComparisons } from '$lib/server/theories/comparisons'
 import { discover } from '$lib/server/theories/discovery'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
@@ -33,6 +34,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const entries = filtered.slice((page - 1) * 24, page * 24)
   return {
     ...controls,
+    earthStudy: includeEarthStudy(chapter, query, controls.filters),
     comparisons: visibleComparisons(visible),
     surprise: filtered[Math.floor(Math.random() * total)]?.path,
     picks: selections(rows),

@@ -99,6 +99,13 @@ function movement(text: string) {
 export function extract(line: Line): Candidate | undefined {
   if (!validLine(line)) return
   const text = normalize(line.text)
+  if (
+    /[?？]/.test(line.text) ||
+    /\b(not|never|no|if|would|could|might|maybe|perhaps|probably|pas|jamais|aucun|si|peut etre|aurait|serait|va aller|veut|wants|plans|will|pretend|denies|doute|ignore|rumour|dream|reve|imagine|instead)\b/.test(
+      text,
+    )
+  )
+    return
   const move = movement(text)
   if (!move) return
   const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (line.speaker ?? '') : move.subject)

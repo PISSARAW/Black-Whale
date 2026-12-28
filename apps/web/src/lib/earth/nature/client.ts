@@ -26,6 +26,13 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let live: ReturnType<typeof gpu>
   let quick: ReturnType<typeof preview> | undefined
   const stream = requests((tiles) => worker?.postMessage({ tiles }))
+  let level: number | undefined
+  function refine() {
+    if (!live || !last) return
+    const tile = address(last.pose, last.size, level)
+    level = tile?.n
+    stream.view(tile)
+  }
   let fine = false
   let last: { pose: Pose; size: Size } | undefined
   const buffer = document.createElement('canvas')
@@ -84,7 +91,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       live = undefined
     }
     ready = true
-    if (live && last) stream.view(address(last.pose, last.size))
+    refine()
     refresh()
     schedule(0)
   }
@@ -177,7 +184,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     view(pose: Pose, size: Size) {
       region(atlas).flat = pose.flat
       last = { pose, size }
-      if (live) stream.view(address(pose, size))
+      refine()
       invalidate()
     },
     mode(value: LayerMode) {

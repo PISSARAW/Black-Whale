@@ -111,6 +111,9 @@
           <ol>{#each schedule(result, departure) as {stage, depart, arrive}}
             <li><span style:color={colors[stage.mode]}>{labels[stage.mode]}</span> · {name(stage.from)} → {name(stage.to)}
               <br />{stamp(depart, atlas.fr)} → {stamp(arrive, atlas.fr)}<br />{format.format(stage.km)} km · {format.format(stage.hours)} h
+              <button on:click={() => { viewer.transport({active: [stage], background: result?.stages ?? []}, true); closePanel() }}>
+                {tr('View this leg', 'Voir ce tronçon')}
+              </button>
               {#if stage.delay} · {tr('includes','dont')} {stage.delay * 60} min {tr('waiting','d’attente')}{/if}
             </li>
           {/each}</ol>

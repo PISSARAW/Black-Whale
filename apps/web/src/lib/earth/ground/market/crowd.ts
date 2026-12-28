@@ -1,4 +1,5 @@
 import { BoxGeometry, Color, InstancedMesh, Matrix4, MeshLambertMaterial, type Group } from 'three'
+import { giveWay } from './personal'
 import { figure } from './figure'
 import { outfit } from './outfit'
 import { routine } from './routine'
@@ -21,10 +22,15 @@ export function residents(root: Group, city: number) {
   let slot = 0
   for (const p of people) for (const b of p.parts) mesh.setColorAt(slot++, color.setHex(b.color))
   root.add(mesh)
-  function update(seconds: number) {
+  function update(seconds: number, eye?: { x: number; z: number }) {
     let k = 0
     people.forEach(({ parts, scale }, i) => {
       const p = routine(seconds, i)
+      if (eye && !giveWay(p, eye)) {
+        origin.makeScale(0, 0, 0)
+        for (let n = 0; n < parts.length; n++) mesh.setMatrixAt(k++, origin)
+        return
+      }
       const swing = stride(p.metres, p.pace)
       origin.makeRotationY(p.yaw).multiplyScalar(scale).setPosition(p.x, 0, p.z)
       origin.elements[15] = 1

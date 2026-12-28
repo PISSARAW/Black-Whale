@@ -1,3 +1,7 @@
+import { tint } from './styles/surface'
+import { political } from './styles/political'
+import { paper } from './styles/ink'
+import { chart, course } from './styles/expedition'
 import { islandRoads } from './island'
 import { navigatorZoom } from './zoom'
 import { approach, type Approach, smooth } from './urban/approach'
@@ -90,6 +94,14 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   let size: Size = { width: 1, height: 1 }
   let labels: Label[] = [],
     targets: { path: Path2D; pin: Pin }[] = []
+  let style: LayerMode = 'clouds'
+  const colors = political(atlas.patches)
+  const crossing = course(atlas)
+  function fill(p: Atlas['patches'][number]) {
+    if (style === 'manga') return paper(ctx, p.band)
+    if (style === 'political') return colors.get(p.id) ?? palette[p.band]
+    return palette[p.band]
+  }
   const roads = islandRoads(atlas)
   const visible = zones(atlas)
   const approachCity = approach(atlas)
@@ -109,11 +121,12 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   function paintRegion(path: Path2D, patch: Atlas['patches'][number]) {
     const active = chosen?.id === patch.id && patch.band !== 'ocean'
     if (!world.image || active) {
-      ctx.fillStyle = active ? (world.image ? '#ffcd6044' : '#b99654') : palette[patch.band]
+      ctx.fillStyle = active ? (world.image ? '#ffcd6044' : '#b99654') : fill(patch)
       ctx.fill(path)
     }
     const border = ['nation', 'member'].includes(patch.band)
     ctx.strokeStyle = border ? '#ead6a4bb' : world.image ? '#b3e1d04d' : '#93c4b1'
+    if (style === 'manga') ctx.strokeStyle = '#1a1b20'
     ctx.lineWidth = active ? 1.6 : 0.85
     if (border) ctx.setLineDash([5, 3])
     ctx.stroke(path)
@@ -145,11 +158,17 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     ctx.clearRect(0, 0, size.width, size.height)
     ctx.save()
     sea(ctx, size, { pose, outer: atlas.outer, r })
+    if (style === 'manga') {
+      ctx.fillStyle = '#41444a'
+      ctx.fillRect(0, 0, size.width, size.height)
+    }
     world.draw(ctx, pose, size)
+    if (world.image) tint(ctx, size, style)
     drawZones(r, project)
     roads(ctx, project, pose.zoom)
-    if (!world.image) grid(ctx, project)
-    if (!pose.flat) shade(ctx, size, r)
+    if ((!world.image && style !== 'manga') || style === 'expedition') grid(ctx, project)
+    if (style === 'expedition' && !layer?.route) chart(ctx, project, crossing)
+    if (!pose.flat && style !== 'manga') shade(ctx, size, r)
     ctx.restore()
     ctx.font = '500 13px system-ui'
     labels = layout(atlas, {
@@ -262,7 +281,10 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       motion.stop()
       update(normalize({ ...pose, x, y, zoom }))
     },
-    layers: (mode: LayerMode) => world.mode(mode),
+    layers: (mode: LayerMode) => {
+      style = mode
+      world.mode(mode)
+    },
     choose,
     home,
     zoom: (factor: number) => zoom({ factor }),

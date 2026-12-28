@@ -108,6 +108,7 @@ export function catalogue(limit: number | null, fr: boolean): Atlas {
   for (const l of landmarks)
     pin(l.place, convert(l.point), { group: 'site', zoom: 5 * factor, chapter: gates[l.place]! })
   const atlas = {
+    limit,
     fr,
     outer,
     inset: outer ? outerAtlas.inset : undefined,

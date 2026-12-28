@@ -1,3 +1,4 @@
+import { vector, type LayerMode } from '../styles/modes'
 import { quality, renderScale } from './quality'
 import { address, requests, type Mosaic } from './tiles'
 import { region } from './region'
@@ -5,7 +6,7 @@ import { gpu } from './gpu'
 import { preview } from './preview'
 import type { Layers } from './landscape'
 import type { Atlas, Pose, Size } from '../types'
-export type LayerMode = 'terrain' | 'clouds' | 'political'
+export type { LayerMode } from '../styles/modes'
 type Frame = {
   ready?: Layers
   token: number
@@ -29,7 +30,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let level: number | undefined
   function refine() {
     if (!live || !last) return
-    if (document.hidden || mode === 'political') {
+    if (document.hidden || vector(mode)) {
       stream.view()
       return
     }
@@ -63,7 +64,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     return renderScale(size, fine ? budget.pixels : 210000, fine ? devicePixelRatio : 1)
   }
   function send() {
-    if (!worker || !ready || busy || !last || document.hidden || mode === 'political') return
+    if (!worker || !ready || busy || !last || document.hidden || vector(mode)) return
     if (live) {
       animate(last.pose.zoom)
       return
@@ -170,10 +171,10 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   document.addEventListener('visibilitychange', resume)
   return {
     get image() {
-      return mode !== 'political' && !!(current || quick)
+      return !vector(mode) && !!(current || quick)
     },
     draw(ctx: CanvasRenderingContext2D, pose: Pose, size: Size) {
-      if (mode === 'political') return
+      if (vector(mode)) return
       if (live) {
         const surface = live.draw(pose, size, {
           cloud: mode === 'clouds',

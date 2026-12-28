@@ -105,3 +105,19 @@ test('reports the requested page even when another Black Whale result ranks high
   assert.equal(parseResponse('openai', answer, target).url, target + '#source')
   assert.equal(parseResponse('openai', answer, items[3].target).url, null)
 })
+
+test('Hunter Earth pairs map and guide prompts without changing the default panel', async () => {
+  const items = await campaign('hunter-earth')
+  assert.equal(new Set(items.map((item) => item.id)).size, 6)
+  assert.deepEqual(
+    items.map((item) => item.locale),
+    ['fr', 'en', 'fr', 'en', 'fr', 'en'],
+  )
+  assert.deepEqual(
+    items.map((item) => item.target),
+    ['/fr/earth', '/earth', '/fr/earth', '/earth', '/fr/earth/guide', '/earth/guide'].map(
+      (path) => site + path,
+    ),
+  )
+  assert.equal(await campaign(), panel)
+})

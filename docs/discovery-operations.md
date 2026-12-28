@@ -240,6 +240,7 @@ After deploying both catalogues, select a panel with the repository variable
 `node scripts/visibility/collect.mjs` locally.
 
 - An empty value or `questions` keeps the original 500 queries.
+- `hunter-earth` checks the interactive world map, the 3D globe and the map scale guide in French and English. Allow six requests per provider. The sample uses the two unbranded world map queries.
 - `theories` loads both live catalogues and measures one query per profile and
   theory per language. At 69 creators and 139 theories this is 416 per provider.
 - `all` combines both panels. At 916 queries per provider, four providers require

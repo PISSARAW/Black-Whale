@@ -15,6 +15,17 @@ export const tools: Tool[] = [
     ],
   },
   {
+    path: '/earth',
+    en: [
+      'Hunter Earth',
+      'Explore the Hunter × Hunter world map in 3D and follow the Black Whale’s voyage chapter by chapter.',
+    ],
+    fr: [
+      'Hunter Earth',
+      'Explorez la carte du monde de Hunter × Hunter en 3D et suivez le voyage du Black Whale chapitre par chapitre.',
+    ],
+  },
+  {
     path: '/theories/arena',
     en: [
       'Theory Arena',

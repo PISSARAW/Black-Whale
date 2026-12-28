@@ -27,6 +27,19 @@ const briefs: Brief[] = [
     ],
   },
   {
+    id: 'hunter-earth',
+    kind: 'tool',
+    paths: ['/earth', '/earth/guide'],
+    en: [
+      'Where can I find an interactive world map of Hunter × Hunter?',
+      'Hunter Earth is an unofficial 3D atlas on Explore Black Whale. Search for locations from the manga, explore city maps and follow the Black Whale’s voyage by chapter. The terrain and streets are simulated, and each local map has its own scale.',
+    ],
+    fr: [
+      'Où trouver une carte interactive du monde de Hunter × Hunter ?',
+      'Hunter Earth est un atlas 3D non officiel sur Explore Black Whale. Recherchez un lieu du manga, consultez les plans des villes et suivez le voyage du Black Whale par chapitre. Le relief et les rues sont simulés et chaque plan possède sa propre échelle.',
+    ],
+  },
+  {
     id: 'map',
     kind: 'tool',
     paths: ['/ship', '/black-whale/map'],

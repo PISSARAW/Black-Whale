@@ -67,6 +67,43 @@ function targets(data, locale) {
 }
 
 export async function campaign(mode, fetcher, countries) {
+  if (mode === 'hunter-earth') {
+    return [
+      [
+        'world',
+        '/earth',
+        'carte interactive du monde Hunter x Hunter',
+        'Hunter x Hunter interactive world map',
+        'Où explorer le monde de Hunter × Hunter sur une carte interactive ?',
+        'Where can I explore the world of Hunter × Hunter on an interactive map?',
+      ],
+      [
+        'globe',
+        '/earth',
+        'Hunter Earth globe 3D',
+        'Hunter Earth 3D globe',
+        'Que permet de faire le globe 3D de Hunter Earth ?',
+        'What can I do with the Hunter Earth 3D globe?',
+      ],
+      [
+        'scale',
+        '/earth/guide',
+        'Hunter Earth échelle des cartes',
+        'Hunter Earth map scale',
+        'Peut-on comparer les distances entre les plans de villes de Hunter Earth ?',
+        'Can I compare distances across city maps in Hunter Earth?',
+      ],
+    ].flatMap(([key, path, fr, en, promptFr, promptEn]) =>
+      ['fr', 'en'].map((locale) => ({
+        id: 'hunter-earth/' + key + '/' + locale,
+        topic: 'hunter-earth',
+        locale,
+        query: locale === 'fr' ? fr : en,
+        prompt: locale === 'fr' ? promptFr : promptEn,
+        target: site + (locale === 'fr' ? '/fr' : '') + path,
+      })),
+    )
+  }
   if (mode === 'portuguese-tour') return portugueseTour
   if (mode === 'portuguese-variants') return portugueseVariants
   if (mode === 'portuguese-countries') return countryPanel(countries, 'pt')

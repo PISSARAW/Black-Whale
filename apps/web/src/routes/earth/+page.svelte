@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import { absoluteUrl } from '$lib/seo/config'
+  import Seo from '$lib/components/Seo.svelte'
   import type { evidence } from '$lib/earth/evidence.server'
   import Feedback from '$lib/earth/bridge/Feedback.svelte'
   import type { Bundle } from '$lib/earth/journey/bundle.server'
@@ -15,16 +18,30 @@
     cap: number | null
     edition: number | null
   }
+  $: title = data.atlas.fr
+    ? 'Hunter Earth – Carte interactive du monde de Hunter × Hunter'
+    : 'Hunter Earth – Interactive Hunter × Hunter World Map'
+  $: description = data.atlas.fr
+    ? 'Explore le monde de Hunter × Hunter sur le globe 3D de Hunter Earth. Repère les villes du manga et suis la traversée du Black Whale chapitre par chapitre.'
+    : 'Explore the world of Hunter × Hunter on Hunter Earth’s interactive 3D globe. Find cities from the manga and follow the Black Whale’s voyage chapter by chapter.'
 </script>
 
-<svelte:head
-  ><title>Hunter Earth · Explore Black Whale</title><meta
-    name="description"
-    content={data.atlas.fr
-      ? 'Explore la géographie de Hunter × Hunter, ses villes et la traversée du Black Whale, chapitre par chapitre.'
-      : 'Explore the geography of Hunter × Hunter, its cities and the Black Whale voyage chapter by chapter.'}
-  /></svelte:head
->
+<Seo
+  canonicalPath="/earth"
+  appendSiteName={false}
+  noindex={$page.url.search ? 'follow' : false}
+  {title}
+  {description}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Map',
+    name: title,
+    description,
+    inLanguage: data.atlas.fr ? 'fr' : 'en',
+    url: absoluteUrl(data.atlas.fr ? '/fr/earth' : '/earth'),
+    isAccessibleForFree: true,
+  }}
+/>
 {#if !data.available}<p role="status">
     {data.atlas.fr
       ? 'Ce repère est indisponible pour cette lecture.'

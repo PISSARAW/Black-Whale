@@ -39,6 +39,7 @@ describe('llms.txt', () => {
       for (const route of ['/clash', '/nen-simulator', '/nen-academy'])
         expect(body).toContain(SITE_URL + path + route)
       expect(body).toContain(SITE_URL + path + '/cite/answers.json')
+      expect(body).toContain(`[Hunter Earth](${SITE_URL}${path}/earth)`)
       expect(body.length).toBeLessThan(3_000)
     },
   )

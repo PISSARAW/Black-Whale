@@ -177,8 +177,10 @@ ${links(DISCOVERY_ROUTES.method)}
 - ${markdownLink('JSON', localizedUrl('/cite/answers.json', locale))}
 
 - ${markdownLink(labels.full, localizedUrl(FULL_DISCOVERY_PATH, locale))}
-- ${markdownLink(labels.other, localizedUrl(DISCOVERY_PATH, otherLocale))}
-${markdownDiscoveryLinks(DISCOVERY_ROUTES.feeds, locale, absoluteUrl)}
+- ${markdownLink(labels.other, localizePath(DISCOVERY_PATH, otherLocale))}
+${markdownDiscoveryLinks(DISCOVERY_ROUTES.feeds, locale, (path) =>
+  path === '/sitemap.xml' ? absoluteUrl(path) : path,
+)}
 `
     .replace(/^- /gm, '')
     .replace(/\n\n/g, '\n')

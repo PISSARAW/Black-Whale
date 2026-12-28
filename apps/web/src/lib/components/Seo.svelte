@@ -9,6 +9,7 @@
   let {
     canonicalPath = null,
     title = null,
+    appendSiteName = true,
     description = null,
     image = DEFAULT_IMAGE,
     card,
@@ -21,13 +22,14 @@
     /** Unprefixed path for a document also reachable via a legacy query URL. */
     canonicalPath?: string | null
     title?: string | null
+    appendSiteName?: boolean
     /** Falls back to the site-wide description in the active locale. */
     description?: string | null
     card?: AppCard
     image?: string
     imageAlt?: string | null
     type?: 'video.other' | 'website' | 'article' | 'profile'
-    noindex?: boolean
+    noindex?: boolean | 'follow'
     /** A single schema.org node or a list of them, serialised into ld+json. */
     jsonLd?: unknown
     /** Disable for bilingual editorial copy containing verbatim source titles and handles. */
@@ -35,7 +37,9 @@
   } = $props()
 
   const socialImage = $derived(card ? cardUrl(card, $locale) : image)
-  let resolvedTitle = $derived(pageTitle(title, $t.seo.siteTitle))
+  let resolvedTitle = $derived(
+    title && !appendSiteName ? title : pageTitle(title, $t.seo.siteTitle),
+  )
   const alt = $derived(imageAlt ?? (card ? resolvedTitle : null))
   let resolvedDescription = $derived(description ?? $t.seo.siteDescription)
   // Query strings (spoiler filters, selected character, …) are view state, not
@@ -81,7 +85,7 @@
   {/if}
   <link rel="alternate" hreflang="x-default" href={defaultAlternate} />
   {#if noindex}
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={noindex === 'follow' ? 'noindex, follow' : 'noindex, nofollow'} />
   {:else}
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   {/if}

@@ -1,16 +1,22 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
   import { page } from '$app/stores'
   import { parsePathname } from '$lib/i18n/config'
   $: fr = parsePathname($page.url.pathname).locale === 'fr'
   $: title = fr ? 'Lire la carte de Hunter × Hunter' : 'Reading the Hunter × Hunter map'
   $: intro = fr
-    ? 'Hunter Earth rassemble les lieux du manga, les plans locaux et les événements de la traversée.'
-    : 'Hunter Earth brings together manga locations, local maps and events from the crossing.'
+    ? 'Apprends à utiliser la carte interactive de Hunter × Hunter pour explorer les villes, estimer les distances et retrouver une scène du manga.'
+    : 'Learn how to use the interactive Hunter × Hunter map to explore cities, estimate distances and find scenes from the manga.'
 </script>
 
-<svelte:head
-  ><title>{title} · Hunter Earth</title><meta name="description" content={intro} /></svelte:head
->
+<Seo
+  canonicalPath="/earth/guide"
+  appendSiteName={false}
+  title={fr
+    ? 'Guide Hunter Earth – Lire la carte de Hunter × Hunter'
+    : 'Hunter Earth Guide – How to Read the Hunter × Hunter Map'}
+  description={intro}
+/>
 <article>
   <small>EXPLORE BLACK WHALE / HUNTER EARTH</small>
   <h1>{title}</h1>

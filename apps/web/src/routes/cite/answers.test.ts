@@ -20,7 +20,11 @@ describe.each(['fr', 'en'] as const)('Citable answers in %s', (locale) => {
     }) as never
   it('keeps links, chapters and answers in sync across HTML, JSON, Markdown and discovery', async () => {
     const rows = citationAnswers(locale)
-    expect(new Set(rows.map((row) => row.url)).size).toBe(15)
+    expect(new Set(rows.map((row) => row.url)).size).toBe(16)
+    expect(rows.find((row) => row.id === 'hunter-earth')?.citations).toEqual([
+      SITE_URL + prefix + '/earth',
+      SITE_URL + prefix + '/earth/guide',
+    ])
     expect(await load(event())).toMatchObject({ answers: rows })
     const response = await json(event())
     expect(response.headers.get('content-language')).toBe(locale)
@@ -41,16 +45,16 @@ describe.each(['fr', 'en'] as const)('Citable answers in %s', (locale) => {
   })
   it('withholds entire briefs until both the manga and the fan interpretations are available', async () => {
     for (const [limit, count] of [
-      [420, 15],
-      [0, 11],
-      [358, 11],
-      [359, 12],
-      [384, 12],
-      [399, 13],
-      [409, 13],
-      [410, 14],
-      [413, 14],
-      [414, 15],
+      [420, 16],
+      [0, 12],
+      [358, 12],
+      [359, 13],
+      [384, 13],
+      [399, 14],
+      [409, 14],
+      [410, 15],
+      [413, 15],
+      [414, 16],
     ]) {
       const rows = citationAnswers(locale, limit)
       expect(rows).toHaveLength(count)

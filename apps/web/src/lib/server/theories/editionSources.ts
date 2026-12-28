@@ -1,3 +1,4 @@
+import { spanish } from './spanish'
 import { error, type Cookies } from '@sveltejs/kit'
 import { absoluteUrl, SITE_NAME } from '../../seo/config'
 import { theoryLanguages } from '../../seo/theoryLanguages'
@@ -34,15 +35,24 @@ function directory(rows: Row[], ctx: Context) {
 }
 
 function references(row: Row, ctx: Context) {
+  const es = ctx.tag === 'es'
   const info = [row.id.toUpperCase(), 'v' + row.version, ctx.copy.chapter + ' ' + row.chapter]
   const sources = row.sources.map((source) => {
     const label = [source.author, source.platform, source.published, source.originalTitle]
       .filter(Boolean)
       .join(' · ')
     const credit = source.credit?.en
-    return '- ' + link(label, source.url) + (credit ? ' — EN · ' + plain(credit) : '')
+    return (
+      '- ' +
+      link(label, source.url) +
+      (credit ? (es ? ' — ' + plain(spanish(credit)) : ' — EN · ' + plain(credit)) : '')
+    )
   })
-  return [info.join(' · '), 'EN · ' + plain(row.summary), sources.join('\n')]
+  return [
+    info.join(' · '),
+    es ? plain(spanish(row.summary)) : 'EN · ' + plain(row.summary),
+    sources.join('\n'),
+  ]
 }
 
 function details(rows: Row[], path: string, ctx: Context) {

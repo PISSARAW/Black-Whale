@@ -1,3 +1,4 @@
+import { theoryPresentation } from '$lib/server/theories/spanish'
 import { crosscheck } from '$lib/server/theories/crosschecks'
 import { withFeasibility } from '$lib/server/theories/feasibility/world'
 import { reviewedHypothesesAt } from '$lib/server/theories/hypothesisReviews'
@@ -26,7 +27,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   const entry = theory && registryAt([theory], chapter)[0]
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
-  return {
+  return theoryPresentation(url, {
     atomicHypotheses: crosscheck(
       await withFeasibility(reviewedHypothesesAt(entry, chapter, voyagePath), chapter),
       chapter,
@@ -49,7 +50,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
     mysteries: mysteryLinks(chapter, entry.id),
     profile: '/theories/creators/' + creatorSlug(source),
     historical: chapter < latest,
-  }
+  })
 }) satisfies ServerLoad
 
 async function communityVotes(edition: string) {

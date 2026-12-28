@@ -1,7 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte'
   import { absoluteUrl } from '$lib/seo/config'
-  import { locale } from '$lib/i18n'
+  import { spanishTheory, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   let {
     data,
@@ -14,15 +14,17 @@
 <Seo
   title={title + ' · Hunter × Hunter'}
   canonicalPath="/theories"
-  description={fr
-    ? 'Comparez les théories de fans sur la guerre de succession de Hunter × Hunter, leurs sources et les indices du manga jusqu’au chapitre choisi.'
-    : 'Compare Hunter × Hunter Succession War fan theories, their sources and manga evidence through your chosen chapter.'}
+  description={$spanishTheory
+    ? 'Compara teorías de fans sobre la guerra de sucesión de Hunter × Hunter, sus fuentes y los indicios del manga hasta el capítulo elegido.'
+    : fr
+      ? 'Comparez les théories de fans sur la guerre de succession de Hunter × Hunter, leurs sources et les indices du manga jusqu’au chapitre choisi.'
+      : 'Compare Hunter × Hunter Succession War fan theories, their sources and manga evidence through your chosen chapter.'}
   translateJsonLd={false}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: title,
-    inLanguage: $locale,
+    inLanguage: $spanishTheory ? 'es' : $locale,
     url: absoluteUrl(documentLink('/theories')),
     mainEntity: {
       '@type': 'ItemList',

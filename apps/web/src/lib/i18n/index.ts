@@ -1,3 +1,4 @@
+import { spanishTheoryPath, spanishTheoryLink } from './theoryPath'
 import { portugueseMessages } from './tour/portuguese'
 import { spanishMessages } from './tour/spanish'
 import { isPortugueseWalk, isSpanishWalk, isArabicWalk, walkLink } from './tour/path'
@@ -28,12 +29,16 @@ export const locale = derived(page, ($page): Locale => parsePathname($page.url.p
 export const portugueseWalk = derived(page, (p) => isPortugueseWalk(p.url.pathname))
 export const spanishWalk = derived(page, (p) => isSpanishWalk(p.url.pathname))
 export const arabicWalk = derived(page, ($page) => isArabicWalk($page.url.pathname))
+export const spanishTheory = derived(page, (p) => spanishTheoryPath(p.url.pathname))
+export const chapterAbbreviation = derived(spanishTheory, (es) => (es ? 'Cap.' : 'Ch.'))
 export const routePath = derived(page, ($page) =>
-  isPortugueseWalk($page.url.pathname) ||
-  isSpanishWalk($page.url.pathname) ||
-  isArabicWalk($page.url.pathname)
-    ? '/tour'
-    : parsePathname($page.url.pathname).path,
+  spanishTheoryPath($page.url.pathname)
+    ? $page.url.pathname.slice(3)
+    : isPortugueseWalk($page.url.pathname) ||
+        isSpanishWalk($page.url.pathname) ||
+        isArabicWalk($page.url.pathname)
+      ? '/tour'
+      : parsePathname($page.url.pathname).path,
 )
 
 /** The active dictionary: `$t.nav.explore`. */
@@ -49,16 +54,18 @@ export const t = derived(
  * following it lands back on the English tree.
  */
 export const link = derived(
-  [locale, arabicWalk, spanishWalk, portugueseWalk],
-  ([$locale, ar, es, pt]) =>
+  [locale, arabicWalk, spanishWalk, portugueseWalk, spanishTheory],
+  ([$locale, ar, es, pt, theory]) =>
     (path: string): string =>
-      pt
-        ? walkLink(path, 'pt-br')
-        : es
-          ? walkLink(path, 'es')
-          : ar
-            ? walkLink(path)
-            : localizePath(path, $locale),
+      theory
+        ? spanishTheoryLink(path)
+        : pt
+          ? walkLink(path, 'pt-br')
+          : es
+            ? walkLink(path, 'es')
+            : ar
+              ? walkLink(path)
+              : localizePath(path, $locale),
 )
 
 export {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, link } from '$lib/i18n'
+  import { chapterAbbreviation, spanishTheory, locale, link } from '$lib/i18n'
   import { parallelTimelinePath } from '$lib/reading/storylines'
   import { warPages } from '$lib/war/pages'
   import type { PageData } from './$types'
@@ -19,7 +19,7 @@
     <a href={$link(parallelTimelinePath(data.chapter))}
       >{fr ? 'Chronologie parallèle' : 'Parallel timeline'}</a
     >
-    <a href={$link(warPages.network.path + cap)}>Alliances</a>
+    <a href={$link(warPages.network.path + cap)}>{$spanishTheory ? 'Alianzas' : 'Alliances'}</a>
     <a href={$link(warPages.cases.path + cap)}>{fr ? 'Enquêtes à bord' : 'Cases aboard'}</a>
   </div>
   {#if person}
@@ -48,7 +48,7 @@
       <summary>{fr ? 'Carte et simulations' : 'Map and simulations'} · {scenes.length}</summary>
       {#each scenes as scene (scene.path)}
         {@const event = scene.path.slice('/events/'.length)}
-        <p>Ch. {scene.chapter} · {scene.label}</p>
+        <p>{$chapterAbbreviation} {scene.chapter} · {scene.label}</p>
         <div class="links">
           <a href={$link('/ship?eventId=' + event)}>{fr ? 'Localiser la scène' : 'Locate scene'}</a>
           <a href={$link('/simulations?eventId=' + event)}

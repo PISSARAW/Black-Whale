@@ -6,7 +6,7 @@
   import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
-  import { locale, link as localLink } from '$lib/i18n'
+  import { chapterAbbreviation, spanishTheory, locale, link as localLink } from '$lib/i18n'
   import type { PageData } from './$types'
   import CatalogueSeo from './CatalogueSeo.svelte'
   type Full = Extract<PageData['entries'][number], { previous: unknown }>
@@ -30,8 +30,19 @@
   }
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
-  const title = $derived(fr ? 'Théories de la guerre de succession' : 'Succession War theories')
-  const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
+  const title = $derived(
+    $spanishTheory
+      ? 'Teorías de la guerra de sucesión'
+      : fr
+        ? 'Théories de la guerre de succession'
+        : 'Succession War theories',
+  )
+  const date = $derived(
+    new Intl.DateTimeFormat($spanishTheory ? 'es' : $locale, {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }),
+  )
 
   function documentLink(path: string) {
     return $localLink(path + (data.historical ? '?chapter=' + data.chapter : ''))
@@ -57,7 +68,8 @@
   <details class="evolution">
     <summary
       >{fr ? 'Historique du score' : 'Score history'} · {fr ? 'Dernier changement' : 'Last change'} ·
-      Ch. {history[0].chapter}
+      {$chapterAbbreviation}
+      {history[0].chapter}
       {#if history[0].delta}
         ({history[0].delta > 0 ? '+' : ''}{history[0].delta})
       {/if}
@@ -69,10 +81,13 @@
     </p>
     {#each history as point (point.chapter)}
       <div class="change">
-        <span>Ch. {point.chapter} · V{point.version}</span>
+        <span>{$chapterAbbreviation} {point.chapter} · V{point.version}</span>
         {@render rating(point)}
         {#if point.delta !== null && point.delta !== 0}
-          <strong>{point.delta > 0 ? '+' : ''}{point.delta} points</strong>
+          <strong
+            >{point.delta > 0 ? '+' : ''}{point.delta}
+            {$spanishTheory ? (Math.abs(point.delta) === 1 ? 'punto' : 'puntos') : 'points'}</strong
+          >
         {/if}
         {#if point.prerequisites.length}
           <p>{fr ? 'Score direct' : 'Direct score'} · {point.direct ?? '—'}</p>
@@ -94,16 +109,16 @@
         {/if}
         {#each point.added as item (item)}
           <p>
-            <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][
-              fr ? 0 : 1
-            ]} ·
+            <a href={$localLink(item.href)}>{$chapterAbbreviation} {item.chapter} ↗</a>{effects[
+              item.effect
+            ][fr ? 0 : 1]} ·
             {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
           </p>
         {/each}
         {#each point.removed as item (item)}
           <p>
-            <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>{fr
+            <a href={$localLink(item.href)}>{$chapterAbbreviation} {item.chapter} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
@@ -139,7 +154,7 @@
   <p>{row.summary[$locale]}</p>
   {#if result}
     <div class="assessment">
-      <span>{fr ? 'Plausibilité' : 'Plausibility'} · Ch. {data.chapter}</span>
+      <span>{fr ? 'Plausibilité' : 'Plausibility'} · {$chapterAbbreviation} {data.chapter}</span>
       {@render rating(result)}
       <small
         >{fr ? 'Hypothèses évaluées' : 'Claims assessed'} · {result.covered}/{result.total}</small
@@ -164,14 +179,15 @@
           {#if row.hypotheses.length > 1}{@render rating(assessment)}{/if}
           {#each assessment.evidence as item (item)}
             <div class="evidence">
-              <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>
+              <a href={$localLink(item.href)}>{$chapterAbbreviation} {item.chapter} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
               <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
             </div>
           {/each}
         {/if}
         <a href={$localLink(context(hypothesis.actors))} data-sveltekit-reload>
-          {fr ? 'Consulter les données' : 'View evidence'} · Ch. {data.chapter} (JSON)
+          {fr ? 'Consulter les données' : 'View evidence'} · {$chapterAbbreviation}
+          {data.chapter} (JSON)
         </a>
       </li>
     {/each}
@@ -186,6 +202,8 @@
       ? 'Recherchez une théorie Hunter × Hunter par auteur ou personnage. Suivez son évolution chapitre par chapitre et comparez les indices du manga avec les objections des fans.'
       : 'Search the Hunter × Hunter theory database by creator or character. Track each theory chapter by chapter and compare manga evidence with fan objections.'}
   </p>
+  {#if !$spanishTheory}<a href={'/es/theories?chapter=' + data.chapter} hreflang="es">Español</a
+    >{/if}
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>

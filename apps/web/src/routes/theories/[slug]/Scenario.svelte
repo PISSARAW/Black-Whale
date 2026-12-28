@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, link } from '$lib/i18n'
+  import { chapterAbbreviation, locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
@@ -53,12 +53,12 @@
       <a class="actor" href={$link(person.path + '?chapter=' + data.chapter)}>{person.label}</a>
     {/each}
     {#each data.scenario.edges as edge (edge.id)}
-      <p>Ch. {edge.chapter} · <strong>{edge.label}</strong> · {edge.evidence}</p>
+      <p>{$chapterAbbreviation} {edge.chapter} · <strong>{edge.label}</strong> · {edge.evidence}</p>
     {/each}
     {#each data.references?.events ?? [] as scene (scene.path)}
       <p>
         <a href={$link(scene.path + '?chapter=' + data.chapter)}
-          >Ch. {scene.chapter} · {scene.label}</a
+          >{$chapterAbbreviation} {scene.chapter} · {scene.label}</a
         >
       </p>
     {/each}

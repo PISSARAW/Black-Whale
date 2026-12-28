@@ -17,7 +17,7 @@
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
-  import { locale, link as localLink } from '$lib/i18n'
+  import { chapterAbbreviation, spanishTheory, locale, link as localLink } from '$lib/i18n'
   import { theoryMetadata } from '$lib/seo/theory'
   import EvidenceReview from './EvidenceReview.svelte'
   import type { PageData } from './$types'
@@ -42,7 +42,7 @@
     ),
   )
   const result = $derived(data.entry.assessment)
-  const meta = $derived(theoryMetadata(data, $locale))
+  const meta = $derived(theoryMetadata(data, $locale, $spanishTheory))
   const chapter = $derived('?chapter=' + data.chapter)
   const suffix = $derived(data.historical ? chapter : '')
   const groups = $derived([
@@ -52,7 +52,12 @@
     { title: fr ? 'Chapitres cités' : 'Cited chapters', links: data.references?.chapters },
   ])
   const authorPath = $derived(data.profile + (data.historical ? chapter : ''))
-  const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
+  const date = $derived(
+    new Intl.DateTimeFormat($spanishTheory ? 'es' : $locale, {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }),
+  )
   const verdict = {
     unknown: ['Indices insuffisants', 'Insufficient evidence'],
     open: ['En débat', 'Open'],
@@ -72,9 +77,10 @@
         historical: data.historical,
       },
       $locale,
+      $spanishTheory,
     ),
   )
-  const answers = $derived(theoryAnswers(row, $locale, kit.url))
+  const answers = $derived(theoryAnswers(row, $spanishTheory ? 'es' : $locale, kit.url))
 </script>
 
 <svelte:head>
@@ -274,7 +280,7 @@
     {#each data.entry.history as point (point.chapter)}
       <p>
         <a href={$localLink(data.path + '?chapter=' + point.chapter)}
-          >Ch. {point.chapter} · V{point.version}</a
+          >{$chapterAbbreviation} {point.chapter} · V{point.version}</a
         >
         · {verdict[point.verdict][fr ? 0 : 1]}{#if point.score !== null}
           · {point.score}/100{/if}
@@ -299,9 +305,15 @@
   {/each}
   {#key kit.shareUrl}<ShareKit
       {kit}
-      result={(fr ? 'Avis éditorial' : 'Editorial assessment') +
+      result={($spanishTheory
+        ? 'Evaluación editorial'
+        : fr
+          ? 'Avis éditorial'
+          : 'Editorial assessment') +
         ' · ' +
-        verdict[result.verdict][fr ? 0 : 1] +
+        ($spanishTheory
+          ? data.localizedContent?.[verdict[result.verdict][1]]
+          : verdict[result.verdict][fr ? 0 : 1]) +
         (result.score === null ? '' : ' · ' + result.score + '/100')}
     />{/key}
   <footer>

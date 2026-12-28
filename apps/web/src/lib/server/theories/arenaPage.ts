@@ -1,3 +1,4 @@
+import { theoryPresentation } from '$lib/server/theories/spanish'
 import { error, type ServerLoad } from '@sveltejs/kit'
 import { visiblePeople } from '../warPeople'
 import { theories } from './catalog'
@@ -25,5 +26,13 @@ export const loadArena = (async ({ url, cookies, setHeaders, params }) => {
   const names = (await visiblePeople(chapter))
     .filter((p) => shared.has(p.id))
     .map((p) => p.canonicalName)
-  return { chapter, max, names, comparisons, feature, historical: chapter < latest, ...result }
+  return theoryPresentation(url, {
+    chapter,
+    max,
+    names,
+    comparisons,
+    feature,
+    historical: chapter < latest,
+    ...result,
+  })
 }) satisfies ServerLoad

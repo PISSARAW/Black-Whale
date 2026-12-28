@@ -1,3 +1,4 @@
+import { spanishTheoryPath } from '$lib/i18n/theoryPath'
 import { isArabicWalk, isPortugueseWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { mapLanguage } from '$lib/reading/mapLanguages'
 import { guideLanguage } from '$lib/reading/guideLanguages'
@@ -12,6 +13,7 @@ import { parsePathname } from '$lib/i18n/config'
  * the prefix survives both.
  */
 export const reroute: Reroute = ({ url }) => {
+  if (spanishTheoryPath(url.pathname)) return url.pathname.slice(3)
   if (isPortugueseWalk(url.pathname) || isSpanishWalk(url.pathname) || isArabicWalk(url.pathname))
     return '/tour'
   if (mapLanguage(url.pathname)) return '/black-whale/map'

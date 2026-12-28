@@ -2,7 +2,16 @@
   import { cardUrl, type AppCard } from '$lib/seo/appCard'
   import { page } from '$app/stores'
   import { DEFAULT_IMAGE, SITE_NAME, TWITTER_CARD, absoluteUrl, pageTitle } from '$lib/seo/config'
-  import { portugueseWalk, spanishWalk, arabicWalk, locale, routePath, t } from '$lib/i18n'
+  import { fullTheoryPath } from '$lib/i18n/theoryPath'
+  import {
+    spanishTheory,
+    portugueseWalk,
+    spanishWalk,
+    arabicWalk,
+    locale,
+    routePath,
+    t,
+  } from '$lib/i18n'
   import { publicMetadata } from '$lib/i18n/publicText'
   import { DEFAULT_LOCALE, LOCALE_TAGS, alternatePaths, localizePath } from '$lib/i18n/config'
 
@@ -45,7 +54,13 @@
   // Query strings (spoiler filters, selected character, …) are view state, not
   // distinct documents — the canonical always points at the bare path.
   let canonical = $derived(
-    absoluteUrl(canonicalPath ? localizePath(canonicalPath, $locale) : $page.url.pathname),
+    absoluteUrl(
+      $spanishTheory
+        ? $page.url.pathname
+        : canonicalPath
+          ? localizePath(canonicalPath, $locale)
+          : $page.url.pathname,
+    ),
   )
   const rawNodes = $derived(jsonLd === null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd])
   const nodes = $derived(
@@ -78,6 +93,9 @@
       href={absoluteUrl(alternate.path)}
     />
   {/each}
+  {#if fullTheoryPath($routePath) && ($routePath === '/theories' || $routePath.startsWith('/theories/arena'))}
+    <link rel="alternate" hreflang="es" href={absoluteUrl('/es' + $routePath)} />
+  {/if}
   {#if $routePath === '/tour' && !canonicalPath}
     <link rel="alternate" hreflang="pt-BR" href={absoluteUrl('/pt-br/tour')} />
     <link rel="alternate" hreflang="es" href={absoluteUrl('/es/tour')} />
@@ -109,7 +127,7 @@
     property="og:locale"
     content={$portugueseWalk
       ? 'pt_BR'
-      : $spanishWalk
+      : $spanishWalk || $spanishTheory
         ? 'es_ES'
         : $arabicWalk
           ? 'ar_SA'

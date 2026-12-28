@@ -7,22 +7,29 @@
   import ScoreHistory from '../ScoreHistory.svelte'
   import Picker from './Picker.svelte'
   import EvidenceLinks from '../EvidenceLinks.svelte'
-  import { link, locale } from '$lib/i18n'
+  import { chapterAbbreviation, spanishTheory, link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   import './arena.css'
   let { data }: { data: PageData } = $props()
   const arena = tools.find((tool) => tool.path === '/theories/arena')!
   const fr = $derived($locale === 'fr')
+  const intro = $derived(
+    $spanishTheory
+      ? 'Compara dos teorías de Hunter × Hunter, sus fuentes y los indicios del manga hasta tu capítulo de lectura.'
+      : arena[$locale][1],
+  )
   const heading = $derived(
     data.feature?.[$locale] ??
-      (fr ? 'Comparateur de théories Hunter × Hunter' : 'Hunter × Hunter theory comparison'),
+      ($spanishTheory
+        ? 'Comparador de teorías de Hunter × Hunter'
+        : fr
+          ? 'Comparateur de théories Hunter × Hunter'
+          : 'Hunter × Hunter theory comparison'),
   )
   const description = $derived(
     data.feature && data.match
-      ? data.match.sides.map((side) => side.current.title[$locale]).join(' · ') +
-          ' — ' +
-          arena[$locale][1]
-      : arena[$locale][1],
+      ? data.match.sides.map((side) => side.current.title[$locale]).join(' · ') + ' — ' + intro
+      : intro,
   )
   const lang = $derived(fr ? 0 : 1)
   const match = $derived(data.match)
@@ -77,7 +84,7 @@
     '@type': data.feature ? 'WebPage' : 'WebApplication',
     name: heading,
     description,
-    inLanguage: $locale,
+    inLanguage: $spanishTheory ? 'es' : $locale,
     url: absoluteUrl($link(data.feature?.path ?? '/theories/arena')),
     ...(data.feature
       ? {
@@ -100,7 +107,17 @@
     >← {fr ? 'Registre des théories' : 'Theory registry'}</a
   >
   <h1>{heading}</h1>
-  {#if data.feature}<a href={$link(base)}>Theory Arena →</a>{/if}
+  {#if !$spanishTheory}<a
+      href={'/es' +
+        (data.feature?.path ?? '/theories/arena') +
+        '?chapter=' +
+        data.chapter +
+        (match ? '&a=' + match.sides[0].id + '&b=' + match.sides[1].id : '')}
+      hreflang="es">Español</a
+    >{/if}
+  {#if data.feature}<a href={$link(base)}
+      >{$spanishTheory ? 'Arena de teorías' : 'Theory Arena'} →</a
+    >{/if}
   <p>
     {fr
       ? 'Confrontez deux théories avec les seuls indices disponibles à votre chapitre.'
@@ -189,7 +206,8 @@
           <small
             >{i ? 'B' : 'A'} · {side.id.startsWith('bw-')
               ? side.id.toUpperCase() + ' · '
-              : ''}V{side.version} · Ch. {side.current.chapter}</small
+              : ''}V{side.version} · {$chapterAbbreviation}
+            {side.current.chapter}</small
           >
           <h2>
             <a href={$link(side.path + '?chapter=' + data.chapter)}>{side.current.title[$locale]}</a

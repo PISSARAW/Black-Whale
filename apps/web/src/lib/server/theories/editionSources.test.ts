@@ -1,3 +1,4 @@
+import { spanish } from './spanish'
 import { describe, it, expect } from 'vitest'
 import { GET } from '../../../routes/[edition=theoryEdition]/theories/[...path]/+server'
 import { GET as feed } from '../../../routes/[edition=theoryEdition]/theories/answers.json/+server'
@@ -53,7 +54,7 @@ describe('Markdown for short editions', () => {
           for (const s of row.sources) {
             expect(body).toContain(s.url)
             expect(body).toContain(s.published)
-            if (s.credit) expect(body).toContain(s.credit.en)
+            if (s.credit) expect(body).toContain(tag === 'es' ? spanish(s.credit.en) : s.credit.en)
           }
         }
       }

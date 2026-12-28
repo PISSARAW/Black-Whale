@@ -4,7 +4,7 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from './config'
 
 type Document = { path: string; profile: string; entry: { current: Revision } }
 
-export function theoryMetadata(data: Document, locale: Locale) {
+export function theoryMetadata(data: Document, locale: Locale, spanish = false) {
   const row = data.entry.current
   const source = row.sources[0]
   const headline = row.title[locale]
@@ -12,10 +12,14 @@ export function theoryMetadata(data: Document, locale: Locale) {
     headline +
     ' · ' +
     source.author +
-    (locale === 'fr' ? ' | Théorie Hunter × Hunter' : ' | Hunter × Hunter theory')
+    (spanish
+      ? ' | Teoría de Hunter × Hunter'
+      : locale === 'fr'
+        ? ' | Théorie Hunter × Hunter'
+        : ' | Hunter × Hunter theory')
   const description = source.author + ' (' + source.platform + ') — ' + row.summary[locale]
-  const url = absoluteUrl(localizePath(data.path, locale))
-  const profile = absoluteUrl(localizePath(data.profile, locale))
+  const url = absoluteUrl(spanish ? '/es' + data.path : localizePath(data.path, locale))
+  const profile = absoluteUrl(spanish ? '/es' + data.profile : localizePath(data.profile, locale))
   const citation = row.sources.map((item) => ({
     '@type': 'CreativeWork',
     name: item.originalTitle ?? headline,
@@ -37,7 +41,7 @@ export function theoryMetadata(data: Document, locale: Locale) {
       headline,
       description,
       url,
-      inLanguage: locale,
+      inLanguage: spanish ? 'es' : locale,
       mainEntityOfPage: url,
       author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
       about: { '@type': 'CreativeWorkSeries', name: 'Hunter × Hunter' },

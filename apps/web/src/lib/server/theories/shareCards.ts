@@ -38,7 +38,7 @@ export function creatorCard(profile: Profile, locale: Locale) {
   }
 }
 
-type Card = ReturnType<typeof theoryCard>
+type Card = ReturnType<typeof theoryCard> & { chapterLabel?: string }
 function units(value: string) {
   return Array.from(value).reduce(
     (n, c) =>
@@ -128,7 +128,7 @@ export function badgeSvg(card: Card, chapter: number) {
       '<rect x="1" y="1" width="358" height="82" rx="18" fill="#fff9ee" stroke="#dcac52" stroke-width="2"/>',
       whale(41, 42, 29),
       text('BLACK WHALE', 82, { y: 23, size: 13, max: 155, bold: true }),
-      text('Ch. ' + chapter, 342, {
+      text((card.chapterLabel ?? 'Ch.') + ' ' + chapter, 342, {
         y: 23,
         size: 12,
         max: 70,
@@ -157,7 +157,13 @@ export function cardSvg(card: Card, chapter: number, art: string) {
       whale(231, 180, 28),
       text('BLACK WHALE', 274, { y: 190, size: 28, max: 260, bold: true }),
       text(card.label, 560, { y: 188, size: 21, max: 276, color: '#87550d', bold: true }),
-      text('Ch. ' + chapter, 988, { y: 188, size: 22, max: 140, anchor: 'end', bold: true }),
+      text((card.chapterLabel ?? 'Ch.') + ' ' + chapter, 988, {
+        y: 188,
+        size: 22,
+        max: 140,
+        anchor: 'end',
+        bold: true,
+      }),
       ...rows.map((row, i) =>
         text(row, 600, {
           y: start + i * size * 1.12,

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale } from '$lib/i18n'
+  import { chapterAbbreviation, locale, spanishTheory } from '$lib/i18n'
   import { scoreHistory, evidenceCounts, type Point } from './scoreHistory'
   let {
     history,
@@ -24,12 +24,13 @@
     points
       .map(
         (p) =>
-          'Ch. ' +
+          $chapterAbbreviation +
+          ' ' +
           p.chapter +
           ' · V' +
           p.version +
           ' · ' +
-          (p.score ?? (fr ? 'non évaluée' : 'unrated')),
+          (p.score ?? ($spanishTheory ? 'sin evaluar' : fr ? 'non évaluée' : 'unrated')),
       )
       .join(', '),
   )
@@ -39,7 +40,11 @@
   <div class="counts">
     <span
       >{assessment.covered}/{assessment.total}
-      {fr ? 'hypothèses évaluées' : 'claims assessed'}</span
+      {$spanishTheory && assessment.total === 1
+        ? 'hipótesis evaluada'
+        : fr
+          ? 'hypothèses évaluées'
+          : 'claims assessed'}</span
     >
     <span class="for">+ {counts.support} {fr ? 'pour' : 'for'}</span>
     <span class="against">− {counts.objection} {fr ? 'contre' : 'against'}</span>
@@ -50,7 +55,11 @@
       <figcaption>
         {fr ? 'Évolution du score' : 'Score history'}{#if latest?.delta}
           · {latest.delta > 0 ? '+' : ''}{latest.delta}
-          {fr ? 'points au ch.' : 'points at ch.'}
+          {$spanishTheory && Math.abs(latest.delta) === 1
+            ? 'punto en el cap.'
+            : fr
+              ? 'points au ch.'
+              : 'points at ch.'}
           {latest.chapter}{/if}
       </figcaption>
       {#if points[0].chapter !== chapter}
@@ -70,14 +79,14 @@
                 stroke-width="2.5"
               />
               <circle cx={p.x} cy={p.y} r="4" fill="currentColor"
-                ><title>Ch. {p.chapter} · {p.score}/100</title></circle
+                ><title>{$chapterAbbreviation} {p.chapter} · {p.score}/100</title></circle
               >
             {/if}
           {/each}
         </svg>
         <div class="axis">
-          <span>Ch. {points[0].chapter} · {points[0].score ?? '—'}</span><span
-            >Ch. {chapter} · {latest?.score ?? '—'}</span
+          <span>{$chapterAbbreviation} {points[0].chapter} · {points[0].score ?? '—'}</span><span
+            >{$chapterAbbreviation} {chapter} · {latest?.score ?? '—'}</span
           >
         </div>
       {:else}

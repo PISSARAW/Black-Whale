@@ -1,3 +1,4 @@
+import { spanish } from './spanish'
 import { error, type Cookies } from '@sveltejs/kit'
 import { absoluteUrl, DEFAULT_IMAGE, SITE_NAME } from '../../seo/config'
 import { escapeXml as esc } from '../../seo/xml'
@@ -34,7 +35,7 @@ function work(row: Row, { link, tag }: Context) {
   }
 }
 
-function article(row: Row, { link, copy }: Context, profile: boolean) {
+function article(row: Row, { link, copy, tag }: Context, profile: boolean) {
   const source = row.sources[0]
   const references = row.sources
     .map(
@@ -42,12 +43,12 @@ function article(row: Row, { link, copy }: Context, profile: boolean) {
         s,
       ) => `<li><bdi>${esc(s.author)}</bdi> · ${esc(s.platform)} · <time>${esc(s.published)}</time>
  <br><a href="${esc(s.url)}"><bdi>${esc(s.originalTitle || copy.original)}</bdi> ↗</a>
- ${s.credit ? `<p lang="en" dir="ltr">${esc(s.credit.en)}</p>` : ''}</li>`,
+ ${s.credit ? `<p lang="${tag === 'es' ? 'es' : 'en'}" dir="ltr">${esc(tag === 'es' ? spanish(s.credit.en) : s.credit.en)}</p>` : ''}</li>`,
     )
     .join('')
   return `<article><h2><a href="${esc(link(profile ? row.detail : row.profile))}"><bdi>${esc(profile ? row.title : source.author)}</bdi></a></h2>
  <small>${copy.chapter} ${row.chapter}</small>
- ${profile ? '' : `<p lang="en" dir="ltr">${esc(row.summary)}</p>`}
+ ${profile ? '' : `<p lang="${tag === 'es' ? 'es' : 'en'}" dir="ltr">${esc(tag === 'es' ? spanish(row.summary) : row.summary)}</p>`}
  <h3>${copy.original}</h3><ul>${references}</ul></article>`
 }
 

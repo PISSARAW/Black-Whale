@@ -15,50 +15,64 @@ function quote(title: string, locale: Locale) {
   return locale === 'fr' ? '« ' + title + ' »' : '“' + title + '”'
 }
 
-export function theoryAnswers(row: Revision, locale: Locale, page: string): CitableAnswer[] {
+function theoryQuestion(title: string, language: Locale | 'es') {
+  if (title.endsWith('?')) return title
+  if (language === 'es') return '¿Qué propone la teoría «' + title + '»?'
+  return language === 'fr'
+    ? 'Que dit la théorie ' + quote(title, language) + ' ?'
+    : 'What does the theory ' + quote(title, language) + ' suggest?'
+}
+
+export function theoryAnswers(
+  row: Revision,
+  language: Locale | 'es',
+  page: string,
+): CitableAnswer[] {
+  const spanish = language === 'es'
+  const locale = spanish ? 'en' : language
   const fr = locale === 'fr'
   const source = row.sources[0]
   const title = row.title[locale]
   const { author, platform, published } = source
   const credit = source.credit?.[locale]
   const publication = source.originalTitle ? ' ' + quote(source.originalTitle, locale) : ''
-  const attribution = fr
-    ? 'La publication' +
-      publication +
-      ' de ' +
-      author +
-      ' sur ' +
-      platform +
-      ' date du ' +
-      published +
-      '.'
-    : 'The post' +
-      publication +
-      ' by ' +
-      author +
-      ' on ' +
-      platform +
-      ' is dated ' +
-      published +
-      '.'
+  const attribution = spanish
+    ? 'Publicación de ' + author + ' en ' + platform + ' del ' + published + publication + '.'
+    : fr
+      ? 'La publication' +
+        publication +
+        ' de ' +
+        author +
+        ' sur ' +
+        platform +
+        ' date du ' +
+        published +
+        '.'
+      : 'The post' +
+        publication +
+        ' by ' +
+        author +
+        ' on ' +
+        platform +
+        ' is dated ' +
+        published +
+        '.'
   return [
     {
       id: 'qa-theory',
       url: page + '#qa-theory',
-      question: title.endsWith('?')
-        ? title
-        : fr
-          ? 'Que dit la théorie ' + quote(title, locale) + ' ?'
-          : 'What does the theory ' + quote(title, locale) + ' suggest?',
+      question: theoryQuestion(title, language),
       answer: [row.summary[locale], credit].filter(Boolean).join(' '),
       citations: row.sources.map((s) => s.url),
     },
     {
       id: 'qa-source',
       url: page + '#qa-source',
-      question: fr
-        ? 'Quelle publication de ' + author + ' est citée ?'
-        : 'Which post by ' + author + ' is cited?',
+      question: spanish
+        ? '¿Qué publicación de ' + author + ' se cita?'
+        : fr
+          ? 'Quelle publication de ' + author + ' est citée ?'
+          : 'Which post by ' + author + ' is cited?',
       answer: attribution,
       citations: [source.url],
     },

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { chapterAbbreviation, spanishTheory } from '$lib/i18n'
   import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
   import type { Rating } from '$lib/server/theories/credibility'
   let {
@@ -85,8 +86,10 @@
             >
             <p>
               {#if rating.decision}
-                <a href={chapterHref(rating.decision.href)}>Ch. {rating.decision.chapter}</a> · {rating
-                  .decision.reason[lang]}
+                <a href={chapterHref(rating.decision.href)}
+                  >{$chapterAbbreviation} {rating.decision.chapter}</a
+                >
+                · {rating.decision.reason[lang]}
               {:else}
                 {fr ? 'Base manga' : 'Manga baseline'}
                 {rating.base}
@@ -105,7 +108,8 @@
                   · {fr ? 'Renfort' : 'Support'} +3{/if}
                 {#if rating.encounter}
                   · <a href={chapterHref('/events/' + encodeURIComponent(rating.encounter.eventId))}
-                    >{fr ? 'Même pièce' : 'Same room'} · Ch. {rating.encounter.chapter}</a
+                    >{fr ? 'Même pièce' : 'Same room'} · {$chapterAbbreviation}
+                    {rating.encounter.chapter}</a
                   >
                 {/if}
               {/if}
@@ -135,7 +139,9 @@
                   ? 'Réfutée'
                   : 'Refuted'}</strong
             >
-            <a href={chapterHref(rating.decision.href)}>Ch. {rating.decision.chapter}</a>
+            <a href={chapterHref(rating.decision.href)}
+              >{$chapterAbbreviation} {rating.decision.chapter}</a
+            >
           </div>
           <p>{rating.decision.reason[lang]}</p>
         {:else if point.review}
@@ -143,13 +149,13 @@
             <strong class={point.review.verdict}>{labels[point.review.verdict][lang]}</strong>
             {#each point.review.references as ref (ref.number)}
               {#if ref.path}
-                <a href={chapterHref(ref.path)}>Ch. {ref.number}</a>
+                <a href={chapterHref(ref.path)}>{$chapterAbbreviation} {ref.number}</a>
               {:else if ref.number === 'volume-0'}
                 <span
                   >{fr ? 'Volume 0 · Le passé de Kurapika' : 'Volume 0 · Kurapika’s Memories'}</span
                 >
               {:else}
-                <span>Ch. {ref.number}</span>
+                <span>{$chapterAbbreviation} {ref.number}</span>
               {/if}
             {/each}
           </div>
@@ -167,19 +173,25 @@
         {/if}
         <p><strong>{fr ? 'Critère de vérification' : 'Test'}</strong> · {point.test[lang]}</p>
         <div class="objection">
-          <strong>World Model · {outcomes[result.status][lang]}</strong>
+          <strong
+            >{$spanishTheory ? 'Modelo del mundo' : 'World Model'} · {outcomes[result.status][
+              lang
+            ]}</strong
+          >
           <p>{result.label[lang]}</p>
           {#each result.anchors as ref, index (index)}
             {#if ref.eventId}
               <small
                 ><a href={chapterHref('/events/' + encodeURIComponent(ref.eventId))}
-                  >Ch. {ref.chapter}</a
+                  >{$chapterAbbreviation} {ref.chapter}</a
                 ></small
               >
             {:else if result.measurement}<small
-                ><a href={chapterHref('/chapters/' + ref.chapter)}>Ch. {ref.chapter}</a></small
+                ><a href={chapterHref('/chapters/' + ref.chapter)}
+                  >{$chapterAbbreviation} {ref.chapter}</a
+                ></small
               >
-            {:else}<small>Ch. {ref.chapter} {ref.clock}</small>{/if}
+            {:else}<small>{$chapterAbbreviation} {ref.chapter} {ref.clock}</small>{/if}
           {/each}
           {#if result.measurement && result.status === 'unknown'}
             {#if !result.measurement.applicable && !result.measurement.missing.length && !result.measurement.conflicts.length}
@@ -229,7 +241,7 @@
                   {#if link.common.length}
                     <small
                       >{fr ? 'Références communes' : 'Shared references'} · {link.common
-                        .map((n) => (n === 'volume-0' ? 'Vol. 0' : 'Ch. ' + n))
+                        .map((n) => (n === 'volume-0' ? 'Vol. 0' : $chapterAbbreviation + ' ' + n))
                         .join(', ')}</small
                     >
                   {/if}

@@ -1,3 +1,5 @@
+import { theoryPresentation, matchesSpanish } from '$lib/server/theories/spanish'
+import { spanishTheoryPath } from '$lib/i18n/theoryPath'
 import { visibleComparisons } from '$lib/server/theories/comparisons'
 import { discover } from '$lib/server/theories/discovery'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
@@ -22,7 +24,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
     discussionCount: discussionFor(entry.id, chapter, entry.current.sources[0].url).length,
     creator: creatorSlug(entry.current.sources[0]),
   }))
-  const matches = new Set((query ? registryAt(theories, chapter, query) : visible).map((r) => r.id))
+  const matches = searchMatches(query, { visible, chapter }, url)
   const { filtered, ...controls } = await discover(rows, url, { chapter, latest, matches })
   const total = filtered.length
   const pages = Math.max(1, Math.ceil(total / 24))
@@ -31,7 +33,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const view = mode === 'detail' || mode === 'list' ? mode : 'grid'
   const params = { ...controls.filters, sort: controls.sort, q: query, chapter: String(chapter) }
   const entries = filtered.slice((page - 1) * 24, page * 24)
-  return {
+  return theoryPresentation(url, {
     ...controls,
     comparisons: visibleComparisons(visible),
     surprise: filtered[Math.floor(Math.random() * total)]?.path,
@@ -47,7 +49,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
     query,
     entries: view === 'grid' ? entries.map(summary) : entries,
     historical: chapter < latest,
-  }
+  })
 }) satisfies ServerLoad
 
 type Entry = ReturnType<typeof historyAt> & { discussionCount: number; path: string }
@@ -97,4 +99,15 @@ function summary(row: Entry & { creator: string }) {
     assessment: { score: assessment.score, verdict: assessment.verdict },
     history: [{ delta: history[0].delta }],
   }
+}
+
+function searchMatches(
+  query: string,
+  { visible, chapter }: { visible: ReturnType<typeof registryAt>; chapter: number },
+  url: URL,
+) {
+  const matches = new Set((query ? registryAt(theories, chapter, query) : visible).map((r) => r.id))
+  if (query && spanishTheoryPath(url.pathname))
+    for (const row of visible) if (matchesSpanish(row.current, query)) matches.add(row.id)
+  return matches
 }

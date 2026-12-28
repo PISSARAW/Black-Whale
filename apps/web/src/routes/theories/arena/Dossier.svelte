@@ -1,6 +1,6 @@
 <script lang="ts">
   import { commentLink } from '$lib/redditComment'
-  import { link, locale } from '$lib/i18n'
+  import { chapterAbbreviation, link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   type Side = NonNullable<PageData['match']>['sides'][number]
   let { side, chapter }: { side: Side; chapter: number } = $props()
@@ -37,12 +37,14 @@
         <p><strong>Objection</strong> · {point.review.objection[$locale]}</p>
         <div class="refs">
           {#each point.review.references as ref (ref.number)}
-            {#if ref.path}<a href={$link(ref.path + '?chapter=' + chapter)}>Ch. {ref.number}</a>
+            {#if ref.path}<a href={$link(ref.path + '?chapter=' + chapter)}
+                >{$chapterAbbreviation} {ref.number}</a
+              >
             {:else}{ref.number === 'volume-0'
                 ? fr
                   ? 'Tome 0'
                   : 'Volume 0'
-                : 'Ch. ' + ref.number}{/if}
+                : $chapterAbbreviation + ' ' + ref.number}{/if}
           {/each}
         </div>
       {:else}<p>

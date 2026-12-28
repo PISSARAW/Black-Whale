@@ -6,6 +6,15 @@
   import { reading, labels } from './evidence'
   import { plates } from './sources'
   import { glyphWidth, type Mode } from './scale'
+  import { phenomena } from './phenomena'
+  import { glyphs } from './glyphs'
+  let submerged = false
+  function locationOf(m: Motif) {
+    return 'at' in m ? (m.at as XY) : anchor(m.id)
+  }
+  function symbol(m: Motif) {
+    return 'path' in m ? (m.path as string) : glyphs[m.id]
+  }
   export let pose: Pose
   export let width: number
   export let height: number
@@ -21,21 +30,23 @@
   const tr = (en: string, french: string) => (fr ? french : en)
   let lang: 'fr' | 'en'
   $: lang = fr ? 'fr' : 'en'
-  $: all = catalogue(cap)
-  $: list = all.filter((m) => uncertain || reading(m) === 'clear')
+  $: all = [...catalogue(cap), ...phenomena(cap)]
+  $: list = all.filter(
+    (m) => (!submerged || m.group === 'sea') && (uncertain || reading(m) === 'clear'),
+  )
   $: current = list.find((m) => m.id === id) ?? list[0]
   $: project = camera({ width, height }, pose)
   $: world = (radius({ width, height }, pose) * span) / (pose.flat ? 1.3 : 1)
   function focus(m: Motif) {
     id = m.id
     expanded = true
-    fly(anchor(m.id), m.plate === 'route' ? 4 : 2.6)
+    fly(locationOf(m), m.plate === 'route' ? 4 : 2.6)
   }
 </script>
 
-<div class="field">
+<div class="field" class:submerged>
   {#each list as m (m.id)}
-    {@const p = project(anchor(m.id))}
+    {@const p = project(locationOf(m))}
     {@const w = glyphWidth(m.id, mode, world, factor)}
     {#if p.z > 0 && p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height}
       <button
@@ -48,7 +59,9 @@
         aria-label={m[lang]}
         on:click={() => focus(m)}
       >
-        {m.id}
+        <svg viewBox="0 0 64 40" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d={symbol(m)} />
+        </svg>
       </button>
     {/if}
   {/each}
@@ -62,6 +75,33 @@
     <button aria-label={tr('Close', 'Fermer')} on:click={close}>×</button>
   </header>
   {#if expanded}
+    <label>
+      <input type="checkbox" bind:checked={submerged} />
+      {tr('Underwater study', 'Vue sous-marine')}
+    </label>
+    {#if submerged && current}
+      <svg viewBox="0 0 240 86" role="img" aria-label={current[lang]}>
+        <rect width="240" height="86" fill="#051c30" />
+        <path d="M0 10Q30 18 60 10T120 10T180 10T240 10V0H0Z" fill="#489ead" />
+        <path
+          d="M10 10L45 12L4 86H0ZM75 10L88 10L46 86H30ZM200 12L218 11L173 86H131Z"
+          fill="#7ad8df"
+          opacity=".14"
+        />
+        <path
+          transform="translate(68 18) scale(1.6)"
+          d={symbol(current)}
+          fill="#76d5ce"
+          fill-rule="evenodd"
+        />
+      </svg>
+      <small>
+        {tr(
+          'Illustrative silhouette · depth unknown',
+          'Silhouette illustrative · profondeur inconnue',
+        )}
+      </small>
+    {/if}
     <small>
       {tr(
         'Interpretive positions · actual sizes unknown',
@@ -98,6 +138,20 @@
 </aside>
 
 <style>
+  .submerged {
+    background: linear-gradient(#0086a333, #001629b0);
+  }
+  .mark svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+  .submerged .mark {
+    background: #003e52;
+    color: #8ef0ec;
+  }
+
   .field {
     position: absolute;
     inset: 0;

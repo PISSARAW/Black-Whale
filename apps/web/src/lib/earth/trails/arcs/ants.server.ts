@@ -24,7 +24,7 @@ export const arc225 = arc(
       'Le café Aguilor sert de repère à Doli. Le combat contre Knuckle n’est pas localisé dans le café.',
     ),
     guide(
-      point(91, 318, 'stop'),
+      { ...point(91, 318), sourceChapter: 213 },
       'Visit the royal nest and switch to Meruem’s route.',
       'Explore la fourmilière royale et retrouve le parcours de Meruem.',
     ),

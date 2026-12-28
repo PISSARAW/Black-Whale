@@ -29,3 +29,14 @@ export const labels = {
   },
   en: { fragment: 'Cropped fragment', clear: 'Distinct outline', ambiguous: 'Uncertain reading' },
 }
+// Similar shapes never establish that two sightings are the same animal.
+const pairs = [
+  ['B01', 'B08'],
+  ['B03', 'B09'],
+  ['B04', 'B11'],
+  ['B05', 'B07'],
+]
+export function resemblance(id: string, allowed: Motif[]) {
+  const pair = pairs.find((ids) => ids.includes(id))
+  return allowed.find((m) => m.id !== id && pair?.includes(m.id))
+}

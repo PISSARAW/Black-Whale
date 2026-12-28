@@ -1,3 +1,4 @@
+import { diagram, type Diagram } from './geo/draw'
 import type { Frame } from './sync/frame'
 import { live } from './life/live'
 import { tint } from './styles/surface'
@@ -109,6 +110,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   const approachCity = approach(atlas)
   let local = false
   let measuring = false
+  let sketch: Diagram | undefined
   let points: XY[] = []
   let raf = 0
   let layer: Overlay | undefined
@@ -160,7 +162,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   function paint() {
     const r = radius(size, pose),
       project = camera(size, pose)
-    const city = measuring ? undefined : approachCity(project, { pose, size })
+    const city = measuring || sketch?.pick ? undefined : approachCity(project, { pose, size })
     if (insideCity(city)) return
     ctx.clearRect(0, 0, size.width, size.height)
     ctx.save()
@@ -190,6 +192,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     drawLabels(ctx, labels, chosen?.id)
     ctx.globalAlpha = 1
     ruler(ctx, points, project)
+    if (sketch) diagram(ctx, project, sketch)
     const active = synced ? synced.overlay : layer
     if (active) overlay(ctx, active, { project, pose, atlas })
   }
@@ -224,6 +227,11 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     else update(pose)
   }
   function pick(p: XY) {
+    if (sketch?.pick && !measuring) {
+      const at = inverse(size, pose)(p[0], p[1])
+      if (at && at.every((n) => n >= 0 && n <= 1)) sketch.pick(at)
+      return
+    }
     if (local) return events.target?.(p, true)
     if (measuring) {
       const at = inverse(size, pose)(p[0], p[1])
@@ -268,6 +276,11 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
         update(opening)
         motion.start(opening, globe)
       }
+    },
+    sketch(value?: Diagram) {
+      sketch = value
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(paint)
     },
     measure(enabled: boolean) {
       motion.stop()

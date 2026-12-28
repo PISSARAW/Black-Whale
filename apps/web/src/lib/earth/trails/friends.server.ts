@@ -1,3 +1,4 @@
+import { archive } from './audit/archive.server'
 import { scene } from './audit/scene.server'
 import { fieldwork, withdrawal, infiltration, assault } from './audit/ants.server'
 import { account } from './clues/reviewed.server'
@@ -48,7 +49,13 @@ const extra: Record<string, Entry[]> = {
     },
   ],
   Kurapika: [
-    p(104, 343, 'context'),
+    archive(
+      104,
+      'ch-343-leorio-and-kurapika-are-recruited-as-zodiacs',
+      'Recruitment establishes membership, not physical attendance.',
+      'Le recrutement établit une affiliation. La présence au siège reste incertaine.',
+      'context',
+    ),
     boarding,
     event(p(116, 366), 'ch-366-the-fourteen-suites-one-by-one'),
   ],

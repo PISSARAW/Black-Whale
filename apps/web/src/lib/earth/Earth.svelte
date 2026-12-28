@@ -491,6 +491,7 @@
       </p>{:then mod}<svelte:component
         this={mod.default}
         entry={opened}
+        {atlas}
         {fr}
         close={leave}
       />{:catch}<button on:click={() => (opened = undefined)}

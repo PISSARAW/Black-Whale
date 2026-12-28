@@ -12,13 +12,18 @@
     Walk = (await import('../ground/Walk.svelte')).default
     walking = true
   }
-  import { plan } from './cache'
+  import { located, plan } from './cache'
+  import { activity } from '../life/plan'
+  import type { Atlas } from '../types'
+  export let atlas: Atlas | undefined = undefined
   import { draw, marker, flags } from './draw'
   import type { Entry } from './powers.server'
   export let entry: Entry
   export let fr: boolean
   export let close: () => void
-  const city = plan(entry.id)
+  const pin = atlas?.pins.find((p) => p.id === entry.id)
+  const city = atlas && pin ? located(atlas, pin) : plan(entry.id)
+  const events = activity(city)
   const labels = fr
     ? { station: 'Gare', airport: 'Aéroport', industry: 'Industrie', port: 'Port' }
     : { station: 'Station', airport: 'Airport', industry: 'Industry', port: 'Port' }
@@ -40,6 +45,7 @@
     k = Math.min(w / 900, h / 530) * zoom
     c.setTransform(k * d, 0, 0, k * d, (w / 2 - dx * k) * d, (h / 2 - dy * k) * d)
     draw(c, city, zoom)
+    events(c, zoom)
   }
   function focus(i?: number) {
     target = i ?? 60
@@ -105,7 +111,11 @@
     el.addEventListener('wheel', wheel, { passive: false })
     const observer = new ResizeObserver(paint)
     observer.observe(el)
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !walking && pin) paint()
+    }, 180)
     return () => {
+      clearInterval(timer)
       observer.disconnect()
       el.removeEventListener('wheel', wheel)
     }

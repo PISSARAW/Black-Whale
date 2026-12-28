@@ -23,6 +23,7 @@ export function validLine(line: Line) {
     typeof line?.id === 'string' &&
     !!line.id.trim() &&
     typeof line.text === 'string' &&
+    (line.speaker === undefined || typeof line.speaker === 'string') &&
     line.text.length <= 2000 &&
     !!line.text.trim() &&
     Number.isSafeInteger(line.chapter) &&
@@ -106,9 +107,15 @@ export function extract(line: Line): Candidate | undefined {
     )
   )
     return
-  const move = movement(text)
+  const report =
+    /^(.+?) (?:says|said|reports|recalls|confirms|raconte|rapporte|dit|confirme) (?:that |que |qu )?(.+)$/.exec(
+      text,
+    )
+  const witness = report?.[1] ?? line.speaker
+  if (report && line.speaker && normalize(line.speaker) !== report[1]) return
+  const move = movement(report?.[2] ?? text)
   if (!move) return
-  const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (line.speaker ?? '') : move.subject)
+  const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (witness ?? '') : move.subject)
   const sites = placeIds(move.destination)
   if (!actor || sites.length !== 1) return
   return {
@@ -118,8 +125,8 @@ export function extract(line: Line): Candidate | undefined {
     actor,
     site: sites[0]!,
     action: move.action,
-    basis: 'personal',
-    witness: line.speaker,
+    basis: witness && actorKey(witness) === actor ? 'personal' : 'reported',
+    witness,
   }
 }
 

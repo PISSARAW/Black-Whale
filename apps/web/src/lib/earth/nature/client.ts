@@ -1,3 +1,4 @@
+import { quality, renderScale } from './quality'
 import { address, requests, type Mosaic } from './tiles'
 import { region } from './region'
 import { gpu } from './gpu'
@@ -28,6 +29,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let fine = false
   let last: { pose: Pose; size: Size } | undefined
   const buffer = document.createElement('canvas')
+  const budget = quality(matchMedia('(max-width: 640px)').matches, navigator.hardwareConcurrency)
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   function stop() {
     window.clearTimeout(timer)
@@ -47,10 +49,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     if (!calm.matches && mode === 'clouds' && zoom < 31) schedule(450)
   }
   function resolution(size: Size) {
-    return Math.min(
-      fine ? devicePixelRatio : 1,
-      Math.sqrt((fine ? 1800000 : 210000) / (size.width * size.height)),
-    )
+    return renderScale(size, fine ? budget.pixels : 210000, fine ? devicePixelRatio : 1)
   }
   function send() {
     if (!worker || !ready || busy || !last || document.hidden || mode === 'political') return
@@ -131,7 +130,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       worker.onmessageerror = fallback
       worker.postMessage({
         atlas: { ...atlas, directory: undefined, pins: [] },
-        resolution: matchMedia('(max-width: 640px)').matches ? 384 : 768,
+        resolution: budget.width,
       })
     } catch {
       queueMicrotask(fallback)

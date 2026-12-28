@@ -23,3 +23,37 @@ const features = [
 export function phenomena(cap: number | null) {
   return visible('panorama', cap) ? [...features].sort((a, b) => a.id.localeCompare(b.id)) : []
 }
+features.push(
+  feature(
+    3,
+    'Forêt de pointes',
+    'Needle field',
+    [0.8, 0.24],
+    'M2 34L14 3L15 34L32 6L34 34L52 2L50 34Z',
+  ),
+  feature(4, 'Gouffre', 'Chasm', [0.46, 0.11], 'M3 9L61 8L44 24L21 36Z'),
+  feature(
+    6,
+    'Quatre colonnes',
+    'Four columns',
+    [0.25, 0.126],
+    'M6 37V7H16V37ZM20 37V3H30V37ZM34 37V4H44V37ZM48 37V9H58V37Z',
+  ),
+  feature(7, 'Volcan', 'Volcano', [0.14, 0.185], 'M6 34L25 14H40L59 34ZM32 12Q8 1 36 2L51 7Z'),
+  feature(
+    8,
+    'Cratère',
+    'Crater',
+    [0.704, 0.148],
+    'M3 19Q30 -1 61 19Q34 43 3 19ZM16 19Q30 11 48 19Q31 28 16 19Z',
+  ),
+  feature(11, 'Faille', 'Fault', [0.91, 0.37], 'M4 13L31 8L27 19L62 13L23 33L17 23Z'),
+  feature(12, 'Orage', 'Storm', [0.703, 0.067], 'M29 2H50L33 17H47L15 39L25 22H13Z'),
+  feature(
+    14,
+    'Constructions possibles',
+    'Possible structures',
+    [0.212, 0.19],
+    'M5 34V15H20V6H38V20H56V34Z',
+  ),
+)

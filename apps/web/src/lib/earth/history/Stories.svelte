@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { labels as workLabels, reference } from '../trails/works/labels'
   import { onMount } from 'svelte'
   import type { Viewer } from '../viewer'
   import type { Atlas } from '../types'
   import type { Trail } from '../trails/types'
-  import { shared, permalink, token } from '../trails/navigation'
+  import { counterparts, shared, permalink, token } from '../trails/navigation'
   import { visits, periodLabel } from '../trails/visits'
   import { project, lastObserved, type Mode } from '../trails/chronology'
   import { focus, ticker } from '../trails/map'
@@ -56,6 +57,16 @@
   }
   let mode: Mode = start ? 'reading' : 'story'
   $: source = paths[actor]!
+  const titles = workLabels(fr)
+  $: shelves = [...new Set(paths.map((p) => p.work ?? ('manga' as const)))]
+  $: shelf = source.work ?? 'manga'
+  function changeWork(key: string) {
+    const i = paths.findIndex((p) => (p.work ?? 'manga') === key && p.category === 'arc')
+    if (i >= 0) {
+      mode = 'story'
+      jump(i)
+    }
+  }
   $: route = project(source, mode)
   $: observed = lastObserved(route, step)
   function changeMode(next: Mode) {
@@ -87,6 +98,11 @@
   $: stays = visits(source, stop)
   $: stayIndex = stays.findIndex((group) => group.includes(stop))
   $: scene = stop.event ? journey.history?.find((r) => r.id === stop.event) : undefined
+  $: alternatives = counterparts(paths, source)
+  function openJourney(i: number) {
+    mode = 'story'
+    jump(i)
+  }
   $: related = shared(paths, source, stop)
   $: last = step === route.stops.length - 1
   $: if (viewer && active) focus(viewer, atlas, { route, step, scene })
@@ -122,13 +138,23 @@
 </script>
 
 <div use:ticker={{ running: playing && active, step, next: advance }}>
+  {#if shelves.length > 1}
+    <label>
+      {tr('Work', 'Œuvre')}
+      <select value={shelf} on:change={(e) => changeWork(e.currentTarget.value)}>
+        {#each shelves as key}<option value={key}>{titles[key]}</option>{/each}
+      </select>
+    </label>
+  {/if}
   <label>
     {tr('Choose a journey', 'Choisir un parcours')}
     <select value={actor} on:change={(e) => changeActor(+e.currentTarget.value)}>
       {#each Object.entries(labels) as [kind, title] (kind)}
-        {#if paths.some((path) => path.category === kind)}
+        {#if paths.some((path) => (path.work ?? 'manga') === shelf && path.category === kind)}
           <optgroup label={title}>
-            {#each paths as path, i (path.key)}{#if path.category === kind}<option value={i}>
+            {#each paths as path, i (path.key)}{#if (path.work ?? 'manga') === shelf && path.category === kind}<option
+                  value={i}
+                >
                   {path.name}
                 </option>{/if}{/each}
           </optgroup>
@@ -149,7 +175,7 @@
   <progress aria-label={tr('Progress', 'Progression')} value={step + 1} max={route.stops.length}
   ></progress>
   <h2 aria-live="polite">{step + 1} / {route.stops.length} · {stop.label}</h2>
-  <p>{kinds[stop.kind]} · {tr('Reading checkpoint', 'Repère de lecture')} · Ch. {stop.ch}</p>
+  <p>{kinds[stop.kind]} · {tr('Reading checkpoint', 'Repère de lecture')} · {reference(stop)}</p>
   {#if periodLabel(stop, fr)}<p>{periodLabel(stop, fr)}</p>{/if}
   {#if stayIndex >= 0}
     <p>
@@ -179,7 +205,7 @@
       </summary>
       {#each stays as group, i}
         <button aria-current={i === stayIndex ? 'step' : undefined} on:click={() => openStay(i)}>
-          {i + 1} · {periodLabel(group[0]!, fr) || group[0]!.label} · Ch. {group[0]!.ch}
+          {i + 1} · {periodLabel(group[0]!, fr) || group[0]!.label} · {reference(group[0]!)}
         </button>
       {/each}
     </details>
@@ -200,7 +226,9 @@
     on:change={(e) => jump(actor, +e.currentTarget.value)}
   >
     {#each route.stops as node, i (token(source, source.stops.indexOf(node)))}<option value={i}>
-        {i + 1} · {node.label} · {node.clue ? actions[node.clue.action] : kinds[node.kind]} · Ch. {node.ch}
+        {i + 1} · {node.label} · {node.clue ? actions[node.clue.action] : kinds[node.kind]} · {reference(
+          node,
+        )}
       </option>{/each}
   </select>
   <div class="modes">
@@ -228,13 +256,32 @@
     >
       {tr('Open scene', 'Ouvrir la scène')} ↗
     </a>{/if}
-  <p>
-    {tr(
-      'Chapters are reading checkpoints. Camera flights are illustrative.',
-      'Les chapitres sont des repères de lecture. Les vols de la caméra sont simulés.',
-    )}
-  </p>
-  <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {#if source.work}
+    <p>
+      {titles[source.work]} · {tr(
+        'Camera flights are illustrative.',
+        'Les vols de la caméra sont simulés.',
+      )}
+    </p>
+  {:else}
+    <p>
+      {tr(
+        'Chapters are reading checkpoints. Camera flights are illustrative.',
+        'Les chapitres sont des repères de lecture. Les vols de la caméra sont simulés.',
+      )}
+    </p>
+    <Evidence id={stop.id} label={stop.label} chapter={stop.ch} />
+  {/if}
+  {#if alternatives.length}
+    <details>
+      <summary>
+        {tr('This character in other works', 'Ce personnage dans les autres œuvres')}
+      </summary>
+      {#each alternatives as other}
+        <button on:click={() => openJourney(other.actor)}>{titles[other.work]}</button>
+      {/each}
+    </details>
+  {/if}
   {#if related.length}
     <details>
       <summary>

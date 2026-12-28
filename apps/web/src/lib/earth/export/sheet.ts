@@ -18,6 +18,7 @@ export function sheet(a: Atlas, s: Selection) {
     case 'favorites':
       return lookup(s.favorites ?? [])
     case 'trail':
+      if (s.trail?.work && a.limit != null) return []
       return lookup(
         s.trail?.stops.filter((t) => t.ch <= (a.limit ?? Infinity)).map((t) => t.id) ?? [],
       )

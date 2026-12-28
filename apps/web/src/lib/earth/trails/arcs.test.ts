@@ -22,11 +22,11 @@ function edition(cap: number | null, fr = true) {
   const atlas = explorable(base, journey)
   return { atlas, journey, paths: trails({ atlas, journey, cap }) }
 }
-it.each([true, false])('renders all nine guided arcs with localized instructions fr=%s', (fr) => {
+it.each([true, false])('renders guided arcs with localized instructions fr=%s', (fr) => {
   const { atlas, journey, paths } = edition(null, fr)
-  expect(paths).toHaveLength(30)
+  expect(paths.filter((p) => !p.work)).toHaveLength(30)
   const arcs = paths.filter((t) => t.category === 'arc')
-  expect(arcs).toHaveLength(9)
+  expect(arcs.filter((p) => !p.work)).toHaveLength(9)
   for (const route of arcs) {
     const actor = paths.indexOf(route)
     expect(route.stops.every((s) => s.note)).toBe(true)
@@ -43,6 +43,11 @@ it.each([true, false])('renders all nine guided arcs with localized instructions
     }).body
     expect(page).toContain(fr ? 'Arcs guidés' : 'Guided arcs')
     expect(page).toContain('trail=' + route.key)
+    if (route.work) {
+      expect(page).toContain(route.stops[0]!.reference!)
+      expect(page).not.toContain('Ch. 0')
+      expect(page).toContain(fr ? 'Œuvre' : 'Work')
+    }
     for (const [step] of route.stops.entries())
       expect(selection(paths, new URLSearchParams(permalink(route, step, null)))).toEqual({
         actor,

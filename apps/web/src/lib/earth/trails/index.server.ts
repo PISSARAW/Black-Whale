@@ -1,3 +1,4 @@
+import { companion } from './works/index.server'
 import { audited } from './audit/early.server'
 import { arc228 } from './arcs/succession.server'
 import { arc227 } from './arcs/expedition.server'
@@ -33,5 +34,5 @@ export function trails(edition: Edition) {
       arc228,
     ].map(audited),
     edition,
-  )
+  ).concat(companion(edition))
 }

@@ -1,9 +1,9 @@
-import { lakeKm, windowKm } from './planet.js'
+import { lakeKm, windowKm, humanKm } from './planet.js'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { compileDirectory } from '../compile.js'
 import { checkPoint, type Point } from '../coordinates.js'
-import { plot, frame, sizes, polygon, vertices, type Area } from './projection.js'
+import { frame, sizes, polygon, vertices, type Area } from './projection.js'
 import { mainlands } from './mainlands.js'
 import { islands } from './islands.js'
 import { powers } from './powers.js'
@@ -33,7 +33,12 @@ const exterior = polygon(
   { id: 'dark-window', place: 'he-110', source: 'layout', view: 'lake' },
   vertices('0,0 1000,0 1000,600 0,600', 'lake'),
 )
-const inset = { start: plot([420, 244], 'lake'), end: plot([580, 355.875], 'lake') }
+const width = humanKm.width / windowKm.width
+const height = (((width * 179) / 256) * 1000) / 600
+const inset = {
+  start: [0.5 - width / 2, 0.5 - height / 2] as Point,
+  end: [0.5 + width / 2, 0.5 + height / 2] as Point,
+}
 export const outerAtlas = { lake, destination, inset }
 export function toLake(p: Point): Point {
   checkPoint(frame('human'), p)

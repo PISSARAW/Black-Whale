@@ -1,3 +1,4 @@
+import { lookout } from './passengers/spiders.server'
 import { archive } from './audit/archive.server'
 import { account } from './clues/reviewed.server'
 import { guide, tower, earlier, point as p, trip, event } from './define.server'
@@ -116,6 +117,7 @@ export const rivals = [
       p(31, 39),
       p(41, 339, 'context'),
       event(p(115, 377), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
+      lookout,
     ],
   ),
 ]

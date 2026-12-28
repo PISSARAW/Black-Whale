@@ -1,3 +1,4 @@
+import { feather } from './transition'
 import type { Pose, Size, XY } from '../types'
 import type { Layers, Tile } from './landscape'
 import { relief } from './detail'
@@ -75,13 +76,13 @@ function shade(
   const { u, v, out } = pixel
   const s = lookup(l, u, v)
   color(s, f, out)
-  const edge = unit(Math.min(s.u, 1 - s.u, s.v, 1 - s.v) * 28)
+  const edge = feather(s.u, s.v)
   if (l.outer && s.tile === l.local && edge < 1) {
     const background = new Uint8ClampedArray(4)
     color({ tile: l.outer, u, v }, f, background)
     for (let k = 0; k < 3; k++) out[k] = mix(background[k]!, out[k]!, edge)
   }
-  out[3] = 255 * unit(Math.min(u, 1 - u, v, 1 - v) * (l.outer ? 12 : 28))
+  out[3] = 255 * feather(u, v, l.outer ? 0.084 : 0.036)
 }
 export function render(l: Layers, f: RequestFrame) {
   const project = inverse(f, f.pose)

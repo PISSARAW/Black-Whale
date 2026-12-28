@@ -1,5 +1,21 @@
 <script lang="ts">
   import { trades, type Shop } from './plan'
+  import { visits, record } from './journal'
+  import { nextDoor } from './tour'
+  import { onMount } from 'svelte'
+  export let visitor: { x: number; z: number }
+  let seen: number[] = []
+  let ready = false
+  let saved = true
+  let next: Shop | undefined
+  onMount(() => {
+    seen = visits(city)
+    ready = true
+  })
+  $: if (ready && current && !seen.includes(current.trade)) {
+    seen = [...seen, current.trade]
+    saved = record(city, seen)
+  }
   import { merchant } from './merchants'
   import { specialty } from './specialties'
   import { opposite } from './neighbours'
@@ -15,6 +31,7 @@
   export let clearKeys: () => void
   let panel: HTMLDialogElement
   function open() {
+    next = nextDoor(shops, seen, visitor)
     story = false
     clearKeys()
     panel.showModal()
@@ -40,10 +57,17 @@
       <button on:click={() => neighbour && jump(neighbour.other)}>{neighbour.label} ↗</button>
     {/if}
   {/if}
+  <p>{fr ? 'Boutiques visitées' : 'Shops visited'} · {seen.length}/{shops.length}</p>
+  {#if !saved}<p>{fr ? 'Suivi temporaire uniquement' : 'Temporary progress only'}</p>{/if}
+  {#if next}
+    <button on:click={() => next && jump(next)}>{fr ? 'À découvrir' : 'Try next'} · {trades[next.trade]?.[fr ? 1 : 0]} →</button>
+  {:else}
+    <strong>{fr ? 'Marché entièrement visité' : 'All shops visited'}</strong>
+  {/if}
   <p>{fr ? 'Rejoindre une devanture' : 'Go to a storefront'}</p>
   <div class="grid">
     {#each shops as shop}
-      <button on:click={() => jump(shop)}>{trades[shop.trade]?.[fr ? 1 : 0]}</button>
+      <button on:click={() => jump(shop)}>{seen.includes(shop.trade) ? '✓ ' : ''}{trades[shop.trade]?.[fr ? 1 : 0]}</button>
     {/each}
   </div>
 </dialog>

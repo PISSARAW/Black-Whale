@@ -1,3 +1,4 @@
+import { audited } from './audit/early.server'
 import { arc228 } from './arcs/succession.server'
 import { arc227 } from './arcs/expedition.server'
 import { arc226 } from './arcs/election.server'
@@ -30,7 +31,7 @@ export function trails(edition: Edition) {
       arc226,
       arc227,
       arc228,
-    ],
+    ].map(audited),
     edition,
   )
 }

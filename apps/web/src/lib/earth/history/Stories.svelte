@@ -184,6 +184,7 @@
       {/each}
     </details>
   {/if}
+  {#if stop.sourceChapter}<p>{tr('Scene', 'Scène')} · Ch. {stop.sourceChapter}</p>{/if}
   {#if stop.clue}
     <p>
       <strong>{sources[stop.clue.basis]}</strong>

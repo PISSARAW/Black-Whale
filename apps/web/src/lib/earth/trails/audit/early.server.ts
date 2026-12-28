@@ -180,6 +180,22 @@ function expand(key: string, e: Entry): Entry[] {
         'Suis les voleurs dans le désert. Seule une partie de la Brigade y est montrée.',
       ),
     ]
+  if ((key === 'gon' || key === 'killua') && e.site === 51)
+    return [
+      e,
+      scene(
+        148,
+        87,
+        'The boys meet Zepile at the market.',
+        'Les garçons rencontrent Zepile au marché.',
+      ),
+      scene(
+        59,
+        93,
+        'Nobunaga watches the two captives before their escape.',
+        'Nobunaga surveille les deux captifs avant leur évasion.',
+      ),
+    ]
   return [e]
 }
 export function audited(trip: Trip): Trip {

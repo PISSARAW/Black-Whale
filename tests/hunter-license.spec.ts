@@ -15,6 +15,11 @@ test('Hunter ID prints both faces of each edition and remembers the selection', 
   }
   await page.route('**/hunter/session', (route) => route.fulfill({ json: { profile } }))
   await page.goto('/fr/hunter')
+  const thumbnail = page.getByRole('button', { name: /Ma licence/ })
+  await expect(thumbnail).toBeInViewport()
+  await thumbnail.click()
+  const dialog = page.getByRole('dialog', { name: 'Ma licence' })
+  await expect(dialog).toBeVisible()
   const card = page.getByRole('button', { name: 'Retourner la licence' })
   const images = new Set<string>()
   for (const edition of ['2011', 'Manga', '1999']) {
@@ -32,6 +37,18 @@ test('Hunter ID prints both faces of each edition and remembers the selection', 
   }
   expect(images.size).toBe(6)
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(thumbnail).toBeFocused()
+  await expect(thumbnail).toContainText('1999')
+  await thumbnail.press('Enter')
+  await expect(card).toHaveAttribute('aria-pressed', 'false')
+  await dialog.getByRole('button', { name: 'Fermer' }).click()
+  await expect(dialog).toBeHidden()
   await page.goto('/hunter')
-  await expect(page.getByRole('button', { name: '1999' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: /My license/ }).click()
+  await expect(page.getByRole('button', { name: '1999', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 })

@@ -109,7 +109,7 @@
 
 <style>
   .selection {
-    background: #fff;
+    background: var(--chapter-bg, #fff);
     border-radius: 1.1rem;
     padding: 1rem 0.6rem 0.95rem;
     text-align: center;
@@ -118,7 +118,7 @@
   label {
     display: block;
     font: 550 0.9rem/1.35 system-ui;
-    color: #43516a;
+    color: var(--chapter-muted, #43516a);
   }
   .stepper,
   .scale {
@@ -139,18 +139,18 @@
     border: 0;
     border-radius: 50%;
     cursor: pointer;
-    background: #e8f1ff;
-    color: #1556ad;
+    background: var(--chapter-control, #e8f1ff);
+    color: var(--chapter-blue, #1556ad);
     padding: 0;
     font: 400 1.65rem/1 system-ui;
   }
   button:disabled {
     color: #8d99aa;
-    background: #f1f4f8;
+    background: var(--chapter-control, #f1f4f8);
     cursor: default;
   }
   button:enabled:hover {
-    background: #d7e8ff;
+    background: var(--chapter-control-hover, #d7e8ff);
   }
   input[type='number'] {
     width: 3em;
@@ -160,7 +160,7 @@
     background: transparent;
     border: 1px solid transparent;
     border-radius: 0.65rem;
-    color: #142a48;
+    color: var(--chapter-ink, #142a48);
     font: 650 2.45rem/1.35 system-ui;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.035em;
@@ -181,7 +181,7 @@
   .scale button {
     background: transparent;
     font: 500 0.8rem/1 system-ui;
-    color: #41526b;
+    color: var(--chapter-muted, #41526b);
   }
   input[type='range'] {
     flex: 1;
@@ -190,15 +190,19 @@
     height: 44px;
     cursor: pointer;
     appearance: none;
-    background: linear-gradient(to right, #2565be var(--progress), #d7e2f1 var(--progress)) center /
-      100% 6px no-repeat;
-    accent-color: #195cb8;
+    background: linear-gradient(
+        to right,
+        var(--chapter-blue, #2565be) var(--progress),
+        var(--chapter-control, #d7e2f1) var(--progress)
+      )
+      center / 100% 6px no-repeat;
+    accent-color: var(--chapter-blue, #195cb8);
   }
   input[type='range']::-webkit-slider-thumb {
     appearance: none;
     width: 20px;
     height: 20px;
-    background: #195cb8;
+    background: var(--chapter-blue, #195cb8);
     border-radius: 50%;
     border: 2px solid white;
     box-shadow: 0 1px 5px #0f428b55;
@@ -208,17 +212,17 @@
     height: 16px;
     border: 2px solid white;
     border-radius: 50%;
-    background: #195cb8;
+    background: var(--chapter-blue, #195cb8);
     box-shadow: 0 1px 5px #0f428b55;
   }
   p {
     margin: 0;
     font: 400 0.83rem/1.4 system-ui;
-    color: #475b75;
+    color: var(--chapter-muted, #475b75);
     text-wrap: balance;
   }
   .invalid {
-    color: #ad2f22;
+    color: var(--chapter-warning, #ad2f22);
   }
   .bounds {
     display: none;

@@ -1,10 +1,12 @@
 <script lang="ts">
   import { earthTheoryPath } from '$lib/earthTheory'
   import Favorite from './Favorite.svelte'
+  import Filters from './Filters.svelte'
+  import Icon from './workspace/Icon.svelte'
   import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import type { Snippet } from 'svelte'
-  import { theoryChapter, locale, link } from '$lib/i18n'
+  import { theoryChapter, theoryEdition, locale, link } from '$lib/i18n'
   import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
   import type { PageData } from './$types'
   type Entry = PageData['entries'][number]
@@ -18,6 +20,8 @@
     rating: Snippet<[Entry['assessment']]>
   } = $props()
   const fr = $derived($locale === 'fr')
+  let filtersOpen = $state(false)
+  const filterCount = $derived(Object.keys(data.filters).length)
   const modes = { grid: ['Grille', 'Grid'], list: ['Liste', 'List'], detail: ['Détail', 'Detail'] }
   function route(page: number, view = data.view) {
     const params = new SvelteURLSearchParams(data.params)
@@ -38,6 +42,16 @@
     <strong role="status">
       {fr ? 'Résultats' : 'Results'} · {data.total + Number(data.earthStudy)}
     </strong>
+    {#if !$theoryEdition && data.max >= 359}
+      <button
+        class="filter-toggle"
+        aria-expanded={filtersOpen}
+        onclick={() => (filtersOpen = !filtersOpen)}
+      >
+        <Icon name="sort" size={16} />
+        {fr ? 'Filtres et tri' : 'Filters and sorting'}{filterCount ? ' · ' + filterCount : ''}
+      </button>
+    {/if}
     <nav aria-label={fr ? 'Affichage' : 'View'}>
       {#each Object.entries(modes) as [key, label] (key)}
         <a href={route(data.page, key)} aria-current={key === data.view ? 'true' : undefined}>
@@ -46,6 +60,11 @@
       {/each}
     </nav>
   </header>
+  {#if filtersOpen}
+    <div class="filter-drawer">
+      <Filters {data} />
+    </div>
+  {/if}
   <div class={data.view}>
     {#if data.earthStudy && data.page === 1}
       <article id="hunter-earth">
@@ -99,24 +118,31 @@
             />{/if}
         {/if}
         <footer>
-          <a href={$link(entry.path + '?chapter=' + data.chapter + '&whatif=1#whatif')}>
-            {fr ? 'Et si…' : 'What if…'}
-          </a>
           <Favorite id={entry.id} title={row.title[$locale]} />
           <a href={path}>{fr ? 'Voir la fiche' : 'View theory'} →</a>
           <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}>
             {fr ? 'Comparer' : 'Compare'}
           </a>
-          <a
-            href={$link(
-              '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
-            )}
-          >
-            {fr ? 'Voter et suivre' : 'Vote and follow'}
-          </a>
-          {#if entry.discussionCount}<a href={path + '#discussion-x'}>
-              X ({entry.discussionCount})
-            </a>{/if}
+          {#snippet more()}
+            <a href={$link(entry.path + '?chapter=' + data.chapter + '&whatif=1#whatif')}>
+              {fr ? 'Et si…' : 'What if…'}
+            </a>
+            <a
+              href={$link(
+                '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
+              )}
+            >
+              {fr ? 'Voter et suivre' : 'Vote and follow'}
+            </a>
+            {#if entry.discussionCount}<a href={path + '#discussion-x'}>
+                X ({entry.discussionCount})
+              </a>{/if}
+          {/snippet}
+          {#if $theoryEdition}
+            {@render more()}
+          {:else}
+            <details><summary>{fr ? 'Plus' : 'More'}</summary>{@render more()}</details>
+          {/if}
         </footer>
       </article>
     {/each}

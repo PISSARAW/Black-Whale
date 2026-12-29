@@ -106,6 +106,12 @@
 
   $: surface = nenSurface($routePath)
   $: localizedWalk = $arabicWalk || $spanishWalk || $portugueseWalk
+  $: theoryWorkspace =
+    !$theoryEdition &&
+    $page.status === 200 &&
+    ['/theories', '/mysteries/[slug]', '/theories/arena', '/theories/arena/[comparison]'].includes(
+      $page.route.id ?? '',
+    )
   // Links from partial translations can change the document language and direction.
   $: reloadMenuLinks = localizedWalk || !!$theoryEdition
 
@@ -247,6 +253,12 @@
           <div class="menu-audio">
             <AmbientToggle />
           </div>
+          {#if theoryWorkspace}
+            <details class="workspace-links">
+              <summary>{$t.layout.archiveSections}</summary>
+              <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
+            </details>
+          {/if}
         </div>
       </div>
     {:else if overlay === 'palette'}
@@ -289,12 +301,30 @@
 
   {#if $theoryEdition}
     <TheoryEditionNav />
-  {:else if !localizedWalk}
+  {:else if !localizedWalk && !theoryWorkspace}
     <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
   {/if}
 </div>
 
 <style>
+  .workspace-links {
+    --text-primary: #172a46;
+    --text-secondary: #354353;
+    --text-muted: #526379;
+    --line-subtle: #cdd7e3;
+    --page-gutter: 1rem;
+  }
+  .workspace-links :global(.app-footer) {
+    grid-template-columns: 1fr;
+    padding-block: 1rem;
+    gap: 1rem;
+  }
+  .workspace-links summary {
+    cursor: pointer;
+    color: var(--text-secondary);
+    font: 500 0.8125rem/1.3 system-ui;
+    padding: 1rem;
+  }
   .app-shell {
     min-height: 100vh;
   }

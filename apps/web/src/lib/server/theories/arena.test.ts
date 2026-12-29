@@ -3,6 +3,7 @@ import { load } from '../../../routes/theories/arena/+page.server'
 import { theories } from './catalog'
 import { registryAt } from './registry'
 import { arena } from './arena'
+import { arenaBrief } from './arenaBrief'
 import { theoryArchive } from './archive'
 
 async function compare(left: string, right: string, chapter = 420) {
@@ -11,6 +12,29 @@ async function compare(left: string, right: string, chapter = 420) {
 }
 
 describe('Theory Arena', () => {
+  it('presents a short lead for each side while retaining its full argument', async () => {
+    const { sides } = await compare('bw-006', 'bw-002')
+    expect(sides.map((s) => s.brief.subtitle?.fr)).toEqual([
+      'Ordre de la reine',
+      'Contrôle à distance',
+    ])
+    for (const { brief, current } of sides) {
+      expect(brief.lead.fr.length).toBeLessThan(current.summary.fr.length)
+      expect(brief.lead.en).toBeTruthy()
+      expect(current.summary.fr).toContain('. ')
+    }
+  })
+  it('uses the visible summary when a caption is unavailable for this revision', () => {
+    const first = 'Le suspect aurait agi dans la salle où se tient le cours.'
+    const summary = {
+      fr: first + ' Les témoignages sur la scène permettent de vérifier cette piste.',
+      en: 'The suspect may have acted in the classroom.',
+    }
+    expect(arenaBrief('bw-006-2-claim-order', summary)).toEqual({
+      lead: { fr: first, en: summary.en },
+    })
+    expect(arenaBrief(undefined, { ...summary, fr: first }).lead.fr).toEqual(first)
+  })
   it('distinguishes a denial from two lineage proposals that can coexist', async () => {
     const denial = 'beyond-no-royal-child'
     const result = await compare(denial, 'bw-012')

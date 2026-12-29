@@ -36,6 +36,13 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const entries = filtered.slice((page - 1) * 24, page * 24)
   return theoryPresentation(url, {
     ...controls,
+    tracks: visible.map(({ id, current }) => ({
+      id,
+      actor: current.hypotheses[0].actors[0],
+      title: current.title,
+      author: current.sources[0].author,
+      path: theoryPath(id),
+    })),
     earthStudy: includeEarthStudy(chapter, query, controls.filters),
     comparisons: visibleComparisons(visible),
     surprise: filtered[Math.floor(Math.random() * total)]?.path,

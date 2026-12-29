@@ -52,7 +52,7 @@
 </script>
 
 {#key data}
-  <form method="get" action={$link('/theories')}>
+  <form method="get" action={$link('/theories') + '#results'}>
     <input type="hidden" name="view" value={data.view} />
     <label class="query"
       >{fr ? 'Théorie, auteur ou personnage' : 'Theory, author or character'}
@@ -125,7 +125,7 @@
       </div>
     </details>
     {#if count || data.query || data.sort !== 'recent'}<a
-        href={$link('/theories?chapter=' + data.chapter + '&view=' + data.view)}
+        href={$link('/theories?chapter=' + data.chapter + '&view=' + data.view + '#results')}
         >{fr ? 'Réinitialiser' : 'Reset'}</a
       >
     {/if}

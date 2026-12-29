@@ -1,0 +1,299 @@
+.bw-workspace .bw-arena {
+  & header {
+    padding: 16px 21px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: var(--gap);
+  }
+  & .seal {
+    width: 94px;
+    height: 66px;
+    flex: none;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  & .heading {
+    flex: 1;
+    min-width: 0;
+  }
+  & .heading p {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+  & .heading h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(22px, 2.52vw, 28px);
+    letter-spacing: -0.88px;
+    width: fit-content;
+    position: relative;
+  }
+  & .heading h1:has(select):hover {
+    color: var(--blue);
+  }
+  & .heading h1 svg {
+    color: var(--muted);
+  }
+  & select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    height: 100%;
+    width: 100%;
+    font-size: 14px;
+  }
+  & :is(h1, label):focus-within {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  & .notebook-link {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+  & .duel {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  & article {
+    display: flex;
+    flex-direction: column;
+    padding: 23px 26px;
+    gap: 16px;
+    --soft: light-dark(#deebff, #213f61);
+    --vote: light-dark(#174d8e, #bbd8ff);
+    --solid: light-dark(#1d539f, #b4d7ff);
+  }
+  & .rightside {
+    --soft: light-dark(#eee7fb, #422f5d);
+    --vote: light-dark(#694195, #e2c6ff);
+    --solid: light-dark(#68449b, #e0c3ff);
+  }
+  & .challenger {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  & .bw-face {
+    box-shadow: 0 0 0 3px var(--soft);
+    background: var(--soft);
+    color: var(--vote);
+  }
+  & .challenger div {
+    min-width: 0;
+    flex: 1;
+  }
+  & h3 {
+    font-size: 20px;
+    line-height: 1.32;
+    letter-spacing: -0.58px;
+  }
+  & h3 a:hover {
+    color: var(--blue);
+    background: none;
+  }
+  & .challenger p {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  & .picker {
+    background: var(--pale);
+    color: var(--copy);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  & .picker:hover {
+    background: var(--hover);
+  }
+  & h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 14px/1.5 var(--font-sans);
+    letter-spacing: -0.2px;
+    margin: 0 0 5px;
+  }
+  & h4 svg {
+    color: var(--blue);
+  }
+  & section:last-of-type h4 svg {
+    color: light-dark(#9d612d, #e7b27c);
+  }
+  & article p {
+    color: var(--copy);
+    line-height: 1.57;
+    font-size: 15px;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  & article .lead {
+    font-size: 16px;
+  }
+  @media (min-width: 721px) {
+    & .duel {
+      row-gap: 16px;
+    }
+    & article {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 5;
+      align-items: start;
+    }
+    & article .lead {
+      min-height: 2lh;
+    }
+    & article section:last-of-type {
+      grid-row: 4;
+    }
+    & .choice {
+      grid-row: 5;
+    }
+  }
+  & .versus::before {
+    content: 'VS';
+  }
+  & .versus {
+    position: absolute;
+    top: 49%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--muted);
+    background: var(--wing);
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow);
+  }
+  & .choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  & .vote {
+    flex: 1;
+    min-height: 44px;
+    background: var(--soft);
+    color: var(--vote);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  & .vote:hover {
+    background: color-mix(in srgb, var(--soft) 88%, var(--vote));
+  }
+  & .vote[aria-pressed='true'] {
+    background: var(--solid);
+    color: var(--sheet);
+  }
+}
+.bw-workspace .decision {
+  gap: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.bw-workspace .decision button {
+  color: #114f98;
+  font-weight: 700;
+  padding: 0 6px;
+  min-height: 25px;
+}
+@media (max-width: 900px) {
+  .bw-workspace .bw-arena {
+    & header {
+      padding: 15px 18px;
+      gap: 13px;
+    }
+    & .seal {
+      width: 76px;
+      height: 60px;
+    }
+    & .notebook-link span {
+      display: none;
+    }
+    & .notebook-link {
+      padding: 0;
+      width: 36px;
+      flex: none;
+    }
+    & .versus {
+      width: 34px;
+      height: 34px;
+    }
+    & article {
+      padding: 20px;
+      gap: 16px;
+    }
+    & article .lead {
+      font-size: 15px;
+    }
+    & .challenger {
+      gap: 10px;
+    }
+    & .challenger h3 {
+      font-size: 18px;
+    }
+  }
+}
+@media (max-width: 720px) {
+  .bw-workspace .bw-arena {
+    & header {
+      gap: 5px;
+      padding-inline: 14px;
+    }
+    & .seal,
+    & .next span {
+      display: none;
+    }
+    & .next {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      flex: none;
+    }
+    & .heading h1 {
+      font-size: 20px;
+    }
+    & .duel {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 0 auto;
+      gap: 15px;
+    }
+    & .versus {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      margin: 0 auto;
+      grid-row: 2;
+      align-self: center;
+    }
+    & .vote {
+      font-size: 13px;
+    }
+  }
+}

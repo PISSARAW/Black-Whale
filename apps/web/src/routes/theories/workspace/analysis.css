@@ -1,0 +1,199 @@
+.bw-detail .bw-analysis {
+  max-width: 1020px;
+  margin: auto;
+  & .pair,
+  & form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  & form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 100px auto;
+    align-items: end;
+    margin: 20px 0;
+  }
+  & label {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  & form button[type='button'] {
+    color: var(--ink);
+    height: auto;
+    padding: 8px 12px;
+  }
+  & form button:not([type]) {
+    height: 42px;
+  }
+  & .summary-pair {
+    margin-bottom: 20px;
+  }
+  & .summary-pair a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  & .summary-pair b {
+    flex: none;
+    background: var(--active);
+    color: var(--blue);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+  }
+  & .summary-pair a + a b {
+    background: light-dark(#eee7fb, #422f5d);
+    color: light-dark(#694195, #e2c6ff);
+  }
+  & .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  & .tools a {
+    font-size: 13px;
+  }
+  & .finding,
+  & .claim,
+  & .scene,
+  & article {
+    padding: 17px 19px;
+    border-radius: 16px;
+    background: var(--wing);
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+  & .claim {
+    display: grid;
+    gap: 5px;
+  }
+  & .finding > .claim {
+    background: var(--sheet);
+    margin: 14px 0 0;
+  }
+  & .finding > strong,
+  & .scene > a {
+    color: var(--blue);
+    font-weight: 650;
+  }
+  & small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  & .scene .pair {
+    margin-top: 12px;
+  }
+  & article h2 {
+    margin: 8px 0 12px;
+  }
+  & article h2 a {
+    color: var(--ink);
+  }
+  & article .dossier {
+    margin: 16px 0;
+  }
+  & article > a {
+    display: inline-block;
+    font-size: 13px;
+    margin: 6px 6px 6px 0;
+  }
+  & .dossier summary {
+    font-weight: 600;
+  }
+  & .dossier details {
+    padding: 12px 0;
+  }
+  & .dossier small {
+    color: var(--blue);
+  }
+  & .languages {
+    border-top: 1px solid var(--line);
+    padding-block: 14px;
+  }
+  & .languages .bw-chips {
+    margin-top: 12px;
+  }
+  & .comparisons {
+    margin: 8px 0;
+    gap: 0;
+  }
+  & .comparisons h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+  }
+  & .comparisons a {
+    padding: 12px 0;
+  }
+  & .tree .root {
+    background: var(--wing);
+    border-color: var(--line);
+  }
+  & .tree .root > a {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  & .tree .node small {
+    color: var(--muted);
+  }
+  & .tree .node.current {
+    background: var(--pale);
+  }
+  & .tree .node {
+    border-radius: 14px;
+  }
+  & .filters {
+    gap: 7px;
+  }
+  & .filters button {
+    font-size: 13px;
+    background: var(--pale);
+    color: var(--muted);
+    padding: 8px 14px;
+  }
+  & .filters button[aria-pressed='true'] {
+    color: var(--blue);
+    background: var(--active);
+  }
+}
+@media (max-width: 900px) {
+  .bw-detail .bw-analysis form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .bw-detail .bw-analysis {
+    & .pair {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    & .summary-pair a {
+      font-size: 13px;
+      gap: 9px;
+    }
+    & .pair > div:empty {
+      display: none;
+    }
+    & .scene,
+    & .claim,
+    & .finding,
+    & article {
+      padding: 14px;
+    }
+    & .tools a {
+      font-size: 12px;
+    }
+    & .bw-heading small {
+      font-size: 12px;
+    }
+  }
+}

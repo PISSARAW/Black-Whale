@@ -1,0 +1,399 @@
+.bw-workspace .bw-library {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: clamp(196px, 20vw, 226px) minmax(0, 1fr);
+  & .shelves {
+    background: var(--wing);
+    padding: 19px 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  & .shelves h2 {
+    font-size: 16px;
+    letter-spacing: -0.4px;
+    margin: 2px 9px 13px;
+  }
+  & .shelves h3 {
+    font-size: 12px;
+    letter-spacing: 0.03px;
+    margin: 15px 10px 6px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  & .shelves button {
+    justify-content: flex-start;
+    padding: 11px 12px;
+    gap: 11px;
+    width: 100%;
+    font-size: 13.5px;
+    line-height: 1.37;
+    min-height: 42px;
+    color: var(--copy);
+    border-radius: 22px;
+  }
+  & .shelves button[aria-pressed='true'],
+  & .pages [aria-current='page'] {
+    background: var(--active);
+    color: var(--blue);
+    font-weight: 700;
+  }
+  & .shelves button small {
+    margin-inline-start: auto;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .shelves .last {
+    padding: 10px 7px;
+    border-radius: 12px;
+    width: 100%;
+    margin-top: auto;
+    gap: 10px;
+    text-align: left;
+    justify-content: flex-start;
+    line-height: 1.5;
+  }
+  & .last .faces {
+    display: flex;
+    align-items: center;
+  }
+  & .last .bw-face {
+    border: 2px solid var(--wing);
+  }
+  & .last .bw-face + .bw-face {
+    margin-inline-start: -10px;
+  }
+  & .last b {
+    display: block;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  & .last small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  & .last > svg {
+    margin-inline-start: auto;
+  }
+  & .gallery {
+    padding: 19px 22px 21px;
+  }
+  & .gallery header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  & .gallery h1 {
+    margin-inline-end: auto;
+    letter-spacing: -0.85px;
+    font-size: clamp(23px, 2.52vw, 28px);
+  }
+  & .view {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    background: var(--pale);
+    border-radius: 24px;
+  }
+  & .view button {
+    width: 37px;
+    height: 32px;
+    color: var(--muted);
+  }
+  & .view button[aria-pressed='true'] {
+    color: var(--blue);
+    background: var(--sheet);
+    box-shadow: 0 1px 3px #01101c1a;
+  }
+  & .order,
+  & .theme-select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    position: relative;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-radius: 30px;
+  }
+  & .order:hover,
+  & .theme-select:hover {
+    background: var(--hover);
+  }
+  & label select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  & label:focus-within {
+    outline: 2px solid var(--blue);
+  }
+  & .theme-select {
+    display: none;
+  }
+  & .foldergrid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  & .folder {
+    border-radius: 15px;
+    position: relative;
+    min-width: 0;
+    background: var(--wing);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  & .folder a {
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    border-radius: inherit;
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    overflow: hidden;
+  }
+  & .folder .picture {
+    height: clamp(83px, 9.95vw, 108px);
+  }
+  & .folder .copy {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 15px 13px;
+    gap: 11px;
+    min-width: 0;
+  }
+  & .folder strong {
+    font-size: 15px;
+    line-height: 1.36;
+    letter-spacing: -0.32px;
+    font-weight: 700;
+    text-wrap: balance;
+    min-height: 2.72em;
+    overflow-wrap: anywhere;
+  }
+  & .meta {
+    display: flex;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: auto;
+  }
+  & .save {
+    position: absolute;
+    inset-inline-end: 7px;
+    top: 7px;
+    width: 32px;
+    height: 32px;
+    color: #17283f;
+    background: #ffffffdf;
+  }
+  & .save:after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+  & .save:hover {
+    background: white;
+  }
+  & .save[aria-pressed='true'] {
+    color: #114f98;
+    background: white;
+  }
+  & .rows {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  & .rows .folder {
+    box-shadow: none;
+    background: none;
+    border-radius: 12px;
+  }
+  & .rows .folder + .folder {
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  & .rows a {
+    flex-direction: row;
+    align-items: center;
+    padding: 11px 48px 11px 4px;
+    gap: 14px;
+  }
+  & .rows .copy {
+    padding: 0;
+    gap: 5px;
+  }
+  & .rows strong {
+    min-height: 0;
+  }
+  & .rows .picture {
+    width: 100px;
+    height: 54px;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  & .rows .save {
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: var(--muted);
+  }
+  & .rows .save[aria-pressed='true'] {
+    color: var(--blue);
+  }
+  & .pages {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    color: var(--muted);
+  }
+  & .pages button {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+@media (max-width: 940px) {
+  .bw-workspace .bw-library {
+    & .gallery {
+      padding: 16px;
+    }
+    & .foldergrid {
+      gap: 11px;
+    }
+    & .foldergrid:not(.rows) .copy {
+      padding: 11px;
+    }
+    & .folder strong {
+      font-size: 14px;
+    }
+  }
+}
+@media (max-width: 860px) {
+  .bw-workspace .bw-library {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    & .shelves {
+      flex-direction: row;
+      align-items: center;
+      padding: 5px;
+      gap: 4px;
+      border-radius: 30px;
+    }
+    & .shelves :is(h2, h3, .category, .last, small) {
+      display: none;
+    }
+    & .shelves button {
+      width: auto;
+      padding: 8px 13px;
+      min-height: 38px;
+      gap: 6px;
+      font-size: 13px;
+    }
+    & .theme-select {
+      display: flex;
+      margin-inline-start: auto;
+      justify-content: center;
+      width: 42px;
+    }
+    & .foldergrid:not(.rows) .picture {
+      height: clamp(82px, 13vw, 108px);
+    }
+  }
+}
+@media (max-width: 655px) {
+  .bw-workspace .bw-library {
+    & .gallery {
+      padding: 14px 12px;
+    }
+    & .foldergrid:not(.rows) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .foldergrid:not(.rows) .picture {
+      height: clamp(70px, 18vw, 108px);
+    }
+    & .rows .picture {
+      width: 74px;
+    }
+    & .gallery header {
+      margin-bottom: 13px;
+      gap: 6px;
+    }
+    & .gallery h1 {
+      font-size: 21px;
+    }
+    & .shelves button {
+      padding-inline: 10px;
+      font-size: 12.5px;
+    }
+  }
+}
+@media (max-width: 485px) {
+  .bw-workspace .bw-library {
+    & .pages button {
+      width: 31px;
+    }
+    & .foldergrid {
+      gap: 9px;
+    }
+    & .folder .copy {
+      padding: 10px;
+      gap: 9px;
+    }
+    & .folder strong {
+      font-size: 13.5px;
+    }
+    & .meta span,
+    & .shelves button svg,
+    & .order :is(span, svg:last-of-type) {
+      display: none;
+    }
+    & .rows .copy {
+      padding: 0;
+    }
+    & .save {
+      top: 4px;
+      inset-inline-end: 4px;
+      width: 29px;
+      height: 29px;
+    }
+    & .order {
+      padding-inline: 6px;
+    }
+    & .shelves button {
+      padding-inline: 9px;
+      font-size: 12px;
+    }
+    & .shelves {
+      gap: 1px;
+    }
+  }
+}
+@media (max-width: 345px) {
+  .bw-workspace .bw-library {
+    & .gallery header {
+      gap: 3px;
+    }
+    & .gallery h1 {
+      font-size: 19px;
+    }
+    & .view button {
+      width: 32px;
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { crosscheck } from './crosschecks'
+import { arenaBrief } from './arenaBrief'
 import { reviewedHypothesesAt } from './hypothesisReviews'
 import { voyagePath } from '../voyageNotes'
 import { editorialReviewAt } from './editorialReviews'
@@ -233,13 +234,15 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
       entries.find((e) => e.id === card.id)!,
       selection.chapter,
     )
+    const points = (card === left ? first : dossier(card)).map(({ links, ...point }) => ({
+      ...point,
+      related: links.filter((l) => l.theory === card.id).map((l) => l.reason),
+    }))
     return {
       id: row.id,
       notes: editorialReviewAt(row, chapter),
-      points: (card === left ? first : dossier(card)).map(({ links, ...point }) => ({
-        ...point,
-        related: links.filter((l) => l.theory === card.id).map((l) => l.reason),
-      })),
+      points,
+      brief: arenaBrief(points[0]?.id, row.current.summary),
       path: theoryPath(row.id),
       current: row.current,
       assessment: row.assessment,

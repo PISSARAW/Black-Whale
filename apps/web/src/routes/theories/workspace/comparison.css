@@ -1,0 +1,132 @@
+.bw-workspace .bw-notebook .bw-comparison {
+  & .compare-heading {
+    margin-top: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  & #compare-title {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: -0.3px;
+  }
+  & .opponents {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 12px 0 15px;
+  }
+  & .opponents button,
+  & .choose-other {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--pale);
+    border-radius: 24px;
+    padding: 8px 11px;
+    min-height: 34px;
+  }
+  & .opponents button:hover,
+  & .choose-other:hover {
+    background: var(--hover);
+  }
+  & .opponents [aria-pressed='true'],
+  & .choose-other.chosen {
+    background: var(--active);
+    color: var(--blue);
+    font-weight: 700;
+  }
+  & .choose-other {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 3px;
+    position: relative;
+  }
+  & .choose-other span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  & .choose-other select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+  }
+  & .choose-other:focus-within {
+    outline: 2px solid var(--blue);
+  }
+  & .duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  & .duo section + section {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: 16px;
+  }
+  & .duo h4 {
+    font: 700 15px/1.35 var(--font-sans);
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: normal;
+  }
+  & .duo h4 a {
+    justify-content: start;
+    max-width: 100%;
+  }
+  & .duo p {
+    font-size: 14px;
+    line-height: 1.58;
+    margin-top: 8px;
+  }
+  & .duo strong {
+    display: block;
+    font-size: 13px;
+    margin-top: 11px;
+  }
+  & .duo strong + p {
+    margin-top: 3px;
+  }
+  & .open-arena {
+    font-size: 12.5px;
+    color: var(--blue);
+    font-weight: 600;
+    gap: 6px;
+    flex: none;
+    min-height: 30px;
+  }
+}
+.bw-workspace .bw-notebook.reading .bw-comparison .duo p {
+  font-size: 15px;
+}
+@container (max-width:420px) {
+  .bw-workspace .bw-notebook .bw-comparison {
+    & #compare-title {
+      font-size: 15px;
+    }
+    & .open-arena {
+      min-height: 38px;
+      gap: 4px;
+    }
+    & .open-arena svg:last-child {
+      display: none;
+    }
+    & .duo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .duo section + section {
+      padding-inline-start: 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+    }
+    & .opponents button,
+    & .choose-other {
+      min-height: 38px;
+    }
+  }
+}

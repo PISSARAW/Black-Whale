@@ -3,11 +3,13 @@
   import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
   import type { Rating } from '$lib/server/theories/credibility'
   let {
+    reader = false,
     ratings = {},
     points,
     fr,
     chapterHref,
   }: {
+    reader?: boolean
     ratings?: Record<string, Rating>
     points: ConnectedHypothesis[]
     fr: boolean
@@ -58,23 +60,37 @@
   <h2 id="independent-checks">
     {fr ? 'Hypothèses confrontées au manga' : 'Hypotheses checked against the manga'} · {points.length}
   </h2>
-  <p>
-    {fr
-      ? 'Explore Black Whale examine chaque piste séparément à votre chapitre de lecture. Un indice peut étayer une hypothèse sans la prouver. Les objections sont celles de la rédaction. Une question reste indécidable si les scènes disponibles ne permettent pas de trancher.'
-      : 'Explore Black Whale checks each claim separately up to your reading limit. Evidence can support a claim without proving it. The counterarguments are our editorial assessments. A question remains undecided when available scenes cannot settle it.'}
-  </p>
-  <p>
-    {fr
-      ? 'Le World Model teste la condition indiquée, à partir des positions, des horaires et des faits documentés dans le manga. Un lieu commun ne prouve ni rencontre ni action. Une condition exclue laisse ouvertes les autres versions.'
-      : 'The World Model checks the stated condition using positions, times and documented manga facts. A shared place proves neither interaction nor action. An excluded condition leaves other variants open.'}
-  </p>
+  {#snippet method()}
+    <p>
+      {fr
+        ? 'Explore Black Whale examine chaque piste séparément à votre chapitre de lecture. Un indice peut étayer une hypothèse sans la prouver. Les objections sont celles de la rédaction. Une question reste indécidable si les scènes disponibles ne permettent pas de trancher.'
+        : 'Explore Black Whale checks each claim separately up to your reading limit. Evidence can support a claim without proving it. The counterarguments are our editorial assessments. A question remains undecided when available scenes cannot settle it.'}
+    </p>
+    <p>
+      {fr
+        ? 'Le World Model teste la condition indiquée, à partir des positions, des horaires et des faits documentés dans le manga. Un lieu commun ne prouve ni rencontre ni action. Une condition exclue laisse ouvertes les autres versions.'
+        : 'The World Model checks the stated condition using positions, times and documented manga facts. A shared place proves neither interaction nor action. An excluded condition leaves other variants open.'}
+    </p>
+  {/snippet}
+  {#if reader}
+    <details>
+      <summary>{fr ? 'Méthode d’analyse' : 'Review method'}</summary>{@render method()}
+    </details>
+  {:else}
+    {@render method()}
+  {/if}
   <ol>
     {#each points as point (point.id)}
       {@const result = point.feasibility}
       {@const rating = ratings[point.id]}
       <li id={point.id}>
         <small>{fr ? 'Dès le chapitre' : 'From chapter'} {point.since}</small>
-        <h3><a href={'#' + point.id}>{point.claim[lang]} <span aria-hidden="true">#</span></a></h3>
+        <h3>
+          <a href={'#' + point.id}
+            >{point.claim[lang]}{#if !reader}
+              <span aria-hidden="true">#</span>{/if}</a
+          >
+        </h3>
         {#if rating}
           <details class="calculation">
             <summary
@@ -144,7 +160,8 @@
             >
           </div>
           <p>{rating.decision.reason[lang]}</p>
-        {:else if point.review}
+        {/if}
+        {#if point.review && (reader || !rating?.decision)}
           <div class="finding">
             <strong class={point.review.verdict}>{labels[point.review.verdict][lang]}</strong>
             {#each point.review.references as ref (ref.number)}
@@ -164,7 +181,7 @@
             <strong>{fr ? 'Objection ou limite' : 'Counterargument or limitation'}</strong>
             <p>{point.review.objection[lang]}</p>
           </div>
-        {:else}
+        {:else if !rating?.decision}
           <p>
             {fr
               ? 'Aucune analyse disponible à ce chapitre.'
@@ -172,70 +189,81 @@
           </p>
         {/if}
         <p><strong>{fr ? 'Critère de vérification' : 'Test'}</strong> · {point.test[lang]}</p>
-        <div class="objection">
-          <strong
-            >{$theoryEdition
-              ? $theoryEdition === 'zh'
-                ? '原作設定的限制'
-                : $theoryEdition === 'ko'
-                  ? '작품 속 제약'
-                  : $theoryEdition === 'de'
-                    ? 'Grenzen der erzählten Welt'
-                    : $theoryEdition === 'it'
-                      ? 'Vincoli del mondo narrativo'
-                      : $theoryEdition === 'id'
-                        ? 'Batasan dunia cerita'
-                        : $theoryEdition === 'ar'
-                          ? 'قيود عالم القصة'
-                          : $theoryEdition === 'ja'
-                            ? '作中の制約'
-                            : $theoryEdition === 'ru'
-                              ? 'Модель мира'
-                              : $theoryEdition === 'pt-br'
-                                ? 'Modelo do mundo'
-                                : 'Modelo del mundo'
-              : 'World Model'} · {outcomes[result.status][lang]}</strong
-          >
-          <p>{result.label[lang]}</p>
-          {#each result.anchors as ref, index (index)}
-            {#if ref.eventId}
-              <small
-                ><a href={chapterHref('/events/' + encodeURIComponent(ref.eventId))}
-                  >{$theoryChapter(ref.chapter)}</a
-                ></small
-              >
-            {:else if result.measurement}<small
-                ><a href={chapterHref('/chapters/' + ref.chapter)}>{$theoryChapter(ref.chapter)}</a
-                ></small
-              >
-            {:else}<small>{$theoryChapter(ref.chapter)} {ref.clock}</small>{/if}
-          {/each}
-          {#if result.measurement && result.status === 'unknown'}
-            {#if !result.measurement.applicable && !result.measurement.missing.length && !result.measurement.conflicts.length}
-              <small
-                >{fr
-                  ? 'Conditions du scénario non réunies'
-                  : 'Scenario prerequisites not met'}</small
-              >
-            {:else}
-              <small
-                >{fr ? 'Données manquantes ou incompatibles' : 'Missing or conflicting inputs'} · {result
-                  .measurement.missing.length + result.measurement.conflicts.length}</small
-              >
-            {/if}{/if}
-          {#if result.seconds !== undefined}
-            <small
-              >{fr ? 'Temps disponible au maximum' : 'Maximum available time'} · {result.seconds} s. {result.status ===
-              'compatible'
-                ? fr
-                  ? 'Trajet possible sur le plan.'
-                  : 'Route feasible on the map.'
-                : fr
-                  ? 'Itinéraire non vérifié.'
-                  : 'Route unverified.'}</small
+        {#snippet conditions()}
+          <div class="objection">
+            <strong
+              >{$theoryEdition
+                ? $theoryEdition === 'zh'
+                  ? '原作設定的限制'
+                  : $theoryEdition === 'ko'
+                    ? '작품 속 제약'
+                    : $theoryEdition === 'de'
+                      ? 'Grenzen der erzählten Welt'
+                      : $theoryEdition === 'it'
+                        ? 'Vincoli del mondo narrativo'
+                        : $theoryEdition === 'id'
+                          ? 'Batasan dunia cerita'
+                          : $theoryEdition === 'ar'
+                            ? 'قيود عالم القصة'
+                            : $theoryEdition === 'ja'
+                              ? '作中の制約'
+                              : $theoryEdition === 'ru'
+                                ? 'Модель мира'
+                                : $theoryEdition === 'pt-br'
+                                  ? 'Modelo do mundo'
+                                  : 'Modelo del mundo'
+                : 'World Model'} · {outcomes[result.status][lang]}</strong
             >
-          {/if}
-        </div>
+            <p>{result.label[lang]}</p>
+            {#each result.anchors as ref, index (index)}
+              {#if ref.eventId}
+                <small
+                  ><a href={chapterHref('/events/' + encodeURIComponent(ref.eventId))}
+                    >{$theoryChapter(ref.chapter)}</a
+                  ></small
+                >
+              {:else if result.measurement}<small
+                  ><a href={chapterHref('/chapters/' + ref.chapter)}
+                    >{$theoryChapter(ref.chapter)}</a
+                  ></small
+                >
+              {:else}<small>{$theoryChapter(ref.chapter)} {ref.clock}</small>{/if}
+            {/each}
+            {#if result.measurement && result.status === 'unknown'}
+              {#if !result.measurement.applicable && !result.measurement.missing.length && !result.measurement.conflicts.length}
+                <small
+                  >{fr
+                    ? 'Conditions du scénario non réunies'
+                    : 'Scenario prerequisites not met'}</small
+                >
+              {:else}
+                <small
+                  >{fr ? 'Données manquantes ou incompatibles' : 'Missing or conflicting inputs'} · {result
+                    .measurement.missing.length + result.measurement.conflicts.length}</small
+                >
+              {/if}{/if}
+            {#if result.seconds !== undefined}
+              <small
+                >{fr ? 'Temps disponible au maximum' : 'Maximum available time'} · {result.seconds} s.
+                {result.status === 'compatible'
+                  ? fr
+                    ? 'Trajet possible sur le plan.'
+                    : 'Route feasible on the map.'
+                  : fr
+                    ? 'Itinéraire non vérifié.'
+                    : 'Route unverified.'}</small
+              >
+            {/if}
+          </div>
+        {/snippet}
+        {#if reader}
+          <details>
+            <summary>{fr ? 'Vérification des conditions' : 'Feasibility check'}</summary
+            >{@render conditions()}
+          </details>
+        {:else}
+          {@render conditions()}
+        {/if}
         {#if point.links.length}
           <details>
             <summary
@@ -284,7 +312,7 @@
               {/each}
             </ul>
           </details>
-        {:else}
+        {:else if !reader}
           <small
             >{fr
               ? 'Aucun lien direct retenu à ce chapitre.'

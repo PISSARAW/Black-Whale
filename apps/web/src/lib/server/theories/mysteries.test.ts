@@ -60,6 +60,33 @@ describe('Black Whale mysteries', () => {
     expect(data.cards.flatMap((c) => c.references).every((r) => r.number <= 416)).toBe(true)
     expect((await load(request('real-woble', '417'))).cards.map((c) => c.id)).toContain('bw-064')
   })
+  it('loads the full reasoning and all checks only for the selected reading', async () => {
+    const url = '?chapter=420&track=bw-003'
+    const preview = await load(request('silent-majority', undefined, url))
+    expect(preview.reading).toBeNull()
+    const { reading } = await load(request('silent-majority', undefined, url + '&mode=read'))
+    expect(reading?.entry.id).toBe('bw-003')
+    expect(reading?.entry.current.sourceArguments).toHaveLength(5)
+    expect(reading?.atomicHypotheses.map((p) => p.id)).toEqual([
+      'bw-003-1-claim-guards',
+      'bw-003-1-claim-class',
+    ])
+    expect(
+      reading?.atomicHypotheses.every((p) => p.review?.reason.fr && p.review.objection.en),
+    ).toBe(true)
+    expect(reading?.entry.assessment.claims.length).toBeGreaterThan(0)
+  })
+  it('only reads visible tracks from this dossier, even with a forged track or chapter', async () => {
+    const { reading, cards, chapter } = await load(
+      request('real-woble', '416', '?chapter=420&mode=read&track=bw-064'),
+    )
+    expect(chapter).toBe(416)
+    expect(reading?.entry.id).toBe(cards[0].id)
+    expect(reading?.entry.id).not.toBe('bw-064')
+    expect(reading?.atomicHypotheses.every((p) => p.since <= chapter)).toBe(true)
+    expect(reading?.entry.history.every((p) => p.chapter <= chapter)).toBe(true)
+    expect(reading?.references?.events.every((e) => e.chapter <= chapter)).toBe(true)
+  })
   it('publishes the directory and all dossiers once per language', async () => {
     const xml = await (await GET({} as Parameters<typeof GET>[0])).text()
     for (const path of ['/mysteries', ...mysteryLinks(420).map((m) => m.path)]) {

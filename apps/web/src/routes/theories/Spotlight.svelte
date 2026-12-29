@@ -3,7 +3,11 @@
   import { showSurprise } from '$lib/components/interludes/loading'
   import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
   import type { PageData } from './$types'
-  let { data }: { data: PageData } = $props()
+  let {
+    data,
+    showDossiers,
+    browse = false,
+  }: { data: PageData; showDossiers: boolean; browse?: boolean } = $props()
   const fr = $derived($locale === 'fr')
   const home = $derived(
     !data.query &&
@@ -34,7 +38,7 @@
   }
 </script>
 
-{#if home || (data.query && groups.length)}
+{#if (home && showDossiers) || (data.query && groups.length)}
   <header>
     <h2>
       {home
@@ -62,7 +66,7 @@
     {/each}
   </div>
 {/if}
-{#if home && data.comparisons.length}
+{#if (browse || home) && data.comparisons.length}
   <header>
     <h2>{fr ? 'Théories à comparer' : 'Theory comparisons'}</h2>
     <a href={href('/theories/arena')}
@@ -79,7 +83,7 @@
     {/each}
   </div>
 {/if}
-{#if home && data.picks.length}
+{#if (browse || home) && data.picks.length}
   <header><h2>{fr ? 'À découvrir' : 'Spotlight'}</h2></header>
   <div class="rail">
     {#each data.picks as pick (pick.key)}
@@ -98,10 +102,13 @@
 {/if}
 {#if data.surprise}
   <header>
-    <h2>Catalogue</h2>
+    <h2>{browse ? (fr ? 'Au hasard' : 'At random') : 'Catalogue'}</h2>
     <a href={href(data.surprise)} onclick={showSurprise}>{fr ? 'Surprenez-moi' : 'Surprise me'} ↗</a
     >
   </header>
+{:else if browse && !data.comparisons.length && !data.picks.length && !(data.query && groups.length)}
+  <p>{fr ? 'Aucune suggestion à ce chapitre.' : 'No suggestions at this chapter.'}</p>
+  <a href="#results">{fr ? 'Retour au catalogue' : 'Back to catalogue'}</a>
 {/if}
 
 <style>

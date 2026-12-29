@@ -1,0 +1,251 @@
+.bw-width.with-panel {
+  height: calc(100dvh - var(--header-height));
+  min-height: 340px;
+  & .bw-tools {
+    flex: none;
+  }
+  & .bw-content {
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 0;
+  }
+}
+.bw-workspace .bw-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  & .bw-bar {
+    display: flex;
+    align-items: center;
+    padding: 12px 22px 12px 14px;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  & h1 {
+    font-size: 21px;
+    letter-spacing: -0.65px;
+  }
+  & .bw-bar nav {
+    position: relative;
+    display: flex;
+    margin-inline-start: auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 3px;
+  }
+  & .bw-bar nav a {
+    flex: none;
+    color: var(--muted);
+    padding: 9px 16px;
+    min-height: 40px;
+    font-size: 13px;
+  }
+  & .bw-bar a[aria-current] {
+    background: var(--active);
+    color: var(--blue);
+    font-weight: 700;
+  }
+  & .bw-switch {
+    display: none;
+  }
+}
+.bw-detail {
+  --text-primary: var(--ink);
+  --text-secondary: var(--copy);
+  --text-muted: var(--muted);
+  --surface-void: var(--wing);
+  --accent-gold-bright: var(--blue);
+  --gold: var(--blue);
+  --line-subtle: var(--line);
+  --line-default: var(--line);
+  --font-display: var(--font-sans);
+  --cinema-gold: var(--blue);
+  --cinema-muted: var(--muted);
+  padding: 22px clamp(18px, 3vw, 38px) 36px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  color: var(--copy);
+  font-weight: 450;
+  outline: none;
+  & :is(h2, h3, h4) {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: none;
+    letter-spacing: -0.4px;
+    margin: 1.4em 0 0.55em;
+  }
+  & h2 {
+    font-size: 20px;
+    text-wrap: pretty;
+  }
+  & h3 {
+    font-size: 16px;
+  }
+  & p {
+    margin: 0.55rem 0;
+  }
+  & a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  & a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & :is(button, summary, select) {
+    cursor: pointer;
+  }
+  & :is(input, select) {
+    font: inherit;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--wing);
+    border-radius: 12px;
+    color: var(--ink);
+    padding: 0 12px;
+    height: 42px;
+  }
+  & button {
+    border: 0;
+    background: var(--pale);
+    color: var(--blue);
+    border-radius: 26px;
+    font: 600 13px/1.35 var(--font-sans);
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+  & button:hover {
+    background: var(--hover);
+  }
+  & button[aria-pressed='true'] {
+    background: var(--active);
+    color: var(--blue);
+  }
+  & button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  & summary {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  & summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  & :is(.for, .against) {
+    font-weight: 600;
+  }
+  & .counts .for {
+    color: light-dark(#226554, #92d8c0);
+  }
+  & .counts .against {
+    color: light-dark(#994234, #ffb29f);
+  }
+  & .bw-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  & .bw-heading h2 {
+    margin: 0;
+    font-size: clamp(18px, 2.1vw, 24px);
+  }
+  & .bw-heading small {
+    color: var(--muted);
+    flex: none;
+    font-size: 13px;
+  }
+  & .bw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  & .bw-chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    border-radius: 22px;
+    background: var(--pale);
+    color: var(--blue);
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  & .bw-chips a:hover {
+    background: var(--hover);
+    text-decoration: none;
+  }
+}
+@media (max-width: 760px) {
+  .bw-workspace .bw-sheet {
+    & .bw-bar {
+      padding: 9px 11px 9px 7px;
+      gap: 4px;
+    }
+    & .bw-bar h1 {
+      font-size: 17px;
+    }
+    & .bw-bar nav a {
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+  }
+  .bw-detail {
+    padding: 16px 15px 26px;
+    & :is(input, select) {
+      font-size: 16px;
+    }
+    & .bw-heading {
+      align-items: flex-start;
+    }
+  }
+}
+@media (max-width: 640px) {
+  .bw-workspace .bw-sheet .bw-bar {
+    & nav {
+      display: none;
+    }
+    & .bw-switch {
+      display: flex;
+      position: relative;
+      align-items: center;
+      min-width: 0;
+      gap: 5px;
+      margin-inline-start: auto;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 24px;
+      background: var(--active);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    & .bw-switch:focus-within {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    & .bw-switch select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  }
+}

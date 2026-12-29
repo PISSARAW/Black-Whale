@@ -7,6 +7,7 @@ import { theoryArchive } from './archive'
 import { arena } from './arena'
 import { theoryLimit } from './readingLimit'
 import { visibleComparisons } from './comparisons'
+import { mysteriesAt } from './mysteries'
 
 export const loadArena = (async ({ url, cookies, setHeaders, params }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
@@ -22,6 +23,12 @@ export const loadArena = (async ({ url, cookies, setHeaders, params }) => {
     right: feature?.right ?? url.searchParams.get('b'),
   }
   const result = arena(entries, await theoryArchive(), selection)
+  const dossiers = mysteriesAt(chapter).map(({ slug, question, path, rows }) => ({
+    slug,
+    question,
+    path,
+    ids: rows.map((row) => row.id),
+  }))
   const shared = new Set(result.match?.relation.actors)
   const names = (await visiblePeople(chapter))
     .filter((p) => shared.has(p.id))
@@ -30,6 +37,7 @@ export const loadArena = (async ({ url, cookies, setHeaders, params }) => {
     chapter,
     max,
     names,
+    dossiers,
     comparisons,
     feature,
     historical: chapter < latest,

@@ -1,7 +1,6 @@
 <script lang="ts">
   import { link } from '$lib/i18n'
   import Icon from './Icon.svelte'
-  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
 
   export let showAcademy = true
   export let mastery: boolean
@@ -9,9 +8,7 @@
 </script>
 
 <details>
-  <summary
-    >{fr ? 'Autres services' : 'Other services'} <VoyageIcon name="chevron" size={15} /></summary
-  >
+  <summary>{fr ? 'Autres services' : 'Other services'} <Icon name="down" size={16} /></summary>
   {#if showAcademy}
     <a href={$link('/nen-academy')}>Nen Academy <Icon name="external" size={16} /></a>
   {/if}

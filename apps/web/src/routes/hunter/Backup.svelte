@@ -2,25 +2,22 @@
   import { favorites, temporary } from '../theories/favorites'
   import type { Profile } from './account'
   import { compareBackup } from './backup'
+  import ArchiveIcon from './ArchiveIcon.svelte'
   import Icon from './Icon.svelte'
 
   export let profile: Profile
   export let limit: number | null
   export let fr: boolean
   $: status = compareBackup({ chapter: limit, favorites: $favorites }, profile, fr)
-  $: storageMessage = fr ? 'Stockage local indisponible' : 'Local storage unavailable'
   $: current = !$temporary && status.current
+  $: manual = fr ? 'Sauvegarde manuelle' : 'Manual backup'
 </script>
 
 <a href="#sync" class:current>
-  <Icon name={current ? 'check' : 'sync'} size={23} />
-  <span class="state">
-    <span class="mobile-only">{fr ? 'Sauvegarde manuelle' : 'Manual backup'}</span>
-    <span class="desktop-only"
-      >{$temporary ? (fr ? 'Sauvegarde manuelle' : 'Manual backup') : status.title}</span
-    >
-    <span class="hint mobile-only">{$temporary ? storageMessage : status.short}</span>
-    <span class="hint desktop-only">{$temporary ? storageMessage : status.hint}</span>
+  <ArchiveIcon name={current ? 'saved' : 'disk'} />
+  <span class="title">
+    <span class="mobile-only">{manual}</span>
+    <span class="desktop-only">{$temporary ? manual : status.title}</span>
   </span>
   <span class="action-label">
     {#if $temporary}
@@ -31,73 +28,114 @@
     {:else}
       {fr ? 'Comparer' : 'Compare'}
     {/if}
+    <Icon name="next" size={18} />
   </span>
-  <Icon name="next" size={18} />
+  {#if $temporary}
+    <span class="hint">{fr ? 'Stockage local indisponible' : 'Local storage unavailable'}</span>
+  {:else if current}
+    <span class="hint"
+      >{fr ? 'Favoris et limite de lecture identiques' : 'Favorites and reading limit match'}</span
+    >
+  {:else}
+    <span class="values">
+      {#each status.rows as row (row.label)}
+        <span class="source">{row.label}</span>
+        <span>{row.limit}</span>
+        <span class="total">{row.favorites}</span>
+      {/each}
+    </span>
+    {#if status.sameSizeMismatch}
+      <span class="hint">{fr ? 'Listes de favoris différentes' : 'Different favorites lists'}</span>
+    {/if}
+  {/if}
 </a>
 
 <style>
   a {
     display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr) auto 1.15rem;
-    gap: 0.9375rem;
-    align-items: center;
-    border-block: 1px solid var(--outline);
-    padding: 1.25rem 0.1rem;
+    grid-template-columns: var(--row-icon) minmax(0, 1fr) auto;
+    gap: 0.9375rem var(--row-gap);
+    align-items: start;
     color: var(--sky);
+    padding: 1.375rem var(--row-pad);
   }
-  a:hover {
-    background: var(--sheet);
-  }
-  a :global(svg:first-child) {
-    color: #deb978;
+  a > :global(svg) {
     justify-self: center;
+    color: #efc47e;
   }
-  a.current :global(svg:first-child) {
+  a.current > :global(svg) {
     color: var(--sky);
   }
-  .state {
-    display: grid;
-    gap: 0.3125rem;
-    font-weight: 600;
+  .title {
     color: #f4f7fb;
-  }
-  .hint {
-    max-width: 48ch;
-    font-size: 0.90625rem;
-    line-height: 1.6;
-    font-weight: 400;
-    color: var(--secondary);
-    overflow-wrap: anywhere;
+    font-weight: 600;
+    line-height: 1.5rem;
   }
   .action-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 1.5rem;
     font-size: 0.9375rem;
     font-weight: 600;
   }
-  @media (max-width: 900px) {
+  .values,
+  .hint {
+    grid-column: 2 / -1;
+    color: #c1d0df;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .values {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.375rem 1.625rem;
+    max-width: 24.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .source {
+    color: #ecf2fa;
+    font-weight: 500;
+  }
+  .total {
+    text-align: right;
+  }
+  @media (max-width: 700px) {
     a {
-      gap: 0.5625rem;
-      padding: 0.9375rem 0;
+      row-gap: 0.5rem;
+      padding-block: 0.9375rem;
     }
-    .state {
-      gap: 0.125rem;
+    .title {
       font-size: 0.9375rem;
-      font-weight: 500;
     }
-    .hint,
     .action-label {
+      gap: 0.4375rem;
       font-size: 0.8125rem;
+    }
+    .values,
+    .hint {
+      font-size: 0.84375rem;
+      line-height: 1.5;
+    }
+    .values {
+      gap: 0.25rem 0.5rem;
+      padding-right: 0.125rem;
     }
   }
   @media (max-width: 360px) {
     a {
-      gap: 0.3125rem;
+      row-gap: 0.375rem;
+      padding-block: 0.625rem;
     }
-    .state {
+    .title {
       font-size: 0.875rem;
     }
-    .hint,
     .action-label {
       font-size: 0.75rem;
+    }
+    .values,
+    .hint {
+      font-size: 0.78125rem;
     }
   }
 </style>

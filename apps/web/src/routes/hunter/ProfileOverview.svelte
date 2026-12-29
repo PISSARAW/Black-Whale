@@ -2,7 +2,7 @@
   import { link, t } from '$lib/i18n'
   import { favorites } from '../theories/favorites'
   import Icon from './Icon.svelte'
-  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
+  import ArchiveIcon from './ArchiveIcon.svelte'
   import SpoilerChapter from '$lib/components/SpoilerChapter.svelte'
   import Backup from './Backup.svelte'
   import License from './License.svelte'
@@ -26,10 +26,10 @@
 
 <section class="reading">
   <h3>{fr ? 'Lecture et progression' : 'Reading and progress'}</h3>
-  <div class="rows">
+  <div class="rows setting-group">
     <details bind:open={editLimit}>
       <summary class="account-row">
-        <Icon name="book" size={23} />
+        <ArchiveIcon name="book" />
         <span>{fr ? 'Limite de lecture' : 'Reading limit'}</span>
         <strong>{limit !== null ? 'Ch. ' : ''}{chapter}</strong>
         <Icon name="next" size={18} />
@@ -50,18 +50,18 @@
       {/if}
     </details>
     <a class="account-row" href={$link('/theories/community') + '#favorites'}>
-      <Icon name="save" size={23} />
+      <ArchiveIcon name="notes" />
       <span>{fr ? 'Théories favorites' : 'Favorite theories'}</span>
       <strong>{$favorites.length}</strong><Icon name="next" size={18} />
     </a>
     <a class="account-row mobile-only" href="#earth-book">
-      <VoyageIcon name="globe" size={24} />
+      <ArchiveIcon name="globe" />
       <span>{fr ? 'Carnet Hunter Earth' : 'Hunter Earth notebook'}</span>
       <strong>{fr ? 'Sur cet appareil' : 'On this device'}</strong>
       <Icon name="next" size={18} />
     </a>
     <a class="account-row" href={$link('/nen-academy')}>
-      <Icon name="award" size={23} />
+      <ArchiveIcon name="scroll" />
       <span>Nen Academy</span>
       {#if profile.diploma}<strong>{fr ? 'Diplôme obtenu' : 'Graduated'}</strong>{/if}
       <Icon name="next" size={18} />
@@ -71,15 +71,17 @@
 
 <section class="management">
   <h3>
-    <span class="desktop-only">{fr ? 'Sauvegarde' : 'Backup'}</span>
+    <span class="desktop-only">{fr ? 'Sauvegarde manuelle' : 'Manual backup'}</span>
     <span class="mobile-only">{fr ? 'Compte' : 'Account'}</span>
   </h3>
-  <Backup {profile} {limit} {fr} />
-  <a class="account-row mobile-only" href="#account">
-    <Icon name="shield" size={23} />
-    <span>{fr ? 'Gérer mon compte' : 'Manage my account'}</span>
-    <Icon name="next" size={18} />
-  </a>
+  <div class="setting-group">
+    <Backup {profile} {limit} {fr} />
+    <a class="account-row mobile-only" href="#account">
+      <ArchiveIcon name="key" />
+      <span>{fr ? 'Gérer mon compte' : 'Manage my account'}</span>
+      <Icon name="next" size={18} />
+    </a>
+  </div>
 </section>
 
 <style>
@@ -128,22 +130,21 @@
     margin-bottom: 0.875rem;
     color: #edf4fe;
   }
-  .rows {
-    border-top: 1px solid var(--outline);
-  }
   summary {
     list-style: none;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  details[open] summary > :global(svg:last-child) {
+  summary > :global(svg:last-child) {
     transform: rotate(90deg);
   }
+  details[open] summary > :global(svg:last-child) {
+    transform: rotate(-90deg);
+  }
   form {
-    padding: 1rem 0;
+    padding: 0 var(--row-pad) 1rem;
     text-align: center;
-    border-bottom: 1px solid var(--outline);
   }
   form :global(.selection) {
     max-width: 25rem;
@@ -160,7 +161,7 @@
   @media (max-width: 700px) {
     .identity {
       gap: 0.875rem;
-      margin: 0.5rem 0 1.6875rem;
+      margin: 0.5rem 0 1.25rem;
     }
     .avatar {
       width: 3.375rem;
@@ -182,7 +183,7 @@
       margin-bottom: 0.625rem;
     }
     .management {
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
     }
   }
   @media (max-width: 360px) {

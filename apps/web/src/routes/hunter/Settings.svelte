@@ -1,6 +1,7 @@
 <script lang="ts">
   import { link } from '$lib/i18n'
   import { favorites, mergeFavorites, temporary } from '../theories/favorites'
+  import { compareBackup } from './backup'
   import type { Run, Profile } from './account'
   import Icon from './Icon.svelte'
 
@@ -12,8 +13,7 @@
   export let limit: number | null
   export let message: string
   let key = ''
-  $: full = fr ? 'Sans limite' : 'No limit'
-  $: missing = profile.favorites.filter((id) => !$favorites.includes(id)).length
+  $: status = compareBackup({ chapter: limit, favorites: $favorites }, profile, fr)
 
   function restore() {
     mergeFavorites(profile.favorites)
@@ -30,74 +30,95 @@
 <fieldset disabled={busy}>
   {#if sync}
     <h2>{fr ? 'Sauvegarde manuelle' : 'Manual backup'}</h2>
-    <div class="panel">
-      <table>
-        <thead
-          ><tr
-            ><th></th><th scope="col">{fr ? 'Appareil' : 'Device'}</th><th scope="col">Hunter ID</th
-            ></tr
-          ></thead
-        >
-        <tbody>
-          <tr
-            ><th scope="row">{fr ? 'Chapitre' : 'Chapter'}</th><td>{limit ?? full}</td><td
-              >{profile.chapter ?? full}</td
-            ></tr
-          >
-          <tr
-            ><th scope="row"
-              ><a href={$link('/theories/community') + '#favorites'}
+    <div class="panel comparison">
+      <table aria-label={fr ? 'Limite de lecture et favoris' : 'Reading limit and favorites'}>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Source</span></th>
+            <th scope="col">{fr ? 'Limite' : 'Limit'}</th>
+            <th scope="col">
+              <a href={$link('/theories/community') + '#favorites'}
                 >{fr ? 'Favoris' : 'Favorites'}</a
-              ></th
-            ><td>{$favorites.length}</td><td>{profile.favorites.length}</td></tr
-          >
+              >
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each status.rows as row (row.label)}
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td>{row.limit}</td>
+              <td>{row.total}</td>
+            </tr>
+          {/each}
         </tbody>
       </table>
+      {#if status.sameSizeMismatch}
+        <p>
+          {fr
+            ? 'Les deux listes ont la même taille, mais leur contenu diffère.'
+            : 'The lists are the same size but contain different favorites.'}
+        </p>
+      {/if}
       <h3>{fr ? 'Sur cet appareil' : 'On this device'}</h3>
-      {#if !missing && profile.chapter === limit}
+      {#if !status.missing && profile.chapter === limit}
         <p>
           {fr
             ? 'Cet appareil contient déjà les favoris et la limite de lecture du compte.'
             : 'This device already has the favorites and reading limit from your account.'}
         </p>
       {/if}
-      {#if missing}
+      {#if status.missing}
         <button class="action" on:click={restore}>
-          {fr ? 'Ajouter les favoris du compte' : 'Add favorites from account'} · {missing}
+          {fr ? 'Ajouter les favoris du compte' : 'Add favorites from account'} · {status.missing}
         </button>
       {/if}
       {#if profile.chapter !== limit}
         <form method="POST" action="/spoiler-limit">
           <input type="hidden" name="redirectTo" value={$link('/hunter') + '#sync'} />
           <input type="hidden" name="chapter" value={profile.chapter ?? ''} />
-          <button class="action"
-            >{fr ? 'Appliquer sur cet appareil' : 'Apply on this device'} · {profile.chapter ??
-              full}</button
-          >
+          <button class="action">
+            {#if profile.chapter === null}
+              {fr ? 'Désactiver la limite de lecture' : 'Turn off the reading limit'}
+            {:else}
+              {fr ? 'Limiter au chapitre' : 'Limit to chapter'} {profile.chapter}
+            {/if}
+          </button>
         </form>
       {/if}
       <h3>{fr ? 'Sur mon Hunter ID' : 'On my Hunter ID'}</h3>
-      <p>
-        {fr
-          ? 'La sauvegarde remplace les favoris et le chapitre du compte par ceux de cet appareil. Le carnet Hunter Earth reste sur cet appareil.'
-          : 'Saving replaces the favorites and chapter on your account with those on this device. Your Hunter Earth notebook stays on this device.'}
-      </p>
-      {#if missing}
+      {#if $temporary}
+        <p class="warning">{fr ? 'Stockage local indisponible.' : 'Local storage unavailable.'}</p>
+      {:else if status.current}
+        <p>{status.title}</p>
+      {:else}
+        <p id="backup-effect">{status.effect}</p>
+      {/if}
+      {#if status.missing}
         <p class="warning">
           {fr
             ? 'Fusionne d’abord les favoris pour conserver les deux listes.'
             : 'Merge favorites first to keep both lists.'}
         </p>
       {/if}
-      {#if $temporary}<p class="warning">
-          {fr ? 'Stockage local indisponible.' : 'Local storage unavailable.'}
-        </p>{/if}
-      <button class="action primary" disabled={$temporary} on:click={() => run('save')}
-        ><Icon name="sync" size={19} />{fr ? 'Remplacer la sauvegarde' : 'Replace backup'}</button
-      >
+      {#if !status.current || $temporary}
+        <button
+          class="action replace"
+          disabled={$temporary}
+          aria-describedby={$temporary ? undefined : 'backup-effect'}
+          on:click={() => run('save')}
+        >
+          {fr ? 'Remplacer la sauvegarde' : 'Replace backup'}
+        </button>
+      {/if}
+      <p class="earth-note">
+        {fr
+          ? 'Le carnet Hunter Earth reste sur cet appareil.'
+          : 'Your Hunter Earth notebook stays on this device.'}
+      </p>
     </div>
   {:else}
-    <h2>{fr ? 'Mon compte' : 'My account'}</h2>
+    <h2>{fr ? 'Gérer mon compte' : 'Manage my account'}</h2>
     <div class="panel">
       <h3>{profile.alias}</h3>
       <p>Hunter ID · {profile.id.slice(0, 8).toUpperCase()}</p>
@@ -163,30 +184,60 @@
   .action {
     margin-top: 1rem;
   }
+  .comparison .action {
+    border-color: #536575;
+  }
+  .comparison .replace {
+    background: #15273a;
+    border-color: transparent;
+  }
+  .comparison p {
+    max-width: 49ch;
+    color: #c9d6e5;
+  }
+  .comparison .earth-note {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--secondary);
+  }
   table {
     width: 100%;
     text-align: left;
-    font-size: clamp(0.85rem, 2vw, 1rem);
+    border-collapse: separate;
+    border-spacing: 0;
+    padding: 2px 1rem 3px;
+    border-radius: var(--group-radius);
+    background: var(--group);
+    font-variant-numeric: tabular-nums;
   }
   th,
   td {
     padding: 0.8rem 0.25rem;
     border-bottom: 1px solid var(--outline);
-    width: 33.33%;
   }
-  th:not(:first-child),
-  td {
-    text-align: center;
+  th:first-child {
+    padding-left: 0.5rem;
+    width: 39%;
+  }
+  th:last-child,
+  td:last-child {
+    text-align: right;
+    padding-right: 0.625rem;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    color: #bedbfa;
   }
   th {
     font-weight: 600;
   }
-  table a {
-    color: var(--sky);
+  table a:hover {
     text-decoration: underline;
     text-underline-offset: 0.25rem;
   }
-  .warning {
+  .comparison .warning {
     color: #ffda89;
   }
   details {
@@ -224,6 +275,24 @@
     border: 1px solid #8797a8;
     border-radius: 0.55rem;
     margin-top: 1rem;
+  }
+  @media (max-width: 700px) {
+    table {
+      padding: 1px 0.5625rem 2px;
+      font-size: 0.875rem;
+    }
+    .comparison .action {
+      width: 100%;
+      font-size: 0.9375rem;
+    }
+    .comparison p {
+      font-size: 0.9375rem;
+    }
+    .comparison .earth-note {
+      font-size: 0.8125rem;
+      text-align: center;
+      max-width: none;
+    }
   }
   @media (max-width: 390px) {
     .panel p,

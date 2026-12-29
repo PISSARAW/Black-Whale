@@ -2,7 +2,7 @@
   import { tick } from 'svelte'
   import HunterMark from './HunterMark.svelte'
   import Services from './Services.svelte'
-  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
+  import ArchiveIcon from './ArchiveIcon.svelte'
   import Icon from './Icon.svelte'
   import type { Run } from './account'
 
@@ -74,8 +74,8 @@
         {:else}
           <p>
             {fr
-              ? 'Retrouve ta licence, tes favoris et ta progression.'
-              : 'Access your license, favorites and reading progress.'}
+              ? 'Utilise la clé affichée à la création de ton compte.'
+              : 'Use the key shown when you created your account.'}
           </p>
         {/if}
       </header>
@@ -161,7 +161,7 @@
                 <details>
                   <summary>
                     {fr ? 'Où trouver ma clé ?' : 'Where can I find my key?'}
-                    <VoyageIcon name="chevron" size={15} />
+                    <Icon name="down" size={16} />
                   </summary>
                   <p>
                     {fr
@@ -185,7 +185,7 @@
     {#if !issued}
       <nav aria-label={fr ? 'Sur cet appareil' : 'On this device'}>
         <a href="#earth-book">
-          <VoyageIcon name="globe" size={18} />{fr
+          <ArchiveIcon name="globe" size={22} />{fr
             ? 'Mon carnet Hunter Earth'
             : 'My Hunter Earth notebook'}
         </a>
@@ -230,7 +230,8 @@
   }
   header p {
     max-width: 31ch;
-    text-wrap: pretty;
+    color: #c4d2df;
+    text-wrap: balance;
   }
   .controls {
     padding-top: 3.5rem;
@@ -239,11 +240,10 @@
     position: relative;
     display: flex;
     align-items: center;
-    border: 1px solid #a1b9d1;
+    border: 1px solid var(--sky);
     border-radius: 0.55rem;
   }
   .field:focus-within {
-    border-color: var(--sky);
     box-shadow: inset 0 0 0 1px var(--sky);
   }
   label {
@@ -358,9 +358,6 @@
     }
     .gate h1 {
       margin-top: 1.3rem;
-    }
-    header p {
-      max-width: none;
     }
     .controls {
       padding: 2rem 0 2.5rem;

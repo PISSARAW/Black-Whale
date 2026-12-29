@@ -1,23 +1,18 @@
 <script lang="ts">
   const paths = {
-    close: 'M6 6l12 12M18 6 6 18',
-    eye: 'M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    close: 'M4 5 6 3l6 7 6-7 2 2-6 7 6 7-2 2-6-7-6 7-2-2 6-7Z',
+    eye: 'M1 12Q11-4 23 12 12 27 1 12Zm3 0q8 10 16 0-8-9-16 0Z',
     hidden:
-      'm3 3 18 18 M9.5 5.4 12 5c6.3 0 10 7 10 7s-.8 1.6-2.5 3.3 M6 7C3.4 9 2 12 2 12s3.7 7 10 7q2 0 4.5-1.2 M10 10a3 3 0 0 0 4 4',
-    user: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-1a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v1',
-    sync: 'M4 10a8.3 8.3 0 0 1 14.5-3l1.5 2m0-5v5h-5 M20 14a8.3 8.3 0 0 1-14.5 3L4 15m0 5v-5h5',
-    save: 'M6 3h12v18l-6-4-6 4z',
-    book: 'M12 6C10 4 6 4 2 5v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-4-1-8-1-10 1v14',
-    shield: 'M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z m-3.5 10 2.5 2.5 4.5-5',
-    out: 'M10 3H5q-2 0-2 2v14q0 2 2 2h5 M10 12h11m-4-4 4 4-4 4',
-    next: 'm9 6 6 6-6 6',
-    back: 'M20 12H4m7-7-7 7 7 7',
-    award: 'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7',
-    external: 'M6 18 18 6M7 6h11v11',
-    flip: 'M3 11a9 9 0 1 1 3 8M3 5v6h6',
-    download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
-    copy: 'M9 9h12v12H9zM15 5V3H3v12h2',
-    check: 'm4 12 5 5L20 6',
+      'm2 3 2-2 18 20-2 2-4-5Q7 21 1 12l5-5Zm2 9q4 5 10 4l-6-7Q5 10 4 12Zm6-7q8-2 13 7l-4 5-2-2 3-3q-3-4-8-4Z',
+    out: 'M3 2h11v5h-2V4H7l3 2v14l-7 2Zm9 9h6l-2-4 7 5-7 5 2-4h-6Z',
+    next: 'M8 4 17 12 8 20 7 19 13 12 7 5Z',
+    down: 'M4 8 5 7 12 13 19 7 20 8 12 17Z',
+    back: 'M1 12 11 4 8 10.5 22 11v2l-14 .5 3 6.5Z',
+    external: 'm4 18 11-11-6-1 1-2h10v10l-2 1-1-6L6 20Z',
+    flip: 'M2 3l3 3q8-8 15 0t-2 14q-8 5-14-3l2-1q6 6 12 0 4-6-2-10-5-3-9 2l3 3H2Z',
+    download: 'M10 2h4v10l5-2-7 8-7-8 5 2ZM2 15h2v5h16v-5h2v7H2Z',
+    copy: 'M3 2h13v3H6v12H3Zm5 5h10l4 4v11H8Zm2 2v11h10v-8h-4V9Z',
+    check: 'm2 12 3-2 5 5L21 3l1 2-12 16Z',
   }
   export let name: keyof typeof paths
   export let size = 21
@@ -27,15 +22,15 @@
   width={size}
   height={size}
   viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.8"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  fill="currentColor"
+  fill-rule="evenodd"
   aria-hidden="true"
   focusable="false"
 >
   <path d={paths[name]} />
+  {#if name === 'eye'}
+    <path d="M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0Zm2-1a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0Z" />
+  {/if}
 </svg>
 
 <style>

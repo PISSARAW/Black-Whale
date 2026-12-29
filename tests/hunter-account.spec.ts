@@ -21,6 +21,7 @@ test('Hunter ID keeps sign-in above the fold and shows the new key only once', a
     return route.fulfill({ json: { profile, key: secret } })
   })
   await page.goto('/fr/hunter')
+  await expect(page.getByText('Utilise la clé affichée à la création de ton compte.')).toBeVisible()
   const submit = page.getByRole('button', { name: 'Me connecter' })
   await expect(submit).toBeInViewport({ ratio: 1 })
   const key = page.getByLabel('Clé secrète', { exact: true })
@@ -97,14 +98,25 @@ test('Hunter ID compares and merges favorites, saves on request and signs out', 
   const back = page.getByRole('link', { name: 'Retour au profil' })
   const backup = page.getByRole('link', { name: /Sauvegarde manuelle/ })
   await expect(backup).toContainText('Listes de favoris différentes')
+  await expect(backup).toContainText('Ch. 370')
+  await expect(backup).toContainText('Sans limite')
   await expect(backup).toContainText('Comparer')
   await backup.click()
   await expect(page.getByRole('heading', { name: 'Sauvegarde manuelle' })).toBeInViewport()
+  await expect(
+    page.getByText('Les deux listes ont la même taille, mais leur contenu diffère.'),
+  ).toBeVisible()
   await page.getByRole('button', { name: /Ajouter les favoris/ }).click()
   await expect(page.getByText('Favoris fusionnés.')).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Remplacer la sauvegarde' }),
+  ).toHaveAccessibleDescription(
+    'Ton compte passera de 1 à 2 favoris. La limite du chapitre 370 sera supprimée.',
+  )
   expect(requests).toEqual(['login'])
   await page.getByRole('button', { name: 'Remplacer la sauvegarde' }).click()
   await expect(page.getByText('Sauvegarde effectuée.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Remplacer la sauvegarde' })).toHaveCount(0)
   await back.click()
   await expect(backup).toHaveAccessibleName(/À jour/)
   await page.getByRole('link', { name: /Carnet Hunter Earth/ }).click()
@@ -162,8 +174,46 @@ test('The profile edits the device limit without overwriting the account', async
   await form.locator('button[value="apply"]').click()
   await expect(limit).toContainText('Ch. 365')
   await page.getByRole('link', { name: /Manual backup.*Compare/ }).click()
-  await expect(page.getByRole('row', { name: /Chapter 365 370/ })).toBeVisible()
-  await page.getByRole('button', { name: /Apply on this device/ }).click()
-  await expect(page.getByRole('row', { name: /Chapter 370 370/ })).toBeVisible()
+  await expect(page.getByRole('row', { name: 'This device Ch. 365 0' })).toBeVisible()
+  await expect(page.getByRole('row', { name: 'Hunter ID Ch. 370 1' })).toBeVisible()
+  await page.getByRole('button', { name: 'Limit to chapter 370' }).click()
+  await expect(page.getByRole('row', { name: 'This device Ch. 370 0' })).toBeVisible()
   await expect(page).toHaveURL(/\/hunter#sync$/)
+})
+
+test('The profile and backup show both changes in the same order without saving', async ({
+  page,
+}) => {
+  const saved = { ...profile, favorites: ['one', 'two'] }
+  await page.addInitScript(() =>
+    localStorage.setItem('black-whale.theories.favorites.v1', '["one","two","three"]'),
+  )
+  await page.route('**/hunter/session', (route) => {
+    expect(route.request().method()).toBe('GET')
+    return route.fulfill({ json: { profile: saved } })
+  })
+  await page.goto('/fr/hunter')
+  const main = page.getByRole('main')
+  const compare = main.getByRole('link', { name: /Comparer/ })
+  await expect(compare).toHaveAccessibleName(
+    /Cet appareil Sans limite 3 favoris Hunter ID Ch\. 370 2 favoris/,
+  )
+  await compare.click()
+  await expect(main.getByRole('row', { name: 'Cet appareil Sans limite 3' })).toBeVisible()
+  await expect(main.getByRole('row', { name: 'Hunter ID Ch. 370 2' })).toBeVisible()
+  await expect(
+    main.getByRole('button', { name: 'Remplacer la sauvegarde' }),
+  ).toHaveAccessibleDescription(
+    'Ton compte passera de 2 à 3 favoris. La limite du chapitre 370 sera supprimée.',
+  )
+  await expect(main.getByRole('button', { name: 'Limiter au chapitre 370' })).toBeVisible()
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const nav = main.getByRole('navigation', { name: 'Hunter ID' })
+  await expect(nav.getByRole('link', { name: 'Gérer mon compte' })).toBeVisible()
+  await main.locator('.content').getByRole('link', { name: 'Vue d’ensemble' }).click()
+  await expect(nav.getByRole('link', { name: 'Vue d’ensemble' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await expect(compare).toBeVisible()
 })

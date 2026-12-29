@@ -2,7 +2,7 @@
   import HunterMark from './HunterMark.svelte'
   import Services from './Services.svelte'
   import Icon from './Icon.svelte'
-  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
+  import ArchiveIcon from './ArchiveIcon.svelte'
   import Notebook from '$lib/earth/bridge/Notebook.svelte'
   import ProfileOverview from './ProfileOverview.svelte'
   import Settings from './Settings.svelte'
@@ -19,9 +19,9 @@
   export let busy: boolean
   export let message: string
   $: items = [
-    ['#profile', 'user', fr ? 'Mon profil' : 'My profile'],
+    ['#profile', 'terminal', fr ? 'Vue d’ensemble' : 'Overview'],
     ['#earth-book', 'globe', fr ? 'Carnet Hunter Earth' : 'Hunter Earth notebook'],
-    ['#account', 'shield', fr ? 'Mon compte' : 'My account'],
+    ['#account', 'key', fr ? 'Gérer mon compte' : 'Manage my account'],
   ] as const
   $: section = view === '#sync' ? view : (items.find(([hash]) => hash === view)?.[0] ?? '#profile')
 </script>
@@ -37,9 +37,7 @@
     <nav aria-label="Hunter ID">
       {#each items as [hash, icon, label] (hash)}
         <a href={hash} aria-current={section === hash ? 'page' : undefined}>
-          {#if icon === 'globe'}<VoyageIcon name="globe" size={22} />{:else}<Icon
-              name={icon}
-            />{/if}
+          <ArchiveIcon name={icon} />
           {label}
         </a>
       {/each}
@@ -53,6 +51,11 @@
       <h2 class="title">{fr ? 'Mon carnet' : 'My notebook'}</h2>
       {#key labels}<Notebook {fr} {labels} />{/key}
     {:else}
+      {#if section === '#sync'}
+        <a class="overview desktop-only" href="#profile">
+          <Icon name="back" size={23} />{items[0][2]}
+        </a>
+      {/if}
       <Settings {profile} {limit} {run} {fr} {busy} sync={section === '#sync'} bind:message />
     {/if}
   </div>
@@ -67,8 +70,8 @@
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    column-gap: clamp(3rem, 7.5vw, 7rem);
-    width: min(100%, 78rem);
+    column-gap: clamp(2rem, 7vw, 5rem);
+    width: min(100%, 71rem);
     margin-inline: auto;
     padding: clamp(2rem, 6svh, 4rem) var(--page-gutter) 4rem;
   }
@@ -88,7 +91,7 @@
     align-items: center;
     padding: 0.85rem 1rem;
     gap: 1rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
     color: #c3ceda;
     min-height: 3.25rem;
@@ -101,7 +104,7 @@
   nav a[aria-current] {
     background: #192e43;
     color: var(--sky);
-    font-weight: 700;
+    font-weight: 600;
   }
   .services {
     margin: 1.3rem 1rem 0;
@@ -112,8 +115,20 @@
     grid-area: 1 / 2 / 3 / 3;
     min-width: 0;
     width: 100%;
-    max-width: 40.5rem;
-    margin-inline: auto;
+    max-width: 41.5rem;
+    margin-inline-start: auto;
+  }
+  .overview {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    color: var(--sky);
+  }
+  .overview:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .content .title {
     margin: 0 0 1.5rem;
@@ -135,6 +150,12 @@
     }
     .menu h1 {
       margin: 0;
+    }
+    .overview {
+      display: none;
+    }
+    .content {
+      margin-inline: auto;
     }
     nav {
       display: none;

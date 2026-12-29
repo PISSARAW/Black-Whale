@@ -1,187 +1,454 @@
-@media (max-width: 1100px) {
-  .archive .archive-grid {
-    grid-template-columns: 1fr;
+#nendex-bw .expanded .nd-details,
+#nendex-bw .expanded #nd-brand,
+#nendex-bw .expanded .nd-reel,
+#nendex-bw .expanded .nd-caption {
+  display: none;
+}
+#nendex-bw .expanded .nd-model {
+  inset: 0 10%;
+}
+#nendex-bw .expanded .nd-studio:after {
+  background: linear-gradient(0deg, #02050988, transparent 19%);
+}
+#nendex-bw .expanded .nd-main {
+  min-height: max(560px, 100svh - var(--header-height));
+}
+#nendex-bw .plain .nd-main {
+  color: #1a2934;
+}
+#nendex-bw .plain .nd-studio:after {
+  opacity: 0;
+}
+#nendex-bw .plain :is(#specimen-name, #nd-alias, #nd-desc, .nd-caption, #nd-scale, .nd-details) {
+  color: #152938;
+  text-shadow: none;
+}
+#nendex-bw .plain .nd-meta,
+#nendex-bw .plain .nd-label {
+  color: #21578d;
+}
+#nendex-bw .plain .nd-extra,
+#nendex-bw .plain #nd-drag {
+  border-color: #22354544;
+}
+#nendex-bw .plain .nd-frame[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #152938,
+    inset 0 0 0 2px white;
+}
+#nendex-bw .plain #nd-go {
+  background: #19334b;
+  color: #f8fafd;
+}
+#nendex-bw .plain #nd-go:hover {
+  background: #275681;
+}
+@container nd (max-width:945px) {
+  #nendex-bw .nd-header {
+    gap: 9px;
   }
-
-  .archive .catalogue-tools {
-    display: grid;
-    grid-template-columns: minmax(14rem, 1fr) auto;
-    align-items: end;
-    gap: 1rem;
+  #nendex-bw .nd-search {
+    width: 35%;
+    min-width: 227px;
   }
-
-  .archive .filters {
-    margin-top: 0;
+  #nendex-bw .nd-search input {
+    font-size: 14px;
+    padding-left: 4px;
   }
-
-  .archive .entry-list {
-    max-height: none;
-    grid-auto-columns: minmax(13rem, 26vw);
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    border-bottom: 1px solid var(--line-default);
-    scroll-snap-type: x proximity;
+  #nendex-bw #nd-filters button {
+    padding: 0 11px;
+    font-size: 13px;
   }
-
-  .archive .entry {
-    border-right: 1px solid var(--line-subtle);
-    scroll-snap-align: start;
+  #nendex-bw .nd-shell {
+    --pad: 4.7cqw;
+    --distance: 13px;
   }
-
-  .archive .specimen-panel {
-    height: clamp(34rem, calc(100dvh - 16rem), 40rem);
-    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  #nendex-bw .nd-reel {
+    margin-right: 8%;
+  }
+  #nendex-bw .nd-caption {
+    right: 8%;
+  }
+  #nendex-bw .nd-cta {
+    gap: 4px;
+  }
+  #nendex-bw #nd-go {
+    padding: 0 19px;
+  }
+  #nendex-bw #nd-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
-  .archive {
-    padding-top: 2rem;
+@container nd (max-width:824px) {
+  #nendex-bw .nd-shell {
+    --distance: 11px;
   }
-
-  .archive .archive-header {
-    align-items: flex-start;
+  #nendex-bw .nd-header {
+    gap: 8px;
   }
-
-  .archive .archive-status {
+  #nendex-bw .nd-header button {
+    height: 39px;
+    width: 39px;
+  }
+  #nendex-bw .nd-search,
+  #nendex-bw #nd-filters,
+  #nendex-bw .nd-switch {
+    height: 45px;
+  }
+  #nendex-bw .nd-search {
+    width: 37%;
+    min-width: 203px;
+  }
+  #nendex-bw #nd-filters button {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  #nendex-bw .nd-main {
+    grid-template-columns: 43% 1fr;
+  }
+  #nendex-bw .nd-reel {
+    margin-right: 12%;
+  }
+  #nendex-bw .nd-caption {
+    right: 12%;
+  }
+  #nendex-bw .nd-frame {
+    width: 45px;
+    border-radius: 10px;
+  }
+  #nendex-bw .nd-adjust {
+    gap: 5px;
+  }
+  #nendex-bw #nd-brand {
+    font-size: 17px;
+    gap: 6px;
+    top: 3px;
+  }
+  #nendex-bw #nd-brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  #nendex-bw .nd-cta button {
+    font-size: 14px;
+    height: 44px;
+  }
+  #nendex-bw #specimen-name {
+    font-size: 47px;
+  }
+  #nendex-bw #specimen-name.long {
+    font-size: 35px;
+  }
+  #nendex-bw #nd-desc {
+    line-height: 1.55;
+    margin-top: 18px;
+  }
+  #nendex-bw .nd-details {
+    padding-bottom: 24px;
+  }
+  #nendex-bw .nd-cta {
+    margin-top: 20px;
+  }
+  #nendex-bw .nd-meta {
+    font-size: 11px;
+    gap: 10px;
+  }
+  #nendex-bw .nd-search input {
+    font-size: 14px;
+  }
+}
+@container nd (max-width:735px) {
+  #nendex-bw #nd-brand span {
     display: none;
   }
-
-  .archive .catalogue-tools {
-    grid-template-columns: 1fr;
+  #nendex-bw .nd-reel {
+    margin-right: 17%;
   }
-
-  .archive .filters {
-    margin-top: 0.25rem;
+  #nendex-bw .nd-caption {
+    right: 17%;
   }
-
-  .archive .entry-list {
-    grid-auto-columns: minmax(12rem, 72vw);
+  #nendex-bw #nd-filters button {
+    padding-inline: 8px;
+    font-size: 12px;
   }
-
-  .archive .specimen-panel {
-    height: auto;
-    grid-template-columns: 1fr;
+  #nendex-bw .nd-search {
+    min-width: 182px;
   }
-
-  .archive .viewer {
-    aspect-ratio: 4 / 3;
-    min-height: 23rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--line-default);
+  #nendex-bw #specimen-name {
+    font-size: 43px;
   }
-
-  .archive .dossier {
-    max-height: none;
-    overflow: visible;
-  }
-
-  .archive .viewer-topline span:first-child {
-    max-width: 70%;
-  }
-
-  .archive .dossier {
-    padding: 1.25rem;
-  }
-
-  .archive .technique-card,
-  .archive .action-row {
-    grid-template-columns: 1fr;
-  }
-
-  .archive .technique-card button {
-    width: 100%;
+  #nendex-bw #nd-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (max-width: 480px) {
-  .archive {
-    padding-right: 1rem;
-    padding-left: 1rem;
+@container nd (max-width:655px) {
+  #nendex-bw .nd-shell {
+    --pad: clamp(22px, 6.1cqw, 38px);
+    --distance: 12px;
+    --scene: clamp(442px, 109cqw, 586px);
+    --under: 93px;
   }
-
-  .archive .archive-header {
-    padding-bottom: 1.5rem;
+  #nendex-bw .nd-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
   }
-
-  .archive .title-block h1 {
-    font-size: clamp(2.75rem, 18vw, 4rem);
+  #nendex-bw .nd-search {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
   }
-
-  .archive .title-block > p:last-child {
-    margin-top: 0.65rem;
-    font-size: 0.8rem;
+  #nendex-bw .nd-header .nd-nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: fit-content;
+    max-width: 100%;
   }
-
-  .archive .archive-grid {
-    gap: 1rem;
-    margin-top: 1.25rem;
+  #nendex-bw #nd-filters {
+    height: 39px;
+    padding: 2px;
   }
-
-  .archive .filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.2rem;
+  #nendex-bw #nd-filters button {
+    height: 35px;
+    font-size: 13px;
+    padding: 0 12px;
   }
-
-  .archive .filters button {
-    flex: 0 0 auto;
+  #nendex-bw .nd-switch {
+    grid-column: 2;
+    grid-row: 1;
   }
-
-  .archive .entry-list {
-    grid-auto-columns: minmax(11.5rem, 82vw);
+  #nendex-bw .nd-search input {
+    font-size: 15px;
   }
-
-  .archive .entry {
-    min-height: 4.75rem;
+  #nendex-bw .nd-main,
+  #nendex-bw .expanded .nd-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
   }
-
-  .archive .viewer {
-    aspect-ratio: 1 / 1;
-    min-height: 20rem;
+  #nendex-bw .nd-studio {
+    position: relative;
+    inset: auto;
+    height: var(--scene);
+    flex: none;
   }
-
-  .archive .viewer-topline {
-    top: 0.85rem;
-    right: 0.85rem;
-    left: 0.85rem;
-    font-size: 0.6rem;
+  #nendex-bw .nd-studio:after {
+    background: linear-gradient(0deg, #04080e 0%, rgba(4, 8, 14, 0.68) 6%, transparent 23%);
+    pointer-events: none;
   }
-
-  .archive .interaction-hint {
-    bottom: 0.9rem;
-    font-size: 0.6rem;
+  #nendex-bw .nd-model,
+  #nendex-bw .expanded .nd-model {
+    inset: 0;
   }
-
-  .archive .dossier-heading {
-    padding-bottom: 1.1rem;
+  #nendex-bw .nd-orbit {
+    top: 23%;
+    height: 57%;
   }
-
-  .archive .dossier h2 {
-    max-width: 12ch;
-    font-size: clamp(1.8rem, 12vw, 2.45rem);
+  #nendex-bw #nd-fx {
+    top: auto;
+    bottom: 16%;
   }
-
-  .archive .aura-sample {
-    transform: scale(0.8);
-    transform-origin: top right;
+  #nendex-bw .nd-adjust {
+    bottom: 13px;
+    gap: 6px;
   }
-
-  .archive .description {
-    margin: 1.15rem 0;
+  #nendex-bw #nd-scale {
+    display: none;
   }
-
-  .archive .toast {
-    right: 1rem;
-    bottom: 1rem;
-    left: 1rem;
+  #nendex-bw .nd-details {
+    order: 2;
+    padding: 21px var(--pad) 13px;
+    width: 100%;
+    text-shadow: none;
+  }
+  #nendex-bw #specimen-name {
+    font-size: 43px;
+    margin: 9px 0 7px;
+  }
+  #nendex-bw #specimen-name.medium {
+    font-size: 39px;
+  }
+  #nendex-bw #specimen-name.long {
+    font-size: 34px;
+  }
+  #nendex-bw #nd-desc {
+    margin-top: 13px;
     max-width: none;
+    line-height: 1.5;
+  }
+  #nendex-bw .nd-cta {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  #nendex-bw #nd-info {
+    margin-top: 6px;
+  }
+  #nendex-bw .nd-bottom {
+    position: static;
+    order: 3;
+    display: flex;
+    align-items: flex-start;
+    height: var(--under);
+    margin-top: 0;
+    padding: 13px 0 0;
+  }
+  #nendex-bw #nd-brand {
+    top: calc(var(--scene) - 58px);
+    height: 44px;
+    left: var(--distance);
+  }
+  #nendex-bw #nd-brand span {
+    display: block;
+  }
+  #nendex-bw .nd-reel {
+    margin: 0;
+    gap: 4px;
+  }
+  #nendex-bw #nd-strip {
+    gap: 8px;
+  }
+  #nendex-bw .nd-frame {
+    width: clamp(41px, 12.25cqw, 50px);
+  }
+  #nendex-bw .nd-caption {
+    right: 0;
+    bottom: 8px;
+  }
+  #nendex-bw .nd-reel > button {
+    width: 34px;
+  }
+  #nendex-bw .nd-library,
+  #nendex-bw .nd-noresult {
+    padding-top: 120px;
+  }
+  #nendex-bw .nd-flyout {
+    top: calc(var(--distance) + 52px);
+  }
+  #nendex-bw .expanded .nd-studio {
+    height: max(450px, 100svh - var(--header-height));
+  }
+  #nendex-bw .expanded .nd-bottom {
+    display: none;
+  }
+  #nendex-bw .plain .nd-main {
+    background: #dce5ef;
+  }
+  #nendex-bw .nd-signal {
+    bottom: auto;
+    top: calc(var(--scene) - 113px);
+    font-size: 13px;
+  }
+}
+@container nd (max-width:480px) {
+  #nendex-bw #nd-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 11px;
+  }
+  #nendex-bw .nd-itemtext strong {
+    font-size: 14px;
+  }
+  #nendex-bw .nd-library {
+    padding-inline: 13px;
+  }
+  #nendex-bw .nd-header {
+    gap: 8px;
+  }
+  #nendex-bw .nd-lhead {
+    margin: 6px 0 14px;
+  }
+  #nendex-bw #nd-filters button {
+    padding: 0 11px;
+  }
+  #nendex-bw #nd-cat-title {
+    font-size: 30px;
+  }
+}
+@container nd (max-width:364px) {
+  #nendex-bw .nd-shell {
+    --distance: 8px;
+    --pad: 18px;
+  }
+  #nendex-bw #nd-filters button {
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+  #nendex-bw #nd-brand span {
+    display: none;
+  }
+  #nendex-bw .nd-search input {
+    font-size: 14px;
+  }
+  #nendex-bw .nd-cta button {
+    font-size: 14px;
+  }
+  #nendex-bw .nd-cta {
+    gap: 4px;
+  }
+  #nendex-bw #nd-go {
+    padding-inline: 18px;
+  }
+  #nendex-bw .nd-header {
+    gap: 6px;
+  }
+  #nendex-bw #specimen-name {
+    font-size: 39px;
+  }
+}
+@media (pointer: coarse) {
+  #nendex-bw .nd-command input,
+  #nendex-bw .nd-search input {
+    font-size: 16px;
+  }
+  #nendex-bw #nd-filters {
+    min-height: 44px;
+  }
+  #nendex-bw #nd-filters button {
+    min-height: 40px;
+  }
+  #nendex-bw #nd-info {
+    min-height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .archive .aura-sample i,
-  .archive .cry-button:hover .sound-bars i,
-  .archive .technique-flash {
-    animation: none;
+  #nendex-bw * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@container nd (min-width:656px) {
+  #nendex-bw .nd-shell:not(.expanded) .nd-model {
+    inset: 0 0 0 41%;
+    mask-image: linear-gradient(to right, transparent, #000 6.5%, #000 98.5%, transparent);
+  }
+  #nendex-bw .nd-details {
+    padding-right: 1.3cqw;
+  }
+  #nendex-bw .nd-caption {
+    bottom: 8px;
+  }
+}
+@container nd (min-width:656px) and (max-width:825px) {
+  #nendex-bw .nd-shell:not(.expanded) .nd-model {
+    left: 42%;
+  }
+  #nendex-bw .nd-details {
+    padding-right: 1.6cqw;
+  }
+}
+@container nd (min-width:330px) and (max-width:364px) {
+  #nendex-bw #nd-brand span {
+    display: inline;
+  }
+}
+
+@container nd (min-width:656px) {
+  #nendex-bw .nd-library,
+  #nendex-bw .nd-noresult {
+    min-height: max(555px, 100svh - var(--header-height));
+  }
+}
+@container nd (max-width:655px) {
+  #nendex-bw .nd-caption {
+    bottom: 5px;
   }
 }

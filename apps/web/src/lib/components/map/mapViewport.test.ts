@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fittedMapTransform } from './mapViewport'
+import { fittedMapTransform, readingFrame } from './mapViewport'
 
 describe('fittedMapTransform', () => {
   it('centres a small deck and fits its hull instead of its empty SVG margins', () => {
@@ -36,5 +36,22 @@ describe('fittedMapTransform', () => {
         drawing: { x: 0, y: 0, width: 0, height: 0 },
       }),
     ).toEqual({ x: 0, y: 0, scale: 1 })
+  })
+})
+
+describe('portrait reading frame', () => {
+  const box = { x: 100, y: 80, width: 800, height: 440 }
+  it('uses the spare height while keeping the hull centred and its ends reachable', () => {
+    const viewport = { width: 390, height: 510 }
+    const area = readingFrame(viewport, box)
+    expect(area.x + area.width / 2).toBe(500)
+    expect(area.height).toBe(box.height)
+    expect(area.width).toBeCloseTo(box.width / 1.55)
+    expect(area.width).toBeGreaterThan(box.width / 2)
+  })
+  it('keeps the original framing for landscape, compact decks and tablets', () => {
+    expect(readingFrame({ width: 390, height: 280 }, box)).toBe(box)
+    expect(readingFrame({ width: 800, height: 960 }, box)).toBe(box)
+    expect(readingFrame({ width: 390, height: 500 }, { ...box, width: 300 }).width).toBe(300)
   })
 })

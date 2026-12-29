@@ -7,6 +7,7 @@ export type Point = { x: number; y: number }
 export type Area = { deck: string; slug: string; color: string; label: string }
 export type Journey = {
   path: RoutePlace[]
+  passages?: string[]
   step: number
   doors: Record<string, readonly number[]>
 }

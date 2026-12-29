@@ -1,6 +1,7 @@
+import { labelVisibility } from './planLabels'
 import type panzoom from 'panzoom'
 import type { ShipSession, Bounds } from '../ship/shipSession.svelte'
-import { fittedMapTransform } from './mapViewport'
+import { fittedMapTransform, readingFrame } from './mapViewport'
 
 type Pan = ReturnType<typeof panzoom>
 type View = { x: number; y: number; scale: number }
@@ -11,21 +12,13 @@ function dimensions(node: HTMLElement, svg: SVGSVGElement) {
   return { viewport, viewBox, ink }
 }
 
-function labelVisibility(svg: SVGSVGElement, ratio: number) {
-  for (const label of svg.querySelectorAll<SVGTextElement>('text')) {
-    const height = Number.parseFloat(getComputedStyle(label).fontSize) * ratio
-    const major = label.classList.contains('level-title')
-    label.style.visibility = major || height >= 8.5 ? '' : 'hidden'
-  }
-}
-
 function drawingBounds(node: HTMLElement, svg: SVGSVGElement) {
   if (node.classList.contains('overview')) {
     return svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox() ?? svg.getBBox()
   }
   return svg.getBBox()
 }
-type Options = { key: string; reset?: boolean; deck: string | null; box?: Bounds }
+type Options = { key: string; reset?: boolean; whole?: boolean; deck: string | null; box?: Bounds }
 function targetBounds(options: Options, focus: ShipSession['focus']) {
   if (options.box) return options.box
   if (focus && focus.deck === options.deck && options.key === options.deck) return focus.box
@@ -76,11 +69,13 @@ export function mapCamera(session: ShipSession) {
     const { viewBox, viewport, ink } = dimensions(node, svg)
     fittedViewport = viewport
     const drawing = drawingBounds(node, svg)
-    fitted = fittedMapTransform({ viewport, viewBox, drawing })
+    const frame = key === options.deck ? readingFrame(viewport, drawing) : drawing
+    fitted = fittedMapTransform({ viewport, viewBox, drawing: frame })
     const saved = memory.get(key)
     let target = fitted
     const box = targetBounds(options, session.focus)
-    if (!options.reset && box) target = fittedMapTransform({ viewport, viewBox, drawing: box })
+    if (options.whole) target = fittedMapTransform({ viewport, viewBox, drawing })
+    else if (!options.reset && box) target = fittedMapTransform({ viewport, viewBox, drawing: box })
     else if (!options.reset && saved) {
       const scale = Math.min(9, Math.max(0.5, saved.scale * fitted.scale))
       target = {

@@ -1,7 +1,7 @@
 /** Work in screen pixels. Panzoom scales the drawing but badges keep their type size. */
 export type Box = Pick<DOMRect, 'x' | 'y' | 'width' | 'height'>
 
-function intersects(a: Box, b: Box) {
+export function intersects(a: Box, b: Box) {
   return (
     a.x < b.x + b.width + 3 &&
     b.x < a.x + a.width + 3 &&
@@ -27,9 +27,23 @@ for (let r = 16; r <= 192; r += 16) {
   }
 }
 
-export function placeBadges(badges: Box[], bounds: Box, labels: Box[]) {
+type Drawing = Box & { viewport?: Box }
+
+function placementArea(base: Box, drawing: Drawing) {
+  const view = drawing.viewport
+  if (!view || view.width >= drawing.width) return drawing
+  // Only keep badges in view when the anchor itself is on screen.
+  const centre = base.x + base.width / 2
+  if (centre < view.x || centre > view.x + view.width) return drawing
+  const x = Math.max(drawing.x, view.x + 5)
+  const right = Math.min(drawing.x + drawing.width, view.x + view.width - 5)
+  return { x, y: drawing.y, width: right - x, height: drawing.height }
+}
+
+export function placeBadges(badges: Box[], drawing: Drawing, labels: Box[]) {
   const placed: Box[] = []
   return badges.map((base) => {
+    const bounds = placementArea(base, drawing)
     const candidates = offsets.map(({ x, y }) => ({
       x: base.x + x,
       y: base.y + y,
@@ -66,7 +80,7 @@ export function layoutMarkers(layer: HTMLElement) {
   const bounds = layer.getBoundingClientRect()
   const labels: Box[] = [
     ...svg.querySelectorAll('text'),
-    ...(layer.parentElement?.querySelectorAll('.map-ink [role=button] rect') ?? []),
+    ...(layer.parentElement?.querySelectorAll('.map-ink [role=button] rect, .map-ink .sign') ?? []),
   ]
     .filter((el) => getComputedStyle(el).visibility !== 'hidden')
     .map((el) => el.getBoundingClientRect())
@@ -78,9 +92,11 @@ export function layoutMarkers(layer: HTMLElement) {
   const markers = [...layer.querySelectorAll<HTMLElement>('.marker-group, .object-marker')].filter(
     (el) => el.offsetWidth,
   )
+  const viewport = layer.closest('.map-frame')?.getBoundingClientRect()
+  const { x, y, width, height } = bounds
   const shifts = placeBadges(
     markers.map((el) => anchor(el, bounds)),
-    bounds,
+    { x, y, width, height, viewport },
     labels,
   )
   markers.forEach((el, i) => {

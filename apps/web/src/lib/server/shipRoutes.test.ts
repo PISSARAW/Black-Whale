@@ -38,3 +38,21 @@ describe('map travel planner', () => {
     expect(shipAtlas([])).toEqual({ edges: [], places: [] })
   })
 })
+
+describe('deck details', () => {
+  it('only includes furnishings for admitted spaces and omits the source notes', () => {
+    const screening = [{ slug: 'tier-2-screening-room' }]
+    expect(shipAtlas(screening, 1).details).toBeUndefined()
+    const ink = shipAtlas(screening).details!
+    expect(Object.keys(ink)).toEqual(['tier-2'])
+    const details = ink['tier-2']
+    expect(details.large.match(/M/g)?.length).toBeGreaterThanOrEqual(12)
+    expect(details.doors).toContain('L')
+    expect(JSON.stringify(ink)).not.toContain('Ch.')
+    const without = shipAtlas([{ slug: 'tier-2-ministry-of-justice' }])
+    expect(without.details?.['tier-2'].large).toBe('')
+  })
+  it('does not present retractable gangways as stairs', () => {
+    expect(shipAtlas([{ slug: 'tier-2-screening-room' }]).details?.['tier-2'].stairs).toEqual([])
+  })
+})

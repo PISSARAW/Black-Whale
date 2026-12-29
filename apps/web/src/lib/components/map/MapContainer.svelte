@@ -13,6 +13,7 @@
   import { mapCamera } from './mapCamera'
   import { extent } from './journey'
   import { shipSession, type Point } from '../ship/shipSession.svelte'
+  import DeckLocator from './DeckLocator.svelte'
   import ChartScale from './ChartScale.svelte'
   import MapInk from './MapInk.svelte'
   const session = shipSession()
@@ -46,7 +47,7 @@
     window.setTimeout(syncZoom, 180)
   }
 
-  function restore(reset = false, point?: Point) {
+  function restore(reset = false, point?: Point | 'whole') {
     if (!pz || !containerEl) return
     const deck = mapState.selectedTier
     const key = mapState.selectedLocationId ?? deck ?? 'overview'
@@ -54,7 +55,8 @@
       key,
       reset,
       deck,
-      box: point ? extent([point]) : undefined,
+      whole: point === 'whole',
+      box: point && point !== 'whole' ? extent([point]) : undefined,
     })
     syncZoom()
   }
@@ -228,6 +230,11 @@
     {/if}
 
     {#if !hasDetailedMap}
+      <DeckLocator
+        {zoomPercent}
+        drawing={containerEl}
+        fit={(full) => restore(true, full ? 'whole' : undefined)}
+      />
       <ChartScale overview={mapState.currentZoomLevel === 'OVERVIEW'} />
     {/if}
     <div class="zoom-controls" data-hatsu-pass aria-label={$t.mapUi.zoomControls}>

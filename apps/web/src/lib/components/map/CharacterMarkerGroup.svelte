@@ -22,6 +22,17 @@
     return passengerPhoto(slug)
   }
   let photo = $derived(group.markers.length === 1 ? portrait(group.markers[0]) : undefined)
+  // Use exactly the identities that the current observer may see in the list.
+  let faces = $derived.by(() => {
+    const photos: string[] = []
+    if (group.markers.length < 2) return []
+    for (const marker of group.markers) {
+      const src = portrait(marker)
+      if (src && !photos.includes(src)) photos.push(src)
+      if (photos.length === (compact ? 1 : 2)) break
+    }
+    return photos
+  })
   let touchHandled = false
   let touchReset: ReturnType<typeof setTimeout> | undefined
   let label = $derived(markerInitials(group.markers[0]?.perceivedIdentity || ''))
@@ -73,6 +84,7 @@
   <button
     type="button"
     class="group-badge"
+    class:portraits={faces.length > 0}
     class:crowd={group.markers.length > 1}
     aria-haspopup={group.markers.length > 1 ? 'dialog' : undefined}
     aria-expanded={group.markers.length > 1 ? open : undefined}
@@ -86,17 +98,14 @@
         alt={group.markers[0].perceivedIdentity}
         width="30"
         height="30"
-      />{:else if group.markers.length > 1}<svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        width="14"
-        height="14"
-        fill="currentColor"
-      >
-        <circle cx="6" cy="5" r="3" /><path
-          d="M.8 14v-1a5.2 5.2 0 0 1 10.4 0v1Zm9-12a3 3 0 0 1 0 6 4.5 4.5 0 0 0 0-6Zm1 7a4.5 4.5 0 0 1 4.4 4.5H13A7 7 0 0 0 10.8 9Z"
-        />
-      </svg><span class="times">×</span>{group.markers.length}{:else}{label}{/if}
+      />{:else if group.markers.length > 1}{#if faces.length}
+        {#each faces as src (src)}<img {src} alt="" width="28" height="28" />{/each}
+      {:else}<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+          <circle cx="6" cy="5" r="3" /><path
+            d="M.8 14v-1a5.2 5.2 0 0 1 10.4 0v1Zm9-12a3 3 0 0 1 0 6 4.5 4.5 0 0 0 0-6Zm1 7a4.5 4.5 0 0 1 4.4 4.5H13A7 7 0 0 0 10.8 9Z"
+          />
+        </svg>{/if}<span class="total"><span class="times">×</span>{group.markers.length}</span
+      >{:else}{label}{/if}
   </button>
   <dialog
     class="group-dialog"
@@ -192,8 +201,42 @@
   }
   .group-badge.crowd {
     border: 0;
-    border-radius: 0.32rem;
+    border-radius: 1.1rem;
     padding: 0 0.36rem;
+  }
+  .group-badge.portraits {
+    padding: 0 0.5rem 0 0;
+    height: 34px;
+    background: transparent;
+    gap: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 2px #04131bbd);
+  }
+  .portraits img {
+    box-sizing: border-box;
+    border: 1.5px solid var(--marker-color);
+    background: #19333e;
+    box-shadow: 0 0 0 1.5px #0e2028;
+  }
+  .portraits img + img {
+    margin-left: -0.8rem;
+  }
+  .portraits .total {
+    position: absolute;
+    inset: auto 0 -2px auto;
+    display: grid;
+    place-items: center;
+    padding: 0 0.22rem;
+    min-width: 1.13rem;
+    height: 1.13rem;
+    border-radius: 1rem;
+    color: #0a1a1e;
+    background: var(--marker-color);
+    border: 1.5px solid #0a1a1e;
+    font: 750 0.68rem/1 var(--font-sans);
+  }
+  .marker-group:not([data-certainty='CONFIRMED']) .portraits img {
+    border-style: dashed;
   }
   .crowd svg {
     color: var(--marker-color);
@@ -202,10 +245,10 @@
     position: absolute;
     clip-path: inset(50%);
   }
-  .compact .crowd {
+  .compact .crowd:not(.portraits) {
     height: 1.55rem;
   }
-  .marker-group:not([data-certainty='CONFIRMED']) .crowd {
+  .marker-group:not([data-certainty='CONFIRMED']) .crowd:not(.portraits) {
     border-bottom: 2px dashed var(--marker-color);
   }
   .group-badge:focus-visible {

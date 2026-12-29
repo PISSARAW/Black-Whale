@@ -2,9 +2,17 @@
   import { page } from '$app/state'
   import { locale } from '$lib/i18n'
   import { anchorFor } from './markerProjection'
-  import type { Point } from '../ship/shipSession.svelte'
+  import { shipSession, type Point } from '../ship/shipSession.svelte'
 
   let { deck, unit, zoom }: { deck: string; unit: number; zoom: (point: Point) => void } = $props()
+
+  const session = shipSession()
+  function labelX(x: number, name: string) {
+    const box = session.bounds
+    if (!box) return x
+    const margin = (name.length * 3.4 + 8) * unit
+    return Math.max(box.x + margin, Math.min(x, box.x + box.width - margin))
+  }
 
   // Short, hand-placed callouts for scales where the room names no longer fit.
   // Only draw locations included in this reader's catalogue.
@@ -23,8 +31,8 @@
       ['tier-1-lifeboats', 'Canots', 'Lifeboats', 800, 480],
     ],
     'tier-2': [
-      ['tier-2-screening-room', 'Projection', 'Screening room', 312, 174],
-      ['tier-2-ministry-of-justice', 'Justice', 'Justice', 682, 519],
+      ['tier-2-screening-room', 'Projection', 'Screening room', 366, 558],
+      ['tier-2-ministry-of-justice', 'Justice', 'Justice', 622, 558],
     ],
     'tier-3': [
       ['tier-3-central-hospital', 'Hôpital', 'Hospital', 755, 72],
@@ -47,15 +55,16 @@
   let labels = $derived(
     (callouts[deck] ?? []).flatMap(([slug, fr, en, x, y]) => {
       const point = anchorFor(deck, slug)
-      return point && visible.has(slug)
-        ? [{ slug, point, name: $locale === 'fr' ? fr : en, x, y }]
-        : []
+      const name = $locale === 'fr' ? fr : en
+      const screen = session.bounds
+      if (screen && point && (point.x < screen.x || point.x > screen.x + screen.width)) return []
+      return point && visible.has(slug) ? [{ slug, point, name, x: labelX(x, name), y }] : []
     }),
   )
 </script>
 
 {#each labels as item (item.slug)}
-  <line x1={item.point.x} y1={item.point.y} x2={item.x} y2={item.y} />
+  <line class="landmark-line" x1={item.point.x} y1={item.point.y} x2={item.x} y2={item.y} />
   <g
     transform={'translate(' + item.x + ' ' + item.y + ') scale(' + unit + ')'}
     role="button"

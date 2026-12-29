@@ -6,6 +6,7 @@
   import { projectPin, resultPins } from './pinProjection'
   import { deckPoint, routeOnDeck } from './journey'
   import type { RouteAtlas, RoutePlace } from '$lib/shipRoutes'
+  import DeckDetails from './DeckDetails.svelte'
   import DeckLandmarks from './DeckLandmarks.svelte'
   let { scale, zoom }: { scale: number; zoom: (point: Point) => void } = $props()
   const session = shipSession()
@@ -16,7 +17,9 @@
   let atlas = $derived(page.data.routeAtlas as RouteAtlas)
   let route = $derived(session.route && deck ? routeOnDeck(session.route, deck) : null)
   let compact = $derived(unit > 1.3)
-  let current = $derived(route?.points[session.route?.step ?? -1])
+  let step = $derived(session.route?.step ?? -1)
+  let current = $derived(route?.points[step])
+  let heading = $derived(route?.segments.find((s) => s.i === step + 1)?.angle)
   let shapes = $derived(
     (atlas?.places ?? []).flatMap((p, index) =>
       p.shape && p.shape.level === deck ? [{ p, index }] : [],
@@ -53,6 +56,9 @@
     bind:clientWidth={width}
     bind:clientHeight={height}
   >
+    {#if deck && atlas && !route && !session.pick && !areas.length && !pins.length}
+      <DeckDetails {deck} {atlas} {unit} />
+    {/if}
     {#if deck && compact && !session.pick && !route && !areas.length && !pins.length && !page.data.trail}
       <DeckLandmarks {deck} {unit} {zoom} />
     {/if}
@@ -78,7 +84,7 @@
         <polyline class="road" points={segment.points} />
       {/each}
       {#each route.segments as segment (segment.i)}
-        <polyline class="journey" points={segment.points} />
+        <polyline class="journey" class:passed={segment.i <= step} points={segment.points} />
       {/each}
       {#each route.points as p, i (i)}
         {#if p && (i === 0 || i === route.points.length - 1)}
@@ -88,7 +94,22 @@
           </g>
         {/if}
       {/each}
-      {#if current}<circle class="waypoint" cx={current.x} cy={current.y} r={unit * 16} />{/if}
+      {#if current}
+        <g transform={'translate(' + current.x + ' ' + current.y + ') scale(' + unit + ')'}>
+          {#if step === 0 || step === route.points.length - 1}
+            <circle class="waypoint" r="16" />
+          {:else}
+            <circle class="here" r="9" />
+            {#if heading != null}
+              <path
+                class="bearing"
+                transform={'rotate(' + heading + ')'}
+                d="M-5 -5L7 0 -5 5 -3 0Z"
+              />
+            {/if}
+          {/if}
+        </g>
+      {/if}
     {/if}
     {#each pins as pin (pin.x + '-' + pin.y)}
       <g
@@ -164,9 +185,21 @@
     stroke: #69f1cf;
     stroke-width: calc(3.5px * var(--unit));
   }
+  .journey.passed {
+    stroke: #6f989a;
+    stroke-dasharray: calc(4px * var(--unit)) calc(5px * var(--unit));
+  }
+  .bearing {
+    fill: #092924;
+  }
+  .here {
+    fill: #71edce;
+    stroke: #0c2b2c;
+    stroke-width: 1.75;
+  }
   .waypoint {
     stroke: #fff9de;
-    stroke-width: calc(2px * var(--unit));
+    stroke-width: 2px;
   }
   .pick-space {
     fill: #68ddbd20;

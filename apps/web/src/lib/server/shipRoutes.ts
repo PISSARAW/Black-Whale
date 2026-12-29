@@ -1,3 +1,5 @@
+import type { Doorway } from '$lib/tour/types'
+import { deckDetails } from './deckDetails'
 import { buildTopology } from '@black-whale/world-model'
 import { ceilingOf, deckOf, theShip } from '$lib/tour/blueprint'
 import type { RouteAtlas } from '$lib/shipRoutes'
@@ -37,13 +39,23 @@ export function shipAtlas(locations: readonly { slug: string }[], limit?: number
       type[1] === 'link' ? type[2] : type[1],
     ])
   }
+  addOpenings(atlas, doorways, topology.passages)
+  if (atlas.places.length) atlas.details = deckDetails(atlas, limit)
+  return atlas
+}
+
+function addOpenings(
+  atlas: RouteAtlas,
+  doorways: Doorway[],
+  passages: { from: string; to: string }[],
+) {
+  const ship = theShip()
   const openings = new Map(doorways.map((d) => [[d.a, d.b].sort().join('|'), d] as const))
-  for (const { from, to } of topology.passages) {
+  for (const { from, to } of passages) {
     const key = [from, to].sort().join('|')
     const door = openings.get(key)
     if (!door || !ship.decks.some((deck) => deck.id === door.tierId)) continue
     atlas.doors ??= {}
     atlas.doors[key] = door.start.map((n, i) => (n + door.end[i]) / 2)
   }
-  return atlas
 }

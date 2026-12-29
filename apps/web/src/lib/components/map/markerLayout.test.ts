@@ -26,4 +26,13 @@ describe('screen-space marker layout', () => {
     expect(move.x).toBeGreaterThanOrEqual(12)
     expect(move.y).toBeGreaterThanOrEqual(10)
   })
+  it('keeps visible portraits clear of the cropped edge without pulling distant rooms into view', () => {
+    const [near, far] = placeBadges(
+      [badge, { ...badge, x: 285 }],
+      { ...bounds, viewport: { x: 50, y: 0, width: 125, height: 220 } },
+      [],
+    )
+    expect(near.x + badge.x + badge.width).toBeLessThanOrEqual(170)
+    expect(far.x).toBe(0)
+  })
 })

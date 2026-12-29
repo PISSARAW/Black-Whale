@@ -32,3 +32,21 @@ export function fittedMapTransform(options: {
     scale,
   }
 }
+
+// On portrait phones centre the working area of wide decks. Keep the whole
+// height in view and never crop more than the outer thirds combined.
+export function readingFrame(viewport: Pick<Rectangle, 'width' | 'height'>, drawing: Rectangle) {
+  if (
+    viewport.width > 600 ||
+    viewport.height < viewport.width ||
+    drawing.width < 1.4 * drawing.height
+  )
+    return drawing
+  const factor = Math.min(
+    1.55,
+    (viewport.height * 0.77 * drawing.width) / (drawing.height * viewport.width),
+  )
+  if (factor <= 1) return drawing
+  const width = drawing.width / factor
+  return { y: drawing.y, height: drawing.height, width, x: drawing.x + (drawing.width - width) / 2 }
+}

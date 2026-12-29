@@ -1,3 +1,4 @@
+import { directions, turnAt, instruction } from './guidance'
 import { describe, it, expect } from 'vitest'
 import { isolateRoom, type RouteAtlas, type RoutePlace } from '$lib/shipRoutes'
 import { mapJourney, routeOnDeck, otherRoute } from './journey'
@@ -90,5 +91,41 @@ describe('search results on the plan', () => {
     expect(onScreen(null, bounds)).toBe(false)
     expect(onScreen({ x: 4, y: 12 }, bounds)).toBe(false)
     expect(onScreen({ x: 5, y: 25 }, bounds)).toBe(true)
+  })
+})
+
+describe('step-by-step navigation', () => {
+  it('merges intermediate doorways along a straight passage without losing the underlying route', () => {
+    const trip = mapJourney(atlas, ['0', '1', '2'], 0)
+    expect(directions(trip).stops).toEqual([0, 2])
+    expect(routeOnDeck(trip, 'tier-1').segments).toHaveLength(2)
+    expect(instruction(trip, directions(trip), true).detail).toContain('c')
+  })
+  it('turns the other way when walking the same corner backwards', () => {
+    const a = { x: 1, y: 0 },
+      b = { x: 2, y: 0 },
+      c = { x: 2, y: 1 }
+    expect(turnAt(a, b, c)).toBe('right')
+    expect(turnAt(c, b, a)).toBe('left')
+    expect(turnAt(a, b, b)).toBe('through')
+    expect(turnAt(null, b, a)).toBe('through')
+  })
+  it('identifies stairs in either direction and indicates arrival at the final stop', () => {
+    const stairs: RouteAtlas = { ...atlas, edges: [[0, 3, 'stair']] }
+    const trip = mapJourney(stairs, ['3', '0'], 0)
+    expect(instruction(trip, directions(trip), true)).toMatchObject({
+      title: 'Prenez l’escalier',
+      detail: 'Pont 1 · a',
+    })
+    trip.step = 1
+    expect(instruction(trip, directions(trip), false)).toMatchObject({
+      action: 'arrive',
+      detail: 'a',
+    })
+  })
+  it('keeps interior transitions even when projected onto a single deck anchor', () => {
+    const trip = mapJourney(atlas, ['0', '1', '2'], 0)
+    trip.path[1] = { ...trip.path[1], shape: { ...trip.path[1].shape!, level: 'interior' } }
+    expect(directions(trip).stops).toEqual([0, 1, 2])
   })
 })

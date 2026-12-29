@@ -14,7 +14,14 @@ export type RoutePlace = {
   location: string
   deck: string
 }
+export type DeckDetails = {
+  large: string
+  fine: string
+  doors: string
+  stairs: (readonly [number, number])[]
+}
 export interface RouteAtlas {
+  details?: Record<string, DeckDetails>
   doors?: Record<string, readonly number[]>
   places: RoutePlace[]
   edges: [number, number, string, boolean?][]

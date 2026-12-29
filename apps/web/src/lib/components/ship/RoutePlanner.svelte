@@ -3,6 +3,7 @@
   import { shipSession, type Journey } from './shipSession.svelte'
   import { extent, mapJourney, otherRoute, routeOnDeck } from '../map/journey'
   import { onDestroy } from 'svelte'
+  import RouteGuidance from './RouteGuidance.svelte'
   import ShipIcon from './ShipIcon.svelte'
   import { locale } from '$lib/i18n'
   import { mapState } from '$lib/state/mapState.svelte'
@@ -54,16 +55,18 @@
   let alternate = $derived(otherRoute(atlas, trip?.path ?? []))
   let useAlt = $state(false)
   let step = $state(0)
+  let editing = $state(false)
   let picking = $state<'from' | 'to' | null>(null)
   $effect(() => {
     void trip
+    editing = false
     useAlt = false
     step = 0
     picking = null
     session.pick = null
   })
   let path = $derived(useAlt && alternate.length ? alternate : (trip?.path ?? []))
-  let current = $derived(atlas.places[Number(path[step])])
+  let journey = $derived(mapJourney(atlas, path, step))
   function draw(journey: Journey) {
     const deck = journey.path[journey.step]?.deck
     if (!deck) return
@@ -74,13 +77,13 @@
     if (visible.length) session.focus = { deck, box: extent(visible) }
   }
   $effect(() => {
-    const journey = mapJourney(atlas, path, step)
+    const active = journey
     if (!path.length || picking) {
       session.route = null
       session.focus = null
       return
     }
-    untrack(() => draw(journey))
+    untrack(() => draw(active))
   })
   onDestroy(() => session.clearRoute())
   function choose(which: 'from' | 'to') {
@@ -101,9 +104,12 @@
       session.pick = null
     }
   }
+  function reverse() {
+    ;[from, to] = [to, from]
+  }
   function focus(index: number) {
-    step = index
-    if (path.length) draw(mapJourney(atlas, path, index))
+    if (index === step) draw(journey)
+    else step = index
   }
   function duration(seconds: number) {
     if (seconds === 0) return '0 s'
@@ -138,109 +144,102 @@
 
 <div class="directions">
   {#if atlas.edges.length}
-    <div class="picker">
-      <button aria-pressed={picking === 'from'} onclick={() => choose('from')}
-        >{fr ? 'Départ sur la carte' : 'Pick start'}</button
-      >
-      <button aria-pressed={picking === 'to'} onclick={() => choose('to')}
-        >{fr ? 'Arrivée sur la carte' : 'Pick end'}</button
-      >
-    </div>
-    {#if picking}<p role="status">
-        {fr ? 'Choisissez un espace sur le pont.' : 'Select a space on the deck.'}
-      </p>{/if}
-    {#if path.length && current && !picking}
-      <div class="guidance">
-        <button
-          disabled={!step}
-          aria-label={fr ? 'Étape précédente' : 'Previous step'}
-          onclick={() => focus(step - 1)}>←</button
+    {#if journey.path[step] && !picking}
+      <RouteGuidance {journey} go={focus} />
+      <div class="route-tools">
+        <button aria-expanded={editing} onclick={() => (editing = !editing)}
+          >{fr ? 'Modifier' : 'Edit'}</button
         >
-        <div aria-live="polite">
-          <small
-            >{step + 1} / {path.length} · {current.deck
-              .replace('tier-', fr ? 'Pont ' : 'Deck ')
-              .toUpperCase()}</small
+        <button aria-label={fr ? 'Inverser le trajet' : 'Reverse route'} onclick={reverse}>
+          <ShipIcon name="swap" />{fr ? 'Inverser' : 'Reverse'}
+        </button>
+        {#if alternate.length}
+          <button
+            class="alternate"
+            aria-pressed={useAlt}
+            onclick={() => {
+              useAlt = !useAlt
+              step = 0
+            }}
           >
-          <strong>{fr ? current.nameFr : current.name}</strong>
-        </div>
-        <button
-          disabled={step === path.length - 1}
-          aria-label={fr ? 'Étape suivante' : 'Next step'}
-          onclick={() => focus(step + 1)}>→</button
+            {useAlt
+              ? fr
+                ? 'Trajet principal'
+                : 'Main route'
+              : fr
+                ? 'Autre trajet'
+                : 'Other route'}
+          </button>
+        {/if}
+      </div>
+    {/if}
+    <div hidden={!!journey.path[step] && !picking && !editing}>
+      <div class="picker">
+        <button aria-pressed={picking === 'from'} onclick={() => choose('from')}
+          >{fr ? 'Départ sur la carte' : 'Pick start'}</button
+        >
+        <button aria-pressed={picking === 'to'} onclick={() => choose('to')}
+          >{fr ? 'Arrivée sur la carte' : 'Pick end'}</button
         >
       </div>
-      {#if alternate.length}
-        <button
-          class="alternate"
-          aria-pressed={useAlt}
-          onclick={() => {
-            useAlt = !useAlt
-            step = 0
+      {#if picking}<p role="status">
+          {fr ? 'Choisissez un espace sur le pont.' : 'Select a space on the deck.'}
+        </p>{/if}
+      <label
+        >{fr ? 'Départ' : 'From'}
+        <select
+          bind:value={from}
+          onchange={(event) => {
+            if (to === event.currentTarget.value) to = ''
           }}
         >
-          {useAlt ? (fr ? 'Trajet principal' : 'Main route') : fr ? 'Autre trajet' : 'Other route'} ·
-          {useAlt ? trip?.path.length : alternate.length}
-          {fr ? 'étapes' : 'steps'}
-        </button>
-      {/if}
-    {/if}
-    <label
-      >{fr ? 'Départ' : 'From'}
-      <select
-        bind:value={from}
-        onchange={(event) => {
-          if (to === event.currentTarget.value) to = ''
-        }}
-      >
-        <option value="">{fr ? 'Choisir un espace' : 'Choose a space'}</option>
-        {#each places as p (p.key)}<option value={p.key}>{p.label}</option>{/each}
-      </select>
-    </label>
-    <button
-      class="swap"
-      aria-label={fr ? 'Inverser le trajet' : 'Reverse route'}
-      onclick={() => {
-        ;[from, to] = [to, from]
-      }}
-    >
-      <ShipIcon name="swap" />
-    </button>
-    <label
-      >{fr ? 'Arrivée' : 'To'}
-      <select bind:value={to}>
-        <option value="">{fr ? 'Choisir un espace' : 'Choose a space'}</option>
-        {#if !from}
+          <option value="">{fr ? 'Choisir un espace' : 'Choose a space'}</option>
           {#each places as p (p.key)}<option value={p.key}>{p.label}</option>{/each}
-        {:else}
-          <optgroup label={fr ? 'Reliés sur ce plan' : 'Connected on this plan'}>
-            {#each places.filter((p) => p.key !== from && connected.has(p.key)) as p (p.key)}<option
-                value={p.key}>{p.label}</option
-              >{/each}
-          </optgroup>
-          <optgroup label={fr ? 'Connexion inconnue' : 'Unknown connection'}>
-            {#each places.filter((p) => p.key !== from && !connected.has(p.key)) as p (p.key)}<option
-                value={p.key}>{p.label}</option
-              >{/each}
-          </optgroup>
-        {/if}
-      </select>
-    </label>
-    {#if origins.length}
-      <label
-        >{fr
-          ? 'Temps disponible jusqu’à la scène sélectionnée'
-          : 'Time available until the selected scene'}
-        <select bind:value={start}>
-          <option value="">{fr ? 'Sans contrainte de temps' : 'No time constraint'}</option>
-          {#each origins as event (event.sourceId)}
-            <option value={event.sourceId}
-              >Ch. {event.chapter.number} · {eventTitle(event.title, $locale)}</option
-            >
-          {/each}
         </select>
       </label>
-    {/if}
+      {#if !journey.path[step] || picking}<button
+          class="swap"
+          aria-label={fr ? 'Inverser le trajet' : 'Reverse route'}
+          onclick={reverse}
+        >
+          <ShipIcon name="swap" />
+        </button>{/if}
+      <label
+        >{fr ? 'Arrivée' : 'To'}
+        <select bind:value={to}>
+          <option value="">{fr ? 'Choisir un espace' : 'Choose a space'}</option>
+          {#if !from}
+            {#each places as p (p.key)}<option value={p.key}>{p.label}</option>{/each}
+          {:else}
+            <optgroup label={fr ? 'Reliés sur ce plan' : 'Connected on this plan'}>
+              {#each places.filter((p) => p.key !== from && connected.has(p.key)) as p (p.key)}<option
+                  value={p.key}>{p.label}</option
+                >{/each}
+            </optgroup>
+            <optgroup label={fr ? 'Connexion inconnue' : 'Unknown connection'}>
+              {#each places.filter((p) => p.key !== from && !connected.has(p.key)) as p (p.key)}<option
+                  value={p.key}>{p.label}</option
+                >{/each}
+            </optgroup>
+          {/if}
+        </select>
+      </label>
+      {#if origins.length}
+        <label
+          >{fr
+            ? 'Temps disponible jusqu’à la scène sélectionnée'
+            : 'Time available until the selected scene'}
+          <select bind:value={start}>
+            <option value="">{fr ? 'Sans contrainte de temps' : 'No time constraint'}</option>
+            {#each origins as event (event.sourceId)}
+              <option value={event.sourceId}
+                >Ch. {event.chapter.number} · {eventTitle(event.title, $locale)}</option
+              >
+            {/each}
+          </select>
+        </label>
+      {/if}
+    </div>
     <div aria-live="polite">
       {#if span}
         <p>
@@ -252,22 +251,28 @@
         </p>
       {/if}
       {#if trip?.path.length}
-        <strong>{fr ? 'Un trajet sur le plan' : 'One route on the plan'}</strong>
-        <ol>
-          {#each path as id, i (id)}
-            {@const place = atlas.places[Number(id)]}
-            <li>
-              <button
-                type="button"
-                aria-current={i === step ? 'step' : undefined}
-                onclick={() => focus(i)}>{fr ? place.nameFr : place.name}</button
-              >
-              {#if trip.required.includes(id)}<small
-                  >{fr ? 'Commun à tous les chemins du plan' : 'On all mapped paths'}</small
-                >{/if}
-            </li>
-          {/each}
-        </ol>
+        <div class="endpoints">
+          <strong>{fr ? journey.path[0].nameFr : journey.path[0].name}</strong>
+          <strong>{fr ? journey.path.at(-1)!.nameFr : journey.path.at(-1)!.name}</strong>
+        </div>
+        <details>
+          <summary>{fr ? 'Tous les passages' : 'All passages'} ({path.length})</summary>
+          <ol>
+            {#each path as id, i (id)}
+              {@const place = atlas.places[Number(id)]}
+              <li>
+                <button
+                  type="button"
+                  aria-current={i === step ? 'step' : undefined}
+                  onclick={() => focus(i)}>{fr ? place.nameFr : place.name}</button
+                >
+                {#if trip.required.includes(id)}<small
+                    >{fr ? 'Commun à tous les chemins du plan' : 'On all mapped paths'}</small
+                  >{/if}
+              </li>
+            {/each}
+          </ol>
+        </details>
         {#if span && trip.status === 'UNKNOWN'}
           <p>
             {fr
@@ -303,16 +308,14 @@
 </div>
 
 <style>
-  .picker,
-  .guidance {
+  .picker {
     display: flex;
     gap: 0.3rem;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 0.6rem;
   }
-  .directions .picker button,
-  .directions .guidance button {
+  .directions .picker button {
     flex: 1;
     text-align: center;
     text-decoration: none;
@@ -325,27 +328,59 @@
     color: var(--text-primary);
     background: #28747352;
   }
-  .guidance {
-    background: #143533;
-    border-radius: 0.45rem;
-    padding: 0.4rem;
-    color: #dbfff3;
+  .route-tools,
+  .route-tools button,
+  .endpoints strong {
+    display: flex;
+    align-items: center;
   }
-  .guidance div {
-    flex: 5;
-    text-align: center;
+  .route-tools {
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin: 0.25rem 0;
   }
-  .guidance small {
-    margin-bottom: 0.2rem;
-    color: #9be2d7;
+  .route-tools button {
+    border: none;
+    background: none;
+    gap: 0.32rem;
+    padding: 0 0.2rem;
+    text-decoration: none;
   }
-  .directions button:disabled {
-    opacity: 0.4;
+  .route-tools button:hover,
+  summary:hover {
+    text-decoration: underline;
   }
-  .alternate {
-    margin-bottom: 0.4rem;
+  .endpoints {
+    border-block: 1px solid var(--line);
+    padding: 0.7rem 0;
+    display: grid;
+    gap: 0.55rem;
   }
-
+  .endpoints strong {
+    gap: 0.6rem;
+    font-weight: 550;
+  }
+  .endpoints strong::before {
+    content: 'A';
+    color: #082925;
+    background: #71edce;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    font-size: 0.72rem;
+  }
+  .endpoints strong + strong::before {
+    content: 'B';
+    background: #ffcd70;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.85rem 0;
+    color: var(--accent-gold-bright);
+  }
   .directions {
     margin-bottom: 1.15rem;
 

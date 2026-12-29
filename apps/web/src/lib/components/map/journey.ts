@@ -45,13 +45,30 @@ export function routeOnDeck(journey: Journey, deck: string) {
     if (!p || !previous) return []
     const door = doors[i]
     const via = door ? [previous, door, p] : [previous, p]
-    return [{ i, points: via.map(({ x, y }) => x + ',' + y).join(' ') }]
+    const aim = via.find((q) => Math.hypot(q.x - previous.x, q.y - previous.y) > 0.01)
+    const angle = aim ? (Math.atan2(aim.y - previous.y, aim.x - previous.x) * 180) / Math.PI : null
+    return [{ i, angle, points: via.map(({ x, y }) => x + ',' + y).join(' ') }]
   })
   return { points, segments }
 }
 
 export function mapJourney(atlas: RouteAtlas, path: string[], step: number): Journey {
-  return { path: path.map((i) => atlas.places[Number(i)]), step, doors: atlas.doors ?? {} }
+  const passages = path.slice(1).map((id, i) => {
+    const a = Number(path[i]),
+      b = Number(id)
+    return (
+      atlas.edges.find(
+        ([from, to, , both]) =>
+          (from === a && to === b) || (both !== false && from === b && to === a),
+      )?.[2] ?? ''
+    )
+  })
+  return {
+    path: path.map((i) => atlas.places[Number(i)]),
+    step,
+    doors: atlas.doors ?? {},
+    passages,
+  }
 }
 
 function graphOf(atlas: RouteAtlas) {

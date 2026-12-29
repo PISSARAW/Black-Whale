@@ -1,75 +1,70 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-  import { afterNavigate } from '$app/navigation'
+  import { onMount, tick } from 'svelte'
+  import { afterNavigate, beforeNavigate } from '$app/navigation'
   import { locale, link } from '$lib/i18n'
+  import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import Chart from './Chart.svelte'
-  import {
-    storageKey,
-    library,
-    decode,
-    encode,
-    colors,
-    decks,
-    isDeck,
-    deckName,
-    maxPins,
-    maxPlans,
-    swap,
-    type Plan,
-    type Deck,
-  } from './atlas'
+  import Itinerary from './Itinerary.svelte'
+  import ShareMap from './ShareMap.svelte'
+  import ToolIcon from './ToolIcon.svelte'
+  import { storageKey, library, decode, isDeck, maxPlans, type Plan } from './atlas'
+  import { Editor, blank } from './editor.svelte'
   import type { PageData } from './$types'
   import './maps.css'
-  export let data: PageData
-  let plans: Plan[] = []
-  let plan: Plan = { name: '', chapter: 0, route: true, pins: [] }
-  let deck: Deck = 'tier-1'
-  let index = -1,
-    selected = -1
-  let moving = false,
-    ready = false,
-    failed = false,
-    dirty = false
-  let message = '',
-    share = '',
-    source: string | null = null
-  let imported = false
-  $: fr = $locale === 'fr'
-  $: last = data.spoilerFilter.chapters?.last ?? 0
-  $: cap = Math.min(data.spoilerFilter.limit ?? last, last)
-  $: locked = plan.chapter > cap
-  $: pin = plan.pins[selected]
-  $: prefix = fr ? 'Pont' : 'Deck'
-  function reset(next: Plan, slot = -1) {
-    plan = structuredClone(next)
+
+  let { data }: { data: PageData } = $props()
+  let plans = $state.raw<Plan[]>([])
+  let index = $state(-1)
+  let ready = $state(false),
+    failed = $state(false),
+    imported = $state(false),
+    sharing = $state(false)
+  let session = $state(0)
+  let message = $state('')
+  let source: string | null = null
+  let more: HTMLDetailsElement | undefined = $state()
+  let saved: HTMLDivElement | undefined = $state()
+  let fr = $derived($locale === 'fr')
+  let last = $derived(data.spoilerFilter.chapters?.last ?? 0)
+  let cap = $derived(Math.min(data.spoilerFilter.limit ?? last, last))
+  const editor = new Editor(
+    () => cap,
+    () => (message = ''),
+  )
+  let locked = $derived(editor.plan.chapter > cap)
+  let masked = $derived(!last || cap < last)
+  let timer: ReturnType<typeof setTimeout>
+
+  function notify(text: string) {
+    clearTimeout(timer)
+    message = text
+    timer = setTimeout(() => (message = ''), 4200)
+  }
+  function limit() {
+    notify(fr ? 'Maximum de 40 repères.' : '40 pin limit reached.')
+  }
+  function reset(plan: Plan, slot = -1) {
+    session++
+    editor.reset(plan)
     index = slot
-    selected = plan.pins.length ? 0 : -1
-    deck = plan.pins[0]?.deck ?? 'tier-1'
-    dirty = moving = imported = false
-    message = share = ''
-  }
-  function blank() {
-    return { name: '', chapter: cap, pins: [], route: true }
-  }
-  function change() {
-    plan.chapter = Math.max(plan.chapter, cap)
-    dirty = true
-    share = message = ''
+    imported = sharing = false
+    message = ''
+    if (more) more.open = false
   }
   function discard() {
-    return !dirty || confirm(fr ? 'Abandonner les modifications ?' : 'Discard changes?')
+    return !editor.dirty || confirm(fr ? 'Abandonner les modifications ?' : 'Discard changes?')
   }
   function open(slot: number) {
-    if (discard()) reset(plans[slot] ?? blank(), slot)
+    if (!discard()) return
+    const plan = plans[slot] ?? blank(cap)
+    if (plan.chapter > cap) return
+    reset(plan, slot)
   }
   function loadLink() {
     const hash = location.hash
     if (!hash.startsWith('#map1=')) return
     const shared = decode(hash)
-    if (!shared) {
-      message = fr ? 'Lien de carte invalide.' : 'Invalid map link.'
-      return
-    }
+    if (!shared) return notify(fr ? 'Lien de carte invalide.' : 'Invalid map link.')
     if (!discard()) return
     reset(shared)
     imported = true
@@ -81,21 +76,29 @@
     } catch {
       failed = true
     }
-    reset(blank())
+    reset(blank(cap))
     const requested = new URL(location.href).searchParams.get('tier')
-    if (isDeck(requested)) deck = requested
+    if (isDeck(requested)) editor.browse(requested)
     loadLink()
     ready = true
+    return () => clearTimeout(timer)
   })
   afterNavigate(({ from, to }) => {
     if (ready && from && from.url.hash !== to?.url.hash) loadLink()
   })
+  beforeNavigate(({ cancel, to, from, willUnload }) => {
+    if (!editor.dirty || locked) return
+    if (!willUnload && to?.url.pathname === from?.url.pathname) return
+    if (willUnload || !discard()) cancel()
+  })
   function write(next: Plan[]) {
     try {
       if (localStorage.getItem(storageKey) !== source) {
-        message = fr
-          ? 'Les cartes ont changé dans un autre onglet. Recharge la page.'
-          : 'Maps changed in another tab. Reload this page.'
+        notify(
+          fr
+            ? 'Les cartes ont changé dans un autre onglet. Recharge la page.'
+            : 'Maps changed in another tab. Reload this page.',
+        )
         return false
       }
       const raw = JSON.stringify(next)
@@ -110,238 +113,183 @@
   }
   function save(copy: boolean) {
     if (locked || failed) return
+    if (more) more.open = false
     const slot = copy || index < 0 ? plans.length : index
-    if (slot >= maxPlans) {
-      message = fr ? 'Limite de 30 cartes atteinte.' : '30 map limit reached.'
-      return
-    }
+    if (slot >= maxPlans)
+      return notify(fr ? 'Limite de 30 cartes atteinte.' : '30 map limit reached.')
     const next = plans.slice()
-    next[slot] = structuredClone(plan)
+    next[slot] = editor.plan
     if (!write(next)) return
     index = slot
-    dirty = imported = false
-    message = fr ? 'Carte enregistrée sur cet appareil.' : 'Map saved on this device.'
+    editor.markSaved()
+    imported = false
+    notify(fr ? 'Carte enregistrée sur cet appareil.' : 'Map saved on this device.')
+    void tick().then(() =>
+      saved
+        ?.querySelector('[aria-pressed=true]')
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
+    )
   }
   function remove() {
+    if (more) more.open = false
     if (
       index < 0 ||
       !confirm(fr ? 'Supprimer cette carte enregistrée ?' : 'Delete this saved map?')
     )
       return
-    if (write(plans.filter((_, i) => i !== index))) reset(blank())
+    if (write(plans.filter((_, i) => i !== index))) reset(blank(cap))
   }
-  function pick(i: number) {
-    selected = i
-    deck = plan.pins[i].deck
-    moving = false
+  function dismiss() {
+    if (more?.open) more.open = false
+    else if (editor.moving) editor.toggleMove()
+    else editor.pick(-1)
   }
-  function place(x: number, y: number) {
-    if (locked) return
-    if (moving && pin) {
-      plan.pins[selected] = { ...pin, deck, x, y }
-      moving = false
-    } else {
-      if (plan.pins.length >= maxPins) {
-        message = fr ? 'Maximum de 40 repères.' : '40 pin limit reached.'
-        return
-      }
-      plan.pins = [
-        ...plan.pins,
-        { x, y, deck, label: '', note: '', color: plan.pins.length % colors.length },
-      ]
-      selected = plan.pins.length - 1
+  function key(e: KeyboardEvent) {
+    if (!ready || locked || sharing || e.defaultPrevented) return
+    if (e.key === 'Escape') return dismiss()
+    if (e.ctrlKey || e.metaKey) shortcut(e)
+  }
+  function shortcut(e: KeyboardEvent) {
+    const action = e.key.toLowerCase()
+    if (action === 's') {
+      e.preventDefault()
+      save(false)
+      return
     }
-    change()
+    if (
+      e.target instanceof HTMLElement &&
+      e.target.closest('input,textarea,[contenteditable=true]')
+    )
+      return
+    if (!['z', 'y'].includes(action)) return
+    e.preventDefault()
+    if (action === 'y' || e.shiftKey) editor.redo()
+    else editor.undo()
   }
-  function shift(delta: number) {
-    plan.pins = swap(plan.pins, selected, delta)
-    pick(selected + delta)
-    change()
-  }
-  function erase() {
-    plan.pins = plan.pins.filter((_, i) => i !== selected)
-    moving = false
-    selected = -1
-    change()
-  }
-  function shareMap() {
-    if (locked) return
-    share = location.origin + $link('/my-maps') + encode(plan)
-    message = ''
-  }
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(share)
-      message = fr ? 'Lien copié.' : 'Link copied.'
-    } catch {
-      message = fr ? 'Sélectionne le lien pour le copier.' : 'Select the link to copy it.'
-    }
+  function outside(e: MouseEvent) {
+    if (more?.open && !more.contains(e.target as Node)) more.open = false
   }
 </script>
 
-<svelte:head
-  ><title>Hunter My Maps · Explore Black Whale</title><meta
-    name="robots"
-    content="noindex,nofollow"
-  /></svelte:head
->
-<main class="my-maps">
-  <a href={$link('/ship?tier=' + deck)}>← {fr ? 'Explorer le navire' : 'Explore the ship'}</a>
-  <h1>Hunter My Maps</h1>
-  {#if ready}
-    <div class="controls">
-      <button on:click={() => open(-1)}>＋ {fr ? 'Nouvelle carte' : 'New map'}</button>
-      {#each plans as entry, i (i)}
-        <button disabled={entry.chapter > cap} aria-pressed={i === index} on:click={() => open(i)}
-          >{entry.chapter > cap ? 'Ch. ' + entry.chapter : entry.name || '#' + (i + 1)}</button
-        >
-      {/each}
+<svelte:head>
+  <title>Hunter My Maps · Explore Black Whale</title>
+  <meta name="robots" content="noindex,nofollow" />
+</svelte:head>
+<svelte:window onkeydown={key} onclick={outside} />
+<main class="my-maps map-studio">
+  <header class="maps-bar">
+    <div class="maps-brand">
+      <a
+        href={$link('/ship?tier=' + editor.deck)}
+        aria-label={fr ? 'Explorer le navire' : 'Explore the ship'}
+        title={fr ? 'Explorer le navire' : 'Explore the ship'}><ToolIcon name="back" size={20} /></a
+      >
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M2 7 11 4v22l-9 3Z" fill="#e1ae53" /><path
+          d="m11 4 10 4v22l-10-4Z"
+          fill="#f3d996"
+        /><path d="M21 8 30 5v22l-9 3Z" fill="#7fcfc5" /><path
+          d="m5 21 5-6 7 2 9-7"
+          fill="none"
+          stroke="#142930"
+          stroke-width="1.7"
+          stroke-dasharray="3 2"
+        /><circle cx="25" cy="10" r="3" fill="#112830" />
+      </svg>
+      <h1>Hunter My Maps</h1>
     </div>
-    {#if failed}<p role="alert">
-        {fr
-          ? 'Stockage local indisponible. Garde une copie avec le lien de partage.'
-          : 'Local storage unavailable. Keep a copy with the share link.'}
-      </p>{/if}
-    {#if locked}
-      <p>{fr ? 'Carte masquée jusqu’au chapitre' : 'Map hidden until chapter'} {plan.chapter}.</p>
-    {:else}
-      {#if imported}<p>
-          {fr
-            ? 'Copie partagée. Les annotations proviennent d’un lecteur et peuvent contenir des spoilers.'
-            : 'Shared copy. Reader annotations may contain spoilers.'}
-        </p>{/if}
-      <div class="controls titlebar">
-        <input
-          aria-label={fr ? 'Nom de la carte' : 'Map name'}
-          placeholder={fr ? 'Carte sans titre' : 'Untitled map'}
-          bind:value={plan.name}
-          maxlength="64"
-          on:input={change}
-        />
-        <small>Ch. {plan.chapter} {dirty ? ' •' : ''}</small>
-        <button class="gold" disabled={failed} on:click={() => save(false)}
-          >{fr ? 'Enregistrer' : 'Save'}</button
+    {#if ready}
+      <button
+        class="new"
+        aria-label={fr ? 'Nouvelle carte' : 'New map'}
+        title={fr ? 'Nouvelle carte' : 'New map'}
+        onclick={() => open(-1)}
+        ><ToolIcon name="plus" /><span>{fr ? 'Nouvelle carte' : 'New map'}</span></button
+      >
+      {#if plans.length}
+        <div
+          class="saved"
+          bind:this={saved}
+          role="group"
+          aria-label={fr ? 'Mes cartes' : 'Saved maps'}
         >
-        {#if index >= 0}
-          <button disabled={failed} on:click={() => save(true)}
-            >{fr ? 'Dupliquer' : 'Duplicate'}</button
-          >
-          <button disabled={failed} on:click={remove}
-            >{fr ? 'Supprimer la carte' : 'Delete map'}</button
-          >
-        {/if}
-        <button on:click={shareMap}>{fr ? 'Partager' : 'Share'}</button>
-      </div>
-      {#if share}
-        <div class="controls">
-          <p>
-            {fr
-              ? 'Toute personne disposant du lien peut lire cette copie, notes comprises.'
-              : 'Anyone with this link can read this copy, including notes.'}
-          </p>
-          <input
-            aria-label="URL"
-            value={share}
-            readonly
-            on:focus={(e) => e.currentTarget.select()}
-          />
-          <button on:click={copyLink}>{fr ? 'Copier le lien' : 'Copy link'}</button>
+          {#each plans as entry, i (i)}
+            <button
+              disabled={entry.chapter > cap}
+              aria-pressed={i === index}
+              onclick={() => open(i)}
+            >
+              <ShipIcon name="guide" />
+              <span
+                >{entry.chapter > cap ? 'Ch. ' + entry.chapter : entry.name || '#' + (i + 1)}</span
+              >
+            </button>
+          {/each}
         </div>
       {/if}
-      <div class="workspace">
-        <div>
-          <div class="controls decks">
-            {#each decks as d (d)}
-              <button aria-pressed={deck === d} on:click={() => (deck = d)}>{deckName(d)}</button>
-            {/each}
-          </div>
-          <p>
-            {prefix}
-            {deckName(deck)} · {moving
-              ? fr
-                ? 'Choisis le nouvel emplacement.'
-                : 'Choose the new position.'
-              : fr
-                ? 'Touche le plan pour ajouter un repère.'
-                : 'Tap the plan to add a pin.'}
-          </p>
-          <Chart {plan} {deck} {place} {pick} {selected} {fr} masked={cap < last} />
-          <p>
-            {fr
-              ? 'Plans reconstitués. Le tracé relie tes repères sans vérifier les passages.'
-              : 'Reconstructed decks. Lines connect your pins without checking passage access.'}
-          </p>
-        </div>
-        <aside>
-          <h2>{fr ? 'Parcours' : 'Itinerary'} · {plan.pins.length}/{maxPins}</h2>
-          <label
-            ><input type="checkbox" bind:checked={plan.route} on:change={change} />
-            {fr ? 'Afficher le tracé' : 'Show route'}</label
-          >
-          {#if pin}
-            <section>
-              <label
-                >#{selected + 1} · {prefix}
-                {deckName(pin.deck)}
-                <input
-                  placeholder={fr ? 'Nom du repère' : 'Pin name'}
-                  maxlength="60"
-                  bind:value={plan.pins[selected].label}
-                  on:input={change}
-                /></label
+      {#if !locked}
+        <div class="map-actions">
+          {#if index >= 0}
+            <details bind:this={more}>
+              <summary aria-label={fr ? 'Options de la carte' : 'Map options'}
+                ><ToolIcon name="more" size={21} /></summary
               >
-              <textarea
-                aria-label="Notes"
-                placeholder="Notes"
-                maxlength="240"
-                bind:value={plan.pins[selected].note}
-                on:input={change}></textarea>
-              <div class="controls">
-                {#each colors as color, i (color)}
-                  <button
-                    class="color"
-                    aria-label={(fr ? 'Couleur ' : 'Color ') + (i + 1)}
-                    style:background={color}
-                    aria-pressed={pin.color === i}
-                    on:click={() => {
-                      plan.pins[selected].color = i
-                      change()
-                    }}>{pin.color === i ? '✓' : ''}</button
-                  >
-                {/each}
+              <div>
+                <button disabled={failed} onclick={() => save(true)}
+                  ><ToolIcon name="copy" />{fr ? 'Dupliquer' : 'Duplicate'}</button
+                >
+                <button disabled={failed} onclick={remove}
+                  ><ToolIcon name="delete" />{fr ? 'Supprimer la carte' : 'Delete map'}</button
+                >
               </div>
-              <div class="controls">
-                <button
-                  aria-label={fr ? 'Monter' : 'Move up'}
-                  disabled={selected === 0}
-                  on:click={() => shift(-1)}>↑</button
-                >
-                <button
-                  aria-label={fr ? 'Descendre' : 'Move down'}
-                  disabled={selected === plan.pins.length - 1}
-                  on:click={() => shift(1)}>↓</button
-                >
-                <button aria-pressed={moving} on:click={() => (moving = !moving)}
-                  >{fr ? 'Déplacer' : 'Move'}</button
-                >
-                <button on:click={erase}>{fr ? 'Retirer' : 'Remove'}</button>
-              </div>
-            </section>
+            </details>
           {/if}
-          <ol>
-            {#each plan.pins as item, i (i)}
-              <li>
-                <button aria-pressed={selected === i} on:click={() => pick(i)}
-                  ><b style:color={colors[item.color]}>{i + 1}</b>
-                  {item.label || '—'} · {prefix}
-                  {deckName(item.deck)}</button
-                >
-              </li>
-            {/each}
-          </ol>
-        </aside>
-      </div>
+          <button
+            aria-label={fr ? 'Partager' : 'Share'}
+            title={fr ? 'Partager' : 'Share'}
+            onclick={() => (sharing = true)}
+            ><ToolIcon name="share" /><span>{fr ? 'Partager' : 'Share'}</span></button
+          >
+          <button
+            class="gold"
+            aria-label={fr ? 'Enregistrer' : 'Save'}
+            title={fr ? 'Enregistrer' : 'Save'}
+            disabled={failed}
+            onclick={() => save(false)}
+            ><ToolIcon name="save" /><span>{fr ? 'Enregistrer' : 'Save'}</span></button
+          >
+        </div>
+      {/if}
     {/if}
-    <p role="status">{message}</p>
+  </header>
+  {#if failed}<p class="notice" role="alert">
+      {fr
+        ? 'Stockage local indisponible. Garde une copie avec le lien de partage.'
+        : 'Local storage unavailable. Keep a copy with the share link.'}
+    </p>{/if}
+  {#if ready && locked}
+    <div class="locked">
+      <ShipIcon name="eye" />
+      <h2>
+        {fr ? 'Carte masquée jusqu’au chapitre' : 'Map hidden until chapter'}
+        {editor.plan.chapter}.
+      </h2>
+    </div>
+  {:else if ready}
+    {#key session}
+      <div class="workspace" class:editing={!!editor.pin}>
+        <Chart {editor} {fr} {masked} {limit} places={masked ? [] : data.places} />
+        <Itinerary
+          {editor}
+          {fr}
+          {limit}
+          places={masked ? [] : data.places}
+          {imported}
+          stored={index >= 0}
+        />
+      </div>
+    {/key}
+    {#if sharing}<ShareMap plan={editor.plan} {fr} close={() => (sharing = false)} />{/if}
   {/if}
+  <div role="status" class="toast">{message}</div>
 </main>

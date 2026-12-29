@@ -1,0 +1,373 @@
+.map-studio .chart {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  background: #0a1a22;
+  color: #e7f2ef;
+}
+.map-studio .decks {
+  position: relative;
+  background: #0d1d25;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: stretch;
+  padding-inline: clamp(6px, 1.35vw, 22px);
+  gap: clamp(0px, 0.42vw, 10px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #59727c transparent;
+  white-space: nowrap;
+}
+.map-studio .decks strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+  color: var(--quiet);
+  margin-right: 15px;
+}
+.map-studio .decks button {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #b8cbd0;
+  min-width: clamp(38px, 3.8vw, 60px);
+  height: 52px;
+  font-variant-numeric: tabular-nums;
+}
+.map-studio .decks button[aria-pressed='true'] {
+  background: #eac16e12;
+  color: var(--gold);
+  box-shadow: inset 0 -3px;
+}
+.map-studio .marked::after {
+  position: absolute;
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: #88e8da;
+  top: 7px;
+  right: 4px;
+  border-radius: 50%;
+}
+.map-studio .chart-body {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background-color: #0a1b24;
+  background-image:
+    linear-gradient(#75b9cf0c 1px, transparent 1px),
+    linear-gradient(90deg, #75b9cf0c 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 46%, #16343f, transparent 76%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    auto;
+}
+.map-studio :is(.chart-head, .chart-foot, .chart-hint, .history, .zoom, .scale, .scale span) {
+  display: flex;
+  align-items: center;
+}
+.map-studio :is(.chart-head, .chart-foot) {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 22px;
+}
+.map-studio .chart-head {
+  padding-bottom: 0;
+}
+.map-studio .chart-head > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.map-studio .chart-head span {
+  font-size: 0.84rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+.map-studio .chart-head h2 {
+  color: #f3f5ed;
+  font-size: 1.04rem;
+  letter-spacing: -0.02em;
+}
+.map-studio :is(.history, .zoom) {
+  border: 1px solid #33505b;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #10242e;
+}
+.map-studio :is(.history, .zoom) button {
+  width: 42px;
+  height: 40px;
+}
+.map-studio .history button + button,
+.map-studio .zoom button:last-child {
+  border-left: 1px solid var(--rule);
+}
+.map-studio .zoom .percentage {
+  width: 54px;
+  font-size: 0.78rem;
+  color: #c7d8dc;
+  font-variant-numeric: tabular-nums;
+}
+.map-studio .viewport {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 0;
+}
+.map-studio .paper,
+.map-studio .pin {
+  transition-property: none;
+}
+.map-studio .paper {
+  position: absolute;
+  aspect-ratio: 5/3;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  touch-action: none;
+}
+.map-studio .underlay,
+.map-studio .surface,
+.map-studio .connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map-studio .underlay,
+.map-studio .connections {
+  pointer-events: none;
+}
+.map-studio .map-ink {
+  display: contents;
+}
+.map-studio .connections :is(line, polyline) {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.map-studio .surface,
+.map-studio .surface:hover:not(:disabled) {
+  background: transparent;
+  cursor: crosshair;
+}
+.map-studio .viewport:has(.surface:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.map-studio .underlay.masked text {
+  display: none;
+}
+.map-studio .underlay svg .hull {
+  fill: #122e39;
+  stroke: #e6e5d1;
+  stroke-width: 2;
+}
+.map-studio .underlay svg :is(.zone, .hull) {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.map-studio .underlay svg .zone {
+  fill: #264754;
+  stroke: #aec9cd;
+  stroke-width: 1.15;
+}
+.map-studio .underlay svg .zone.clickable {
+  fill: #305a69;
+}
+.map-studio .underlay svg .zone.through {
+  fill: #102932;
+  stroke: #8daeb6;
+  stroke-opacity: 0.75;
+}
+.map-studio .underlay svg .zone.inferred {
+  fill: #192f39;
+  stroke: #93b4bd;
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.72;
+}
+.map-studio .underlay svg text {
+  /* The label layout resets and measures translations in the same frame. */
+  transition-property: none;
+  font-family: var(--font-sans);
+  stroke: #0e2630;
+  stroke-width: 2;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  fill: #fffdf1;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.map-studio .underlay svg :is(.source, .note) {
+  fill: #a8bec3;
+}
+.map-studio .pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  cursor: grab;
+  touch-action: none;
+}
+.map-studio .pin:hover:not(:disabled) {
+  background: transparent;
+}
+.map-studio .pin span {
+  display: grid;
+  place-items: center;
+  border: 2px solid #06161e;
+  box-shadow: 0 2px 6px #000b;
+  border-radius: 50%;
+  font-size: 0.88rem;
+  font-weight: 800;
+  width: 29px;
+  height: 29px;
+  background: var(--pin);
+  color: #07141a;
+}
+.map-studio .pin:is(:hover, [aria-pressed='true']) {
+  z-index: 2;
+}
+.map-studio .pin:is(:hover, [aria-pressed='true']) span {
+  outline: 2px solid #fff9e9;
+  outline-offset: 2px;
+}
+.map-studio .pin.dragging {
+  cursor: grabbing;
+  z-index: 3;
+}
+.map-studio .chart-foot {
+  padding-top: 0;
+}
+.map-studio .scale {
+  font-size: 0.73rem;
+  color: #adc4cd;
+  gap: 20px;
+}
+.map-studio .scale span {
+  gap: 6px;
+  color: #e3ddc2;
+}
+.map-studio .scale b {
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+.map-studio .scale b::after {
+  content: '';
+  display: block;
+  border: 1px solid;
+  border-top: none;
+  height: 5px;
+  margin-top: 3px;
+  background: linear-gradient(90deg, currentColor 1px, transparent 1px) left bottom/25% 3px repeat-x;
+}
+.map-studio .chart-hint {
+  gap: 9px;
+  min-height: 44px;
+  background: #0d1d25;
+  color: #b4cacf;
+  padding: 5px 22px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8rem;
+}
+.map-studio .chart-hint svg {
+  color: var(--gold);
+}
+.map-studio .chart-hint :is(small, button) {
+  margin-left: auto;
+  font-size: 0.76rem;
+}
+.map-studio .chart-hint.moving {
+  background: #123a38;
+  color: white;
+}
+.map-studio .chart-hint button {
+  color: var(--gold);
+  min-height: 34px;
+}
+@media (max-width: 1020px) {
+  .map-studio .decks strong {
+    display: none;
+  }
+  .map-studio .decks button {
+    min-width: 40px;
+    flex-grow: 1;
+  }
+}
+@media (max-width: 780px) {
+  .map-studio .decks button {
+    min-width: 34px;
+    height: 44px;
+    font-size: 0.8rem;
+    flex: 1;
+  }
+  .map-studio .decks {
+    gap: 0;
+    scrollbar-width: none;
+    padding-inline: 3px;
+  }
+  .map-studio .marked::after {
+    top: 5px;
+    right: 3px;
+  }
+  .map-studio :is(.chart-head, .chart-foot) {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+  .map-studio .chart-head {
+    padding-bottom: 0;
+  }
+  .map-studio .chart-head > div:first-child {
+    gap: 3px 8px;
+  }
+  .map-studio .chart-head h2 {
+    font-size: 0.87rem;
+  }
+  .map-studio .chart-head span {
+    font-size: 0.75rem;
+  }
+  .map-studio :is(.history, .zoom) button {
+    width: 38px;
+    height: 36px;
+  }
+  .map-studio .zoom .percentage {
+    width: 44px;
+    font-size: 0.72rem;
+  }
+  .map-studio .chart-foot {
+    padding-top: 0;
+  }
+  .map-studio .scale {
+    gap: 10px;
+  }
+  .map-studio .chart-hint {
+    font-size: 0.75rem;
+    padding: 3px 12px;
+    min-height: 36px;
+  }
+  .map-studio .chart-hint small {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .map-studio .scale span {
+    display: none;
+  }
+}
+.map-studio .landmark {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  color: #fff9ed;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 650;
+  text-shadow:
+    0 0 3px #00131b,
+    1px 1px 2px #00131b,
+    -1px -1px 2px #00131b;
+}

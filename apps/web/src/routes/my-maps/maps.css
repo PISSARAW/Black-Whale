@@ -1,114 +1,294 @@
-.my-maps {
-  max-width: 90rem;
-  margin: auto;
-  padding: 1.5rem clamp(1rem, 3vw, 3rem) 6rem;
-  & a,
-  & small {
-    color: var(--accent-gold-bright);
+main.map-studio {
+  --gold: #f3d183;
+  --quiet: #a3b8c0;
+  --rule: #293f48;
+  --sidebar: clamp(314px, 25.5vw, 388px);
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  height: calc(100dvh - var(--header-height));
+  background: #0a1a22;
+  color: #f0f3ed;
+  font: 500 0.9rem/1.45 var(--font-sans);
+  text-align: left;
+  isolation: isolate;
+}
+.map-studio :is(h1, h2, h3, p, ol) {
+  margin: 0;
+}
+.map-studio :is(h1, h2, h3) {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.map-studio :where(button, summary, .maps-brand a) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+.map-studio :where(button, summary, .maps-brand a):hover:not(:disabled) {
+  background-color: #d6ecf30d;
+}
+.map-studio button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.map-studio :is(button, a, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.map-studio svg {
+  flex-shrink: 0;
+}
+.map-studio .workspace {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+}
+.map-studio .chart {
+  grid-column: 2;
+  grid-row: 1;
+}
+.map-studio :is(.maps-bar, .maps-brand, .map-actions, .saved) {
+  display: flex;
+  align-items: center;
+}
+.map-studio .maps-bar {
+  padding-right: 20px;
+  gap: 14px;
+  background: #0c181f;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  z-index: 8;
+  min-height: 66px;
+  flex-shrink: 0;
+}
+.map-studio .maps-brand {
+  gap: 11px;
+  width: var(--sidebar);
+  border-right: 1px solid var(--rule);
+  align-self: stretch;
+  padding-left: 7px;
+  flex-shrink: 0;
+}
+.map-studio .maps-brand a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #aac0c6;
+}
+.map-studio .maps-brand h1 {
+  font-size: 1.16rem;
+  font-weight: 650;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+.map-studio .maps-bar button,
+.map-studio .gold,
+.map-studio summary {
+  gap: 8px;
+  border-radius: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+.map-studio .maps-bar .new {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.map-studio .map-actions {
+  gap: 8px;
+  margin-left: auto;
+}
+.map-studio .map-actions details {
+  position: relative;
+}
+.map-studio .map-actions details > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  padding: 6px;
+  border-radius: 9px;
+  border: 1px solid #3c535e;
+  background: #13252f;
+  box-shadow: 0 8px 26px #0006;
+}
+.map-studio .map-actions details button {
+  width: 100%;
+  justify-content: flex-start;
+}
+.map-studio .map-actions details button + button {
+  color: #ffaaa7;
+}
+.map-studio summary::-webkit-details-marker {
+  display: none;
+}
+.map-studio button.gold,
+.map-studio button.gold:hover:not(:disabled) {
+  background: var(--gold);
+  color: #15212a;
+  font-weight: 700;
+}
+.map-studio button.gold:hover:not(:disabled) {
+  background: #ffe5a7;
+}
+.map-studio .saved {
+  min-width: 0;
+  overflow: auto;
+  padding-inline: 10px;
+  border-left: 1px solid var(--rule);
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #52666e transparent;
+}
+.map-studio .saved button {
+  color: var(--quiet);
+  min-width: min-content;
+}
+.map-studio .saved button svg {
+  width: 16px;
+}
+.map-studio .saved button span {
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map-studio .saved button[aria-pressed='true'] {
+  color: #e2f5ef;
+  background: #213943;
+}
+.map-studio .locked {
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 14px;
+  padding: 24px;
+  flex: 1;
+}
+.map-studio .locked h2 {
+  font-size: 1.2rem;
+  text-align: center;
+}
+.map-studio .toast:not(:empty) {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(90vw, 540px);
+  width: max-content;
+  z-index: 15;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 0.86rem;
+  background: #ebf4f1;
+  color: #10252e;
+  box-shadow: 0 2px 24px #0006;
+  pointer-events: none;
+}
+@media (min-width: 781px) and (max-width: 1090px) {
+  .map-studio .maps-bar {
+    gap: 8px;
+    padding-right: 10px;
   }
-  & h1 {
-    font-size: clamp(1.7rem, 5vw, 3rem);
-    margin: 0.55rem 0;
+  .map-studio .map-actions button:not(.gold) span,
+  .map-studio .new span {
+    display: none;
   }
-  & h2 {
-    font-size: 1.25rem;
-    margin-bottom: 0.6rem;
+}
+@media (max-width: 780px) {
+  main.map-studio {
+    height: auto;
+    min-height: calc(100svh - var(--header-height));
   }
-  & p {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    margin: 0.6rem 0;
+  .map-studio .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(340px, 46svh, 490px) auto;
+    align-content: start;
+    scroll-margin-top: var(--header-height);
   }
-  & .controls {
-    display: flex;
+  .map-studio .chart {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .map-studio .maps-bar {
+    padding: 4px 8px 4px 4px;
+    gap: 0;
+    min-height: 54px;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    margin: 0.75rem 0;
   }
-  & input:not([type='checkbox']),
-  & textarea,
-  & .controls button,
-  & li button {
-    border: 1px solid var(--line-default);
-    border-radius: 0.55rem;
-    background: var(--surface-panel);
-    padding: 0.6rem 0.8rem;
-    min-height: 42px;
-  }
-  & button {
-    cursor: pointer;
-    overflow-wrap: anywhere;
-    max-width: 100%;
-  }
-  & button:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  & .controls .gold {
-    background: var(--accent-gold-bright);
-    color: #091218;
-    font-weight: bold;
-  }
-  & button[aria-pressed='true'] {
-    border-color: var(--accent-gold-bright);
-    color: var(--accent-gold-bright);
-  }
-  & input:not([type='checkbox']),
-  & textarea {
-    width: 100%;
-    margin: 0.3rem 0;
-  }
-  & .controls input {
-    flex: 1 1 14rem;
-    min-width: 0;
-  }
-  & .workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-    gap: 1.5rem;
-  }
-  & aside {
-    padding: 1rem;
-    background: var(--surface-deep);
-    border-radius: 1rem;
-    min-width: 0;
-  }
-  & .decks button {
-    min-width: 44px;
-  }
-  & .controls .color {
-    width: 38px;
-    min-height: 38px;
-    border-radius: 50%;
-    color: #0a141b;
+  .map-studio .maps-brand {
+    width: auto;
+    border: 0;
+    gap: 6px;
     padding: 0;
+    flex: 1;
   }
-  & section {
-    margin-top: 1rem;
+  .map-studio .maps-brand h1 {
+    font-size: 0.98rem;
   }
-  & li button {
-    width: 100%;
-    text-align: left;
-    margin: 0.2rem 0;
+  .map-studio .maps-brand a {
+    width: 34px;
   }
-  & b {
-    margin-right: 0.5rem;
+  .map-studio .maps-brand > svg {
+    width: 24px;
   }
-  & [role='status']:not(:empty) {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--surface-raised);
-    color: var(--text-primary);
-    padding: 0.65rem 1rem;
-    border-radius: 0.6rem;
-    pointer-events: none;
+  .map-studio .map-actions {
+    gap: 3px;
+    margin: 0;
   }
-  @media (max-width: 850px) {
-    & .workspace {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .map-studio .maps-bar :is(.map-actions > button, .new) span {
+    display: none;
+  }
+  .map-studio .maps-bar :is(.map-actions > button, .new, summary) {
+    padding: 0;
+    width: 40px;
+    height: 41px;
+  }
+  .map-studio .saved {
+    order: 6;
+    flex-basis: 100%;
+    margin-top: 4px;
+    padding: 3px 4px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .map-studio .saved button {
+    min-height: 38px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 385px) {
+  .map-studio .maps-brand > svg {
+    display: none;
+  }
+  .map-studio .maps-brand {
+    gap: 3px;
+  }
+  .map-studio .maps-brand h1 {
+    font-size: 0.88rem;
+  }
+  .map-studio .maps-bar :is(.map-actions > button, .new, summary) {
+    width: 37px;
+  }
+}
+
+@media (max-width: 780px) {
+  .map-studio .workspace.editing {
+    grid-template-rows: clamp(310px, 41svh, 440px) auto;
+  }
+  .map-studio .workspace.editing .chart-hint:not(.moving) {
+    display: none;
   }
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Network from '$lib/war/network/Network.svelte'
   import Movements from '$lib/war/movements/Movements.svelte'
   import Desk from '$lib/war/desk/Desk.svelte'
   import Seo from '$lib/components/Seo.svelte'
@@ -72,6 +73,10 @@
       {fr}
     />
   {/key}
+{:else if panel.view === 'network'}
+  {#key data}
+    <Network graph={panel.graph} range={data} {fr}>{@render navigation()}</Network>
+  {/key}
 {:else if panel.view === 'cases'}
   <Desk files={panel.files} chapter={data.chapter} max={data.max} />
 {:else if panel.view === 'recap'}
@@ -124,40 +129,12 @@
                 >{/each}</select
             ></label
           >
-        {:else if panel.view === 'network'}
-          <label
-            >{fr ? 'Centrer sur' : 'Focus on'}<select name="actor" value={panel.graph.focus}
-              ><option value="">{fr ? 'Tous' : 'All'}</option>
-              {#each panel.graph.nodes as node (node)}<option value={node}>{node}</option
-                >{/each}</select
-            ></label
-          >
         {/if}
         <button type="submit">{fr ? 'Afficher' : 'Show'}</button>
         <a href={$link(documentPage.path)}>{fr ? 'Réinitialiser' : 'Reset'}</a>
       </form>
     {/key}
-    {#if panel.view === 'network'}
-      <p>
-        {fr
-          ? 'Sélectionnez un nom pour suivre ses relations. Chaque ligne décrit un changement documenté à cette date.'
-          : 'Select a name to trace its connections. Each row records a change at that chapter.'}
-      </p>
-      {#each panel.graph.edges as edge, i (i)}
-        <article class="edge">
-          <a href={jump('network', edge.from)}>{edge.from}</a>
-          {#if edge.href}
-            <a href={$link(edge.href)}><small>Ch. {edge.chapter}</small>{edge.label} →</a>
-          {:else}
-            <details>
-              <summary><small>Ch. {edge.chapter}</small>{edge.label} →</summary>
-              <p>{edge.evidence}</p>
-            </details>
-          {/if}
-          <a href={jump('network', edge.to)}>{edge.to}</a>
-        </article>
-      {:else}<p>{empty}</p>{/each}
-    {:else if panel.view === 'knowledge'}
+    {#if panel.view === 'knowledge'}
       <p>
         {fr
           ? 'Seuls les faits attribués à un témoin dans les intrigues annotées sont retenus pour son point de vue.'

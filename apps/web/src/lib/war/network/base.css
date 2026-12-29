@@ -1,0 +1,103 @@
+.network-page {
+  --gold: #efca62;
+  --ink: #091419;
+  --ivory: #f6f1e7;
+  --muted: #a2b6bf;
+  --line: #263a42;
+  --alliance: #efc967;
+  --cooperation: #78cdbd;
+  --conflict: #f28c7f;
+  --control: #b4a1ea;
+  --protection: #80bfee;
+  --inset: clamp(20px, 1.96vw, 36px);
+  --sidebar: clamp(325px, 25.3vw, 414px);
+  --bar: 0px;
+  --nav: 45px;
+  --ruler: 68px;
+  color: var(--ivory);
+  background: var(--ink);
+  font: 500 0.91rem/1.5 var(--font-sans);
+  min-height: calc(100dvh - var(--header-height));
+}
+.network-page.full {
+  --bar: 60px;
+  --header-height: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: auto;
+}
+body:has(.network-page.full) {
+  overflow: hidden;
+}
+body:has(.network-page) .app-header {
+  background: #09151b;
+  border-color: transparent;
+}
+body:has(.network-page) .app-header .brand {
+  justify-self: start;
+}
+.network-page :where(button, summary) {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.network-page :where(a) {
+  text-decoration: none;
+  color: inherit;
+}
+.network-page :where(h1, h2, h3, p) {
+  margin: 0;
+  letter-spacing: normal;
+}
+.network-page :where(button:disabled) {
+  opacity: 0.42;
+  cursor: default;
+}
+.network-page :where(svg) {
+  flex: none;
+}
+.network-page :where(a, button, summary):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.net-work {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: calc(100dvh - var(--header-height) - var(--nav) - var(--bar) - var(--ruler));
+  min-height: 500px;
+  isolation: isolate;
+}
+.network-page .mini,
+.network-page .medal {
+  display: block;
+  flex: none;
+  width: 38px;
+  aspect-ratio: 1;
+  border: 1px solid #c5cdc48c;
+  background: #afb3af;
+  border-radius: 50%;
+}
+.network-page :is(.mini, .medal) :is(img, .group) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.network-page .group {
+  background: #254652;
+  color: #e7e1d0;
+}
+.network-page .mini .group svg {
+  width: 63%;
+  height: 63%;
+}
+.net-work:not(.detail) {
+  grid-template-columns: minmax(0, 1fr);
+}

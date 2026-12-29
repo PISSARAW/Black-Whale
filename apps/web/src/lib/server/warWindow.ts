@@ -4,10 +4,9 @@ import { loadReadingKnowledgeGraph } from './reading-knowledge'
 import { loadReading, loadParallelTimeline } from './reading'
 import { parallelLanes } from '$lib/reading/storylines'
 import { foldSearch } from '$lib/search/text'
-import { readDataFile } from './data-files'
-import { relations } from './warRelations'
+import { network } from './warNetwork'
 import { dossiers } from './warDossiers'
-import { justiceName, visiblePeople, council, type WindowFilters } from './warPeople'
+import { council, type WindowFilters } from './warPeople'
 import type { WarTab } from '$lib/war/tabs'
 
 async function reading(filters: WindowFilters) {
@@ -19,45 +18,6 @@ async function reading(filters: WindowFilters) {
     if (!chapters.length) return []
     return [{ id: parallelLanes[i], title: story.title, chapters }]
   })
-}
-
-async function network(filters: WindowFilters) {
-  const groups = await readDataFile<{ id: string; name: string }[]>('factions/factions.json')
-  const names = new Map(groups.map((group) => [group.id, group.name]))
-  names.set('justice-bureau', justiceName(filters.locale))
-  for (const person of await visiblePeople(filters.chapter)) {
-    if (person.id.startsWith('prince-')) names.set(person.id, person.canonicalName)
-  }
-  const ties = relations(filters.locale)
-    .filter((edge) => edge.chapter >= filters.since && edge.chapter <= filters.chapter)
-    .map((edge) => ({
-      from: names.get(edge.from) ?? edge.from,
-      to: names.get(edge.to) ?? edge.to,
-      chapter: edge.chapter,
-      label: edge.label,
-      href: null,
-      evidence: edge.evidence,
-    }))
-  const changes = (await reading(filters)).flatMap((story) =>
-    story.chapters.flatMap((step) =>
-      step.relation
-        ? [
-            {
-              from: step.relation.from,
-              to: step.relation.to,
-              label: step.relation.label,
-              chapter: step.number,
-              href: step.href,
-              evidence: null,
-            },
-          ]
-        : [],
-    ),
-  )
-  const edges = [...ties, ...changes].sort((a, b) => b.chapter - a.chapter)
-  const nodes = [...new Set(edges.flatMap((e) => [e.from, e.to]))].sort()
-  const focus = nodes.includes(filters.actor) ? filters.actor : ''
-  return { focus, nodes, edges: edges.filter((e) => !focus || e.from === focus || e.to === focus) }
 }
 
 async function knowledge(filters: WindowFilters) {

@@ -1,0 +1,320 @@
+.net-chart {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 50%, #19353c, #091820 76%, #071319);
+}
+.net-chart:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#b3dee707 1px, transparent 1px) center / 48px 48px,
+    linear-gradient(90deg, #b3dee707 1px, transparent 1px) center / 48px 48px;
+}
+.net-canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.net-canvas:active {
+  cursor: grabbing;
+}
+.net-canvas .plane {
+  position: absolute;
+  left: 50%;
+  transform-origin: 0 0;
+}
+.net-deck {
+  position: absolute;
+  transform: translate(-50%, -48%);
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 13px 15px #0007);
+}
+.net-pieces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.net-chart .net-contact {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 2;
+  background: radial-gradient(closest-side, #020b10ef 50%, #030f1288 69%, transparent);
+  pointer-events: none;
+}
+.net-canvas .threads {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.net-chart .ink,
+.net-chart .string-shadow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+.net-chart .string-shadow {
+  stroke: #031013;
+  transform: translateY(2px);
+  opacity: 0.69;
+  stroke-width: 3;
+}
+.net-chart .outer path:not(.hit) {
+  stroke-dasharray: 6 6;
+  opacity: 0.76;
+  stroke-width: 1.55;
+}
+.net-chart .hot .ink {
+  stroke-width: 3;
+  opacity: 1;
+}
+.net-chart .muted:not(.hot) {
+  opacity: 0.29;
+}
+.net-chart .hit {
+  cursor: pointer;
+  stroke: transparent;
+  stroke-width: 21;
+  fill: none;
+  pointer-events: stroke;
+}
+.net-chart .threads g:hover .ink {
+  stroke-width: 3;
+  opacity: 1;
+}
+.net-node,
+.net-tag {
+  position: absolute;
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+.net-tag {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.net-tag i {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  transform: rotate(45deg);
+  border: 1px solid #142e37;
+  box-shadow: 1px 1px 1px #0007;
+}
+.net-tag span {
+  position: absolute;
+  bottom: calc(50% + 13px);
+  padding: 5px 9px;
+  background: #0b1c22;
+  box-shadow: 0 3px 8px #0004;
+  border-radius: 4px;
+}
+.net-tag.hot {
+  z-index: 5;
+}
+.net-tag:is(:hover, .hot) i {
+  box-shadow: 0 0 0 2px currentColor;
+}
+.net-node {
+  width: calc(var(--radius) * 2.22);
+  height: calc(var(--height) + var(--radius) * 0.85);
+  transform: translate(-50%, calc(-100% + var(--radius) * 0.47));
+  font-size: clamp(0.85rem, 1.14vw, 1.15rem);
+}
+.net-node .medal {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8%;
+  width: 110%;
+  border: 2px solid #e6deca;
+  box-shadow: 0 4px 8px #0007;
+}
+.net-node .name {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ivory);
+  font-weight: 550;
+  line-height: 1.22;
+  width: max-content;
+  max-width: 175px;
+  text-wrap: balance;
+  text-shadow:
+    0 1px 2px #020f14,
+    0 1px 3px #020f14,
+    0 0 6px #04151b,
+    0 0 10px #04151b;
+}
+.net-node.main .name {
+  color: #ffe396;
+  font: 400 clamp(1.05rem, 1.5vw, 1.65rem)/1.28 var(--font-display);
+  max-width: 225px;
+}
+.net-node.second .name {
+  font-size: 0.79rem;
+  color: #c5d3d5;
+}
+.net-node:is(:hover, .hot, :focus-visible, .arrival) .name {
+  color: #ffe198;
+}
+.net-node:is(:hover, .hot, :focus-visible, .arrival):before {
+  content: '';
+  position: absolute;
+  bottom: -4%;
+  left: -4%;
+  width: 108%;
+  height: calc(1.11 * var(--radius));
+  border: 2px solid #ffd67b;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #edba593a;
+}
+.net-chart.compact .name {
+  font-size: 0.82rem;
+  max-width: 135px;
+}
+.net-chart.compact .main .name {
+  font-size: 1.02rem;
+}
+.net-depth,
+.net-zoom,
+.net-back {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: #c7d4d8;
+  font-size: 0.81rem;
+}
+.net-depth {
+  top: 12px;
+  left: var(--inset);
+  gap: 1.3rem;
+}
+.net-depth button {
+  height: 36px;
+  border-bottom: 1px solid transparent;
+  text-shadow: 0 1px 4px #071217;
+}
+.net-depth [aria-pressed='true'] {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.net-zoom,
+.net-back {
+  bottom: 12px;
+  background: #182c35;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px #0003;
+}
+.net-back {
+  left: var(--inset);
+  height: 40px;
+  padding: 0 0.9rem;
+  gap: 0.45rem;
+}
+.net-zoom {
+  right: var(--inset);
+  overflow: hidden;
+}
+.net-zoom button {
+  height: 44px;
+  width: 42px;
+  display: grid;
+  place-items: center;
+}
+.net-zoom button:first-child {
+  width: 50px;
+  border-right: 1px solid #344850;
+}
+.net-zoom output {
+  min-width: 41px;
+  text-align: center;
+  font: 0.76rem var(--font-mono);
+}
+.net-chart :is(.net-depth button, .net-zoom button, .net-back):hover {
+  color: var(--gold);
+}
+.net-chart.scrollable :is(.net-canvas, .net-node, .net-tag) {
+  touch-action: pan-y;
+}
+.net-chart.expanded.narrow .net-node .name {
+  font-size: 0.69rem;
+  max-width: min(20vw, 90px);
+  line-height: 1.1;
+  top: calc(100% + 3px);
+}
+.net-chart.expanded.narrow .main .name {
+  font-size: 0.77rem;
+}
+.net-chart.expanded.narrow .net-tag {
+  width: 26px;
+  height: 26px;
+}
+.net-chart.expanded.narrow .net-tag i {
+  width: 7px;
+  height: 7px;
+}
+.net-chart.expanded.narrow .ink {
+  stroke-width: 1.45;
+}
+.net-chart.expanded.narrow .hit {
+  stroke-width: 12;
+}
+.net-pieces:not(.ready) {
+  visibility: hidden;
+}
+.net-empty {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  cursor: auto;
+}
+.net-empty .net-deck {
+  top: 50%;
+  left: 50%;
+  opacity: 0.34;
+}
+.net-empty div {
+  position: relative;
+  text-shadow: 0 2px 6px var(--ink);
+  padding: 2rem;
+}
+.net-empty h1 {
+  font: 400 clamp(1.45rem, 3vw, 2.4rem) var(--font-display);
+  margin-bottom: 0.55rem;
+  color: var(--gold);
+}
+.net-back {
+  max-width: 45%;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .net-chart .threads g,
+  .net-chart .net-tag {
+    transition: opacity 140ms ease-out;
+  }
+  .net-chart .ink {
+    transition: stroke-width 130ms ease-out;
+  }
+  .net-node .name {
+    transition: color 120ms ease-out;
+  }
+}

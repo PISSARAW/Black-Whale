@@ -1,3 +1,4 @@
+import { tourDirections } from '$lib/server/tourDirections'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readSpoilerLimit, readSpoilerProfile } from '$lib/server/spoiler'
@@ -157,6 +158,7 @@ export const load: PageServerLoad = localizedLoad(async (event: Parameters<PageS
 
 /** The cast at the projected event, and the hour that event happens at. */
 interface Aboard {
+  shipDirections?: Awaited<ReturnType<typeof tourDirections>>
   earthSource?: string | null
   cast: CastPayload
   /**
@@ -226,7 +228,7 @@ async function rosterAt(input: {
     chapterNumber: event.chapter.number,
   })
 
-  return { members, beasts: projected ? [] : beasts }
+  return { locations, members, beasts: projected ? [] : beasts }
 }
 
 const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promise<Aboard> => {
@@ -245,7 +247,7 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   const [allowed, visibility] = await Promise.all([metBy(cap), loadAbilityVisibility()])
   const abilityIsVisible = ({ id }: { id: string }) => visibility.isVisible(id, cap ?? undefined)
 
-  const { members, beasts } = await rosterAt({
+  const { locations, members, beasts } = await rosterAt({
     world,
     event,
     url,
@@ -258,6 +260,7 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   const vestiges = voyageChanges(event, cap)
 
   return {
+    shipDirections: await tourDirections(url, { event, events, locations, cap }),
     earthSource: event.sourceId,
     cast: {
       voyage: canBrowseVoyage(url) ? voyageLog(events, event, cap) : undefined,

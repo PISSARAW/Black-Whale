@@ -34,28 +34,46 @@ function landing(journey: Journey, i: number) {
   return null
 }
 
-function corridorAxes(place: RoutePlace) {
-  if (place.category !== 'corridor' || !place.shape) return null
-  const vertices = place.shape.footprint.map(deckPoint)
-  const xs = [...new Set(vertices.map((p) => p.x))]
-  const ys = [...new Set(vertices.map((p) => p.y))]
-  return xs.length === 2 && ys.length === 2 ? { xs, ys } : null
+// Within an orthogonal passage the usable strip can narrow along its
+// length, e.g. behind Route C. Intersect the open cross-sections between
+// both doors. A fork or disconnected section has no single centreline.
+function centreline(polygon: Point[], a: number, b: number) {
+  const xMin = Math.min(a, b),
+    xMax = Math.max(a, b)
+  const cuts = [
+    xMin,
+    ...new Set(polygon.map((p) => p.x).filter((x) => x > xMin && x < xMax)),
+    xMax,
+  ].sort((a, b) => a - b)
+  let bottom = -Infinity,
+    top = Infinity
+  for (let i = 1; i < cuts.length; i++) {
+    const x = (cuts[i - 1] + cuts[i]) / 2
+    const edges = polygon.flatMap((p, j) => {
+      const q = polygon[(j + 1) % polygon.length]
+      return p.y === q.y && x > Math.min(p.x, q.x) && x < Math.max(p.x, q.x) ? [p.y] : []
+    })
+    if (edges.length !== 2) return null
+    bottom = Math.max(bottom, Math.min(...edges))
+    top = Math.min(top, Math.max(...edges))
+  }
+  return top > bottom ? (bottom + top) / 2 : null
 }
 
-// Two doors on the same long wall need a short perpendicular leg at
-// each end. Otherwise the line follows the wall instead of the corridor.
 function corridorLeg(place: RoutePlace, a: Point | null, b: Point | null) {
-  if (!a || !b) return null
-  const axes = corridorAxes(place)
-  if (!axes) return null
-  const { xs, ys } = axes
-  if (a.y === b.y && Math.abs(xs[0] - xs[1]) > Math.abs(ys[0] - ys[1])) {
-    const y = (ys[0] + ys[1]) / 2
-    return { entry: { x: a.x, y }, exit: { x: b.x, y } }
+  if (!a || !b || place.category !== 'corridor' || !place.shape) return null
+  const vertices = place.shape.footprint.map(deckPoint)
+  if (a.y === b.y) {
+    const y = centreline(vertices, a.x, b.x)
+    return y === null ? null : { entry: { x: a.x, y }, exit: { x: b.x, y } }
   }
-  if (a.x !== b.x || Math.abs(xs[0] - xs[1]) >= Math.abs(ys[0] - ys[1])) return null
-  const x = (xs[0] + xs[1]) / 2
-  return { entry: { x, y: a.y }, exit: { x, y: b.y } }
+  if (a.x !== b.x) return null
+  const x = centreline(
+    vertices.map((p) => ({ x: p.y, y: p.x })),
+    a.y,
+    b.y,
+  )
+  return x === null ? null : { entry: { x, y: a.y }, exit: { x, y: b.y } }
 }
 
 function crossingPoints(
@@ -139,42 +157,4 @@ export function mapJourney(atlas: RouteAtlas, path: string[], step: number): Jou
   }
 }
 
-function graphOf(atlas: RouteAtlas) {
-  const graph = atlas.places.map(() => [] as number[])
-  for (const [a, b, , both] of atlas.edges) {
-    graph[a].push(b)
-    if (both !== false) graph[b].push(a)
-  }
-  return graph
-}
-
-// A second simple route must omit at least one directed edge of the first.
-function detour(graph: number[][], ends: number[], skip: number[]) {
-  const queue = [ends[0]]
-  const parents = new Map<number, number>([[ends[0], -1]])
-  for (const node of queue) {
-    if (node === ends[1]) break
-    for (const next of graph[node]) {
-      if (parents.has(next) || (node === skip[0] && next === skip[1])) continue
-      parents.set(next, node)
-      queue.push(next)
-    }
-  }
-  if (!parents.has(ends[1])) return []
-  const path: string[] = []
-  for (let at = ends[1]; at !== -1; at = parents.get(at)!) path.unshift(String(at))
-  return path
-}
-
-export function otherRoute(atlas: RouteAtlas, primary: string[]) {
-  if (primary.length < 2) return []
-  const graph = graphOf(atlas)
-  const endpoints = [Number(primary[0]), Number(primary.at(-1))]
-  let best: string[] = []
-  for (let i = 1; i < primary.length; i++) {
-    const path = detour(graph, endpoints, [Number(primary[i - 1]), Number(primary[i])])
-    if (path.length && (!best.length || path.length < best.length)) best = path
-    if (best.length === primary.length) break
-  }
-  return best
-}
+export { otherRoute } from '$lib/shipRouting'

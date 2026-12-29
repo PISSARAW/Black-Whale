@@ -160,6 +160,7 @@
   img {
     border-radius: 50%;
     object-fit: cover;
+    object-position: center 32%;
     display: block;
     width: 30px;
     height: 30px;
@@ -224,7 +225,7 @@
     box-shadow: 0 0 0 1.5px #0e2028;
   }
   .portraits img + img {
-    margin-left: -0.8rem;
+    margin-left: -0.57rem;
   }
   .portraits .total {
     position: absolute;
@@ -273,6 +274,34 @@
   }
   .marker-group:not([data-certainty='CONFIRMED']) .crowd:not(.portraits) {
     border-bottom: 2px dashed var(--marker-color);
+  }
+  .compact .group-badge.portraits {
+    background: #182f39;
+    border: 1px solid #496572;
+    height: 31px;
+    padding: 0 0.52rem 0 0;
+    gap: 0.4rem;
+    filter: none;
+    color: #f8f6e8;
+  }
+  .compact .portraits img {
+    width: 28px;
+    height: 28px;
+    object-position: center 30%;
+  }
+  .compact .portraits .total {
+    position: static;
+    background: none;
+    color: inherit;
+    border: 0;
+    padding: 0;
+    font-size: 0.74rem;
+    min-width: 0.75rem;
+  }
+  .compact .group-badge::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
   }
   .group-badge:focus-visible {
     outline: 2px solid var(--accent-gold-bright);

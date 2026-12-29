@@ -1,6 +1,9 @@
 <script lang="ts">
   import { positionCopy } from './projection/worldFilter'
   import type { MapPresence, MapMarker } from './markerProjection'
+  import { shipSession } from '../ship/shipSession.svelte'
+  import { mergeRoute } from '../ship/routeLink'
+  const session = shipSession()
   import WalkPoint from './WalkPoint.svelte'
   import RoomPreview from './RoomPreview.svelte'
   import type { RoutePlace } from '$lib/shipRoutes'
@@ -127,11 +130,15 @@
     if (!walkTarget) return null
     const params = new SvelteURLSearchParams({ space: walkTarget })
     if ($page.data.selectedEventId) params.set('eventId', $page.data.selectedEventId)
+    if (session.routeQuery && $page.data.selectedMoment)
+      params.set('moment', $page.data.selectedMoment)
+    mergeRoute(params, session.routeQuery)
     return `${$link('/tour')}?${params}`
   })
 
   function closePanel() {
-    mapState.selectLocation(null)
+    if (session.resume) session.resume()
+    else mapState.selectLocation(null)
   }
 </script>
 
@@ -148,6 +155,10 @@
 
     <SheetHandle bind:raised onclose={closePanel} />
     <div class="record">
+      {#if session.route}<button class="resume" onclick={closePanel}
+          ><span aria-hidden="true">←</span>
+          {$locale === 'fr' ? 'Reprendre le trajet' : 'Resume directions'}</button
+        >{/if}
       <h2>
         {locationDetails.name}
       </h2>
@@ -218,6 +229,15 @@
 {/if}
 
 <style>
+  .resume {
+    color: #8ce5ce;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 0;
+    font-size: 0.88rem;
+  }
   .location-panel {
     box-sizing: border-box;
     position: absolute;

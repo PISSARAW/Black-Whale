@@ -14,7 +14,10 @@ function dimensions(node: HTMLElement, svg: SVGSVGElement) {
 
 function drawingBounds(node: HTMLElement, svg: SVGSVGElement) {
   if (node.classList.contains('overview')) {
-    return svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox() ?? svg.getBBox()
+    const hull = svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox() ?? svg.getBBox()
+    if (node.clientWidth > 560) return hull
+    const inset = hull.width * 0.032
+    return { x: hull.x + inset, y: hull.y, width: hull.width - inset * 2, height: hull.height }
   }
   return svg.getBBox()
 }
@@ -65,7 +68,7 @@ export function mapCamera(session: ShipSession) {
       height,
     }
     if (!session.focus) memory.set(key, { x: dx, y: dy, scale: scale / fitted.scale })
-    if (previousDetail === factor) return
+    if (previousDetail === factor && !session.route) return
     previousDetail = factor
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => labelVisibility(svg, factor))

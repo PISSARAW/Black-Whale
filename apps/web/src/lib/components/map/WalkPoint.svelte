@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { shipSession } from '../ship/shipSession.svelte'
+  import { mergeRoute } from '../ship/routeLink'
+  const session = shipSession()
   import { page } from '$app/state'
   import { locale, link } from '$lib/i18n'
   import { strictlyInside } from '$lib/tour/geometry-math'
@@ -41,6 +44,9 @@
     const params = new SvelteURLSearchParams()
     writePosition(params, point)
     if (page.data.selectedEventId) params.set('eventId', page.data.selectedEventId)
+    if (session.routeQuery && page.data.selectedMoment)
+      params.set('moment', page.data.selectedMoment)
+    mergeRoute(params, session.routeQuery)
     return $link('/tour') + '?' + params
   })
   function place(p: RoutePlace, e?: MouseEvent) {

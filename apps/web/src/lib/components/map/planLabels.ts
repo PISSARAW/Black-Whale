@@ -2,33 +2,111 @@ import { intersects, type Box } from './markerLayout'
 
 type Label = { box: Box; room?: Box; priority: number }
 
-// Slide a caption along the long axis of its own passage only. Never move a
-// room number into another room, even if the adjacent space is empty.
-function slide(label: Label, occupied: Box[]) {
+type Shift = { x: number; y: number }
+
+function clear(box: Box, occupied: Box[]) {
+  return !occupied.some((other) => intersects(box, other))
+}
+
+// Keep the caption in its own room. Prefer short shifts, keeping a
+// passage name on its centreline and leaving rotated labels in place.
+function slide(label: Label, occupied: Box[]): Shift | null {
   const { box, room } = label
-  if (!occupied.some((other) => intersects(box, other))) return 0
-  if (!room || room.width < room.height * 2 || box.width <= box.height) return null
-  const candidates = occupied
-    .flatMap((other) => [other.x - box.width - 16 - box.x, other.x + other.width + 16 - box.x])
-    .sort((a, b) => Math.abs(a) - Math.abs(b))
-  for (const shift of candidates) {
-    const moved = { ...box, x: box.x + shift }
-    if (moved.x < room.x || moved.x + box.width > room.x + room.width) continue
-    if (!occupied.some((other) => intersects(moved, other))) return shift
+  if (clear(box, occupied)) return { x: 0, y: 0 }
+  if (!room || box.width <= box.height) return null
+  const canRise = room.height > box.height * 2
+  for (let n = 8; n <= Math.max(room.width, room.height); n += 8) {
+    const choices = [
+      { x: n, y: 0 },
+      { x: -n, y: 0 },
+    ]
+    if (canRise) choices.push({ x: 0, y: -n }, { x: 0, y: n })
+    for (const shift of choices) {
+      const moved = { ...box, x: box.x + shift.x, y: box.y + shift.y }
+      if (contains(room, moved) && clear(moved, occupied)) return shift
+    }
   }
   return null
 }
 
-export function labelOffsets(labels: Label[], reserved: Box[] = []) {
+function contains(room: Box, box: Box) {
+  return (
+    box.x >= room.x &&
+    box.y >= room.y &&
+    box.x + box.width <= room.x + room.width &&
+    box.y + box.height <= room.y + room.height
+  )
+}
+
+export function labelShifts(labels: Label[], reserved: Box[] = []) {
   const occupied = [...reserved]
-  const shifts: (number | null)[] = []
+  const shifts: (Shift | null)[] = []
   const order = labels.map((label, i) => ({ ...label, i })).sort((a, b) => b.priority - a.priority)
   for (const label of order) {
     const shift = slide(label, occupied)
     shifts[label.i] = shift
-    if (shift !== null) occupied.push({ ...label.box, x: label.box.x + shift })
+    if (!shift) continue
+    // Text bounds omit the painted outline. Leave room for both halos when
+    // two captions share a baseline, without expanding the room itself.
+    const gap = 5
+    occupied.push({
+      ...label.box,
+      x: label.box.x + shift.x - gap,
+      y: label.box.y + shift.y,
+      width: label.box.width + gap * 2,
+    })
   }
   return shifts
+}
+
+export function labelOffsets(labels: Label[], reserved: Box[] = []) {
+  return labelShifts(labels, reserved).map((s) => s?.x ?? null)
+}
+
+// Reserve the stroke, not the entire rectangle of a diagonal route.
+export function strokeBoxes(a: { x: number; y: number }, b: { x: number; y: number }) {
+  const count = Math.max(1, Math.ceil(Math.min(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) / 6))
+  const dx = (b.x - a.x) / count,
+    dy = (b.y - a.y) / count
+  return Array.from({ length: count }, (_, i) => ({
+    x: a.x + i * dx + Math.min(0, dx) - 4,
+    y: a.y + i * dy + Math.min(0, dy) - 4,
+    width: Math.abs(dx) + 8,
+    height: Math.abs(dy) + 8,
+  }))
+}
+
+function stroke(line: SVGPolylineElement) {
+  const matrix = line.getScreenCTM()
+  if (!matrix) return []
+  const points = Array.from(line.points, (p) => p.matrixTransform(matrix))
+  return points.slice(1).flatMap((point, i) => strokeBoxes(points[i], point))
+}
+
+function obstacles(deck: Element, ink: Element | null | undefined) {
+  const signs = [
+    ...(ink?.querySelectorAll('.sign, [role=button] rect, .waypoint, .here, .route-marker') ?? []),
+  ].map(bounds)
+  const paths = [...(ink?.querySelectorAll<SVGPolylineElement>('.road,.secondary') ?? [])].flatMap(
+    stroke,
+  )
+  if (!paths.length) return signs
+  const canvas = deck.closest('.ship-canvas')
+  if (!canvas) return [...signs, ...paths]
+  const ui = [
+    ...canvas.querySelectorAll('.levels,.decks,.zoom-controls,.chart-scale,.deck-locator'),
+  ]
+    .map(bounds)
+    .filter((b) => b.width)
+  const view = bounds(canvas)
+  // Limit shifts when a label is just entering the viewport.
+  const border = [
+    { x: view.x, y: view.y - 40, width: view.width, height: 70 },
+    { x: view.x, y: view.y + view.height - 8, width: view.width, height: 45 },
+    { x: view.x - 64, y: view.y, width: 66, height: view.height },
+    { x: view.x + view.width - 2, y: view.y, width: 66, height: view.height },
+  ]
+  return [...signs, ...paths, ...ui, ...border]
 }
 
 // Copy DOMRect's prototype accessors to plain values before shifting a box.
@@ -79,14 +157,12 @@ function placeCaptions(texts: SVGTextElement[], deck: Element, enlarged: Set<SVG
     .map(bounds)
     .sort((a, b) => a.width * a.height - b.width * b.height)
   const ink = deck.closest('.drawing')?.querySelector('.map-ink')
-  const reserved = [
-    ...(ink?.querySelectorAll('.sign, [role=button] rect, .road, .waypoint') ?? []),
-  ].map(bounds)
+  const reserved = obstacles(deck, ink)
   const anchors = [...(ink?.querySelectorAll<SVGLineElement>('.landmark-line') ?? [])].map(startOf)
   const entries = texts
     .map((text) => ({ text, layout: caption(text, rooms) }))
     .filter(({ text, layout }) => !enlarged.has(text) || fitsRoom(layout, anchors))
-  const shifts = labelOffsets(
+  const shifts = labelShifts(
     entries.map((entry) => entry.layout),
     reserved,
   )
@@ -107,7 +183,7 @@ export function labelVisibility(svg: SVGSVGElement, ratio: number) {
     visible.clear()
     for (const { text, shift } of placeCaptions(shown, deck, enlarged)) {
       visible.add(text)
-      if (shift) text.style.translate = shift / ratio + 'px'
+      if (shift) text.style.translate = shift.x / ratio + 'px ' + shift.y / ratio + 'px'
     }
   }
   for (const text of texts) text.style.visibility = visible.has(text) ? '' : 'hidden'

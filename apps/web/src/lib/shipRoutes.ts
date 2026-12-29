@@ -1,3 +1,4 @@
+import { rankedJourneys } from './shipRouting'
 import type { SpaceCategory, Vec2 } from './tour/types'
 import {
   inspectJourney,
@@ -29,6 +30,7 @@ export type DeckDetails = {
   doors: string
   stairs: Landing[]
   fixtures: string
+  columns?: string
 }
 export interface RouteAtlas {
   restricted?: true
@@ -52,26 +54,35 @@ export function atlasPassages(atlas: RouteAtlas): Passage[] {
 
 export function planTrip(
   atlas: RouteAtlas,
-  pair: { from: string; to: string },
+  pair: { from: string; to: string; stops?: string[] },
   window?: TravelWindow,
 ) {
-  if (!pair.from || !pair.to || pair.from === pair.to) return null
-  if (!atlas.places[Number(pair.from)] || !atlas.places[Number(pair.to)]) return null
+  const points = [pair.from, ...(pair.stops ?? []), pair.to]
+  if (new Set(points).size !== points.length) return null
+  if (points.some((id) => !id || !atlas.places[Number(id)])) return null
   const passages = atlasPassages(atlas)
-  const result = inspectJourney(passages, pair, window)
-  // Prefer circulation areas over shortcuts through a cabin or private office.
-  // Keep the full graph for the set of unavoidable stops and time constraints.
-  const allowed = (id: string) => {
-    const place = atlas.places[Number(id)]
-    return id === pair.from || id === pair.to || place.category === 'corridor'
+  const ranked = rankedJourneys(atlas, points, !!pair.stops)
+  if (ranked.missing)
+    return {
+      ...inspectJourney(passages, ranked.missing, window),
+      missing: ranked.missing,
+      stops: [] as number[],
+      second: null,
+    }
+  // Connectivity and mandatory passages come from the full admissible
+  // graph. The atlas has no timed edges, even when the story has a clock.
+  const legs = points
+    .slice(1)
+    .map((to, i) => inspectJourney(passages, { from: points[i], to }, window))
+  return {
+    ...legs[0],
+    required: [...new Set(legs.flatMap((leg) => leg.required))],
+    path: ranked.primary.path,
+    sourceIds: ranked.primary.sources,
+    stops: ranked.primary.stops,
+    second: ranked.second,
+    missing: null,
   }
-  if (result.path.every(allowed)) return result
-  const publicPath = inspectJourney(
-    passages.filter((p) => allowed(p.from) && allowed(p.to)),
-    pair,
-    window,
-  )
-  return publicPath.path.length ? { ...publicPath, required: result.required } : result
 }
 
 export function connectedPlaces(atlas: RouteAtlas, origin: string) {

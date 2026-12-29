@@ -8,7 +8,12 @@
   import { anchorFor } from './markerProjection'
   import { deckPoint, extent } from './journey'
 
-  let { atlas, deck, unit }: { atlas: RouteAtlas; deck: string; unit: number } = $props()
+  let {
+    atlas,
+    deck,
+    unit,
+    guiding,
+  }: { atlas: RouteAtlas; deck: string; unit: number; guiding: boolean } = $props()
   let ink = $derived(atlas.details?.[deck])
 
   const session = shipSession()
@@ -76,11 +81,12 @@
 </script>
 
 {#if ink}
-  <g class="deck-details">
+  <g class="deck-details" class:guiding>
     <g transform="translate(500 300) scale(2.857142857)">
       {#each tints as tint (tint.color)}
         <path class="zone-tint" d={tint.d} fill={tint.color} fill-opacity="0.16" />
       {/each}
+      {#if ink.columns && unit < 1.15}<path class="columns" d={ink.columns} />{/if}
       {#if ink.large}<path class="fittings" d={ink.large} />{/if}
       {#if ink.fine && unit < 1}<path class="fittings fine" d={ink.fine} />{/if}
       {#if ink.fixtures && unit < 0.57}<path class="fittings fine fixtures" d={ink.fixtures} />{/if}
@@ -89,7 +95,7 @@
         <path class="threshold" d={ink.doors} />
       {/if}
     </g>
-    {#each landings as stair, i (i)}
+    {#each guiding ? [] : landings as stair, i (i)}
       {@const at = deckPoint(stair.at)}
       {@const target = stair.target}
       {@const transform = 'translate(' + at.x + ' ' + at.y + ') scale(' + unit + ')'}
@@ -129,7 +135,7 @@
         </g>
       {/if}
     {/each}
-    {#each symbols as sign (sign.id)}
+    {#each guiding ? [] : symbols as sign (sign.id)}
       <g class="sign" transform={'translate(' + sign.x + ' ' + sign.y + ') scale(' + unit + ')'}>
         <path d={signs[sign.id]} />
       </g>
@@ -142,6 +148,16 @@
     pointer-events: none;
     fill: none;
     stroke-linejoin: round;
+  }
+  .guiding {
+    opacity: 0.55;
+  }
+  .columns {
+    stroke: #94b1b8;
+    stroke-opacity: 0.55;
+    stroke-width: 0.2;
+    fill: #547681;
+    fill-opacity: 0.6;
   }
   .fittings {
     fill: #76a5b1;

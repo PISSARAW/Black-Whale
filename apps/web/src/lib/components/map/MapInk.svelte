@@ -59,8 +59,8 @@
     bind:clientWidth={width}
     bind:clientHeight={height}
   >
-    {#if deck && atlas && !route && !session.pick && !areas.length && !pins.length}
-      <DeckDetails {deck} {atlas} {unit} />
+    {#if deck && atlas && !session.pick && !areas.length && !pins.length}
+      <DeckDetails {deck} {atlas} {unit} guiding={!!route} />
     {/if}
     {#if deck && compact && !session.pick && !route && !areas.length && !pins.length && !page.data.trail}
       <DeckLandmarks {deck} {unit} {zoom} />
@@ -118,10 +118,17 @@
         />
       {/each}
       {#each route.points as p, i (i)}
-        {#if p && (i === 0 || i === route.points.length - 1)}
+        {@const stop = session.route?.stops?.indexOf(i) ?? -1}
+        {#if p && (i === 0 || i === route.points.length - 1 || stop >= 0)}
           <g transform={'translate(' + p.x + ' ' + p.y + ') scale(' + unit + ')'}>
-            <circle r="12" fill={i ? '#ffcd70' : '#71edce'} stroke="#051916" stroke-width="2" />
-            <text y="4">{i ? 'B' : 'A'}</text>
+            <circle
+              class="route-marker"
+              r="12"
+              fill={stop >= 0 ? '#f9f4e8' : i ? '#ffcd70' : '#71edce'}
+              stroke="#051916"
+              stroke-width="2"
+            />
+            <text y="4">{stop >= 0 ? stop + 1 : i ? 'B' : 'A'}</text>
           </g>
         {/if}
       {/each}
@@ -209,7 +216,7 @@
     fill-opacity: 0.32;
   }
   .road {
-    pointer-events: stroke;
+    pointer-events: none;
     stroke: #052723;
     stroke-width: calc(7px * var(--unit));
   }

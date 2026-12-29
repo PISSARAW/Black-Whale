@@ -1,3 +1,4 @@
+import { provideShipWalk } from './shipWalk.svelte'
 import { getContext, setContext } from 'svelte'
 import { deckOf, type Ship } from './blueprint'
 import type { TourNavigationState } from './pageNavigationState.svelte'
@@ -7,7 +8,9 @@ import type { Space } from './types'
 
 const key = Symbol('walk-position')
 export function provideMapReturn(ship: Ship, navigation: TourNavigationState) {
+  const guide = provideShipWalk(navigation)
   setContext(key, (eventId: string) => {
+    if (guide.href && guide.route?.eventId === eventId) return guide.href
     const params = new URLSearchParams({ eventId })
     const space = navigation.currentSpace
     const deck = deckOf(ship, navigation.tierId)

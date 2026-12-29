@@ -45,7 +45,9 @@ export function directions(journey: Journey) {
   const actions = journey.path.map((_, i) => maneuver(journey, points, i))
   // Skip intermediate doorways along one straight passage. They remain
   // individually selectable in the full list and on the plotted line.
-  const stops = actions.flatMap((action, i) => (action === 'straight' ? [] : [i]))
+  const stops = actions.flatMap((action, i) =>
+    action === 'straight' && !journey.stops?.includes(i) ? [] : [i],
+  )
   return { stops, actions }
 }
 

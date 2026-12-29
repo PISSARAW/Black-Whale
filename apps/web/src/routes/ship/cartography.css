@@ -255,3 +255,27 @@ body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.pan
     height: 1.9rem;
   }
 }
+
+/* The portrait index doubles as the level selector and the presence list.
+   Keep the drawing and its zoom controls above the five touch rows. */
+.ship-workspace:not(.routing) .ship-canvas:has(.levels.directory) .map-frame {
+  height: calc(100% - 234px);
+  padding-block: 2.7rem 3.2rem;
+}
+.ship-workspace .ship-canvas .levels.directory {
+  background: none;
+}
+.ship-workspace .ship-canvas:has(.levels.directory) .chart-scale {
+  bottom: 1.55rem;
+}
+.ship-workspace .ship-canvas:has(.levels.directory) .overview .level-title {
+  stroke-width: 9px;
+  stroke-linecap: round;
+  font-weight: 650;
+}
+.ship-workspace .ship-canvas:has(.levels.directory) .overview .deck-rule {
+  stroke-opacity: 0.56;
+}
+.ship-workspace .ship-canvas:has(.levels.directory) .zoom-controls {
+  bottom: 0.42rem;
+}

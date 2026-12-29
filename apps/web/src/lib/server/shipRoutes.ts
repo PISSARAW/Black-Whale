@@ -106,7 +106,11 @@ function addEdges(
 }
 
 /** Only expose geometry for rooms admitted by the same topology as the planner. */
-export function shipAtlas(locations: readonly { slug: string }[], limit?: number): RouteAtlas {
+export function shipAtlas(
+  locations: readonly { slug: string }[],
+  limit?: number,
+  includeDetails = true,
+): RouteAtlas {
   const ship = theShip()
   const doorways = [...ship.plans.values()].flatMap((plan) => plan.doorways)
   const { plan, allowedLocationIds } = circulation(locations, limit)
@@ -140,8 +144,10 @@ export function shipAtlas(locations: readonly { slug: string }[], limit?: number
   const passages = topology.passages.filter((edge) => connected.has(edge.from))
   addEdges(atlas, passages, indices)
   addOpenings(atlas, doorways, passages)
-  if (limit !== undefined && atlas.places.length) atlas.restricted = true
-  if (atlas.places.length) atlas.details = deckDetails(atlas, limit)
+  if (!atlas.places.length) return atlas
+  if (limit !== undefined) atlas.restricted = true
+  if (!includeDetails) return atlas
+  atlas.details = deckDetails(atlas, limit)
   return atlas
 }
 

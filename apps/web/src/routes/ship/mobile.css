@@ -276,10 +276,10 @@
     display: none;
   }
   .ship-workspace.routing:not(.picking):has(.guidance) .ship-panel:not(.raised) {
-    height: min(12.5rem, 42%);
+    height: min(var(--guide-height, 12.5rem), 42%);
   }
   .ship-workspace.routing:not(.picking):has(.guidance) .ship-canvas {
-    height: calc(100% - min(12.5rem, 42%));
+    height: calc(100% - min(var(--guide-height, 12.5rem), 42%));
   }
   .ship-workspace.routing:has(.guidance) .ship-canvas .deck-navigation {
     display: none;
@@ -411,5 +411,11 @@
       .ship-actions button
     ) {
     transition: opacity 160ms ease;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 735px) {
+  .ship-workspace.routing {
+    --guide-height: 15.5rem;
   }
 }

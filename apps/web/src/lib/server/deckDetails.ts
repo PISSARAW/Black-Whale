@@ -40,12 +40,29 @@ function connected(a: string, b: string, scope: Scope) {
   return scope.passages.has([a, b].sort().join('|'))
 }
 
+// These are the reconstructed support positions used for collisions in
+// the walk. Omit geometry without a chapter citation for capped readers.
+function supports(plan: TierPlan, scope: Scope) {
+  if (scope.limit !== undefined) return ''
+  let path = ''
+  for (const [id, centres] of plan.columns) {
+    if (!scope.rooms.has(id)) continue
+    for (const centre of centres) path += 'M' + point(centre) + 'm-.42-.42h.84v.84h-.84Z'
+  }
+  return path
+}
+
 function detailsFor(plan: TierPlan, scope: Scope): DeckDetails {
   const doors = plan.doorways
     .filter((d) => connected(d.a, d.b, scope))
     .map((d) => 'M' + point(d.start) + 'L' + point(d.end))
     .join('')
-  return { ...fixtures(plan, scope), doors, stairs: stairways(plan, scope) }
+  return {
+    ...fixtures(plan, scope),
+    columns: supports(plan, scope),
+    doors,
+    stairs: stairways(plan, scope),
+  }
 }
 
 // A schematic connection can be drawn on opposite sides of its two decks.

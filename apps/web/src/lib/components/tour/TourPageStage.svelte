@@ -1,4 +1,5 @@
 <script lang="ts">
+  import WalkDirections from '../ship/WalkDirections.svelte'
   import { arabicWalk, portugueseWalk, spanishWalk } from '$lib/i18n'
   import { page } from '$app/stores'
   import { link, locale } from '$lib/i18n'
@@ -326,7 +327,9 @@
   {#if split && walk}<TourSplitMap {walk} {navigation} {immersive} />{/if}
 </div>
 
-{#if mapReturn && !unavailable && !immersive}
+{#if $page.data.shipDirections}
+  <WalkDirections {navigation} ship={scene.ship} />
+{:else if mapReturn && !unavailable && !immersive}
   <a class="map-return" data-hatsu-pass href={$link(mapReturn)}>
     ← {$portugueseWalk
       ? 'Voltar ao mapa'

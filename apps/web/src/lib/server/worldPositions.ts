@@ -99,10 +99,33 @@ function selectedTimes(sync: ReturnType<typeof synchronizedPositions>) {
   })
 }
 
-export async function readerReconstruction(world: SpoilerFilteredWorld, view: ReaderView) {
+async function sceneFor(view: ReaderView) {
   const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
   const timeline = clockFor(events, view)
-  if (!timeline)
+  if (!timeline) return null
+  const data = await positionData(events, view.maxChapter)
+  const { transits } = data
+  const sync = synchronizedPositions(data, timeline)
+  const moments = shipMoments(sync, view.allowedEvents)
+  const selectedMoment = moments.find(
+    (m) => m.step?.id === view.moment && m.anchor === timeline.target.eventId,
+  )?.step
+  if (selectedMoment) sync.timeline.target = sync.frames.get(selectedMoment.id)!.moment
+  return { events, timeline, transits, sync, moments, selectedMoment }
+}
+
+export async function routeScene(view: ReaderView) {
+  const scene = await sceneFor(view)
+  if (!scene) return null
+  return {
+    moment: scene.selectedMoment?.id,
+    transits: scene.transits.filter((t) => t.eventId === scene.sync.timeline.target.eventId),
+  }
+}
+
+export async function readerReconstruction(world: SpoilerFilteredWorld, view: ReaderView) {
+  const scene = await sceneFor(view)
+  if (!scene)
     return {
       shipMoments: [],
       sceneTimes: [],
@@ -113,14 +136,7 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
       nenNotes: [],
       nenEvents: [],
     }
-  const data = await positionData(events, view.maxChapter)
-  const { transits } = data
-  const sync = synchronizedPositions(data, timeline)
-  const moments = shipMoments(sync, view.allowedEvents)
-  const selectedMoment = moments.find(
-    (m) => m.step?.id === view.moment && m.anchor === timeline.target.eventId,
-  )?.step
-  if (selectedMoment) sync.timeline.target = sync.frames.get(selectedMoment.id)!.moment
+  const { events, timeline, transits, sync, moments, selectedMoment } = scene
   const visible = new Map(world.characters.map((c) => [c.slug, c.canonicalName]))
   const nenNotes = transits.flatMap((t) => {
     const name = visible.get(t.characterId)

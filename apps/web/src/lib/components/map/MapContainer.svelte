@@ -197,7 +197,7 @@
       class:detail={zoomPercent >= 150}
     >
       <MapAsset />
-      {#if mapState.showEntities && !session.pick && !session.route}<MapOverlay
+      {#if mapState.showEntities && !session.pick && (!session.route || hasDetailedMap)}<MapOverlay
           {positions}
           {scale}
         />{/if}
@@ -211,7 +211,7 @@
       <p>{$t.mapUi.gapEyebrow}</p>
       <h2>{locationName || $t.mapUi.unmappedArea}</h2>
       <span>{$t.mapUi.gapCopy}</span>
-      <button type="button" onclick={() => mapState.selectLocation(null)}>
+      <button type="button" onclick={session.resume ?? (() => mapState.selectLocation(null))}>
         {$t.mapUi.returnToTierMap}
       </button>
     </section>
@@ -224,7 +224,10 @@
 
   {#if MapAsset}
     {#if hasDetailedMap}
-      <button class="back-to-tier" onclick={() => mapState.selectLocation(null)}>
+      <button
+        class="back-to-tier"
+        onclick={session.resume ?? (() => mapState.selectLocation(null))}
+      >
         {$t.mapUi.backToTier}
       </button>
     {/if}

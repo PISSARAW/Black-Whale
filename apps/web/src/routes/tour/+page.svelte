@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { browser } from '$app/environment'
   import EarthLink from '$lib/earth/bridge/EarthLink.svelte'
   import { loadingInterlude } from '$lib/components/interludes/loading'
   import Seo from '$lib/components/Seo.svelte'
@@ -9,7 +10,7 @@
   let { data }: { data: PageData } = $props()
 
   /** Keep the blueprint and geometry behind the route's hydration boundary. */
-  const experience = import('./TourPageExperience.svelte')
+  const experience = browser ? import('./TourPageExperience.svelte') : Promise.resolve(null)
 </script>
 
 {#await experience}
@@ -36,9 +37,11 @@
     <p>{$t.tour.loading}</p>
   </main>
 {:then module}
-  {@const Experience = module.default}
-  <Experience {data} />
-  <EarthLink source={data.earthSource} parameter="eventId" />
+  {#if module}
+    {@const Experience = module.default}
+    <Experience {data} />
+    <EarthLink source={data.earthSource} parameter="eventId" />
+  {/if}
 {/await}
 
 <style>

@@ -1,11 +1,14 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { shipSession, type Journey } from './shipSession.svelte'
-  import { extent, mapJourney, otherRoute, routeOnDeck } from '../map/journey'
+  import { extent, mapJourney, routeOnDeck } from '../map/journey'
   import { onDestroy } from 'svelte'
+  import RouteStops from './RouteStops.svelte'
+  import RouteComparison from './RouteComparison.svelte'
+  import RoutePlaces from './RoutePlaces.svelte'
   import RouteEndpoint from './RouteEndpoint.svelte'
   import RouteShare from './RouteShare.svelte'
-  import { sharedEndpoints, sharedStep } from './routeLink'
+  import { appendRoute, sharedEndpoints, sharedStep } from './routeLink'
   import { missingPassage, duration, isIsolation, describe, type Note } from './routeStatus'
   import RouteGuidance from './RouteGuidance.svelte'
   import ShipIcon from './ShipIcon.svelte'
@@ -46,23 +49,30 @@
   )
   let from = $state(initial?.from ?? '')
   let to = $state(initial?.to ?? untrack(() => destination))
+  let stops = $state<string[]>(initial?.stops ?? [])
   let start = $state(initial?.start ?? '')
   let fr = $derived($locale === 'fr')
   let connected = $derived(connectedPlaces(atlas, from))
   let span = $derived(windows[start])
-  let trip = $derived(planTrip(atlas, { from, to }, span))
+  let trip = $derived(planTrip(atlas, { from, to, stops }, span))
   const session = shipSession()
-  let alternate = $derived(otherRoute(atlas, trip?.path ?? []))
+  let alternate = $derived(trip?.second?.path ?? [])
   let useAlt = $state(!!initial?.alternate && untrack(() => alternate.length > 0))
   let path = $derived(useAlt ? alternate : (trip?.path ?? []))
-  let step = $state(untrack(() => sharedStep(atlas, path, initial?.step)))
+  let step = $state(untrack(() => sharedStep(atlas, path, initial)))
   let editing = $state(false)
   let picking = $state<'from' | 'to' | null>(null)
-  let journey = $derived(mapJourney(atlas, path, step))
-  let secondary = $derived(
-    alternate.length ? mapJourney(atlas, useAlt ? trip!.path : alternate, 0) : null,
-  )
-  let reconstructed = $derived(journey.reconstructed?.some(Boolean))
+  function mapped(alt: boolean, index: number) {
+    const option = alt ? trip?.second : trip
+    return { ...mapJourney(atlas, option?.path ?? [], index), stops: option?.stops }
+  }
+  let journey = $derived(mapped(useAlt, step))
+  let secondary = $derived(alternate.length ? mapped(!useAlt, 0) : null)
+  function changeStops(values: string[]) {
+    stops = values
+    reset()
+    editing = true
+  }
   function switchRoute() {
     useAlt = !useAlt
     step = 0
@@ -70,6 +80,7 @@
   function change(which: 'from' | 'to', index: string) {
     if (which === 'from') from = index
     else to = index
+    stops = stops.filter((id) => id !== index)
     if (from === to) {
       if (which === 'from') to = ''
       else from = ''
@@ -92,13 +103,18 @@
     session.alternative = secondary
     session.switchRoute = secondary ? switchRoute : null
     if (mapState.selectedTier !== deck || mapState.selectedLocationId) mapState.selectTier(deck)
+    session.resume = () => draw(journey)
     session.route = journey
     if (visible.length) session.focus = { deck, box: extent(visible) }
   }
   $effect(() => {
     const active = journey
+    const query = new URLSearchParams()
+    if (active.path[step]) appendRoute(query, active, { alternate: useAlt, start })
+    session.routeQuery = query.toString()
     void secondary
     if (!path.length || picking) {
+      session.resume = null
       session.route = null
       session.alternative = null
       session.switchRoute = null
@@ -118,6 +134,7 @@
     session.pick = (index) => change(which, index)
   }
   function reverse() {
+    stops = [...stops].reverse()
     ;[from, to] = [to, from]
     reset()
   }
@@ -175,6 +192,7 @@
         title={fr ? 'Départ' : 'From'}
         places={atlas.places}
         value={from}
+        exclude={stops}
         choose={(key) => change('from', key)}
       />
       {#if !journey.path[step] || picking}<button
@@ -185,11 +203,12 @@
         >
           <ShipIcon name="swap" />
         </button>{/if}
+      <RouteStops {atlas} {stops} {from} {to} update={changeStops} />
       <RouteEndpoint
         title={fr ? 'Arrivée' : 'To'}
         places={atlas.places}
         value={to}
-        exclude={from}
+        exclude={[from, ...stops]}
         connected={from ? connected : undefined}
         choose={(key) => change('to', key)}
       />
@@ -220,26 +239,19 @@
         </p>
       {/if}
       {#if trip?.path.length}
-        <p class="route-key">
-          <span class:inferred={reconstructed}
-            >{reconstructed
-              ? fr
-                ? 'Tirets · passages reconstitués'
-                : 'Dashes · reconstructed passages'
-              : fr
-                ? 'Passages documentés'
-                : 'Documented passages'}</span
-          >
-          {#if secondary}<span class="secondary">{fr ? 'Autre tracé' : 'Other path'}</span>{/if}
-        </p>
+        <RoutePlaces {atlas} {journey} />
+        <RouteComparison {journey} {secondary} {useAlt} {switchRoute} />
         <div class="endpoints">
           <strong>{fr ? journey.path[0].nameFr : journey.path[0].name}</strong>
+          {#each journey.stops ?? [] as stop, i (i)}
+            <span>{i + 1} · {fr ? journey.path[stop].nameFr : journey.path[stop].name}</span>
+          {/each}
           <strong>{fr ? journey.path.at(-1)!.nameFr : journey.path.at(-1)!.name}</strong>
         </div>
         <details>
           <summary>{fr ? 'Tous les passages' : 'All passages'} ({path.length})</summary>
           <ol>
-            {#each path as id, i (id)}
+            {#each path as id, i (i)}
               {@const place = atlas.places[Number(id)]}
               <li>
                 <button
@@ -273,7 +285,7 @@
           </p>
         {/if}
       {:else if trip}
-        <p role="status">{missingPassage(atlas, { from, to }, fr)}</p>
+        <p role="status">{missingPassage(atlas, trip.missing ?? { from, to }, fr)}</p>
       {/if}
     </div>
   {:else}
@@ -283,11 +295,11 @@
         : 'No documented passage at this reading limit.'}
     </p>
   {/if}
-  <p>
-    {fr
-      ? 'Le plan montre les passages connus. Les droits d’accès et les effets du Nen peuvent modifier le trajet.'
-      : 'The plan shows known connections. Access restrictions and Nen may change the route.'}
-  </p>
+  {#if trip?.path.length}<p>
+      {fr
+        ? 'Les distances suivent le tracé du plan. Elles excluent les changements de pont et les intérieurs sans échelle.'
+        : 'Distances follow the mapped path, excluding deck changes and unscaled interiors.'}
+    </p>{/if}
   {#each notes as note (note.abilityId)}
     <p class="note">
       <strong>{displayName(note.name, $locale)} · Ch. {note.chapter}</strong><br />{describe(
@@ -364,7 +376,7 @@
     border-radius: 50%;
     font-size: 0.72rem;
   }
-  .endpoints strong + strong::before {
+  .endpoints strong:last-child::before {
     content: 'B';
     background: #ffcd70;
   }
@@ -423,27 +435,6 @@
     text-align: left;
     text-decoration: underline;
     text-underline-offset: 0.2rem;
-  }
-  .route-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.8rem;
-    font-size: 0.74rem;
-    margin: 0.2rem 0 0.6rem;
-  }
-  .route-key span::before {
-    content: '';
-    display: inline-block;
-    width: 1.6rem;
-    border-top: 3px solid #69f1cf;
-    margin-right: 0.4rem;
-    vertical-align: middle;
-  }
-  .route-key .inferred::before {
-    border-top-style: dashed;
-  }
-  .route-key .secondary::before {
-    border-color: #adbed4;
   }
   .note {
     border-left: 2px solid var(--accent-gold);

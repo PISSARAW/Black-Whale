@@ -9,7 +9,7 @@
   import { reconstructedPositions } from '$lib/components/map/projection/worldFilter'
   import PositionFilter from '$lib/components/ship/PositionFilter.svelte'
   import StatePanel from '$lib/components/ship/StatePanel.svelte'
-  import { routeKeys } from '$lib/components/ship/routeLink'
+  import { mergeRoute } from '$lib/components/ship/routeLink'
   import RoutePlanner from '$lib/components/ship/RoutePlanner.svelte'
   import MapContainer from '$lib/components/map/MapContainer.svelte'
   import LocationDetails from '$lib/components/map/LocationDetails.svelte'
@@ -99,6 +99,7 @@
   })
   let shared = $state.raw<URLSearchParams | null>(null)
   let panel: Panel | null = $state(null)
+  let inspecting = $derived(panel === 'route' && !!session.route && !!mapState.selectedLocationId)
   let expanded = $state(false)
   let raised = $state(false)
   let panelHeading: HTMLHeadingElement | undefined = $state()
@@ -181,8 +182,13 @@
   function handleEscape(event: KeyboardEvent) {
     if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]'))
       return
-    if (panel) closePanel()
-    else if (mapState.explainPanelOpen) mapState.closeExplainPanel()
+    closeTopLayer()
+  }
+
+  function closeTopLayer() {
+    if (mapState.explainPanelOpen) mapState.closeExplainPanel()
+    else if (inspecting) session.resume?.()
+    else if (panel) closePanel()
     else if (mapState.filters.showUnknownPositions) mapState.filters.showUnknownPositions = false
     else if (mapState.selectedLocationId) mapState.selectLocation(null)
     else if (expanded) {
@@ -241,10 +247,10 @@
     const state = currentView()
     const current = new URL(window.location.href)
     const next = writeShipUrlState(current, state)
-    for (const key of routeKeys) next.searchParams.delete(key)
+    mergeRoute(next.searchParams, panel === 'route' && canRoute ? session.routeQuery : '')
     const spatialKey = `${state.tier || ''}|${state.location || ''}`
     if (next.toString() !== current.toString()) {
-      if (spatialKey !== lastSpatialKey) pushState(next, {})
+      if (spatialKey !== lastSpatialKey && !session.route) pushState(next, {})
       else replaceState(next, {})
     }
     lastSpatialKey = spatialKey
@@ -298,13 +304,19 @@
     use:exploreMap
     class="ship-workspace"
     class:expanded
-    class:panel-open={panel !== null}
-    class:routing={panel === 'route'}
+    class:panel-open={panel !== null && !inspecting}
+    class:routing={panel === 'route' && !inspecting}
     class:picking={!!session.pick}
     aria-label={$t.ship.mapRegion}
   >
     <div class="ship-toolbar">
-      <ShipSearch {entries} {saved} onselect={() => (panel = null)} />
+      <ShipSearch
+        {entries}
+        {saved}
+        onselect={() => {
+          if (!session.route) panel = null
+        }}
+      />
       <ShipActions
         {panel}
         {togglePanel}
@@ -361,13 +373,15 @@
             onClose={() => mapState.closeExplainPanel()}
           />
         {/if}
-        {#if !panel && !mapState.explainPanelOpen && !mapState.filters.showUnknownPositions}
+        {#if (!panel || inspecting) && !mapState.explainPanelOpen && !mapState.filters.showUnknownPositions}
           <LocationDetails
             {positions}
             project={(presence) => locateCharacter(source, presence)}
             saved={saved.includes(savedKey)}
             onsave={saveLocation}
-            onroute={destination ? (event) => togglePanel('route', event) : undefined}
+            onroute={!inspecting && destination
+              ? (event) => togglePanel('route', event)
+              : undefined}
           />
         {/if}
         {#if !panel && data.trail && !mapState.selectedLocationId && !mapState.explainPanelOpen}
@@ -376,7 +390,13 @@
         <UnknownPositions {positions} />
       </div>
       {#if panel}
-        <aside class="ship-panel" class:raised id="ship-panel" aria-labelledby="ship-panel-title">
+        <aside
+          hidden={inspecting}
+          class="ship-panel"
+          class:raised
+          id="ship-panel"
+          aria-labelledby="ship-panel-title"
+        >
           <SheetHandle bind:raised onclose={closePanel} />
           <header>
             <h2 bind:this={panelHeading} id="ship-panel-title" tabindex="-1">{panelTitle}</h2>

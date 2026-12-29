@@ -123,6 +123,7 @@
     font-variant-numeric: tabular-nums;
   }
   em {
+    margin-left: 0.25em;
     font-style: normal;
     color: #ffdc95;
   }

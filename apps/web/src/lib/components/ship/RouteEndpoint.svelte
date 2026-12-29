@@ -18,7 +18,7 @@
     title: string
     places: RoutePlace[]
     value: string
-    exclude?: string
+    exclude?: string | string[]
     connected?: Set<string>
     choose: (key: string) => void
   } = $props()
@@ -34,7 +34,7 @@
     const entries: ShipEntry[] = []
     for (const [i, p] of places.entries()) {
       const key = String(i)
-      if (p.transit || key === exclude) continue
+      if (p.transit || (Array.isArray(exclude) ? exclude.includes(key) : key === exclude)) continue
       const detail = deckName(p.deck, fr)
       const aliases = [p.name, p.nameFr]
       const terms = foldSearch([...aliases, detail, p.space].join(' '))

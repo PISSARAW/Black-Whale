@@ -33,7 +33,9 @@ test('walking from the map preserves the selected room, event and hour', async (
   await expect(page).toHaveURL(target.toString())
   await expect(page.locator('canvas').first()).toBeVisible({ timeout: 30_000 })
   await expect(
-    page.locator('#tour-stage-container').getByText('Chambre 1014 (Woble)', { exact: true }),
+    page
+      .locator('#tour-stage-container .location')
+      .getByText('Chambre 1014 (Woble)', { exact: true }),
   ).toBeVisible({ timeout: 30_000 })
   await expect(page.getByText(hour, { exact: true })).toBeVisible({ timeout: 30_000 })
 })

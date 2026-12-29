@@ -43,7 +43,7 @@ export function duration(seconds: number) {
   const s = seconds % 60
   return [h && h + ' h', m && m + ' min', s && s + ' s'].filter(Boolean).join(' ')
 }
-export function isIsolation(note: Note) {
+export function isIsolation(note: Pick<Note, 'abilityId' | 'status'>) {
   return note.abilityId === 'marayam-guardian-isolation' && note.status === 'ACTIVATED'
 }
 export function describe(note: Note, fr: boolean) {

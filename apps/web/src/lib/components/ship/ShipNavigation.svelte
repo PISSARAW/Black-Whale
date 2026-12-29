@@ -1,5 +1,9 @@
 <script lang="ts">
   import { mapState } from '$lib/state/mapState.svelte'
+  import CharacterMarkerGroup from '../map/CharacterMarkerGroup.svelte'
+  import { shipSession } from './shipSession.svelte'
+  const session = shipSession()
+  let directory = $derived(mapState.currentZoomLevel === 'OVERVIEW' && session.portrait.current)
   import ShipIcon from './ShipIcon.svelte'
   import { t } from '$lib/i18n'
 
@@ -10,6 +14,7 @@
     ['tier-4', 'tier-4-b'],
     ['tier-5', 'tier-5-b'],
   ]
+  let outside = $derived(session.levelGroups.find((group) => group.id === 'outside'))
   let activeLevel = $derived(
     levels.findIndex((decks) => decks.includes(mapState.selectedTier || '')),
   )
@@ -22,26 +27,39 @@
 </script>
 
 <div class="deck-navigation">
-  <nav class="levels" aria-label={$t.ship.decksNavLabel}>
-    <button
-      class:active={mapState.currentZoomLevel === 'OVERVIEW'}
-      aria-current={mapState.currentZoomLevel === 'OVERVIEW' ? 'page' : undefined}
-      aria-label={$t.ship.overview}
-      title={$t.ship.overview}
-      onclick={() => {
-        mapState.selectTier(null)
-      }}><ShipIcon name="ship" /></button
-    >
-    {#each levels as decks, index (decks[0])}
-      <button
-        class:active={activeLevel === index}
-        aria-current={activeLevel === index ? 'page' : undefined}
-        aria-label={$t.ship.workspace.level(index + 1)}
-        title={$t.ship.workspace.level(index + 1) + ' · ' + $t.ship.tierSummaries[index]}
-        onclick={() => selectLevel(index)}>{index + 1}</button
+  <nav class="levels" class:directory aria-label={$t.ship.decksNavLabel}>
+    {#if !directory}<button
+        class:active={mapState.currentZoomLevel === 'OVERVIEW'}
+        aria-current={mapState.currentZoomLevel === 'OVERVIEW' ? 'page' : undefined}
+        aria-label={$t.ship.overview}
+        title={$t.ship.overview}
+        onclick={() => {
+          mapState.selectTier(null)
+        }}><ShipIcon name="ship" /></button
       >
+    {/if}
+    {#each levels as decks, index (decks[0])}
+      {@const group = session.levelGroups.find((g) => g.id === decks[0])}
+      <div class="level">
+        <button
+          class:active={activeLevel === index}
+          aria-current={activeLevel === index ? 'page' : undefined}
+          aria-label={$t.ship.workspace.level(index + 1)}
+          title={$t.ship.workspace.level(index + 1) + ' · ' + $t.ship.tierSummaries[index]}
+          onclick={() => selectLevel(index)}
+          ><span>{index + 1}</span>{#if directory}
+            {$t.ship.tierSummaries[index]}<ShipIcon name="arrow" />{/if}</button
+        >
+        {#if directory && group}<CharacterMarkerGroup {group} compact />{/if}
+      </div>
     {/each}
   </nav>
+  {#if directory && outside}
+    <div class="outside">
+      <CharacterMarkerGroup group={outside} compact />
+      {$t.perspectiveUi.outsideTier}
+    </div>
+  {/if}
   <div class="deck-row">
     {#if activeDecks.length}
       <nav class="decks" aria-label={$t.ship.workspace.decks}>
@@ -65,6 +83,72 @@
 </div>
 
 <style>
+  .outside {
+    position: absolute;
+    inset: auto auto 239px 45%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #bcd3d5;
+    font-size: 0.75rem;
+    height: 44px;
+    z-index: 12;
+    white-space: nowrap;
+  }
+  .outside :global(.marker-group) {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    transform: none;
+  }
+  :global([data-exploring]) .outside {
+    visibility: hidden;
+  }
+  .level {
+    display: contents;
+  }
+  .levels.directory {
+    flex-direction: column;
+    inset: auto var(--edge) 0.45rem;
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .directory .level {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #9dced228;
+  }
+  .directory .level > button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    font-size: 0.86rem;
+    color: #f9f4e8;
+    padding-inline: 0.35rem;
+  }
+  .directory .level > button span {
+    font-variant-numeric: tabular-nums;
+    color: #f3ce80;
+    font-weight: 650;
+    width: 1.55rem;
+  }
+  .directory .level :global(.marker-group) {
+    left: auto !important;
+    right: 2.55rem;
+    top: 50% !important;
+    transform: translateY(-50%);
+  }
+  .directory .level button :global(svg) {
+    margin-left: auto;
+    width: 16px;
+    color: #8eb1bb;
+  }
+
   .deck-navigation {
     display: contents;
   }

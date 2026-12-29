@@ -253,6 +253,14 @@
     return groups
   })
 
+  let directory = $derived(mapState.currentZoomLevel === 'OVERVIEW' && session.portrait.current)
+  $effect(() => {
+    session.levelGroups = directory && session.replay === null ? visibleCharacterGroups : []
+    return () => {
+      session.levelGroups = []
+    }
+  })
+  let badges = $derived(directory ? [] : visibleCharacterGroups)
   let presenceLayer: HTMLDivElement | undefined = $state()
   let layerStyle = $state('inset: 0;')
 
@@ -339,7 +347,7 @@
       <CharacterMarker character={char} future={true} />
     {/each}
 
-    {#each visibleCharacterGroups as group (group.id)}
+    {#each badges as group (group.id)}
       <CharacterMarkerGroup
         {group}
         compact={mapState.currentZoomLevel === 'OVERVIEW'}

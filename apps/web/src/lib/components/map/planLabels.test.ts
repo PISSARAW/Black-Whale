@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { labelOffsets } from './planLabels'
+import { labelOffsets, labelShifts, strokeBoxes } from './planLabels'
 import { intersects } from './markerLayout'
 
 const room = { x: 20, y: 10, width: 500, height: 26 }
@@ -18,8 +18,28 @@ describe('deck lettering', () => {
   it('suppresses a caption if it would otherwise land outside its own room', () => {
     expect(labelOffsets([{ ...hall, room: hall.box }, route])).toEqual([null, 0])
   })
+  it('separates the painted outlines even when the text boxes have a small gap', () => {
+    const near = { ...route, box: { ...route.box, x: hall.box.x + hall.box.width + 3.3 } }
+    expect(labelOffsets([hall, near])).toEqual([-8, 0])
+  })
   it('reserves callouts, leaving unaffected numbers at their authored positions', () => {
     expect(labelOffsets([route], [route.box])).toEqual([null])
     expect(labelOffsets([route])).toEqual([0])
   })
+})
+
+it('keeps captions off both diagonals without losing all the space between them', () => {
+  const walls = [
+    ...strokeBoxes({ x: 0, y: 0 }, { x: 120, y: 120 }),
+    ...strokeBoxes({ x: 0, y: 120 }, { x: 120, y: 0 }),
+  ]
+  const box = { x: 40, y: 54, width: 40, height: 12 }
+  const [offset] = labelShifts(
+    [{ box, room: { x: 0, y: 0, width: 120, height: 120 }, priority: 1 }],
+    walls,
+  )
+  expect(offset).not.toBeNull()
+  expect(
+    walls.some((wall) => intersects({ ...box, x: box.x + offset!.x, y: box.y + offset!.y }, wall)),
+  ).toBe(false)
 })

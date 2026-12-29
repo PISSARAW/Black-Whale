@@ -244,6 +244,9 @@ body:has(.ship-page) .app-header .brand {
   border-radius: 0.85rem;
   box-shadow: var(--float-shadow);
 }
+.ship-workspace .ship-panel[hidden] {
+  display: none;
+}
 .ship-panel > header {
   display: flex;
   align-items: center;

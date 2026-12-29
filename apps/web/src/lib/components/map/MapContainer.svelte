@@ -13,6 +13,7 @@
   import { mapCamera } from './mapCamera'
   import { extent } from './journey'
   import { shipSession, type Point } from '../ship/shipSession.svelte'
+  import ChartScale from './ChartScale.svelte'
   import MapInk from './MapInk.svelte'
   const session = shipSession()
   const camera = mapCamera(session)
@@ -189,6 +190,7 @@
       bind:this={containerEl}
       class="drawing relative w-full h-full transform-origin-top-left"
       style:--stroke={1 / scale}
+      class:local={hasDetailedMap}
       class:overview={mapState.currentZoomLevel === 'OVERVIEW'}
       class:detail={zoomPercent >= 150}
     >
@@ -225,12 +227,9 @@
       </button>
     {/if}
 
-    {#if mapState.currentZoomLevel !== 'OVERVIEW'}
-      <p class="canon-note" title={$t.mapUi.canonNoteTitle}>
-        {$t.mapUi.canonNote}
-      </p>
+    {#if !hasDetailedMap}
+      <ChartScale overview={mapState.currentZoomLevel === 'OVERVIEW'} />
     {/if}
-
     <div class="zoom-controls" data-hatsu-pass aria-label={$t.mapUi.zoomControls}>
       <button
         type="button"
@@ -281,7 +280,7 @@
     overflow: hidden;
     border: 1px solid rgba(83, 105, 113, 0.28);
     border-radius: 0.65rem;
-    background: #080c10;
+    background: transparent;
   }
   .back-to-tier {
     position: absolute;
@@ -351,22 +350,6 @@
     font: 0.62rem/1 var(--font-mono);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
-  .canon-note {
-    position: absolute;
-    z-index: 15;
-    bottom: 0.75rem;
-    left: 1rem;
-    margin: 0;
-    padding: 0.34rem 0.62rem;
-    border: 1px solid rgba(200, 169, 86, 0.28);
-    border-radius: 0.25rem;
-    background: rgba(8, 14, 18, 0.86);
-    color: var(--text-muted);
-    font: 0.61rem/1 var(--font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    backdrop-filter: blur(8px);
   }
   .keyboard-hint kbd {
     display: inline-grid;

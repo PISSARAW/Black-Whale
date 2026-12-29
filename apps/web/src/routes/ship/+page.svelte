@@ -3,7 +3,7 @@
   import { trackView } from '$lib/search/currentView'
   import { page } from '$app/state'
   import { afterNavigate, pushState, replaceState } from '$app/navigation'
-  import { onMount, tick, untrack } from 'svelte'
+  import { onMount, tick } from 'svelte'
   import type { PageData } from './$types'
   import { createShipController } from './shipController.svelte'
   import { reconstructedPositions } from '$lib/components/map/projection/worldFilter'
@@ -31,9 +31,10 @@
   import SceneTools from './SceneTools.svelte'
   import TrailLog from './TrailLog.svelte'
   import ShipSearch from './ShipSearch.svelte'
-  import { readKeys, storeKeys, shipEntries } from './shipSearch'
+  import { locateCharacter, readKeys, storeKeys, shipEntries } from './shipSearch'
   import './ship.css'
   import './cartography.css'
+  import './mobile.css'
   import { readShipUrlState, writeShipUrlState } from './shipUrlState'
 
   import { createSession } from '$lib/components/ship/shipSession.svelte'
@@ -107,7 +108,8 @@
   let positions = $derived(
     reconstructedPositions(data.worldPositions, mapState.positionFilter, reader),
   )
-  let entries = $derived(shipEntries({ data, ship, positions, locale: $locale, copy: $t }))
+  let source = $derived({ data, ship, positions, locale: $locale, copy: $t })
+  let entries = $derived(shipEntries(source))
   function openEntry(key: string) {
     entries.find((entry) => entry.key === key)?.open()
   }
@@ -195,7 +197,11 @@
   })
 
   $effect(() => {
-    const url = page.url
+    // Shallow history entries retain the URL of the original SvelteKit load.
+    // On back/forward the address bar holds the actual deck and room.
+    void page.url
+    void page.state
+    const url = new URL(window.location.href)
     const locations = (data.locations || data.worldState.locations || []) as { slug: string }[]
     const parsed = readShipUrlState(url, locations)
     mapState.selectedTier = parsed.tier
@@ -219,7 +225,7 @@
   $effect(() => {
     if (!urlStateReady) return
     const state = currentView()
-    const current = untrack(() => page.url)
+    const current = new URL(window.location.href)
     const next = writeShipUrlState(current, state)
     const spatialKey = `${state.tier || ''}|${state.location || ''}`
     if (next.toString() !== current.toString()) {
@@ -243,6 +249,10 @@
 
 {#snippet sources()}
   <div class="ship-sources">
+    <a class="my-maps" href={$link('/my-maps?tier=' + (mapState.selectedTier ?? 'tier-1'))}>
+      {$locale === 'fr' ? 'Mes cartes' : 'My Maps'}
+    </a>
+
     {#if data.citationId}
       <a data-hatsu-pass href={$link('/events/' + encodeURIComponent(data.citationId))}>
         {$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →
@@ -260,30 +270,6 @@
 {/snippet}
 
 <div class="ship-page">
-  <header class="ship-heading">
-    <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
-      <h1 aria-label="Black Whale 01">
-        {#if mapState.selectedTier}
-          <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
-            Black Whale
-          </button>
-        {:else}
-          Black Whale <em>01</em>
-        {/if}
-      </h1>
-      <span aria-hidden="true">/</span>
-      {#if mapState.currentZoomLevel === 'LOCAL'}
-        <button onclick={() => mapState.selectLocation(null)}>
-          {profiles[mapState.selectedTier || 'overview'].title}
-        </button><span aria-hidden="true">/</span>
-      {/if}
-      <strong title={mapTitle}>{mapTitle}</strong>
-      <a class="my-maps" href={$link('/my-maps?tier=' + (mapState.selectedTier ?? 'tier-1'))}>
-        {$locale === 'fr' ? 'Mes cartes' : 'My Maps'}
-      </a>
-    </nav>
-    <div class="desktop-links">{@render sources()}</div>
-  </header>
   {#if PUBLIC_FEATURES.perspectives && ship.contextState.hasAnomaly}
     <ConsciousnessTransferTransition
       visible={true}
@@ -314,6 +300,26 @@
         {canRoute}
       />
     </div>
+    <header class="ship-heading">
+      <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
+        <h1 aria-label="Black Whale 01">
+          {#if mapState.selectedTier}
+            <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
+              Black Whale
+            </button>
+          {:else}
+            Black Whale <em>01</em>
+          {/if}
+        </h1>
+        <span aria-hidden="true">/</span>
+        {#if mapState.currentZoomLevel === 'LOCAL'}
+          <button onclick={() => mapState.selectLocation(null)}>
+            {profiles[mapState.selectedTier || 'overview'].title}
+          </button><span aria-hidden="true">/</span>
+        {/if}
+        <strong title={mapTitle}>{mapTitle}</strong>
+      </nav>
+    </header>
     <div class="ship-map-body">
       <div class="ship-canvas">
         <MapContainer {positions} {locationName} />
@@ -331,9 +337,9 @@
         {#if !panel && !mapState.explainPanelOpen && !mapState.filters.showUnknownPositions}
           <LocationDetails
             {positions}
+            project={(presence) => locateCharacter(source, presence)}
             saved={saved.includes(savedKey)}
             onsave={saveLocation}
-            onperson={(id) => openEntry('character:' + id)}
             onroute={destination ? (event) => togglePanel('route', event) : undefined}
           />
         {/if}
@@ -344,7 +350,7 @@
       </div>
       {#if panel}
         <aside class="ship-panel" class:raised id="ship-panel" aria-labelledby="ship-panel-title">
-          <SheetHandle bind:raised />
+          <SheetHandle bind:raised onclose={closePanel} />
           <header>
             <h2 bind:this={panelHeading} id="ship-panel-title" tabindex="-1">{panelTitle}</h2>
             <button aria-label={$t.ship.workspace.close} onclick={closePanel}>×</button>

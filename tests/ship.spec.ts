@@ -137,11 +137,15 @@ test('spatial state and filters survive a reload and browser history', async ({ 
   await page.reload()
   await expect(page.getByRole('complementary', { name: 'Détails du lieu' })).toBeVisible()
   await page.goBack()
-  await expect(page).not.toHaveURL(/location=/)
+  await expect(page).toHaveURL(/tier=tier-3$/)
+  await expect(page.locator('.location-panel')).toHaveCount(0)
   await expect(tiers.getByRole('button', { name: 'Niveau 3', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   )
+  await page.goForward()
+  await expect(page).toHaveURL(/location=t3-cinema/)
+  await expect(page.locator('.location-panel')).toContainText('Cinéplexe')
 })
 
 test('the NEN dock never receives a timeline step click with an active Hatsu', async ({ page }) => {

@@ -12,7 +12,7 @@
     'tier-1': [
       ['tier-1-queens-living-quarters', 'Reines', 'Queens', 298, 54],
       ['tier-1-royal-residential-sector', 'Quartiers des princes', 'Princes’ quarters', 692, 54],
-      ['tier-1-banquet-hall', 'Salle du banquet', 'Banquet hall', 484, 559],
+      ['tier-1-banquet-hall', 'Salle du banquet', 'Banquet hall', 565, 578],
     ],
     'tier-1-b': [
       ['tier-1-soldiers-living-quarters', 'Garnison', 'Garrison', 510, 500],

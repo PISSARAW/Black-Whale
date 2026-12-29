@@ -24,11 +24,7 @@
   let photo = $derived(group.markers.length === 1 ? portrait(group.markers[0]) : undefined)
   let touchHandled = false
   let touchReset: ReturnType<typeof setTimeout> | undefined
-  let label = $derived(
-    group.markers.length > 1
-      ? `×${group.markers.length}`
-      : markerInitials(group.markers[0]?.perceivedIdentity || ''),
-  )
+  let label = $derived(markerInitials(group.markers[0]?.perceivedIdentity || ''))
 
   function show(marker: MarkerGroup['markers'][number]) {
     dialog.close()
@@ -77,6 +73,7 @@
   <button
     type="button"
     class="group-badge"
+    class:crowd={group.markers.length > 1}
     aria-haspopup={group.markers.length > 1 ? 'dialog' : undefined}
     aria-expanded={group.markers.length > 1 ? open : undefined}
     aria-label={$t.mapUi.presenceGroup(group.markers.length, heading)}
@@ -89,7 +86,17 @@
         alt={group.markers[0].perceivedIdentity}
         width="30"
         height="30"
-      />{:else}{label}{/if}
+      />{:else if group.markers.length > 1}<svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        width="14"
+        height="14"
+        fill="currentColor"
+      >
+        <circle cx="6" cy="5" r="3" /><path
+          d="M.8 14v-1a5.2 5.2 0 0 1 10.4 0v1Zm9-12a3 3 0 0 1 0 6 4.5 4.5 0 0 0 0-6Zm1 7a4.5 4.5 0 0 1 4.4 4.5H13A7 7 0 0 0 10.8 9Z"
+        />
+      </svg><span class="times">×</span>{group.markers.length}{:else}{label}{/if}
   </button>
   <dialog
     class="group-dialog"
@@ -166,24 +173,40 @@
     outline-offset: 2px;
   }
   .group-badge {
-    display: grid;
-    min-width: 1.55rem;
-    height: 1.55rem;
-    place-items: center;
-    border: 2px solid #071015;
-    border-radius: 999px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.18rem;
+    min-width: 1.75rem;
+    height: 1.75rem;
     padding-inline: 0.3rem;
-    background: var(--marker-color);
-    color: #071015;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--marker-color) 75%, white);
-    font: 700 0.64rem/1 var(--font-mono);
+    border: 1.5px solid var(--marker-color);
+    border-radius: 50%;
+    background: #10232b;
+    color: #fffaf0;
+    box-shadow: 0 1px 5px #000a;
+    font: 600 0.77rem/1 var(--font-sans);
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
     touch-action: manipulation;
   }
-  .compact .group-badge {
-    min-width: 1.35rem;
-    height: 1.35rem;
-    font-size: 0.6rem;
+  .group-badge.crowd {
+    border: 0;
+    border-radius: 0.32rem;
+    padding: 0 0.36rem;
+  }
+  .crowd svg {
+    color: var(--marker-color);
+  }
+  .times {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .compact .crowd {
+    height: 1.55rem;
+  }
+  .marker-group:not([data-certainty='CONFIRMED']) .crowd {
+    border-bottom: 2px dashed var(--marker-color);
   }
   .group-badge:focus-visible {
     outline: 2px solid var(--accent-gold-bright);

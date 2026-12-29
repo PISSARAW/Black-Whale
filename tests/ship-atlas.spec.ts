@@ -39,6 +39,24 @@ test('each deck remembers its zoom and offers legible landmarks on mobile', asyn
   await expect(zoom).toHaveText('125%')
 })
 
+test('the floating chart tools stay accessible and the scale follows zoom', async ({ page }) => {
+  const scale = page.locator('.chart-scale span')
+  await expect(scale).toHaveText(/^\d+ m$/)
+  const pixelsPerMetre = () =>
+    scale.evaluate((bar) => bar.getBoundingClientRect().width / parseFloat(bar.textContent!))
+  const initial = await pixelsPerMetre()
+  await page.getByRole('button', { name: 'Zoomer', exact: true }).click()
+  await expect.poll(pixelsPerMetre).toBeCloseTo(initial * 1.25, 1)
+  await page.getByRole('button', { name: 'Réinitialiser la vue', exact: true }).click()
+  await expect.poll(pixelsPerMetre).toBeCloseTo(initial, 1)
+  await page.getByRole('combobox', { name: 'Rechercher dans le Black Whale' }).click()
+  await expect(page.locator('.finder .results')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Open 1014', exact: true }).click()
+  await expect(page.locator('.location-panel .plate')).toBeVisible()
+  await expect(scale).toHaveCount(0)
+})
+
 test('a journey picked on the plan supports guided steps and a second path', async ({ page }) => {
   await page.locator('.ship-actions .route-action').click()
   await page.getByRole('button', { name: 'Départ sur la carte' }).click()

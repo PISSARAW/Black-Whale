@@ -64,8 +64,11 @@ export function layoutMarkers(layer: HTMLElement) {
   const svg = layer.parentElement?.querySelector(':scope > svg')
   if (!svg || !layer.offsetWidth) return
   const bounds = layer.getBoundingClientRect()
-  const labels: Box[] = [...svg.querySelectorAll('text')]
-    .filter((el) => el.style.visibility !== 'hidden')
+  const labels: Box[] = [
+    ...svg.querySelectorAll('text'),
+    ...(layer.parentElement?.querySelectorAll('.map-ink [role=button] rect') ?? []),
+  ]
+    .filter((el) => getComputedStyle(el).visibility !== 'hidden')
     .map((el) => el.getBoundingClientRect())
     .filter((box) => box.width && box.height)
   for (const area of svg.querySelectorAll('[role=button] .zone.clickable, .level-hit')) {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { locale } from '$lib/i18n'
-  let { raised = $bindable(false) }: { raised: boolean } = $props()
+  let { raised = $bindable(false), onclose }: { raised: boolean; onclose?: () => void } = $props()
   let start = 0
   let dragged = false
 
@@ -13,7 +13,8 @@
     const delta = event.clientY - start
     if (Math.abs(delta) < 18) return
     dragged = true
-    raised = delta < 0
+    if (!raised && delta > 60) onclose?.()
+    else raised = delta < 0
   }
 </script>
 

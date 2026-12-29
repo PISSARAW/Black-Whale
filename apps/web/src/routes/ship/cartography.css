@@ -1,195 +1,3 @@
-/* The blueprint generator owns the coordinates. Only style its drawings inside Ship. */
-.ship-page .ship-workspace {
-  grid-template-columns: minmax(0, 1fr);
-}
-.ship-canvas {
-  container-type: inline-size;
-}
-.ship-canvas:has(.location-panel) .map-frame {
-  width: calc(100% - 22rem);
-}
-.ship-canvas .character-card {
-  max-height: calc(100% - 2rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.ship-canvas .drawing > svg .hull {
-  fill: #120f0e;
-  stroke: #d9b866;
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-}
-.ship-canvas .drawing > svg :is(.zone, .hull, .room, .deck-rule, .waterline, .wall, .outline) {
-  vector-effect: non-scaling-stroke;
-}
-.ship-canvas .drawing > svg .zone {
-  stroke: #e1d7bc;
-  stroke-width: 1.15;
-  fill: #241b19;
-  stroke-linejoin: round;
-}
-.ship-canvas .drawing > svg .zone.through {
-  stroke: #b69c61;
-  stroke-opacity: 0.55;
-  stroke-width: 0.85;
-  fill: #141110;
-}
-.ship-canvas .drawing > svg :is(.zone, .room).inferred {
-  fill: #161a1c;
-  stroke: #aaafa9;
-  stroke-opacity: 0.75;
-  stroke-dasharray: 3 3;
-}
-.ship-canvas .drawing > svg :is(.label, .level-title, .note, .liner-name) {
-  font-family: var(--font-sans);
-  paint-order: stroke;
-  stroke: #080c10;
-  stroke-width: 2px;
-  stroke-linejoin: round;
-}
-.ship-canvas .drawing > svg .label {
-  fill: #efe9d8;
-}
-.ship-canvas .drawing > svg [role='button']:is(:hover, :focus-visible) .zone,
-.ship-canvas .drawing > svg .zone.selected {
-  fill: #493822;
-  stroke: var(--accent-gold-bright);
-  stroke-width: 2;
-  stroke-opacity: 1;
-}
-.ship-canvas .drawing > svg [role='button']:focus-visible {
-  outline: 2px solid var(--accent-gold-bright);
-  outline-offset: 3px;
-}
-.ship-canvas .overview > svg .sea {
-  fill: #0c141b;
-}
-.ship-canvas .overview > svg .waterline {
-  stroke: #8da5b3;
-  stroke-opacity: 0.6;
-  stroke-width: 1;
-}
-.ship-canvas .overview > svg .gap {
-  fill-opacity: 0.6;
-}
-.ship-canvas .overview > svg .deck-rule {
-  stroke: #dfc380;
-  stroke-opacity: 0.7;
-}
-.ship-canvas .overview > svg .level-title {
-  fill: #f1d38b;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-}
-.ship-canvas .overview > svg .note {
-  fill-opacity: 0.8;
-  font-size: 11px;
-}
-.ship-canvas .overview > svg .liner-name {
-  fill: #e2c47e;
-  fill-opacity: 0.95;
-  font-size: 12px;
-}
-.ship-canvas .overview > svg .level-button:is(:hover, :focus-visible) .level-hit {
-  stroke: #f6dfa3;
-  fill: #d7b76b;
-  fill-opacity: 0.16;
-}
-.ship-canvas .drawing:not(.detail) > svg .room.behind {
-  opacity: 0.4;
-}
-.ship-canvas .drawing.detail > svg .room.behind {
-  stroke-opacity: 0.45;
-}
-.ship-canvas .drawing.detail > svg .note {
-  fill-opacity: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ship-canvas .drawing > svg,
-  .ship-canvas .location-panel,
-  .ship-canvas .character-card {
-    animation: ship-reveal 0.18s ease-out;
-  }
-  .ship-canvas .drawing > svg :is(.zone, .level-hit, .room.behind) {
-    transition:
-      fill 0.14s,
-      stroke 0.14s,
-      opacity 0.14s;
-  }
-}
-@keyframes ship-reveal {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ship-canvas .drawing > svg *,
-  .ship-canvas .object-marker .pulse {
-    animation: none;
-    transition: none;
-  }
-}
-@container (max-width: 760px) {
-  .ship-canvas:has(.location-panel) .map-frame {
-    width: 100%;
-    height: 51%;
-  }
-  .ship-canvas .location-panel {
-    top: auto;
-    bottom: 0;
-    height: 49%;
-    width: 100%;
-    border-left: none;
-    border-top: 1px solid var(--accent-gold);
-    padding: 0 1rem 1rem;
-    border-radius: 1.2rem 1.2rem 0 0;
-    transition: height 0.2s ease-out;
-  }
-  .ship-canvas .location-panel.raised {
-    height: 91%;
-  }
-  .ship-canvas .keyboard-hint {
-    display: none;
-  }
-  .ship-canvas .cartographic-gap .gap-mark {
-    display: none;
-  }
-  .ship-canvas .cartographic-gap {
-    padding: 0.6rem;
-  }
-  .ship-canvas .cartographic-gap h2 {
-    font-size: 1.1rem;
-  }
-  .ship-canvas .cartographic-gap button {
-    margin-top: 0.5rem;
-  }
-  .ship-canvas .canon-note {
-    display: none;
-  }
-  .ship-canvas .back-to-tier {
-    top: 0.65rem;
-    left: 0.4rem;
-    padding: 0.25rem;
-    font-size: 0.7rem;
-    max-width: calc(100% - 12.5rem);
-  }
-}
-@media (max-width: 760px) {
-  .ship-canvas .drawing:not(.detail) > svg :is(.note, .liner-name, .liner-rail) {
-    visibility: hidden;
-  }
-  .ship-canvas .overview:not(.detail) > svg .level-title {
-    font-size: 22px;
-  }
-  .ship-canvas .marker-group .group-badge {
-    min-width: 2rem;
-    height: 2rem;
-    font-size: 0.68rem;
-  }
-}
 /* Reserve the timeline for both the active technique and its visual effect. */
 body:has(.ship-workspace) {
   --ship-nen-bottom: clamp(1rem, calc(var(--ship-timeline-inset, 4.5rem) + 0.5rem), 60dvh);
@@ -245,92 +53,205 @@ body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.pan
 .ship-canvas #tier-1-zones ~ text.label[x='617.1'][y='455'] {
   transform: translateY(17px);
 }
-.ship-canvas .map-frame:has(.back-to-tier) {
-  padding-top: 4rem;
-  box-sizing: border-box;
-}
-.ship-canvas .map-frame:has(.back-to-tier) .drawing {
-  overflow: visible;
-}
-.ship-canvas .drawing.detail > svg .zone {
-  stroke-width: 1.45;
-}
-.ship-canvas .drawing.detail > svg .zone.inferred {
-  stroke-dasharray: 4 4;
-}
-.ship-canvas .drawing.detail > svg .zone:is(.selected, :hover) {
-  stroke-width: 2;
-}
-.ship-canvas .drawing.detail > svg .label {
-  stroke-width: 1.2px;
-}
-@media (max-width: 360px) {
-  .ship-canvas .zoom-controls {
-    grid-template-columns: 2.5rem 2.4rem 2.5rem 2.5rem;
+@media (prefers-reduced-motion: no-preference) {
+  .ship-canvas .drawing > svg,
+  .ship-canvas .location-panel,
+  .ship-canvas .character-card {
+    animation: ship-reveal 0.18s ease-out;
   }
-  .ship-canvas .back-to-tier {
-    max-width: calc(100% - 11.25rem);
+  .ship-canvas .drawing > svg :is(.zone, .level-hit, .room.behind) {
+    transition:
+      fill 0.14s,
+      stroke 0.14s,
+      opacity 0.14s;
   }
 }
-
-/* The global reduced-motion rule supplies a nonzero duration even for geometry.
-   Screen-space hit testing must see the final transform in the same frame. */
-.ship-canvas :is(.drawing, .presence-layer, .marker-group, .object-marker) {
-  transition-property: none !important;
+@keyframes ship-reveal {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
 }
-
-.ship-canvas .drawing:not(.overview) > svg:first-child .zone {
-  stroke-width: calc(1.1px * var(--stroke, 1));
+@media (prefers-reduced-motion: reduce) {
+  .ship-canvas .drawing > svg *,
+  .ship-canvas .object-marker .pulse {
+    animation: none;
+    transition: none;
+  }
 }
-.ship-canvas .drawing > svg:first-child .hull {
+/* Ink is scoped to the authored plans. MapInk, search pins and paths keep their own colours. */
+.ship-canvas:has(.location-panel) .map-frame {
+  width: calc(100% - 23rem);
+}
+.ship-canvas .character-card {
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ship-canvas .drawing > svg {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+.ship-canvas
+  .drawing
+  > svg
+  :is(.zone, .hull, .room, .deck-rule, .waterline, .wall, .outline, .partition) {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.ship-canvas .drawing > svg .hull {
+  fill: #122e39;
+  stroke: #e7e5d1;
   stroke-width: calc(2px * var(--stroke, 1));
+}
+.ship-canvas .drawing > svg :is(.room, .zone) {
+  fill: #264655;
+  stroke: #bdd4d6;
+  stroke-width: calc(1.15px * var(--stroke, 1));
+}
+.ship-canvas .drawing > svg :is(.zone, .room).through {
+  fill: #102732;
+  stroke: #8babaf;
+  stroke-opacity: 0.7;
+}
+.ship-canvas .drawing > svg :is(.zone, .room).inferred {
+  fill: #192f39;
+  stroke: #9cb7bf;
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.72;
+}
+.ship-canvas .drawing > svg :is(.label, .level-title, .note, .source, .sublabel, .micro, .sub) {
+  font-family: var(--font-sans);
+  paint-order: stroke;
+  stroke: #0f2730;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  letter-spacing: normal;
+}
+.ship-canvas .drawing > svg .label {
+  fill: #fcf8ec;
+  font-weight: 500;
+}
+.ship-canvas .drawing > svg [role='button']:is(:hover, :focus-visible) .zone,
+.ship-canvas .drawing > svg .zone.selected {
+  fill: #705628;
+  stroke: #f5d490;
+  stroke-opacity: 1;
+  stroke-width: calc(2px * var(--stroke, 1));
+}
+.ship-canvas .drawing > svg [role='button']:focus-visible {
+  outline: 2px solid var(--accent-gold-bright);
+  outline-offset: 3px;
+}
+.ship-canvas .overview > svg .sea {
+  fill: transparent;
+}
+.ship-canvas .overview > svg .waterline {
+  stroke: #73b8c5;
+  stroke-width: 1;
+  stroke-opacity: 0.85;
+}
+.ship-canvas .overview #unbuilt rect {
+  fill: #102932;
+}
+.ship-canvas .overview #unbuilt line {
+  stroke: #8abdc0;
+  stroke-opacity: 0.24;
+  stroke-width: 1;
+}
+.ship-canvas .overview > svg .gap {
+  fill-opacity: 0.92;
+  stroke: #82a8ad;
+  stroke-opacity: 0.25;
+}
+.ship-canvas .overview > svg .deck-rule {
+  stroke: #d6d7c6;
+  stroke-opacity: 0.72;
+}
+.ship-canvas .overview > svg .room.behind {
+  fill: #48717c;
+  stroke: #95b9bf;
+  opacity: 0.48;
+}
+.ship-canvas .overview > svg circle[stroke] {
+  stroke: #efcc79;
+  fill: #0a1a21;
+}
+.ship-canvas .overview > svg .level-title {
+  fill: #fff4d4;
+  font: 600 16px var(--font-sans);
+  stroke-width: 4px;
+}
+.ship-canvas .overview > svg :is(.liner-rail, .liner-name) {
+  display: none;
+}
+.ship-canvas .drawing:not(.detail) #tier-1-zones ~ .label[x='500'],
+.ship-canvas .overview:not(.detail) > svg .note {
+  visibility: hidden;
+}
+.ship-canvas .overview.detail > svg .note {
+  fill: #d1ddda;
+  font-size: 11px;
+}
+.ship-canvas .overview > svg .level-button:is(:hover, :focus-visible) .level-hit {
+  stroke: #f6dfa3;
+  fill: #f2cc78;
+  fill-opacity: 0.2;
+}
+.ship-canvas .local > svg :is(.outline, .corridor) {
+  fill: #132e39;
+  stroke: #9fc3c5;
+}
+.ship-canvas .local > svg :is(.wall, .partition, .rib, .rail, .bars) {
+  stroke: #e3e3d2;
+  stroke-width: calc(1.8px * var(--stroke, 1));
+}
+.ship-canvas
+  .local
+  > svg
+  :is(.fixture, .furniture, .seat, .desk, .counter, .dais, .pillar, .column) {
+  fill: #3b5f67;
+  stroke: #a0bfbe;
+}
+.ship-canvas .local > svg .door {
+  stroke: #f4cd82;
+}
+.ship-canvas .local > svg .title {
+  font-family: Georgia, serif;
+  fill: #f4dfae;
+}
+.ship-canvas .local > svg :is(.sub, .sublabel, .micro, .source, .note) {
+  fill: #b5cdd1;
+}
+.ship-canvas .local > svg:has(.outline) :is(.label, .source) {
+  font-size: 15px;
 }
 .ship-canvas .drawing:has(.result-pin, .area) .presence-layer {
   opacity: 0.18;
 }
-.ship-canvas .drawing:has(.journey) > svg:first-child .zone {
-  fill: #16242b;
+.ship-canvas .drawing:has(.journey) > svg .zone {
+  fill: #192f39;
   stroke: #9eb4ba;
-}
-.ship-canvas .drawing:has(.journey) > svg:first-child .through {
-  fill: #202e35;
-}
-.ship-canvas .drawing:not(.overview) > svg:first-child .label {
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-.ship-canvas .drawing:not(.overview) > svg:first-child .zone:not(.inferred) {
-  fill: #19252c;
-  stroke: #c5d3d5;
-}
-.ship-canvas .drawing:not(.overview) > svg:first-child .zone.through {
-  fill: #10191e;
-}
-.ship-canvas
-  .drawing:not(.overview)
-  > svg:first-child
-  [role='button']:is(:hover, :focus-visible)
-  .zone {
-  fill: #584925;
-  stroke: #f6cb74;
-}
-.ship-canvas .drawing:not(.overview) > svg:first-child .hull {
-  fill: #0c1419;
 }
 .ship-canvas .drawing .object-marker {
   filter: none;
 }
+/* Hit testing must see the final geometry, even in reduced motion mode. */
+.ship-canvas :is(.drawing, .presence-layer, .marker-group, .object-marker) {
+  transition-property: none !important;
+}
 @container (max-width:760px) {
-  .routing .ship-canvas .map-frame:has(.drawing:not(.overview)) {
-    padding-block: 3.2rem 3.2rem;
+  .ship-canvas .overview:not(.detail) > svg .level-title {
+    font-size: clamp(20px, 6.5cqw, 28px);
   }
-  .routing:not(.picking) .ship-canvas:has(.journey) .levels {
-    display: none;
-  }
-  .routing .ship-canvas .map-frame:has(.journey) {
-    padding-top: 0.25rem;
-  }
-  .ship-canvas .drawing:not(.overview) > svg:first-child .zone {
+  .ship-canvas .drawing:not(.overview) > svg .zone {
     stroke-width: calc(0.8px * var(--stroke, 1));
+  }
+  .ship-canvas .marker-group .group-badge {
+    min-width: 1.9rem;
+    height: 1.9rem;
   }
 }

@@ -10,7 +10,10 @@
   let angle = $state(32)
   let selected = $state(0)
   let showModel = $state(false)
-  let model = $derived(showModel ? roomModel(spaces, angle) : null)
+  let model = $derived(roomModel(spaces, angle))
+  let showPhoto = $state(false)
+  const hatch = $props.id()
+  let drawing = $derived(fr ? 'Coupe du lieu' : 'Cutaway view')
   let rotation = $derived(fr ? 'Rotation de la maquette' : 'Rotate model')
   let preview = $derived(fr ? 'Aperçu 3D' : '3D preview')
   let drag: { x: number; angle: number } | undefined
@@ -21,7 +24,7 @@
 
 {#if photo || spaces.length}
   <div class="preview">
-    {#if model}
+    {#if model && showModel}
       <div
         class="model"
         role="slider"
@@ -69,13 +72,68 @@
           {/each}
         </select>
       {/if}
+    {:else if model && !showPhoto}
+      <svg class="plate" role="img" aria-label={drawing + ' · ' + name} viewBox="0 0 320 200">
+        <defs>
+          <pattern
+            id={hatch}
+            width="3"
+            height="3"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(32)"
+          >
+            <path d="M0 0V3" stroke="#28434a" stroke-width="1.2" />
+          </pattern>
+        </defs>
+        <g stroke="#183640" stroke-linejoin="round">
+          {#each model.floors as points, i (i)}
+            <polygon
+              {points}
+              transform="translate(0 5)"
+              fill={'url(#' + hatch + ')'}
+              stroke="none"
+            />
+            <polygon {points} fill={selected === i ? '#e5c181' : '#c7d7d1'} stroke-width="1.6" />
+          {/each}
+          {#each model.walls as face, i (i)}
+            <polygon points={face.points} fill="#fbf6e8" fill-opacity="0.62" stroke-width="0.95" />
+            {#if face.depth > 0}
+              <polygon
+                points={face.points}
+                fill={'url(#' + hatch + ')'}
+                opacity=".55"
+                stroke="none"
+              />
+            {/if}
+          {/each}
+        </g>
+      </svg>
     {:else if photo}
       <img src={photo} alt={name} width="640" height="360" decoding="async" />
     {/if}
-    {#if spaces.length && (photo || !model)}
-      <button class:photo={photo && !model} onclick={() => (showModel = !showModel)}>
-        <ShipIcon name="object" />{model ? 'Photo' : preview}
-      </button>
+    {#if model}
+      <div class="views">
+        <button
+          aria-pressed={showModel}
+          onclick={() => {
+            showPhoto = false
+            showModel = !showModel
+          }}
+        >
+          <ShipIcon name="object" />{showModel ? drawing : preview}
+        </button>
+        {#if photo}
+          <button
+            aria-pressed={showPhoto}
+            onclick={() => {
+              showModel = false
+              showPhoto = !showPhoto
+            }}
+          >
+            {showPhoto ? drawing : fr ? 'Vue intérieure' : 'Interior view'}
+          </button>
+        {/if}
+      </div>
     {/if}
   </div>
 {/if}
@@ -84,9 +142,9 @@
   .preview {
     position: relative;
     flex: none;
-    margin-bottom: 0.75rem;
+    margin: 0;
     overflow: hidden;
-    border-radius: 0.75rem;
+    border-radius: 0.3rem;
     background: var(--surface-deep);
   }
   .model {
@@ -109,29 +167,28 @@
     width: 100%;
     height: auto;
   }
+  .plate {
+    background: #f1eddf;
+    max-height: 190px;
+  }
+  .views {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+  }
   button {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     min-height: 44px;
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 0.7rem;
-    background: var(--surface-void);
+    border: 0;
+    background: none;
     cursor: pointer;
-    color: var(--text-primary);
-    font-size: 0.76rem;
+    color: var(--text-secondary);
+    font-size: 0.83rem;
   }
-  button.photo {
-    position: absolute;
-    bottom: 0.6rem;
-    left: 0.6rem;
-    padding: 0 0.9rem;
-    width: auto;
-    border-radius: 2rem;
-    background: #081013db;
-  }
+  button[aria-pressed='true'],
   button:hover {
     color: var(--accent-gold-bright);
   }

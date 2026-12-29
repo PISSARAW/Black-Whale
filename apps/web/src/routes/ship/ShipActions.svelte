@@ -27,12 +27,13 @@
   {#if canRoute}
     <button
       class="route-action"
+      title={routeLabel}
       class:active={panel === 'route'}
       aria-expanded={panel === 'route'}
       aria-controls="ship-panel"
       onclick={(event) => togglePanel('route', event)}
     >
-      <ShipIcon name="route" />{routeLabel}
+      <ShipIcon name="route" /><span>{routeLabel}</span>
     </button>
   {/if}
   <button
@@ -45,13 +46,14 @@
     <ShipIcon name="eye" /> <span>{$t.ship.workspace.presences}</span>
   </button>
   <button
+    title={$t.ship.workspace.filters}
     class:active={panel === 'filters'}
     aria-expanded={panel === 'filters'}
     aria-controls="ship-panel"
     onclick={(event) => togglePanel('filters', event)}
   >
     <ShipIcon name="layers" />
-    {$t.ship.workspace.filters}{#if filterCount}<span class="ship-count">
+    <span>{$t.ship.workspace.filters}</span>{#if filterCount}<span class="ship-count">
         {filterCount}
       </span>{/if}
   </button>
@@ -68,7 +70,7 @@
         d="M10 1v3m0 12v3M1 10h3m12 0h3"
       />
     </svg>
-    {$t.ship.workspace.tracking}
+    <span>{$t.ship.workspace.tracking}</span>
   </button>
   <button
     aria-label={$t.ship.workspace.guide}

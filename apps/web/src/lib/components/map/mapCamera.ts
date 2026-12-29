@@ -20,7 +20,7 @@ function labelVisibility(svg: SVGSVGElement, ratio: number) {
 }
 
 function drawingBounds(node: HTMLElement, svg: SVGSVGElement) {
-  if (node.clientWidth <= 760 && node.classList.contains('overview')) {
+  if (node.classList.contains('overview')) {
     return svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox() ?? svg.getBBox()
   }
   return svg.getBBox()
@@ -36,6 +36,7 @@ export function mapCamera(session: ShipSession) {
   const memory = new Map<string, View>()
   let key = ''
   let fitted: View = { x: 0, y: 0, scale: 1 }
+  let fittedViewport = { width: 0, height: 0 }
   let measuring = false
   let frame = 0
   let previousDetail = -1
@@ -44,6 +45,9 @@ export function mapCamera(session: ShipSession) {
     const svg = node.querySelector<SVGSVGElement>(':scope > svg')
     if (!svg) return
     const { viewport, viewBox, ink } = dimensions(node, svg)
+    // A transform event can arrive between reflow and the ResizeObserver callback.
+    // Mixing the old pan with the new size moves the saved centre off the hull.
+    if (viewport.width !== fittedViewport.width || viewport.height !== fittedViewport.height) return
     const { x, y, scale } = pan.getTransform()
     const factor = scale * ink
     if (!factor) return
@@ -70,6 +74,7 @@ export function mapCamera(session: ShipSession) {
     key = options.key
     previousDetail = -1
     const { viewBox, viewport, ink } = dimensions(node, svg)
+    fittedViewport = viewport
     const drawing = drawingBounds(node, svg)
     fitted = fittedMapTransform({ viewport, viewBox, drawing })
     const saved = memory.get(key)

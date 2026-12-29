@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
   import { goto } from '$app/navigation'
   import { positionCopy } from './projection/worldFilter'
   import { link, t, locale } from '$lib/i18n'
@@ -9,6 +10,11 @@
     onClose,
     onplace,
   }: { target: ExplainTarget; onClose: () => void; onplace: (slug: string) => void } = $props()
+  const portrait = $derived(
+    target.kind === 'character' && target.profileSlug && !isApproximatePortrait(target.profileSlug)
+      ? passengerPhoto(target.profileSlug)
+      : undefined,
+  )
   let status = $derived(target.kind === 'character' ? target.certainty : target.freshness)
   let objectLabel = $derived($locale === 'fr' ? 'Objet suivi' : 'Tracked object')
   let certainty = $derived(
@@ -33,6 +39,7 @@
   aria-label={target.kind === 'character' ? $t.mapUi.characterDetails : objectLabel}
 >
   <header>
+    {#if portrait}<img src={portrait} width="54" height="54" alt="" />{/if}
     <div>
       <span>{target.kind === 'character' ? $t.mapUi.presenceRecord : objectLabel}</span>
       <h2>{target.subject}</h2>
@@ -85,9 +92,9 @@
     top: 1rem;
     right: 1rem;
     width: min(22rem, calc(100% - 2rem));
-    border: 1px solid var(--line-strong);
+    border: none;
     border-radius: 0.65rem;
-    padding: 0.85rem;
+    padding: 1.15rem;
     background: color-mix(in srgb, var(--surface-panel) 94%, transparent);
     color: var(--text-primary);
     box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, 0.42);
@@ -99,17 +106,24 @@
     justify-content: space-between;
     gap: 1rem;
   }
+  header img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  header div {
+    flex: 1;
+  }
   header span,
   dt {
     color: var(--text-muted);
-    font: 0.55rem var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 0.8rem var(--font-sans);
   }
   h2 {
     margin: 0.2rem 0 0;
     color: var(--accent-gold-bright);
-    font-size: 1.05rem;
+    font:
+      500 1.5rem/1.1 Georgia,
+      serif;
   }
   header button {
     width: 2.75rem;
@@ -133,7 +147,7 @@
   dd {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: 0.85rem;
   }
   .trace {
     width: 100%;
@@ -144,13 +158,13 @@
   a,
   .trace {
     display: block;
-    border: 1px solid var(--line-strong);
+    border: none;
     border-radius: 0.35rem;
     padding: 0.65rem;
     color: var(--accent-gold-bright);
     text-align: center;
     text-decoration: none;
-    font-size: 0.72rem;
+    font-size: 0.85rem;
   }
   details {
     margin-top: 0.65rem;
@@ -159,13 +173,13 @@
   }
   summary {
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: 0.8rem;
     cursor: pointer;
   }
   p,
   small {
     color: var(--text-muted);
-    font-size: 0.65rem;
+    font-size: 0.78rem;
     line-height: 1.5;
   }
   @media (max-width: 760px) {

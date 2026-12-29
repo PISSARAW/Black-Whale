@@ -1,0 +1,267 @@
+@media (max-width: 900px) {
+  .panel-open .ship-map-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ship-panel {
+    position: absolute;
+    z-index: 50;
+    inset: 0 0 0 auto;
+    width: min(23rem, 100%);
+  }
+}
+@media (max-width: 760px) {
+  .ship-workspace {
+    --edge: 0.7rem;
+    --tools: 3.75rem;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .ship-workspace .ship-toolbar .finder {
+    top: calc(var(--top) + 0.5rem);
+    width: calc(100% - var(--edge) * 2 - 3.35rem);
+  }
+  .ship-workspace .ship-toolbar .finder .results {
+    width: calc(100vw - var(--edge) * 2);
+    max-height: min(45dvh, 23rem);
+  }
+  .ship-breadcrumb {
+    gap: 0.42rem;
+    font-size: 0.75rem;
+  }
+  .ship-heading:has(+ .ship-map-body .decks) {
+    max-width: calc(100% - 9.25rem);
+  }
+  .ship-heading:has(+ .ship-map-body :is(.location-panel, .local)) {
+    max-width: calc(100% - var(--edge) * 2);
+  }
+  .ship-actions {
+    position: static;
+    grid-area: 2 / 1;
+    justify-content: space-evenly;
+    border-radius: 0;
+    background: #0b181e;
+    box-shadow: none;
+  }
+  .ship-actions button {
+    flex-direction: column;
+    padding: 0.45rem 0;
+    gap: 0.2rem;
+    font-size: clamp(0.65rem, 2.95vw, 0.79rem);
+    min-height: 53px;
+    flex: 1;
+  }
+  .ship-actions .ship-count {
+    position: absolute;
+    right: 12%;
+    top: 0.1rem;
+  }
+  .ship-actions button.active::after {
+    display: none;
+  }
+  .ship-actions .ship-expand {
+    position: absolute;
+    right: var(--edge);
+    top: calc(var(--top) + 0.5rem);
+    min-height: 46px;
+    background: var(--control);
+    border-radius: 50%;
+  }
+  .ship-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: 60%;
+    margin: 0;
+    border-radius: 1.15rem 1.15rem 0 0;
+    box-shadow: 0 -12px 30px #0003;
+    transition: height 0.2s ease-out;
+  }
+  .ship-panel.raised {
+    height: 100%;
+  }
+  .ship-panel > header {
+    padding-block: 0;
+  }
+  .ship-panel-content {
+    padding: 0.6rem 1rem 1rem;
+  }
+  .routing .ship-panel:not(.raised) {
+    height: 46%;
+  }
+  .routing.picking .ship-panel:not(.raised) {
+    height: 30%;
+  }
+  .routing .ship-canvas {
+    height: 54%;
+  }
+  .routing.picking .ship-canvas {
+    height: 70%;
+  }
+  .routing .ship-panel-content {
+    padding: 0.4rem 0.85rem;
+  }
+  .routing .ship-panel:not(.raised) > header {
+    position: absolute;
+    right: 0.4rem;
+    top: 0;
+    padding: 0;
+  }
+  .routing .ship-panel:not(.raised) h2 {
+    display: none;
+  }
+  .routing .ship-panel .sheet-handle {
+    width: 75%;
+    margin-inline: auto;
+  }
+  .routing:not(.picking) .ship-canvas .deck-row {
+    display: none;
+  }
+  .ship-page .ship-workspace .timeline {
+    grid-row: 3;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ship-page .ship-workspace .timeline-bar {
+    display: flex;
+    padding: 0.35rem 0.45rem;
+    gap: 0.2rem;
+  }
+  .ship-page .ship-workspace .event-navigation {
+    gap: 0;
+  }
+  .ship-page .ship-workspace .event-navigation button {
+    width: 40px;
+  }
+  .ship-page .ship-workspace .timeline-toggle {
+    flex: 1;
+    gap: 0.1rem;
+  }
+  .ship-page .ship-workspace .event-title {
+    font-size: 0.78rem;
+  }
+  .ship-page .ship-workspace .timeline-label {
+    font-size: 0.74rem;
+  }
+  .ship-page .ship-workspace .event-meta {
+    font-size: 0.76rem;
+  }
+  .ship-page .ship-workspace .event-meta > span {
+    display: none;
+  }
+  .ship-workspace .ship-canvas .location-panel.raised {
+    height: 100%;
+  }
+}
+@container (max-width:760px) {
+  .ship-workspace .ship-canvas .zoom-controls {
+    right: var(--edge);
+    bottom: 0.7rem;
+    grid-template-columns: repeat(3, clamp(34px, 10.5cqw, 44px));
+  }
+  .ship-workspace .ship-canvas .zoom-controls button {
+    height: 42px;
+  }
+  .ship-workspace .ship-canvas .zoom-controls span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ship-canvas .map-frame .back-to-tier {
+    bottom: 0.7rem;
+    font-size: 0.78rem;
+    max-width: calc(100% - 10rem);
+  }
+  .ship-workspace .ship-canvas:has(.location-panel) .map-frame {
+    padding-block: 2.4rem 3.2rem;
+    width: 100%;
+    height: 51%;
+  }
+  .ship-workspace .ship-canvas .location-panel {
+    top: auto;
+    bottom: 0;
+    height: 49%;
+    width: 100%;
+    padding: 0 1.15rem 1rem;
+    border-radius: 1.15rem 1.15rem 0 0;
+    transition: height 0.2s ease-out;
+  }
+  .ship-canvas .cartographic-gap .gap-mark,
+  .ship-canvas .cartographic-gap p {
+    display: none;
+  }
+  .ship-canvas .map-frame .cartographic-gap {
+    top: 2.4rem;
+    padding: 0.6rem;
+  }
+  .ship-canvas .cartographic-gap h2 {
+    font-size: 1.1rem;
+  }
+  .ship-canvas .cartographic-gap button {
+    margin-top: 0.5rem;
+  }
+  .ship-workspace .ship-canvas .character-card {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 80%;
+  }
+  .routing:not(.picking) .ship-canvas:has(.journey) .levels {
+    display: none;
+  }
+  .routing .ship-canvas .map-frame:has(.journey) {
+    padding-top: 2.4rem;
+  }
+}
+@media (max-width: 370px) {
+  .ship-workspace {
+    --edge: 0.45rem;
+  }
+  .ship-heading:has(+ .ship-map-body .decks) {
+    max-width: calc(100% - 8.6rem);
+  }
+  .ship-page .ship-workspace .event-navigation button {
+    width: 35px;
+  }
+  .ship-workspace .ship-toolbar .field input::placeholder {
+    font-size: 0.77rem;
+  }
+}
+@media (max-height: 570px) {
+  .ship-workspace {
+    --tools: 3.4rem;
+  }
+  .ship-workspace .ship-canvas .map-frame {
+    padding-block: 2.7rem 3.3rem;
+  }
+  .ship-workspace .ship-actions button:not(.ship-expand) {
+    min-height: 40px;
+  }
+  .ship-actions button span:not(.ship-count),
+  .ship-page .ship-workspace .event-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-panel,
+  .ship-workspace .ship-canvas .location-panel {
+    transition: none;
+  }
+}
+@media (max-height: 570px) and (min-width: 761px) {
+  .ship-workspace .ship-canvas .map-frame {
+    padding-block: 1.25rem 1rem;
+  }
+  .ship-workspace .ship-canvas .map-frame:has(.local) {
+    padding-block: 2.5rem;
+  }
+}
+@media (max-height: 500px) and (max-width: 760px) {
+  .ship-page .ship-workspace .timeline-bar {
+    padding-block: 0;
+  }
+  .ship-workspace .ship-canvas .map-frame {
+    padding-block: 2rem 3.2rem;
+  }
+}

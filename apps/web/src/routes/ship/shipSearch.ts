@@ -80,7 +80,7 @@ function places(source: SearchSource): ShipEntry[] {
   })
 }
 
-function locateCharacter(source: SearchSource, presence: MapPresence | undefined) {
+export function locateCharacter(source: SearchSource, presence: MapPresence | undefined) {
   if (!presence) return null
   const { data, ship, positions, locale } = source
   return projectPresenceMarker(presence, {

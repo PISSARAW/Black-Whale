@@ -49,13 +49,13 @@
           <button
             class:active={mapState.selectedTier === deck}
             aria-current={mapState.selectedTier === deck ? 'page' : undefined}
-            title={profiles[deck].subtitle}
+            title={profiles[deck].title + ' · ' + profiles[deck].subtitle}
             aria-label={profiles[deck].title}
             onclick={() => {
               mapState.selectTier(deck)
             }}
           >
-            <span>{activeLevel + 1}{activeDecks.length > 1 ? `·${'ABC'[index]}` : ''}</span>
+            <span>{activeDecks.length > 1 ? 'ABC'[index] : activeLevel + 1}</span>
             <span class="deck-label">{profiles[deck].title}</span>
           </button>
         {/each}
@@ -72,113 +72,100 @@
     display: flex;
     position: absolute;
     z-index: 25;
-    gap: 0.15rem;
-    padding: 0.24rem;
-    border: 1px solid var(--line);
-    border-radius: 0.65rem;
-    background: var(--surface-panel);
-    box-shadow: 0 6px 24px #0004;
   }
   .levels {
     flex-direction: column;
-    left: 1.1rem;
+    left: var(--edge);
     top: 50%;
     transform: translateY(-50%);
+    border-radius: 0.7rem;
+    background: var(--control);
+    box-shadow: var(--float-shadow);
+    overflow: hidden;
   }
   button {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-width: 42px;
-    min-height: 42px;
-    font: 500 0.84rem var(--font-mono);
+    min-width: 44px;
+    min-height: 44px;
+    font: 500 0.93rem var(--font-sans);
     background: none;
     border: 0;
-    border-radius: 0.42rem;
-    color: var(--text-secondary);
+    color: #cbd9db;
     cursor: pointer;
   }
-  button:hover {
-    background: var(--surface-raised);
-    color: var(--text-primary);
-  }
+  button:hover,
   button.active {
-    color: var(--surface-void);
-    background: var(--accent-gold-bright);
+    color: var(--accent-gold-bright);
+  }
+  .levels button.active {
+    color: #12282e;
+    background: var(--paper);
   }
   .decks {
-    inset: 0.7rem auto auto 50%;
-    transform: translateX(-50%);
-    max-width: calc(100% - 2rem);
+    top: 0;
+    right: var(--edge);
+    max-width: 63%;
     overflow: auto;
+    scrollbar-width: none;
   }
   .decks button {
+    color: #a7b9bf;
     white-space: nowrap;
-    min-height: 36px;
-    font-size: 0.73rem;
+    min-height: 40px;
+    font-size: 0.8rem;
     padding: 0 0.8rem;
+    text-shadow: 0 1px 4px #071016;
   }
-  .deck-label {
-    font: 500 0.75rem var(--font-sans);
+  .decks button:is(:hover, .active) {
+    color: var(--paper);
   }
-  :global(.ship-canvas:has(.location-panel)) nav.decks {
-    left: calc((100% - 22rem) / 2);
+  .decks button.active {
+    box-shadow: inset 0 -2px var(--accent-gold);
   }
-  @container (max-width:900px) {
-    .decks button:not(.active) .deck-label {
+  :global(.ship-canvas:has(.location-panel, .local)) .deck-row {
+    display: none;
+  }
+  @container (max-width: 1050px) {
+    .deck-label {
       display: none;
     }
     .decks button {
-      padding: 0 0.65rem;
+      min-width: 40px;
+      padding: 0;
     }
   }
-  @container (max-width:760px) {
+  @container (max-width: 760px) {
     .levels {
       flex-direction: row;
-      left: 50%;
-      top: 0.18rem;
-      transform: translateX(-50%);
-      max-width: 100%;
-      gap: 0;
+      inset: auto auto 0.7rem var(--edge);
+      transform: none;
+    }
+    .levels button {
+      min-width: clamp(30px, 10.3cqw, 44px);
+      min-height: 42px;
+    }
+    .decks {
+      right: 0.4rem;
+    }
+    :global(.ship-canvas:has(.location-panel)) .levels {
+      display: none;
+    }
+  }
+  @media (max-height: 570px) and (min-width: 761px) {
+    .levels {
+      flex-direction: row;
+      inset: auto auto 0.6rem var(--edge);
+      transform: none;
+    }
+    :global(.ship-canvas:has(.back-to-tier)) .levels {
+      display: none;
     }
     .levels button {
       min-width: 40px;
       min-height: 40px;
-    }
-    .decks,
-    :global(.ship-canvas:has(.location-panel)) nav.decks {
-      top: 3.65rem;
-      left: 50%;
-      max-width: calc(100% - 1rem);
-    }
-    .decks button {
-      min-height: 32px;
-    }
-    .deck-label {
-      max-width: 42vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    :global(.ship-canvas:has(.location-panel)) .deck-row {
-      display: none;
-    }
-  }
-  @media (max-height: 570px) {
-    .levels {
-      flex-direction: row;
-      top: 0.25rem;
-      left: 1rem;
-      transform: none;
-    }
-    .decks {
-      left: auto;
-      right: 1rem;
-      transform: none;
-      top: 0.25rem;
-    }
-    .deck-label {
-      display: none;
     }
   }
 </style>

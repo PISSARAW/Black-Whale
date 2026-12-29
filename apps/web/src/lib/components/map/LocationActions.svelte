@@ -54,7 +54,7 @@
   .place-actions {
     display: flex;
     gap: 0.45rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
   }
   button {
     display: grid;
@@ -62,11 +62,10 @@
     align-content: center;
     gap: 0.35rem;
     flex: 1;
-    min-height: 60px;
-    border-radius: 0.75rem;
-    border: 1px solid var(--line);
-    font-size: 0.72rem;
-    background: var(--surface-raised);
+    min-height: 54px;
+    border: none;
+    font-size: 0.78rem;
+    background: none;
     color: var(--text-secondary);
     cursor: pointer;
   }
@@ -76,12 +75,11 @@
     color: var(--accent-gold-bright);
   }
   button.route {
-    background: var(--accent-gold-bright);
-    color: var(--surface-void);
+    color: var(--accent-gold-bright);
   }
   input {
     padding: 0.6rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
     width: 100%;
     background: var(--surface-deep);
     color: var(--text-primary);

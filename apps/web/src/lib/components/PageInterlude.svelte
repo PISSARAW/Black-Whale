@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import VoyageIcon from './home/VoyageIcon.svelte'
   import { messagesFor, type Locale } from '$lib/i18n'
   import { markShown, nextIssue } from './interludes/loading'
 
@@ -151,9 +153,18 @@
     }
   }
 
-  const position = nextIssue(portraits.length, !!onPlayback) - 1
+  const allowed: string[] | null = $page.data.playable?.interludes
+  const issues = portraits.flatMap(([id], index) =>
+    allowed === null || allowed?.includes(id) ? [index + 1] : [],
+  )
+  const issue = nextIssue(issues, !!onPlayback)
   $: copy = messagesFor(language).layout
-  const [slug, name, kana, accent] = portraits[position]
+  const [slug, name, kana, accent] = portraits[issue - 1] ?? [
+    '',
+    'Black Whale',
+    'ブラックホエール',
+    '#76ccef',
+  ]
   const portrait =
     slug === 'without-you' ? 'prince-kacho' : slug === 'rising-sun' ? 'feitan-portor' : slug
 </script>
@@ -164,23 +175,27 @@
   lang={language}
   style:--spot={accent}
   on:animationstart={(event) => {
-    if (event.target === event.currentTarget) markShown(position + 1)
+    if (issue && event.target === event.currentTarget) markShown(issue)
   }}
 >
   <div class="print" class:heat={slug === 'rising-sun'} aria-hidden="true">
     <div class="panel">
       <div class="portrait">
-        {#key slug}
+        {#if issue}
           <canvas hidden use:stage={slug}></canvas>
           <img src="/photos/portraits/{portrait}.webp" alt="" width="300" height="360" />
-        {/key}
+        {:else}
+          <div class="emblem"><VoyageIcon name="ship" size={120} /></div>
+        {/if}
       </div>
       <div class="lettering" class:sewn={slug === 'machi-komacine'}>
         <div class="issue">
-          <div class="brand">Black Whale</div>
-          <b>×</b>
-          {copy.issueNumber}
-          {String(position + 1).padStart(2, '0')}
+          {#if issue}
+            <div class="brand">Black Whale</div>
+            <b>×</b>
+            {copy.issueNumber}
+            {String(issue).padStart(2, '0')}
+          {/if}
         </div>
         <strong class:long={name.length > 10}>{name}</strong>
         <span lang="ja">{kana}</span>
@@ -263,6 +278,13 @@
     position: absolute;
     inset: -55% -50% -45%;
     background: repeating-conic-gradient(from 25deg, #fff3 0deg 1deg, transparent 1deg 9deg);
+  }
+  .emblem {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform: skewY(5deg);
   }
   canvas:not([hidden]) + img {
     display: none;

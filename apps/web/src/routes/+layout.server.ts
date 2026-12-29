@@ -26,12 +26,12 @@ export const load: LayoutServerLoad = async ({ cookies, url }) => {
     journeyLinks: journeyContext(url, limit),
     playable:
       !bounds && limit !== undefined
-        ? { hatsus: [], fighters: [] }
+        ? { hatsus: [], fighters: [], interludes: [] }
         : await playableVisibility(limit, bounds?.last ?? 0).catch((error: unknown) => {
             log.error('Playable catalogue unavailable', {
               reason: error instanceof Error ? error.name : 'unknown',
             })
-            return { hatsus: [], fighters: [] }
+            return { hatsus: [], fighters: [], interludes: [] }
           }),
     analyticsWebsiteId: env.UMAMI_WEBSITE_ID || null,
     siteVerification: {

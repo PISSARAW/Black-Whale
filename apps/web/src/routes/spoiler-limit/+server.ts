@@ -1,4 +1,5 @@
 import { redirect, type RequestHandler } from '@sveltejs/kit'
+import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { beginSpoilerChange, parseSpoilerChapter, saveSpoilerChoice } from '$lib/server/spoiler'
 
 /**
@@ -9,15 +10,18 @@ import { beginSpoilerChange, parseSpoilerChapter, saveSpoilerChoice } from '$lib
 export const POST: RequestHandler = async ({ request, cookies }) => {
   const revision = beginSpoilerChange()
   const form = await request.formData()
-  const raw = String(form.get('chapter') ?? '').trim()
-  const parsed = parseSpoilerChapter(raw)
+  const raw = form.get('chapter')
+  const parsed = typeof raw === 'string' ? parseSpoilerChapter(raw.trim()) : undefined
 
   // A blank profile sync means full access. A blank manual edit must keep the existing cap.
   const intent = form.get('intent')
   if (intent === 'clear' || (intent === null && raw === '')) {
     saveSpoilerChoice(cookies, revision, undefined)
-  } else if (parsed !== undefined) {
-    saveSpoilerChoice(cookies, revision, parsed)
+  } else if (parsed !== undefined && (intent === 'apply' || intent === null)) {
+    // An excessive number would silently grant full access. A pre-archive
+    // chapter, including zero, is a legitimate restrictive profile choice.
+    const bounds = await readChapterBounds()
+    if (bounds && parsed <= bounds.last) saveSpoilerChoice(cookies, revision, parsed)
   }
   // Anything else is junk from a hand-made request: leave the current cap alone
   // rather than widening it, and send the reader back where they were.

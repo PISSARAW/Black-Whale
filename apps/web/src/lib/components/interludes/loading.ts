@@ -40,21 +40,17 @@ export function loadingInterlude(_node?: HTMLElement) {
 const key = 'black-whale:interlude'
 let last = 0
 
-export function nextIssue(count: number, random = false) {
+export function nextIssue(issues: readonly number[], random = false) {
   try {
     const saved = Number(sessionStorage.getItem(key))
     if (Number.isSafeInteger(saved) && saved > 0) last = saved
   } catch {
     // Private browsing can disable storage.
   }
-  return random && count > 1 ? randomIssue(count) : (last % count) + 1
-}
-
-function randomIssue(count: number) {
-  // Draw uniformly from the remaining cards, skipping the last visible one.
-  const skip = last > 0 && last <= count ? last : 0
-  const issue = 1 + Math.floor(Math.random() * (skip ? count - 1 : count))
-  return skip && issue >= skip ? issue + 1 : issue
+  if (!issues.length) return 0
+  if (!random) return issues.find((issue) => issue > last) ?? issues[0]
+  const available = issues.filter((issue) => issue !== last)
+  return available[Math.floor(Math.random() * available.length)] ?? issues[0]
 }
 
 export function markShown(issue: number) {

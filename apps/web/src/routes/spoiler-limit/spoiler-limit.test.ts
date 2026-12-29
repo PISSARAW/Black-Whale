@@ -83,6 +83,18 @@ describe('POST /spoiler-limit', () => {
     }
   })
 
+  it('preserves the current choice on incomplete or out-of-range edits', async () => {
+    for (const fields of [
+      {},
+      { intent: 'apply', chapter: '' },
+      { intent: 'apply', chapter: '999999' },
+      { intent: 'unknown', chapter: '420' },
+    ] as Record<string, string>[]) {
+      const { cookies } = await post(fields, { [SPOILER_COOKIE]: '370' })
+      expect(readSpoilerLimit(cookies)).toBe(370)
+    }
+  })
+
   it('retires the legacy cookie when a new cap is set', async () => {
     const { store } = await post({ chapter: '380', redirectTo: '/' }, { [LEGACY_COOKIE]: '350' })
     expect(store.has(LEGACY_COOKIE)).toBe(false)

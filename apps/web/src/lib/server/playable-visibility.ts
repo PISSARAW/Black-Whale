@@ -2,6 +2,7 @@ import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import type { FighterId } from '$lib/fighting/types'
 import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
 import { readIdentityRevealChapter, readCharacterCatalogue } from './character-visibility'
+import { visibleInterludes } from './interlude-visibility'
 import { loadAbilityVisibility } from './ability-visibility'
 
 interface CharacterAppearance {
@@ -21,7 +22,7 @@ const CHARACTER_IDS: Partial<Record<FighterId, string>> = {
 }
 
 export async function playableVisibility(cap: number | undefined, latest: number) {
-  if (cap === undefined || cap >= latest) return { hatsus: null, fighters: null }
+  if (cap === undefined || cap >= latest) return { hatsus: null, fighters: null, interludes: null }
 
   const [abilities, characters] = await Promise.all([
     loadAbilityVisibility(),
@@ -36,6 +37,7 @@ export async function playableVisibility(cap: number | undefined, latest: number
   )
 
   return {
+    interludes: visibleInterludes(cap, chapters, abilities),
     hatsus: HATSU_PROFILES.filter(({ id }) => abilities.isVisible(id, cap)).map(({ id }) => id),
     fighters: FIGHTING_ROSTER.filter(({ id, modelId }) => {
       const chapter = chapters.get(CHARACTER_IDS[id] ?? id) ?? chapters.get(modelId)

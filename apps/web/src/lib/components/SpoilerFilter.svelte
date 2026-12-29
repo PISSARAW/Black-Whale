@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { locale, t } from '$lib/i18n'
+  import SpoilerChapter from './SpoilerChapter.svelte'
   import VoyageIcon from './home/VoyageIcon.svelte'
 
   let {
@@ -23,6 +24,8 @@
   let details: HTMLDetailsElement
   let open = $state(false)
   const fr = $derived($locale === 'fr')
+  const title = $derived(fr ? 'Anti-spoilers' : 'Spoiler filter')
+  const status = $derived(limit === null ? (fr ? 'Désactivé' : 'Off') : `Ch. ${limit}`)
   const filterIcon = $derived(limit === null ? 'shield' : 'protected')
   function closePanel() {
     open = false
@@ -30,10 +33,7 @@
   }
 
   $effect(() => {
-    if (!open) {
-      details.querySelector('form')?.reset()
-      return
-    }
+    if (!open) return
     function dismiss(event: Event) {
       if (!details.contains(event.target as Node)) open = false
     }
@@ -57,10 +57,8 @@
   <summary title={$t.layout.spoiler.intro}>
     <VoyageIcon name={filterIcon} />
     <span class="filter-label">
-      {$locale === 'fr' ? 'Anti-spoilers' : 'Spoiler filter'}
-      <span class="filter-state" class:inactive={limit === null}
-        >{limit === null ? ($locale === 'fr' ? 'Désactivé' : 'Off') : `Ch. ${limit}`}</span
-      >
+      {title}
+      <span class="filter-state" class:inactive={limit === null}>{status}</span>
     </span>
   </summary>
 
@@ -68,38 +66,13 @@
     <input type="hidden" name="redirectTo" value={redirectTo} />
 
     <header>
-      <strong><VoyageIcon name={filterIcon} />{fr ? 'Anti-spoilers' : 'Spoiler filter'}</strong>
+      <strong><VoyageIcon name={filterIcon} />{title}</strong>
+      <span class="status" class:active={limit !== null}>{status}</span>
       <button type="button" class="dismiss" aria-label={$t.common.close} onclick={closePanel}
         >×</button
       >
     </header>
-    <p class="intro">
-      {limit === null
-        ? fr
-          ? 'Le filtre est désactivé. Choisissez le dernier chapitre lu pour masquer la suite.'
-          : 'The filter is off. Choose the last chapter you read to hide later events.'
-        : fr
-          ? `Les événements après le chapitre ${limit} sont masqués.`
-          : `Events after chapter ${limit} are hidden.`}
-    </p>
-    <label>
-      <span>{$t.layout.spoiler.chapterField}</span>
-      <input
-        type="number"
-        name="chapter"
-        inputmode="numeric"
-        step="1"
-        required
-        min={chapters?.first ?? 0}
-        max={chapters?.last}
-        defaultValue={limit ?? ''}
-        placeholder={fr ? 'N° de chapitre' : 'Chapter number'}
-      />
-    </label>
-
-    {#if chapters}
-      <small>{$t.layout.spoiler.rangeHint(chapters.first, chapters.last)}</small>
-    {/if}
+    <SpoilerChapter {open} {limit} {chapters} />
 
     <div class="actions">
       <button type="submit" name="intent" value="apply">{$t.layout.spoiler.apply}</button>
@@ -165,14 +138,14 @@
     display: grid;
     position: fixed;
     z-index: 90;
-    inset: calc(var(--header-height) + 0.4rem) 1rem auto auto;
-    width: min(22rem, calc(100vw - 2rem));
+    inset: calc(var(--header-height) + 0.4rem) 0.75rem auto auto;
+    width: min(23.5rem, calc(100vw - 1.5rem));
     max-height: calc(100dvh - var(--header-height) - 1.25rem);
     overflow: auto;
     overscroll-behavior: contain;
-    gap: 0.8rem;
-    padding: 0.65rem 1.25rem 1.25rem;
-    background: #f8fafd;
+    gap: 0.5rem;
+    padding: 0.35rem 0.5rem 0.65rem;
+    background: #e9eff7;
     color-scheme: light;
     color: #202d40;
     border: none;
@@ -185,8 +158,21 @@
   header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-right: -0.55rem;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    padding-left: 0.65rem;
+  }
+  .status {
+    border-radius: 2rem;
+    background: #dbe3ee;
+    color: #43516a;
+    padding: 0.2rem 0.6rem;
+    font: 550 0.77rem/1.45 system-ui;
+    white-space: nowrap;
+  }
+  .status.active {
+    background: #c6f2e4;
+    color: #006549;
   }
   strong {
     display: flex;
@@ -196,6 +182,7 @@
     font-weight: 600;
   }
   .dismiss {
+    margin-left: auto;
     font: 400 1.45rem system-ui;
     cursor: pointer;
     width: 44px;
@@ -208,46 +195,10 @@
   .dismiss:hover {
     background: #e3ebf7;
   }
-  label {
-    display: grid;
-    gap: 0.3rem;
-  }
   .actions {
     display: flex;
-    gap: 0.4rem;
-  }
-  .intro {
-    margin: -0.45rem 0 0;
-    color: #4c5a6e;
-    font: inherit;
-  }
-  label span,
-  small,
-  .actions button {
-    font: 500 0.875rem/1.4 system-ui;
-    letter-spacing: normal;
-    text-transform: none;
-    color: inherit;
-  }
-  small {
-    color: #546274;
-    font-size: 0.8rem;
-    margin-top: -0.45rem;
-    font-weight: 400;
-  }
-  input[type='number'] {
-    width: 100%;
-    min-width: 0;
-    min-height: 46px;
-    background: white;
-    border: 1px solid #8997aa;
-    border-radius: 0.65rem;
-    color: inherit;
-    font: 400 1rem system-ui;
-    padding-inline: 0.8rem;
-  }
-  input::placeholder {
-    color: #687485;
+    gap: 0.5rem;
+    margin: 0.2rem 0.25rem 0;
   }
   .actions button {
     flex: 1;
@@ -255,19 +206,29 @@
     min-height: 44px;
     border: none;
     border-radius: 2rem;
-    background: #1259af;
+    font: 550 0.9rem/1.35 system-ui;
+    background: #155eb9;
     color: white;
   }
   .actions .ghost {
-    background: #e0ebfc;
+    background: transparent;
     color: #104da4;
   }
   .actions button:hover {
     filter: brightness(0.92);
   }
-  .panel :focus-visible {
+  .panel :global(:focus-visible) {
     outline: 2px solid #175abc;
     outline-offset: 2px;
+  }
+  @media (max-width: 355px) {
+    header {
+      gap: 0.4rem;
+      padding-left: 0.25rem;
+    }
+    strong {
+      font-size: 1rem;
+    }
   }
   @media (max-height: 380px) {
     .panel {

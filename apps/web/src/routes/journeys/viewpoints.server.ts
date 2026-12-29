@@ -1,3 +1,4 @@
+import { observations } from './witnesses.server'
 import type { Locale } from '$lib/i18n/config'
 
 type Text = [fr: string, en: string]
@@ -169,8 +170,8 @@ const insights: Record<string, Insight[]> = {
     ],
     [
       [
-        'Pour Fugetsu, celle qui la rejoint a le visage de sa sœur.',
-        'To Fugetsu, the figure that joins her looks just like her sister.',
+        'Fugetsu est seule au moment où elle franchit la porte.',
+        'Fugetsu is alone when she goes through the gate.',
       ],
     ],
   ],
@@ -224,8 +225,8 @@ const insights: Record<string, Insight[]> = {
     ],
     [
       [
-        'Nobunaga a frappé le mur. Rien ne dit qui en efface les traces.',
-        'The group watches the cuts disappear. The ability user remains unknown.',
+        'Le mur sert de repère à Nobunaga pour tester la pièce.',
+        'Nobunaga uses the wall to test the room.',
       ],
     ],
   ],
@@ -311,13 +312,46 @@ const insights: Record<string, Insight[]> = {
   ],
 }
 
+const later: Record<string, Text> = {
+  'nen-lessons.3': [
+    'Deux prises de parole publiques, deux missions différentes.',
+    'The two volunteers have different assignments.',
+  ],
+  'silent-majority.3': [
+    'La poupée a disparu. L’emplacement de l’utilisateur reste inconnu.',
+    'The doll is gone. The user’s location is still unknown.',
+  ],
+  'silent-majority.4': [
+    'Les deux volontaires du premier cours deviennent les assistants de Kurapika.',
+    'Both volunteers from the first class become Kurapika’s assistants.',
+  ],
+  'silent-majority.5': [
+    'Les deux portes sont surveillées séparément.',
+    'The two doors are guarded separately.',
+  ],
+  'silent-majority.6': [
+    'Faire appel à l’armée risquerait de séparer la famille de son escorte.',
+    'Calling the army could separate the family from its detail.',
+  ],
+  'silent-majority.7': [
+    'La germination permet à tous de constater le résultat.',
+    'Everyone can see the result when the seed sprouts.',
+  ],
+  'melody.3': ['Without You a pris les traits de Kacho.', 'Without You has taken Kacho’s form.'],
+  'heil-ly.3': [
+    'Les marques disparaissent sous les yeux des deux hommes.',
+    'The marks disappear before both men’s eyes.',
+  ],
+}
 export function viewpoints(slug: string, index: number, locale: Locale) {
-  const [base, options] = insights[slug][index]
+  const key = slug + '.' + index
+  const [base, options]: Insight = insights[slug][index] ?? [later[key]]
   const lang = locale === 'fr' ? 0 : 1
   return {
     base: base[lang],
-    personal: Object.fromEntries(
-      Object.entries(options ?? {}).map(([id, text]) => [id, text[lang]]),
-    ),
+    personal: {
+      ...observations(key, locale),
+      ...Object.fromEntries(Object.entries(options ?? {}).map(([id, text]) => [id, text[lang]])),
+    },
   }
 }

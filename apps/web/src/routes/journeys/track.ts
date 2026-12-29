@@ -10,6 +10,7 @@ export function tracks(items: Journey[], current: Stop, follow?: string) {
   )
   const all = items.includes(current.item) ? items : [current.item]
   const scenes = all.flatMap((item) => item.stages.map((stage, step) => ({ item, stage, step })))
+  scenes.sort((a, b) => a.stage.chapter - b.stage.chapter)
   const choices = [...options.values()].map((person) => ({
     ...person,
     stops: scenes.filter((s) => includesPerson(s.stage, person.id)),
@@ -49,6 +50,8 @@ export function roster(items: Journey[]) {
       }
     })
   }
+  for (const person of people.values())
+    person.stops.sort((a, b) => a.stage.chapter - b.stage.chapter)
   return [...people.values()].sort(
     (a, b) => b.stops.length - a.stops.length || a.name.localeCompare(b.name),
   )

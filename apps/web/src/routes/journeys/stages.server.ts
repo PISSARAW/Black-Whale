@@ -1,25 +1,15 @@
 import type { Locale } from '$lib/i18n/config'
 import type { Journey } from '$lib/server/journeyCatalog'
-import { stagePlace, type Stop } from './stagePlaces.server'
+import { stagePlace } from './stagePlaces.server'
+import { acts, type Beat } from './continuations.server'
 import { viewpoints } from './viewpoints.server'
 import { shotFor } from './itinerary.server'
 
 // One chapter can contain several distinct observations of the same event.
 // Use its public Timeline anchor unless a beat has a more specific one.
-type Text = [heading: string, description: string]
-interface Beat {
-  shot: string
-  fr: Text
-  en: Text
-  event?: string
-  stop?: Stop
-  beforeReveal?: string
-}
-
 const sequences: Record<string, Beat[]> = {
   'suite-1014': [
     {
-      shot: '/voyage/black-whale-at-sea.jpg',
       event: 'ship-departs',
       stop: 'departure',
       fr: [
@@ -29,7 +19,6 @@ const sequences: Record<string, Beat[]> = {
       en: ['Noon, off the coast of Kakin', 'The foghorn sounds as the Black Whale leaves port.'],
     },
     {
-      shot: 'woble-bathroom',
       fr: [
         'La salle de bains',
         'Woody meurt entre 12 h 15 et 12 h 30. Kurapika et les gardes le retrouvent vidé de son sang.',
@@ -40,7 +29,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'woble-threshold',
       event: 'four-more-guards-are-found-exsanguinated',
       stop: 'corridor',
       fr: [
@@ -55,7 +43,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   'nen-lessons': [
     {
-      shot: 'woble-wide',
       fr: [
         'Seize délégués',
         'Les princes envoient des gardes et des domestiques dans la chambre 1014. Chacun a ses consignes.',
@@ -66,13 +53,11 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'woble-floor',
       event: 'kurapika-lays-down-the-rules-of-the-nen-class',
       fr: ['La ligne blanche', 'Kurapika trace au sol la limite que personne ne doit franchir.'],
       en: ['The white line', 'Kurapika draws a line on the floor that no one may cross.'],
     },
     {
-      shot: 'woble-reverse',
       event: 'kurapika-asks-who-already-knows-nen',
       fr: [
         'Deux mains levées',
@@ -83,7 +68,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   'silent-majority': [
     {
-      shot: '/cinema-media/silent-majority.jpg',
       fr: [
         'Ce que voit Loberry',
         'Loberry montre du doigt une poupée masquée que les autres élèves ne voient pas.',
@@ -91,7 +75,6 @@ const sequences: Record<string, Beat[]> = {
       en: ['What Loberry sees', 'Loberry points to a masked doll the other students cannot see.'],
     },
     {
-      shot: 'woble-wide',
       fr: [
         'Autour du cou de Barrigen',
         'Les gardes distinguent quelque chose de blanc. Quatre tsuchibokko se sont fixés sur Barrigen.',
@@ -102,7 +85,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'woble-floor',
       fr: [
         'Onze secondes',
         'Les quatre créatures vident Barrigen de son sang. Les élèves découvrent son corps.',
@@ -115,13 +97,11 @@ const sequences: Record<string, Beat[]> = {
   ],
   camilla: [
     {
-      shot: '/photos/rooms/tier-1-royal-residential-approach-1001.webp',
       stop: 'corridor',
       fr: ['Les tirs de Musse', 'Dans le couloir, Musse tire sur Camilla et la tue.'],
       en: ['Musse opens fire', 'Musse shoots and kills Camilla in the corridor.'],
     },
     {
-      shot: '/photos/rooms/tier-1-royal-residential-sector-room-1001-entrance.webp',
       stop: 'corridor',
       fr: [
         'Le Nen post mortem',
@@ -133,7 +113,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'benjamin-living-guards',
       event: 'camilla-attacks-benjamin',
       fr: [
         'Face à Benjamin',
@@ -147,7 +126,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   luini: [
     {
-      shot: 'cha-r-post',
       fr: [
         'Un poste désert',
         'Nobunaga, Phinks et Feitan viennent récupérer leurs armes. Les gardes ont disparu.',
@@ -158,7 +136,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'cha-r-watch',
       fr: [
         'À l’entrée de l’entrepôt',
         'Une traînée de sang attire leur attention. Luini tue leur escorte des Cha-R.',
@@ -169,14 +146,12 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-5-warehouse.webp',
       fr: ['Au-dessus du groupe', 'Luini ouvre un passage au-dessus de leurs têtes.'],
       en: ['Overhead', 'Luini opens a portal above their heads.'],
     },
   ],
   melody: [
     {
-      shot: '/cinema-media/melodys-concert.jpg',
       event: 'melody-covers-the-twins-escape',
       fr: [
         'Trois minutes de flûte',
@@ -188,7 +163,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-1-lifeboats-port-pod-cabin.webp',
       stop: 'boats',
       event: 'melody-covers-the-twins-escape',
       fr: [
@@ -201,21 +175,19 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'magical-worm-heart-door',
       stop: 'tunnel',
       fr: [
         'Le retour de Fugetsu',
-        'Kacho meurt dans la capsule. Without You prend son apparence et rejoint Fugetsu dans le tunnel.',
+        'Fugetsu entre seule dans le tunnel. Dans la capsule, Kacho meurt et sa bête de Nen s’éveille.',
       ],
       en: [
         'Fugetsu’s return',
-        'Kacho dies in the pod. Without You takes her form and joins Fugetsu in the tunnel.',
+        'Fugetsu enters the tunnel alone. Kacho dies in the pod and her Guardian Spirit Beast awakens.',
       ],
     },
   ],
   theta: [
     {
-      shot: 'tserriednich-clock-panelling',
       event: 'theta-begins-zetsu-drill',
       fr: [
         'Le début de l’exercice',
@@ -227,7 +199,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'room-1004-log-training-wide',
       fr: [
         'Le coup de feu',
         'Dès que la bête disparaît, Theta tire. Elle voit le prince tomber, puis entend la flûte.',
@@ -238,7 +209,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'tserriednich-salon-seating',
       fr: [
         'À l’arrivée des gardes',
         'Le prince se tient debout, indemne. Salkov et les gardes entrent dans le salon.',
@@ -251,7 +221,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   'room-3101': [
     {
-      shot: 'room-3101',
       fr: [
         'Le seuil de la 3101',
         'Tassi franchit la porte de la chambre. Le piège l’envoie à l’entrée du repaire.',
@@ -262,7 +231,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-2-heilly-secret-hideout-corridor.webp',
       stop: 'hideout',
       beforeReveal: '/photos/rooms/tier-3-residential-room-3101.webp',
       fr: [
@@ -275,7 +243,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-2-heilly-secret-hideout-laundry.webp',
       stop: 'hideout',
       beforeReveal: '/photos/rooms/tier-3-residential-standard-corridor.webp',
       fr: ['La laverie', 'Terebellum emporte le corps de Tassi à la laverie.'],
@@ -284,13 +251,11 @@ const sequences: Record<string, Beat[]> = {
   ],
   'heil-ly': [
     {
-      shot: '/photos/rooms/tier-3-residential-room-3101-bathroom.webp',
       stop: 'threshold',
       fr: ['La brèche', 'Hinrigh et Nobunaga rejoignent la chambre 3101 par la salle de bains.'],
       en: ['The breach', 'Hinrigh and Nobunaga reach room 3101 through the bathroom.'],
     },
     {
-      shot: 'room-3101',
       stop: 'threshold',
       fr: [
         'Le signal',
@@ -302,25 +267,22 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-2-heilly-secret-hideout-processing.webp',
       fr: [
         'Les sept portes',
-        'Les entailles du sabre de Nobunaga disparaissent du mur. L’auteur du phénomène reste inconnu.',
+        'Nobunaga rejoint Hinrigh dans une salle aux sept portes. Il teste le mur avec son sabre.',
       ],
       en: [
         'Seven doors',
-        'The cuts left by Nobunaga’s sword vanish from the wall. Who is responsible remains unknown.',
+        'Nobunaga joins Hinrigh in a room with seven doors and tests the wall with his sword.',
       ],
     },
   ],
   longhi: [
     {
-      shot: 'woble-statuettes',
       fr: ['La proposition', 'Longhi propose à Kurapika de s’allier à Tubeppa.'],
       en: ['The offer', 'Longhi proposes an alliance between Kurapika and Tubeppa.'],
     },
     {
-      shot: 'woble-living-display',
       fr: [
         'Le contrat',
         'Elle révèle Moonlight Act, sa capacité à lier les signataires d’un accord.',
@@ -331,7 +293,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'woble-living-phone-wall',
       fr: [
         'La filiation',
         'Longhi explique son lien avec Beyond et cherche à savoir lequel des princes pourrait être son enfant.',
@@ -344,7 +305,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   hisoka: [
     {
-      shot: 'casino-gaming-terraces',
       fr: [
         'Le joueur de Square-X',
         'Hisoka quitte la table de Square-X pour les machines à sous du casino VIP.',
@@ -355,7 +315,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'casino-gaming-floor',
       fr: [
         'Deux visages identiques',
         'Bonolenov, qui a pris les traits d’Hisoka, aperçoit le véritable Hisoka.',
@@ -363,7 +322,6 @@ const sequences: Record<string, Beat[]> = {
       en: ['Two identical faces', 'Bonolenov spots the real Hisoka while wearing his likeness.'],
     },
     {
-      shot: '/photos/rooms/tier-1-vip-casino-lower-hall.webp',
       fr: [
         'Un nouveau déguisement',
         'Bonolenov prend l’apparence de Hibou dans les toilettes voisines, puis retraverse le casino.',
@@ -376,7 +334,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   morena: [
     {
-      shot: '/cinema-media/morenas-game.jpg',
       fr: [
         'La carte Retour',
         'Morena soupçonne Borksen d’avoir marqué la carte Retour pendant la vérification.',
@@ -384,7 +341,6 @@ const sequences: Record<string, Beat[]> = {
       en: ['The Return card', 'Morena suspects Borksen marked Return during the check.'],
     },
     {
-      shot: '/cinema-media/morena-and-me.jpg',
       fr: [
         'Deux réponses possibles',
         'La triche réduit le choix à « oui » ou « non ». Sous l’effet de la manipulation, Borksen répond « oui ».',
@@ -395,7 +351,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-2-heilly-secret-hideout-communal.webp',
       fr: [
         'Après la partie',
         'Borksen rejoint le groupe au niveau zéro. Elle se lève et demande à Morena de lui faire visiter les lieux.',
@@ -408,7 +363,6 @@ const sequences: Record<string, Beat[]> = {
   ],
   casino: [
     {
-      shot: 'casino-gaming-floor',
       event: 'tserriednich-discovers-the-casino-patrols-killed-without-gunfire',
       fr: [
         'Les patrouilles',
@@ -420,7 +374,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: 'casino-gaming-terraces',
       fr: [
         'Le joueur de pachinko',
         'Avant que le prince puisse tirer, Hisoka passe derrière lui. Tserriednich active le Diable de Laplace.',
@@ -431,7 +384,6 @@ const sequences: Record<string, Beat[]> = {
       ],
     },
     {
-      shot: '/photos/rooms/tier-1-vip-casino-emergency-stair.webp',
       stop: 'deck',
       event: 'tserriednich-descends-the-emergency-stair-and-reaches-the-exterior-deck',
       fr: [
@@ -449,18 +401,24 @@ const sequences: Record<string, Beat[]> = {
 // The trap is shown in chapter 394. Its destination on the map is only
 // identified in 398, including in the filenames of the reconstructed rooms.
 export function stages(journey: Journey, locale: Locale, limit?: number) {
-  return sequences[journey.slug]!.map((beat, index) => {
-    const id = beat.event ? 'ch-' + journey.chapter + '-' + beat.event : journey.event
+  return acts(journey.slug, sequences[journey.slug]!, limit).map((beat, index) => {
+    const chapter = beat.chapter ?? journey.chapter
+    const id = beat.event ? 'ch-' + chapter + '-' + beat.event : journey.event
     const hidden = (limit ?? Infinity) < 398 && beat.beforeReveal
-    const shot = hidden || beat.shot
+    const shot =
+      hidden ||
+      (journey.slug === 'suite-1014' && !index
+        ? '/voyage/black-whale-at-sea.jpg'
+        : '/photos/journeys/' + journey.slug + '-' + (index + 1) + '.webp')
     const [title, text] = beat[locale]
     return {
       note: viewpoints(journey.slug, index, locale),
       title,
       text,
-      photo: shot.startsWith('/') ? shot : '/photos/timeline/' + shot + '.webp',
+      chapter,
+      photo: shot,
       timeline: '/timeline#event-' + id,
-      ...shotFor(journey.slug, index, { chapter: journey.chapter, id, masked: !!hidden }),
+      ...shotFor(journey.slug, index, { chapter, id, masked: !!hidden }),
       ...stagePlace(hidden ? journey.place : (beat.stop ?? journey.place), id, locale),
     }
   })

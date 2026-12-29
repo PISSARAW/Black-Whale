@@ -17,8 +17,8 @@ describe('journey reader', () => {
       const list = readingList(locale)
       expect(list).toHaveLength(13)
       for (const item of list) {
-        expect(item.stages).toHaveLength(3)
-        expect(new Set(item.stages.map((s) => s.photo)).size).toBe(3)
+        expect(item.stages.length).toBeGreaterThanOrEqual(3)
+        expect(new Set(item.stages.map((s) => s.photo)).size).toBe(item.stages.length)
         expect(item.question, item.slug).toBeTruthy()
         expect(item.answer, item.slug).toBeTruthy()
         for (const stage of item.stages) {
@@ -28,9 +28,9 @@ describe('journey reader', () => {
           ).toBe(true)
           const id = stage.timeline.slice('/timeline#event-'.length)
           const event = events.find((e) => e.id === id)
-          expect(event?.chapter, id).toBe(item.chapter)
+          expect(event?.chapter, id).toBe(stage.chapter)
           expect(event?.occursOnBlackWhale, id).not.toBe(false)
-          expect(readableEvent(id, item.chapter)).toBe(true)
+          expect(readableEvent(id, stage.chapter)).toBe(true)
         }
       }
     },

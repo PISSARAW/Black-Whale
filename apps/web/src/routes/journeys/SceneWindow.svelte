@@ -1,7 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths'
   import { locale } from '$lib/i18n'
-  import type { Mode, Stage } from './journeyReader'
+  import { scenePhoto, type Mode, type Stage } from './journeyReader'
   import DeckShift from './DeckShift.svelte'
   import SceneMap from './SceneMap.svelte'
   import SceneThree from './SceneThree.svelte'
@@ -11,6 +11,8 @@
     stages,
     portrait,
     observer,
+    follow,
+    history,
     mode,
     switchTo,
     jump,
@@ -22,6 +24,8 @@
     stages: Stage[]
     portrait?: string
     observer?: string
+    history: Stage[]
+    follow: (id: string) => void
     mode: Mode
     switchTo: (m: Mode) => void
     jump: (i: number) => void
@@ -52,6 +56,7 @@
   let fr = $derived($locale === 'fr')
   let yaw = $state(0)
   let departure = $derived(stage.lens.space === 'kakin-departure-festival')
+  let still = $derived(scenePhoto(stage, observer))
   let zoom = $derived((fr ? 'Agrandir la vue' : 'Enlarge view') + ' · ' + stage.title)
 </script>
 
@@ -59,11 +64,11 @@
   <DeckShift {stage} />
   {#if mode === 'scene'}
     {#if large}
-      <img class="still" src={base + stage.photo} alt={stage.title} />
+      <img class="still" src={base + still} alt={stage.title} />
     {:else}
       <button class="frame" aria-label={zoom} onclick={expand}
         ><img
-          src={base + stage.photo}
+          src={base + still}
           alt={stage.title}
           width="896"
           height="504"
@@ -75,10 +80,13 @@
     {#if departure}
       <Departure mini={false} {jump} />
     {:else}
-      <SceneMap {stage} {stages} {observer} {portrait} {jump} {pause} />
+      <SceneMap {stage} {stages} {observer} {follow} {history} {portrait} {jump} {pause} />
     {/if}
   {:else}
     <SceneThree {stage} {observer} {pause} bind:yaw />
+  {/if}
+  {#if mode === 'scene' && !departure && !stage.masked}
+    <span class="reconstruction">{fr ? 'Reconstitution' : 'Reconstruction'}</span>
   {/if}
   {#if mode !== 'map'}
     <button
@@ -113,6 +121,18 @@
 </div>
 
 <style>
+  .reconstruction {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 0.3rem 0.5rem;
+    background: #061118c9;
+    border-radius: 4px;
+    color: #f5f4ed;
+    font: 500 0.72rem/1.3 var(--font-sans);
+    pointer-events: none;
+  }
+
   .viewport {
     position: relative;
     overflow: hidden;

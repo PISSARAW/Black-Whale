@@ -8,6 +8,7 @@ const names = {
   'queen-oito': 'Oito',
   'prince-woble': 'Woble',
   woody: 'Woody',
+  bill: 'Bill',
   satobi: 'Satobi',
   mushaho: 'Mushaho',
   maor: 'Maor',
@@ -83,7 +84,7 @@ function look(space: string, at: Vec2, target: Vec2): Lens {
 
 // These are viewpoints, not assertions about exact positions. The first
 // name is the focus of the scene. The remaining names can be followed too.
-const shots: Record<string, [Shot, Shot, Shot]> = {
+const shots: Record<string, Shot[]> = {
   'suite-1014': [
     ['kakin-departure-stage'],
     [
@@ -102,16 +103,33 @@ const shots: Record<string, [Shot, Shot, Shot]> = {
     [{ ...look(salon, [-8.7, 2.5], [1.1, 2.6]), eye: 3.3, pitch: -0.28 }, ...lesson],
     [{ ...look(salon, [-4.7, -1.65], [-2, 2.1]), pitch: -0.29 }, ...lesson],
     [look(salon, [-5.1, 2.1], [0.8, 2.2]), ...lesson],
+    [look(salon, [-3.6, 3.9], [-1.4, 2.76]), 'furykov', 'belerainte', 'kurapika'],
   ],
   'silent-majority': [
-    [look(salon, [-2.2, -1.85], [-2.57, 1.23]), 'loberry', 'kurapika', 'barrigen'],
-    [look(salon, [-3.0, 5.28], [-1.4, 4.42]), 'barrigen', 'loberry', 'kurapika'],
+    [
+      look(salon, [-2.2, -1.85], [-2.57, 1.23]),
+      'loberry',
+      'kurapika',
+      'barrigen',
+      'yuri',
+      'belerainte',
+    ],
+    [look(salon, [-3.0, 5.28], [-1.4, 4.42]), 'barrigen', 'loberry', 'kurapika', 'belerainte'],
     [
       { ...look(salon, [-3.75, 4.86], [-1.4, 4.4]), pitch: -0.47 },
       'loberry',
       'kurapika',
       'barrigen',
+      'belerainte',
     ],
+    [look(salon, [-3.8, 0.1], [-1.5, 1.1]), 'loberry', 'yuri', 'kurapika'],
+    [
+      { ...look(salon, [-6.4, 5.2], [0.7, 2.9]), eye: 2.55, pitch: -0.21 },
+      ...lesson.filter((id) => id !== 'barrigen'),
+    ],
+    [look(salon, [-5.4, 1.25], [-2.4, 3.5]), 'kurapika', 'bill'],
+    [look(salon, [-5.4, 4.2], [-1.5, 2.6]), 'kurapika', 'belerainte', 'danjin'],
+    [look(salon, [-4.7, 1.9], [-1.5, 2.6]), 'yuri', 'kurapika', 'bill', 'belerainte', 'maor'],
   ],
   camilla: [
     [
@@ -135,6 +153,7 @@ const shots: Record<string, [Shot, Shot, Shot]> = {
       'keeney',
     ],
     ['magical-worm-heart-door', 'prince-fugetsu'],
+    [{ ...look('magical-worm-tunnel', [0, -1.15], [0, -5]), eye: 1.32 }, 'prince-fugetsu'],
   ],
   theta: [
     ['tserriednich-clock-panelling', 'theta', 'prince-tserriednich'],
@@ -153,6 +172,7 @@ const shots: Record<string, [Shot, Shot, Shot]> = {
       'nobunaga-hazama',
     ],
     ['room-3101-entrance-trap', 'hinrigh-biganduffno', ...troupe],
+    ['heilly-processing-room', 'nobunaga-hazama', 'hinrigh-biganduffno'],
     ['heilly-processing-room', 'nobunaga-hazama', 'hinrigh-biganduffno'],
   ],
   longhi: [
@@ -198,12 +218,37 @@ export function shotFor(
 ) {
   const [input, ...ids] = shots[slug][index]
   // Never send the destination, even as a camera id, until the reader can locate the trap.
-  const lens = camera(scene.masked ? 'room-3101-entrance-trap' : input, scene.chapter)
+  const view = camera(scene.masked ? 'room-3101-entrance-trap' : input, scene.chapter)
+  const lens = adjustedLens(slug + '.' + index, view)
   const people = ids.map((id) => ({ id, name: names[id] }))
   const query = new URLSearchParams({ eventId: scene.id })
   writePosition(query, lens)
   const viewId = slug === 'morena' && index === 1 ? 'morena-office-negotiation-game' : input
   const staging = typeof viewId === 'string' ? mangaViewById(viewId)?.staging : undefined
-  const cast = stagingFor(slug, index, { ids, lens, staging, masked: scene.masked })
+  const setup = stagingFor(slug, index, { ids, lens, staging, masked: scene.masked })
+  const cast = {
+    ...setup,
+    people: setup.people.map((actor) => ({
+      ...actor,
+      name:
+        names[actor.characterId as Person] ??
+        (actor.characterId === 'without-you' ? 'Without You' : 'Silent Majority'),
+    })),
+  }
   return { people, lens, cast, masked: scene.masked, walk: '/tour?' + query }
+}
+
+function adjustedLens(key: string, view: Lens): Lens {
+  if (key === 'heil-ly.3')
+    return {
+      ...view,
+      at: [view.at[0] - Math.sin(view.heading) * 1.25, view.at[1] - Math.cos(view.heading) * 1.25],
+      heading: view.heading + 0.28,
+      pitch: -0.06,
+    }
+  if (key === 'silent-majority.7')
+    return { ...look(view.space, [-3.4, 1.82], [-1.77, 1.84]), eye: 1.52, pitch: -0.115 }
+  if (key === 'casino.0')
+    return { ...look(view.space, [-47.7, 24.5], [-46.5, 22]), eye: 1.04, pitch: -0.17 }
+  return view
 }

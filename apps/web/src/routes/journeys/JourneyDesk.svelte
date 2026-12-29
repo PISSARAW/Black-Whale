@@ -5,6 +5,7 @@
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { passengerPhoto } from '$lib/photos'
   import {
+    scenePhoto,
     formats,
     journeyUrl,
     matching,
@@ -13,6 +14,7 @@
     type Filters,
     type Journey,
   } from './journeyReader'
+  import { lastRead, remember } from './bookmark'
   import Story from './Story.svelte'
   import { roster, entryFor } from './track'
   import { foldSearch } from '$lib/search/text'
@@ -30,16 +32,35 @@
   let available = $derived(
     formats.filter((kind) => kind === 'all' || journeys.some((j) => j.paths[kind])),
   )
-  let filters = $derived(readFilters(page.url.searchParams, available))
+  let saved = $state.raw<ReturnType<typeof lastRead>>()
+  let resume = $derived(!selected && !page.url.search ? saved : undefined)
+  let filters = $derived(resume?.filters ?? readFilters(page.url.searchParams, available))
+  let playing = $state(false)
+  let folded = $state(false)
+  let keepOpen = $state(false)
+  let collapsed = $derived(folded || (playing && !keepOpen))
+  function fold() {
+    folded = !collapsed
+    keepOpen = playing && !folded
+  }
+  $effect(() => {
+    if (!playing) keepOpen = false
+  })
   let results = $derived(matching(journeys, filters))
   let target = $derived(journeys.find((j) => j.slug === selected))
-  let item = $derived(target ?? results[0])
-  let collapsed = $state(false)
+  let item = $derived(target ?? resume?.item ?? results[0])
   let people = $state(false)
   let directory = $derived(
     roster(journeys).filter((p) => foldSearch(p.name).includes(foldSearch(filters.q))),
   )
-  let step = $derived(item ? selectedStage(item, page.url.searchParams.get('step')) : 0)
+  let step = $derived(
+    resume?.step ?? (item ? selectedStage(item, page.url.searchParams.get('step')) : 0),
+  )
+  let chapter = $derived(item?.stages[step]?.chapter)
+  $effect(() => {
+    if (target) remember(target, step, filters)
+    else saved = lastRead(journeys)
+  })
   let followed = $derived(item?.stages[step]?.people.find((p) => p.id === filters.follow))
   let chapters = $derived(
     followed
@@ -52,6 +73,10 @@
   let list = $state<HTMLOListElement>()
 
   function change(next: Filters) {
+    if (!target) {
+      saved = undefined
+      next = { ...next, view: undefined, follow: undefined }
+    }
     filters = next
     const url = journeyUrl(target?.href ?? '/journeys', next, target ? step : 0)
     replaceState($link(url), page.state)
@@ -78,7 +103,7 @@
   })
 </script>
 
-<div class="journey-desk" class:reading={!!target} class:collapsed data-hatsu-pass>
+<div class="journey-desk" class:reading={!!target} class:collapsed class:playing data-hatsu-pass>
   <header class="shelf">
     <div class="catalogue-title">
       {#if journeys.length}
@@ -93,7 +118,7 @@
             : fr
               ? 'Masquer le catalogue'
               : 'Hide directory'}
-          onclick={() => (collapsed = !collapsed)}
+          onclick={fold}
         >
           <svg
             width="20"
@@ -193,12 +218,20 @@
             >{/if}
         </div>
         {#if !target && item && !people && !filters.q && filters.format === 'all'}
-          <a class="preview-entry" href={$link(journeyUrl(item.href, filters))}>
-            <img src={item.stages[0].photo} alt="" />
+          <a
+            class="preview-entry"
+            class:resume={!!resume}
+            href={$link(resume?.href ?? journeyUrl(item.href, filters))}
+          >
+            <img src={scenePhoto(item.stages[step], followed?.id)} alt="" />
             <span
-              ><small>{fr ? 'Commencer la traversée' : 'Start the voyage'}</small><strong
-                >{item.stages[0].title}</strong
-              ></span
+              ><small
+                >{resume
+                  ? (fr ? 'Reprendre' : 'Resume') + ' · Ch. ' + chapter
+                  : fr
+                    ? 'Commencer la traversée'
+                    : 'Start the voyage'}</small
+              ><strong>{item.stages[step].title}</strong></span
             >
             <ShipIcon name="arrow" />
           </a>
@@ -230,7 +263,7 @@
                           : 'scènes'
                         : person.stops.length === 1
                           ? 'scene'
-                          : 'scenes'} · Ch. {person.stops[0].item.chapter}</small
+                          : 'scenes'} · Ch. {person.stops[0].stage.chapter}</small
                     ></span
                   >
                   <ShipIcon name="arrow" />
@@ -242,6 +275,7 @@
           {:else}
             {#each results as entry (entry.href)}
               {@const portrait = passengerPhoto(entry.character)}
+              {@const lastChapter = entry.stages.at(-1)?.chapter}
               <li>
                 <a
                   aria-current={entry === item ? (target ? 'page' : 'true') : undefined}
@@ -251,8 +285,11 @@
                       name="character"
                     />{/if}
                   <span
-                    ><small>Ch. {entry.chapter} · {entry.place}</small><strong>{entry.title}</strong
-                    ></span
+                    ><small
+                      >Ch. {entry.chapter}{lastChapter && lastChapter !== entry.chapter
+                        ? '–' + lastChapter
+                        : ''} · {entry.place}</small
+                    ><strong>{entry.title}</strong></span
                   >
                   <ShipIcon name="arrow" />
                 </a>
@@ -274,7 +311,7 @@
         <div class="reader">
           <div class="story-tools">
             <div class="source">
-              <a href={$link(item.paths.chapter)}>{fr ? 'Chapitre' : 'Chapter'} {item.chapter}</a>
+              <a href={$link('/chapters/' + chapter)}>{fr ? 'Chapitre' : 'Chapter'} {chapter}</a>
               <span>·</span>
               <a href={$link(followed ? '/characters/' + followed.id : item.paths.person)}
                 >{followed?.name ?? item.person}</a
@@ -283,12 +320,12 @@
             {#if position >= 0 && chapters.length > 1}
               <nav class="stepper" aria-label={fr ? 'Changer de parcours' : 'Change journey'}>
                 {@render adjacent(chapters[position - 1], true)}
-                <span>{fr ? 'Parcours' : 'Journey'}</span>
+                <span>{fr ? 'Parcours' : 'Journey'} {position + 1}/{chapters.length}</span>
                 {@render adjacent(chapters[position + 1], false)}
               </nav>
             {/if}
           </div>
-          <Story {item} {step} {filters} {journeys} detail={!!target} />
+          <Story bind:playing {item} {step} {filters} {journeys} detail={!!target} />
         </div>
       {:else}
         <div class="blank">
@@ -333,8 +370,11 @@
       ? 'Parcours suivant'
       : 'Next journey'}
   {#if to}
-    <a class:previous href={$link(entryFor(to, filters))} aria-label={label} title={to.title}
-      ><ShipIcon name="arrow" /></a
+    <a
+      class:previous
+      href={$link(entryFor(to, filters))}
+      aria-label={label}
+      title={label + ' · ' + to.title}><ShipIcon name="arrow" /></a
     >
   {:else}
     <button class:previous disabled aria-label={label}><ShipIcon name="arrow" /></button>

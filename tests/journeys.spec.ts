@@ -53,7 +53,7 @@ test('keeps the filtered list when returning from a step on a phone', async ({ p
   await page.getByRole('link', { name: 'Étape suivante' }).click()
   await expect(page.locator('.frame img')).toHaveAttribute(
     'src',
-    '/photos/timeline/woble-bathroom.webp',
+    '/photos/journeys/suite-1014-2.webp',
   )
   await expect(page.locator('figcaption a').first()).toHaveAttribute(
     'href',
@@ -160,6 +160,7 @@ test('turns the 3D camera, changes rooms and opens a scene in the large viewer',
 test('plays from the preview through the last step and stops', async ({ page }) => {
   await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Lecture automatique' }).click()
+  await expect(page.locator('.directory')).toBeHidden()
   await expect(page).toHaveURL(/suite-1014\?step=2$/, { timeout: 16000 })
   await expect(page.getByRole('button', { name: 'Mettre en pause' })).toBeVisible()
   await expect(page).toHaveURL(/suite-1014\?step=3$/, { timeout: 16000 })
@@ -206,20 +207,20 @@ test('starts with a character and keeps all appearances while filtering the dire
   await page.getByRole('button', { name: 'Personnages', exact: true }).click()
   await page
     .locator('.directory')
-    .getByRole('link', { name: /Kurapika.*11 scènes/ })
+    .getByRole('link', { name: /Kurapika.*17 scènes/ })
     .click()
   await expect(page).toHaveURL(/suite-1014\?step=2&follow=kurapika$/)
   const bar = page.locator('.journey-player')
-  await expect(bar).toContainText('1 / 11')
+  await expect(bar).toContainText('1 / 17')
   await page.getByRole('link', { name: 'Parcours suivant' }).click()
   await expect(page).toHaveURL(/nen-lessons\?follow=kurapika$/)
   await page.getByRole('button', { name: 'Vues manga' }).click()
-  await expect(bar).toContainText('3 / 11')
+  await expect(bar).toContainText('3 / 17')
   await bar.locator('.timeline-toggle').click()
-  await expect(bar.locator('option')).toHaveCount(11)
-  await bar.locator('select').selectOption({ index: 5 })
+  await expect(bar.locator('option')).toHaveCount(17)
+  await bar.locator('select').selectOption({ index: 6 })
   await expect(page).toHaveURL(/silent-majority\?format=view&follow=kurapika$/)
-  await expect(bar).toContainText('6 / 11')
+  await expect(bar).toContainText('7 / 17')
   await expect(page.locator('.observation')).toContainText('Kurapika voit')
   await page.getByLabel('Suivre un personnage').selectOption('loberry')
   await expect(page.locator('.observation')).toContainText('Seuls Loberry')
@@ -242,10 +243,49 @@ test('expands the viewport and keeps navigation available above the mobile story
   await expect(page.locator('.stages [aria-current]')).toBeInViewport()
   await expect(page.locator('.stages a:visible')).toHaveCount(1)
   await page.locator('.sheet-handle').click()
-  await expect(page.locator('.stages a:visible')).toHaveCount(3)
+  await expect(page.locator('.stages a:visible')).toHaveCount(4)
   await page.locator('.journey-player').getByRole('link', { name: 'Étape suivante' }).click()
   await expect(page.locator('.stages [aria-current]')).toBeInViewport()
   await expect(page.locator('.stages a:visible')).toHaveCount(1)
   await expect(page.locator('.journey-player')).toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+})
+
+test('identifies a delegate on the map, follows him and restores the reading position', async ({
+  page,
+}) => {
+  await page.goto('/fr/journeys/nen-lessons?step=3&view=map', { waitUntil: 'networkidle' })
+  const dot = page.getByRole('button', { name: 'Identifier Furykov', exact: true })
+  await dot.click()
+  await expect(page.locator('.witness')).toContainText('A levé la main')
+  await page.getByRole('button', { name: 'Suivre Furykov' }).click()
+  await expect(page).toHaveURL(/view=map&follow=furykov$/)
+  await page.getByRole('button', { name: 'Scène', exact: true }).click()
+  await expect(page.locator('.frame img')).toHaveAttribute(
+    'src',
+    '/photos/journeys/nen-lessons-3.webp',
+  )
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  await expect(page.locator('.journey-player')).toContainText('Furykov')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('link', { name: /Reprendre.*Deux mains levées/ }).click()
+  await expect(page).toHaveURL(/nen-lessons\?step=3&follow=furykov$/)
+})
+
+test('keeps the active chapter, transition and saved scene within the spoiler limit', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await page.goto('/fr/journeys/silent-majority?step=7&follow=kurapika', {
+    waitUntil: 'networkidle',
+  })
+  await page.getByRole('link', { name: 'Étape suivante' }).click()
+  await expect(page.locator('.source a').first()).toHaveAttribute('href', '/fr/chapters/388')
+  await expect(page.locator('.bridge').first()).toContainText('démonstration')
+  await expect(page.locator('.journey-player')).toContainText('Ch. 388')
+  await context.addCookies([{ name: 'userSpoilerLimit', value: '370', url: baseURL! }])
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  await expect(page.locator('.resume')).toHaveCount(0)
+  await expect(page.locator('.journey-desk')).not.toContainText('La graine de Bill')
 })

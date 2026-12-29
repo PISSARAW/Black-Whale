@@ -1,3 +1,4 @@
+import { sprout, collar } from './details'
 import * as THREE from 'three'
 import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
 import { humanAnimationRig } from '$lib/tour/humanAnimation'
@@ -12,7 +13,7 @@ const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })
 
 function figure(actor: Actor, stage: Stage) {
-  const id = actor.characterId
+  const id = actor.characterId === 'without-you' ? 'prince-kacho' : actor.characterId
   const seen: HumanLook = {
     id,
     kind: 'avatar',
@@ -37,6 +38,8 @@ function figure(actor: Actor, stage: Stage) {
   const model = buildHumanFigure({ THREE, seen, glow })
   setHumanExtremityLod(model.root, 7)
   poseArms(model, actor)
+  if (actor.detail === 'sprout') sprout(model)
+  if (actor.detail === 'collar') collar(model)
   if (id === 'silent-majority') model.root.scale.setScalar(0.32)
   return model.root
 }
@@ -94,6 +97,7 @@ export function passengers(scene: THREE.Scene, ship: Ship) {
         actor.characterId,
         actor.pose,
         actor.raised,
+        actor.detail,
         actor.pointing,
         actor.bonolenovDisguise,
         actor.unmasked,

@@ -10,23 +10,31 @@ import {
 import clock from '$lib/server/positionClock.json'
 import concert from '../../../../../data/ship/melody-concert.json'
 
-type Actor = MangaCastStaging & { raised?: boolean; pointing?: boolean; witness?: string }
+export type Actor = MangaCastStaging & {
+  source?: 'panel'
+  detail?: 'sprout' | 'collar'
+  raised?: boolean
+  pointing?: boolean
+  witness?: string
+}
 type Lens = { space: string; at: Vec2; heading: number }
 const delegates = clock.find((e) => e.id === '369.3')!.people
 const front = ['loberry', 'belerainte', 'furykov', 'barrigen']
 const students = [...front, ...delegates.filter((id) => !front.includes(id))]
 
 function classroom(index: number, attack: boolean) {
+  const attacked = attack && index >= 2
   const people: Actor[] = students.map((characterId, i) => ({
     characterId,
     at: [-1.4 + Math.floor(i / 4) * 1.48, 1 + (i % 4) * 1.14],
     heading: -Math.PI / 2,
-    pose: attack && index === 2 && characterId === 'barrigen' ? 'fallen' : 'idle',
+    pose: attacked && characterId === 'barrigen' ? 'fallen' : 'idle',
+    detail: attack && index === 1 && characterId === 'barrigen' ? 'collar' : undefined,
     pointing: attack && index === 0 && characterId === 'loberry',
     raised: !attack && index === 2 && ['furykov', 'belerainte'].includes(characterId),
   }))
   people.push({ characterId: 'kurapika', at: [-3.75, 4.12], heading: 1.75 })
-  if (attack && index === 2) people[3].at = [-1.42, 4.87]
+  if (attack && index >= 2) people[3].at = [-1.42, 4.87]
   if (attack && index === 0)
     people.push({
       characterId: 'silent-majority',
@@ -35,12 +43,14 @@ function classroom(index: number, attack: boolean) {
       heading: 1.1,
       witness: 'loberry',
     })
+  if (attack && index === 4) people.splice(3, 1)
   return { people, line: attack || index > 0 }
 }
 
 // Only distribute people explicitly present together. A scene can follow two
 // simultaneous events (e.g. the twins leave while Melody stays on stage).
 const inFrame: Record<string, number[][]> = {
+  'silent-majority': [[], [], [], [], [], [0, 1], [0, 1, 2], [0, 1, 2, 3, 4]],
   'suite-1014': [[], [1], [0, 1]],
   camilla: [
     [0, 1],
@@ -52,7 +62,7 @@ const inFrame: Record<string, number[][]> = {
     [0, 1, 2, 3],
     [1, 2, 3],
   ],
-  melody: [[0], [0, 1], [0]],
+  melody: [[0], [0, 1], [0], [0]],
   theta: [
     [0, 1],
     [0, 1],
@@ -62,6 +72,7 @@ const inFrame: Record<string, number[][]> = {
   'heil-ly': [
     [0, 1],
     [0, 1, 2, 3],
+    [0, 1],
     [0, 1],
   ],
   longhi: [
@@ -107,6 +118,7 @@ function fit(actors: Actor[], points: Vec2[]) {
 }
 
 function posture(key: string, id: string): Partial<Actor> {
+  if (key === 'silent-majority.7' && id === 'yuri') return { detail: 'sprout', heading: -1.6 }
   if (id === 'woody') return { pose: 'fallen', at: [8.65, 8.48], heading: -0.13 }
   if (key === 'room-3101.1' && id === 'tassi') return { pose: 'fallen' }
   if (key === 'camilla.1') return { pose: id === 'musse' ? 'fallen' : 'kneeling' }
@@ -115,6 +127,7 @@ function posture(key: string, id: string): Partial<Actor> {
 }
 
 function concertPosture(key: string, id: string): Partial<Actor> {
+  if (key === 'melody.3') return { at: [-0.58, -4.2], heading: 0.6 }
   if (key === 'melody.0')
     return {
       at: [concert.performer.at[0], concert.performer.at[1]],
@@ -141,11 +154,14 @@ function panelPosition(scene: SetUp, id: string) {
 }
 
 export function stagingFor(slug: string, index: number, scene: SetUp) {
+  if (scene.masked) return { people: [] as Actor[], line: false }
+  if (slug === 'nen-lessons' || (slug === 'silent-majority' && index <= 4))
+    return classroom(index, slug === 'silent-majority')
+  return castInRoom(slug, index, scene)
+}
+function castInRoom(slug: string, index: number, scene: SetUp) {
   const { lens, ids } = scene
   const people: Actor[] = []
-  if (scene.masked) return { people, line: false }
-  if (slug === 'nen-lessons' || slug === 'silent-majority')
-    return classroom(index, slug === 'silent-majority')
   const candidates = suggestedPositions(lens)
   for (const n of inFrame[slug][index]) {
     const characterId = ids[n]
@@ -154,7 +170,17 @@ export function stagingFor(slug: string, index: number, scene: SetUp) {
     const at = published?.at ?? pose.at ?? fit(people, candidates)
     if (!at) continue
     const heading = orientation(lens, at, ids.length > 1 ? n : -1)
-    people.push({ characterId, at, heading, unmasked: slug === 'theta', ...pose, ...published })
+    people.push({
+      characterId,
+      at,
+      heading,
+      unmasked: slug === 'theta',
+      ...pose,
+      ...published,
+      source: published ? 'panel' : undefined,
+    })
   }
+  if (slug === 'melody' && index === 3)
+    people.push({ characterId: 'without-you', at: [0.64, -3.9], heading: -0.39 })
   return { people, line: false }
 }

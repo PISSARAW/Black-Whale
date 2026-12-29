@@ -49,7 +49,13 @@ export function searchable(item: Journey) {
       item.film,
       item.game,
       item.question,
-      ...item.stages.flatMap((s) => [s.title, s.text, s.place, ...s.people.map((p) => p.name)]),
+      ...item.stages.flatMap((s) => [
+        s.chapter,
+        s.title,
+        s.text,
+        s.place,
+        ...s.people.map((p) => p.name),
+      ]),
     ].join(' '),
   )
 }
@@ -74,7 +80,23 @@ function adaptations(item: Journey, fr: boolean) {
   }
 }
 
-export function resources(item: Journey, fr: boolean) {
+export function resources(item: Journey, fr: boolean, stage?: Stage) {
+  if (stage && stage.chapter !== item.chapter)
+    return [
+      {
+        title: fr ? 'Dans le manga' : 'In the manga',
+        links: [
+          {
+            path: '/chapters/' + stage.chapter,
+            name: (fr ? 'Chapitre ' : 'Chapter ') + stage.chapter,
+          },
+          { path: stage.timeline, name: stage.title },
+        ],
+      },
+    ]
+  return storyResources(item, fr)
+}
+function storyResources(item: Journey, fr: boolean) {
   const { paths } = item
   const groups = [
     {
@@ -103,4 +125,9 @@ export function resources(item: Journey, fr: boolean) {
       links: g.links.flatMap(([path, name]) => (path && name ? [{ path, name }] : [])),
     }))
     .filter((g) => g.links.length)
+}
+
+export function scenePhoto(s: Stage, who?: string) {
+  const hidden = s.cast.people.some((p) => p.witness && who && p.witness !== who)
+  return hidden ? s.photo.replace('.webp', '-class.webp') : s.photo
 }

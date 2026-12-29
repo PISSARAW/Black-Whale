@@ -10,6 +10,8 @@
   import './story.css'
   import './guide.css'
   import './reading.css'
+  import './focus.css'
+  import { bridge } from './transition'
   import VoyagePlayer from '$lib/components/ship/VoyagePlayer.svelte'
   import SheetHandle from '$lib/components/ship/SheetHandle.svelte'
 
@@ -19,14 +21,22 @@
     filters,
     detail,
     journeys,
-  }: { item: Journey; step: number; filters: Filters; detail: boolean; journeys: Journey[] } =
-    $props()
+    playing = $bindable(false),
+  }: {
+    playing?: boolean
+    item: Journey
+    step: number
+    filters: Filters
+    detail: boolean
+    journeys: Journey[]
+  } = $props()
   let fr = $derived($locale === 'fr')
   let stage = $derived(item.stages[step]!)
   let current = $derived({ item, stage, step })
   let track = $derived(tracks(journeys, current, filters.follow))
+  let history = $derived(track.path.slice(0, track.position + 1).map((s) => s.stage))
   let mode = $derived(filters.view ?? 'scene')
-  let groups = $derived(resources(item, fr))
+  let groups = $derived(resources(item, fr, stage))
   let focus = $derived(track.active ?? stage.people[0])
   let note = $derived(track.active ? (stage.note.personal[track.active.id] ?? stage.note.base) : '')
   let portrait = $derived(focus && passengerPhoto(focus.id))
@@ -42,15 +52,29 @@
     track.path.map((s, i) => ({
       id: s.item.slug + '-' + s.step,
       title: s.stage.title,
-      chapter: { number: s.item.chapter },
+      chapter: { number: s.stage.chapter },
       sequence: i + 1,
     })),
   )
   let expanded = $state(false)
-  let playing = $state(false)
+
   let end = $derived(track.position === track.path.length - 1)
+  let previousChapter = $derived(track.path[track.position - 1]?.stage.chapter)
+  let transition = $derived(
+    previousChapter && previousChapter !== stage.chapter
+      ? bridge(previousChapter, stage.chapter, $locale)
+      : undefined,
+  )
+  let heading = $derived(
+    stage.chapter === item.chapter
+      ? item.title
+      : fr
+        ? 'La suite du cours de Nen'
+        : 'The Nen lessons continue',
+  )
   let counter = $derived(track.position + 1 + ' / ' + track.path.length)
   const stopAt = (i: number) => ({ item, stage: item.stages[i]!, step: i })
+  let parallel = $derived(item.slug === 'melody' && step < 2 ? stopAt(1 - step) : undefined)
   const url = (s: Stop) => $link(linkTo(s, filters))
   function pause() {
     playing = false
@@ -111,7 +135,7 @@
     if (!next) return pause()
     const timer = setTimeout(
       () => void navigate(next, filters, true),
-      Math.max(6500, (stage.text.length + note.length) * 63),
+      Math.max(6500, (stage.text.length + note.length + (transition?.length ?? 0)) * 63),
     )
     return () => clearTimeout(timer)
   })
@@ -124,7 +148,7 @@
 />
 
 <article class="story" aria-labelledby="journey-title">
-  <svelte:element this={detail ? 'h1' : 'h2'} id="journey-title">{item.title}</svelte:element>
+  <svelte:element this={detail ? 'h1' : 'h2'} id="journey-title">{heading}</svelte:element>
 
   <div class="sequence">
     <div class="scene-sticky">
@@ -185,6 +209,8 @@
             stages={item.stages}
             {portrait}
             observer={track.active?.id}
+            {follow}
+            {history}
             {mode}
             {switchTo}
             {jump}
@@ -209,10 +235,27 @@
           >
         </figcaption>
       </figure>
+      {#if parallel && mode === 'map'}
+        <a
+          class="parallel"
+          href={url(parallel)}
+          data-sveltekit-noscroll
+          data-sveltekit-replacestate={detail}
+        >
+          <ShipIcon name="route" />{fr ? 'Au même moment' : 'Meanwhile'} · {parallel.stage.place}
+          <ShipIcon name="arrow" />
+        </a>
+      {/if}
     </div>
     <div class="narration" class:raised>
       <SheetHandle bind:raised />
-      <p class="lead">{item.focus}</p>
+      <p class="lead">
+        {stage.chapter !== item.chapter
+          ? fr
+            ? 'Chambre 1014 · Après l’attaque de Silent Majority'
+            : 'Room 1014 · After Silent Majority’s attack'
+          : item.focus}
+      </p>
       <ol class="stages" aria-label={fr ? 'Étapes du parcours' : 'Journey steps'}>
         {#each item.stages as beat, i (beat.title)}
           <li>
@@ -223,8 +266,13 @@
               data-sveltekit-keepfocus
               data-sveltekit-replacestate={detail}
             >
-              <strong>{beat.title}</strong>
-              <span>{beat.text}</span>
+              <strong
+                >{beat.chapter !== item.chapter
+                  ? 'Ch. ' + beat.chapter + ' · '
+                  : ''}{beat.title}</strong
+              >
+              {#if i === step && transition}<span class="bridge">{transition}</span>{/if}
+              {#if i === step || (!playing && item.stages.length <= 4)}<span>{beat.text}</span>{/if}
               {#if i === step && note}
                 <span class="observation"><ShipIcon name="eye" />{note}</span>
               {/if}
@@ -237,12 +285,14 @@
   <div class="locations">
     <a class="on-map" href={$link(stage.map)}>
       <ShipIcon name="place" /><span>{stage.place}</span>
-      <span>{fr ? 'Ouvrir la carte' : 'Open map'} ↗</span>
+      <span>{fr ? 'Explorer dans Ship' : 'Explore in Ship'} ↗</span>
     </a>
-    <a href={$link(stage.walk)}><ShipIcon name="object" />{fr ? 'Visite 3D' : '3D tour'} ↗</a>
+    <a href={$link(stage.walk)}
+      ><ShipIcon name="object" />{fr ? 'Visite libre en 3D' : 'Free 3D tour'} ↗</a
+    >
   </div>
   {#key item.slug}
-    {#if item.question && item.answer}
+    {#if item.question && item.answer && stage.chapter === item.chapter}
       <details class="evidence">
         <summary><ShipIcon name="guide" />{item.question}<ShipIcon name="arrow" /></summary>
         <p>{item.answer}</p>
@@ -281,7 +331,7 @@
       ontoggle={play}
       bind:expanded={showSteps}
       showRange={entries.length > 3}
-      label={(track.active ? track.active.name + ' · ' : '') + 'Ch. ' + item.chapter}
+      label={(track.active ? track.active.name + ' · ' : '') + 'Ch. ' + stage.chapter}
     >
       {#snippet navigation()}{@render controls()}{/snippet}
     </VoyagePlayer>
@@ -371,6 +421,8 @@
       stages={item.stages}
       {portrait}
       observer={track.active?.id}
+      {follow}
+      {history}
       {mode}
       {switchTo}
       {jump}
@@ -380,6 +432,7 @@
     <div class="guide-note">
       <div aria-live="polite">
         <strong>{focus ? focus.name + ' · ' : ''}{stage.title}</strong>
+        {#if transition}<p class="bridge">{transition}</p>{/if}
         <p>{stage.text}</p>
         {#if note}<p class="observation">{note}</p>{/if}
       </div>

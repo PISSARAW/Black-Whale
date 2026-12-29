@@ -4,8 +4,10 @@ import { readDataFile } from '$lib/server/data-files'
 import { arrivalFromMap } from '$lib/tour/mapReturn'
 import { theShip } from '$lib/tour/blueprint'
 import { readingList } from './reader.server'
-import { readFilters } from './journeyReader'
-import { tracks, closest, linkTo } from './track'
+import { readFilters, scenePhoto } from './journeyReader'
+import { restore } from './bookmark'
+import { trail } from './mapPeople'
+import { tracks, closest, linkTo, roster } from './track'
 import { camera, marker } from './chart'
 
 const list = readingList('fr')
@@ -37,7 +39,7 @@ describe('guided journeys', () => {
         for (const person of stage.people) {
           const who = cast.find((c) => c.id === person.id)
           expect(Number(who?.firstAppearanceChapterId.slice(3)), person.id).toBeLessThanOrEqual(
-            journey.chapter,
+            stage.chapter,
           )
         }
       }
@@ -49,8 +51,8 @@ describe('guided journeys', () => {
     expect(entry.step).toBe(1)
     const { path, position } = tracks(list, entry, 'kurapika')
     expect(position).toBe(0)
-    expect(path.map((s) => s.item.chapter)).toEqual([
-      359, 359, 369, 369, 369, 370, 370, 370, 401, 401, 401,
+    expect(path.map((s) => s.stage.chapter)).toEqual([
+      359, 359, 369, 369, 369, 369, 370, 370, 370, 370, 371, 376, 376, 388, 401, 401, 401,
     ])
     const filters = { q: '', format: 'all', follow: 'kurapika', view: '3d' } as const
     const url = new URL(linkTo(path[2]!, filters), 'https://example.org')
@@ -123,5 +125,51 @@ describe('guided scene staging', () => {
           ).toBe(true)
         }
       }
+  })
+})
+
+describe('journey continuity', () => {
+  it('uses the witness-specific still in the scene and resume preview', () => {
+    const first = list.find((item) => item.slug === 'silent-majority')!.stages[0]
+    expect(scenePhoto(first, 'loberry')).toBe(first.photo)
+    expect(scenePhoto(first, 'kurapika')).toBe('/photos/journeys/silent-majority-1-class.webp')
+  })
+  it('only resumes an available step and a present character', () => {
+    const saved = JSON.stringify({
+      slug: 'silent-majority',
+      step: 7,
+      chapter: 388,
+      follow: 'yuri',
+      view: 'map',
+    })
+    expect(restore(list, saved)?.href).toBe('/journeys/silent-majority?step=8&view=map&follow=yuri')
+    expect(restore(readingList('fr', 387), saved)).toBeUndefined()
+    expect(restore(list, saved.replace('yuri', 'barrigen'))?.href).not.toContain('follow')
+    expect(restore(list, saved.replace('388', '390'))).toBeUndefined()
+  })
+  it('never sends later classes in a chapter-limited story', () => {
+    for (const limit of [370, 371, 375, 376, 387, 388]) {
+      const scenes = readingList('fr', limit).find((j) => j.slug === 'silent-majority')!.stages
+      expect(scenes.map((s) => s.chapter)).toEqual(
+        [370, 370, 370, 370, 371, 376, 376, 388].filter((n) => n <= limit),
+      )
+      if (limit < 388) expect(JSON.stringify(scenes)).not.toContain('Erigeron')
+    }
+  })
+  it('gives each character a named perspective in both languages', () => {
+    for (const entries of [list, readingList('en')]) {
+      for (const person of roster(entries))
+        expect(
+          person.stops.some((s) => s.stage.note.personal[person.id]),
+          person.id,
+        ).toBe(true)
+      expect(new Set(entries.map((j) => j.stages.length)).size).toBeGreaterThan(2)
+    }
+  })
+  it('does not draw a route through unrelated rooms, withheld locations or off-stage appearances', () => {
+    const pieces = list.find((j) => j.slug === 'silent-majority')!.stages
+    expect(trail(pieces, 'kurapika', false).length).toBeGreaterThan(1)
+    expect(trail([...pieces, first.stages[1]!], 'kurapika', false)).toHaveLength(0)
+    expect(trail([...pieces, { ...pieces[0]!, masked: true }], 'kurapika', false)).toHaveLength(0)
   })
 })

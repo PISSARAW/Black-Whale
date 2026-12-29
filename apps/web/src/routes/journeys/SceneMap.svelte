@@ -3,6 +3,8 @@
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { move, mix, bearing } from './motion'
   import { camera, marker, pinPositions } from './chart'
+  import MapPeople from './MapPeople.svelte'
+  import { trail } from './mapPeople'
   import type { Stage } from './journeyReader'
 
   let {
@@ -10,6 +12,8 @@
     stages,
     portrait,
     observer,
+    follow,
+    history = [],
     mini = false,
     yaw = 0,
     pause,
@@ -19,6 +23,8 @@
     stages: Stage[]
     portrait?: string
     observer?: string
+    history?: Stage[]
+    follow?: (id: string) => void
     mini?: boolean
     yaw?: number
     pause?: () => void
@@ -62,6 +68,8 @@
             }
     })
   })
+  let selected = $state('')
+  let route = $derived(observer && !mini ? trail(history, observer, deck) : [])
   let zoom = $state(1)
   let width = $state(520),
     height = $state(300)
@@ -83,6 +91,7 @@
   let drawing = $derived(layer.drawing)
   const label = $derived(fr ? 'Plan du lieu' : 'Location map')
   function reset() {
+    selected = ''
     offset = { x: 0, y: 0 }
     zoom = 1
   }
@@ -111,6 +120,7 @@
     onpointerdown={(e) => {
       if (mini) return
       pause?.()
+      selected = ''
       const rect = e.currentTarget.getBoundingClientRect()
       drag = {
         x: e.clientX,
@@ -172,15 +182,17 @@
           stroke-width="1.5"
         />
       {/if}
-      {#each stage.cast.people.filter((p) => !p.witness) as person (person.characterId)}
-        <circle
-          cx={tx + person.at[0] * k}
-          cy={ty + person.at[1] * k}
-          r={Math.min(4.5, k * 0.24)}
-          fill={person.raised ? '#ffcd63' : '#e5e9d8'}
-          stroke="#122d37"
-          stroke-width="1"
-        />
+    {/if}
+    {#if route.length > 1}
+      <polyline
+        points={route.map((p) => tx + p.x * k + ',' + (ty + p.y * k)).join(' ')}
+        stroke="#f4cf77"
+        stroke-dasharray="4 4"
+        stroke-width="1.7"
+        fill="none"
+      />
+      {#each route.slice(0, -1) as spot (spot)}
+        <circle cx={tx + spot.x * k} cy={ty + spot.y * k} r="4" fill="#192d34" stroke="#f4cf77" />
       {/each}
     {/if}
     {#if !deck}
@@ -245,12 +257,25 @@
         >
       {/if}
     {/each}
+    {#if !deck && !stage.masked}
+      <MapPeople
+        {stage}
+        {observer}
+        {pause}
+        {follow}
+        geometry={{ width, height, ratio, k, tx, ty }}
+        bind:active={selected}
+      />
+    {/if}
     <div class="map-label">
       {stage.masked
         ? fr
           ? 'Dernier repère connu · Chambre 3101'
           : 'Last known location · Room 3101'
         : layer.label}
+      {#if route.length > 1}<small
+          >{fr ? ' · Positions successives' : ' · Previous positions'}</small
+        >{/if}
     </div>
     {#if stage.chart.deck || !drawing.id.startsWith('interior-')}
       <button

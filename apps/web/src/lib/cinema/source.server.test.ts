@@ -45,7 +45,7 @@ describe('Cinema Markdown sources', () => {
         pages++
       }
     }
-    expect(pages).toBe(28)
+    expect(pages).toBe(35)
   })
   it('separates the published cut from its trailer', async () => {
     const slug = 'hisoka-vs-chrollo'

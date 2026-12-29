@@ -7,6 +7,13 @@
   export let fr: boolean
 </script>
 
+<a class="solo" href={$link('/cinema?tab=library#catalogue')}>
+  {fr ? 'Ma bibliothèque cinéma' : 'My cinema library'}
+  <Icon name="external" size={16} />
+</a>
+<a class="solo" href={$link('/tour/modes?view=community')}
+  >{fr ? 'Club de jeux' : 'Games Club'} <Icon name="external" size={16} /></a
+>
 {#if !showAcademy && !mastery}
   <a class="solo" href={$link('/clash')}>Black Whale Clash <Icon name="external" size={16} /></a>
 {:else}

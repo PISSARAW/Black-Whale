@@ -35,9 +35,13 @@ describe('Cinema viewing guides', () => {
     for (const { slug } of cinemaGuides) {
       expect(paths).toContain(guidePath(slug))
       const page = await visit(slug, '359')
-      expect(page.videos.map((item) => item.film.slug)).toEqual(['hisoka-vs-chrollo'])
+      const allowed =
+        slug === 'trailers'
+          ? ['hisoka-vs-chrollo', 'lukso', 'lukso-promise']
+          : ['hisoka-vs-chrollo']
+      expect(page.videos.map((item) => item.film.slug)).toEqual(allowed)
       expect(JSON.stringify(page)).not.toContain('morenas-game')
-      expect((await visit(slug, '350')).videos).toHaveLength(0)
+      expect((await visit(slug, '350')).videos).toHaveLength(slug === 'trailers' ? 2 : 0)
     }
     await expect(visit('unknown')).rejects.toMatchObject({ status: 404 })
   })

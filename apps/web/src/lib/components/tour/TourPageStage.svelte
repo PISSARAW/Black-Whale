@@ -18,6 +18,12 @@
   let closedVents = $state<string[]>([])
   let inspectLight = $state(false)
   let studio = $state.raw<PhotoStudio | null>(null)
+  import TourWayfinding from './TourWayfinding.svelte'
+  import TourSoundControls from './TourSoundControls.svelte'
+  import { visitWalk } from '$lib/tour/visitWalk.svelte'
+  import { comfort } from '$lib/tour/comfort'
+  import { walkWords } from '$lib/tour/walkWords'
+  const walk = visitWalk()
   import TourScene from './TourScene.svelte'
   import TourSceneOverlay from './TourSceneOverlay.svelte'
   import TourExamineCard from './TourExamineCard.svelte'
@@ -178,7 +184,17 @@
         radius={scene.nen?.en?.radius ?? 0}
         gyo={gyoMode}
       />{/if}
+    {#if walk && navigation.currentSpace && !evidence && !examine.open && !address.talk && !dialogue.conversation}
+      <TourWayfinding
+        {walk}
+        {navigation}
+        ship={scene.ship}
+        {route}
+        quiet={Boolean(scene.aiming || overlay.autopilot || scene.reveal || $comfort.jumpOnly)}
+      />
+    {/if}
     {#snippet stageTools()}
+      <TourSoundControls labels={scene.soundLabels} />
       {#if studio && overlay.tourist?.available && !route}
         {#if !scene.reveal}
           {#if navigation.currentSpace}
@@ -236,7 +252,15 @@
         {/key}
       {/if}
     {/if}
-    <TourSceneOverlay {...overlay} tools={stageTools} />
+    <TourSceneOverlay
+      {...overlay}
+      tools={stageTools}
+      statusHint={navigation.engaged || scene.aiming || $comfort.jumpOnly
+        ? overlay.statusHint
+        : navigation.touch
+          ? $walkWords.touch
+          : $walkWords.hint}
+    />
     <TourExamineCard {...examine} />
     <TourDialogueCard {...dialogue} />
     <TourAddressCard {...address} />
@@ -305,10 +329,43 @@
     border-radius: 3px;
   }
   .tour-stage.immersive {
+    --tool-top: calc(74px + env(safe-area-inset-top));
     height: 100%;
     min-height: 0;
     border: 0;
     border-radius: 0;
+  }
+  .tour-stage :global(.scene-tools .sound-controls) {
+    position: static;
+    flex-wrap: wrap;
+  }
+  .tour-stage :global(.scene-tools .sound-controls > div) {
+    width: 100%;
+  }
+  .tour-stage :global(.scene-tools .sound-controls button) {
+    width: 44px;
+  }
+  .tour-stage.immersive :global(.guide) {
+    top: var(--tool-top);
+    right: 172px;
+    max-height: calc(100% - var(--tool-top) - 16px);
+    overflow: auto;
+  }
+  @media (max-width: 760px) {
+    .tour-stage.immersive :global(.guide) {
+      top: calc(var(--tool-top) + 96px);
+      right: 144px;
+      width: calc(100% - 154px);
+      max-height: calc(100% - var(--tool-top) - 250px);
+    }
+  }
+  @media (max-height: 520px) {
+    .tour-stage.immersive :global(.guide) {
+      top: var(--tool-top);
+      right: 295px;
+      width: min(320px, calc(100% - 490px));
+      max-height: calc(100% - var(--tool-top) - 12px);
+    }
   }
   .lockdown-status {
     position: absolute;

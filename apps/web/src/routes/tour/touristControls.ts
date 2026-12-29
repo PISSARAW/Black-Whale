@@ -25,7 +25,7 @@ function mangaAngleLabel(view: MangaView, french: boolean): string {
 function openAngle(view: MangaView, options: TouristControlsOptions): void {
   const url = new URL(options.url())
   if (url.searchParams.get('mangaView') === view.id) return options.apply(view)
-  url.searchParams.delete('deck')
+  for (const key of ['at', 'heading', 'pitch', 'deck']) url.searchParams.delete(key)
   url.searchParams.delete('eventId')
   url.searchParams.set('space', view.spaceId)
   url.searchParams.set('mangaView', view.id)

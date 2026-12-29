@@ -3,7 +3,8 @@
   import { link, locale } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
   import { cinemaCopy, chaptersLabel } from '$lib/cinema/copy'
-  import { filmPoster } from '$lib/cinema/catalog'
+  import { entryFor, poster } from '$lib/cinema/browse'
+  import { chapterTime, durationSeconds } from '$lib/cinema/youtube'
   import { cinemaGuides, guidePath } from '$lib/cinema/guides'
   import { videoMetadata } from '$lib/cinema/watch'
   import '$lib/cinema/cinema.css'
@@ -60,7 +61,16 @@
   {#each entries as entry (entry.path)}
     {@const film = entry.film}
     <article>
-      <img src={filmPoster(film)} alt="" loading="lazy" width="480" height="270" />
+      <a class="still" href={$link(entry.path)} aria-label={entry.meta.name}>
+        <img
+          src={poster(entryFor(film, entry.video, entry.path.endsWith('/trailer')))}
+          alt=""
+          loading="lazy"
+          width="480"
+          height="270"
+        />
+        <span>{chapterTime(durationSeconds(entry.meta.duration))}</span>
+      </a>
       <div>
         {#if film.chapters}<a class="cinema-text-link" href={$link('/chapters/' + film.chapters[0])}
             >{chaptersLabel(film, $locale)}</a
@@ -90,6 +100,21 @@
     gap: clamp(1rem, 3vw, 2rem);
     padding: 2rem 0;
     border-top: 1px solid var(--line-subtle);
+  }
+  .still {
+    position: relative;
+    align-self: start;
+  }
+  .still span {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    background: #090807e8;
+    color: white;
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.4rem;
   }
   img {
     width: 100%;

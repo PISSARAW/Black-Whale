@@ -19,7 +19,8 @@
   import PageInterlude from '$lib/components/PageInterlude.svelte'
   import AppFooter from '$lib/components/AppFooter.svelte'
   import { routeTransitionKey } from '$lib/fighting/fightNavigation'
-  import { beforeNavigate } from '$app/navigation'
+  import { afterNavigate, beforeNavigate } from '$app/navigation'
+  import { gameAt, rememberGame } from '$lib/games/library'
   import { navigating, page } from '$app/stores'
   import NenButton from '$lib/nen/NenButton.svelte'
   import GlobalHatsuController from '$lib/nen/GlobalHatsuController.svelte'
@@ -49,6 +50,19 @@
 
   export let data: LayoutData
   trackNavigation()
+  let stopTracking: (() => void) | undefined
+  let visit = 0
+  afterNavigate(({ to }) => {
+    stopTracking?.()
+    const current = ++visit
+    if (!to || $page.status !== 200) return
+    rememberGame(to.url)
+    const game = gameAt(to.url)
+    if (game)
+      void import('$lib/games/tracking').then(({ track }) => {
+        if (current === visit) stopTracking = track(game)
+      })
+  })
 
   onMount(restorePreferences)
 

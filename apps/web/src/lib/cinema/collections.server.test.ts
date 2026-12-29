@@ -75,7 +75,14 @@ describe('Cinema collections', () => {
         expect(html.head).toContain(url.origin + url.pathname + '#qa-watch')
         expect(html.body).toContain('id="qa-watch"')
         expect(html.body).toContain(url.origin + url.pathname + '/source.md')
-        expect(html.body.match(/<iframe/g)).toHaveLength(1)
+        expect(html.body).not.toContain('<iframe')
+        expect(
+          html.body.match(/<a [^>]*href="https:\/\/www\.youtube-nocookie\.com\/embed\//g),
+        ).toHaveLength(1)
+        expect(html.body).toContain(
+          locale === 'fr' ? 'aria-label="Lancer la lecture · ' : 'aria-label="Play · ',
+        )
+        expect(html.body).toContain('src="' + filmPoster(film) + '"')
         if (film.slug === 'morenas-game') {
           expect(html.body).toContain('/cinema/subtitles/niveau-zero.fr.vtt')
           expect(html.body).toContain('/cinema/subtitles/niveau-zero.en.vtt')
@@ -83,6 +90,11 @@ describe('Cinema collections', () => {
           expect(html.body).toContain('?t=5#watch')
           expect(html.head).toContain('"transcript":')
         } else expect(html.body).not.toContain('id="transcript"')
+        if (!release.film && release.trailer) {
+          expect(html.body).toContain('/embed/' + release.trailer.id)
+          ids.add(release.trailer.id)
+          continue
+        }
         if (!release.film) throw new Error('Missing primary video')
         expect(html.body).toContain('/embed/' + release.film.id)
         ids.add(release.film.id)
@@ -117,7 +129,7 @@ describe('Cinema collections', () => {
           }
         }
       }
-      expect(ids.size).toBe(25)
+      expect(ids.size).toBe(32)
     },
   )
   it('omits empty collections and restricted trailers at chapter 396', async () => {

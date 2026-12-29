@@ -14,6 +14,11 @@ export class TourChromeState {
   private copyTimer: ReturnType<typeof setTimeout> | null = null
   immersive = $derived(this.screen.immersive)
 
+  constructor() {
+    // Start edge to edge without invoking a browser API that requires a gesture.
+    this.screen.immersive = true
+  }
+
   get nativeFullscreen(): boolean {
     return this.screen.native
   }
@@ -33,11 +38,7 @@ export class TourChromeState {
     void this.screen.toggle()
   }
 
-  async copyViewpoint(options: {
-    current: URL
-    spaceId: string | null
-    tierId: string
-  }): Promise<void> {
+  async copyViewpoint(options: Parameters<typeof viewpointUrl>[0]): Promise<void> {
     const url = viewpointUrl(options)
     try {
       await navigator.clipboard.writeText(url.toString())

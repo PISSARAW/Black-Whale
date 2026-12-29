@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { visitWalk } from '$lib/tour/visitWalk.svelte'
+  import { viewpointUrl } from '$lib/tour/pageNavigation'
+  import { walkWords } from '$lib/tour/walkWords'
+  import WalkIcon from './WalkIcon.svelte'
   import { page } from '$app/stores'
   import { goto } from '$app/navigation'
   import { arabicWalk, portugueseWalk, spanishWalk, locale } from '$lib/i18n'
@@ -10,6 +14,20 @@
     logWords[$arabicWalk ? 'ar' : $portugueseWalk ? 'pt' : $spanishWalk ? 'es' : $locale],
   )
   const current = $derived(log.stops[log.index])
+  const walk = visitWalk()
+  let drawer = $state<HTMLDetailsElement>()
+  const chapters = $derived([...new Set(log.stops.map((stop) => stop.chapter))])
+  function outside(event: PointerEvent) {
+    if (expanded && event.target instanceof Node && !drawer?.contains(event.target))
+      expanded = false
+  }
+  function escape(event: KeyboardEvent) {
+    if (!expanded || event.key !== 'Escape') return
+    event.preventDefault()
+    event.stopPropagation()
+    expanded = false
+    drawer?.querySelector('summary')?.focus()
+  }
   const last = $derived(log.index === log.stops.length - 1)
   let expanded = $state(false)
   let playing = $state(false)
@@ -21,7 +39,12 @@
     if (!auto) playing = false
     busy = true
     try {
-      await goto(voyageHref($page.url, stop.id), {
+      walk?.cancel()
+      const pose = walk?.pose()
+      const url = pose
+        ? viewpointUrl({ current: $page.url, spaceId: pose.space, tierId: '', pose })
+        : $page.url
+      await goto(voyageHref(url, stop.id), {
         keepFocus: true,
         noScroll: true,
         replaceState: auto,
@@ -45,153 +68,175 @@
   })
 </script>
 
-<svelte:document onvisibilitychange={() => (hidden = document.hidden)} />
-<details bind:open={expanded}>
-  <summary>
-    <strong>{text[0]}</strong>
-    <span class="title">{current.chapter} · {current.title}</span>
-    <span class="index">{log.index + 1} / {log.stops.length}</span>
+<svelte:document
+  onvisibilitychange={() => (hidden = document.hidden)}
+  onpointerdown={outside}
+  onkeydown={escape}
+/>
+<details bind:this={drawer} bind:open={expanded}>
+  <summary
+    aria-label={text[0] + ' · ' + $walkWords.chapter + ' ' + current.chapter}
+    title={text[0]}
+  >
+    <WalkIcon name="clock" /><strong>{$walkWords.short} {current.chapter}</strong>
   </summary>
   {#if expanded}
-    <div class="strip" aria-busy={busy}>
-      <select
-        aria-label={text[1]}
-        value={log.index}
-        disabled={busy}
-        onchange={(event) => void jump(Number(event.currentTarget.value))}
-      >
-        {#each log.stops as stop, i (stop.id)}
-          <option value={i}>{stop.chapter} · {stop.title}</option>
-        {/each}
-      </select>
-      <nav aria-label={text[0]}>
-        <button disabled={busy || log.index === 0} onclick={() => void jump(log.index - 1)}
-          >{text[2]}</button
-        >
-        <button
-          class="play"
+    <section>
+      <header>
+        <strong>{text[0]}</strong><span class="index">{log.index + 1} / {log.stops.length}</span>
+      </header>
+      <div class="strip" aria-busy={busy}>
+        <select
+          aria-label={$walkWords.chapter}
+          value={current.chapter}
           disabled={busy}
-          onclick={() => (last ? void jump(0) : (playing = !playing))}
-          >{last ? text[10] : playing ? text[5] : text[4]}</button
+          onchange={(e) =>
+            void jump(log.stops.findIndex((s) => s.chapter === Number(e.currentTarget.value)))}
         >
-        <button disabled={busy || last} onclick={() => void jump(log.index + 1)}>{text[3]}</button>
-      </nav>
-    </div>
-    <div class="facts" aria-live="polite">
-      {#if log.time}<strong>{log.time}</strong>{/if}
-      {#if log.catalogueOnly}<span>{text[9]}</span>{:else}
-        <span>{text[6]} · {cast.members.length}</span><span
-          >{text[7]} · {cast.auraTraces.length}</span
+          {#each chapters as chapter (chapter)}<option value={chapter}
+              >{$walkWords.chapter} {chapter}</option
+            >{/each}
+        </select>
+        <select
+          aria-label={text[1]}
+          value={log.index}
+          disabled={busy}
+          onchange={(event) => void jump(Number(event.currentTarget.value))}
         >
-      {/if}
-      <span>{text[8]} · {Object.keys(cast.vestiges).length}</span>
-    </div>
+          {#each log.stops as stop, i (stop.id)}
+            <option value={i}>{stop.chapter} · {stop.title}</option>
+          {/each}
+        </select>
+        <nav aria-label={text[0]}>
+          <button disabled={busy || log.index === 0} onclick={() => void jump(log.index - 1)}
+            >{text[2]}</button
+          >
+          <button
+            class="play"
+            disabled={busy}
+            onclick={() => (last ? void jump(0) : (playing = !playing))}
+            >{last ? text[10] : playing ? text[5] : text[4]}</button
+          >
+          <button disabled={busy || last} onclick={() => void jump(log.index + 1)}>{text[3]}</button
+          >
+        </nav>
+      </div>
+      <div class="facts" aria-live="polite">
+        {#if log.time}<strong>{log.time}</strong>{/if}
+        {#if log.catalogueOnly}<span>{text[9]}</span>{:else}
+          <span>{text[6]} · {cast.members.length}</span><span
+            >{text[7]} · {cast.auraTraces.length}</span
+          >
+        {/if}
+        <span>{text[8]} · {Object.keys(cast.vestiges).length}</span>
+      </div>
+    </section>
   {/if}
 </details>
 
 <style>
-  details {
-    background: #101419;
-    border: 1px solid var(--line-default);
-    border-radius: 6px;
-    margin-block: 0 0.55rem;
-    font-size: 0.81rem;
-    min-width: 0;
-  }
   summary,
-  .strip,
-  .facts,
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-  summary {
+  button,
+  select {
     cursor: pointer;
     min-height: 44px;
-    padding: 0.5rem 0.85rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    padding-inline: 12px;
+    white-space: nowrap;
+    border-radius: 11px;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  strong,
-  .index {
-    color: var(--accent-gold-bright);
-    flex: none;
+  summary:hover,
+  details[open] summary {
+    background: #ffffff18;
   }
-  summary::before {
-    content: '▸';
-    color: var(--accent-gold-bright);
+  section {
+    position: absolute;
+    inset: auto 0 auto auto;
+    top: calc(100% + 6px);
+    padding: 16px;
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 90px);
+    overflow: auto;
+    background: #101518fa;
+    box-shadow: 0 12px 30px #0006;
+    color: #fffcf3;
+    border: 1px solid #ffffff24;
+    border-radius: 15px;
   }
-  details[open] summary::before {
-    transform: rotate(90deg);
-  }
-  details[open] .title {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .title {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-  }
-  .index {
-    font-variant-numeric: tabular-nums;
-  }
+  header,
   .strip,
+  nav,
   .facts {
-    padding: 0 0.75rem 0.65rem;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  header {
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .index,
+  .facts {
+    color: #c6c6c0;
+    font-size: 12px;
+  }
+  .strip {
+    flex-direction: column;
+    align-items: stretch;
   }
   .facts {
     flex-wrap: wrap;
-    gap: 0.3rem 1rem;
-    color: var(--text-secondary);
+    gap: 4px 14px;
+    margin-top: 12px;
   }
   select,
   button {
     background: #080b0f;
-    border: 1px solid var(--line-default);
-    color: var(--text-primary);
-    border-radius: 4px;
-    padding: 0.45rem 0.7rem;
-    min-height: 44px;
-    cursor: pointer;
+    border: 1px solid #ffffff29;
+    color: inherit;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
   }
   select {
     min-width: 0;
-    flex: 1;
     width: 100%;
     text-overflow: ellipsis;
   }
+  button {
+    flex: 1;
+  }
   button:disabled {
     opacity: 0.45;
-    cursor: default;
   }
   .play {
-    color: #171410;
-    background: #e6c989;
+    background: #efd082;
+    color: #16130c;
     font-weight: 600;
   }
-  @media (max-width: 780px) {
-    .strip {
-      align-items: stretch;
-      flex-direction: column;
-    }
-    nav {
-      gap: 0.35rem;
-    }
-    button {
-      flex: auto;
-      padding-inline: 0.35rem;
+  @media (max-width: 980px) {
+    summary strong {
+      display: none;
     }
     summary {
-      gap: 0.35rem;
-      padding-inline: 0.5rem;
+      padding: 0;
     }
-    .facts {
-      font-size: 0.73rem;
+  }
+  @media (max-width: 600px) {
+    section {
+      position: fixed;
+      inset: calc(62px + env(safe-area-inset-top)) 10px auto auto;
+      width: calc(100vw - 20px);
     }
   }
 </style>

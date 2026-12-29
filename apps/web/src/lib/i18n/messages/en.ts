@@ -72,7 +72,7 @@ export const en = {
     factionNetwork: 'Faction Network',
     simulations: 'Simulations',
     virtualTour: 'Virtual Tour',
-    tourModes: 'Tour Modes',
+    tourModes: 'Black Whale Games',
     backToTour: 'Back to the Tour',
     shipSources: 'Ship Sources',
     arena: 'Black Whale Arena',
@@ -301,9 +301,9 @@ export const en = {
       'A first-person walk through the reconstructed Black Whale: five tiers, every room the deck plans and the manga account for, and every corridor the reconstruction had to invent, marked as such.',
     title: 'Walk the Black Whale',
     modes: {
-      seoTitle: 'Tour Modes — Choose your Black Whale experience',
+      seoTitle: 'Black Whale Games — Single-player and multiplayer games',
       seoDescription:
-        'Choose between the free tour, Morena’s table, living reconstruction, infiltration, hunt, arena, Clash, investigation and strategy modes aboard the Black Whale.',
+        'Explore Black Whale games, revisit favorites, track achievements and challenge a friend online in Clash and Arena.',
       eyebrow: 'Black Whale experiences',
       title: 'Choose your mode',
       intro:
@@ -312,8 +312,7 @@ export const en = {
       free: {
         title: 'Free Tour',
         tag: 'Explore',
-        description:
-          'Walk the reconstructed ship at your own pace, from room to room and deck to deck.',
+        description: 'Explore all five decks of the Black Whale in first person.',
       },
       meteor: {
         title: 'Meteor City',
@@ -338,7 +337,7 @@ export const en = {
         title: 'Living Reconstruction',
         tag: 'Canon',
         description:
-          'Choose a moment in the voyage and see known presences move through the reconstructed ship.',
+          'Pick a moment in the voyage to see where characters were last seen aboard the ship.',
       },
       infiltration: {
         title: 'Infiltration',
@@ -355,7 +354,7 @@ export const en = {
       arena: {
         title: 'Arena',
         tag: 'Combat',
-        description: 'Fight a deterministic Nen duel inside an attested room of the Black Whale.',
+        description: 'Pick your opponent and a room aboard the Black Whale for a Nen duel.',
       },
       investigation: {
         title: 'Investigation',

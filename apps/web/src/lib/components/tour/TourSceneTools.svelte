@@ -2,6 +2,22 @@
   import { t } from '$lib/i18n'
   import { tourWords } from '$lib/tour/workspaceWords'
   import type { Snippet } from 'svelte'
+  import WalkIcon from './WalkIcon.svelte'
+  import { walkWords } from '$lib/tour/walkWords'
+  import { visitWalk } from '$lib/tour/visitWalk.svelte'
+  const walk = visitWalk()
+  let panel = $state<HTMLDetailsElement>()
+  function outside(event: PointerEvent) {
+    if (panel?.open && event.target instanceof Node && !panel.contains(event.target))
+      panel.open = false
+  }
+  function escape(event: KeyboardEvent) {
+    if (panel?.open && event.key === 'Escape') {
+      event.preventDefault()
+      panel.open = false
+      panel.querySelector('summary')?.focus()
+    }
+  }
   interface Props {
     extra?: Snippet
     tourist?: {
@@ -20,12 +36,20 @@
   let { tourist = null, gyo = null, extra }: Props = $props()
 </script>
 
-<details class="scene-tools">
-  <summary
-    >{$tourWords.tools}{#if gyo?.active}
-      · Gyo{/if}</summary
-  >
+<svelte:document onpointerdown={outside} onkeydown={escape} />
+<details class="scene-tools" bind:this={panel}>
+  <summary aria-label={$tourWords.tools} title={$tourWords.tools}>
+    <WalkIcon name="tools" /><span
+      >{$tourWords.tools}{#if gyo?.active}
+        · Gyo{/if}</span
+    >
+  </summary>
   <div class="tool-actions">
+    {#if walk}
+      <label class="arrow-setting"
+        ><input type="checkbox" bind:checked={walk.showArrows} />{$walkWords.exits}</label
+      >
+    {/if}
     {@render extra?.()}
     {#if tourist?.available}
       {#if tourist.onJumpToAngle}
@@ -81,7 +105,7 @@
   .scene-tools {
     position: absolute;
     right: 0.75rem;
-    top: 0.75rem;
+    top: var(--tool-top, 0.75rem);
     z-index: 40;
     max-width: min(300px, calc(100% - 1.5rem));
     max-height: calc(100% - 1.5rem);
@@ -89,13 +113,47 @@
     color: var(--text-secondary);
     font-size: 0.75rem;
   }
-  summary {
+  .arrow-setting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     min-height: 44px;
-    padding: 0.75rem;
-    border: 1px solid #494337;
-    border-radius: 4px;
-    background: #111216;
     cursor: pointer;
+  }
+  .arrow-setting input {
+    accent-color: #e8c674;
+    width: 18px;
+    height: 18px;
+  }
+  .scene-tools[open] {
+    width: min(300px, calc(100% - 1.5rem));
+    max-height: calc(100% - var(--tool-top, 0.75rem) - 74px);
+    overscroll-behavior: contain;
+    padding-bottom: 4px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin-left: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #494337;
+    border-radius: 14px;
+    background: #101518ee;
+    color: #fff9ed;
+    cursor: pointer;
+  }
+  @media (max-width: 760px), (max-height: 520px) {
+    summary span {
+      display: none;
+    }
   }
   .tool-actions {
     display: flex;

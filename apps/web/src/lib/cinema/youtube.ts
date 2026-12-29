@@ -7,6 +7,7 @@ export type YouTubeVideo = {
   publishedAt: string
   thumbnail: string
   duration: string
+  views?: number
   language?: string
   chapters: Record<Locale, Chapter[]>
 }

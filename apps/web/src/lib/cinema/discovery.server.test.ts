@@ -33,7 +33,7 @@ describe('Cinema discovery', () => {
       const xml = await (await sitemap({} as never)).text()
       const language = locale === 'fr' ? '/fr' : ''
       const channel = await rss(new URL('https://exploreblackwhale.com' + language + '/cinema.rss'))
-      expect(videos).toHaveLength(27)
+      expect(videos).toHaveLength(34)
       expect(channel.match(/<item>/g)).toHaveLength(videos.length)
       expect(xml.match(/<video:video>/g)).toHaveLength(
         2 * videos.length + arabicVideos.length + esVideos.length + ptVideos.length,

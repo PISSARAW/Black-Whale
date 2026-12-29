@@ -2,6 +2,7 @@
   import Seo from '$lib/components/Seo.svelte'
   import { locale, link } from '$lib/i18n'
   import { youtube } from '$lib/seo/social'
+  import { chapterTime } from '$lib/cinema/youtube'
   import { visibleShorts } from '$lib/cinema/shorts'
   import type { PageData } from './$types'
 
@@ -53,6 +54,7 @@
           >
             <img src={short.poster} alt="" loading="lazy" />
             <span aria-hidden="true">▶</span>
+            <small>{chapterTime(short.seconds)}</small>
           </button>
         {/if}
         <h2>{short[$locale]}</h2>
@@ -124,6 +126,16 @@
     height: 3rem;
     border-radius: 50%;
     background: #000b;
+    color: white;
+  }
+  small {
+    position: absolute;
+    bottom: 0.7rem;
+    right: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    background: #080706ed;
+    border-radius: 0.25rem;
+    font-variant-numeric: tabular-nums;
     color: white;
   }
   .close {

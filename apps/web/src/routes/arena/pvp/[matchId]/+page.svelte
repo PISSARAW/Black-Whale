@@ -21,6 +21,7 @@
   let { data }: { data: PageData } = $props()
   let token = $state('')
   let view = $state<ArenaPvpView | null>(null)
+  let mounted = $state(false)
   let joining = $state(false)
   let error = $state('')
   let copied = $state(false)
@@ -58,6 +59,7 @@
 
   onMount(() => {
     token = sessionStorage.getItem(pvpSessionKey(data.matchId)) ?? ''
+    mounted = true
     if (token) void refresh()
     pollTimer = setInterval(() => token && void refresh(), 150)
   })
@@ -216,7 +218,7 @@
       <button
         class="mt-6 border border-amber-300 px-7 py-3 uppercase text-amber-100 disabled:opacity-40"
         onclick={join}
-        disabled={joining}
+        disabled={!mounted || joining}
       >
         {joining ? '…' : $locale === 'fr' ? 'Rejoindre le duel' : 'Join duel'}
       </button>

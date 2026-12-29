@@ -51,6 +51,13 @@ export class TourKeyboardController {
   constructor(private readonly actions: ShortcutActions) {}
 
   onKeydown = (event: KeyboardEvent) => {
+    if (
+      event.defaultPrevented ||
+      (typeof HTMLElement !== 'undefined' &&
+        event.target instanceof HTMLElement &&
+        event.target.closest('dialog[open]'))
+    )
+      return
     const action = tourShortcut(event, this.actions.read())
     if (!action) return
     event.preventDefault()

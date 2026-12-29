@@ -80,7 +80,7 @@ The [cinema catalogue](https://exploreblackwhale.com/cinema) brings together uno
 
 Watch _The Crossing_ (_La Traversée_), a 2 min 28 sec film on the [homepage](https://exploreblackwhale.com), with English and French captions. **Use a Hatsu** opens an interactive scene where you can aim a technique at targets and see how they react.
 
-[Tour Modes](https://exploreblackwhale.com/tour/modes) also brings together free exploration, the living reconstruction, Morena’s card game, Infiltration, Hunt, Investigation and Strategy. The [site guide](https://exploreblackwhale.com/guide) covers controls, Hatsu and the available modes.
+[Black Whale Games](https://exploreblackwhale.com/tour/modes) brings the playable modes and the French Greed Island demo together. The library keeps favorites, recently opened games and supported saves in this browser. Achievements reflect local game progress. The online section connects players to Clash matchmaking, seasonal standings and private duels in Clash and Arena. The [site guide](https://exploreblackwhale.com/guide) covers controls, Hatsu and the available modes.
 
 ## Explore the archive
 

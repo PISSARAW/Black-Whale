@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { ComponentProps, Snippet } from 'svelte'
+  import { link, t } from '$lib/i18n'
   import { tourWords } from '$lib/tour/workspaceWords'
   import TourPageSidebar from './TourPageSidebar.svelte'
   import TourVoyageLog from './TourVoyageLog.svelte'
@@ -45,8 +46,9 @@
 </script>
 
 <div class="tour-workspace" class:immersive data-hatsu-pass>
-  <TourSidebarNavigation {...navigation} onOptions={openOptions} hasTechnique={Boolean(hatsu)} />
-  {#if cast?.voyage}<TourVoyageLog {cast} log={cast.voyage} blocked={panelOpen} />{/if}
+  <TourSidebarNavigation {...navigation} onOptions={openOptions} hasTechnique={Boolean(hatsu)}>
+    {#if cast?.voyage}<TourVoyageLog {cast} log={cast.voyage} blocked={panelOpen} />{/if}
+  </TourSidebarNavigation>
   <div class="scene-frame">{@render children()}</div>
 </div>
 
@@ -70,6 +72,12 @@
       >
     </header>
     <TourPageSidebar {cast} {navigation} {hatsu} {targets} {controls} {calm} {provenance} />
+    {#if immersive}
+      <div class="more-tours">
+        <a href={$link('/tour/modes')}>{$t.nav.tourModes}</a>
+        <a href={$link('/fighting')}>{$t.tour.modes.clash.play}</a>
+      </div>
+    {/if}
   </div>
 </dialog>
 
@@ -89,8 +97,7 @@
     position: fixed;
     inset: 0;
     z-index: 90;
-    display: flex;
-    flex-direction: column;
+    display: block;
     height: 100dvh;
     max-width: none;
     padding: 0;
@@ -98,9 +105,19 @@
   }
   .immersive .scene-frame {
     display: block;
-    flex: 1;
     min-height: 0;
-    height: auto;
+    height: 100%;
+  }
+  .more-tours {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 8px 16px 16px;
+    color: var(--accent-gold-bright);
+    font-size: 13px;
+  }
+  .more-tours a {
+    padding-block: 14px;
   }
   .tour-options {
     position: fixed;

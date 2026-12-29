@@ -54,13 +54,27 @@ export const selection = [
   ],
 ] as const
 
+const seconds: Record<string, number> = {
+  khOpK6429B0: 59,
+  DZXB2rSB4_Y: 61,
+  FKVhHJUAe54: 66,
+  x__jjaJnpuI: 100,
+  'alw6-R3T9eI': 90,
+  'P_GSI-AO1vk': 41,
+  SPaczyNDEqs: 25,
+  D9cLIIqv_vU: 25,
+  v1gVAQ6W2Po: 120,
+  HxmMse1BroE: 173,
+}
+
 export function visibleShorts(limit: number | null) {
   return selection
     .filter(([, , chapter]) => limit === null || chapter <= limit)
     .map(([id, slug, , en, fr]) => ({
       id,
       slug,
-      poster: '/cinema-media/' + slug + '.jpg',
+      seconds: seconds[id],
+      poster: '/cinema-media/shorts/' + id + '.jpg',
       en,
       fr,
       url: 'https://www.youtube.com/shorts/' + id,

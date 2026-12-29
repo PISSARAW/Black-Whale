@@ -50,6 +50,23 @@ const strategy = destination(
 )
 
 const related: Record<string, ReturnType<typeof destination>[]> = {
+  lukso: [destination('/cinema/lukso-promise', 0, ['The Promise', 'La promesse']), nen],
+  'lukso-promise': [destination('/cinema/lukso', 0, ['Watch LUKSO', 'Voir LUKSO'])],
+  'day-one': [departure, banquet, tour],
+  'day-one-kurapika': [departure, tour],
+  'silent-majority-theories': [
+    destination('/theories/arena', 420, ['Theory Arena', 'Arène des théories']),
+    destination('/abilities/silent-majority', 386, [
+      'Silent Majority · Nen',
+      'Silent Majority · Nen',
+    ]),
+  ],
+  'kaiser-melody': [
+    destination('/abilities/melody-enchanting-music', 77, [
+      'Melody’s music',
+      'La musique de Senritsu',
+    ]),
+  ],
   'hisoka-vs-chrollo': [
     duel,
     gum,

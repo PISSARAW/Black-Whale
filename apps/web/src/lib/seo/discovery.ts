@@ -58,8 +58,8 @@ export const DISCOVERY_ROUTES = {
     { path: '/tour', en: '3D tour of the Black Whale', fr: 'Visite 3D du Black Whale' },
     {
       path: '/tour/modes',
-      en: 'Playable modes and simulations',
-      fr: 'Modes jouables et simulations',
+      en: 'Black Whale Games, solo and multiplayer',
+      fr: 'Jeux Black Whale, solo et multijoueur',
     },
     {
       path: '/cinema',

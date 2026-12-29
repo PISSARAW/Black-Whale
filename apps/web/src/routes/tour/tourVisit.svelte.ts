@@ -1,3 +1,4 @@
+import { provideVisitWalk } from '$lib/tour/visitWalk.svelte'
 import { arrivalFromMap, provideMapReturn } from '$lib/tour/mapReturn'
 import { portugueseName } from '$lib/i18n/tour/portugueseNames'
 import { spanishName } from '$lib/i18n/tour/spanishNames'
@@ -76,6 +77,11 @@ export function createTourVisit(input: VisitInput) {
   const initialTierId = untrack(() => initialTierForRequest(ship, input.url))
   const navigation = new TourNavigationState(ship, initialTierId)
   provideMapReturn(ship, navigation)
+  const walk = provideVisitWalk(() => (chrome.planOpen = true))
+  onDestroy(() => walk.release())
+  $effect(() => {
+    if (chrome.planOpen || chrome.findOpen || chrome.panelOpen || chrome.reveal) walk.cancel()
+  })
   const tourMode = $derived(tourWorldMode(input.url.searchParams.get('world')))
   const routeActive = $derived(
     (input.cast.spoilerLimit ?? Infinity) >= 420 &&
@@ -161,7 +167,22 @@ export function createTourVisit(input: VisitInput) {
   })
 
   async function copyViewpoint() {
-    await chrome.copyViewpoint({ current: input.url, spaceId: currentSpace?.id ?? null, tierId })
+    const pose = walk.pose()
+    const voyage = input.cast.voyage
+    const view = requestedMangaView
+    const authored =
+      !!view &&
+      view.spaceId === pose?.space &&
+      view.at[0] === pose.at[0] &&
+      view.at[1] === pose.at[1]
+    await chrome.copyViewpoint({
+      current: input.url,
+      spaceId: currentSpace?.id ?? null,
+      tierId,
+      pose,
+      authored,
+      eventId: voyage?.stops[voyage.index]?.id ?? input.cast.eventId,
+    })
   }
 
   const crossings = $derived(crossingsOn(ship, tierId))

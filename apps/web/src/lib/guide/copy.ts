@@ -9,7 +9,7 @@ export const guideCopy = {
     tour: 'Tour · Visite 3D à la première personne',
     tourText:
       'Choisis un pont ou une pièce dans l’index, puis marche dans la reconstitution. Les passages et salles permettent de changer de pont et d’entrer dans des intérieurs. Le panneau des sources indique quels lieux et angles de vue s’appuient sur le manga. Le mode photo capture la scène avec ou sans interface.',
-    modes: 'Tour Modes · Les neuf expériences',
+    modes: 'Jeux Black Whale',
     clash: 'Clash · Jeu de combat',
     clashText:
       'Choisis un combattant pour des duels en temps réel contre le CPU, en versus local ou en ligne. L’Académie du Nen et l’entraînement expliquent les commandes, les combos et les défenses. Le combat est en 2D et les combattants sont représentés en 3D. Chaque personnage a ses propres coups et conditions de Hatsu.',
@@ -57,7 +57,7 @@ export const guideCopy = {
     tour: 'Tour · First-person 3D walk',
     tourText:
       'Pick a deck or room in the index, then walk through the reconstruction. Passages and rooms let you move between decks and enter interiors. The source panel shows which locations and viewpoints draw on the manga. Photo mode captures the scene with or without the interface.',
-    modes: 'Tour Modes · Nine experiences',
+    modes: 'Black Whale Games',
     clash: 'Clash · Fighting game',
     clashText:
       'Pick a fighter for real-time duels against the CPU, in local versus or online. Nen Academy and training explain controls, combos and defences. Fights play on a 2D plane with 3D fighters. Each character has their own moves and Hatsu conditions.',

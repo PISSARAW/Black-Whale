@@ -35,7 +35,7 @@ export function watchMangaRequest(options: {
     space: Space | null
     deck: string | null
     view: MangaView | null
-    arrival?: { at: Vec2; heading: number } | null
+    arrival?: { at: Vec2; heading: number; pitch?: number } | null
   }
   onView: (view: MangaView) => void
 }): void {
@@ -46,10 +46,14 @@ export function watchMangaRequest(options: {
         options.navigation.honor(space, deck)
         options.onView(view)
         applyMangaView(options.navigation, view)
+        if (arrival?.pitch !== undefined && space?.id === view.spaceId) {
+          options.navigation.jumpHeading = arrival.heading
+          options.navigation.jumpPitch = arrival.pitch
+        }
       } else if (space && arrival) {
         options.navigation.goToSpace(space, arrival.at)
         options.navigation.jumpHeading = arrival.heading
-        options.navigation.jumpPitch = 0
+        options.navigation.jumpPitch = arrival.pitch ?? 0
       } else {
         options.navigation.honor(space, deck)
       }

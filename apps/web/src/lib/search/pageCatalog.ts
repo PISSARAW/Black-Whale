@@ -66,9 +66,9 @@ export const PAGES = [
   ],
   [
     '/tour/modes',
-    'Tour game modes',
-    'Modes de jeu de la visite',
-    ['Tour Modes', 'Modes de la visite'],
+    'Black Whale Games',
+    'Jeux Black Whale',
+    ['Tour Modes', 'Modes de la visite', 'Jeux en ligne', 'Online games', 'Game library', 'Succès'],
   ],
   [
     '/tour/morena',

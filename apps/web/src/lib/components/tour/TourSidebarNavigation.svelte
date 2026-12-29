@@ -1,186 +1,215 @@
 <script lang="ts">
-  import { link, t } from '$lib/i18n'
+  import { t } from '$lib/i18n'
+  import type { Snippet } from 'svelte'
   import { tourWords } from '$lib/tour/workspaceWords'
+  import { walkWords } from '$lib/tour/walkWords'
+  import WalkIcon from './WalkIcon.svelte'
 
-  interface DeckOption {
-    id: string
-    label: string
-    active: boolean
-  }
   interface Props {
     onOptions?: (event: MouseEvent) => void
     hasTechnique?: boolean
     immersive: boolean
     reveal: boolean
     copied: 'idle' | 'done' | 'failed'
-    decks: DeckOption[]
+    decks: { id: string; label: string; active: boolean }[]
     onFullscreen: () => void
     onSelectDeck: (id: string) => void
     onOpenPlan: () => void
     onOpenFinder: () => void
     onToggleReveal: () => void
     onCopy: () => void
+    children?: Snippet
   }
 
   let props: Props = $props()
+  const full = $derived(props.immersive ? $t.tour.fullscreen.exit : $t.tour.fullscreen.enter)
+  const options = $derived((props.hasTechnique ? 'Nen · ' : '') + $tourWords.options)
 </script>
 
 <nav class="tour-toolbar" aria-label={$tourWords.navigation}>
-  <label class="deck-select">
-    <span class="sr-only">{$t.tour.decks}</span>
+  <div class="cluster">
     <select
-      value={props.decks.find((deck) => deck.active)?.id ?? ''}
-      onchange={(event) => props.onSelectDeck(event.currentTarget.value)}
+      aria-label={$t.tour.decks}
+      value={props.decks.find((d) => d.active)?.id ?? ''}
+      onchange={(e) => props.onSelectDeck(e.currentTarget.value)}
     >
       {#each props.decks as deck (deck.id)}<option value={deck.id}>{deck.label}</option>{/each}
     </select>
-  </label>
-  <div class="toolbar-actions">
-    <button type="button" class="plan-button" onclick={props.onOpenPlan}>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16" /></svg
-      >
-      {$tourWords.plans}<kbd>M</kbd>
-    </button>
-    <button type="button" onclick={props.onOpenFinder}>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"><circle cx="10" cy="10" r="6" /><path d="m15 15 6 6" /></svg
-      >
-      {$t.tour.find.open}
-    </button>
-    <button type="button" onclick={props.onOptions} aria-haspopup="dialog">
-      {#if props.hasTechnique}<span class="nen-dot" aria-hidden="true"></span>Nen ·
-      {/if}{$tourWords.options}
-    </button>
-    {#if props.immersive}<a class="clash-link" href={$link('/fighting')}
-        >{$t.tour.modes.clash.play}</a
-      >{/if}
     <button
-      type="button"
-      class="fullscreen-button"
-      onclick={props.onFullscreen}
-      aria-pressed={props.immersive}
-      aria-label={props.immersive ? $t.tour.fullscreen.exit : $t.tour.fullscreen.enter}
-      title={props.immersive ? $t.tour.fullscreen.exit : $t.tour.fullscreen.enter}
+      class="plan-button"
+      aria-label={$tourWords.plans}
+      title={$tourWords.plans + ' (M)'}
+      onclick={props.onOpenPlan}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"
-        ><path
-          d={props.immersive
-            ? 'M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5'
-            : 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5'}
-        /></svg
-      >
+      <WalkIcon name="plan" /><span>{$tourWords.plans}</span>
+    </button>
+    <button aria-label={$t.tour.find.open} title={$t.tour.find.open} onclick={props.onOpenFinder}>
+      <WalkIcon name="find" /><span>{$t.tour.find.open}</span>
     </button>
   </div>
+  <div class="cluster">
+    {@render props.children?.()}
+    <button
+      aria-label={$t.tour.viewpoint.copy}
+      title={$t.tour.viewpoint.copy}
+      onclick={props.onCopy}
+    >
+      <WalkIcon name={props.copied === 'done' ? 'check' : 'share'} /><span>{$walkWords.share}</span>
+    </button>
+    <button
+      aria-label={options}
+      title={options}
+      class:active={props.hasTechnique}
+      onclick={props.onOptions}
+      aria-haspopup="dialog"
+    >
+      <WalkIcon name="options" /><span>{options}</span>
+    </button>
+    <button
+      class="fullscreen-button"
+      aria-pressed={props.immersive}
+      aria-label={full}
+      title={full}
+      onclick={props.onFullscreen}
+    >
+      <WalkIcon name={props.immersive ? 'close' : 'full'} />
+    </button>
+  </div>
+  {#if props.copied !== 'idle'}
+    <output>{props.copied === 'done' ? $t.tour.viewpoint.copied : $t.tour.viewpoint.failed}</output>
+  {/if}
 </nav>
 
 <style>
   .tour-toolbar {
+    position: relative;
+    z-index: 45;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 6px;
+    padding-block: 8px;
+    pointer-events: none;
+    font-size: 13px;
+  }
+  :global(.tour-workspace.immersive) .tour-toolbar {
+    position: absolute;
+    inset: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 14px) auto
+      max(env(safe-area-inset-left), 14px);
+    padding: 0;
+  }
+  .cluster {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding: 0.6rem 0;
-    color: var(--text-primary);
-  }
-  .deck-select {
     min-width: 0;
-    flex: 0 1 260px;
+    pointer-events: auto;
+    padding: 3px;
+    border: 1px solid #fff2;
+    border-radius: 15px;
+    background: rgb(13 17 20 / 93%);
+    color: #f9f7ee;
+    box-shadow: 0 3px 14px #0004;
+    background-clip: padding-box;
+  }
+  select,
+  button {
+    height: 44px;
+    cursor: pointer;
+    color: inherit;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
   }
   select {
-    width: 100%;
-    min-height: 44px;
-    padding: 0.5rem 2rem 0.5rem 0.7rem;
-    border: 1px solid var(--line-default);
-    border-radius: 4px;
-    background: var(--surface-deep);
-    color: var(--text-primary);
-    font-size: 0.85rem;
+    min-width: 0;
+    max-width: 150px;
+    font-size: inherit;
+    padding-inline: 10px 24px;
+    text-overflow: ellipsis;
+    color: #f5d178;
+    font-weight: 600;
+    color-scheme: dark;
   }
-  .toolbar-actions {
+  option {
+    background: #121618;
+  }
+  button {
     display: flex;
-    gap: 0.4rem;
-  }
-  button,
-  .clash-link {
-    display: inline-flex;
-    min-height: 44px;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.85rem;
-    border: 1px solid var(--line-default);
-    border-radius: 4px;
-    background: var(--surface-deep);
-    color: var(--text-secondary);
-    font-size: 0.8rem;
+    flex: none;
+    gap: 8px;
+    min-width: 44px;
+    padding: 0 13px;
     white-space: nowrap;
   }
   button:hover,
-  .clash-link:hover {
-    color: var(--text-primary);
-    border-color: var(--accent-gold-bright);
+  select:hover {
+    background: #ffffff18;
   }
-  .clash-link {
-    text-decoration: none;
-    color: var(--accent-gold-bright);
+  button.active {
+    color: #ffd871;
   }
-  .plan-button {
-    color: var(--accent-gold-bright);
-    border-color: #75622b;
-    background: #242116;
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #ffd871;
   }
-  svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
+  output {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #11171c;
+    color: #ffe19b;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0005;
+    text-align: center;
   }
-  kbd {
-    margin-left: 0.4rem;
-    opacity: 0.55;
-    font-size: 0.65rem;
-  }
-  .nen-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-gold-bright);
-  }
-  :global(.immersive) .tour-toolbar {
-    padding: 0.5rem 0.8rem;
-    border-bottom: 1px solid var(--line-default);
-  }
-  @media (max-width: 600px) {
-    .deck-select {
-      flex: 1 1 100%;
-    }
-    .toolbar-actions {
-      flex-wrap: wrap;
-      width: 100%;
+  @media (max-width: 980px) {
+    button span {
+      display: none;
     }
     button {
-      flex: 1;
-      padding: 0.5rem 0.6rem;
+      padding: 0;
     }
-    .fullscreen-button {
-      flex: 0 0 44px;
+    select {
+      max-width: 122px;
     }
-    kbd {
-      display: none;
+  }
+  @media (max-width: 600px) {
+    :global(.tour-workspace.immersive) .tour-toolbar {
+      inset: max(env(safe-area-inset-top), 8px) 8px auto;
+    }
+    .cluster {
+      padding: 1px;
+      border-radius: 13px;
+    }
+    .cluster:last-of-type {
+      flex-shrink: 0;
+    }
+    select {
+      padding-inline: 5px 15px;
+      max-width: calc(100vw - 304px);
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 375px) {
+    .tour-toolbar {
+      gap: 2px;
+    }
+    .cluster {
+      border: 0;
+      padding: 0;
+    }
+    :global(.tour-workspace.immersive) .tour-toolbar {
+      inset-inline: 4px;
+    }
+    select {
+      max-width: calc(100vw - 280px);
+      padding: 0 2px;
+      appearance: none;
+      text-align: center;
     }
   }
 </style>

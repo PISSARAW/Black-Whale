@@ -1,3 +1,4 @@
+import { editions } from '$lib/cinema/browse'
 import { connections } from '$lib/cinema/links'
 import { parsePathname } from '$lib/i18n/config'
 import { videoTranscript } from '$lib/cinema/transcript.server'
@@ -18,14 +19,18 @@ export const load: PageServerLoad = async ({ params, url, cookies }) => {
   const release = releases[film.slug] ?? {}
   const primary = watchVideo(release, film, localTrailerDate())
 
+  const entries = films.flatMap((item) => editions(item, releases[item.slug] ?? {}))
   return {
+    keys: entries.filter((item) => item.seconds).map((item) => item.key),
+    origin: url.origin,
     links: connections(film, limit),
     film,
-    related: films
-      .filter((item) => item.slug !== film.slug)
+    related: entries
+      .filter((item) => !item.extra && item.film.slug !== film.slug && item.seconds)
       .sort(
         (a, b) =>
-          Number(b.collection === film.collection) - Number(a.collection === film.collection),
+          Number(b.film.collection === film.collection) -
+          Number(a.film.collection === film.collection),
       )
       .slice(0, 3),
     primary,

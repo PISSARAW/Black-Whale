@@ -82,6 +82,10 @@
 </div>
 
 <style>
+  :global(html.tour-immersive .tour-heading),
+  :global(html.tour-immersive) .route-start {
+    display: none;
+  }
   .route-start {
     display: flex;
     justify-content: center;

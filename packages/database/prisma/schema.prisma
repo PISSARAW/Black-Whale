@@ -793,6 +793,9 @@ model TheoryScan {
 }
 
 model Hunter {
+  gamer GamePlayer?
+  cinema Json @default("{}")
+  cinemaRevision Int @default(0)
   academy AcademyMember[]
   school AcademyDojo[]
   diploma Boolean @default(false)
@@ -842,4 +845,119 @@ model AcademyPost {
   kind String
   content String
   @@index([dojoId,created])
+}
+
+/// Only the game code and display name are used by social features.
+model GamePlayer {
+  code       String @id
+  hunterId   String @unique
+  hunter     Hunter @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+  joined     DateTime @default(now())
+  seen       DateTime?
+  playing    String?
+  presence   Boolean @default(true)
+  listed     Boolean @default(false)
+  xp         Int @default(0)
+  seconds    Int @default(0)
+  backup     GameBackup?
+  days       GameDay[]
+  contactsA  GameContact[] @relation("contactA")
+  contactsB  GameContact[] @relation("contactB")
+  posts      GamePost[] @relation("author")
+  inbox      GamePost[] @relation("recipient")
+  memberships GameMember[]
+  rooms      GameRoom[]
+  reviews    GameReview[]
+  reports    GameReport[]
+  @@index([listed, xp])
+}
+
+model GameBackup {
+  code String @id
+  player GamePlayer @relation(fields:[code], references:[code], onDelete:Cascade)
+  revision Int @default(1)
+  data Json
+  updated DateTime @updatedAt
+}
+
+model GameDay {
+  code String
+  player GamePlayer @relation(fields:[code], references:[code], onDelete:Cascade)
+  day String
+  game String
+  seconds Int
+  xp Int
+  bonus Int @default(0)
+  @@id([code, day, game])
+  @@index([day, code])
+}
+
+model GameContact {
+  a String
+  b String
+  first GamePlayer @relation("contactA",fields:[a], references:[code], onDelete:Cascade)
+  second GamePlayer @relation("contactB",fields:[b], references:[code], onDelete:Cascade)
+  sender String
+  state String
+  @@id([a,b])
+  @@index([b,state])
+}
+
+model GameRoom {
+  id String @id @default(uuid())
+  owner String
+  player GamePlayer @relation(fields:[owner], references:[code], onDelete:Cascade)
+  name String
+  members GameMember[]
+  posts GamePost[]
+}
+
+model GameMember {
+  roomId String
+  room GameRoom @relation(fields:[roomId], references:[id], onDelete:Cascade)
+  code String
+  player GamePlayer @relation(fields:[code], references:[code], onDelete:Cascade)
+  joined DateTime @default(now())
+  @@id([roomId,code])
+  @@index([code])
+}
+
+model GamePost {
+  id String @id @default(uuid())
+  author String
+  player GamePlayer @relation("author",fields:[author], references:[code], onDelete:Cascade)
+  recipient String?
+  contact GamePlayer? @relation("recipient",fields:[recipient], references:[code], onDelete:Cascade)
+  roomId String?
+  room GameRoom? @relation(fields:[roomId], references:[id], onDelete:Cascade)
+  sent DateTime @default(now())
+  body String
+  invite String?
+  read Boolean @default(false)
+  @@index([recipient,read,sent])
+  @@index([author,recipient,sent])
+  @@index([roomId,sent])
+}
+
+model GameReview {
+  id String @id @default(uuid())
+  code String
+  player GamePlayer @relation(fields:[code], references:[code], onDelete:Cascade)
+  game String
+  rating Int
+  body String
+  chapter Int
+  updated DateTime @updatedAt
+  @@unique([game,code])
+  @@index([game,updated])
+}
+
+model GameReport {
+  id String @id @default(uuid())
+  code String
+  player GamePlayer @relation(fields:[code], references:[code], onDelete:Cascade)
+  item String
+  kind String
+  created DateTime @default(now())
+  @@unique([code,item])
 }

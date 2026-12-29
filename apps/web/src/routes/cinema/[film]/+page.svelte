@@ -1,4 +1,7 @@
 <script lang="ts">
+  import WatchRoom from '$lib/cinema/WatchRoom.svelte'
+  import WatchTools from '$lib/cinema/WatchTools.svelte'
+  import { entryFor } from '$lib/cinema/browse'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
   import Citations from '$lib/cinema/Citations.svelte'
   import { citationSheet } from '$lib/cinema/citations'
@@ -32,8 +35,20 @@
 
 <VideoSeo {sheet} transcript={data.transcript} {film} video={primary} path={filmPath(film)} />
 
+{#if primary && metadata}<WatchRoom>
+    <CinemaPlayer
+      useCover
+      origin={data.origin}
+      {film}
+      video={primary}
+      title={metadata.name}
+      start={data.start}
+      poster={filmPoster(film)}
+    />
+  </WatchRoom>{/if}
 <div class="cinema-container cinema-detail">
-  <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
+  {#if !primary}
+    <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>{/if}
   <header class="cinema-detail-title">
     <p class="cinema-kicker">
       {primary ? (full ? copy[film.format ?? 'film'] : copy.trailer) : copy.project}
@@ -46,15 +61,7 @@
   </header>
 
   {#if primary && metadata}
-    <div id="watch">
-      <CinemaPlayer
-        {film}
-        video={primary}
-        title={metadata.name}
-        start={data.start}
-        poster={filmPoster(film)}
-      />
-    </div>
+    <WatchTools entry={entryFor(film, primary)} keys={data.keys} />
     {#if data.hasTrailer}
       <a id="trailer" class="cinema-button" href={$link(trailerPath(film))}>{copy.watchTrailer} →</a
       >
@@ -131,7 +138,7 @@
     <section class="cinema-extra">
       <h2>{copy.related}</h2>
       <div class="cinema-grid">
-        {#each data.related as item (item.slug)}<CinemaCard film={item} />{/each}
+        {#each data.related as entry (entry.key)}<CinemaCard {entry} />{/each}
       </div>
     </section>
   {/if}

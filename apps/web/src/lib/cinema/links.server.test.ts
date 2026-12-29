@@ -11,6 +11,8 @@ function records(name: string): { id: string; chapter: number; firstVisibleChapt
 
 it('links every film to real destinations at or after their reveal', () => {
   const chapters = new Map<string, number>()
+  for (const film of FILMS)
+    chapters.set('/cinema/' + film.slug, film.spoilerThrough ?? film.chapters?.[1] ?? Infinity)
   for (const row of records('events')) chapters.set('/events/' + row.id, row.chapter)
   for (const row of records('abilities'))
     chapters.set('/abilities/' + row.id, Number(row.firstVisibleChapterId?.slice(3)))

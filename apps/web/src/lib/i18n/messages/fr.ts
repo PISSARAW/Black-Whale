@@ -67,7 +67,7 @@ export const fr: Messages = {
     factionNetwork: 'Réseau des factions',
     simulations: 'Simulations',
     virtualTour: 'Visite virtuelle',
-    tourModes: 'Modes de la visite',
+    tourModes: 'Jeux Black Whale',
     backToTour: 'Retour à la visite',
     shipSources: 'Sources du vaisseau',
     arena: 'Arène du Black Whale',
@@ -299,9 +299,9 @@ export const fr: Messages = {
       'Une visite à la première personne du Black Whale reconstruit : cinq ponts, toutes les salles que les plans et le manga documentent, et tous les couloirs que la reconstruction a dû inventer, signalés comme tels.',
     title: 'Parcourir le Black Whale',
     modes: {
-      seoTitle: 'Modes de la visite — Choisir son expérience du Black Whale',
+      seoTitle: 'Jeux Black Whale — Jeux solo et multijoueur',
       seoDescription:
-        'Choisissez entre la visite libre, la table de Morena, la reconstruction vivante, l’infiltration, la traque, l’arène, Clash, l’investigation et la stratégie à bord du Black Whale.',
+        'Explore les jeux du Black Whale, retrouve tes favoris et tes succès ou défie un ami en ligne dans Clash et l’Arène.',
       eyebrow: 'Expériences du Black Whale',
       title: 'Choisissez votre mode',
       intro:
@@ -310,14 +310,13 @@ export const fr: Messages = {
       free: {
         title: 'Visite libre',
         tag: 'Exploration',
-        description:
-          'Parcourez le vaisseau reconstruit à votre rythme, de salle en salle et de pont en pont.',
+        description: 'Explore les cinq ponts du Black Whale à la première personne.',
       },
       meteor: {
         title: 'Meteor City',
         tag: 'Visite 3D',
         description:
-          'Explorez les rues de Meteor City, traversez la forêt et survolez la grande décharge. Douze lieux à visiter librement.',
+          'Douze lieux à parcourir à pied ou en vol, de la rue du marché à la grande décharge.',
       },
       clash: {
         title: 'Black Whale Clash',
@@ -330,42 +329,41 @@ export const fr: Messages = {
         title: 'Morena',
         tag: 'Jeu social',
         description:
-          'Asseyez-vous à la table de Morena Prudo et jouez la partie qui décide qui peut rejoindre Heil-Ly.',
+          'À la table de Morena, chaque carte change tes chances de rejoindre les Heil-Ly.',
       },
       reconstruction: {
         title: 'Reconstruction vivante',
         tag: 'Canon',
         description:
-          'Choisissez un moment du voyage et observez les présences connues se déplacer dans le vaisseau reconstruit.',
+          'Retrouve les dernières positions connues des personnages à un instant du voyage.',
       },
       infiltration: {
         title: 'Infiltration',
         tag: 'Discrétion',
         description:
-          'Traversez un territoire hostile, maîtrisez votre détection et atteignez l’objectif sans vous faire prendre.',
+          'Repère les gardes, rejoins ta cible et trouve une sortie sans te faire prendre.',
       },
       hunt: {
         title: 'Traque',
         tag: 'Poursuite',
-        description:
-          'Pistez une cible dans le vaisseau, gérez votre aura et survivez à la confrontation.',
+        description: 'Suis ta cible à travers le navire et garde assez d’aura pour le combat.',
       },
       arena: {
         title: 'Arène',
         tag: 'Combat',
-        description: 'Disputez un duel de Nen déterministe dans une salle attestée du Black Whale.',
+        description:
+          'Choisis ton adversaire et la salle du Black Whale où se jouera votre duel de Nen.',
       },
       investigation: {
         title: 'Investigation',
         tag: 'Déduction',
-        description:
-          'Inspectez une scène de crime, confrontez les preuves et rendez un verdict argumenté.',
+        description: 'Examine la scène de crime et appuie ton verdict sur les indices récoltés.',
       },
       strategy: {
         title: 'Stratégie',
         tag: 'Tactique',
         description:
-          'Commandez une faction de la guerre de succession à travers huit tours de renseignement, de diplomatie et de conflits.',
+          'Tu as huit tours pour mener ta faction à la victoire dans la guerre de succession.',
       },
     },
     intro:

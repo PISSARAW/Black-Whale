@@ -18,6 +18,7 @@ export function provideMapReturn(ship: Ship, navigation: TourNavigationState) {
         space: space.id,
         at: navigation.position,
         heading: navigation.heading,
+        pitch: navigation.lookPitch,
       })
     }
     return '/ship?' + params
@@ -35,6 +36,7 @@ export function arrivalFromMap(url: URL, space: Space | null, ship: Ship) {
   const blocked = plan.structures.some(
     (s) =>
       s.spaceId === space.id &&
+      s.kind !== 'platform' &&
       blocksTheFloor(s) &&
       pointInPolygon(request.at, structureFootprint(s)),
   )

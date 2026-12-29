@@ -1,3 +1,5 @@
+import { writePosition } from './mapPosition'
+import type { ViewPose } from './visitWalk.svelte'
 import type { Crossing, Ship } from './blueprint'
 import type { Link, Space } from './types'
 
@@ -62,10 +64,17 @@ export function viewpointUrl(options: {
   current: URL
   spaceId: string | null
   tierId: string
+  pose?: ViewPose | null
+  eventId?: string | null
+  authored?: boolean
 }): URL {
   const url = new URL(options.current)
-  url.searchParams.delete('deck')
-  url.searchParams.delete('space')
-  url.searchParams.set(options.spaceId ? 'space' : 'deck', options.spaceId ?? options.tierId)
+  const params = url.searchParams
+  for (const key of ['deck', 'space', 'at', 'heading', 'pitch', 'sequence']) params.delete(key)
+  if (!options.authored) params.delete('mangaView')
+  if (options.eventId) params.set('eventId', options.eventId)
+  if (options.pose) {
+    writePosition(params, options.pose)
+  } else params.set(options.spaceId ? 'space' : 'deck', options.spaceId ?? options.tierId)
   return url
 }

@@ -54,9 +54,9 @@ describe('Cinema subtitles', () => {
       }
     },
   )
-  it('localizes the 22 named chapters without changing playback boundaries', () => {
+  it('localizes all named chapters without changing playback boundaries', () => {
     const titles = Object.values(PUBLISHED_RELEASES).flatMap((r) => r.film?.chapters.en ?? [])
-    expect(titles).toHaveLength(22)
+    expect(titles).toHaveLength(52)
     for (const { film } of Object.values(PUBLISHED_RELEASES)) {
       if (!film) continue
       const { en, fr } = film.chapters

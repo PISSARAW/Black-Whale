@@ -1,88 +1,76 @@
 <script lang="ts">
-  import Recommendations from '$lib/cinema/Recommendations.svelte'
+  import { onMount } from 'svelte'
   import { page } from '$app/stores'
-  import Seo from '$lib/components/Seo.svelte'
   import { link, locale, t } from '$lib/i18n'
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
+  import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema } from '$lib/seo/schema'
-  import { MORENA_MODE_CHAPTER, TOUR_MODE_PATHS } from '$lib/tour/modePaths'
+  import { absoluteUrl } from '$lib/seo/config'
   import { GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
+  import {
+    emptyLibrary,
+    libraryKey,
+    readLibrary,
+    saveLibrary,
+    type GameId,
+    type Library,
+  } from '$lib/games/library'
+  import { catalogue, collection, sections, sectionOf, type Section } from '$lib/games/catalog'
+  import Launcher from './Launcher.svelte'
+  import GameList from './GameList.svelte'
+  import Icon from './Icon.svelte'
+  import Multiplayer from './Multiplayer.svelte'
+  import PlayerProgress from './PlayerProgress.svelte'
+  import { createClub } from '$lib/games/client.svelte'
+  import { suggestions } from '$lib/games/platform'
+  import Club from './community/Club.svelte'
+  import Cloud from './community/Cloud.svelte'
+  import Alerts from './community/Alerts.svelte'
+  import './games.css'
+  import './community/club.css'
 
-  const readerLimit = $derived($page.data.spoilerFilter?.limit ?? null)
-  const modes = $derived([
-    {
-      key: 'free',
-      href: TOUR_MODE_PATHS.free,
-      number: '01',
-      accent: '#FFD700',
-      copy: $t.tour.modes.free,
-    },
-    {
-      key: 'meteor',
-      href: TOUR_MODE_PATHS.meteor,
-      copy: $t.tour.modes.meteor,
-    },
-    {
-      key: 'clash',
-      href: TOUR_MODE_PATHS.clash,
-      number: '02',
-      accent: '#d6ae48',
-      copy: $t.tour.modes.clash,
-    },
-    {
-      key: 'morena',
-      href: TOUR_MODE_PATHS.morena,
-      number: '03',
-      accent: '#d94f68',
-      copy: $t.tour.modes.morena,
-    },
-    {
-      key: 'reconstruction',
-      href: TOUR_MODE_PATHS.reconstruction,
-      number: '04',
-      accent: '#79b8ff',
-      copy: $t.tour.modes.reconstruction,
-    },
-    {
-      key: 'infiltration',
-      href: TOUR_MODE_PATHS.infiltration,
-      number: '05',
-      accent: '#6ee7b7',
-      copy: $t.tour.modes.infiltration,
-    },
-    {
-      key: 'hunt',
-      href: TOUR_MODE_PATHS.hunt,
-      number: '06',
-      accent: '#fb923c',
-      copy: $t.tour.modes.hunt,
-    },
-    {
-      key: 'arena',
-      href: TOUR_MODE_PATHS.arena,
-      number: '07',
-      accent: '#ef4444',
-      copy: $t.tour.modes.arena,
-    },
-    {
-      key: 'investigation',
-      href: TOUR_MODE_PATHS.investigation,
-      number: '08',
-      accent: '#c4b5fd',
-      copy: $t.tour.modes.investigation,
-    },
-    {
-      key: 'strategy',
-      href: TOUR_MODE_PATHS.strategy,
-      number: '09',
-      accent: '#facc15',
-      copy: $t.tour.modes.strategy,
-    },
-  ])
+  const fr = $derived($locale === 'fr')
+  const limit = $derived($page.data.spoilerFilter?.limit ?? null)
+  const games = $derived(catalogue($t.tour.modes, $locale, limit))
+  const view = $derived(sectionOf($page.url.searchParams.get('view')))
+  const tabs = Object.keys(sections) as Section[]
+  let library = $state<Library>(emptyLibrary())
+  let saved = $state(true)
+  const model = createClub()
+  const alias = $derived(model.user?.alias)
+  const picks = $derived(suggestions(games, library, model.boards?.ratings ?? {}))
+  const favorites = $derived(collection(games, library.favorites))
+  const recent = $derived(collection(games, library.recent))
+  const grid = $derived({ favorites: library.favorites, toggle })
+
+  function update(next: Library) {
+    saved = saveLibrary(next)
+    library = next
+    if (saved) model.changed()
+  }
+  function toggle(id: GameId) {
+    const current = readLibrary()
+    const ids = current.favorites
+    update({
+      ...current,
+      favorites: ids.includes(id) ? ids.filter((key) => key !== id) : [id, ...ids],
+    })
+  }
+  function refresh(event?: StorageEvent) {
+    if (!event?.key || event.key === libraryKey) library = readLibrary()
+  }
+  onMount(() => {
+    refresh()
+    return model.start()
+  })
 </script>
+
+<svelte:window onstorage={refresh} />
 
 <Seo
   title={$t.tour.modes.seoTitle}
   description={$t.tour.modes.seoDescription}
+  image={absoluteUrl('/voyage/la-traversee-affiche.webp')}
   jsonLd={breadcrumbSchema([
     { name: $t.common.home, path: $link('/') },
     { name: $t.nav.virtualTour, path: $link('/tour') },
@@ -90,124 +78,133 @@
   ])}
 />
 
-<main class="modes-shell">
-  <header>
-    <nav aria-label="Breadcrumb" class="breadcrumb">
-      <a href={$link('/tour')}>{$t.nav.virtualTour}</a><span>/</span><span>{$t.nav.tourModes}</span>
-    </nav>
-    <h1>{$t.tour.modes.title}</h1>
-    <a href="/pt-br/black-whale/tour" hreflang="pt-BR" lang="pt-BR" data-sveltekit-reload
-      >Visita em português</a
-    >
-    <a href="/es/black-whale/tour" hreflang="es" lang="es" data-sveltekit-reload
-      >Visita en español</a
-    >
-    <a href="/ar/black-whale/tour" hreflang="ar" lang="ar" dir="rtl" data-sveltekit-reload
-      >دليل الجولة ثلاثية الأبعاد بالعربية</a
-    >
-    <p class="intro">{$t.tour.modes.intro}</p>
-    <a href={$link(GUIDE_PATH + '#tour-modes')}>{guideLabel[$locale]}</a>
-  </header>
-
-  <section class="mode-grid" aria-label={$t.nav.tourModes}>
-    {#each modes.filter(({ key }) => key !== 'morena' || readerLimit === null || readerLimit >= MORENA_MODE_CHAPTER) as mode (mode.key)}
-      <a class="mode-card" href={$link(mode.href)}>
-        <span class="tag">{mode.copy.tag}</span>
-        <h2>{mode.copy.title}</h2>
-        <p>{mode.copy.description}</p>
-        <span class="action"
-          >{mode.key === 'clash' ? $t.tour.modes.clash.play : $t.tour.modes.open}<span
-            aria-hidden="true"
-          >
-            →</span
-          ></span
+<div class="games-hub">
+  <header class="hub-menu">
+    <h1 class="sr-only-focusable">{fr ? 'Jeux Black Whale' : 'Black Whale games'}</h1>
+    <nav aria-label={$t.nav.tourModes}>
+      {#each tabs as tab (tab)}
+        <a
+          href={$link(tab === 'discover' ? '/tour/modes' : '/tour/modes?view=' + tab)}
+          aria-current={tab === view ? 'page' : undefined}
+          >{tab === 'discover'
+            ? fr
+              ? 'Jeux'
+              : 'Games'
+            : sections[tab][$locale]}{#if tab === 'community' && model.unread}<b>{model.unread}</b
+            >{/if}</a
         >
-      </a>
-    {/each}
-  </section>
-  <a href={$link('/clash')}
-    >Black Whale Clash · {$locale === 'fr' ? 'Combattants et techniques' : 'Fighters and moves'} →</a
-  >
-  <Recommendations target="/fighting" />
-</main>
+      {/each}
+    </nav>
+    <a
+      class="player"
+      href={$link('/hunter')}
+      aria-label={alias ? 'Hunter ID · ' + alias : 'Hunter ID'}
+    >
+      <Icon name="user" size={17} /><span>{alias || 'Hunter ID'}</span>
+    </a>
+  </header>
+  <Alerts />
+  {#if model.cloud === 'conflict' && view !== 'community' && view !== 'library'}
+    <a class="club-ui notification" href={$link('/tour/modes?view=library')}
+      >{fr
+        ? 'Deux sauvegardes différentes. Choisir la version à conserver →'
+        : 'Save conflict. Choose which version to keep →'}</a
+    >
+  {/if}
 
-<style>
-  .modes-shell {
-    max-width: 1280px;
-    margin: auto;
-    padding: clamp(2rem, 4vw, 3.5rem) var(--page-gutter) 5rem;
-  }
-  header {
-    margin-bottom: 2.5rem;
-  }
-  .breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-  .breadcrumb a {
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .intro {
-    max-width: 48rem;
-    margin-top: 0.8rem;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.75;
-  }
-  .mode-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 3rem;
-  }
-  .mode-card {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    min-width: 0;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--line-default);
-    text-decoration: none;
-  }
-  .tag {
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-  h2 {
-    margin: 0.5rem 0;
-    font: 500 1.1rem/1.5 var(--font-sans);
-  }
-  .mode-card p {
-    margin: 0 0 0.75rem;
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    line-height: 1.75;
-  }
-  .action {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 1rem;
-    color: var(--accent-gold-bright);
-    font-size: 0.8rem;
-  }
-  .mode-card:hover h2 {
-    color: var(--accent-gold-bright);
-  }
-  @media (max-width: 700px) {
-    .mode-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+  {#if !saved}
+    <p role="status">
+      {fr
+        ? 'Stockage indisponible. Tes favoris restent dans cet onglet.'
+        : 'Storage unavailable. Favorites are kept in this tab.'}
+    </p>
+  {/if}
+
+  {#if view === 'discover'}
+    <Launcher {games} {recent} {limit} {...grid} />
+  {:else}
+    <div class="personal">
+      {#if view === 'community'}
+        <Club {games} />
+      {:else if view === 'online'}
+        <Multiplayer />
+      {:else}
+        <PlayerProgress {view} {games} {limit} {...grid} />
+        {#if view === 'library'}
+          <Cloud />
+          <section>
+            <div class="section-head">
+              <h2>
+                {fr ? 'Mes favoris' : 'Favorites'} <span class="count">{favorites.length}</span>
+              </h2>
+            </div>
+            {#if favorites.length}
+              <GameList games={favorites} {...grid} />
+            {:else}
+              <div class="empty">
+                <p>
+                  {fr
+                    ? 'Sélectionne le cœur sur un jeu pour le retrouver ici.'
+                    : 'Tap the heart on a game to save it here.'}
+                </p>
+                <a class="action primary" href={$link('/tour/modes')}
+                  >{fr ? 'Découvrir les jeux' : 'Browse games'}</a
+                >
+              </div>
+            {/if}
+          </section>
+          <section>
+            <div class="section-head">
+              <h2>{fr ? 'Jeux récents' : 'Recently opened'}</h2>
+              {#if recent.length}
+                <button
+                  class="text-action"
+                  type="button"
+                  onclick={() => update({ ...readLibrary(), recent: [] })}
+                  >{fr ? 'Effacer l’historique' : 'Clear history'}</button
+                >
+              {/if}
+            </div>
+            {#if recent.length}
+              <GameList games={recent} {...grid} />
+            {:else}
+              <p class="note">
+                {fr
+                  ? 'Les derniers jeux ouverts sur cet appareil apparaîtront ici.'
+                  : 'Games opened on this device will appear here.'}
+              </p>
+            {/if}
+          </section>
+          {#if picks.length}
+            <section>
+              <div class="section-head">
+                <h2>{fr ? 'Selon tes jeux préférés' : 'Based on your games'}</h2>
+              </div>
+              <GameList games={picks} {...grid} />
+            </section>
+          {/if}
+        {/if}
+      {/if}
+    </div>
+  {/if}
+
+  <footer class="resources">
+    <div>
+      <a href={$link(GUIDE_PATH + '#tour-modes')}>{guideLabel[$locale]}</a>
+      <a href={$link('/clash')}
+        >{fr ? 'Clash · Combattants et techniques' : 'Clash · Fighters and moves'}</a
+      >
+      <a href={$link('/tour')}>{$t.nav.virtualTour}</a>
+      <a href="/pt-br/black-whale/tour" hreflang="pt-BR" lang="pt-BR" data-sveltekit-reload
+        >Visita em português</a
+      >
+      <a href="/es/black-whale/tour" hreflang="es" lang="es" data-sveltekit-reload
+        >Visita en español</a
+      >
+      <a href="/ar/black-whale/tour" hreflang="ar" lang="ar" dir="rtl" data-sveltekit-reload
+        >دليل الجولة ثلاثية الأبعاد بالعربية</a
+      >
+    </div>
+    {#if view === 'discover'}<Recommendations target="/fighting" />{/if}
+  </footer>
+</div>

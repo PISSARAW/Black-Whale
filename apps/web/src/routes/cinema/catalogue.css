@@ -1,0 +1,247 @@
+.cinema-index #catalogue {
+  width: min(100% - 2 * var(--page-gutter, 1.25rem), 80rem);
+  scroll-margin-top: var(--header-height, 4rem);
+}
+.library-heading {
+  padding-top: 2rem;
+  text-align: center;
+}
+.cinema-index .movie-tools,
+.cinema-index .tabs,
+.cinema-index .tabs a,
+.cinema-index .resources,
+.cinema-index .categories,
+.search-movies,
+.sort-movies,
+.movie-tools .tune {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.cinema-index .movie-tools {
+  min-height: 4.65rem;
+  margin-bottom: 1.65rem;
+  border-bottom: 1px solid #fff2;
+  flex-wrap: wrap;
+  gap: 0.7rem clamp(1.3rem, 2.1vw, 2.3rem);
+  font-size: 0.94rem;
+}
+.cinema-index .tabs {
+  gap: 1.85rem;
+  margin-right: auto;
+  align-self: stretch;
+}
+.cinema-index .tabs a {
+  position: relative;
+  text-decoration: none;
+  color: var(--cinema-muted);
+  font-weight: 550;
+  height: 100%;
+  white-space: nowrap;
+}
+.cinema-index .tabs a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+}
+.cinema-index .tabs a[aria-current],
+.cinema-index .tabs a:hover,
+.movie-tools :is(label, button):hover,
+.movie-tools .tune[aria-pressed='true'] {
+  color: var(--cinema-gold);
+}
+.search-movies,
+.sort-movies,
+.movie-tools .categories,
+.movie-tools .tune {
+  position: relative;
+  color: #e6e5e2;
+  min-height: 40px;
+  font-size: 0.915rem;
+  cursor: pointer;
+}
+.search-movies {
+  flex: 0 1 14rem;
+  min-width: 6rem;
+  border-bottom: 1px solid #ffffff3a;
+  gap: 0.65rem;
+  cursor: text;
+}
+.search-movies:focus-within {
+  border-color: var(--cinema-gold);
+}
+.search-movies input {
+  flex: 1;
+  background: transparent;
+  color: var(--cinema-paper);
+  outline: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  height: 100%;
+}
+.search-movies input::placeholder {
+  color: #c4c4c6;
+}
+.movie-tools label select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.movie-tools .categories span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(14vw, 13rem);
+}
+.movie-tools .tune {
+  min-width: 40px;
+  justify-content: center;
+}
+.cinema-index .screening {
+  margin: 0 0 clamp(2.4rem, 4vw, 4rem);
+}
+.cinema-index .screening h2,
+.cinema-index .short-rail h2,
+.cinema-index .library h2 {
+  font:
+    500 clamp(1.65rem, 2.15vw, 2.25rem)/1.1 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.024em;
+  margin: 0 0 1.25rem;
+  color: #faf6ef;
+}
+.cinema-index .short-rail h2 {
+  margin: 0 auto 0 0;
+}
+.cinema-index .movies {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.7rem 1.35rem;
+}
+.cinema-index .resources {
+  border-top: 1px solid #fff2;
+  padding-top: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.6rem;
+}
+.cinema-index .limit {
+  margin-bottom: 0.85rem;
+  font-size: 0.88rem;
+  color: var(--cinema-muted);
+}
+.cinema-index :focus-visible,
+.movie-tools label:has(select:focus-visible) {
+  outline: 2px solid var(--cinema-gold);
+  outline-offset: 3px;
+}
+.cinema-index .search-movies input:focus-visible {
+  outline: none;
+}
+@media (max-width: 1100px) {
+  .search-movies {
+    flex: 1;
+  }
+  .cinema-index .movie-tools {
+    column-gap: 1.1rem;
+  }
+  .cinema-index .movies {
+    gap: 1.6rem 1rem;
+  }
+  .cinema-index .tabs {
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  .cinema-index .movies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cinema-index .movie-tools {
+    column-gap: 1rem;
+  }
+  .cinema-index .movie-tools .sort-movies span {
+    display: none;
+  }
+  .cinema-index .sort-movies {
+    width: 36px;
+    justify-content: center;
+  }
+  .cinema-index .tabs {
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 760px) {
+  .cinema-index .movies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 0.8rem;
+  }
+  .cinema-index .tabs {
+    width: 100%;
+    font-size: 0.94rem;
+    gap: 2rem;
+    border-bottom: 1px solid #fff2;
+    height: 3.55rem;
+  }
+  .cinema-index .movie-tools {
+    min-height: auto;
+    padding-bottom: 0.25rem;
+    margin-bottom: 1rem;
+    border: 0;
+    column-gap: 0.85rem;
+    row-gap: 0.45rem;
+  }
+  .movie-tools .categories span {
+    max-width: 28vw;
+  }
+  .search-movies input {
+    font-size: 1rem;
+  }
+  .search-movies input::placeholder,
+  .movie-tools .categories {
+    font-size: 0.85rem;
+  }
+  .movie-tools .sort-movies span {
+    display: none;
+  }
+  .movie-tools .sort-movies,
+  .movie-tools .tune {
+    min-width: 34px;
+    justify-content: center;
+  }
+  .cinema-index .screening h2,
+  .cinema-index .library h2 {
+    margin-bottom: 0.9rem;
+  }
+  .cinema-index .screening {
+    margin-bottom: 2.2rem;
+  }
+}
+@media (max-width: 400px) {
+  .cinema-index .movie-tools {
+    column-gap: 0.6rem;
+  }
+  .cinema-index .tabs {
+    gap: 1.25rem;
+    font-size: 0.88rem;
+  }
+  .movie-tools .categories {
+    gap: 0.22rem;
+  }
+  .movie-tools .categories span {
+    max-width: 22vw;
+  }
+  .search-movies input::placeholder {
+    font-size: 0.77rem;
+  }
+  .search-movies {
+    gap: 0.32rem;
+    min-width: 4rem;
+  }
+}

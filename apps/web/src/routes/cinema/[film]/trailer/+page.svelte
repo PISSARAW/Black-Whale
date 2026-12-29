@@ -1,4 +1,7 @@
 <script lang="ts">
+  import WatchRoom from '$lib/cinema/WatchRoom.svelte'
+  import WatchTools from '$lib/cinema/WatchTools.svelte'
+  import { entryFor } from '$lib/cinema/browse'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
   import Citations from '$lib/cinema/Citations.svelte'
   import { citationSheet } from '$lib/cinema/citations'
@@ -23,15 +26,25 @@
 </script>
 
 <VideoSeo {sheet} transcript={data.transcript} {film} {video} path={trailerPath(film)} />
+<WatchRoom>
+  <CinemaPlayer
+    useCover
+    extra
+    origin={data.origin}
+    {film}
+    {video}
+    {start}
+    title={metadata.name}
+    poster={filmPoster(film)}
+  />
+</WatchRoom>
 <div class="cinema-container cinema-detail">
-  <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
   <header class="cinema-detail-title">
     <h1>{metadata.name}</h1>
     <p class="cinema-film-meta">{film.copy[$locale].genre}</p>
   </header>
-  <div id="watch">
-    <CinemaPlayer {film} {video} {start} title={metadata.name} poster={filmPoster(film)} />
-  </div>
+
+  <WatchTools entry={entryFor(film, video, true)} keys={data.keys} />
   <a class="cinema-button" href={$link(filmPath(film))}>{copy.watchFilm} →</a>
   {#if video.kind === 'youtube'}
     <a class="cinema-text-link cinema-watch-link" href={youtubeWatch(video.video.id, start)}

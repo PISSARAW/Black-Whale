@@ -114,6 +114,11 @@ test('finder and scene tools remain accessible', async ({ page }) => {
 test('plans and options work while the scene is immersive', async ({ page }) => {
   test.slow()
   await visit(page)
+  await expect(page.locator('.tour-workspace')).toHaveClass(/immersive/)
+  await navigation(page)
+    .getByRole('button', { name: /Quitter/ })
+    .click()
+  await expect(page.locator('.tour-workspace')).not.toHaveClass(/immersive/)
   await navigation(page)
     .getByRole('button', { name: /Plein écran/ })
     .click()

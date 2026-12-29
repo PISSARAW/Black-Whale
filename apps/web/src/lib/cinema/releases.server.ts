@@ -28,6 +28,7 @@ type ApiItem = {
     defaultAudioLanguage?: string
   }
   contentDetails: { duration: string; regionRestriction?: unknown }
+  statistics?: { viewCount?: string }
   status: { privacyStatus: string; embeddable: boolean; uploadStatus: string }
   localizations?: Partial<Record<'en' | 'fr', { description: string }>>
 }
@@ -80,6 +81,11 @@ function selectThumbnail(thumbnails: ApiItem['snippet']['thumbnails']): string |
     .find((url) => url?.startsWith('https://i.ytimg.com/'))
 }
 
+function viewCount(item: ApiItem) {
+  const count = Number(item.statistics?.viewCount)
+  return Number.isSafeInteger(count) && count >= 0 ? count : undefined
+}
+
 function publicVideo(item: ApiItem, channelId: string): YouTubeVideo | null {
   if (!canEmbed(item, channelId)) return null
   const { snippet, contentDetails, localizations = {} } = item
@@ -93,6 +99,7 @@ function publicVideo(item: ApiItem, channelId: string): YouTubeVideo | null {
     thumbnail,
     duration: contentDetails.duration,
     language: snippet.defaultAudioLanguage,
+    views: viewCount(item),
     chapters: localizeChapters(
       item.id,
       videoChapters(localizations.en?.description ?? snippet.description, seconds),
@@ -113,7 +120,7 @@ async function fetchReleases(
 
   const api = new URL('https://www.googleapis.com/youtube/v3/videos')
   api.search = new URLSearchParams({
-    part: 'snippet,contentDetails,status,localizations',
+    part: 'snippet,contentDetails,status,localizations,statistics',
     id: ids.join(','),
     key,
   }).toString()

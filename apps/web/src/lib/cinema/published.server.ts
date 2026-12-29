@@ -3,15 +3,139 @@ import { durationSeconds, videoChapters, type YouTubeRelease, type YouTubeVideo 
 
 export const PUBLISHED_CHANNEL = 'UCnQaww1fqvb-afusFSJrqSA'
 
+// Public channel counts, 29 December 2026. The Data API supplies fresh counts when configured.
+const channelViews: Record<string, number> = {
+  TjeQdVNb1PU: 9,
+  J3uJzlfm5Vg: 11,
+  G6I92zX8LJw: 12,
+  FDvpw5a1MdY: 281,
+  _cMPrlMQxxU: 45,
+  'r1-ta-Wqwwc': 5,
+  XxYwrG0m4n0: 13,
+  '6Eh68BlhxU8': 37,
+  TZSFFhRlmN4: 7,
+  '3OBKuwP1FH0': 115,
+  hJgHKQwRj0k: 10,
+  v5bAGLACxOg: 40,
+  '0bndnGuXrjY': 84,
+  fqjOb2QWu1g: 123,
+  '8cs1ahyOcVA': 28,
+  uzu1ua9Agmo: 199,
+  Hfsel45hJK4: 49,
+  THXXwBAjqGE: 4,
+  EvmSwB4jImA: 5,
+  '5F63ye_MoRQ': 3,
+  HJKMJMdnCLU: 19,
+  n97vOYdn2Ls: 9,
+  nAuxl9m0T6g: 17,
+  QZ8k4ui6OdI: 5,
+  CTqgtcJ87fM: 7,
+  dVpN8XD8BV8: 8,
+  dTbjaDNUk4U: 17,
+  HlVzdMmW8C4: 4,
+  c6w9Rp0zfFY: 14,
+  fcxRJL6N548: 45,
+  qHpNMubbiwc: 17,
+  lVtLW4K5v2o: 15,
+}
+
 type PublishedVideo = Omit<YouTubeVideo, 'chapters'> & { timestamps?: string }
 
 function publishedVideo({ timestamps = '', ...video }: PublishedVideo): YouTubeVideo {
   const chapters = videoChapters(timestamps, durationSeconds(video.duration))
-  return { ...video, chapters: localizeChapters(video.id, chapters) }
+  return { ...video, views: channelViews[video.id], chapters: localizeChapters(video.id, chapters) }
 }
 
 // Public playback and channel ownership verified on the YouTube watch pages.
 export const PUBLISHED_RELEASES: Record<string, YouTubeRelease> = {
+  lukso: {
+    film: publishedVideo({
+      id: 'FDvpw5a1MdY',
+      publishedAt: '2026-12-21T02:37:33-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/FDvpw5a1MdY/maxresdefault.jpg',
+      duration: 'PT51M31S',
+    }),
+    trailer: publishedVideo({
+      id: 'J3uJzlfm5Vg',
+      publishedAt: '2026-12-21T05:33:12-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/J3uJzlfm5Vg/maxresdefault.jpg',
+      duration: 'PT1M35S',
+    }),
+  },
+  'silent-majority-theories': {
+    film: publishedVideo({
+      id: 'TjeQdVNb1PU',
+      publishedAt: '2026-12-22T21:00:09-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/TjeQdVNb1PU/maxresdefault.jpg',
+      duration: 'PT21M44S',
+      timestamps: [
+        '00:00 Eleven seconds',
+        '01:00 Departure day',
+        '02:10 The first lesson',
+        '03:18 BW-001 | One word too soon',
+        '04:35 BW-009 | A face in the drawing',
+        '05:24 BW-005 | The circle test',
+        '06:49 BW-002 | Through the doll’s eyes',
+        '07:57 BW-006 | Who gives the order?',
+        '09:08 BW-007 | A familiar voice',
+        '10:09 BW-008 | The shot',
+        '11:00 OneEyedKing | Is Kurapika a suspect?',
+        '12:16 The second door',
+        '12:57 BW-003 | Was the class the target?',
+        '13:23 BW-076 | Who did we overlook?',
+        '14:34 BW-138 | Can four maids share one ability?',
+        '15:56 BW-077 | A sincere answer?',
+        '16:26 BW-078 | What happened in the corridor?',
+        '16:45 BW-004 | Who benefits?',
+        '17:39 Where the theories disagree',
+        '18:27 BW-127 | A prediction for the next lesson',
+        '18:48 Who chose whom?',
+        '20:19 Your verdict',
+        '20:56 Explore Black Whale',
+        '21:12 Sources and credits',
+      ].join('\n'),
+    }),
+  },
+  'lukso-promise': {
+    trailer: publishedVideo({
+      id: 'G6I92zX8LJw',
+      publishedAt: '2026-12-21T02:40:12-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/G6I92zX8LJw/maxresdefault.jpg',
+      duration: 'PT1M27S',
+    }),
+  },
+  'day-one': {
+    film: publishedVideo({
+      id: '_cMPrlMQxxU',
+      publishedAt: '2026-12-19T05:36:49-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/_cMPrlMQxxU/maxresdefault.jpg',
+      duration: 'PT4M23S',
+    }),
+  },
+  'day-one-kurapika': {
+    film: publishedVideo({
+      id: 'r1-ta-Wqwwc',
+      publishedAt: '2026-12-18T14:57:29-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/r1-ta-Wqwwc/maxresdefault.jpg',
+      duration: 'PT4M23S',
+      timestamps: [
+        '00:00 Departure',
+        '00:36 The murders',
+        '01:27 Benjamin',
+        '02:32 Four o’clock',
+        '03:29 Little Eye',
+        '03:44 Nightfall',
+      ].join('\n'),
+    }),
+  },
+  'kaiser-melody': {
+    film: publishedVideo({
+      id: 'XxYwrG0m4n0',
+      publishedAt: '2026-12-18T01:22:59-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/XxYwrG0m4n0/maxresdefault.jpg',
+      duration: 'PT1M30S',
+    }),
+  },
   'hisoka-vs-chrollo': {
     film: publishedVideo({
       id: 'uzu1ua9Agmo',

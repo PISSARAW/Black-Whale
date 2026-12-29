@@ -139,7 +139,7 @@
 <p class="sr-only" aria-live="polite" aria-atomic="true">{spoken}</p>
 
 {#if location}
-  <div class="pointer-events-none absolute left-3 top-14 max-w-[min(24rem,calc(100%-8rem))]">
+  <div class="location pointer-events-none absolute">
     <p class="text-[10px] uppercase tracking-widest text-[#FFD700]/70">
       {location.level}{#if hour}<span class="ml-2 text-[#FFFFF0]/40"
           >{$arabicWalk ? arabicHour(hour) : hour}</span
@@ -231,7 +231,7 @@
 {/if}
 
 <p
-  class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-[#050505]/80 px-3 py-1 text-xs text-[#FFFFF0]/70"
+  class="walk-hint pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-[#050505]/80 px-3 py-1 text-xs text-[#FFFFF0]/90"
 >
   {statusHint}
 </p>
@@ -242,6 +242,57 @@
   </p>{/if}
 
 <style>
+  .location {
+    left: 14px;
+    top: var(--tool-top, 12px);
+    max-width: min(370px, calc(100% - 160px));
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: #0d1114dd;
+    box-shadow: 0 2px 8px #0003;
+  }
+  .location p {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .location p:first-child {
+    margin-bottom: 3px;
+    color: #edce83;
+    letter-spacing: 1px;
+  }
+  .location p:first-child span {
+    color: #e6e5df;
+  }
+  .walk-hint {
+    border-radius: 16px;
+    text-align: center;
+    max-width: calc(100% - 400px);
+  }
+  @media (max-width: 760px) {
+    .location {
+      left: 10px;
+      padding: 8px 10px;
+      max-width: calc(100% - 140px);
+    }
+    .location p:nth-child(2) {
+      font-size: 15px;
+    }
+    .walk-hint {
+      width: calc(100% - 244px);
+      left: calc(50% + 13px);
+      max-width: 220px;
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 359px), (max-height: 500px) {
+    .walk-hint {
+      display: none;
+    }
+  }
   .quick-controls {
     position: absolute;
     bottom: 0.75rem;

@@ -112,7 +112,6 @@
     LOOK_SENSITIVITY,
     MAX_PITCH,
     NEAR_PLANE,
-    TAP_SLOP,
     VIEW_DISTANCE,
   } from '$lib/tour/sceneOptics'
   import { SEALED_DENSITY, fogDensityOf, reverbTime, settleDensity } from '$lib/tour/atmosphere'
@@ -243,8 +242,11 @@
   import { apparitionMaterials } from './apparitionMaterials'
   import { apparitionBuilder, type Shown } from './apparitionBuilder'
   import { flockOrbit } from './flockOrbit'
+  import { visitWalk } from '$lib/tour/visitWalk.svelte'
+  import { sceneGestures } from './sceneGestures'
   import { tourStick } from './tourStick.svelte'
 
+  const walk = visitWalk()
   let {
     ship,
     loadingLabel,
@@ -927,6 +929,7 @@
        * tunnel puts you where its far mouth stands, not where the stairs would.
        */
       function goTo(spaceId: string, arrival: JumpArrival = {}) {
+        walk?.cancel()
         if (grimmelShot || grimmelSettle > 0) cancelGrimmel()
         grimmelSettle = 0
         casinoSpiral.reset()
@@ -3348,7 +3351,6 @@
         startSteps()
       }
 
-      let dragging = false
       const turn = horizontalLook()
       const look = (dx: number, dy: number) => {
         if (inputDisabled || !Number.isFinite(dx + dy)) return
@@ -3365,52 +3367,28 @@
         lookPitch = pitch
       }
 
-      /**
-       * When a finger was last on the glass. A tap is followed by a synthetic
-       * mouse pair, and its movement deltas are undefined — taken as read they
-       * would put NaN in the yaw. Timing it rather than reading `touch` keeps
-       * the mouse working on a screen that has both.
-       */
-      let touchedAt = -Infinity
-      const behindATap = () => performance.now() - touchedAt < 700
-
-      const onMouseMove = (event: MouseEvent) => {
-        if (behindATap() || !Number.isFinite(event.movementX)) return
-        // Where a free cursor is, for the table: a pointer that was never taken
-        // is still pointing at something, and a visitor who has not clicked into
-        // the room should still be able to play a card by clicking it.
-        if (!pointerIsHeld()) aimFrom(event.clientX, event.clientY)
-        if (document.pointerLockElement === canvas) look(event.movementX, event.movementY)
-        else if (dragging) look(event.movementX, event.movementY)
-      }
-      const onMouseDown = (event: MouseEvent) => {
-        if (behindATap()) return
-        // A thing that can be taken hold of answers the click before anything
-        // else does. This is the table and only the table: on the walk nothing
-        // is pickable, the ray is never traced, and the two branches below are
-        // the whole of what a click has ever done.
-        if (grimmelActive && castOnClick && pointerIsHeld()) {
-          cast()
-          return
-        }
-        if (takeWhatIsUnder(pointerIsHeld() ? RETICLE : aimFrom(event.clientX, event.clientY))) {
-          return
-        }
-        // A locked duel already aims at the rival. The first click can strike.
-        if (
-          castOnClick &&
-          aiming &&
-          (document.pointerLockElement === canvas || (drive && thirdPerson?.lockOn))
-        ) {
-          cast()
-          return
-        }
-        dragging = true
-        canvas?.requestPointerLock?.()
-      }
-      const onMouseUp = () => {
-        dragging = false
-      }
+      const gestures = sceneGestures({
+        walk,
+        look,
+        aim: aimFrom,
+        take: takeWhatIsUnder,
+        cast,
+        reticle: RETICLE,
+        touch: () => {
+          touch = true
+        },
+        stick: () => joystick.finger,
+        locked: pointerIsHeld,
+        lock: () => {
+          void canvas?.requestPointerLock?.()
+        },
+        sound: letItSound,
+        aiming: () => aiming,
+        canWalk: () => !aiming && !$comfort.jumpOnly && !inputDisabled,
+        lockedShot: () => Boolean(grimmelActive && castOnClick && pointerIsHeld()),
+        castOnDown: () =>
+          Boolean(castOnClick && aiming && (pointerIsHeld() || (drive && thirdPerson?.lockOn))),
+      })
       const onPointerLockChange = () => {
         engaged = document.pointerLockElement === canvas
         if (!engaged) for (const code of Object.keys(pressed)) delete pressed[code]
@@ -3421,82 +3399,14 @@
         if (engaged) letItSound()
       }
 
-      // Touch: dragging the view looks around, the stick in the corner walks,
-      // and a tap that went nowhere is the cast — a phone has no pointer to
-      // lock, so the click-to-cast path is closed to it.
-      let lastTouch: { x: number; y: number } | null = null
-      /**
-       * Which finger is looking around, the way `stickFinger` names the one
-       * walking. `touches` is every finger on the glass, so a thumb parked on
-       * the stick is `touches[0]` and taking that one would freeze the camera
-       * for as long as the visitor is walking — and, having gone nowhere,
-       * would read as a tap and cast on its own at the end of it.
-       */
-      let lookFinger: number | null = null
-      const named = (list: TouchList, identifier: number | null) =>
-        Array.from(list).find((finger) => finger.identifier === identifier) ?? null
-      let travelled = 0
-      const onTouchStart = (event: TouchEvent) => {
-        // Whatever the browser says about its pointer, a finger settles it.
-        touch = true
-        touchedAt = performance.now()
-        // A phone has no pointer to lock, so the finger is the gesture.
-        letItSound()
-        if (lookFinger !== null) return
-        const finger = Array.from(event.changedTouches).find(
-          (candidate) => candidate.identifier !== joystick.finger,
-        )
-        if (!finger) return
-        lookFinger = finger.identifier
-        lastTouch = { x: finger.clientX, y: finger.clientY }
-        travelled = 0
-      }
-      const onTouchMove = (event: TouchEvent) => {
-        touchedAt = performance.now()
-        const finger = named(event.changedTouches, lookFinger)
-        if (!finger || !lastTouch) return
-        const dx = finger.clientX - lastTouch.x
-        const dy = finger.clientY - lastTouch.y
-        travelled += Math.hypot(dx, dy)
-        look(dx * 1.6, dy * 1.6)
-        lastTouch = { x: finger.clientX, y: finger.clientY }
-      }
-      const onTouchEnd = (event: TouchEvent) => {
-        touchedAt = performance.now()
-        const finger = named(event.changedTouches, lookFinger)
-        if (!finger) return
-        if (lastTouch && travelled < TAP_SLOP) {
-          // A tap on a card is that card, and a tap on the wood is the cast. A
-          // phone has no reticle, so where the finger landed is the aim.
-          const took = takeWhatIsUnder(aimFrom(finger.clientX, finger.clientY))
-          if (!took && aiming) cast()
-        }
-        lastTouch = null
-        lookFinger = null
-      }
-      /** A finger the system took away never meant to cast. */
-      const onTouchCancel = (event: TouchEvent) => {
-        if (!named(event.changedTouches, lookFinger)) return
-        lastTouch = null
-        lookFinger = null
-      }
-
       const stopListening = listenToSceneInput(canvas, {
+        ...gestures.handlers,
         blur: () => {
           for (const key of Object.keys(pressed)) delete pressed[key]
           joystick.reset()
-          dragging = false
-          lastTouch = null
-          lookFinger = null
+          gestures.reset()
           velocity = [0, 0]
         },
-        mouseDown: onMouseDown,
-        mouseMove: onMouseMove,
-        mouseUp: onMouseUp,
-        touchStart: onTouchStart,
-        touchMove: onTouchMove,
-        touchEnd: onTouchEnd,
-        touchCancel: onTouchCancel,
         keyDown: onKeyDown,
         keyUp: onKeyUp,
         pointerLockChange: onPointerLockChange,
@@ -3895,9 +3805,7 @@
         if (drive && inputDisabled) {
           for (const key of Object.keys(pressed)) delete pressed[key]
           if (joystick.finger !== null) joystick.reset()
-          dragging = false
-          lastTouch = null
-          lookFinger = null
+          gestures.reset()
         }
         let { strafe, advance, moving, running } = sceneWalk(
           inputDisabled ? {} : pressed,
@@ -3969,8 +3877,18 @@
             wanted = [direction[0] * pace, direction[1] * pace]
           }
         }
-        // Nothing is being carried across a jump or out of jump-only mode: the
-        // visitor arrives at a stand, the way anyone put down somewhere does.
+        if (walk)
+          wanted = walk.steer(
+            {
+              at: pointer,
+              pace,
+              delta,
+              moving,
+              enabled:
+                walking && !seated && !pilot && !aiming && !gangwayWalk && !concertView.active,
+            },
+            wanted,
+          )
         const stride =
           walking && !seated ? (drive?.stride ?? walkStep)(velocity, wanted, delta) : null
         velocity = stride?.velocity ?? [0, 0]
@@ -4594,6 +4512,22 @@
         else if (turned || tilted) lookFrom(yaw, pitch)
 
         const standingId = standing?.id ?? null
+        walk?.update({
+          camera,
+          picker,
+          visible,
+          plan: walked,
+          at: pointer,
+          heading: yaw,
+          pitch,
+          room: standingId,
+          available: crossing?.to ?? null,
+          cross: takeLink,
+          reset: () => {
+            yaw = pitch = lookPitch = 0
+            report()
+          },
+        })
         onWalkPose?.({
           position: pointer,
           running,
@@ -5143,7 +5077,7 @@
        feed is inset in the top right and the read-outs are along the bottom.
        See `TourSoundControls`. -->
   {#if ready && !unavailable && gangwayPresentation !== 'cutaway'}
-    <TourSoundControls labels={soundLabels} />
+    {#if !walk}<TourSoundControls labels={soundLabels} />{/if}
     <TourPassage control={passage} {french} calm={$reducedMotion} />
     {#if availableLink?.link.retractable && !gangwayLockdown}
       <button
@@ -5217,14 +5151,10 @@
         class="absolute bottom-4 left-4 h-28 w-28 touch-none rounded-full border bg-[#050505]/40 transition-colors"
         style:border-color={push > STICK_RIM ? 'rgb(255 215 0 / 0.9)' : 'rgb(255 215 0 / 0.35)'}
       >
-        <!-- The knob is 44px across, so half of it is the offset that centres it. -->
         <span
-          class="pointer-events-none absolute left-1/2 top-1/2 block h-11 w-11 rounded-full border border-[#FFD700]/70 bg-[#FFD700]/25"
-          style:transform="translate({(stick?.[0] ?? 0) * STICK_RADIUS - 22}px, {-(
-            stick?.[1] ?? 0
-          ) *
-            STICK_RADIUS -
-            22}px)"
+          class="pointer-events-none absolute block h-11 w-11 rounded-full border border-[#FFD700]/70 bg-[#FFD700]/25"
+          style:left={`calc(50% + ${(stick?.[0] ?? 0) * STICK_RADIUS - 22}px)`}
+          style:top={`calc(50% + ${-(stick?.[1] ?? 0) * STICK_RADIUS - 22}px)`}
         ></span>
       </div>
     {/if}

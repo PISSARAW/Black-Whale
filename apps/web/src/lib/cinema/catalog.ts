@@ -1,3 +1,4 @@
+import { additions } from './additions'
 import { clips } from './clips'
 import type { Locale } from '$lib/i18n/config'
 
@@ -11,7 +12,7 @@ type Translation = {
 type Character = { id: string; name: string }
 
 export const collections = {
-  films: { en: 'Films and trailers', fr: 'Films et bandes-annonces' },
+  films: { en: 'Films', fr: 'Films' },
   music: { en: 'Openings and soundscapes', fr: 'Génériques et ambiances' },
   archives: { en: 'Documentaries and reconstructions', fr: 'Documentaires et reconstitutions' },
   games: { en: 'Gameplay', fr: 'Jeux et démonstrations' },
@@ -25,6 +26,7 @@ export type Film = {
   copy: Record<Locale, Translation>
   cast: Character[]
   format?: 'clip'
+  spoilerThrough?: number
   chapters?: readonly [first: number, last: number]
   trailer?: {
     seconds: number
@@ -268,11 +270,12 @@ export const FILMS: readonly Film[] = [
       },
     },
   },
+  ...additions,
   ...clips,
 ]
 
 export function filmIsReadable(film: Film, limit: number | null | undefined): boolean {
-  return limit == null || (film.chapters !== undefined && film.chapters[1] <= limit)
+  return limit == null || (film.spoilerThrough ?? film.chapters?.[1] ?? Infinity) <= limit
 }
 
 export function readableFilms(limit: number | null | undefined) {

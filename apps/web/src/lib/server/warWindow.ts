@@ -5,7 +5,7 @@ import { parallelLanes } from '$lib/reading/storylines'
 import { foldSearch } from '$lib/search/text'
 import { readDataFile } from './data-files'
 import { relations } from './warRelations'
-import { warCases } from './warCases'
+import { dossiers } from './warDossiers'
 import { justiceName, visiblePeople, council, movements, type WindowFilters } from './warPeople'
 import type { WarTab } from '$lib/war/tabs'
 
@@ -95,8 +95,7 @@ export async function warView(view: WarTab, filters: WindowFilters) {
     case 'cases':
       return {
         view,
-        cases: warCases(chapter, locale),
-        hideout: await hideoutClues(chapter, locale),
+        files: await dossiers(filters, await hideoutClues(chapter, locale)),
       }
     case 'council':
       return { view, princes: await council(chapter, locale) }

@@ -18,14 +18,19 @@ const files: Case[] = [
         'Loberry voit la poupée.',
       ],
       [
+        'ch-369-kurapika-asks-who-already-knows-nen',
+        'Four Nen users stay silent.',
+        'Quatre initiés gardent le silence.',
+      ],
+      [
         'ch-370-silent-majority-kills-barrigen',
-        'Barrigen is attacked during the class.',
-        'Barrigen est attaqué pendant le cours.',
+        'Barrigen dies in eleven seconds.',
+        'Barrigen meurt en onze secondes.',
       ],
       [
         'ch-376-silent-majority-kills-myuhan',
         'The next attack targets Myuhan away from the class.',
-        'Une autre attaque vise Myuhan à l’écart du cours.',
+        'Myuhan est frappé aux toilettes.',
       ],
     ],
     hypothesis: [
@@ -37,6 +42,11 @@ const files: Case[] = [
     key: 'twins',
     question: ['Did both twins escape?', 'Les deux sœurs ont-elles réussi à fuir ?'],
     evidence: [
+      [
+        'ch-383-melody-covers-the-twins-escape',
+        'Melody begins her solo.',
+        'Melody commence son solo.',
+      ],
       [
         'ch-383-kacho-and-fugetsu-attempt-to-escape',
         'Kacho and Fugetsu try to leave together.',
@@ -78,7 +88,17 @@ const files: Case[] = [
       'La mort du corps exclut-elle Halkenburg de la succession ?',
     ],
     evidence: [
+      [
+        'ch-404-halkenburg-takes-balsamilco-s-body',
+        'Halkenburg takes over Balsamilco’s body.',
+        'Halkenburg prend le corps de Balsamilco.',
+      ],
       ['ch-404-halkenburg-s-body-dies', 'His original body dies.', 'Son corps d’origine meurt.'],
+      [
+        'ch-411-halkenburg-calls-benjamin-from-balsamilco-s-body',
+        'Benjamin takes a call from his aide.',
+        'Benjamin reçoit un appel de son aide de camp.',
+      ],
       [
         'ch-413-halkenburg-s-burial-confirms-his-soul-survives',
         'Nasubi confirms his rights persist while his soul survives.',
@@ -98,7 +118,7 @@ export function warCases(chapter: number, locale: Locale) {
       .map(([id, en, fr]) => ({ id, chapter: Number(id.split('-')[1]), text: i ? fr : en }))
       .filter((item) => item.chapter <= chapter)
     if (!evidence.length) return []
-    const resolved = (file.key === 'rights' || file.key === 'twins') && evidence.length === 2
+    const resolved = file.key === 'twins' || (file.key === 'rights' && chapter >= 413)
     return [
       {
         key: file.key,

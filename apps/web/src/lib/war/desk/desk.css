@@ -1,0 +1,417 @@
+@import './tray.css';
+@import './folio.css';
+@import './navigation.css';
+
+.case-desk {
+  --ivory: #f3f0e9;
+  --gold: #efca62;
+  --muted: #a9b8bd;
+  --ink: #091217;
+  --line: #263942;
+  --tray: 61px;
+  --controls: var(--tool-height, 0px);
+  --path: 43px;
+  --inset: clamp(20px, 1.96vw, 36px);
+  --sidebar: clamp(338px, 27vw, 432px);
+  --grid:
+    linear-gradient(#b3dee707 1px, transparent 1px) center / 48px 48px,
+    linear-gradient(90deg, #b3dee707 1px, transparent 1px) center / 48px 48px,
+    radial-gradient(ellipse at 50% 50%, #132e38, #091820 76%, #08141a);
+  font: 500 0.92rem/1.5 var(--font-sans);
+  color: var(--ivory);
+  background: var(--ink);
+  min-height: calc(100dvh - var(--header-height));
+}
+:where(.case-desk) :where(button, summary) {
+  background: none;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.case-desk :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.case-desk :where(h1, h2, h3, p) {
+  margin: 0;
+  letter-spacing: normal;
+}
+.case-desk :where(svg) {
+  flex: none;
+}
+.case-desk :where(button:disabled) {
+  opacity: 0.42;
+  cursor: default;
+}
+.case-desk :where(a, button, summary, [role='slider']):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+:where(.case-desk) .investigation {
+  position: relative;
+}
+:where(.case-desk) .investigation.full {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--ink);
+  --header-height: 0px;
+  --tray: 0px;
+  --controls: 56px;
+  overflow: auto;
+}
+body:has(.case-desk .investigation.full) {
+  overflow: hidden;
+}
+body:has(.case-desk) .app-header {
+  background: #09151b;
+  border-color: transparent;
+}
+body:has(.case-desk) .app-header .brand {
+  justify-self: start;
+}
+
+:where(.case-desk) .worktop,
+:where(.case-desk) .closed {
+  min-height: 530px;
+  height: calc(100dvh - var(--header-height) - var(--tray) - var(--controls) - var(--path));
+}
+:where(.case-desk) .closed {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  padding: var(--inset);
+  --tray: 0px;
+  background: var(--grid);
+}
+:where(.case-desk) .closed a {
+  color: var(--gold);
+}
+:where(.case-desk) .worktop {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'question stage' 'evidence stage';
+  isolation: isolate;
+}
+:where(.case-desk) .question,
+:where(.case-desk) .evidence {
+  background: #0a1419;
+  border-right: 1px solid var(--line);
+  padding-inline: var(--inset);
+}
+:where(.case-desk) .question {
+  grid-area: question;
+}
+:where(.case-desk) .viewfinder {
+  position: relative;
+  display: block;
+  height: clamp(105px, 19vh, 230px);
+  width: calc(100% + var(--inset) * 2);
+  margin-inline: calc(-1 * var(--inset));
+  overflow: hidden;
+}
+:where(.case-desk) .viewfinder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+:where(.case-desk) .viewfinder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 46%, #061119c7);
+}
+:where(.case-desk) .viewfinder span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: absolute;
+  bottom: 0.88rem;
+  left: var(--inset);
+  font-size: 0.82rem;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+:where(.case-desk) .viewfinder:hover span {
+  color: var(--gold);
+}
+:where(.case-desk) .case-state,
+:where(.case-desk) .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font: 500 0.73rem/1.5 var(--font-mono);
+}
+:where(.case-desk) .case-state {
+  margin-top: clamp(1rem, 2.4vh, 1.9rem);
+}
+:where(.case-desk) .case-state i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+}
+:where(.case-desk) .case-state span,
+:where(.case-desk) .eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+:where(.case-desk) .question h1,
+:where(.case-desk) .closed h1 {
+  font: 400 clamp(1.47rem, 1.94vw, 2rem)/1.23 var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.036em;
+  margin: 0.52rem 0 0.76rem;
+}
+:where(.case-desk) .question .lede {
+  color: #abbabe;
+  font: 450 clamp(0.85rem, 0.995vw, 0.97rem)/1.55 var(--font-sans);
+  text-wrap: pretty;
+}
+:where(.case-desk) .evidence {
+  grid-area: evidence;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+:where(.case-desk) .clue-counter {
+  margin-top: clamp(0.65rem, 2.1svh, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  border-bottom: 1px solid var(--line);
+}
+:where(.case-desk) .clue-counter h2 {
+  font: 600 0.91rem/1.3 var(--font-sans);
+}
+:where(.case-desk) .clue-counter h2 span {
+  font: 500 0.71rem var(--font-mono);
+  color: var(--muted);
+  margin-left: 0.5rem;
+}
+:where(.case-desk) .clue-counter button {
+  color: var(--muted);
+  font-size: 0.77rem;
+  min-height: 40px;
+}
+:where(.case-desk) .clue-stack {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-color: #586b72 transparent;
+  scrollbar-width: thin;
+  position: relative;
+  overscroll-behavior: contain;
+}
+:where(.case-desk) .clue-stack article {
+  position: relative;
+}
+:where(.case-desk) .clue-stack article::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  inset-block: 0;
+  width: 1px;
+  background: #38515b;
+}
+:where(.case-desk) .clue-stack article:first-child::before {
+  top: 50%;
+}
+:where(.case-desk) .clue-stack article:first-child.expanded::before {
+  top: 24px;
+}
+:where(.case-desk) .clue-stack article:last-child:not(.expanded)::before {
+  bottom: 50%;
+}
+:where(.case-desk) .clue-stack article:only-child::before {
+  display: none;
+}
+:where(.case-desk) .clue-row {
+  display: flex;
+  align-items: center;
+  gap: 0.66rem;
+  min-height: clamp(46px, 6.1svh, 62px);
+}
+:where(.case-desk) .retain {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 21px;
+  height: 42px;
+  cursor: pointer;
+}
+:where(.case-desk) .retain span {
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #79919a;
+  background: #0a1419;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px #0a1419;
+  pointer-events: none;
+}
+:where(.case-desk) .retain input {
+  appearance: none;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+:where(.case-desk) .retain input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+:where(.case-desk) .retain input:checked + span {
+  border-color: var(--gold);
+}
+:where(.case-desk) .retain input:checked + span:before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+}
+:where(.case-desk) .retain:hover span,
+:where(.case-desk) .expanded .retain span {
+  background: #785d1e;
+  outline: 1px solid #e6c46c;
+  outline-offset: 2px;
+}
+:where(.case-desk) .clue-row button {
+  flex: 1;
+  text-align: left;
+  min-height: 44px;
+  font-size: clamp(0.82rem, 0.97vw, 0.94rem);
+  line-height: 1.4;
+  color: #edf0ec;
+  padding-block: 0.4rem;
+}
+:where(.case-desk) .omitted .clue-row button {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+:where(.case-desk) .clue-row a,
+:where(.case-desk) .references a {
+  display: flex;
+  gap: 0.22rem;
+  align-items: center;
+  white-space: nowrap;
+  font: 500 0.73rem var(--font-mono);
+  color: #9eafb5;
+  padding-block: 0.72rem;
+}
+:where(.case-desk) .clue-row a:hover,
+:where(.case-desk) .clue-row button:hover,
+:where(.case-desk) .clue-row button[aria-expanded='true'],
+:where(.case-desk) .clue-counter button:hover,
+:where(.case-desk) .references a:hover {
+  color: var(--gold);
+}
+:where(.case-desk) .clue-stack article p {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #b8c5cb;
+  padding: 0.05rem 0.45rem 0 2rem;
+}
+:where(.case-desk) .references {
+  display: flex;
+  gap: 1rem;
+  padding: 0 0 0.5rem 2rem;
+}
+:where(.case-desk) .desk-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 56px;
+  border-top: 1px solid var(--line);
+}
+.case-desk .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 550 0.88rem/1.3 var(--font-sans);
+  color: var(--gold);
+  min-height: 44px;
+}
+:where(.case-desk) .desk-actions .cta {
+  width: 100%;
+}
+.case-desk .cta:hover {
+  color: #ffebaf;
+}
+:where(.case-desk) .workspace {
+  grid-area: stage;
+  min-width: 0;
+  min-height: 0;
+  background: var(--grid);
+  position: relative;
+}
+:where(.case-desk) .workspace.reading {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  overflow: hidden;
+  background: #080f13;
+}
+@media (max-height: 800px) and (min-width: 821px) {
+  .case-desk {
+    --tray: 54px;
+  }
+  :where(.case-desk) .viewfinder {
+    height: clamp(94px, 15vh, 127px);
+  }
+  :where(.case-desk) .question h1 {
+    font-size: clamp(1.38rem, 1.78vw, 1.7rem);
+    margin: 0.42rem 0 0.6rem;
+  }
+  :where(.case-desk) .case-state {
+    margin-top: 0.92rem;
+  }
+  :where(.case-desk) .question .lede {
+    font-size: 0.84rem;
+    line-height: 1.43;
+  }
+  :where(.case-desk) .clue-counter {
+    margin-top: 0.6rem;
+  }
+  :where(.case-desk) .desk-actions {
+    min-height: 49px;
+  }
+}
+@media (max-height: 685px) and (min-width: 821px) {
+  :where(.case-desk) .viewfinder {
+    height: 75px;
+  }
+  :where(.case-desk) .question .lede {
+    display: none;
+  }
+}
+@media (min-width: 821px) and (max-width: 1170px) and (max-height: 800px) {
+  .case-desk .viewfinder {
+    height: clamp(74px, 11vh, 96px);
+  }
+}
+@media (min-width: 1171px) and (max-height: 745px) {
+  .case-desk .viewfinder {
+    height: clamp(80px, 13vh, 100px);
+  }
+}
+@media (max-width: 980px) and (min-width: 821px) {
+  .case-desk .cast-marker strong {
+    font-size: 0.77rem;
+  }
+}

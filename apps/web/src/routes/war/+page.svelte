@@ -1,6 +1,6 @@
 <script lang="ts">
   import RoyalCouncil from '$lib/war/council/RoyalCouncil.svelte'
-  import Hideout from '$lib/war/Hideout.svelte'
+  import Desk from '$lib/war/desk/Desk.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { warPages } from '$lib/war/pages'
   import { collectionSchema } from '$lib/seo/schema'
@@ -60,6 +60,8 @@
       {fr}
     />
   {/key}
+{:else if panel.view === 'cases'}
+  <Desk files={panel.files} chapter={data.chapter} max={data.max} />
 {:else}
   <div class="war-desk" data-hatsu-pass>
     <header>
@@ -188,30 +190,6 @@
             </details>
           {/if}
           <a href={jump('network', edge.to)}>{edge.to}</a>
-        </article>
-      {:else}<p>{empty}</p>{/each}
-    {:else if panel.view === 'cases'}
-      {#if panel.hideout.length}
-        {#key panel.hideout}
-          <Hideout clues={panel.hideout} {fr} />
-        {/key}
-      {/if}
-      {#each panel.cases as file (file.key)}
-        <article id={file.key}>
-          <small
-            >{file.resolved
-              ? fr
-                ? 'Résolu'
-                : 'Resolved'
-              : fr
-                ? 'Question ouverte'
-                : 'Open question'}</small
-          >
-          <h2>{file.question}</h2>
-          <p><b>{fr ? 'Piste à examiner' : 'Hypothesis to test'}</b> · {file.hypothesis}</p>
-          {#each file.evidence as clue (clue.id)}
-            <p><a href={$link('/events/' + clue.id)}>Ch. {clue.chapter} ↗</a> · {clue.text}</p>
-          {/each}
         </article>
       {:else}<p>{empty}</p>{/each}
     {:else if panel.view === 'positions'}

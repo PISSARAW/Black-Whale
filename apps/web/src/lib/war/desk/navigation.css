@@ -1,0 +1,229 @@
+:where(.case-desk) .desk-tools,
+:where(.case-desk) .desk-tools :where(button),
+:where(.case-desk) .views,
+:where(.case-desk) .desk-path,
+:where(.case-desk) .desk-path :where(summary, a, label),
+:where(.case-desk) .context-actions,
+:where(.case-desk) .case-search {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 0.47rem;
+}
+:where(.case-desk) .desk-tools {
+  font-size: 0.88rem;
+  justify-content: space-between;
+  gap: 1.55rem;
+  color: #c5d0d5;
+  position: relative;
+  z-index: 81;
+  padding-inline: var(--inset);
+  height: var(--controls);
+  background: #09151b;
+}
+:where(.case-desk) .desk-tools button,
+:where(.case-desk) .desk-path summary,
+:where(.case-desk) .basis {
+  min-height: 42px;
+  position: relative;
+}
+:where(.case-desk) .desk-path {
+  padding: 0 var(--inset);
+  height: var(--path);
+  position: relative;
+  z-index: 20;
+  gap: 0.85rem;
+  font-size: 0.81rem;
+  border-bottom: 1px solid var(--line);
+  background: #0b191f;
+  color: #afc0c5;
+}
+:where(.case-desk) .desk-path details {
+  position: relative;
+}
+:where(.case-desk) .desk-path summary {
+  font-size: 0.9rem;
+  color: var(--ivory);
+}
+:where(.case-desk) .desk-path strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:where(.case-desk) .desk-path .slash {
+  color: #68808a;
+}
+:where(.case-desk) .desk-path summary::-webkit-details-marker {
+  display: none;
+}
+:where(.case-desk) .context-actions {
+  margin-left: auto;
+  gap: 1.45rem;
+}
+:where(.case-desk) .context-actions a {
+  min-height: 40px;
+}
+:where(.case-desk) .desk-path form {
+  padding-left: 1rem;
+}
+:where(.case-desk) .desk-path summary:hover,
+:where(.case-desk) .desk-tools button:hover,
+:where(.case-desk) .basis:hover,
+:where(.case-desk) .views [aria-pressed='true'],
+:where(.case-desk) .desk-path a:is(:hover, [aria-current]) {
+  color: var(--gold);
+}
+:where(.case-desk) .views {
+  height: 100%;
+  gap: clamp(1rem, 1.9vw, 2.25rem);
+  flex: none;
+}
+:where(.case-desk) .views button {
+  height: 100%;
+  position: relative;
+}
+:where(.case-desk) .views button sup {
+  font: 500 0.68rem var(--font-mono);
+  color: var(--gold);
+}
+:where(.case-desk) .views [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+}
+:where(.case-desk) .desk-path details nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 12rem;
+  background: #10212a;
+  box-shadow: 0 12px 30px #0007;
+  border: 1px solid var(--line);
+  padding: 0.45rem;
+}
+:where(.case-desk) .desk-path details nav a {
+  display: block;
+  padding: 0.68rem;
+}
+:where(.case-desk) .basis {
+  color: var(--ivory);
+  font-size: 0.81rem;
+}
+:where(.case-desk) .basis select {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+:where(.case-desk) .basis:focus-within {
+  outline: 1px solid var(--gold);
+}
+:where(.case-desk) .desk-tools .screen {
+  min-width: 28px;
+  justify-content: center;
+}
+:where(.case-desk) .case-search {
+  flex: 1;
+  min-width: 0;
+  max-width: 39rem;
+  position: relative;
+  height: 46px;
+  padding-inline: 1rem;
+  background: #f7f2e5;
+  color: #2d4858;
+  border-radius: 12px;
+  gap: 0.7rem;
+  box-shadow: 0 2px 6px #0002;
+}
+:where(.case-desk) .case-search input {
+  font: 450 0.9rem var(--font-sans);
+  color: #172d39;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  padding: 0;
+}
+:where(.case-desk) .case-search input::placeholder {
+  color: #425d6b;
+  opacity: 1;
+}
+:where(.case-desk) .case-search:focus-within {
+  outline: 2px solid var(--gold);
+}
+:where(.case-desk) .case-search .matches {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: min(23rem, 88vw);
+  width: 100%;
+  max-height: min(65vh, 28rem);
+  overflow: auto;
+  background: #fbf8ef;
+  color: #19303b;
+  border-radius: 10px;
+  box-shadow: 0 14px 40px #0006;
+  padding: 0.35rem;
+}
+:where(.case-desk) .case-search .matches button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  white-space: normal;
+  font-size: 0.86rem;
+  gap: 0.7rem;
+  border-radius: 6px;
+  padding: 0.62rem 0.75rem;
+}
+:where(.case-desk) .case-search .matches p {
+  padding: 1rem;
+  white-space: normal;
+}
+:where(.case-desk) .case-search .matches small {
+  font-size: 0.74rem;
+  flex: none;
+  max-width: 42%;
+  text-align: right;
+  color: #45616c;
+}
+:where(.case-desk) .case-search .matches button:is(:hover, [aria-selected='true']) {
+  color: #11262f;
+  background: #e0e9e9;
+}
+@media (min-width: 1171px) {
+  :where(.case-desk) .investigation:not(.full) .desk-tools {
+    position: fixed;
+    top: 0;
+    left: clamp(12.5rem, 14.4vw, 16.5rem);
+    right: clamp(20.3rem, 23.5vw, 33rem);
+    height: var(--header-height);
+    padding: 0;
+    background: transparent;
+  }
+}
+@media (max-width: 1300px) {
+  :where(.case-desk) .views {
+    gap: 1rem;
+  }
+  :where(.case-desk) .desk-tools {
+    gap: 1.05rem;
+    font-size: 0.835rem;
+  }
+}
+@media (max-width: 1170px) {
+  .case-desk {
+    --tool-height: 56px;
+  }
+  :where(.case-desk) .case-search {
+    height: 41px;
+  }
+}

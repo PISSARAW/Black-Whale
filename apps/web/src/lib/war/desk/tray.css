@@ -1,0 +1,65 @@
+:where(.case-desk) .file-tray,
+:where(.case-desk) .files,
+:where(.case-desk) .index-tab,
+:where(.case-desk) .file-tray > a {
+  display: flex;
+  align-items: center;
+}
+:where(.case-desk) .file-tray {
+  height: var(--tray);
+  padding: 0 1.15vw;
+  color: #cad3d6;
+  background: #0b181e;
+  border-top: 1px solid #354952;
+}
+:where(.case-desk) .files {
+  position: relative;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  height: 100%;
+}
+:where(.case-desk) .index-tab {
+  position: relative;
+  justify-content: center;
+  gap: clamp(0.5rem, 0.75vw, 0.9rem);
+  padding: 0 0.6vw;
+  height: 100%;
+  min-width: 0;
+  flex: 1 0 20%;
+  scroll-snap-align: center;
+}
+:where(.case-desk) .index-tab small {
+  font: 500 0.75rem var(--font-mono);
+  color: #829aa4;
+}
+:where(.case-desk) .index-tab strong {
+  font: 500 clamp(0.81rem, 1vw, 0.96rem)/1.3 var(--font-sans);
+  letter-spacing: -0.012em;
+}
+:where(.case-desk) .index-tab span {
+  display: flex;
+  color: #95afb9;
+}
+:where(.case-desk) .index-tab[aria-current] {
+  background: #e5bc540b;
+  box-shadow: inset 0 2px var(--gold);
+}
+:where(.case-desk) .index-tab:is(:hover, [aria-current]) :is(small, strong),
+:where(.case-desk) .file-tray > a:hover {
+  color: var(--gold);
+}
+:where(.case-desk) .file-tray > a {
+  height: 100%;
+  min-width: 3vw;
+  justify-content: center;
+}
+:where(.case-desk) .file-tray a:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 1080px) {
+  :where(.case-desk) .index-tab {
+    flex-basis: max(20%, 192px);
+  }
+}

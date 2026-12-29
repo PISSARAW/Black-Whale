@@ -1,3 +1,21 @@
+<script module lang="ts">
+  const SECTIONS = [
+    'chapters',
+    'method',
+    'departures',
+    'rooms',
+    'levels',
+    'solids',
+    'unfurnished',
+    'joins',
+    'walls',
+  ] as const
+
+  export function isRegisterSection(id: string) {
+    return id === 'register' || SECTIONS.some((section) => section === id)
+  }
+</script>
+
 <script lang="ts">
   import Annex from './Annex.svelte'
   import { roomPhoto } from '$lib/photos'
@@ -79,18 +97,6 @@
     french ? `chap. ${chapter}` : `ch. ${chapter}`,
   )
 
-  const SECTIONS = [
-    'chapters',
-    'method',
-    'departures',
-    'rooms',
-    'levels',
-    'solids',
-    'unfurnished',
-    'joins',
-    'walls',
-  ] as const
-
   // The same matching the walk's finder uses, so a query that finds a room here
   // finds it there. It lives in `$lib/tour/search` and is tested on its own.
   const matches = $derived(
@@ -151,9 +157,6 @@
 
 <div id="register" class="archive-page">
   <header class="mb-8">
-    <a class="float-right text-sm text-[#FFD700]" href="#sources"
-      >{french ? 'Retour à l’explorateur' : 'Back to explorer'} ↑</a
-    >
     <p class="text-[10px] uppercase tracking-widest text-[#FFD700]/70">
       <a class="hover:text-[#FFD700]" href={$link('/tour')}>{$t.nav.virtualTour}</a>
       <span class="text-[#FFFFF0]/30"> / </span>{$t.tourSources.breadcrumb}

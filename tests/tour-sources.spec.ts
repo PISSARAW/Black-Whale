@@ -72,7 +72,31 @@ test('links a question to room 1014, its deck, the graph and its chapters', asyn
   await expect(page.locator('#sources .shelf .row').first()).toBeVisible()
   await page.locator('#sources .shelf .row').first().click()
   await expect(page.locator('#sources .caption a')).toHaveAttribute('href', /tour\?space=/)
-  await expect(page.locator('#register #rooms')).toBeAttached()
+  await expect(page.locator('#register')).toHaveCount(0)
+})
+test('only mounts the register on demand and keeps the selected view on close', async ({
+  page,
+}) => {
+  await open(page)
+  await expect(page.locator('#register')).toHaveCount(0)
+  await page.locator('#sources .modes').getByRole('button', { name: 'Liens' }).click()
+  await library(page)
+  await page.getByRole('link', { name: 'Registre complet' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Registre complet' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.locator('#rooms')).toBeAttached()
+  await dialog.getByRole('button', { name: 'Fermer', exact: true }).click()
+  await expect(page.locator('#register')).toHaveCount(0)
+  await expect(page.locator('#sources .graph')).toBeVisible()
+  await expect(page).toHaveURL(/view=graph#sources$/)
+  await page.locator('#sources .method').click()
+  await expect(dialog.locator('#method[open]')).toBeInViewport()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#register')).toHaveCount(0)
+  await page.goto('/fr/tour/sources#rooms')
+  await expect(dialog.locator('#rooms input[type=search]').first()).toBeInViewport()
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(dialog.locator('#rooms input[type=search]').first()).toBeInViewport()
 })
 test('retains the plan and evidence when the browser has no WebGL', async ({ page }) => {
   await page.addInitScript(() => {

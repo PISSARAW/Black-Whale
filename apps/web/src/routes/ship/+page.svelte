@@ -32,6 +32,7 @@
   import TrailLog from './TrailLog.svelte'
   import ShipSearch from './ShipSearch.svelte'
   import { locateCharacter, readKeys, storeKeys, shipEntries } from './shipSearch'
+  import { returnToTimeline } from '$lib/reading/timelineLinks'
   import './ship.css'
   import './cartography.css'
   import './mobile.css'
@@ -262,7 +263,7 @@
         data-hatsu-pass
         href={$link('/earth?eventId=' + encodeURIComponent(eventSourceId))}>Hunter Earth ↗</a
       >
-      <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}>
+      <a data-hatsu-pass href={$link(returnToTimeline(page.url.searchParams, eventSourceId))}>
         {$t.discovery.event.openTimeline} →
       </a>
     {/if}
@@ -302,6 +303,17 @@
     </div>
     <header class="ship-heading">
       <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
+        {#if eventSourceId && (page.url.searchParams.get('from') === 'timeline' || page.url.searchParams.has('timeline'))}
+          <span class="ship-sources resume-timeline">
+            <a
+              data-hatsu-pass
+              href={$link(returnToTimeline(page.url.searchParams, eventSourceId))}
+              aria-label={$locale === 'fr' ? 'Retour à la chronologie' : 'Back to timeline'}
+            >
+              <span aria-hidden="true">←</span> <span class="resume-label">{$t.ship.timeline}</span>
+            </a>
+          </span>
+        {/if}
         <h1 aria-label="Black Whale 01">
           {#if mapState.selectedTier}
             <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
@@ -394,3 +406,33 @@
     <ShipTimeline {data} {ship} reconstructing={reader && !!mapState.positionFilter} />
   </section>
 </div>
+
+<style>
+  .ship-breadcrumb .resume-timeline {
+    display: flex;
+    margin: 0;
+    color: var(--accent-gold-bright);
+    flex: none;
+  }
+  .resume-timeline a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding-inline: 0.35rem;
+    text-decoration: none;
+  }
+  .resume-timeline a:hover {
+    color: var(--paper);
+  }
+  @media (max-width: 760px) {
+    .resume-label {
+      display: none;
+    }
+    .resume-timeline a {
+      font-size: 1.2rem;
+      justify-content: center;
+      min-width: 36px;
+    }
+  }
+</style>

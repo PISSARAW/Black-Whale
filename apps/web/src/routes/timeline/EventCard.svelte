@@ -4,6 +4,7 @@
   import { publicText } from '$lib/i18n/publicText'
   import type { Snippet } from 'svelte'
   import type { Scene } from './navigation'
+  import { readingSearch } from './readingPosition'
   import { mapPath } from './sceneIndex'
 
   let {
@@ -95,7 +96,9 @@
   <a
     class="permalink"
     data-hatsu-pass
-    href={event.publicId ? $link('/events/' + event.publicId) : $link(mapPath(event))}
+    href={event.publicId
+      ? $link('/events/' + event.publicId)
+      : $link(mapPath(event, readingSearch()))}
     aria-label={(fr ? 'Ouvrir la fiche' : 'Open event') + ' · ' + event.title}>↗</a
   >
 </article>

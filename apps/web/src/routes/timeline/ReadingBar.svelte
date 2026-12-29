@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { locale, t } from '$lib/i18n'
+  import { clockLabel } from './clock'
+  import { locale } from '$lib/i18n'
   import VoyagePlayer from '$lib/components/ship/VoyagePlayer.svelte'
-  import { anchors, type Scene } from './navigation'
+  import { type Scene } from './navigation'
   import TimeRail from './TimeRail.svelte'
   import type { Person } from './tracks'
-  import VoyageStrip from './VoyageStrip.svelte'
   import SceneReader from './SceneReader.svelte'
 
   let {
@@ -32,7 +32,6 @@
       sequence: event.sequence,
     })),
   )
-  let latest = $derived(anchors(items).at(-1)?.[0])
   let cinema = $derived($locale === 'fr' ? 'Lecture cinéma' : 'Cinema reader')
 
   export function stop() {
@@ -87,6 +86,7 @@
 <SceneReader bind:this={reader} {items} {jump} />
 <div class="reading-bar">
   <TimeRail
+    {expanded}
     {items}
     {active}
     {tracks}
@@ -96,12 +96,13 @@
     }}
   />
   <VoyagePlayer
+    showRange={false}
     {entries}
     {cursor}
     {playing}
     {step}
     bind:expanded
-    label={active.event.occurredAtLabel || $t.timeline.undated}
+    label={clockLabel(active.event, $locale)}
     ontoggle={() => (playing = !playing)}
   >
     <div class="more-tools">
@@ -114,15 +115,6 @@
       >
       <button onclick={cinemaMode}>▷ {cinema}</button>
     </div>
-    <VoyageStrip
-      {active}
-      {items}
-      {latest}
-      jump={(id) => {
-        stop()
-        jump(id)
-      }}
-    />
   </VoyagePlayer>
 </div>
 

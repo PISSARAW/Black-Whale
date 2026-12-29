@@ -3,7 +3,7 @@
   --gutter: 9.6rem;
   --columns: var(--gutter) repeat(var(--lanes), minmax(0, 1fr));
   --paper: #080e12;
-  --snap: calc(var(--reading-offset) + var(--head));
+  --snap: calc(var(--reading-offset) + var(--head-real, var(--head)));
   padding-top: 0.35rem;
   gap: 2.4vw;
   grid-template-columns: minmax(150px, 15%) minmax(0, 1fr);
@@ -48,6 +48,13 @@
   }
   & aside small {
     color: var(--text-muted);
+  }
+  & .focus-row {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  & .track-head:has(.focus-row) {
+    padding-top: 0.35rem;
   }
   & .track-head,
   & article {
@@ -161,11 +168,11 @@
     padding: 0.89rem 0.65rem;
     color: var(--text-muted);
   }
-  & .moment span:first-child {
+  & .moment .event-time {
     color: var(--accent-gold-bright);
     font-size: 0.8rem;
   }
-  & .moment span.uncertain {
+  & .moment .event-time.approximate {
     color: var(--text-secondary);
     font: 400 0.78rem var(--font-sans);
   }
@@ -372,8 +379,8 @@
       padding: 0.8rem 0 0;
       align-items: baseline;
     }
-    & .moment span:first-child,
-    & .moment span.uncertain,
+    & .moment .event-time,
+    & .moment .event-time.approximate,
     & .moment span {
       font-size: 0.71rem;
     }

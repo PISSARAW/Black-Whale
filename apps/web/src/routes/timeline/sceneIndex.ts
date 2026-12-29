@@ -1,10 +1,11 @@
+import { timelineContext } from '$lib/reading/timelineLinks'
 import type { Locale } from '$lib/i18n'
 import { publicText } from '$lib/i18n/publicText'
 import { foldSearch } from '$lib/search/text'
 import type { ShipEntry } from '$lib/components/ship/voyageSearch'
 import { deckAt, type Chapter, type Scene } from './navigation'
 
-export function mapPath(event: Scene['event']) {
+export function mapPath(event: Scene['event'], search: string) {
   const params = new URLSearchParams({ eventId: event.id })
   const slug = event.place?.slug
   const tier = deckAt(slug)
@@ -12,7 +13,8 @@ export function mapPath(event: Scene['event']) {
     params.set('tier', 'tier-' + tier)
     if (slug !== 'tier-' + tier) params.set('location', slug)
   }
-  return '/ship?' + params
+  params.set('from', 'timeline')
+  return '/ship?' + params + timelineContext(search, event.publicId)
 }
 
 export type SceneFilter = { label: string; ids: Set<string>; key?: string }

@@ -2,6 +2,7 @@
   import { locale, link, t } from '$lib/i18n'
   import { deckAt, roomAt, type Scene } from './navigation'
   import type { Person } from './tracks'
+  import { readingSearch } from './readingPosition'
   import { mapPath } from './sceneIndex'
   import Portrait from './Portrait.svelte'
   let { active, tracks = [] }: { active: Scene; tracks?: Person[] } = $props()
@@ -29,7 +30,7 @@
 <a
   class="ship-pointer"
   data-hatsu-pass
-  href={$link(mapPath(event))}
+  href={$link(mapPath(event, readingSearch()))}
   title={info}
   aria-label={$t.timeline.openOnMap(event.title) + ' · ' + info}
 >

@@ -1,17 +1,21 @@
 <script lang="ts">
   import { tick, onMount } from 'svelte'
-  import { readingPosition, syncAddress } from './readingPosition'
+  import { readingPosition, syncAddress, readingSearch } from './readingPosition'
   import { nearestScene, viewQuery, sharedKey, adjacentPeriod } from './viewState'
+  import { filterQuery, readFilters, isCharacter } from './readingFilters'
+  import { timelineContext } from '$lib/reading/timelineLinks'
   import { mobileReading } from './mobileReading'
   import { intervals } from './timeScale'
   import './reading.css'
   import { page } from '$app/state'
   import '../ship/ship.css'
-  import './toolbar.css'
   import './timeline.css'
+  import './toolbar.css'
   import type { PageData } from './$types'
   import { link, locale, t } from '$lib/i18n'
-  import { timeLabel, isInactiveUse } from './sceneLabels'
+  import { isInactiveUse } from './sceneLabels'
+  import SceneClock from './SceneClock.svelte'
+  import { clockLabel, clockNote } from './clock'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
@@ -42,17 +46,13 @@
   type Panel = 'follow' | 'compare' | 'parallel' | Scene
   let panel = $state<Panel | null>(null)
   let activeId = $state('')
+  let search = $derived(readingSearch())
+  let params = $derived(new URLSearchParams(search))
   let feedOrder = $derived<Order>(
-    !page.url.searchParams.has('compare') && page.url.searchParams.get('order') === 'chronological'
-      ? 'chronological'
-      : 'story',
+    !params.has('compare') && params.get('order') === 'chronological' ? 'chronological' : 'story',
   )
-  let trackOrder = $derived<Order>(
-    page.url.searchParams.get('order') === 'story' ? 'story' : 'chronological',
-  )
-  let sharedQuery = $derived(page.url.searchParams.get('shared'))
-  let filters = $state.raw<SceneFilter[]>([])
-  let character = $derived(filters.find(isCharacter))
+  let trackOrder = $derived<Order>(params.get('order') === 'story' ? 'story' : 'chronological')
+  let sharedQuery = $derived(params.get('shared'))
   let player = $state<ReadingBar>()
   let toolsHeight = $state(0)
   let tools: HTMLDivElement
@@ -67,8 +67,10 @@
       apply: applyFilter,
     }),
   )
+  let filters = $derived(readFilters(search, index))
+  let character = $derived(filters.find(isCharacter))
   let people = $derived(peopleIn(data.chapters))
-  let comparisonQuery = $derived(page.url.searchParams.get('compare'))
+  let comparisonQuery = $derived(params.get('compare'))
   let tracks = $derived(visibleTracks(comparisonQuery, people))
   let shared = $derived(sharedKey(sharedQuery, tracks))
   let comparing = $derived(tracks.length > 1)
@@ -94,7 +96,7 @@
     player?.stop()
     panel = next
   }
-  const query = () => viewQuery({ tracks, shared, order })
+  const query = () => ({ ...viewQuery({ tracks, shared, order }), ...filterQuery(filters) })
   const { followScroll, showAnchor, jump, mount } = readingPosition((id) => (activeId = id), query)
   function swipe(next: boolean) {
     if (!active) return
@@ -123,9 +125,6 @@
       : items[0]
     if (target) jump(target.event.id)
     else window.scrollTo({ top: 0, behavior: 'instant' })
-  }
-  function isCharacter(filter: SceneFilter) {
-    return !!filter.key?.startsWith('character:')
   }
   function applyFilter(next: SceneFilter, id?: string) {
     if (isCharacter(next) && comparing) setTrackIds([])
@@ -190,22 +189,10 @@
     selectChapter(number)
   }
   onMount(() => mount(tools.parentElement!))
-  let precisionHint = $derived($t.timeline.precision)
-  function timeHint(event: Event) {
-    const basis = event.occurredAtBasis
-    const claim =
-      basis && basis in precisionHint
-        ? precisionHint[basis as keyof typeof precisionHint]
-        : $t.timeline.timeOnEvent
-    // Provenance rides along in the same tooltip. It does not discount the
-    // time — it says which entries a reader can check against the page.
-    return event.occurredAtSource === 'community'
-      ? `${claim} · ${$t.timeline.communitySourced}`
-      : claim
-  }
 </script>
 
 <Seo
+  canonicalPath="/timeline"
   title={$t.timeline.seoTitle}
   description={$t.timeline.seoDescription}
   jsonLd={[
@@ -259,13 +246,7 @@
               : $t.timeline.flashbackOccurrence(event.ordinal)}</span
           >{/if}
         {#if event.occurredAtLabel || !event.isFlashback}
-          <span
-            class="event-time"
-            class:approximate={event.occurredAtBasis === 'bracketed'}
-            class:sourced={event.occurredAtSource === 'community'}
-            title={event.occurredAtLabel ? timeHint(event) : $t.timeline.undatedHint}
-            >{timeLabel(event, chronological, $locale)}</span
-          >
+          <SceneClock {scene} {open} full={chronological} />
         {/if}
       {/snippet}
       {#snippet powers()}{@render hatsuUses(event.abilityUses)}{/snippet}
@@ -279,11 +260,16 @@
       <a data-hatsu-pass href={$link('/events/' + scene.event.publicId)}
         >{fr ? 'Citer cet événement' : 'Cite this event'} →</a
       >
-      <a data-hatsu-pass href={$link('/earth?eventId=' + encodeURIComponent(scene.event.publicId))}
-        >Hunter Earth ↗</a
+      <a
+        data-hatsu-pass
+        href={$link(
+          '/earth?eventId=' +
+            encodeURIComponent(scene.event.publicId) +
+            timelineContext(search, scene.event.publicId),
+        )}>Hunter Earth ↗</a
       >
     {/if}
-    <a data-hatsu-pass href={$link(mapPath(scene.event))}
+    <a data-hatsu-pass href={$link(mapPath(scene.event, search))}
       >{fr ? 'Ouvrir sur la carte' : 'Open on map'} →</a
     >
   </nav>
@@ -336,7 +322,6 @@
       {order}
       {followScroll}
       {navigate}
-      {timeHint}
       {open}
       remove={(id) => compare(tracks.filter((p) => p.id !== id).map((p) => p.id))}
       reset={() => {
@@ -354,7 +339,10 @@
               <a
                 aria-current={active?.chapter.number === chapter.number ? 'location' : undefined}
                 href="#chapter-{chapter.number}"
-                onclick={() => player?.stop()}
+                onclick={(e) => {
+                  e.preventDefault()
+                  selectChapter(chapter.number)
+                }}
               >
                 <strong>{chapter.number}</strong><span>{chapter.title || $t.timeline.untitled}</span
                 >
@@ -467,9 +455,23 @@
               event.sequence,
             )}
           </div>
+          <div class="date-evidence">
+            <p class="detail-time">{clockLabel(event, $locale)}</p>
+            <p>{clockNote(event, $locale)}</p>
+            <small>
+              {event.occurredAtSource === 'community'
+                ? $t.timeline.communitySourced
+                : fr
+                  ? 'Référence'
+                  : 'Reference'} ·
+              {#if event.publicId}
+                <a data-hatsu-pass href={$link('/events/' + event.publicId)}
+                  >{$t.timeline.chapterLabel(scene.chapter.number)} ↗</a
+                >
+              {:else}{$t.timeline.chapterLabel(scene.chapter.number)}{/if}
+            </small>
+          </div>
           {#if event.art?.room}<img src={event.art.room} alt="" width="640" height="360" />{/if}
-          <p class="detail-time">{event.occurredAtLabel || $t.timeline.undated}</p>
-          <small>{event.occurredAtLabel ? timeHint(event) : $t.timeline.undatedHint}</small>
           {#if event.place}<p>{event.place.name}</p>{/if}
           <p>{event.summary}</p>
           {#if event.art?.participants.length}

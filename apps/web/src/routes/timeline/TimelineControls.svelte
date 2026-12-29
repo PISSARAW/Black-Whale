@@ -59,6 +59,7 @@
     onexit: () => void
   } = $props()
   let search: VoyageSearch
+  let landmarks = $state(false)
   let days = $derived(anchors(items))
   let day = $derived(active ? sceneDay(active.event) : null)
   let fr = $derived($locale === 'fr')
@@ -74,6 +75,7 @@
     return order === 'story' ? $t.timeline.storyOrder : fr ? 'Chronologique' : 'Chronological'
   })
   function keys(event: KeyboardEvent) {
+    if (event.key === 'Escape') landmarks = false
     if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.metaKey) return
     if (document.querySelector('dialog[open]')) return
     if (
@@ -87,7 +89,12 @@
 </script>
 
 <svelte:window onkeydown={keys} />
-<header class="ship-heading" class:storyline={!!storyline}>
+<header
+  id="timeline-landmarks"
+  class="ship-heading"
+  class:revealed={landmarks}
+  class:storyline={!!storyline}
+>
   <TimelineIntro {storyline} />
   {#if active}
     <div class="ship-breadcrumb">
@@ -96,6 +103,7 @@
         value={day ?? ''}
         onchange={(e) => {
           const target = days.find(([n]) => n === Number(e.currentTarget.value))
+          landmarks = false
           if (target) onjump(target[1].event.id)
         }}
       >
@@ -106,7 +114,10 @@
       <select
         aria-label={$t.timeline.quickChapterAccess}
         value={active.chapter.number}
-        onchange={(e) => onchapter(Number(e.currentTarget.value))}
+        onchange={(e) => {
+          landmarks = false
+          onchapter(Number(e.currentTarget.value))
+        }}
       >
         {#each chapters as chapter (chapter.id)}
           <option value={chapter.number}>{$t.timeline.chapterLabel(chapter.number)}</option>
@@ -128,7 +139,10 @@
   />
   <div class="ship-actions" class:comparing>
     <label class="mode">
-      <ShipIcon name="swap" /><span>{mode}</span>
+      <ShipIcon name="swap" /><span class="long">{mode}</span>
+      <span class="short"
+        >{order === 'chronological' ? (fr ? 'Par jour' : 'By day') : fr ? 'Récit' : 'Story'}</span
+      >
       <select
         aria-label={$t.timeline.orderLabel}
         value={order}
@@ -161,7 +175,9 @@
         onclick={onexit}
         aria-label={fr ? 'Revenir au fil' : 'Back to timeline'}
       >
-        <ShipIcon name="close" /><span>{fr ? 'Revenir au fil' : 'Back to timeline'}</span>
+        <ShipIcon name="close" /><span class="long"
+          >{fr ? 'Revenir au fil' : 'Back to timeline'}</span
+        ><span class="short">{fr ? 'Retour' : 'Back'}</span>
       </button>
     {:else}
       <button onclick={() => onpanel('parallel')} aria-haspopup="dialog">
@@ -189,6 +205,19 @@
           />
         </svg>
         {fr ? 'Comparer' : 'Compare'}
+      </button>
+    {/if}
+    {#if active}
+      <button
+        class="landmarks"
+        aria-controls="timeline-landmarks"
+        aria-expanded={landmarks}
+        class:active={landmarks}
+        aria-label={fr ? 'Repères du voyage' : 'Voyage landmarks'}
+        onclick={() => (landmarks = !landmarks)}
+      >
+        <ShipIcon name="event" />
+        {day ? (fr ? 'J' : 'D') + day + ' · ' : ''}{active.chapter.number}
       </button>
     {/if}
     <button
@@ -256,26 +285,5 @@
   }
   .ship-actions .leave :global(svg) {
     display: block;
-  }
-  @media (max-width: 1100px) {
-    .leave span {
-      display: none;
-    }
-  }
-  @media (max-width: 515px) {
-    .ship-actions :global(svg:not(.leave svg, .ship-expand svg)) {
-      display: none;
-    }
-    .ship-actions button:not(.ship-expand),
-    .ship-actions .mode {
-      padding-inline: 0.38rem;
-    }
-  }
-  @media (max-width: 360px) {
-    .ship-actions button:not(.ship-expand),
-    .ship-actions .mode {
-      padding-inline: 0.21rem;
-      font-size: 0.69rem;
-    }
   }
 </style>

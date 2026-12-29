@@ -1,10 +1,14 @@
 <script lang="ts">
   import { link, locale, t } from '$lib/i18n'
-  import { publicText } from '$lib/i18n/publicText'
+  import { clockLabel } from './clock'
+  import SceneClock from './SceneClock.svelte'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { followCards, followIndex, sceneDay, type Scene } from './navigation'
   import { periods, type Person, type Comparison, type Order } from './tracks'
+  import { readingSearch } from './readingPosition'
   import { mapPath } from './sceneIndex'
+  import JourneyFocus from './JourneyFocus.svelte'
+  import { journeyStops } from './journeyStops'
   import Portrait from './Portrait.svelte'
   import './trackView.css'
   import './parallelRows.css'
@@ -19,7 +23,6 @@
     order,
     followScroll,
     navigate,
-    timeHint,
     open,
     remove,
     reset,
@@ -32,7 +35,6 @@
     order: Order
     followScroll: (id: string) => void
     navigate: (id: string) => void
-    timeHint: (event: Scene['event']) => string
     open: (scene: Scene) => void
     remove: (id: string) => void
     reset: () => void
@@ -51,8 +53,17 @@
     const laterDay = byDay && day && day !== sceneDay(items[0]!.event)
     return laterDay ? $t.voyage.day(day) : $t.common.chapterShort(scene.chapter.number)
   }
+  let headHeight = $state(0)
+  let stops = $derived(
+    journeyStops(
+      items,
+      comparison.lanes,
+      items.findIndex((s) => s.event.id === active?.event.id),
+    ),
+  )
   let hovered = $state('')
   let focus = $state('')
+  let focused = $derived(tracks.findIndex((p) => p.id === focus))
   let emphasized = $derived(tracks.findIndex((p) => p.id === (hovered || focus)))
   let nearby = $derived(neighboringShared(items, active, comparison.lanes))
   function hover(e: PointerEvent, id: string) {
@@ -69,25 +80,13 @@
   function count(n: number) {
     return n + (fr ? ' scène' : ' scene') + (n === 1 ? '' : 's')
   }
-  function time(event: Scene['event']) {
-    const label = publicText(event.occurredAtLabel, $locale)
-    if (!label) return $t.timeline.undated
-    if (!byDay) return label
-    if (event.occurredAtHours === null) {
-      if (label.startsWith('≈')) return label
-      return '—'
-    }
-    const clock = label
-      .split('·')
-      .at(-1)
-      ?.trim()
-      .replace(/(\d{1,2})h(\d{2})/g, '$1 h $2')
-      .replace(/(\d)-(\d)/, '$1 – $2')
-    return (event.occurredAtBasis === 'derived' ? '≈ ' : '') + (clock ?? label)
-  }
 </script>
 
-<div class="timeline-layout journeys" style:--lanes={tracks.length}>
+<div
+  class="timeline-layout journeys"
+  style:--lanes={tracks.length}
+  style:--head-real={headHeight ? headHeight + 'px' : undefined}
+>
   <aside aria-label={label}>
     <p>{label}</p>
     <nav use:followIndex>
@@ -117,7 +116,7 @@
     {/if}
   </aside>
   <div class="reading-list" use:followCards={followScroll}>
-    <header class="track-head">
+    <header class="track-head" bind:clientHeight={headHeight}>
       <div class="period-nav">
         <button
           aria-label={byDay
@@ -148,7 +147,8 @@
           <button
             class="highlight"
             aria-pressed={focus === person.id}
-            title={(fr ? 'Mettre en évidence · ' : 'Highlight · ') + person.name}
+            title={(fr ? 'Parcourir les apparitions de ' : 'Browse appearances of ') + person.name}
+            aria-expanded={focus === person.id}
             onpointerenter={(e) => hover(e, person.id)}
             onpointerleave={() => (hovered = '')}
             onclick={() => (focus = focus === person.id ? '' : person.id)}
@@ -156,7 +156,7 @@
             <Portrait {person} />
             <span class="identity">
               <strong>{person.name}</strong>
-              <small>{count(comparison.counts[i] ?? 0)}</small>
+              <small>{stops(i).number} / {count(comparison.counts[i] ?? 0)}</small>
             </span>
           </button>
           <button
@@ -167,6 +167,20 @@
           >
         </div>
       {/each}
+      {#if focused >= 0 && tracks[focused]}
+        <div class="focus-row" style:--track-color={tracks[focused].color}>
+          <JourneyFocus
+            person={tracks[focused]}
+            {tracks}
+            stops={stops(focused)}
+            {navigate}
+            close={() => {
+              focus = ''
+              hovered = ''
+            }}
+          />
+        </div>
+      {/if}
     </header>
 
     {#each groups as group, i (group.key)}
@@ -204,7 +218,6 @@
             {#each group.scenes as scene, j (scene.event.id)}
               {@const row = group.rows[j]!}
               {@const event = scene.event}
-              {@const when = time(event)}
               {@const occupied = comparison.lanes.get(event.id) ?? []}
               {@const first = occupied[0] ?? 0}
               {@const last = occupied.at(-1) ?? first}
@@ -227,7 +240,7 @@
                         : 'During the day'}
                     <small
                       >{row.timed
-                        ? time(event)
+                        ? clockLabel(event, $locale, 'short')
                         : fr
                           ? 'Scènes distinctes'
                           : 'Separate scenes'}</small
@@ -245,21 +258,7 @@
                   style:--end={last}
                 >
                   <div class="moment">
-                    <span
-                      title={when === '—'
-                        ? fr
-                          ? 'Heure inconnue'
-                          : 'Time unknown'
-                        : timeHint(event)}
-                      aria-label={when === '—'
-                        ? fr
-                          ? 'Heure inconnue'
-                          : 'Time unknown'
-                        : undefined}
-                      class:unscheduled={when === '—'}
-                      class:uncertain={event.occurredAtHours === null}
-                      class:sourced={event.occurredAtSource === 'community'}>{when}</span
-                    >
+                    <SceneClock {scene} {open} full={!byDay} />
                     <span
                       >{$t.common.chapterShort(scene.chapter.number)}{#if event.isFlashback}
                         ↶{/if}</span
@@ -284,7 +283,7 @@
                         {#if event.place}
                           <a
                             data-hatsu-pass
-                            href={$link(mapPath(event))}
+                            href={$link(mapPath(event, readingSearch()))}
                             title={$t.timeline.openOnMap(event.title)}
                           >
                             <ShipIcon name="place" />{event.place.name}

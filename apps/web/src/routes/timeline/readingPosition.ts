@@ -3,6 +3,12 @@ import { replaceState } from '$app/navigation'
 import { page } from '$app/state'
 import type { viewQuery } from './viewState'
 
+// Shallow navigation updates page.state, while page.url still describes the initial load.
+export function readingSearch() {
+  const state = page.state as { timelineSearch?: string }
+  return state.timelineSearch ?? page.url.search
+}
+
 export function syncAddress(query: ReturnType<typeof viewQuery>, hash?: string) {
   const url = new SvelteURL(window.location.href)
   for (const [key, value] of Object.entries(query)) {
@@ -10,7 +16,8 @@ export function syncAddress(query: ReturnType<typeof viewQuery>, hash?: string) 
     else url.searchParams.delete(key)
   }
   if (hash !== undefined) url.hash = hash
-  if (url.href !== window.location.href) replaceState(url, page.state)
+  if (url.href !== window.location.href)
+    replaceState(url, { ...page.state, timelineSearch: url.search })
 }
 
 function align(row: HTMLElement) {
@@ -28,6 +35,8 @@ export function readingPosition(
   let selectedAt: number | undefined
   let pinned: HTMLElement | null = null
   let frame = 0
+  let pending = 0
+  let last = 0
 
   function release() {
     pinned = null
@@ -40,6 +49,14 @@ export function readingPosition(
       return
     selectedAt = undefined
     select(id)
+    if (last === window.scrollY) return
+    last = window.scrollY
+    // Native scrolling can produce many updates, but must never add history entries.
+    clearTimeout(pending)
+    pending = window.setTimeout(() => {
+      const row = sceneRow(id)
+      if (row?.id && !pinned) syncAddress(query(), row.id)
+    }, 120)
   }
   function settle() {
     cancelAnimationFrame(frame)
@@ -52,16 +69,20 @@ export function readingPosition(
   function showAnchor(target: HTMLElement) {
     release()
     select(target.querySelector<HTMLElement>('[data-scene]')?.dataset.scene ?? '')
+    clearTimeout(pending)
     pinned = target
     align(target)
-    selectedAt = window.scrollY
+    selectedAt = last = window.scrollY
     syncAddress(query(), target.id)
     settle()
   }
-  function jump(id: string) {
-    const row = document
+  function sceneRow(id: string) {
+    return document
       .querySelector<HTMLElement>('[data-scene="' + CSS.escape(id) + '"]')
       ?.closest('li')
+  }
+  function jump(id: string) {
+    const row = sceneRow(id)
     if (row) showAnchor(row)
   }
   function mount(node: HTMLElement) {
@@ -80,6 +101,7 @@ export function readingPosition(
     }
     return () => {
       release()
+      clearTimeout(pending)
       resize.disconnect()
       events.abort()
     }

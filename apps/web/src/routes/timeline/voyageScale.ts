@@ -1,7 +1,8 @@
 import type { Scene } from './navigation'
 import { sceneDay } from './navigation'
 import { minuteOfDay, daysOf } from './timeScale'
-import { publicText } from '$lib/i18n/publicText'
+import { VOYAGE_DURATION_DAYS } from '$lib/voyageTime'
+import { clockLabel } from './clock'
 import type { Locale } from '$lib/i18n'
 
 type Event = Scene['event']
@@ -53,9 +54,16 @@ function label(index: number, level: Zoom, locale: Locale) {
   if (level === 1) return String(index).padStart(2, '0') + 'h'
   return ':' + String(index * 5).padStart(2, '0')
 }
-function segments(items: Scene[], focus: Event, level: Zoom) {
+function segments(items: Scene[], focus: Event, options: { level: Zoom; crossing?: boolean }) {
+  const { level, crossing } = options
   const ranges = items.flatMap((s) => segment(s, focus, level) ?? [])
-  const length = level === 0 ? Math.max(1, ...ranges.map((m) => m.end)) : level === 1 ? 24 : 60
+  const length = crossing
+    ? VOYAGE_DURATION_DAYS
+    : level === 0
+      ? Math.max(1, ...ranges.map((m) => m.end))
+      : level === 1
+        ? 24
+        : 60
   const unknown = ranges.some((m) => m.start < 0)
   const extra = unknown ? Math.max(1, Math.ceil(length / 10)) : 0
   const total = length + extra
@@ -80,10 +88,10 @@ function distribute(group: Span[], level: Zoom, total: number) {
 export function voyageScale(
   items: Scene[],
   active: Scene,
-  options: { level: Zoom; locale: Locale },
+  options: { level: Zoom; locale: Locale; crossing?: boolean },
 ) {
   const { level, locale } = options
-  const { entries, length, total, unknown } = segments(items, active.event, level)
+  const { entries, length, total, unknown } = segments(items, active.event, options)
   const grouped = new Map<string, Span[]>()
   for (const entry of entries) {
     const key = entry.start + '-' + entry.end
@@ -122,7 +130,6 @@ export function closestMark(marks: Mark[], value: number) {
 }
 export function markTitle(mark: Mark, locale: Locale) {
   const { event, chapter } = mark.scene
-  const time =
-    publicText(event.occurredAtLabel, locale) || (locale === 'fr' ? 'Non daté' : 'Undated')
+  const time = clockLabel(event, locale)
   return time + ' · Ch. ' + chapter.number + ' · ' + event.title
 }

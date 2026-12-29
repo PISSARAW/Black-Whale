@@ -12,6 +12,7 @@
   import type { Entry } from '../urban/powers.server'
   import type { Guide } from '../journey/guide.server'
   import { localizePath } from '../../i18n/config'
+  import { returnToTimeline } from '../../reading/timelineLinks'
   import { instant } from '../journey/story'
   export let rows: History
   export let atlas: Atlas
@@ -28,6 +29,7 @@
   }
   import { onMount } from 'svelte'
   let suffix = ''
+  let context = ''
   const timing = {
     stated: tr('Stated time', 'Horaire indiqué'),
     derived: tr('Derived time', 'Horaire déduit'),
@@ -36,6 +38,7 @@
   let index = 0
   onMount(() => {
     const q = new URLSearchParams(location.search)
+    context = q.get('timeline') ?? ''
     const requested = q.get('chapter')
     if (requested && /^[1-9]\d{0,5}$/.test(requested)) suffix = '&chapter=' + requested
     const scene = q.get('scene') ?? q.get('eventId')
@@ -132,7 +135,13 @@
   {#if entry}<button on:click={() => city(entry!)}>{tr('Street map', 'Plan urbain')}</button>{/if}
   {#if row.event}<a href={path('earth') + '?scene=' + encodeURIComponent(row.id) + suffix}
       >{tr('Scene link', 'Lien de scène')} ↗</a
-    > <a href={path('timeline') + '#event-' + row.event}>Timeline ↗</a>{/if}
+    >
+    <a
+      href={localizePath(
+        returnToTimeline(new URLSearchParams({ timeline: context }), row.event),
+        atlas.fr ? 'fr' : 'en',
+      )}>Timeline ↗</a
+    >{/if}
   {#if row.hours != null}<a href={path('earth') + eventQuery + suffix}>Black Whale ↗</a><a
       href={path('ship') + eventQuery}>Ship ↗</a
     ><a href={path('tour') + eventQuery}>Tour ↗</a>{/if}

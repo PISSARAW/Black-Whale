@@ -1,0 +1,328 @@
+.timeline-page .rail-shell {
+  position: relative;
+  border-block: 1px solid #2a404b;
+  color: #b9c9cc;
+  background: #0b1a21;
+  --rise: 11px;
+  & .time-rail,
+  & .zoom,
+  & .rail-levels,
+  & [role='group'] {
+    display: flex;
+    align-items: center;
+  }
+  & .time-rail {
+    gap: 1.15rem;
+    padding: 0 0.9rem;
+  }
+  & .zoom {
+    font: 500 0.78rem var(--font-sans);
+    white-space: nowrap;
+    gap: 0.16rem;
+  }
+  & .zoom span {
+    min-width: 3.3rem;
+    text-align: center;
+  }
+  & .zoom button,
+  & .rail-levels button {
+    color: inherit;
+    border: 0;
+    background: none;
+    font: 1.14rem var(--font-sans);
+    height: 44px;
+    min-width: 34px;
+    padding: 0;
+    cursor: pointer;
+  }
+  & .zoom button:hover:not(:disabled),
+  & .rail-levels button:is(:hover, [aria-pressed='true']) {
+    color: var(--accent-gold-bright);
+  }
+  & .zoom button:disabled,
+  & .rail-levels button:disabled {
+    opacity: 0.33;
+    cursor: default;
+  }
+  & .rail-levels {
+    justify-content: space-between;
+    padding: 0 1.15rem;
+  }
+  & [role='group'] {
+    gap: 1.25rem;
+  }
+  & .rail-levels button {
+    font-size: 0.82rem;
+    height: 40px;
+  }
+  & .rail-levels button[aria-pressed='true'] {
+    box-shadow: inset 0 -2px var(--accent-gold);
+  }
+  & .rail-levels small {
+    font-size: 0.75rem;
+  }
+  & .ship-pointer {
+    width: clamp(8.5rem, 15vw, 15rem);
+  }
+  & .route-ship {
+    position: absolute;
+    pointer-events: none;
+    left: clamp(16px, var(--now), calc(100% - 16px));
+    z-index: 2;
+    width: 32px;
+    color: var(--accent-gold-bright);
+    translate: -50% 0;
+    bottom: 30px;
+    filter: drop-shadow(0 1px 2px var(--surface-deep));
+  }
+  & .ruler {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    height: 50px;
+    flex: 1;
+  }
+  & .ruler::before,
+  & .ruler::after {
+    content: '';
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: #526973;
+  }
+  & .ruler::after {
+    width: var(--now);
+    background: var(--accent-gold);
+  }
+  & .cell,
+  & .tick,
+  & .cursor,
+  & .range,
+  & .probe {
+    position: absolute;
+    pointer-events: none;
+  }
+  & .cell {
+    bottom: 0;
+    height: 100%;
+    text-align: center;
+  }
+  & .cell i {
+    position: absolute;
+    bottom: 23px;
+    left: 1px;
+    right: 1px;
+    height: calc(var(--density) * var(--rise) + 2px);
+    background: #284651;
+    border-radius: 1px 1px 0 0;
+  }
+  & .cell.empty i {
+    height: 4px;
+    width: 1px;
+    background: #41535c;
+    left: 50%;
+  }
+  & .cell small {
+    font: 0.69rem var(--font-mono);
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  & .clock .cell:not(.other) small {
+    left: 0;
+  }
+  & .cell.empty small {
+    color: #8ba0a9;
+  }
+  & .cell:is(.current, .waters) small {
+    color: var(--accent-gold-bright);
+  }
+  & .cell.waters i {
+    background: var(--accent-cyan);
+    height: 14px;
+  }
+  & .cell.current i {
+    background: #595137;
+  }
+  & .cell.other i,
+  & .range {
+    background: repeating-linear-gradient(120deg, #78868c55 0 1px, transparent 1px 4px);
+  }
+  & .range {
+    height: var(--rise);
+    bottom: 23px;
+    border-inline: 1px dashed var(--accent-gold);
+  }
+  & .tick {
+    bottom: 23px;
+    height: 7px;
+    width: 1px;
+    color: #9fb6bf;
+    background: currentColor;
+    transform: translateX(-50%);
+  }
+  & .tick.key {
+    height: 13px;
+    color: var(--accent-gold);
+  }
+  & .tick.key::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  & .tick.estimated:not(.cluster) {
+    background: transparent;
+    border-left: 1px dashed currentColor;
+  }
+  & .tick.cluster {
+    width: 5px;
+    height: 10px;
+    border-radius: 2px 2px 0 0;
+  }
+  & .cluster.key {
+    height: 14px;
+  }
+  & .tick b {
+    display: none;
+    font: 500 0.63rem var(--font-mono);
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    top: -16px;
+  }
+  & .range,
+  & .cursor {
+    left: var(--now);
+    transform: translateX(-50%);
+  }
+  & .cursor,
+  & .probe {
+    bottom: 21px;
+    width: 2px;
+    height: 24px;
+    background: var(--accent-gold-bright);
+    z-index: 1;
+  }
+  & .cursor::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: -3px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-gold-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #0b1a21;
+  }
+  & .cursor.estimated::after {
+    background: #0b1a21;
+    border: 1.5px solid var(--accent-gold-bright);
+  }
+  & .probe {
+    width: 1px;
+    background: var(--paper);
+    height: calc(100% - 21px);
+    left: var(--preview);
+  }
+  & .ruler input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    appearance: none;
+    cursor: ew-resize;
+    touch-action: none;
+    z-index: 2;
+  }
+  & .ruler:has(input:focus-visible) {
+    outline: 2px solid var(--accent-gold);
+  }
+  &:is(.inspecting, .expanded) {
+    --rise: 25px;
+    & .ruler {
+      height: 74px;
+    }
+    & .tick b {
+      display: block;
+    }
+    & .tick.cluster {
+      height: 23px;
+    }
+    & .cursor {
+      height: 31px;
+    }
+  }
+}
+@media (max-width: 970px) {
+  .timeline-page .rail-shell .time-rail {
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 760px) {
+  .timeline-page .rail-shell {
+    & .time-rail {
+      gap: 0.7rem;
+      padding: 0 0.45rem;
+    }
+    & .zoom {
+      gap: 0;
+      font-size: 0.7rem;
+    }
+    & .zoom span {
+      min-width: 2.55rem;
+    }
+    & .zoom button {
+      min-width: 30px;
+    }
+    & .ruler {
+      height: 48px;
+    }
+    & .cell small {
+      font-size: 0.62rem;
+    }
+    & .rail-levels {
+      padding: 0 0.8rem;
+      justify-content: center;
+    }
+    & .rail-levels small {
+      display: none;
+    }
+    & [role='group'] {
+      gap: clamp(0.38rem, 3.8vw, 1.3rem);
+    }
+    & .rail-levels button {
+      font-size: clamp(0.67rem, 3.1vw, 0.78rem);
+    }
+    &.expanded .time-rail {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+      padding: 0 1rem;
+    }
+    &.expanded .ruler {
+      grid-column: 1/-1;
+      grid-row: 1;
+    }
+    &.expanded .zoom {
+      justify-self: start;
+    }
+    &.expanded .rail-levels {
+      justify-content: space-evenly;
+    }
+    &.expanded .ship-pointer {
+      max-height: 42px;
+    }
+  }
+}

@@ -19,6 +19,7 @@
     children,
     label,
     expanded = $bindable(false),
+    showRange = true,
   }: {
     entries: Entry[]
     cursor: number
@@ -29,6 +30,7 @@
     children?: Snippet
     label?: string
     expanded?: boolean
+    showRange?: boolean
   } = $props()
   let active = $derived(entries[cursor])
   let stepLabel = $derived($locale === 'fr' ? 'Étape' : 'Step')
@@ -128,19 +130,19 @@
             </option>
           {/each}
         </select>
-        <div class="range-row">
-          <span>{$t.common.chapterShort(entries[0].chapter.number)}</span>
-          <input
-            style={`--progress:${progress}%`}
-            aria-label={$t.ship.timelineEvent}
-            type="range"
-            min="0"
-            max={entries.length - 1}
-            value={cursor}
-            onchange={(event) => step(Number(event.currentTarget.value))}
-          />
-          <span>{$t.common.chapterShort(entries[entries.length - 1].chapter.number)}</span>
-        </div>
+        {#if showRange}<div class="range-row">
+            <span>{$t.common.chapterShort(entries[0].chapter.number)}</span>
+            <input
+              style={`--progress:${progress}%`}
+              aria-label={$t.ship.timelineEvent}
+              type="range"
+              min="0"
+              max={entries.length - 1}
+              value={cursor}
+              onchange={(event) => step(Number(event.currentTarget.value))}
+            />
+            <span>{$t.common.chapterShort(entries[entries.length - 1].chapter.number)}</span>
+          </div>{/if}
         {@render children?.()}
       {:else}
         <p>{$t.ship.noEvents}</p>

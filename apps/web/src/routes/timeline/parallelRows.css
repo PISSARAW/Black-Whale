@@ -167,7 +167,7 @@
     & .packed .moment .unscheduled {
       display: none;
     }
-    & .packed .moment span:first-child {
+    & .packed .moment .event-time {
       font-size: 0.72rem;
     }
     & .packed .stop {

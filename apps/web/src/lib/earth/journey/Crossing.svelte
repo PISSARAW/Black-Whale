@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { returnToTimeline } from '../../reading/timelineLinks'
   import Evidence from '../Evidence.svelte'
   import { onMount } from 'svelte'
   import { localizePath } from '../../i18n/config'
@@ -25,6 +26,7 @@
     rough = false,
     time = 0
   let ready = false
+  let context = ''
   $: event = log[index]!
   $: route = routes[channel]!
   $: if (ready) viewer.show({ route, hours, time, rough, end: manual ? undefined : event.to })
@@ -58,7 +60,9 @@
   }
   onMount(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)')
-    index = selected(log, new URLSearchParams(location.search).get('eventId'))
+    const params = new URLSearchParams(location.search)
+    context = params.get('timeline') ?? ''
+    index = selected(log, params.get('eventId'))
     pick(index)
     reset()
     ready = true
@@ -125,7 +129,17 @@
           ? tr('stated', 'indiqué')
           : tr('derived', 'déduit')}</span
     >
-    <a href={link('ship', event.id)}>{tr('Ship', 'Plan du bateau')} ↗</a>
+    {#if context}
+      <a
+        href={localizePath(
+          returnToTimeline(new URLSearchParams({ timeline: context }), event.id),
+          atlas.fr ? 'fr' : 'en',
+        )}>{tr('Timeline', 'Chronologie')} ↗</a
+      >
+    {/if}
+    <a href={link('ship', event.id) + (context ? '&timeline=' + encodeURIComponent(context) : '')}
+      >{tr('Ship', 'Plan du bateau')} ↗</a
+    >
     <a href={link('tour', event.id)}>Tour ↗</a>
   {/if}
 </div>

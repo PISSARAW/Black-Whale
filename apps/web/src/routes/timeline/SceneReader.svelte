@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { clockLabel } from './clock'
+  import { readingSearch } from './readingPosition'
   import { mapPath } from './sceneIndex'
   import { t, locale, link } from '$lib/i18n'
   import type { Scene } from './navigation'
@@ -53,7 +55,7 @@
           <img class="view" src={scene.event.art.room} alt="" />
         {/if}
         <div>
-          <small>{scene.event.occurredAtLabel ?? $t.timeline.undated}</small>
+          <small>{clockLabel(scene.event, $locale)}</small>
           <h2>{scene.event.title}</h2>
           <p>{scene.event.summary}</p>
           {#each scene.event.art?.cast ?? [] as person (person.src)}
@@ -80,7 +82,7 @@
       >
         {fr ? 'Reprendre ici' : 'Continue here'}
       </button>
-      <a href={$link(mapPath(scene.event))}>{fr ? 'Carte' : 'Map'} ↗</a>
+      <a href={$link(mapPath(scene.event, readingSearch()))}>{fr ? 'Carte' : 'Map'} ↗</a>
     </nav>
   {/if}
 </dialog>

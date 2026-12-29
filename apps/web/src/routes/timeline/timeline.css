@@ -1,6 +1,6 @@
 .timeline-page {
   --rail-gap: 1.8rem;
-  --tools-height: 134px;
+  --tools-height: 44px;
   --reading-offset: calc(var(--header-height) + var(--tools-height) + 10px);
   display: flex;
   flex-direction: column;
@@ -49,24 +49,6 @@
   }
   & .ship-sources {
     gap: 1.2rem;
-  }
-  & .ship-toolbar {
-    padding-bottom: 1rem;
-  }
-  & .ship-actions .mode {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.44rem;
-    padding: 0 0.9rem;
-    min-height: 44px;
-    background: #262319;
-    border: 1px solid transparent;
-    border-radius: 0.5rem;
-    font-size: 0.8rem;
-    color: var(--accent-gold-bright);
-    white-space: nowrap;
   }
   & .mode select {
     position: absolute;
@@ -310,6 +292,22 @@
     font-size: 0.95rem;
     line-height: 1.6;
   }
+  & .date-evidence {
+    border-left: 2px solid var(--accent-gold);
+    padding: 0.1rem 0 0.1rem 0.9rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+  & .date-evidence p {
+    margin: 0 0 0.4rem;
+  }
+  & .date-evidence a {
+    color: var(--accent-gold-bright);
+  }
+  & .scene-detail .date-evidence a {
+    display: inline-flex;
+    min-height: 0;
+  }
   & .scene-detail .detail-time {
     font: 0.8rem/1.5 var(--font-mono);
     color: var(--accent-gold-bright);
@@ -345,10 +343,7 @@
 }
 @media (max-width: 900px) {
   .timeline-page {
-    --tools-height: 173px;
-  }
-  .timeline-page .ship-toolbar {
-    padding-bottom: 0.65rem;
+    --tools-height: 110px;
   }
   .timeline-page .timeline-layout {
     gap: 1.5rem;
@@ -358,24 +353,7 @@
 @media (max-width: 760px) {
   .timeline-page {
     --rail-gap: 1.16rem;
-    --tools-height: 164px;
-  }
-  .timeline-page .ship-heading {
-    gap: 0.88rem;
-  }
-  .timeline-page .ship-breadcrumb {
-    gap: 0.48rem;
-  }
-  .timeline-page .ship-actions .mode {
-    padding: 0 0.65rem;
-    font-size: 0.73rem;
-    gap: 0.3rem;
-  }
-  .timeline-page .ship-actions button {
-    padding-inline: 0.65rem;
-  }
-  .timeline-page .ship-actions .ship-expand {
-    padding: 0;
+    --tools-height: 108px;
   }
   .timeline-page .timeline-layout {
     display: block;
@@ -400,31 +378,6 @@
   }
   .timeline-page .selection {
     padding-inline: 0.85rem;
-  }
-}
-@media (max-width: 410px) {
-  .timeline-page .ship-actions {
-    gap: 0.22rem;
-  }
-  .timeline-page .ship-actions button,
-  .timeline-page .ship-actions .mode {
-    padding-inline: 0.5rem;
-  }
-}
-@media (max-width: 365px) {
-  .timeline-page .ship-actions button,
-  .timeline-page .ship-actions .mode {
-    padding-inline: 0.43rem;
-  }
-  .timeline-page .mode svg {
-    display: none;
-  }
-  .timeline-page .ship-breadcrumb {
-    gap: 0.3rem;
-  }
-  .timeline-page .ship-heading {
-    padding-inline: 0.65rem;
-    gap: 0.55rem;
   }
 }
 @media (max-height: 560px) {

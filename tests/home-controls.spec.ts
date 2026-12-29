@@ -5,6 +5,25 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('.film-action')).toBeEnabled()
 })
 
+test('Surprenez-moi shows a full interlude before requesting the discovery redirect', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route('/fr/discover', (route) =>
+    route.fulfill({ status: 303, headers: { location: '/fr/guide' } }),
+  )
+  const discovery = page.waitForRequest('**/fr/discover').then(() => Date.now())
+  const start = Date.now()
+  await page.getByRole('link', { name: 'Surprenez-moi' }).press('Enter')
+  const card = page.locator('dialog[open] .interlude')
+  await expect(card).toBeVisible()
+  await expect(card.locator('img')).toBeVisible()
+  await expect(page).toHaveURL('/fr')
+  expect((await discovery) - start).toBeGreaterThanOrEqual(2300)
+  await expect(page).toHaveURL('/fr/guide')
+  await expect(card).toHaveCount(0)
+})
+
 test('the app launcher has distinct links and returns to the home search field', async ({
   page,
 }) => {

@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { interludeActive, loadingInterlude, markShown, nextIssue } from './loading'
 
 afterEach(() => {
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
@@ -17,6 +18,18 @@ it('only advances after a visible issue and wraps after the last one', () => {
   expect(nextIssue(100)).toBe(100)
   markShown(100)
   expect(nextIssue(100)).toBe(1)
+})
+
+it('draws a surprise from all issues except the last visible one', () => {
+  vi.stubGlobal('sessionStorage', { getItem: () => '3' })
+  const draw = vi.spyOn(Math, 'random')
+  const issues = [0, 0.25, 0.5, 0.99].map((value) => {
+    draw.mockReturnValueOnce(value)
+    return nextIssue(5, true)
+  })
+  expect(issues).toEqual([1, 2, 4, 5])
+  expect(nextIssue(5)).toBe(4)
+  expect(nextIssue(1, true)).toBe(1)
 })
 
 it('keeps one interlude during the handoff to a scene and ends after the last loader', () => {

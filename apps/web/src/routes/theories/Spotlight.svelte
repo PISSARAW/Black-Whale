@@ -1,5 +1,6 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
+  import { showSurprise } from '$lib/components/interludes/loading'
   import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
@@ -98,7 +99,8 @@
 {#if data.surprise}
   <header>
     <h2>Catalogue</h2>
-    <a href={href(data.surprise)}>{fr ? 'Surprenez-moi' : 'Surprise me'} ↗</a>
+    <a href={href(data.surprise)} onclick={showSurprise}>{fr ? 'Surprenez-moi' : 'Surprise me'} ↗</a
+    >
   </header>
 {/if}
 

@@ -9,7 +9,12 @@
   import Analytics from '$lib/analytics/Analytics.svelte'
   import '../app.css'
   import './navigation-dialog.css'
-  import { interludeActive, loadingInterlude } from '$lib/components/interludes/loading'
+  import {
+    interludeActive,
+    loadingInterlude,
+    surpriseDestination,
+  } from '$lib/components/interludes/loading'
+  import SurpriseInterlude from '$lib/components/SurpriseInterlude.svelte'
   import PageInterlude from '$lib/components/PageInterlude.svelte'
   import AppFooter from '$lib/components/AppFooter.svelte'
   import { routeTransitionKey } from '$lib/fighting/fightNavigation'
@@ -131,6 +136,9 @@
 
 <svelte:window onkeydown={handleKeydown} />
 <Analytics websiteId={data.analyticsWebsiteId} />
+{#if $surpriseDestination}
+  <SurpriseInterlude destination={$surpriseDestination} />
+{/if}
 
 {#if $theoryEdition}
   <TheoryEditionNav />
@@ -304,7 +312,7 @@
       {#if $navigating?.to && $navigating.from?.url.pathname !== $navigating.to.url.pathname}
         <span hidden use:loadingInterlude></span>
       {/if}
-      {#if $interludeActive}
+      {#if $interludeActive && !$surpriseDestination}
         <PageInterlude
           language={parsePathname($navigating?.to?.url.pathname ?? $page.url.pathname).locale}
         />

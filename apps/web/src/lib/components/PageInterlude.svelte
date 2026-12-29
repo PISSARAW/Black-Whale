@@ -3,6 +3,7 @@
   import { markShown, nextIssue } from './interludes/loading'
 
   export let language: Locale
+  export let onPlayback: (() => void) | undefined = undefined
 
   const portraits = [
     ['kurapika', 'Kurapika', 'クラピカ', '#ffbd39'],
@@ -117,10 +118,10 @@
       const { signal } = controller
 
       if (motion.matches) return
-      const revealAt = performance.now() + 220
+      const revealAt = performance.now() + (onPlayback ? 0 : 220)
       // A cached player should never allocate a WebGL context for a fast navigation.
       const ready = new Promise<void>((resolve) => {
-        const timer = window.setTimeout(resolve, 160)
+        const timer = window.setTimeout(resolve, onPlayback ? 0 : 160)
         signal.addEventListener(
           'abort',
           () => {
@@ -131,7 +132,11 @@
         )
       })
       Promise.all([import('./interludes/player'), ready])
-        .then(([{ play }]) => play(canvas, slug, { signal, revealAt }))
+        .then(([{ play }]) => {
+          if (signal.aborted) return
+          play(canvas, slug, { signal, revealAt })
+          onPlayback?.()
+        })
         .catch(() => {
           /* Keep the portrait if WebGL or the asset is unavailable. */
         })
@@ -146,7 +151,7 @@
     }
   }
 
-  const position = nextIssue(portraits.length) - 1
+  const position = nextIssue(portraits.length, !!onPlayback) - 1
   $: copy = messagesFor(language).layout
   const [slug, name, kana, accent] = portraits[position]
   const portrait =
@@ -155,6 +160,7 @@
 
 <div
   class="interlude"
+  class:surprise={!!onPlayback}
   lang={language}
   style:--spot={accent}
   on:animationstart={(event) => {
@@ -197,6 +203,9 @@
     visibility: hidden;
     --delay: 220ms;
     animation: reveal 0s var(--delay) forwards;
+  }
+  .surprise {
+    --delay: 0ms;
   }
   @keyframes reveal {
     to {

@@ -3,6 +3,7 @@
   import { practiceOpen, voyageHatsuAction, switchingVoyageHatsu } from '$lib/nen/hatsuState'
   import SearchBox from '$lib/search/SearchBox.svelte'
   import HomeWordmark from '$lib/components/home/HomeWordmark.svelte'
+  import { showSurprise, surpriseDestination } from '$lib/components/interludes/loading'
   import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
   import type { PageData } from './$types'
   import BlackWhaleVoyage from '$lib/components/home/BlackWhaleVoyage.svelte'
@@ -66,12 +67,16 @@
 />
 
 <section class="hero" aria-labelledby="home-title">
-  <BlackWhaleVoyage blocked={dialogueOpen || $practiceOpen} />
+  <BlackWhaleVoyage blocked={dialogueOpen || $practiceOpen || !!$surpriseDestination} />
   <div class="hero-copy">
     <h1 id="home-title"><span>{$t.home.titleBrand}</span><HomeWordmark /></h1>
     <SearchBox home />
     <div class="hero-actions">
-      <a class="surprise" href={$link('/discover')} data-sveltekit-preload-data="off"
+      <a
+        class="surprise"
+        href={$link('/discover')}
+        data-sveltekit-preload-data="off"
+        onclick={showSurprise}
         ><VoyageIcon name="dice" size={21} />{$locale === 'fr' ? 'Surprenez-moi' : 'Surprise me'}</a
       >
       <button

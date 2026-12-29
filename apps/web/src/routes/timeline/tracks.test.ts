@@ -52,7 +52,7 @@ describe('parallel journeys', () => {
     ])
     expect(result.shared).toBe(2)
     expect(result.counts).toEqual([3, 2, 2])
-    const shared = compareTracks(chapters, selected, true)
+    const shared = compareTracks(chapters, selected, 'all')
     expect([...shared.lanes.keys()]).toEqual(['c', 'd'])
     expect(shared.counts).toEqual([2, 1, 2])
   })

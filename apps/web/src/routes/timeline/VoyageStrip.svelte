@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { mapPath } from './sceneIndex'
-  import { t, locale, link } from '$lib/i18n'
+  import ShipPointer from './ShipPointer.svelte'
+  import { t, locale } from '$lib/i18n'
   import { TERRITORIAL_WATERS_DAYS, VOYAGE_DURATION_DAYS } from '$lib/voyageTime'
-  import { anchors, deckAt, roomAt, sceneDay, type Scene } from './navigation'
+  import { anchors, sceneDay, type Scene } from './navigation'
 
   let {
     items,
@@ -18,9 +18,6 @@
   let fr = $derived($locale === 'fr')
   let day = $derived(sceneDay(active.event))
   let dates = $derived(anchors(items))
-  let location = $derived(active.event.place?.slug)
-  let deck = $derived(deckAt(location))
-  let room = $derived(roomAt(location))
   const percent = (value: number) => ((value - 1) / (VOYAGE_DURATION_DAYS - 1)) * 100 + '%'
 </script>
 
@@ -62,31 +59,12 @@
       </span>
     {/if}
   </div>
-  <a href={$link(mapPath(active.event))} title={active.event.title}>
-    <svg class="section" viewBox="0 0 100 48" aria-hidden="true">
-      {#each [1, 2, 3, 4, 5] as n (n)}
-        <path
-          class:lit={n === deck}
-          d={[
-            'M26 2H66L76 9H19Z',
-            'M4 11H88L96 18H9Z',
-            'M9 20H96L92 27H13Z',
-            'M14 29H91L84 36H20Z',
-            'M22 38H82L71 45H34Z',
-          ][n - 1]}
-        />
-      {/each}
-    </svg>
-    <span>
-      {deck ? (fr ? 'Pont ' : 'Tier ') + deck : fr ? 'Carte' : 'Map'}{room ? ' · ' + room : ''} →
-    </span>
-  </a>
+  <ShipPointer {active} />
 </section>
 
 <style>
   section,
-  .route,
-  a {
+  .route {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -139,8 +117,7 @@
   .end {
     left: 100%;
   }
-  select,
-  a {
+  select {
     font: 500 0.84rem var(--font-sans);
     color: var(--accent-gold-bright);
     min-height: 44px;
@@ -152,16 +129,6 @@
   .latest {
     font-size: 0.78rem;
   }
-  .section {
-    width: 5.25rem;
-    fill: var(--surface-raised);
-    stroke: var(--text-muted);
-    stroke-width: 0.7;
-  }
-  .lit {
-    fill: var(--accent-gold);
-    stroke: var(--accent-gold-bright);
-  }
   @media (prefers-reduced-motion: no-preference) {
     .ship {
       transition: left 0.35s ease;
@@ -169,43 +136,26 @@
     .wake {
       transition: width 0.35s ease;
     }
-    path {
-      transition: fill 0.25s ease;
-    }
   }
   @media (max-width: 850px) {
     .latest {
       display: none;
     }
     section,
-    .route,
-    a {
+    .route {
       gap: 0.4rem;
-    }
-    .section {
-      width: 3.5rem;
     }
   }
   @media (max-width: 540px) {
     select {
       max-width: 6.25rem;
     }
-    .section {
-      width: 2.7rem;
-    }
-    a {
-      font-size: 0.75rem;
-    }
+
     .track {
       margin: 0 0.8rem;
     }
     .ship {
       width: 1.75rem;
-    }
-  }
-  @media (max-width: 365px) {
-    .section {
-      display: none;
     }
   }
 </style>

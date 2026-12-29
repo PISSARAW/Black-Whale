@@ -1,13 +1,17 @@
 <script lang="ts">
   import { tick, onMount } from 'svelte'
-  import { SvelteURL } from 'svelte/reactivity'
-  import { replaceState } from '$app/navigation'
+  import { readingPosition, syncAddress } from './readingPosition'
+  import { nearestScene, viewQuery, sharedKey, adjacentPeriod } from './viewState'
+  import { mobileReading } from './mobileReading'
+  import { intervals } from './timeScale'
+  import './reading.css'
   import { page } from '$app/state'
   import '../ship/ship.css'
+  import './toolbar.css'
   import './timeline.css'
   import type { PageData } from './$types'
   import { link, locale, t } from '$lib/i18n'
-  import { publicText } from '$lib/i18n/publicText'
+  import { timeLabel, isInactiveUse } from './sceneLabels'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
@@ -16,6 +20,7 @@
   import TrackView from './TrackView.svelte'
   import {
     compareTracks,
+    plotTracks,
     matchingChapters,
     orderedScenes,
     peopleIn,
@@ -37,9 +42,15 @@
   type Panel = 'follow' | 'compare' | 'parallel' | Scene
   let panel = $state<Panel | null>(null)
   let activeId = $state('')
-  let feedOrder = $state<Order>('story')
-  let trackOrder = $state<Order>('chronological')
-  let sharedOnly = $state(false)
+  let feedOrder = $derived<Order>(
+    !page.url.searchParams.has('compare') && page.url.searchParams.get('order') === 'chronological'
+      ? 'chronological'
+      : 'story',
+  )
+  let trackOrder = $derived<Order>(
+    page.url.searchParams.get('order') === 'story' ? 'story' : 'chronological',
+  )
+  let sharedQuery = $derived(page.url.searchParams.get('shared'))
   let filters = $state.raw<SceneFilter[]>([])
   let character = $derived(filters.find(isCharacter))
   let player = $state<ReadingBar>()
@@ -59,16 +70,19 @@
   let people = $derived(peopleIn(data.chapters))
   let comparisonQuery = $derived(page.url.searchParams.get('compare'))
   let tracks = $derived(visibleTracks(comparisonQuery, people))
+  let shared = $derived(sharedKey(sharedQuery, tracks))
   let comparing = $derived(tracks.length > 1)
   let order = $derived(comparing ? trackOrder : feedOrder)
   let available = $derived(
     matchingChapters(data.chapters, (id) => filters.every((f) => f.ids.has(id))),
   )
-  let comparison = $derived(compareTracks(available, tracks, sharedOnly))
+  let comparison = $derived(compareTracks(available, tracks, shared))
+  let plot = $derived(plotTracks(tracks, comparison, shared))
   let chapters = $derived(
     comparing ? matchingChapters(available, (id) => comparison.lanes.has(id)) : available,
   )
   let items = $derived(orderedScenes(chapters, order))
+  let gaps = $derived(intervals(items, order, $locale))
   let active = $derived(items.find((s) => s.event.id === activeId) ?? items[0])
   let eventCount = $derived(data.chapters.reduce((sum, c) => sum + c.events.length, 0))
   let followLabel = $derived(fr ? 'Suivre un personnage' : 'Follow a character')
@@ -80,38 +94,19 @@
     player?.stop()
     panel = next
   }
-  // Near the end of the document several scenes can share the same scroll
-  // position. Keep the explicit choice until the reader scrolls away.
-  let selectedAt: number | undefined
-  function followScroll(id: string) {
-    if (selectedAt !== undefined) {
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-      if (id === activeId || Math.abs(window.scrollY - Math.min(selectedAt, maxY)) < 1) {
-        selectedAt = window.scrollY
-        return
-      }
-    }
-    selectedAt = undefined
-    activeId = id
-  }
-  function showAnchor(target: HTMLElement) {
-    activeId = target.querySelector<HTMLElement>('[data-scene]')?.dataset.scene ?? ''
-    target.scrollIntoView({ block: 'start', behavior: 'instant' })
-    selectedAt = window.scrollY
-    const url = new SvelteURL(window.location.href)
-    url.hash = target.id
-    if (url.href !== window.location.href) replaceState(url, page.state)
-  }
-  function jump(id: string) {
-    const row = document
-      .querySelector<HTMLElement>('[data-scene="' + CSS.escape(id) + '"]')
-      ?.closest('li')
-    if (row) showAnchor(row)
+  const query = () => viewQuery({ tracks, shared, order })
+  const { followScroll, showAnchor, jump, mount } = readingPosition((id) => (activeId = id), query)
+  function swipe(next: boolean) {
+    if (!active) return
+    const neighbors = adjacentPeriod(items, active, order)
+    const target = next ? neighbors.next : neighbors.previous
+    if (target) navigate(target.event.id)
   }
   async function updateFilters(next: SceneFilter[]) {
     panel = null
     player?.stop()
     filters = next
+    syncAddress(query())
     await tick()
     // The filter row can wrap. Use its new height before scrolling to the scene.
     toolsHeight = tools.clientHeight
@@ -119,7 +114,13 @@
   }
   async function changeView(next: SceneFilter[], id?: string) {
     await updateFilters(next)
-    const target = items.find((s) => s.event.id === id) ?? items[0]
+    const target = id
+      ? nearestScene(
+          items,
+          orderedScenes(data.chapters, order).find((s) => s.event.id === id),
+          order,
+        )
+      : items[0]
     if (target) jump(target.event.id)
     else window.scrollTo({ top: 0, behavior: 'instant' })
   }
@@ -132,12 +133,10 @@
     void changeView([...keep, next], id)
   }
   function setTrackIds(ids: string[]) {
-    const url = new SvelteURL(window.location.href)
+    const previous = tracks.map((p) => p.id)
+    if (!ids.every((id) => previous.includes(id)) || ids.length !== previous.length)
+      sharedQuery = null
     comparisonQuery = ids.length > 1 ? ids.join(',') : null
-    if (comparisonQuery) url.searchParams.set('compare', comparisonQuery)
-    else url.searchParams.delete('compare')
-    if (url.href !== window.location.href) replaceState(url, page.state)
-    sharedOnly = false
   }
   function compare(ids: string[]) {
     const id = active?.event.id
@@ -156,9 +155,9 @@
     else feedOrder = next
     void changeView(filters, id)
   }
-  function changeShared() {
+  function changeShared(key: string) {
     const id = active?.event.id
-    sharedOnly = !sharedOnly
+    sharedQuery = key
     void changeView(filters, id)
   }
   function navigate(id: string) {
@@ -190,26 +189,7 @@
     await updateFilters([])
     selectChapter(number)
   }
-  onMount(() => {
-    const target = document.getElementById(location.hash.slice(1))
-    if (target?.closest('.reading-list')) showAnchor(target)
-  })
-  function timeLabel(event: Event) {
-    const label = publicText(event.occurredAtLabel, $locale, page.data.localizedContent)
-    if (!label) return event.isFlashback ? '' : $t.timeline.undated
-    if (chronological) return label
-    return (
-      label
-        .split('·')
-        .at(-1)
-        ?.trim()
-        .replace(/(\d{1,2})h(\d{2})/gi, '$1 h $2')
-        .replace(/(\d)-(\d)/, '$1 – $2') ?? label
-    )
-  }
-  function isInactiveUse(use: Event['abilityUses'][number]) {
-    return use.status === 'FAILED' || use.status === 'PREVENTED' || use.status === 'EXPLAINED'
-  }
+  onMount(() => mount(tools.parentElement!))
   let precisionHint = $derived($t.timeline.precision)
   function timeHint(event: Event) {
     const basis = event.occurredAtBasis
@@ -264,6 +244,7 @@
 {#snippet sceneRow(scene: Scene)}
   {@const event = scene.event}
   <li id={event.publicId ? 'event-' + event.publicId : undefined}>
+    {#if gaps.has(event.id)}<div class="time-break">{gaps.get(event.id)}</div>{/if}
     <EventCard
       {scene}
       active={event.id === active?.event.id}
@@ -283,7 +264,7 @@
             class:approximate={event.occurredAtBasis === 'bracketed'}
             class:sourced={event.occurredAtSource === 'community'}
             title={event.occurredAtLabel ? timeHint(event) : $t.timeline.undatedHint}
-            >{timeLabel(event)}</span
+            >{timeLabel(event, chronological, $locale)}</span
           >
         {/if}
       {/snippet}
@@ -309,7 +290,8 @@
 {/snippet}
 
 <div
-  class="timeline-page ship-page"
+  class="timeline-page"
+  use:mobileReading={swipe}
   style:--tools-height={toolsHeight ? toolsHeight + 'px' : undefined}
 >
   <div class="timeline-tools" bind:this={tools} bind:clientHeight={toolsHeight}>
@@ -326,7 +308,8 @@
       {sources}
       {comparing}
       shared={comparison.shared}
-      {sharedOnly}
+      sharedOnly={shared}
+      pairs={comparison.pairs}
       onorder={changeOrder}
       onpanel={open}
       oncinema={() => player?.cinemaMode()}
@@ -345,9 +328,10 @@
 
   {#if comparing}
     <TrackView
-      {tracks}
+      tracks={plot.tracks}
+      {gaps}
       {items}
-      {comparison}
+      comparison={plot.comparison}
       {active}
       {order}
       {followScroll}
@@ -356,7 +340,7 @@
       {open}
       remove={(id) => compare(tracks.filter((p) => p.id !== id).map((p) => p.id))}
       reset={() => {
-        sharedOnly = false
+        sharedQuery = null
         void changeView([])
       }}
     />
@@ -437,7 +421,14 @@
       {$t.common.events(eventCount)}</span
     >
   </div>
-  {#if active}<ReadingBar bind:this={player} {items} {active} {jump} openDetails={open} />{/if}
+  {#if active}<ReadingBar
+      bind:this={player}
+      tracks={comparing ? tracks : people.filter((p) => character?.key === 'character:' + p.id)}
+      {items}
+      {active}
+      {jump}
+      openDetails={open}
+    />{/if}
 
   {#if panel}
     <TimelinePanel

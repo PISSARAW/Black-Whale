@@ -1,0 +1,37 @@
+.timeline-page .time-break {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  color: var(--text-secondary);
+  font: 0.73rem var(--font-mono);
+}
+.timeline-page .time-break::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--line);
+}
+.timeline-page .period-heading {
+  scroll-margin-top: var(--snap);
+}
+@media (max-width: 760px) and (min-height: 561px) {
+  .timeline-page.reading-down {
+    --reading-offset: calc(var(--header-height) + 10px);
+  }
+  .timeline-page.reading-down .timeline-tools {
+    top: calc(var(--header-height) - var(--tools-height));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .timeline-page .reading-list {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) and (min-height: 561px) {
+  .timeline-page .timeline-tools,
+  .timeline-page .journeys .track-head {
+    transition:
+      top 0.17s ease,
+      opacity 0.14s ease;
+  }
+}

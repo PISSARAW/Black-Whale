@@ -38,6 +38,14 @@ export function anchors(items: Scene[]) {
   return [...days].sort(([a], [b]) => a - b)
 }
 
+// Desktop can display more than one stop at the same height. Read the first
+// in the selected order unless the reader has chosen a specific stop.
+function firstAtHeight(cards: NodeListOf<HTMLElement>, i: number) {
+  const top = cards[i]?.getBoundingClientRect().top
+  while (i > 0 && cards[i - 1]!.getBoundingClientRect().top === top) i--
+  return i
+}
+
 // The card at the reading line changes even when a summary changes height.
 // Binary search avoids measuring every card on each scroll tick.
 export function followCards(node: HTMLElement, change: (id: string) => void) {
@@ -57,7 +65,7 @@ export function followCards(node: HTMLElement, change: (id: string) => void) {
     const end =
       window.scrollY > 0 &&
       window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-    const card = cards[end ? cards.length - 1 : Math.max(0, low - 1)]
+    const card = cards[end ? cards.length - 1 : firstAtHeight(cards, Math.max(0, low - 1))]
     change(card?.dataset.scene ?? '')
   }
   function schedule() {

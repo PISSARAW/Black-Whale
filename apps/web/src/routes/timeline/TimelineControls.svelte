@@ -23,6 +23,7 @@
     comparing,
     shared,
     sharedOnly,
+    pairs,
     onorder,
     onpanel,
     oncinema,
@@ -45,7 +46,8 @@
     sources: Snippet<[Scene]>
     comparing: boolean
     shared: number
-    sharedOnly: boolean
+    sharedOnly: string
+    pairs: import('./tracks').Comparison['pairs']
     onorder: (order: Order) => void
     onpanel: (panel: 'parallel' | 'follow' | 'compare') => void
     oncinema: () => void
@@ -53,7 +55,7 @@
     onjump: (id: string) => void
     onfilter: (filter: SceneFilter) => void
     onclear: (filter: SceneFilter) => void
-    onshared: () => void
+    onshared: (key: string) => void
     onexit: () => void
   } = $props()
   let search: VoyageSearch
@@ -147,10 +149,10 @@
       <button
         class="shared-toggle"
         title={sharing}
-        aria-pressed={sharedOnly}
-        class:active={sharedOnly}
+        aria-pressed={!!sharedOnly}
+        class:active={!!sharedOnly}
         disabled={!shared && !sharedOnly}
-        onclick={onshared}
+        onclick={() => onshared(sharedOnly ? '' : 'all')}
       >
         <ShipIcon name="layers" />{fr ? 'En commun' : 'Shared'} · {shared}
       </button>
@@ -203,8 +205,23 @@
   </div>
 </div>
 
-{#if filters.length || limit !== undefined}
+{#if filters.length || limit !== undefined || (sharedOnly && pairs.length > 1)}
   <div class="selection" role="status">
+    {#if sharedOnly && pairs.length > 1}
+      <label class="pair-choice">
+        <ShipIcon name="layers" />
+        <select
+          aria-label={fr ? 'Choisir un duo' : 'Choose a pair'}
+          value={sharedOnly}
+          onchange={(e) => onshared(e.currentTarget.value)}
+        >
+          <option value="all">{fr ? 'Tous les duos' : 'All pairs'}</option>
+          {#each pairs as pair (pair.key)}
+            <option value={pair.key} disabled={!pair.count}>{pair.label} ({pair.count})</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
     {#each filters as filter (filter)}
       <button
         onclick={() => onclear(filter)}
@@ -219,6 +236,20 @@
 {/if}
 
 <style>
+  .pair-choice {
+    display: flex;
+    align-items: center;
+    color: var(--accent-gold-bright);
+    gap: 0.45rem;
+  }
+  .pair-choice select {
+    max-width: 72vw;
+    min-height: 36px;
+    border: 0;
+    color: inherit;
+    background: var(--surface-void);
+    cursor: pointer;
+  }
   .ship-actions button:disabled {
     opacity: 0.5;
     cursor: default;

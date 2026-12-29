@@ -55,23 +55,59 @@ function occupiedColumns(event: Scene['event'], people: Person[]) {
   return people.flatMap(({ id }, column) => (cast.has(id) ? [column] : []))
 }
 
-export function compareTracks(chapters: Chapter[], people: Person[], sharedOnly = false) {
+function pairOptions(people: Person[]) {
+  return people.flatMap((first, i) =>
+    people.slice(i + 1).map((second, j) => ({
+      key: [first.id, second.id].sort().join(','),
+      label: first.name + ' · ' + second.name,
+      first: i,
+      second: i + j + 1,
+      count: 0,
+    })),
+  )
+}
+
+export function compareTracks(chapters: Chapter[], people: Person[], sharedKey = '') {
   const lanes = new Map<string, number[]>()
   const counts = people.map(() => 0)
+  const pairs = pairOptions(people)
   let shared = 0
-  if (!people.length) return { lanes, counts, shared }
-  for (const { events } of chapters) {
-    for (const event of events) {
-      const columns = occupiedColumns(event, people)
-      if (columns.length < (sharedOnly ? 2 : 1)) continue
-      lanes.set(event.id, columns)
-      for (const column of columns) counts[column] = (counts[column] ?? 0) + 1
-      if (columns.length > 1) shared++
-    }
+  if (!people.length) return { lanes, counts, shared, pairs }
+  for (const event of chapters.flatMap((c) => c.events)) {
+    const columns = occupiedColumns(event, people)
+    if (!columns.length) continue
+    const matches = pairs.filter(
+      (pair) => columns.includes(pair.first) && columns.includes(pair.second),
+    )
+    for (const pair of matches) pair.count++
+    if (sharedKey && !matches.some((pair) => sharedKey === 'all' || pair.key === sharedKey))
+      continue
+    lanes.set(event.id, columns)
+    for (const column of columns) counts[column] = counts[column]! + 1
+    if (columns.length > 1) shared++
   }
-  return { lanes, counts, shared }
+  return { lanes, counts, shared, pairs }
 }
 export type Comparison = ReturnType<typeof compareTracks>
+
+const colors = ['#ddbc68', '#6fc9bc', '#94b6ed', '#df99a2']
+
+// A focused duo can leave empty columns. Project just the occupied lanes for the
+// chart, preserving the selection, its colors and third participants in a scene.
+export function plotTracks(people: Person[], comparison: Comparison, shared: string) {
+  const focus = shared && shared !== 'all' && comparison.lanes.size
+  const indices = people.map((_, i) => i).filter((i) => !focus || comparison.counts[i])
+  const tracks = indices.map((i) => ({ ...people[i]!, color: colors[i] }))
+  if (indices.length === people.length) return { tracks, comparison }
+  const lanes = new Map<string, number[]>()
+  for (const [id, columns] of comparison.lanes)
+    lanes.set(
+      id,
+      columns.map((n) => indices.indexOf(n)),
+    )
+  const counts = indices.map((i) => comparison.counts[i]!)
+  return { tracks, comparison: { ...comparison, counts, lanes } }
+}
 
 export type Period = { key: string; title: string; scenes: Scene[] }
 

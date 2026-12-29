@@ -26,6 +26,12 @@
   let fr = $derived($locale === 'fr')
   let searchLabel = $derived(fr ? 'Rechercher un personnage' : 'Find a character')
   let matches = $derived(people.filter((p) => foldSearch(p.name).includes(foldSearch(query))))
+  function shift(position: number, step: number) {
+    const list = [...draft]
+    const [person] = list.splice(position, 1)
+    if (person) list.splice(position + step, 0, person)
+    draft = list
+  }
   function toggle(person: Person) {
     if (!multiple) return follow(person.id)
     if (draft.includes(person)) draft = draft.filter((p) => p.id !== person.id)
@@ -43,10 +49,28 @@
   </label>
   {#if multiple}
     <div class="chosen">
-      {#each draft as p (p.id)}
-        <button onclick={() => toggle(p)} aria-label={(fr ? 'Retirer ' : 'Remove ') + p.name}>
-          {p.name}<ShipIcon name="close" />
-        </button>
+      {#each draft as p, i (p.id)}
+        <div class="pick">
+          {#if draft.length > 1}
+            <button
+              class="reorder"
+              disabled={!i}
+              aria-label={(fr ? 'Déplacer à gauche · ' : 'Move left · ') + p.name}
+              onclick={() => shift(i, -1)}>‹</button
+            >
+          {/if}
+          <button onclick={() => toggle(p)} aria-label={(fr ? 'Retirer ' : 'Remove ') + p.name}>
+            {p.name}<ShipIcon name="close" />
+          </button>
+          {#if draft.length > 1}
+            <button
+              class="reorder"
+              disabled={i === draft.length - 1}
+              aria-label={(fr ? 'Déplacer à droite · ' : 'Move right · ') + p.name}
+              onclick={() => shift(i, 1)}>›</button
+            >
+          {/if}
+        </div>
       {:else}
         <p>{fr ? 'Sélectionne 2 à 4 personnages.' : 'Choose 2 to 4 characters.'}</p>
       {/each}
@@ -187,6 +211,23 @@
   }
   .chosen button {
     min-height: 33px;
+  }
+  .pick {
+    display: flex;
+    gap: 0.12rem;
+    align-items: center;
+  }
+  .pick .reorder {
+    font: 1.35rem var(--font-sans);
+    justify-content: center;
+    min-width: 28px;
+    color: var(--text-primary);
+  }
+  .pick .reorder:disabled {
+    opacity: 0.22;
+  }
+  .pick .reorder:hover:not(:disabled) {
+    background: var(--surface-raised);
   }
   .chosen :global(svg) {
     width: 15px;

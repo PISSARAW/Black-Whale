@@ -1,0 +1,220 @@
+.timeline-page .journeys {
+  & .track-name .highlight {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: inherit;
+    text-align: left;
+    min-height: 44px;
+  }
+  & .track-name .identity {
+    display: block;
+    min-width: 0;
+  }
+  & .track-name .highlight:is(:hover, [aria-pressed='true']) {
+    color: var(--track-color);
+  }
+  & .next-shared {
+    display: flex;
+    align-items: center;
+    margin-top: 1.15rem;
+    border-top: 1px solid var(--line);
+    padding: 0.34rem 0 0 0.65rem;
+    color: var(--text-secondary);
+    font-size: 0.77rem;
+  }
+  & .next-shared span {
+    margin-right: auto;
+  }
+  & .next-shared button {
+    padding: 0;
+    border: 0;
+    width: 36px;
+    justify-content: center;
+  }
+  & .next-shared button:first-of-type {
+    transform: rotate(180deg);
+  }
+  & .next-shared svg {
+    width: 18px;
+  }
+  & .band {
+    position: relative;
+  }
+  & .upcoming,
+  & .concurrency,
+  & .lattice {
+    display: none;
+  }
+  & .period-heading {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+  & .period-heading .elapsed {
+    margin-left: auto;
+    font: 0.71rem var(--font-mono);
+    color: var(--text-secondary);
+  }
+  & .moment .unscheduled {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  & .muted .stop,
+  & .muted .moment,
+  & .muted .rail i {
+    opacity: 0.48;
+  }
+  & .highlighted .rail.emphasis i {
+    outline: 1px solid var(--track-color);
+    outline-offset: 3px;
+  }
+  & .common::before {
+    background: var(--accent-gold);
+    opacity: 0.69;
+  }
+  & article .rail.emphasis {
+    border-left-color: var(--track-color);
+  }
+  & .time-break {
+    padding: 0.6rem 0 0.6rem 0.65rem;
+  }
+}
+@media (min-width: 761px) {
+  .timeline-page .journeys {
+    & .upcoming {
+      display: grid;
+      grid-template-columns: var(--columns);
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+      pointer-events: none;
+    }
+    & .upcoming button {
+      grid-column: calc(var(--lane) + 2);
+      grid-row: 1;
+      pointer-events: auto;
+      justify-self: start;
+      margin: 0.25rem 0 0 2.45rem;
+      font: 0.75rem var(--font-mono);
+      color: var(--text-secondary);
+      height: 44px;
+    }
+    & .lattice,
+    & ol {
+      display: grid;
+      grid-template-columns: var(--columns);
+    }
+    & .lattice {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    & .lattice i {
+      grid-row: 1;
+      grid-column: calc(var(--lane) + 2);
+      margin-left: 1.1rem;
+      border-left: 1px solid color-mix(in srgb, var(--track-color) 25%, var(--paper));
+    }
+    & .lattice i.highlighted {
+      border-color: var(--track-color);
+    }
+    & li {
+      grid-column: 1/-1;
+      grid-row: var(--row);
+      min-width: 0;
+    }
+    & li.packed {
+      grid-column: calc(var(--column) + 2);
+      position: relative;
+    }
+    & .packed .concurrency {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      position: absolute;
+      left: calc(-1 * var(--gutter) - var(--distance) * 100%);
+      width: var(--gutter);
+      color: var(--text-secondary);
+      padding: 1.05rem 0.65rem;
+      font-size: 0.79rem;
+    }
+    & .concurrency small {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    & .packed article {
+      height: 100%;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    & .packed .rail:not(.here) {
+      display: none;
+    }
+    & .packed .rail {
+      grid-column: 1;
+      grid-row: 1/3;
+    }
+    & .packed .moment {
+      grid-column: 1;
+      grid-row: 1;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.8rem 0.35rem 0 2.45rem;
+    }
+    & .packed .moment .unscheduled {
+      display: none;
+    }
+    & .packed .moment span:first-child {
+      font-size: 0.72rem;
+    }
+    & .packed .stop {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      padding: 0.24rem 0 0.8rem;
+    }
+    & .packed article .stop-image {
+      display: none;
+    }
+    & .packed .stop-info {
+      width: 100%;
+    }
+    & .packed h3 {
+      font-size: 0.94rem;
+    }
+    & .packed .moment span:not(:first-child) {
+      color: var(--text-secondary);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .timeline-page .journeys {
+    & .track-head:has(.track-name:nth-child(4)) .highlight {
+      flex-direction: column;
+      width: 100%;
+      max-width: 100%;
+      gap: 0.16rem;
+      justify-content: center;
+    }
+    & .track-head:has(.track-name:nth-child(4)) .identity {
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+    }
+    & .track-head:has(.track-name:nth-child(5)) strong {
+      font-size: clamp(0.65rem, 3.2vw, 0.82rem);
+    }
+    & .moment .unscheduled {
+      display: none;
+    }
+    & .time-break {
+      padding: 0.45rem 0;
+    }
+    & .period-heading .elapsed {
+      font-size: 0.65rem;
+    }
+  }
+}

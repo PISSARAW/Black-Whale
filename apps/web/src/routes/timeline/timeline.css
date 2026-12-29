@@ -341,7 +341,7 @@
   }
 }
 .app-shell:has(.timeline-page) .hatsu-dock {
-  bottom: calc(var(--ship-timeline-inset, 0px) + 1rem);
+  bottom: calc(var(--ship-timeline-inset, 0px) + 3rem + 1rem);
 }
 @media (max-width: 900px) {
   .timeline-page {

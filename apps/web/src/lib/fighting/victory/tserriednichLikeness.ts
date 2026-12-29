@@ -73,6 +73,23 @@ function isHoodRim(node: Object3D) {
     node.geometry.parameters.radius === 0.012
   )
 }
+export function uncoverTserriednich(
+  head: Object3D,
+  look = buildUncoveredTserriednich(head),
+  save?: VictoryContext['save'],
+) {
+  for (const node of head.children) {
+    const costume =
+      node.name.startsWith('tserriednich-hood') ||
+      node.name === 'tserriednich-sunglasses' ||
+      isHoodRim(node)
+    if (!costume && node.name !== 'manga-hair') continue
+    save?.(node)
+    node.visible = false
+  }
+  head.add(look)
+}
+
 export function createTserriednichLikeness() {
   const owned = new Map<Object3D, Group>()
   return {
@@ -80,16 +97,7 @@ export function createTserriednichLikeness() {
       const head = context.hero.head
       const look = owned.get(head) ?? buildUncoveredTserriednich(head)
       owned.set(head, look)
-      for (const node of head.children) {
-        const costume =
-          node.name.startsWith('tserriednich-hood') ||
-          node.name === 'tserriednich-sunglasses' ||
-          isHoodRim(node)
-        if (!costume && node.name !== 'manga-hair') continue
-        context.save(node)
-        node.visible = false
-      }
-      head.add(look)
+      uncoverTserriednich(head, look, context.save)
       context.defer(() => look.removeFromParent())
     },
     dispose() {

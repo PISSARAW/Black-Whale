@@ -1,0 +1,391 @@
+body:has(#bw-people .bw-model[open]) {
+  overflow: hidden;
+}
+#bw-people .bw-model {
+  margin: auto;
+  inset: 0;
+  width: min(776px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0;
+  border: none;
+  border-radius: 26px;
+  box-shadow: 0 16px 70px #08182f45;
+}
+#bw-people .bw-model.solo {
+  width: min(522px, calc(100vw - 32px));
+}
+#bw-people .bw-model::backdrop {
+  background: rgb(7 19 34 / 54%);
+  backdrop-filter: blur(4px);
+}
+#bw-people .bw-model header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 20px;
+}
+#bw-people .bw-model header > div {
+  flex: 1;
+  min-width: 0;
+}
+#bw-people .bw-model header .bw-avatar {
+  width: 44px;
+  flex: none;
+}
+#bw-people .bw-model header h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.55px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+#bw-people .bw-model header p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#bw-people .bw-model header .bw-circle {
+  background: var(--frost);
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+#bw-people .model-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(230px, 1fr);
+  gap: 19px;
+  margin: 0 18px;
+}
+#bw-people .solo .model-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+#bw-people .model-left {
+  min-width: 0;
+  background: var(--frost);
+  border-radius: 19px;
+  overflow: hidden;
+}
+#bw-people .model-frame {
+  height: clamp(280px, calc(100dvh - 248px), 472px);
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--paper), transparent 82%),
+    linear-gradient(154deg, var(--select), var(--frost) 78%);
+}
+#bw-people .model-frame canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#bw-people .model-frame canvas:active {
+  cursor: grabbing;
+}
+#bw-people .model-frame .model-turn {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  top: calc(50% - 20px);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 5px #1228491c;
+}
+#bw-people .model-turn.prev {
+  left: 12px;
+}
+#bw-people .model-turn.next {
+  right: 12px;
+}
+#bw-people .bw-model .bw-ic {
+  width: 20px;
+  height: 20px;
+}
+#bw-people .model-commands {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 10px 10px;
+}
+#bw-people .model-commands button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 24px;
+  gap: 6px;
+}
+#bw-people .model-commands button:first-child {
+  padding-inline: 13px;
+}
+#bw-people .model-commands span {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 5px;
+}
+#bw-people .model-options {
+  min-width: 0;
+  padding: 8px 0;
+}
+#bw-people .model-options h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 550;
+  margin: 0 0 12px 10px;
+}
+#bw-people .model-options h3 small {
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: var(--select);
+  color: var(--onselect);
+}
+#bw-people .model-looks {
+  display: grid;
+  gap: 6px;
+}
+#bw-people .model-looks button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  justify-items: start;
+  text-align: left;
+  gap: 11px;
+  border-radius: 15px;
+  padding: 13px 12px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+#bw-people .model-looks button small {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--muted);
+}
+#bw-people .model-swatch {
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(130deg, var(--jacket) 48%, var(--shirt) 48% 72%, var(--trim) 72%);
+  box-shadow:
+    inset 0 0 0 1px #132f4926,
+    0 0 0 2px var(--paper);
+}
+#bw-people .bw-model button:not(:disabled):hover {
+  background: var(--hover);
+  color: var(--link);
+}
+#bw-people .bw-model button[aria-pressed='true'] {
+  background: var(--select);
+  color: var(--onselect);
+}
+#bw-people .bw-model footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 14px 18px 18px;
+  text-align: center;
+}
+#bw-people .bw-model footer strong {
+  font-weight: 550;
+  color: var(--ink);
+}
+#bw-people .model-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  background: var(--frost);
+}
+#bw-people .model-message .bw-ic {
+  width: 32px;
+  height: 32px;
+  color: var(--link);
+}
+#bw-people .model-message .bw-avatar {
+  width: 96px;
+}
+@media (max-width: 670px) {
+  #bw-people .bw-model,
+  #bw-people .bw-model.solo {
+    width: calc(100vw - 20px);
+    border-radius: 20px;
+    max-height: calc(100dvh - 20px);
+  }
+  #bw-people .bw-model header {
+    padding: 13px;
+    gap: 10px;
+  }
+  #bw-people .bw-model header h2 {
+    font-size: 18px;
+  }
+  #bw-people .model-content {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 10px;
+    gap: 10px;
+  }
+  #bw-people .model-frame {
+    height: clamp(228px, calc(100dvh - 402px), 420px);
+  }
+  #bw-people .solo .model-frame {
+    height: clamp(228px, calc(100dvh - 231px), 480px);
+  }
+  #bw-people .model-options {
+    padding: 0;
+  }
+  #bw-people .model-options h3 {
+    margin: 3px 6px 9px;
+    font-size: 15px;
+  }
+  #bw-people .model-looks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #bw-people .model-looks button {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    font-size: 12.5px;
+    padding: 8px;
+    border-radius: 12px;
+  }
+  #bw-people .model-looks button small {
+    font-size: 11.5px;
+  }
+  #bw-people .model-swatch {
+    width: 23px;
+  }
+  #bw-people .model-looks .bw-ic {
+    display: none;
+  }
+  #bw-people .model-commands {
+    gap: 3px;
+    padding-bottom: 7px;
+  }
+  #bw-people .model-commands button {
+    min-width: 42px;
+    min-height: 42px;
+  }
+  #bw-people .bw-model footer {
+    padding: 11px 8px 14px;
+    font-size: 12px;
+  }
+}
+#bw-people .model-mode,
+#bw-people .model-colours {
+  display: flex;
+  padding: 4px;
+  gap: 3px;
+  background: var(--frost);
+  border-radius: 24px;
+}
+#bw-people .model-mode {
+  margin-bottom: 16px;
+}
+#bw-people .model-mode button,
+#bw-people .model-colours button {
+  flex: 1;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 38px;
+  border-radius: 21px;
+}
+#bw-people .model-colours {
+  margin-top: 12px;
+}
+#bw-people .model-colours button {
+  font-size: 12px;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 3px;
+}
+#bw-people .model-colours button:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 1;
+}
+#bw-people .model-colours .bw-ic {
+  width: 14px;
+  height: 14px;
+}
+#bw-people .model-reward {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 8px 0;
+  line-height: 1.45;
+}
+@media (max-width: 670px) {
+  #bw-people .bw-model:has(.model-mode) .model-frame {
+    height: clamp(204px, calc(100dvh - 478px), 418px);
+  }
+  #bw-people .model-mode {
+    margin-bottom: 9px;
+  }
+  #bw-people .model-looks button:only-child {
+    grid-column: 1/-1;
+  }
+  #bw-people .model-colours {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 670px) {
+  #bw-people .bw-model:has(.model-colours) .model-frame {
+    height: clamp(196px, calc(100dvh - 499px), 418px);
+  }
+  #bw-people .bw-model:has(.model-colours):has(.model-looks button:nth-child(5)) .model-frame {
+    height: clamp(196px, calc(100dvh - 567px), 418px);
+  }
+}
+@media (max-width: 670px) and (max-height: 705px) {
+  #bw-people .bw-model:has(.model-mode) .model-frame {
+    height: clamp(172px, calc(100dvh - 388px), 312px);
+  }
+  #bw-people .bw-model:has(.model-mode) footer,
+  #bw-people .model-mode + h3 {
+    display: none;
+  }
+  #bw-people .model-mode {
+    margin-bottom: 4px;
+  }
+  #bw-people .model-mode ~ .model-looks {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 3px 0;
+  }
+  #bw-people .model-mode ~ .model-looks button {
+    flex: none;
+    max-width: 85%;
+    scroll-snap-align: start;
+  }
+  #bw-people .model-mode ~ .model-looks button:only-child {
+    width: 100%;
+    max-width: none;
+  }
+  #bw-people .model-reward {
+    margin-block: 5px 9px;
+  }
+}

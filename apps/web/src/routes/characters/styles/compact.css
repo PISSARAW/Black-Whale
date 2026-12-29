@@ -1,0 +1,300 @@
+@media (max-width: 955px) {
+  #bw-people .bw-layout {
+    grid-template-columns: 175px minmax(232px, 0.8fr) minmax(350px, 1.2fr);
+    gap: 10px;
+    padding: 11px 11px 11px 6px;
+  }
+  #bw-people .bw-side-item {
+    padding-inline: 10px;
+  }
+  #bw-people .bw-tags .bw-side-item {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  #bw-people .bw-info b {
+    font-size: 13.5px;
+  }
+  #bw-people .bw-record .bw-person {
+    gap: 9px;
+    padding-left: 8px;
+  }
+  #bw-people .bw-record .bw-star {
+    margin-right: 1px;
+  }
+  #bw-people .bw-listbar h1 {
+    font-size: 19px;
+  }
+  #bw-people .bw-profile-id {
+    padding: 0 14px 0 19px;
+    gap: 13px;
+  }
+  #bw-people .bw-profile-id > .bw-avatar {
+    width: 94px;
+    margin-top: -42px;
+  }
+  #bw-people .bw-bio {
+    padding: 16px 18px 18px;
+  }
+  #bw-people .bw-name h2 {
+    font-size: 25px;
+  }
+  #bw-people .bw-name p {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 865px) {
+  #bw-people .bw-layout,
+  #bw-people .bw-layout.bw-slim {
+    grid-template-columns: minmax(235px, 0.81fr) minmax(0, 1.19fr);
+    gap: 10px;
+    padding: 10px;
+  }
+  #bw-people .bw-side {
+    display: none;
+    position: absolute;
+    left: 8px;
+    top: 76px;
+    z-index: 9;
+    width: min(254px, 90%);
+    border-radius: 18px;
+    background: var(--canvas);
+    padding: 10px;
+    box-shadow: var(--elev);
+  }
+  #bw-people .bw-side.bw-drawn {
+    display: block;
+  }
+  #bw-people .bw-mask.bw-drawn {
+    display: block;
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    background: #05101d65;
+  }
+  #bw-people .bw-close {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0 0 7px 12px;
+    font-size: 17px;
+    font-weight: 550;
+  }
+  #bw-people .bw-tags .bw-side-item {
+    padding-inline: 14px;
+    gap: 12px;
+  }
+  #bw-people .bw-search {
+    gap: 8px;
+    padding-left: 13px;
+  }
+  #bw-people .bw-search input {
+    font-size: 14px;
+  }
+  #bw-people .bw-cover,
+  #bw-people .bw-slim .bw-cover {
+    height: clamp(117px, calc(19.9vw + var(--cover) - 146px), 194px);
+  }
+}
+@media (max-width: 720px) {
+  #bw-people .bw-layout,
+  #bw-people .bw-layout.bw-slim {
+    grid-template-columns: minmax(223px, 0.78fr) minmax(0, 1.22fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  #bw-people .bw-record .bw-person {
+    gap: 7px;
+  }
+  #bw-people .bw-listbar {
+    padding-inline: 6px 0;
+  }
+  #bw-people .bw-listbar h1 {
+    font-size: 17px;
+  }
+  #bw-people .bw-info b {
+    font-size: 13px;
+  }
+  #bw-people .bw-info small {
+    font-size: 11px;
+  }
+  #bw-people .bw-avatar {
+    width: 37px;
+  }
+  #bw-people .bw-profile-id > .bw-avatar {
+    width: 83px;
+  }
+  #bw-people .bw-profile-id {
+    gap: 10px;
+    padding-inline: 16px 10px;
+  }
+  #bw-people .bw-name h2 {
+    font-size: 23px;
+  }
+  #bw-people .bw-profile-id .bw-star {
+    margin-top: 9px;
+  }
+  #bw-people .bw-directory {
+    padding-inline: 5px;
+  }
+  #bw-people .bw-fact {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #bw-people .bw-quick .bw-avatar {
+    width: 42px;
+  }
+  #bw-people .bw-quick small {
+    font-size: 11px;
+  }
+  #bw-people .bw-bio {
+    padding: 14px 15px 17px;
+  }
+}
+@media (max-width: 614px) {
+  #bw-people .bw-search {
+    gap: 9px;
+  }
+  #bw-people .bw-search input {
+    font-size: 16px;
+  }
+  #bw-people .bw-layout,
+  #bw-people .bw-layout.bw-slim {
+    display: block;
+    padding: 9px;
+  }
+  #bw-people .bw-layout:not(.bw-detail) .bw-profile,
+  #bw-people .bw-layout.bw-detail .bw-directory {
+    display: none;
+  }
+  #bw-people .bw-layout.bw-detail .bw-mobileguide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 7px;
+  }
+  #bw-people .bw-mobileguide > span {
+    display: flex;
+    gap: 4px;
+  }
+  #bw-people .bw-mobileguide .bw-textbtn {
+    font-size: 14px;
+  }
+  #bw-people .bw-directory {
+    padding-inline: 8px;
+    min-height: 0;
+  }
+  #bw-people .bw-listbar {
+    padding-inline: 10px 2px;
+  }
+  #bw-people .bw-listbar h1 {
+    font-size: 22px;
+  }
+  #bw-people .bw-avatar {
+    width: var(--portrait-size);
+  }
+  #bw-people .bw-record .bw-person {
+    gap: 14px;
+    padding-left: 12px;
+  }
+  #bw-people .bw-info b {
+    font-size: 15px;
+  }
+  #bw-people .bw-info small {
+    font-size: 13px;
+  }
+  #bw-people .bw-record .bw-star {
+    margin-right: 6px;
+  }
+  #bw-people .bw-cover,
+  #bw-people .bw-slim .bw-cover {
+    height: clamp(110px, 34vw, 190px);
+  }
+  #bw-people .bw-profile-id > .bw-avatar {
+    width: clamp(79px, 24vw, 108px);
+    margin-top: -36px;
+  }
+  #bw-people .bw-name h2 {
+    font-size: clamp(21px, 6.1vw, 27px);
+  }
+  #bw-people .bw-bio {
+    padding-inline: 17px;
+  }
+  #bw-people .bw-side {
+    top: 9px;
+  }
+  #bw-people .bw-pager {
+    margin-top: 5px;
+  }
+  #bw-people .bw-quick small {
+    font-size: 11px;
+  }
+  #bw-people .bw-tabs button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  #bw-people .bw-name h2 {
+    font-size: 20px;
+  }
+  #bw-people .bw-profile-id {
+    padding-inline: 12px 7px;
+    gap: 10px;
+  }
+  #bw-people .bw-profile-id > .bw-avatar {
+    width: 68px;
+    margin-top: -29px;
+  }
+  #bw-people .bw-name p {
+    font-size: 12px;
+  }
+  #bw-people .bw-bio {
+    padding-inline: 13px;
+  }
+  #bw-people .bw-fact {
+    grid-template-columns: 18px 80px 1fr;
+    font-size: 12.5px;
+  }
+  #bw-people .bw-network {
+    padding-inline: 4px;
+  }
+  #bw-people .bw-node {
+    font-size: 11px;
+    width: 20%;
+  }
+  #bw-people .bw-node .bw-avatar {
+    width: 39px;
+  }
+  #bw-people .bw-joint {
+    height: 25px;
+    font-size: 10.8px;
+  }
+  #bw-people .bw-peopleline {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 7px;
+  }
+  #bw-people .bw-search input {
+    font-size: 15px;
+  }
+}
+@media (pointer: coarse) {
+  #bw-people .bw-circle,
+  #bw-people .bw-side-item,
+  #bw-people .bw-choice,
+  #bw-people .bw-textbtn {
+    min-height: 44px;
+  }
+  #bw-people .bw-circle {
+    width: 44px;
+  }
+  #bw-people .bw-search {
+    padding-block: 1px;
+  }
+  #bw-people .bw-tags button.bw-side-item {
+    min-height: 44px;
+  }
+  #bw-people .bw-listbar .bw-circle {
+    width: 40px;
+  }
+}

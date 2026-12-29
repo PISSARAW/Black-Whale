@@ -33,7 +33,7 @@ function follow(options: {
 /** Keep coat on hips, sleeves on arms and hood on the head; restore the wearer on removal. */
 export function syncPainPackerRig(options: {
   THREE: Three
-  outfit: VisitHatsuModel
+  outfit: Pick<VisitHatsuModel, 'root' | 'joints'>
   figure: Object3D
   active: boolean
   reveal?: { hood: number; coat: number }

@@ -1,0 +1,165 @@
+@media (max-width: 955px) {
+  #bw-people .bw-bio {
+    padding: 14px 16px 16px;
+  }
+  #bw-people .bw-tabs {
+    padding-inline: 6px;
+  }
+  #bw-people .bw-tabs button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #bw-people .bw-cover {
+    height: clamp(124px, calc(16vw + var(--cover) - 146px), 180px);
+  }
+}
+@media (min-width: 615px) and (max-width: 865px) {
+  #bw-people .bw-cover {
+    height: clamp(121px, calc(19.6vw + var(--cover) - 146px), 180px);
+  }
+  #bw-people .bw-layout .bw-side {
+    top: 6px;
+  }
+  #bw-people .bw-tabs button {
+    font-size: 12px;
+  }
+  #bw-people .bw-listbar h1 {
+    font-size: 18px;
+  }
+  #bw-people .bw-tags .bw-side-item {
+    min-height: 38px;
+  }
+}
+@media (max-width: 730px) {
+  #bw-people .bw-name h2 {
+    font-size: 22px;
+  }
+  #bw-people .bw-name h2.longname {
+    font-size: 19px;
+  }
+  #bw-people .bw-tabs button {
+    font-size: 11.5px;
+    padding-inline: 1px;
+  }
+  #bw-people .bw-bio {
+    padding-inline: 14px;
+  }
+  #bw-people .bw-fact {
+    font-size: 12.5px;
+    gap: 7px;
+  }
+  #bw-people .bw-side .lineage {
+    min-height: 35px;
+  }
+  #bw-people .bw-search input {
+    font-size: 14px;
+  }
+}
+@media (max-width: 614px) {
+  #bw-people .bw-search input {
+    font-size: 16px;
+  }
+  #bw-people .bw-cover {
+    height: clamp(105px, 34vw, 193px);
+  }
+  #bw-people .bw-profile {
+    min-height: 0;
+  }
+  #bw-people .bw-name h2 {
+    font-size: 24px;
+  }
+  #bw-people .bw-side {
+    padding: 9px;
+  }
+  #bw-people .bw-side h3 {
+    padding-top: 12px;
+    margin-top: 8px;
+  }
+  #bw-people .bw-tabs button {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  #bw-people .bw-bio {
+    padding: 14px 16px 17px;
+  }
+  #bw-people .bw-faq {
+    padding: 16px;
+  }
+  #bw-people .bw-listbar h1 {
+    font-size: 21px;
+  }
+  #bw-people .bw-profile-id {
+    padding-inline: 16px 11px;
+  }
+  #bw-people .bw-indicator {
+    padding-bottom: 5px;
+  }
+  #bw-people .bw-layout .bw-side {
+    top: 8px;
+  }
+  #bw-people .bw-cover-actions {
+    right: 11px;
+    bottom: 10px;
+    gap: 5px;
+  }
+  #bw-people .bw-cover .locate {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 374px) {
+  #bw-people .bw-cover .locate {
+    padding-inline: 8px;
+  }
+  #bw-people .bw-name h2 {
+    font-size: 21px;
+  }
+  #bw-people .bw-name h2.longname {
+    font-size: 18px;
+  }
+  #bw-people .bw-tabs {
+    padding: 0 4px;
+  }
+  #bw-people .bw-tabs button {
+    font-size: 11px;
+    letter-spacing: -0.2px;
+  }
+  #bw-people .bw-bio {
+    padding-inline: 13px;
+  }
+  #bw-people .bw-profile-id {
+    padding-inline: 13px 6px;
+    gap: 9px;
+  }
+  #bw-people .bw-fact {
+    grid-template-columns: 16px 79px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse) {
+  #bw-people .bw-tabs button,
+  #bw-people .bw-more summary,
+  #bw-people .chip,
+  #bw-people .bw-ship a {
+    min-height: 44px;
+  }
+  #bw-people .bw-side .lineage,
+  #bw-people .bw-side .bw-side-item,
+  #bw-people .bw-tags button.bw-side-item {
+    min-height: 43px;
+  }
+  #bw-people .bw-cover .locate {
+    min-height: 40px;
+  }
+}
+#bw-people .bw-external .bw-textbtn {
+  font-size: 12px;
+  flex: none;
+}
+#bw-people .bw-trackline .bw-select {
+  min-width: 0;
+}
+#bw-people .bw-inside,
+#bw-people .bw-faq,
+#bw-people .bw-bio {
+  overflow-wrap: anywhere;
+}

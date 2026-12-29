@@ -171,7 +171,10 @@
     </a>
 
     <div class="header-meta">
-      <SpoilerFilter {...data.spoilerFilter} />
+      <SpoilerFilter
+        {...data.spoilerFilter}
+        limit={$page.data.characterLimit ?? data.spoilerFilter.limit}
+      />
       {#if !$immersiveMode}<NenButton />{/if}
       <span class="header-language"><LanguageSwitcher /></span>
     </div>

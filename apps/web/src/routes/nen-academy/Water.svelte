@@ -44,7 +44,7 @@
   $: draw?.(type, angle)
 </script>
 
-<section>
+<section id="divination">
   <small>{fr ? 'Divination de l’eau' : 'Water divination'}</small>
   <h2>{fr ? 'Lis la réaction' : 'Read the reaction'}</h2>
   <canvas
@@ -89,6 +89,9 @@
 </section>
 
 <style>
+  #divination {
+    scroll-margin-top: calc(var(--header-height) + var(--bar) + 10px);
+  }
   canvas {
     width: 100%;
   }

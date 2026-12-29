@@ -9,9 +9,17 @@
     type Profile,
     type Step,
   } from './model'
+  import Mark from './Mark.svelte'
+  export let jajanken: string
   export let fr: boolean
   export let profile: Profile
   export let insight: string
+  let editor: HTMLElement
+  let report: HTMLElement
+  function jump(target: HTMLElement) {
+    target.scrollIntoView({ block: 'start', behavior: 'instant' })
+    target.focus({ preventScroll: true })
+  }
   let title = '',
     steps: Step[] = [{ type: 0, branch: 0, effect: '' }],
     branch = 1,
@@ -92,18 +100,33 @@
   }
 </script>
 
-<div class="split">
-  <section>
-    <small>Hatsu Studio</small>
-    <h2>{fr ? 'Composition' : 'Composition'}</h2>
+<div class="studio-nav">
+  <button on:click={() => jump(editor)}>{fr ? 'Composer' : 'Compose'} ↑</button>
+  <button on:click={() => jump(report)}
+    >{fr ? 'Analyse' : 'Analysis'} · {cost.cost} / {stats.pool} ↓</button
+  >
+</div>
+<div class="split workshop">
+  <section bind:this={editor} tabindex="-1">
+    <small>{fr ? 'Atelier Hatsu' : 'Hatsu Studio'}</small>
+    <h2>Composition</h2>
     <p>
       {fr
-        ? 'Charger un exemple remplace le brouillon et ajuste l’affinité. Les étapes communes se cumulent avec la variante choisie.'
-        : 'A preset replaces your draft and sets affinity. Shared steps combine with the selected branch.'}
+        ? 'Chaque exemple remplace ton brouillon et change ton affinité.'
+        : 'Each example replaces your draft and sets your affinity.'}
     </p>
-    {#each presets(fr) as example, i (example.title)}<button on:click={() => load(i)}
-        >{example.title}</button
-      >{/each}
+    <div class="presets">
+      {#each presets(fr) as example, i (example.title)}
+        <button on:click={() => load(i)} aria-pressed={title === example.title}>
+          {#if i && jajanken}
+            <img loading="lazy" src={jajanken} alt="" />
+          {:else}
+            <i aria-hidden="true"><Mark name={i ? 'hatsu' : 'double'} size={46} /></i>
+          {/if}
+          <span>{example.title}</span>
+        </button>
+      {/each}
+    </div>
     <label>{fr ? 'Nom' : 'Name'}<input bind:value={title} maxlength="80" /></label>
     <label
       >{fr ? 'Affinité' : 'Affinity'}<select
@@ -113,7 +136,7 @@
       ></label
     >
     {#each steps as s, i (i)}
-      <article>
+      <article class="effect">
         <label
           >{fr ? 'Effet' : 'Effect'} {i + 1}<input bind:value={s.effect} maxlength="120" /></label
         >
@@ -156,9 +179,20 @@
     <button on:click={restore}>{fr ? 'Recharger' : 'Restore'}</button>
     {#if saved}<small>{fr ? 'Copie locale créée' : 'Local copy saved'}</small>{/if}
   </section>
-  <section>
+  <section bind:this={report} tabindex="-1">
     <small>{types[profile.native]}</small>
     <h2>{title || 'Hatsu'}</h2>
+    <div class="aura-meter" class:over={cost.cost > stats.pool}>
+      <div class="row">
+        <span>{fr ? 'Coût en aura' : 'Aura cost'}</span><b>{cost.cost} / {stats.pool}</b>
+      </div>
+      <meter
+        aria-label={fr ? 'Coût en aura' : 'Aura cost'}
+        min="0"
+        max={stats.pool}
+        value={cost.cost}
+      ></meter>
+    </div>
     {#if steps.some((s) => s.branch)}{#each [1, 2, 3] as n (n)}<button
           aria-pressed={branch === n}
           on:click={() => (branch = n)}>{fr ? 'Variante' : 'Branch'} {n}</button
@@ -168,15 +202,15 @@
     </h3>
     {#each active as s, i (i)}
       <article>
-        <strong>{s.effect} · {types[s.type]}</strong>
+        <strong
+          >{s.effect || (fr ? 'Effet ' + (i + 1) : 'Effect ' + (i + 1))} · {types[s.type]}</strong
+        >
         <p>{affinity(profile, s.type, fr)} · {ranks(fr)[profile.levels[s.type]]}</p>
       </article>
     {/each}
     {#if training.length}
       <p>
-        {fr
-          ? 'Ordre de travail proposé, en commençant par les catégories non évaluées puis les moins maîtrisées'
-          : 'Suggested practice order, starting with unrated types then the least proficient'} · {training
+        {fr ? 'À travailler en priorité' : 'Suggested practice order'} · {training
           .map((t) => types[t])
           .join(' → ')}
       </p>
@@ -194,26 +228,35 @@
       </p>{/if}
     {#if profile.native === 3 && insight}<p>{insight}</p>{/if}
     <h3>{fr ? 'Laboratoire d’aura' : 'Aura lab'}</h3>
-    {#each keys as key, i (key)}
-      <label
-        >{(fr
-          ? ['Réserve', 'Débit par effet', 'Portée (m)', 'Durée (s)', 'Cibles', 'Ryu · attaque (%)']
-          : [
-              'Reserve',
-              'Output per effect',
-              'Range (m)',
-              'Duration (s)',
-              'Targets',
-              'Ryu · attack (%)',
-            ])[i]} · {stats[key]}
-        <input
-          type="range"
-          min={key === 'attack' || key === 'range' ? 0 : 1}
-          max={max[key]}
-          bind:value={stats[key]}
-        /></label
-      >
-    {/each}
+    <div class="stats">
+      {#each keys as key, i (key)}
+        <label
+          >{(fr
+            ? [
+                'Réserve',
+                'Débit par effet',
+                'Portée (m)',
+                'Durée (s)',
+                'Cibles',
+                'Ryu · attaque (%)',
+              ]
+            : [
+                'Reserve',
+                'Output per effect',
+                'Range (m)',
+                'Duration (s)',
+                'Targets',
+                'Ryu · attack (%)',
+              ])[i]} · {stats[key]}
+          <input
+            type="range"
+            min={key === 'attack' || key === 'range' ? 0 : 1}
+            max={max[key]}
+            bind:value={stats[key]}
+          /></label
+        >
+      {/each}
+    </div>
     <strong
       >{cost.cost} / {stats.pool} · {Number.isFinite(cost.duration) ? cost.duration : 0} s max · {fr
         ? 'Garde'
@@ -225,7 +268,7 @@
       </p>{/if}
     <p>
       {fr
-        ? 'Modèle pédagogique inventé. Coût = débit × effets actifs × cibles × secondes × (1 + mètres / 20). Aucun bonus automatique pour un serment.'
+        ? 'Simulation de l’atelier. Coût = débit × effets actifs × cibles × secondes × (1 + mètres / 20). Un serment ne donne aucun bonus automatique.'
         : 'Invented teaching model. Cost = output × active effects × targets × seconds × (1 + metres / 20). Vows give no automatic bonus.'}
     </p>
     {#each issues as issue (issue)}<p>· {issue}</p>{:else}<strong
@@ -235,3 +278,122 @@
       >{/each}
   </section>
 </div>
+
+<style>
+  .studio-nav {
+    display: none;
+  }
+  .presets,
+  .effect,
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .workshop .presets button {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0;
+    text-align: left;
+    height: clamp(92px, 10vw, 148px);
+  }
+  .presets i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-bottom: 24px;
+    color: var(--gold);
+    z-index: -1;
+  }
+  .presets img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    background: #172229;
+    z-index: -1;
+  }
+  .presets span {
+    display: flex;
+    align-items: end;
+    font-weight: 700;
+    padding: 10px;
+    height: 100%;
+    background: linear-gradient(transparent 25%, #070a0c 100%);
+    text-shadow: 0 1px 3px #000;
+  }
+  .workshop .effect {
+    align-items: end;
+  }
+  .workshop .effect label {
+    margin: 0 0 10px;
+  }
+  .effect label:first-child {
+    grid-column: 1/-1;
+  }
+  .effect button {
+    justify-self: start;
+  }
+  .workshop .stats label {
+    margin: 5px 0;
+  }
+  .aura-meter {
+    margin: 20px 0;
+  }
+  .aura-meter b {
+    font: 500 0.9rem var(--font-mono);
+    color: var(--gold);
+  }
+  .aura-meter.over b {
+    color: #eda691;
+  }
+  meter {
+    display: block;
+    width: 100%;
+    height: 14px;
+  }
+  meter::-webkit-meter-bar {
+    background: #323536;
+    border: 0;
+  }
+  meter::-webkit-meter-optimum-value {
+    background: var(--gold);
+  }
+  .over meter::-webkit-meter-optimum-value {
+    background: #c66c5a;
+  }
+  .workshop section {
+    scroll-margin-top: calc(var(--bar) + var(--header-height) + 60px);
+    outline: 0;
+  }
+  @media (max-width: 850px) {
+    .studio-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      position: sticky;
+      z-index: 4;
+      top: calc(var(--bar) + var(--header-height));
+      background: var(--surface-void);
+      border-bottom: 1px solid var(--line-default);
+      margin: -24px 0 20px;
+    }
+    .studio-nav button {
+      padding: 0 2px;
+      background: none;
+      border: 0;
+      color: var(--gold);
+      font-size: 0.86rem;
+    }
+    .workshop .presets span {
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { link } from '$lib/i18n'
+  export let portrait: string
   export let fr: boolean
   export let cap: number
   $: kinds = fr
@@ -94,7 +95,9 @@
     </fieldset>
     <p role="status">{message}</p>
   </section>
-  {#if group}
+  {#if !group}
+    {#if portrait}<img class="practice" alt="Biscuit" src={portrait} />{/if}
+  {:else}
     <section>
       <small>Dojo · {group.id.slice(0, 6)}</small>
       {#if group.teacher}<p>Code · {group.invite}</p>
@@ -136,3 +139,22 @@
     </section>
   {/if}
 </div>
+
+<style>
+  .practice {
+    width: 100%;
+    max-height: 62svh;
+    object-fit: contain;
+    object-position: 50% 20%;
+    mask-image: linear-gradient(black 66%, transparent);
+  }
+  @media (max-width: 850px) {
+    .practice {
+      grid-row: 1;
+      height: 24svh;
+    }
+    .split {
+      gap: 0;
+    }
+  }
+</style>

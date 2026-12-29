@@ -1,15 +1,34 @@
 <script lang="ts">
+  import AppIcon from '$lib/search/AppIcon.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { onMount } from 'svelte'
   import { link as appLink } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
   import type { PageData } from './$types'
   import Profile from './Profile.svelte'
+  import Field from './Field.svelte'
+  import Casebook from './Casebook.svelte'
   import Dojo from './Dojo.svelte'
   import Studio from './Studio.svelte'
   import { initial, names } from './model'
   import Lessons from './Lessons.svelte'
+  import Programme from './Programme.svelte'
+  import Mark from './Mark.svelte'
   import './academy.css'
+  let course: Lessons
+  let index = 0
+  const icons = ['book', 'affinity', 'hatsu', 'files', 'field', 'dojo'] as const
+  function switchTab(i: number) {
+    tab = i
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  function openLesson(i: number) {
+    tab = 0
+    course.select(i)
+  }
+  $: compact = fr
+    ? ['Cours', 'Affinités', 'Hatsu', 'Dossiers', 'Terrain', 'Dojo']
+    : ['Course', 'Affinities', 'Hatsu', 'Files', 'Field', 'Dojo']
   export let data: PageData
   let tab = 0,
     ready = false,
@@ -17,7 +36,7 @@
     profile = initial(),
     done: number[] = [],
     passed = false
-  let drill: string[] = []
+  let drill = 0
   const storage = 'academy-v1'
   $: fr = data.french
   $: tabs = fr
@@ -69,64 +88,48 @@
 
 <Seo title="Nen Academy" {description} jsonLd={schema} />
 <main class="academy" data-ready={ready}>
-  <header>
-    <div>
-      <small>Black Whale 01 &nbsp; / &nbsp; Ch. {data.cap}</small>
-      <h1>Nen Academy</h1>
-      <p>{description}</p>
-    </div>
-    <div class="meter">
-      <strong>{passed ? (fr ? 'Diplômé' : 'Graduate') : done.length + ' / 10'}</strong>
-      <progress max="10" value={done.length}></progress>
-      <span>{names(fr)[profile.native]} · {fr ? 'Profil d’étude' : 'Study profile'}</span>
-    </div>
+  <header class="academy-bar">
+    <h1><AppIcon href="/nen-academy" />Nen Academy</h1>
+    <nav aria-label="Nen Academy">
+      {#each tabs as t, i (t)}
+        <button aria-pressed={tab === i} aria-label={t} on:click={() => switchTab(i)}>
+          <Mark name={icons[i]} />
+          <span>{t}</span><span class="short">{compact[i]}</span>
+        </button>
+      {/each}
+    </nav>
+    <Programme {fr} {done} {index} {passed} lessons={data.lessons} select={openLesson} />
   </header>
-  <nav aria-label="Nen Academy">
-    {#each tabs as t, i (t)}<button aria-pressed={tab === i} on:click={() => (tab = i)}>{t}</button
-      >{/each}
-  </nav>
   {#if temporary}<p>{fr ? 'Sauvegarde locale indisponible' : 'Local storage unavailable'}</p>{/if}
   {#key data.cap + ':' + fr}
     <div hidden={tab !== 0}>
-      <Lessons questions={data.exam} {fr} lessons={data.lessons} bind:done bind:passed {ready} />
+      <Lessons
+        bind:this={course}
+        bind:index
+        questions={data.exam}
+        {fr}
+        lessons={data.lessons}
+        bind:done
+        bind:passed
+        {ready}
+      />
     </div>
-    {#if tab === 1}<Profile {fr} {insight} bind:profile />{/if}
-    <div hidden={tab !== 2}><Studio {fr} {insight} bind:profile /></div>
+    {#if tab === 1}<div class="desk"><Profile {fr} {insight} bind:profile /></div>{/if}
+    <div class="desk" hidden={tab !== 2}>
+      <Studio jajanken={data.art.jajanken} {fr} {insight} bind:profile />
+    </div>
     {#if tab === 3}
-      <div class="split">
-        {#each data.records as record (record.title)}<section>
-            <a href={$appLink('/chapters/' + record.chapter)}>Ch. {record.chapter} →</a>
-            <h2>{record.title}</h2>
-            <p>{record.body}</p>
-          </section>{:else}<p>
-            {fr ? 'Pas encore de dossier à ce chapitre.' : 'No files yet at this chapter.'}
-          </p>{/each}
-      </div>
+      <Casebook
+        {fr}
+        records={data.records}
+        lessons={data.lessons}
+        select={openLesson}
+        cap={data.cap}
+      />
     {:else if tab === 4}
-      <div class="split">
-        <section>
-          <small>Black Whale · 01</small>
-          <h2>{fr ? 'Surveillance de cabine' : 'Cabin watch'}</h2>
-          <p>
-            {fr
-              ? 'Une présence franchit ton périmètre, puis disparaît. Choisis successivement une technique de détection, une de vérification et une de défense.'
-              : 'A presence crosses your perimeter and disappears. Choose detection, inspection and defence in order.'}
-          </p>
-          {#each ['En', 'Gyo', 'Ken'] as skill, i (skill)}
-            <label
-              >{(fr ? ['Détecter', 'Vérifier', 'Résister'] : ['Detect', 'Inspect', 'Defend'])[i]}
-              <select bind:value={drill[i]}
-                ><option value={undefined}>—</option
-                >{#each ['Gyo', 'Ken', 'En', 'Zetsu'] as s (s)}<option>{s}</option>{/each}</select
-              ></label
-            >
-            {#if drill[i]}<strong
-                >{drill[i] === skill ? 'OK' : fr ? 'Revois le cours 3' : 'Review lesson 3'}</strong
-              >{/if}
-          {/each}
-          <a href={$appLink('/tour')}>{fr ? 'Explorer le navire' : 'Explore the ship'}</a>
-        </section>
-        <section>
+      <div class="desk">
+        <Field views={data.art.field} {fr} bind:step={drill} review={() => openLesson(2)} />
+        <section class="practice">
           <small>Clash / Arena</small>
           <h2>{fr ? 'Mise en pratique' : 'Practice'}</h2>
           <p>
@@ -158,6 +161,20 @@
             </article>{/each}
         </section>
       </div>
-    {:else if tab === 5}<Dojo {fr} cap={data.cap} />{/if}
+    {:else if tab === 5}<div class="desk">
+        <Dojo portrait={data.art.dojo} {fr} cap={data.cap} />
+      </div>{/if}
   {/key}
 </main>
+
+<style>
+  .practice {
+    border-top: 1px solid var(--line-default);
+    margin-top: clamp(28px, 5vh, 64px);
+    padding-top: 28px;
+  }
+  .practice .row {
+    justify-content: start;
+    gap: 32px;
+  }
+</style>

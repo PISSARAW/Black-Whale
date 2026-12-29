@@ -82,7 +82,11 @@
   <section>
     <small>{fr ? 'Carte d’affinité' : 'Affinity map'}</small>
     <h2>{types[profile.native]}</h2>
+    <a class="to-water" href="#divination"
+      >{fr ? 'Essayer la divination de l’eau' : 'Try water divination'} ↓</a
+    >
     <svg
+      class="affinity-map"
       viewBox="0 0 340 276"
       role="img"
       aria-label={types[profile.native] + ' / ' + types[neighbor(profile)]}
@@ -91,17 +95,17 @@
         <polygon
           transform={'translate(170 136) scale(' + scale + ') translate(-170 -136)'}
           points={types.map((_, i) => point(i).join(',')).join(' ')}
-          fill="#49d6c109"
-          stroke="#477978"
+          fill="#f3d68306"
+          stroke="#676253"
         />
       {/each}
       {#each types as type, i (type)}
         {@const xy = point(i)}
-        <line x1="170" y1="136" x2={xy[0]} y2={xy[1]} stroke="#416360" />
-        <circle cx={xy[0]} cy={xy[1]} r="4" fill="#70ddc9" />
+        <line x1="170" y1="136" x2={xy[0]} y2={xy[1]} stroke="#534f47" />
+        <circle cx={xy[0]} cy={xy[1]} r="4" fill="#efe2c7" />
         <text
           x={xy[0]}
-          y={xy[1] + (i === 0 || i === 1 || i === 5 ? -14 : 22)}
+          y={xy[1] + (i === 0 || i === 4 || i === 2 ? -16 : 23)}
           font-size="11"
           fill={i === profile.native ? '#ffcf76' : '#e9f6f4'}
           text-anchor="middle">{type}</text
@@ -155,6 +159,7 @@
       </p>
     {/if}
   </section>
+  <Water {fr} bind:profile />
   <section>
     <small>Togashi · 2022</small>
     <h2>{fr ? 'Degrés de maîtrise' : 'Proficiency ranks'}</h2>
@@ -243,5 +248,22 @@
         </p>{/if}
     {/if}
   </section>
-  <Water {fr} bind:profile />
 </div>
+
+<style>
+  .affinity-map {
+    display: block;
+    width: min(100%, 485px);
+    margin: 12px auto;
+  }
+  .to-water {
+    display: none;
+  }
+  @media (max-width: 850px) {
+    .to-water {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+    }
+  }
+</style>

@@ -1,197 +1,310 @@
 .academy {
-  --gold: #ffda8a;
-  --mint: #84e4cf;
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: clamp(16px, 4vw, 48px) 16px 96px;
-  color: #eff8f6;
+  --gold: var(--accent-gold-bright);
+  --bar: 60px;
+  --edge: clamp(18px, 2.1vw, 38px);
+  --dock: 0px;
+  color: var(--text-primary);
   line-height: 1.55;
   overflow-wrap: anywhere;
+  min-height: calc(100svh - var(--header-height));
 }
-.academy header,
-.academy .row,
-.academy nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.academy header {
-  border-bottom: 1px solid #47716e;
-  padding: 22px 0;
-}
-.academy h1,
-.academy h2 {
-  color: #fff3d4;
-  font-family: Georgia, serif;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin: 0.35em 0;
-}
-.academy h1 {
-  font-size: clamp(2.6rem, 6vw, 4.7rem);
-}
-.academy h2 {
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-}
-.academy h3 {
-  line-height: 1.35;
-  margin: 10px 0 16px;
-}
-.academy p {
-  color: #c3d6d7;
-  margin: 12px 0;
-  max-width: 68ch;
-  white-space: pre-line;
-}
-.academy small,
-.academy strong {
-  color: var(--gold);
-}
-.academy small {
-  font: 600 0.76rem/1.6 monospace;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-.academy .meter {
-  display: grid;
-  min-width: 190px;
-  gap: 5px;
-  font-size: 0.88rem;
-}
-.academy progress {
-  accent-color: var(--mint);
-  width: 100%;
-  height: 8px;
-}
-.academy nav {
-  justify-content: flex-start;
-  gap: 4px;
-  padding: 14px 0;
-}
-.academy section {
-  border: 1px solid #294441;
-  border-radius: 16px;
-  background: #0d1d23;
-  padding: clamp(16px, 2.4vw, 28px);
-  min-width: 0;
-}
-.academy section + section:not(.split > section) {
-  margin-top: 16px;
-}
-.academy article {
-  margin-top: 1.2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #32504e;
-}
-.academy .split,
-.academy .course {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-}
-.academy .course {
-  grid-template-columns: minmax(265px, 32%) minmax(0, 1fr);
-}
-.academy .focus {
-  background: radial-gradient(ellipse at 100% 0, #154a48, transparent 58%), #0e2026;
-}
-.academy .focus > p {
-  font-size: 1.12rem;
-  line-height: 1.75;
-}
-.academy button,
-.academy input,
-.academy select,
-.academy textarea {
-  color: inherit;
-  background: #10292e;
-  border: 1px solid #365759;
-  border-radius: 9px;
-  padding: 10px 14px;
-  min-height: 44px;
-  font: inherit;
-  max-width: 100%;
-  accent-color: var(--mint);
-}
-.academy label {
-  display: grid;
-  gap: 4px;
-  font-size: 0.93rem;
-  margin: 14px 0;
-  grid-template-columns: minmax(0, 1fr);
-}
-.academy input,
-.academy select,
-.academy textarea {
-  width: 100%;
-  background: #08191f;
+.academy [hidden] {
+  display: none !important;
 }
 .academy button {
   cursor: pointer;
-  margin: 3px 2px;
-  text-align: left;
+  touch-action: manipulation;
 }
 .academy button:disabled {
-  opacity: 0.55;
   cursor: default;
 }
-.academy button:hover:not(:disabled),
-.academy button[aria-pressed='true'] {
-  background: #adecdc;
-  color: #0a2528;
+.academy button:focus-visible {
+  outline-offset: 1px;
 }
-.academy a,
-.academy .completed span {
-  color: var(--mint);
+.academy h2 {
+  letter-spacing: 0;
+  line-height: 1.18;
 }
-.academy .choice,
-.academy .syllabus button {
-  width: 100%;
-  margin: 4px 0;
+.academy h2[tabindex='-1']:focus {
+  outline: 0;
 }
-.academy .syllabus button {
+.academy-bar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 35;
+  height: var(--bar);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding-inline: var(--edge);
+  background: var(--surface-void);
+  border-bottom: 1px solid var(--line-default);
+}
+.academy h1 {
   display: flex;
-  gap: 12px;
-  font-size: 0.92rem;
-  padding: 10px;
-  border-color: transparent;
+  align-items: center;
+  gap: 11px;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.05rem, 1.43vw, 1.46rem);
+  white-space: nowrap;
 }
-.academy .syllabus {
-  padding: 16px;
+.academy h1 svg {
+  width: 31px;
+  height: 31px;
+  --red: #e55547;
+  --blue: #518bf0;
+  --gold: #edb948;
 }
-.academy .syllabus span {
-  font-family: monospace;
-  min-width: 20px;
+.academy-bar nav {
+  display: flex;
+  gap: clamp(16px, 2.1vw, 38px);
+  height: 100%;
 }
-.academy fieldset {
+.academy-bar nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  color: var(--text-secondary);
+  font: 600 0.9rem/1.3 var(--font-sans);
+}
+.academy-bar nav button:hover,
+.academy-bar nav button[aria-pressed='true'] {
+  color: var(--gold);
+}
+.academy-bar nav button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  left: 0;
+  right: 0;
+}
+.academy nav .short {
+  display: none;
+}
+.academy small {
+  font: 500 0.75rem/1.5 var(--font-mono);
+  color: var(--gold);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.academy dialog {
+  margin: auto;
+  width: min(92vw, 480px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  padding: 0 16px 12px;
+  background: var(--surface-deep);
+  color: var(--text-primary);
+  border: 1px solid var(--line-default);
+  border-radius: 6px;
+}
+.academy dialog::backdrop {
+  background: #000b;
+}
+html:has(.academy dialog[open]) {
+  overflow: hidden;
+}
+.academy .dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line-default);
+}
+.academy .dialog-title h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.academy .dialog-title button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
   border: 0;
+  background: none;
+  margin: 0;
   padding: 0;
+}
+.academy .desk {
+  max-width: 1280px;
+  margin: auto;
+  padding: clamp(24px, 3vw, 48px) var(--page-gutter) 80px;
+}
+.academy .split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.academy .split section {
   min-width: 0;
 }
-@media (max-width: 740px) {
-  .academy .split,
-  .academy .course {
+.academy .split section:nth-child(n + 3) {
+  padding-top: 32px;
+  border-top: 1px solid var(--line-default);
+}
+.academy .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.academy .desk h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.4rem);
+  margin: 0.35em 0;
+}
+.academy .desk h3 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin: 20px 0 8px;
+}
+.academy .desk p {
+  margin: 12px 0 18px;
+  line-height: 1.65;
+  color: #bbc3c5;
+  white-space: pre-line;
+}
+.academy .desk article {
+  margin: 20px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-default);
+}
+.academy .desk strong,
+.academy .desk a {
+  color: var(--gold);
+}
+.academy .desk a:hover {
+  text-decoration: underline;
+}
+.academy .desk label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 14px 0;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: #d7dcda;
+}
+.academy .desk :is(select, input, textarea, button) {
+  font: 500 0.95rem/1.4 var(--font-sans);
+  color: var(--text-primary);
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-default);
+  background: #101518;
+  accent-color: var(--gold);
+}
+.academy .desk :is(select, input, textarea) {
+  width: 100%;
+  font-size: 1rem;
+}
+.academy .desk input[type='range'] {
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-height: 32px;
+}
+.academy .desk button {
+  margin: 3px 5px 3px 0;
+}
+.academy .desk button:hover:not(:disabled),
+.academy .desk button[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #dcc77310;
+}
+.academy .desk button:disabled {
+  opacity: 0.55;
+}
+.academy .desk fieldset {
+  min-width: 0;
+}
+.academy .desk :is(input, textarea, button, select, a) {
+  scroll-margin-block: calc(var(--header-height) + var(--bar) + 52px) calc(var(--dock) + 12px);
+}
+@media (max-width: 1110px) and (min-width: 851px) {
+  .academy-bar nav button svg {
+    display: none;
+  }
+  .academy-bar nav {
+    gap: 16px;
+  }
+  .academy-bar nav button {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 850px) {
+  .academy {
+    --bar: 48px;
+    --dock: calc(59px + env(safe-area-inset-bottom));
+    --edge: 16px;
+    padding-bottom: var(--dock);
+  }
+  .academy-bar {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .academy h1 {
+    gap: 8px;
+    font-size: 1rem;
+  }
+  .academy h1 svg {
+    width: 25px;
+    height: 25px;
+  }
+  .academy-bar nav {
+    position: fixed;
+    inset: auto 0 0;
+    height: var(--dock);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    background: var(--surface-deep);
+    border-top: 1px solid var(--line-default);
+  }
+  .academy-bar nav button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    font-size: clamp(0.63rem, 2.94vw, 0.76rem);
+    letter-spacing: -0.02em;
+  }
+  .academy-bar nav button[aria-pressed='true']::after {
+    top: -1px;
+    left: 15%;
+    right: 15%;
+  }
+  .academy-bar nav span {
+    display: none;
+  }
+  .academy-bar nav .short {
+    display: block;
+  }
+  .academy .split {
     grid-template-columns: minmax(0, 1fr);
   }
-  .academy .syllabus {
-    display: flex;
-    overflow: auto;
-    gap: 8px;
-    padding: 8px;
-    align-items: center;
+  .academy .split section + section {
+    border-top: 1px solid var(--line-default);
+    padding-top: 24px;
   }
-  .academy .syllabus button {
-    white-space: nowrap;
-    width: auto;
+  body:has(.academy) .app-footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
-  .academy nav {
-    flex-wrap: nowrap;
-    overflow: auto;
+}
+@media (max-width: 360px) {
+  .academy {
+    --edge: 10px;
   }
-  .academy nav button {
-    white-space: nowrap;
+  .academy h1 {
+    font-size: 0.9rem;
   }
 }

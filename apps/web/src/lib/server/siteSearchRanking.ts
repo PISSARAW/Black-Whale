@@ -84,6 +84,17 @@ function searchFields(doc: SearchDocument) {
   return fields
 }
 
+export function hasCharacterPrefix(documents: SearchDocument[], normalized: string) {
+  return (
+    normalized.length >= 2 &&
+    documents.some(
+      (doc) =>
+        doc.kind === 'character' &&
+        searchFields(doc).titles.some((title) => title.startsWith(normalized)),
+    )
+  )
+}
+
 export function exactTitle(doc: SearchDocument, normalized: string) {
   const fields = searchFields(doc)
   return fields.titles.includes(normalized) || fields.matchingTitles.includes(normalized)
@@ -233,7 +244,9 @@ function titleScore(doc: SearchDocument, exact: string) {
   const { titles } = searchFields(doc)
   if (exact && titles.includes(exact)) return 1000
   if (exact && titles.some((title) => title.startsWith(exact))) {
-    if (doc.kind === 'character') return 500
+    // A displayed name is a stronger completion than a spelling found only in aliases.
+    if (doc.kind === 'character')
+      return titles[0].startsWith(exact) || titles[1].startsWith(exact) ? 550 : 500
     if (doc.id.startsWith('chapter:') || doc.id.startsWith('film:')) return 400
     return 200
   }
@@ -302,8 +315,9 @@ export function rankSearchDocuments(
   const normalized = foldSearch(options.query)
   const terms = options.intent.terms.flatMap(searchWords)
   const hasFilter = options.intent.kind !== 'all' || options.intent.category !== 'none'
-  if (!options.subjects.length && !terms.length && !hasFilter && !options.chapterRange)
-    return { results: [], total: 0 }
+  // “Le” is both a stop word and the start of Leorio. With no searchable
+  // terms, allow title completions but never return the entire catalogue.
+  const unranked = options.subjects.length || hasFilter || options.chapterRange ? 1 : 0
   const priority = new Map(options.subjects.map((doc, i) => [doc, 1100 - i]))
   const ranked = documents
     .filter((doc) => inSection(doc, options.section))
@@ -313,7 +327,9 @@ export function rankSearchDocuments(
       doc,
       score:
         priority.get(doc) ??
-        (terms.length ? relevance(doc, normalized, terms) : titleScore(doc, normalized) || 1),
+        (terms.length
+          ? relevance(doc, normalized, terms)
+          : titleScore(doc, normalized) || unranked),
     }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))

@@ -39,6 +39,25 @@ it('paginates within the selected category', async () => {
   expect(new Set([...first.results, ...next.results].map((item) => item.id)).size).toBe(40)
 })
 
+it.each(['fr', 'en'] as const)('prioritizes readable name prefixes in %s', async (locale) => {
+  for (const semantic of [false, true]) {
+    const input = { ...options, locale, semantic, cap: 340 }
+    for (const query of ['kura', 'KURÁ', 'kurap']) {
+      const result = await search({ ...input, query })
+      expect(result.results[0]?.id).toBe('character:kurapika')
+      expect(result.ambiguousCount).toBeFalsy()
+    }
+    const partial = await search({ ...input, query: 'kur', cap: undefined })
+    expect(partial.results[0]?.id).toBe('character:kurapika')
+    const short = await search({ ...input, query: 'le', cap: undefined })
+    expect(short.results.some((item) => item.title.startsWith('Leorio'))).toBe(true)
+    const hidden = await search({ ...input, query: 'komiy' })
+    expect(hidden.results.some((item) => item.id === 'character:komiya')).toBe(false)
+    const revealed = await search({ ...input, query: 'komiy', cap: 415 })
+    expect(revealed.results[0]?.id).toBe('character:komiya')
+  }
+})
+
 it('prefers a passenger over incidents containing their name', async () => {
   for (const query of ['Hiso', 'Hisoka']) {
     const result = await search({ ...options, query, cap: undefined })

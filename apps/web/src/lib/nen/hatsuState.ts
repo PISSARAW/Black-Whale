@@ -28,6 +28,8 @@ export const canActivateHatsu = (id: string) => readableHatsus === null || reada
 export const activeHatsu = writable<HatsuProfile | null>(null)
 export const practiceOpen = writable(false)
 export const hatsuPanelOpen = writable(false)
+// Registered only while the home page owns the interactive voyage dialog.
+export const voyageHatsuAction = writable<(() => void) | null>(null)
 export const emperorTimeLifeHours = writable(0)
 export const forcedZetsuUntil = writable(0)
 export const parallelFutureVisible = writable(false)

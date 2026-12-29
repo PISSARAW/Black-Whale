@@ -11,6 +11,7 @@ import {
   closestSubjects,
   closeQuestionTitle,
   exactTitle,
+  hasCharacterPrefix,
   partialAlias,
   rankSearchDocuments,
   visibleSearchDocuments,
@@ -223,6 +224,12 @@ function localMatch(
     visible.filter((doc) => exactTitle(doc, normalized)),
     normalized,
   )
+  // The home suggestions and the submitted query share the same prefix groups.
+  // Keep the dedicated tabs' spelling choices and all exact titles intact.
+  if (!exact.length && !activeTab(context.section) && hasCharacterPrefix(visible, normalized)) {
+    const literal: SearchIntent = { kind: 'all', category: 'none', terms: [normalized] }
+    return { subjects: [], groupSize: 0, literal, matched: true }
+  }
   const { subjects, groupSize } = exact.length
     ? { subjects: exact, groupSize: exact.length }
     : querySubjects(visible, context, question)

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { iconForHatsu } from '$lib/nen/hatsuIcons'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
+  import './home-picker.css'
+  import { cycleNavigationFocus } from '$lib/components/navigationDialog'
   import { browser } from '$app/environment'
   import { onMount } from 'svelte'
   import { trackEvent } from '$lib/analytics/client'
@@ -17,7 +19,8 @@
     setReadableHatsus,
   } from './hatsuState.js'
   import { HATSU_PROFILES, hatsuById } from './hatsuRegistry.js'
-  import { locale, t } from '$lib/i18n'
+  import HatsuPickerHeader from './HatsuPickerHeader.svelte'
+  import { locale, routePath, t } from '$lib/i18n'
   import { localizeHatsu, localizeHatsuList } from '$lib/i18n/hatsu'
   import GlobalHatsuActiveDetails from './GlobalHatsuActiveDetails.svelte'
   import { page } from '$app/stores'
@@ -34,8 +37,10 @@
     ({ id }) => readableIds === null || readableIds.includes(id),
   )
   $: localizedProfiles = localizeHatsuList(readableProfiles, $locale)
-  $: filtered = localizedProfiles.filter((profile) =>
-    `${profile.name} ${profile.owner}`.toLowerCase().includes(query.trim().toLowerCase()),
+  const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  $: term = normalize(query.trim())
+  $: filtered = localizedProfiles.filter(
+    (profile) => !term || normalize(`${profile.name} ${profile.owner}`).includes(term),
   )
   $: activeProfile = $activeHatsu ? localizeHatsu($activeHatsu, $locale) : null
   $: zetsuRemaining = Math.max(0, $forcedZetsuUntil - now)
@@ -46,6 +51,15 @@
   )
   $: admitted = filtered.filter((profile) => !blockedIds.has(profile.id)).length
   $: activeIsBlocked = Boolean($activeHatsu) && hatsuIsBlocked($activeHatsu!, $hatsuGate)
+
+  function showPicker(dialog: HTMLDialogElement) {
+    dialog.showModal()
+    // Close before Svelte removes the dialog so the browser restores keyboard focus.
+    const destroy = hatsuPanelOpen.subscribe((open) => {
+      if (!open) dialog.close()
+    })
+    return { destroy }
+  }
 
   function formatRemaining(milliseconds: number) {
     const totalSeconds = Math.ceil(milliseconds / 1000)
@@ -63,6 +77,7 @@
     let panelWasOpen = false
     const stopPanel = hatsuPanelOpen.subscribe((open) => {
       if (open && !panelWasOpen) trackEvent('hatsu_panel_open')
+      if (!open) query = ''
       panelWasOpen = open
     })
 
@@ -97,14 +112,16 @@
     </section>
   {:else if activeProfile}
     <section class="active-card" style:--hatsu={activeProfile.color} aria-live="polite">
-      <button
-        class="sigil active"
-        onclick={() => hatsuPanelOpen.update((open) => !open)}
-        aria-label={$t.nen.changeHatsu}
-      >
-        <span class="aura-dot"></span>
-        NEN
-      </button>
+      {#if $routePath !== '/'}
+        <button
+          class="sigil active"
+          onclick={() => hatsuPanelOpen.update((open) => !open)}
+          aria-label={$t.nen.changeHatsu}
+        >
+          <span class="aura-dot"></span>
+          NEN
+        </button>
+      {/if}
       <div class="active-copy">
         <span class="eyebrow">{$t.nen.activeHatsu(activeProfile.owner)}</span>
         <strong>{activeProfile.name}</strong>
@@ -127,7 +144,7 @@
         >{$t.nen.release}</button
       >
     </section>
-  {:else}
+  {:else if $routePath !== '/'}
     <button
       class="sigil launcher"
       onclick={() => hatsuPanelOpen.set(true)}
@@ -139,61 +156,76 @@
   {/if}
 
   {#if $hatsuPanelOpen}
-    <div class="backdrop" onclick={() => hatsuPanelOpen.set(false)} role="presentation"></div>
-    <section class="picker" aria-label={$t.nen.pickerLabel}>
-      <header>
-        <div>
-          <span class="eyebrow">{$t.nen.globalAura}</span>
-          <h2>{$t.nen.activateTechnique}</h2>
-        </div>
-        <button class="close" onclick={() => hatsuPanelOpen.set(false)} aria-label={$t.common.close}
-          >×</button
-        >
-      </header>
-      <input
-        bind:value={query}
-        placeholder={$t.nen.searchPlaceholder}
-        aria-label={$t.nen.searchHatsu}
-      />
-      <div class="ability-list">
-        {#each filtered as profile (profile.id)}
-          <button
-            class:current={$activeHatsu?.id === profile.id}
-            class:blocked={blockedIds.has(profile.id)}
-            disabled={blockedIds.has(profile.id)}
-            title={blockedIds.has(profile.id) && $hatsuGate
-              ? $hatsuGate.reason
-              : profile.instruction}
-            onclick={() => activateHatsu(profile)}
-            style:--hatsu={profile.color}
-          >
-            <span class="mini-sigil"><MangaIcon name={iconForHatsu(profile.kind)} /></span>
-            <span
-              ><strong>{profile.name}</strong><small
-                >{profile.owner} · {blockedIds.has(profile.id)
-                  ? $t.nen.gateBadge
-                  : profile.action}</small
-              ></span
-            >
-          </button>
-        {/each}
-      </div>
-      <footer>
-        {$hatsuGate
-          ? $t.nen.gateFooter(admitted, $hatsuGate.reason)
-          : $t.nen.pickerFooter(readableProfiles.length)}
-      </footer>
-    </section>
+    {#if $routePath === '/'}
+      <dialog
+        class="home-picker"
+        aria-label={$t.nen.pickerLabel}
+        use:showPicker
+        onkeydown={(event) => cycleNavigationFocus(event, event.currentTarget)}
+        oncancel={() => hatsuPanelOpen.set(false)}
+        onclick={(event) => {
+          if (event.target === event.currentTarget) hatsuPanelOpen.set(false)
+        }}
+      >
+        <div class="picker">{@render choices()}</div>
+      </dialog>
+    {:else}
+      <div class="backdrop" onclick={() => hatsuPanelOpen.set(false)} role="presentation"></div>
+      <section class="picker" aria-label={$t.nen.pickerLabel}>{@render choices()}</section>
+    {/if}
   {/if}
 </div>
 
+{#snippet choices()}
+  <HatsuPickerHeader bind:query />
+  <div class="ability-list">
+    {#each filtered as profile (profile.id)}
+      <button
+        class:current={$activeHatsu?.id === profile.id}
+        class:blocked={blockedIds.has(profile.id)}
+        disabled={blockedIds.has(profile.id)}
+        title={blockedIds.has(profile.id) && $hatsuGate ? $hatsuGate.reason : profile.instruction}
+        onclick={() => activateHatsu(profile)}
+        style:--hatsu={profile.color}
+      >
+        <span class="mini-sigil"><MangaIcon name={iconForHatsu(profile.kind)} /></span>
+        <span
+          ><strong>{profile.name}</strong><small
+            >{profile.owner} · {blockedIds.has(profile.id)
+              ? $t.nen.gateBadge
+              : profile.action}</small
+          ></span
+        >
+      </button>
+    {:else}
+      <p class="empty" role="status">
+        {$locale === 'fr' ? 'Aucune technique trouvée.' : 'No techniques found.'}
+      </p>
+    {/each}
+  </div>
+  <footer>
+    {$hatsuGate
+      ? $t.nen.gateFooter(admitted, $hatsuGate.reason)
+      : $t.nen.pickerFooter(readableProfiles.length)}
+  </footer>
+{/snippet}
+
 <style>
+  .empty {
+    grid-column: 1 / -1;
+    margin: 1rem auto;
+  }
   .hatsu-dock {
     position: fixed;
     z-index: 100;
     right: 1rem;
     bottom: 1rem;
     font-family: var(--font-sans);
+  }
+  @media (max-width: 760px), (max-aspect-ratio: 11/10), (max-height: 500px) {
+    :global(body:has(.hero #bw-list:not([hidden]))) .hatsu-dock:not(:has(.picker)) {
+      visibility: hidden;
+    }
   }
   .hatsu-dock.on-ship {
     bottom: max(5rem, calc(4.5rem + env(safe-area-inset-bottom)));
@@ -230,7 +262,9 @@
     inset: 0.72rem;
   }
   .sigil:hover {
-    transform: translateY(-2px);
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-2px);
+    }
     box-shadow:
       0 12px 40px #000b,
       0 0 24px color-mix(in srgb, var(--hatsu, #d8b85e) 25%, transparent);
@@ -347,11 +381,6 @@
     border-color: var(--hatsu);
     color: #fff;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .sigil:hover {
-      transform: none;
-    }
-  }
   @media (max-width: 600px) {
     .hatsu-dock.on-ship {
       bottom: max(8.25rem, calc(7.75rem + env(safe-area-inset-bottom)));
@@ -377,37 +406,6 @@
     border-radius: 1rem;
     background: #0b151ff8;
     box-shadow: 0 25px 80px #000e;
-  }
-  .picker header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: 1rem 1rem 0.7rem;
-  }
-  .picker h2 {
-    margin: 0.25rem 0 0;
-    color: #f3f1e9;
-    font-size: 1.2rem;
-  }
-  .close {
-    border: 0;
-    background: transparent;
-    color: #7f8b93;
-    font-size: 1.5rem;
-    cursor: pointer;
-  }
-  .picker input {
-    margin: 0 1rem 0.75rem;
-    border: 1px solid #2a3a49;
-    border-radius: 0.45rem;
-    outline: none;
-    background: #070e15;
-    padding: 0.65rem 0.8rem;
-    color: #e8ece6;
-    font-size: 0.75rem;
-  }
-  .picker input:focus {
-    border-color: #ad9350;
   }
   .ability-list {
     display: grid;

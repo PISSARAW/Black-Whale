@@ -1,0 +1,59 @@
+<!-- Upright inscription with a fluke-shaped W. The h1 carries the full name. -->
+<div aria-hidden="true" translate="no">
+  <svg viewBox="0 0 1038 114" fill="currentColor" fill-rule="evenodd" focusable="false">
+    <g transform="translate(0 11)">
+      <path
+        d="M0 0H35C57 0 70 8 70 24Q70 41 50 46C67 48 78 57 78 72C78 91 62 100 37 100H0V97Q11 96 11 89V11Q11 4 0 3ZM27 6V44H34C48 44 54 36 54 25C54 12 46 6 33 6ZM27 50V93Q32 94 38 94C53 94 61 86 61 72C61 57 51 50 34 50Z"
+      />
+      <path
+        d="M86 0H126V3Q113 4 113 11V86Q113 94 121 94H136Q152 94 160 73H163L157 100H86V97Q97 96 97 89V11Q97 4 86 3Z"
+      />
+      <path
+        d="M164 100V97Q172 96 177 84L212-1H217L253 87Q257 96 265 97V100H226V97Q240 96 235 85L228 67H192L185 86Q181 96 194 97V100ZM195 60H225L210 22Z"
+      />
+      <path
+        d="M349 5L351 31H347Q341 5 317 5C295 5 283 24 283 50S296 95 318 95Q342 95 350 69H354L350 94Q337 102 316 102C284 102 265 80 265 51C265 21 287-2 318-2Q334-2 349 5Z"
+      />
+      <path
+        d="M364 0H403V3Q391 4 391 11V49L430 11Q437 4 423 3V0H459V3Q449 4 438 14L406 45L446 88Q454 97 462 97V100H437L391 51V89Q391 96 403 97V100H364V97Q375 96 375 89V11Q375 4 364 3Z"
+      />
+      <g transform="translate(24 0)">
+        <path
+          d="M483-9Q505-8 524 3Q511 3 515 15L537 76L560 1H566L592 76L611 15Q615 3 602 3Q619-7 637-9Q624-1 619 14L591 102H586L559 27L536 102H531L498 14Q493-1 483-9Z"
+        />
+        <path
+          d="M635 0H674V3Q662 4 662 11V44H710V11Q710 4 698 3V0H737V3Q726 4 726 11V89Q726 96 737 97V100H698V97Q710 96 710 89V51H662V89Q662 96 674 97V100H635V97Q646 96 646 89V11Q646 4 635 3Z"
+        />
+        <path
+          transform="translate(578 0)"
+          d="M164 100V97Q172 96 177 84L212-1H217L253 87Q257 96 265 97V100H226V97Q240 96 235 85L228 67H192L185 86Q181 96 194 97V100ZM195 60H225L210 22Z"
+        />
+        <path
+          transform="translate(762 0)"
+          d="M86 0H126V3Q113 4 113 11V86Q113 94 121 94H136Q152 94 160 73H163L157 100H86V97Q97 96 97 89V11Q97 4 86 3Z"
+        />
+        <path
+          d="M934 0H1005L1007 23H1004Q999 6 987 6H961V44H981Q992 44 993 30H996V65H993Q991 51 981 51H961V86Q961 94 969 94H988Q1004 94 1011 74H1014L1008 100H934V97Q945 96 945 89V11Q945 4 934 3Z"
+        />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  div {
+    text-align: center;
+  }
+  div::before {
+    content: 'Explore';
+    display: block;
+    margin: 0 0 0.6em 0.36em;
+    font: 600 clamp(0.75rem, 1.15vw, 1.1rem)/1.2 var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.36em;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+</style>

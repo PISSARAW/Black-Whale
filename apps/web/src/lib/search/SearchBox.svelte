@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tick } from 'svelte'
+  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
   import { recent, withRecent, remember } from '$lib/search/recent'
   import { liveView, homeOrigin, currentNavigation } from '$lib/search/currentView'
   import { choicePrompt, suggestionHref } from '$lib/search/choice'
@@ -7,7 +9,7 @@
   import { link, locale } from '$lib/i18n'
   import { SiteSearchState } from './SiteSearchState.svelte'
   import { resultMeta } from './resultMeta'
-  let { initial = '' }: { initial?: string } = $props()
+  let { initial = '', home = false }: { initial?: string; home?: boolean } = $props()
   let query = $derived(initial)
   let active = $state(-1)
   let open = $state(false)
@@ -40,7 +42,7 @@
       search.clear()
     }
   })
-  function keys(event: KeyboardEvent) {
+  async function keys(event: KeyboardEvent) {
     if (event.key === 'Escape') {
       open = false
       return
@@ -53,11 +55,17 @@
         : active <= 0
           ? matches.length - 1
           : active - 1
+    await tick()
+    if (open)
+      document
+        .getElementById('bw-' + active)
+        ?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   }
 </script>
 
 <form
   role="search"
+  class:home
   data-hatsu-pass
   action={$link('/results')}
   method="GET"
@@ -81,6 +89,7 @@
 >
   {#if nav}<input type="hidden" name="nav" value={nav} />{/if}
   <input
+    id={home ? 'home-search' : undefined}
     type="search"
     role="combobox"
     name="q"
@@ -101,15 +110,15 @@
     placeholder={fr ? 'Un nom, un lieu, une question…' : 'A name, a place, a question…'}
   />
   <button aria-label={label} type="submit"
-    ><svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M15 15L22 22" /></svg
-    ></button
+    >{#if home}<VoyageIcon name="lens" size={27} />{:else}<svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M15 15L22 22" /></svg
+      >{/if}</button
   >
   <ul id="bw-list" role="listbox" aria-label={label} hidden={!open || !matches.length}>
     {#if groupSize}<li role="presentation" class="hint">
@@ -161,6 +170,14 @@
     color: inherit;
     outline: none;
     border: none;
+  }
+  @media (max-width: 370px) {
+    input {
+      padding-inline: 0.45rem;
+    }
+    input::placeholder {
+      font-size: 0.875rem;
+    }
   }
   input::placeholder {
     color: #c3ccd2;
@@ -223,5 +240,72 @@
   }
   small {
     color: #efd198;
+  }
+  form.home {
+    border: 0;
+    color: #263238;
+    background: #f8fafd;
+    padding: 0.45rem 0.65rem;
+    box-shadow:
+      0 2px 6px #0004,
+      0 1px 2px #0003;
+  }
+  .home input::placeholder {
+    color: #485159;
+  }
+  @media (max-width: 760px) and (orientation: landscape) {
+    .home input::placeholder {
+      font-size: 0.85rem;
+    }
+  }
+  .home input {
+    padding-inline: 1rem 0.35rem;
+    color-scheme: light;
+  }
+  .home button {
+    background: none;
+    color: #111d26;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+  .home button:is(:hover, :focus-visible) {
+    color: #8b5a04;
+  }
+  .home:focus-within {
+    outline: 3px solid #edc370;
+    outline-offset: 2px;
+  }
+  .home ul {
+    background: #f8fafd;
+    border: 0;
+    border-radius: 1rem;
+    max-height: min(40svh, 24rem);
+  }
+  .home small {
+    color: #495665;
+    flex-shrink: 0;
+    max-width: 42%;
+  }
+  .home a:hover,
+  .home [aria-selected='true'] a {
+    background: #dce9ff;
+  }
+  .home .hint {
+    color: #4a545a;
+  }
+  .home a {
+    border-radius: 0.2rem;
+  }
+  @media (max-width: 760px), (max-aspect-ratio: 11/10) {
+    .home ul {
+      max-height: 31svh;
+    }
+    .home a {
+      font-size: 0.9rem;
+      padding: 0.65rem;
+    }
+    form.home {
+      padding: 0.3rem 0.4rem;
+    }
   }
 </style>

@@ -1,7 +1,9 @@
 <script lang="ts">
   import { base } from '$app/paths'
   import { onMount } from 'svelte'
+  import VoyageIcon from './VoyageIcon.svelte'
   import { t } from '$lib/i18n'
+  import { activeHatsu, forcedZetsuUntil } from '$lib/nen/hatsuState'
 
   let { blocked = false }: { blocked?: boolean } = $props()
   let player: HTMLVideoElement
@@ -79,11 +81,12 @@
   <button
     type="button"
     class="playback"
+    class:raised={!!$activeHatsu || !!$forcedZetsuUntil}
     aria-label={paused ? $t.voyageArt.play : $t.voyageArt.pause}
     data-hatsu-pass
     onclick={toggle}
   >
-    <span class:play={paused} class:pause={!paused} aria-hidden="true"></span>
+    <VoyageIcon name={paused ? 'play' : 'pause'} size={26} />
   </button>
 {/if}
 
@@ -104,25 +107,25 @@
     content: '';
     pointer-events: none;
     background:
-      linear-gradient(90deg, #07101bea 0%, #09121ba8 23%, #09121b19 57%, transparent 88%),
-      linear-gradient(0deg, var(--surface-void), transparent 34%);
+      linear-gradient(0deg, #080f15, transparent 19%),
+      linear-gradient(90deg, #05101de8, #091824b8 34%, transparent 56%);
   }
   video {
     display: block;
     object-fit: cover;
-    object-position: 58% center;
+    object-position: 32% center;
   }
   .playback {
     position: absolute;
-    right: clamp(1.25rem, 5vw, 5rem);
+    left: var(--page-gutter);
     bottom: 1.65rem;
     display: grid;
     width: 2.75rem;
     height: 2.75rem;
     place-items: center;
-    border: 1px solid #e6e9e775;
+    border: 0;
     border-radius: 50%;
-    background: #081015d6;
+    background: #08101588;
     color: #eff5f5;
     cursor: pointer;
   }
@@ -130,33 +133,58 @@
     outline: 2px solid #e2c481;
     outline-offset: 3px;
   }
-  .play {
-    margin-left: 2px;
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 8px solid currentColor;
+  .playback:hover {
+    color: #ffda89;
   }
-  .pause {
-    box-sizing: border-box;
-    width: 9px;
-    height: 10px;
-    border-inline: 3px solid currentColor;
-  }
-  @media (max-width: 620px) {
-    video {
-      object-position: 81% center;
+  @media (max-width: 760px), (max-aspect-ratio: 11/10) {
+    .scene {
+      overflow: hidden;
     }
     .scene::after {
-      background: linear-gradient(
-        0deg,
-        var(--surface-void) 3%,
-        #080f15ec 29%,
-        #080f1540 52%,
-        transparent 73%
-      );
+      background: linear-gradient(0deg, #080f15 1%, #080f15bd 21%, transparent 45%);
+    }
+    .scene::after,
+    video {
+      height: clamp(14rem, 44svh, 38rem);
+    }
+    video {
+      object-position: 90% 50%;
     }
     .playback {
-      bottom: 0.75rem;
+      bottom: 0.85rem;
+    }
+    .playback.raised {
+      top: 0.75rem;
+      bottom: auto;
+    }
+  }
+  @media (min-width: 600px) and (max-aspect-ratio: 11/10) {
+    video {
+      max-width: none;
+      width: 137%;
+      left: -37%;
+      object-position: 50% 22%;
+    }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .scene::after,
+    video {
+      height: 100%;
+    }
+    video {
+      left: 0;
+      width: 100%;
+      object-position: 20% center;
+    }
+    .scene::after {
+      background: linear-gradient(90deg, #07121ce0, #091824ba 36%, transparent 62%);
+    }
+  }
+  @media (max-width: 620px) and (max-height: 500px) and (orientation: landscape) {
+    video {
+      max-width: none;
+      width: 111%;
+      object-position: left 25%;
     }
   }
 </style>

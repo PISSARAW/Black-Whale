@@ -12,7 +12,9 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
   const raw = String(form.get('chapter') ?? '').trim()
   const parsed = parseSpoilerChapter(raw)
 
-  if (form.get('intent') === 'clear' || raw === '') {
+  // A blank profile sync means full access. A blank manual edit must keep the existing cap.
+  const intent = form.get('intent')
+  if (intent === 'clear' || (intent === null && raw === '')) {
     saveSpoilerChoice(cookies, revision, undefined)
   } else if (parsed !== undefined) {
     saveSpoilerChoice(cookies, revision, parsed)

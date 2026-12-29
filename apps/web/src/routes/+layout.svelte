@@ -3,6 +3,7 @@
   import AlertBadge from '$lib/alerts/AlertBadge.svelte'
   import TheoryEditionNav from '$lib/components/TheoryEditionNav.svelte'
   import ArabicShell from '$lib/i18n/tour/ArabicShell.svelte'
+  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import AppGrid from '$lib/search/AppGrid.svelte'
   import Analytics from '$lib/analytics/Analytics.svelte'
@@ -14,6 +15,7 @@
   import { routeTransitionKey } from '$lib/fighting/fightNavigation'
   import { beforeNavigate } from '$app/navigation'
   import { navigating, page } from '$app/stores'
+  import HomeNenButton from '$lib/components/home/HomeNenButton.svelte'
   import GlobalHatsuController from '$lib/nen/GlobalHatsuController.svelte'
   import GlobalHatsuEffects from '$lib/nen/GlobalHatsuEffects.svelte'
   import CommandPalette from '$lib/components/CommandPalette.svelte'
@@ -136,11 +138,12 @@
 {:else if localizedWalk}
   <ArabicShell portuguese={$portugueseWalk} spanish={$spanishWalk}><slot /></ArabicShell>
 {:else}
-  <div class="app-shell">
+  <div class="app-shell" class:home={$routePath === '/'}>
     <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>
 
     <header class="app-header" class:landing={$routePath === '/'} data-hatsu-pass>
       <a href={$link('/')} class="brand" aria-label={$t.layout.brandHome}>
+        {#if $routePath === '/'}<VoyageIcon name="ship" size={40} />{/if}
         <strong>Black Whale</strong>
       </a>
 
@@ -157,19 +160,26 @@
       </nav>
 
       <div class="header-meta">
-        <button
-          type="button"
-          onclick={(event) => openOverlay('palette', event.currentTarget)}
-          aria-label={$t.layout.openQuickNavigation}
-          aria-haspopup="dialog"
-          aria-controls="site-navigation-dialog"
-        >
-          <span>{$t.layout.quickFind}</span><kbd>⌘K</kbd>
-        </button>
+        {#if $routePath !== '/'}
+          <button
+            type="button"
+            onclick={(event) => openOverlay('palette', event.currentTarget)}
+            aria-label={$t.layout.openQuickNavigation}
+            aria-haspopup="dialog"
+            aria-controls="site-navigation-dialog"
+          >
+            <span>{$t.layout.quickFind}</span><kbd>⌘K</kbd>
+          </button>
+        {/if}
         <span class="spoiler-slot">
-          <SpoilerFilter limit={data.spoilerFilter.limit} chapters={data.spoilerFilter.chapters} />
+          <SpoilerFilter featured={$routePath === '/'} {...data.spoilerFilter} />
         </span>
-        <span class="language-slot"><LanguageSwitcher /></span>
+        {#if $routePath === '/'}
+          <HomeNenButton />
+          <span class="fallback-language"><LanguageSwitcher /></span>
+        {:else}
+          <LanguageSwitcher />
+        {/if}
       </div>
 
       <AlertBadge limit={data.spoilerFilter.limit} />
@@ -177,6 +187,11 @@
         bind:this={menuButton}
         class="menu-toggle"
         type="button"
+        title={$routePath === '/'
+          ? $locale === 'fr'
+            ? 'Applications Black Whale'
+            : 'Black Whale apps'
+          : undefined}
         aria-label={$t.layout.openMenu}
         aria-expanded={overlay === 'menu'}
         aria-haspopup="dialog"
@@ -214,7 +229,16 @@
         <div class="site-menu">
           <div class="menu-scroll">
             <div class="menu-heading">
-              <p>{$t.layout.menuDossier}</p>
+              {#if $routePath === '/'}
+                <div class="menu-tools">
+                  <button class="menu-search" type="button" onclick={() => openOverlay('palette')}>
+                    <VoyageIcon name="lens" size={21} />{$t.layout.quickFind}
+                  </button>
+                  <LanguageSwitcher compact />
+                </div>
+              {:else}
+                <p>{$t.layout.menuDossier}</p>
+              {/if}
               <button
                 type="button"
                 class="menu-close"
@@ -226,54 +250,48 @@
               </button>
             </div>
 
-            <AppGrid close={() => closeOverlay(false)} />
-            <nav class="menu-primary" aria-label={$t.layout.mainSections}>
-              {#each primaryNavigation as item (item.href)}
-                <a
-                  href={$link(item.href)}
-                  class:active={isActive(item.href)}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  onclick={() => closeOverlay(false)}
-                >
-                  {item.label}
-                </a>
-              {/each}
-            </nav>
+            <AppGrid
+              close={() => closeOverlay(false)}
+              additional={[...primaryNavigation, ...secondaryNavigation]}
+            />
+            {#if $routePath !== '/'}
+              <nav class="menu-primary" aria-label={$t.layout.mainSections}>
+                {#each primaryNavigation as item (item.href)}
+                  <a
+                    href={$link(item.href)}
+                    class:active={isActive(item.href)}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    onclick={() => closeOverlay(false)}
+                  >
+                    {item.label}
+                  </a>
+                {/each}
+              </nav>
 
-            <nav class="menu-sections" aria-label={$t.layout.archiveSections}>
-              {#each secondaryNavigation as item (item.href)}
-                <a
-                  href={$link(item.href)}
-                  class:active={isActive(item.href)}
-                  onclick={() => closeOverlay(false)}
-                >
-                  <strong>{item.label}</strong>
-                </a>
-              {/each}
-            </nav>
+              <nav class="menu-sections" aria-label={$t.layout.archiveSections}>
+                {#each secondaryNavigation as item (item.href)}
+                  <a
+                    href={$link(item.href)}
+                    class:active={isActive(item.href)}
+                    onclick={() => closeOverlay(false)}
+                  >
+                    <strong>{item.label}</strong>
+                  </a>
+                {/each}
+              </nav>
 
-            <button class="menu-search" type="button" onclick={() => openOverlay('palette')}>
-              <span aria-hidden="true"><MangaIcon name="search" /></span>
-              <span>{$t.layout.quickFind}</span>
-            </button>
+              <button class="menu-search" type="button" onclick={() => openOverlay('palette')}>
+                <span aria-hidden="true"><MangaIcon name="search" /></span>
+                <span>{$t.layout.quickFind}</span>
+              </button>
 
-            <!-- The spoiler filter rides in the drawer at every width: the header
-             row that carries it drops the chip on narrow desktops and is hidden
-             outright on mobile, and the one control that decides what the whole
-             archive shows must never be unreachable. -->
-            <div class="menu-spoiler">
-              <SpoilerFilter
-                compact
-                limit={data.spoilerFilter.limit}
-                chapters={data.spoilerFilter.chapters}
-              />
-            </div>
-
-            <!-- Audio settings live in the menu; the language switcher also stays
-             reachable here when the compact header is shown. -->
+              <div class="menu-spoiler">
+                <SpoilerFilter compact {...data.spoilerFilter} />
+              </div>
+            {/if}
             <div class="menu-audio">
               <AmbientToggle />
-              <LanguageSwitcher compact />
+              {#if $routePath !== '/'}<LanguageSwitcher compact />{/if}
             </div>
           </div>
         </div>
@@ -313,6 +331,11 @@
   .app-shell {
     min-height: 100vh;
   }
+  .app-shell.home {
+    --font-display: system-ui;
+    --font-condensed: var(--font-sans);
+    --font-mono: var(--font-sans);
+  }
   .app-header {
     position: sticky;
     top: 0;
@@ -324,13 +347,23 @@
     border-bottom: 1px solid var(--line-subtle);
     background: var(--surface-void);
   }
+  .app-header.landing {
+    grid-template-columns: 1fr auto auto 3.5rem;
+  }
   .landing .primary-nav {
     display: none;
   }
   .landing .header-meta {
-    grid-column: 2/4;
+    font: 500 0.875rem/1.4 system-ui;
+    padding-inline: 0.25rem;
+    gap: 0.25rem;
+  }
+  .landing .brand strong {
+    font: 600 1.15rem/1.3 system-ui;
+    letter-spacing: -0.02em;
   }
   .brand {
+    gap: 0.65rem;
     display: flex;
     align-items: center;
     padding: 0 var(--space-5);
@@ -383,6 +416,7 @@
     font: inherit;
   }
   .header-meta kbd {
+    font-family: var(--font-mono);
     color: var(--text-muted);
     font-size: 0.6rem;
   }
@@ -396,53 +430,6 @@
     color: var(--text-primary);
     cursor: pointer;
   }
-  .menu-scroll {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    gap: 1.5rem;
-    overflow-y: auto;
-    padding: 1.5rem 2rem max(2rem, env(safe-area-inset-bottom));
-    overscroll-behavior: contain;
-  }
-  .menu-heading p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-  .menu-sections a {
-    display: block;
-    min-height: 44px;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--line-subtle);
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-  .menu-sections a strong {
-    font-size: 0.95rem;
-    font-weight: 400;
-  }
-  .menu-sections a:hover,
-  .menu-sections a.active {
-    color: var(--accent-gold-bright);
-  }
-  .menu-primary {
-    display: none;
-  }
-  .menu-spoiler {
-    padding-top: 1rem;
-    border-top: 1px solid var(--line-subtle);
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-  }
-  .menu-audio {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-  }
   .route-shell {
     min-height: calc(100vh - var(--header-height));
   }
@@ -450,8 +437,16 @@
     .primary-nav a {
       padding-inline: 0.5rem;
     }
-    .spoiler-slot {
+    .app-header:not(.landing) .spoiler-slot {
       display: none;
+    }
+  }
+  @media (max-width: 540px) {
+    .landing .brand strong {
+      display: none;
+    }
+    .landing .brand {
+      padding-inline: 0.75rem 0.25rem;
     }
   }
   @media (max-width: 800px) {
@@ -461,6 +456,10 @@
     .primary-nav,
     .header-meta {
       display: none;
+    }
+    .landing .header-meta {
+      display: flex;
+      padding: 0;
     }
     .brand {
       padding-inline: 1rem;

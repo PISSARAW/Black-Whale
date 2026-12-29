@@ -26,7 +26,7 @@
   const labels = {road:tr('Road','Route'),rail:tr('Rail','Train'),ferry:tr('Ferry','Ferry'),air:tr('Airship','Dirigeable')}
   let open = false
   let departure = 8
-  let start = graph.nodes.has(47) ? 47 : stops[0]?.id
+  let start = graph.nodes.has(47) ? 47 : stops.at(0)?.id
   const firstLine = graph.edges.find(e => e.from === start || e.to === start)
   let end = graph.nodes.has(133) && start !== 133 ? 133 :
     firstLine?.from === start ? firstLine?.to : firstLine?.from
@@ -36,6 +36,12 @@
   let priority: Options['priority'] = 'time'
   let island = false
   let showAll = false
+  function reverse() {
+    if (start == null || end == null) return
+    const from = start
+    start = end
+    end = from
+  }
   $: options = { modes: enabled, priority, island, closed }
   $: arrival = end != null && graph.nodes.get(end)?.city ? 'he-' + String(end).padStart(3, '0') : ''
   $: stats = coverage(atlas, graph, options)
@@ -72,7 +78,7 @@
           {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}
         </select>
       </label>
-      <button on:click={() => { const swap = start; start = end; end = swap }}>{tr('Reverse','Inverser')}</button>
+      <button disabled={start == null || end == null} on:click={reverse}>{tr('Reverse','Inverser')}</button>
       <label>{tr('To','Arrivée')}
         <select bind:value={end}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
       </label>

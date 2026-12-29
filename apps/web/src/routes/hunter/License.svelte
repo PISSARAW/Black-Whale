@@ -57,7 +57,9 @@
   on:click={openLicense}
 >
   <canvas class="preview" width="135" height="219" bind:this={preview} aria-hidden="true"></canvas>
-  <span>{fr ? 'Ma licence' : 'My license'}</span>
+  <span class="mobile-only">{fr ? 'Ma licence' : 'My license'}</span>
+  <span class="desktop-only">{fr ? 'Voir ma licence' : 'View my license'}</span>
+  <span class="desktop-only arrow"><Icon name="next" size={18} /></span>
   <span class="sr-only">{fr ? 'Édition' : 'Edition'} {edition}</span>
 </button>
 
@@ -117,7 +119,7 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.625rem;
     margin-left: auto;
     color: var(--sky);
     font: 600 0.9375rem var(--font-sans);
@@ -131,11 +133,14 @@
     width: 2.3125rem;
     height: auto;
   }
+  .arrow {
+    line-height: 0;
+  }
   @media (max-width: 700px) {
     .license-link {
       flex-direction: column;
       gap: 0.25rem;
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
     }
     .preview {
       width: 1.8125rem;

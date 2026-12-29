@@ -17,7 +17,13 @@
   <ArchiveIcon name={current ? 'saved' : 'disk'} />
   <span class="title">
     <span class="mobile-only">{manual}</span>
-    <span class="desktop-only">{$temporary ? manual : status.title}</span>
+    <span class="desktop-only">
+      {#if current}
+        {fr ? 'Favoris et limite de lecture à jour' : 'Favorites and reading limit up to date'}
+      {:else}
+        {$temporary ? manual : status.title}
+      {/if}
+    </span>
   </span>
   <span class="action-label">
     {#if $temporary}
@@ -32,11 +38,7 @@
   </span>
   {#if $temporary}
     <span class="hint">{fr ? 'Stockage local indisponible' : 'Local storage unavailable'}</span>
-  {:else if current}
-    <span class="hint"
-      >{fr ? 'Favoris et limite de lecture identiques' : 'Favorites and reading limit match'}</span
-    >
-  {:else}
+  {:else if !current}
     <span class="values">
       {#each status.rows as row (row.label)}
         <span class="source">{row.label}</span>
@@ -65,6 +67,9 @@
   }
   a.current > :global(svg) {
     color: var(--sky);
+  }
+  a.current {
+    align-items: center;
   }
   .title {
     color: #f4f7fb;
@@ -101,6 +106,9 @@
     text-align: right;
   }
   @media (max-width: 700px) {
+    a.current {
+      padding-block: 1.0625rem;
+    }
     a {
       row-gap: 0.5rem;
       padding-block: 0.9375rem;

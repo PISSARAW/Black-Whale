@@ -53,10 +53,21 @@ function favoritesEffect(before: number, after: number, fr: boolean) {
     : `Your account will go from ${before} to ${count(after, fr)}.`
 }
 
+function compareFavorites(local: string[], saved: string[]) {
+  const device = new Set(local)
+  const account = new Set(saved)
+  const common = local.filter((id) => account.has(id))
+  const deviceOnly = local.filter((id) => !account.has(id))
+  const accountOnly = saved.filter((id) => !device.has(id))
+  return { common, deviceOnly, accountOnly, total: device.size + accountOnly.length }
+}
+
+export type BackupStatus = ReturnType<typeof compareBackup>
+
 export function compareBackup(device: Reading, account: Reading, fr: boolean) {
-  const ids = new Set(device.favorites)
-  const missing = account.favorites.filter((id) => !ids.has(id)).length
-  const sameCount = ids.size === account.favorites.length
+  const lists = compareFavorites(device.favorites, account.favorites)
+  const missing = lists.accountOnly.length
+  const sameCount = device.favorites.length === account.favorites.length
   const favorites = !sameCount || missing > 0
   const limit = device.chapter !== account.chapter
   const rows = [row(fr ? 'Cet appareil' : 'This device', device, fr), row('Hunter ID', account, fr)]
@@ -66,6 +77,10 @@ export function compareBackup(device: Reading, account: Reading, fr: boolean) {
   ]
   return {
     current: !favorites && !limit,
+    lists,
+    differentFavorites: favorites,
+    differentLimit: limit,
+    titleLimit: Math.min(device.chapter ?? Infinity, account.chapter ?? Infinity),
     missing,
     sameSizeMismatch: sameCount && favorites,
     title: title(favorites, limit, fr),

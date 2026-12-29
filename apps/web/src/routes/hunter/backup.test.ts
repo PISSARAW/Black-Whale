@@ -64,3 +64,18 @@ it('shows both consequences when the counts match but the saved items differ', (
     'The favorites on this device will replace those on your account. The limit at chapter 370 will be removed.',
   )
 })
+
+it('separates the three groups in reading order and counts the union once', () => {
+  const local = { chapter: null, favorites: ['three', 'one', 'four'] }
+  const status = compareBackup(local, account, true)
+  expect(status.lists).toEqual({
+    common: ['one'],
+    deviceOnly: ['three', 'four'],
+    accountOnly: ['two'],
+    total: 4,
+  })
+  expect(status.titleLimit).toBe(370)
+  expect(compareBackup(account, local, true).titleLimit).toBe(370)
+  expect(compareBackup({ ...local, chapter: 0 }, account, true).titleLimit).toBe(0)
+  expect(compareBackup(account, { ...local, chapter: 365 }, false).titleLimit).toBe(365)
+})

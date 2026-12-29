@@ -16,6 +16,7 @@
   let profile: Profile | null = null
   let issued = ''
   let message = ''
+  let invalidKey = false
   let busy = false
   let ready = false
   $: fr = $locale === 'fr'
@@ -23,6 +24,7 @@
   let space: HTMLDivElement
   async function showSection() {
     message = ''
+    invalidKey = false
     await tick()
     space?.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -77,6 +79,7 @@
     if (busy) return
     busy = true
     message = ''
+    invalidKey = false
     try {
       const response = await fetch(
         '/hunter/session',
@@ -89,7 +92,8 @@
             },
       )
       if (!response.ok) {
-        message = failure(response.status)
+        invalidKey = action === 'login' && response.status === 401
+        if (!invalidKey) message = failure(response.status)
         return
       }
       const result = await response.json()
@@ -140,6 +144,7 @@
       {busy}
       {ready}
       bind:message
+      bind:invalidKey
       {issued}
       onSaved={() => {
         issued = ''

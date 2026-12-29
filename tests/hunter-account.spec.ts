@@ -29,10 +29,18 @@ test('Hunter ID keeps sign-in above the fold and shows the new key only once', a
   await page.getByRole('button', { name: 'Afficher la clé' }).click()
   await expect(key).toHaveAttribute('type', 'text')
   await submit.click()
-  await expect(page.getByText('Clé incorrecte ou session expirée.')).toBeVisible()
+  const error = 'Clé incorrecte. Vérifie que tu l’as copiée en entier.'
+  await expect(key).toHaveAttribute('aria-invalid', 'true')
+  await expect(key).toHaveAccessibleDescription(error)
+  await expect(page.getByRole('alert').filter({ hasText: error })).toBeInViewport()
+  await key.fill('another-key')
+  await expect(key).not.toHaveAttribute('aria-invalid')
+  await expect(page.getByText(error)).toHaveCount(0)
+  await submit.click()
+  await expect(key).toHaveAttribute('aria-invalid', 'true')
   await page.getByRole('button', { name: 'Créer un compte', exact: true }).click()
   await expect(key).toHaveCount(0)
-  await expect(page.getByText('Clé incorrecte ou session expirée.')).toHaveCount(0)
+  await expect(page.getByText(error)).toHaveCount(0)
   await page.getByLabel('Pseudo privé').fill('Hunter')
   await page.getByRole('button', { name: 'Créer mon Hunter ID' }).click()
   await expect(page.getByText(secret)).toBeVisible()
@@ -41,9 +49,9 @@ test('Hunter ID keeps sign-in above the fold and shows the new key only once', a
   await expect(page.getByText(secret)).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Ma licence/ })).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByRole('link', { name: /Théories favorites/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /Théories favorites Explorer/ })).toHaveAttribute(
     'href',
-    '/fr/theories/community#favorites',
+    '/fr/theories',
   )
 })
 
@@ -103,10 +111,9 @@ test('Hunter ID compares and merges favorites, saves on request and signs out', 
   await expect(backup).toContainText('Comparer')
   await backup.click()
   await expect(page.getByRole('heading', { name: 'Sauvegarde manuelle' })).toBeInViewport()
-  await expect(
-    page.getByText('Les deux listes ont la même taille, mais leur contenu diffère.'),
-  ).toBeVisible()
-  await page.getByRole('button', { name: /Ajouter les favoris/ }).click()
+  await expect(page.getByText('Théorie masquée ou indisponible', { exact: true })).toHaveCount(2)
+  await expect(page.getByRole('button', { name: 'Remplacer la sauvegarde' })).toBeHidden()
+  await page.getByRole('button', { name: 'Ajouter le favori du compte' }).click()
   await expect(page.getByText('Favoris fusionnés.')).toBeVisible()
   await expect(
     page.getByRole('button', { name: 'Remplacer la sauvegarde' }),
@@ -145,7 +152,9 @@ test('Profile actions fit on mobile and desktop with the license collapsed', asy
     [320, 640],
   ]) {
     await page.setViewportSize({ width, height })
-    await expect(main.getByRole('button', { name: /Ma licence/ })).toBeInViewport({ ratio: 1 })
+    await expect(
+      main.getByRole('button', { name: width > 900 ? /Voir ma licence/ : /Ma licence/ }),
+    ).toBeInViewport({ ratio: 1 })
     await expect(limit).toBeInViewport({ ratio: 1 })
     await expect(main.getByRole('link', { name: /Théories favorites/ })).toBeInViewport({
       ratio: 1,
@@ -177,7 +186,9 @@ test('The profile edits the device limit without overwriting the account', async
   await expect(page.getByRole('row', { name: 'This device Ch. 365 0' })).toBeVisible()
   await expect(page.getByRole('row', { name: 'Hunter ID Ch. 370 1' })).toBeVisible()
   await page.getByRole('button', { name: 'Limit to chapter 370' }).click()
-  await expect(page.getByRole('row', { name: 'This device Ch. 370 0' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Compare favorites' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Limit to chapter 370' })).toHaveCount(0)
+  await expect(page.getByText('0 favorites on this device, 1 on Hunter ID.')).toBeVisible()
   await expect(page).toHaveURL(/\/hunter#sync$/)
 })
 
@@ -216,4 +227,131 @@ test('The profile and backup show both changes in the same order without saving'
     'page',
   )
   await expect(compare).toBeVisible()
+})
+
+test('An empty profile offers discovery and keeps its backup compact', async ({ page }) => {
+  const fresh = { ...profile, chapter: null, favorites: [], diploma: false }
+  await page.route('**/hunter/session', (route) => route.fulfill({ json: { profile: fresh } }))
+  await page.goto('/fr/hunter')
+  const main = page.getByRole('main')
+  await expect(main.getByRole('link', { name: 'Théories favorites Explorer' })).toHaveAttribute(
+    'href',
+    '/fr/theories',
+  )
+  await expect(main.getByRole('link', { name: 'Nen Academy Découvrir' })).toHaveAttribute(
+    'href',
+    '/fr/nen-academy',
+  )
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const backup = main.locator('a[href="#sync"]')
+  await expect(backup).toHaveAccessibleName('Favoris et limite de lecture à jour Détails')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(backup).toHaveAccessibleName('Sauvegarde manuelle À jour')
+  expect((await backup.boundingBox())!.height).toBeLessThan(65)
+})
+
+test('Equal counts reveal the real titles and require an explicit choice before replacement', async ({
+  page,
+}) => {
+  const saved = { ...profile, favorites: ['bw-006', 'bw-138'], chapter: null }
+  const local = ['bw-006', 'bw-044']
+  await page.addInitScript(
+    (ids) => localStorage.setItem('black-whale.theories.favorites.v1', JSON.stringify(ids)),
+    local,
+  )
+  const writes: string[][] = []
+  await page.route('**/hunter/session', (route) => {
+    const req = route.request()
+    if (req.method() === 'GET') return route.fulfill({ json: { profile: saved } })
+    const body = req.postDataJSON()
+    writes.push(body.favorites)
+    return route.fulfill({
+      json: { profile: { ...saved, revision: 2, favorites: body.favorites } },
+    })
+  })
+  await page.goto('/fr/hunter')
+  const main = page.getByRole('main')
+  await expect(main.getByRole('link', { name: 'Théories favorites 2' })).toHaveAttribute(
+    'href',
+    '/fr/theories/community#favorites',
+  )
+  await main.getByRole('link', { name: /Comparer/ }).click()
+  await expect(main.getByText('Deux favoris par liste, dont un en commun.')).toBeVisible()
+  await expect(main.locator('dl dt')).toHaveText([
+    'En commun',
+    'Sur cet appareil seulement',
+    'Sur Hunter ID seulement',
+  ])
+  await expect(main.locator('dl dd')).toHaveText([
+    'La piste de la reine Seiko',
+    'Seul le premier étage sombrerait',
+    'Trois princes pour un seul roi ?',
+  ])
+  await expect(main.getByRole('heading', { name: 'Garder les 3 favoris' })).toBeVisible()
+  await expect(
+    main.getByText('« Trois princes pour un seul roi ? » sera retiré de ta sauvegarde.'),
+  ).toBeVisible()
+  const replace = main.getByRole('button', { name: 'Remplacer la sauvegarde' })
+  await expect(replace).toBeHidden()
+  await main.getByText('Remplacer sans fusionner').click()
+  await expect(replace).toBeVisible()
+  await expect(replace).toHaveAccessibleDescription(/Trois princes pour un seul roi/)
+  expect(writes).toEqual([])
+  await replace.click()
+  await expect(main.getByText('Sauvegarde effectuée.')).toBeVisible()
+  expect(writes).toEqual([local])
+})
+
+test('Hidden favorites are preserved when merging under the more restrictive limit', async ({
+  page,
+}) => {
+  const saved = { ...profile, favorites: ['bw-006', 'silent-majority-kurapika'] }
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.addInitScript(() =>
+    localStorage.setItem('black-whale.theories.favorites.v1', '["local"]'),
+  )
+  await page.route('**/hunter/session', (route) => {
+    expect(route.request().method()).toBe('GET')
+    return route.fulfill({ json: { profile: saved } })
+  })
+  await page.goto('/fr/hunter#sync')
+  const main = page.getByRole('main')
+  await expect(main.getByText('Et si Kurapika contrôlait Silent Majority ?')).toBeVisible()
+  await expect(main.getByText('Théorie masquée ou indisponible', { exact: true })).toHaveCount(2)
+  await expect(main).not.toContainText('La piste de la reine Seiko')
+  await expect(main).not.toContainText('bw-006')
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+  await main.getByRole('button', { name: 'Ajouter les 2 favoris du compte' }).click()
+  await expect(main.getByText('Favoris fusionnés.')).toBeVisible()
+  expect(
+    await page.evaluate(() => localStorage.getItem('black-whale.theories.favorites.v1')),
+  ).toEqual(JSON.stringify(['local', ...saved.favorites]))
+})
+
+test('Unavailable titles are grouped and never prevent a manual merge', async ({ page }) => {
+  const saved = { ...profile, chapter: null, favorites: ['one', 'two', 'three'] }
+  await page.route('**/hunter/titles*', (route) => route.abort())
+  await page.route('**/hunter/session', (route) => {
+    expect(route.request().method()).toBe('GET')
+    return route.fulfill({ json: { profile: saved } })
+  })
+  await page.goto('/hunter#sync')
+  const main = page.getByRole('main')
+  await expect(main.locator('dl dd')).toHaveText('3 hidden or unavailable theories')
+  await main.getByRole('button', { name: 'Add 3 favorites from your account' }).click()
+  await expect(main.getByText('Favorites merged.')).toBeVisible()
+  await expect(main.getByText('Backup up to date')).toBeVisible()
+})
+
+test('Hunter titles respect the device cookie even if the request asks for a later chapter', async ({
+  request,
+}) => {
+  const response = await request.get('/fr/hunter/titles?chapter=410', {
+    headers: { cookie: 'userSpoilerLimit=370' },
+  })
+  expect(response.ok()).toBe(true)
+  expect(response.headers()['cache-control']).toContain('no-store')
+  const titles = new Map<string, string>(await response.json())
+  expect(titles.get('silent-majority-kurapika')).toBe('Et si Kurapika contrôlait Silent Majority ?')
+  expect(titles.has('beyond-no-royal-child')).toBe(false)
 })

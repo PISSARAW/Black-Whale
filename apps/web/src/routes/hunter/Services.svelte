@@ -7,21 +7,35 @@
   export let fr: boolean
 </script>
 
-<details>
-  <summary>{fr ? 'Autres services' : 'Other services'} <Icon name="down" size={16} /></summary>
-  {#if showAcademy}
-    <a href={$link('/nen-academy')}>Nen Academy <Icon name="external" size={16} /></a>
-  {/if}
-  <a href={$link('/clash')}>Black Whale Clash <Icon name="external" size={16} /></a>
-  {#if mastery}
-    <a href={$link('/fighting/profile')}>
-      {fr ? 'Maîtrise et saisons' : 'Clash mastery'}
-      <Icon name="external" size={16} />
-    </a>
-  {/if}
-</details>
+{#if !showAcademy && !mastery}
+  <a class="solo" href={$link('/clash')}>Black Whale Clash <Icon name="external" size={16} /></a>
+{:else}
+  <details>
+    <summary>{fr ? 'Autres services' : 'Other services'} <Icon name="down" size={16} /></summary>
+    {#if showAcademy}
+      <a href={$link('/nen-academy')}>Nen Academy <Icon name="external" size={16} /></a>
+    {/if}
+    <a href={$link('/clash')}>Black Whale Clash <Icon name="external" size={16} /></a>
+    {#if mastery}
+      <a href={$link('/fighting/profile')}>
+        {fr ? 'Maîtrise et saisons' : 'Clash mastery'}
+        <Icon name="external" size={16} />
+      </a>
+    {/if}
+  </details>
+{/if}
 
 <style>
+  .solo {
+    font-size: 0.9375rem;
+    color: var(--secondary);
+  }
+  @media (max-width: 700px) {
+    .solo {
+      padding-inline: 0.625rem;
+      font-size: 0.875rem;
+    }
+  }
   details {
     font-size: 0.875rem;
     color: var(--secondary);

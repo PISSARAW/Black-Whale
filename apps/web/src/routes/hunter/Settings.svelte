@@ -3,6 +3,7 @@
   import { favorites, mergeFavorites, temporary } from '../theories/favorites'
   import { compareBackup } from './backup'
   import type { Run, Profile } from './account'
+  import FavoriteComparison from './FavoriteComparison.svelte'
   import Icon from './Icon.svelte'
 
   export let fr: boolean
@@ -27,53 +28,63 @@
   }
 </script>
 
+{#snippet save()}
+  <p id="backup-effect">{status.effect}</p>
+  <button
+    class="action"
+    class:replace={status.missing > 0 || status.differentLimit}
+    class:primary={!status.missing && !status.differentLimit}
+    disabled={$temporary}
+    aria-describedby={status.missing ? 'removal-risk backup-effect' : 'backup-effect'}
+    on:click={() => run('save')}
+  >
+    {#if status.missing || status.differentLimit}
+      {fr ? 'Remplacer la sauvegarde' : 'Replace backup'}
+    {:else}
+      {fr ? 'Sauvegarder sur Hunter ID' : 'Save to Hunter ID'}
+    {/if}
+  </button>
+{/snippet}
+
 <fieldset disabled={busy}>
   {#if sync}
-    <h2>{fr ? 'Sauvegarde manuelle' : 'Manual backup'}</h2>
+    <h2>
+      {#if status.differentFavorites && !status.differentLimit}
+        {fr ? 'Comparer les favoris' : 'Compare favorites'}
+      {:else}
+        {fr ? 'Sauvegarde manuelle' : 'Manual backup'}
+      {/if}
+    </h2>
     <div class="panel comparison">
-      <table aria-label={fr ? 'Limite de lecture et favoris' : 'Reading limit and favorites'}>
-        <thead>
-          <tr>
-            <th scope="col"><span class="sr-only">Source</span></th>
-            <th scope="col">{fr ? 'Limite' : 'Limit'}</th>
-            <th scope="col">
-              <a href={$link('/theories/community') + '#favorites'}
-                >{fr ? 'Favoris' : 'Favorites'}</a
-              >
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each status.rows as row (row.label)}
+      {#if $temporary}
+        <p class="warning">{fr ? 'Stockage local indisponible.' : 'Local storage unavailable.'}</p>
+      {/if}
+      {#if status.differentLimit || !status.differentFavorites}
+        <table aria-label={fr ? 'Limite de lecture et favoris' : 'Reading limit and favorites'}>
+          <thead>
             <tr>
-              <th scope="row">{row.label}</th>
-              <td>{row.limit}</td>
-              <td>{row.total}</td>
+              <th scope="col"><span class="sr-only">Source</span></th>
+              <th scope="col">{fr ? 'Limite' : 'Limit'}</th>
+              <th scope="col">
+                <a href={$link('/theories/community') + '#favorites'}
+                  >{fr ? 'Favoris' : 'Favorites'}</a
+                >
+              </th>
             </tr>
-          {/each}
-        </tbody>
-      </table>
-      {#if status.sameSizeMismatch}
-        <p>
-          {fr
-            ? 'Les deux listes ont la même taille, mais leur contenu diffère.'
-            : 'The lists are the same size but contain different favorites.'}
-        </p>
+          </thead>
+          <tbody>
+            {#each status.rows as row (row.label)}
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>{row.limit}</td>
+                <td>{row.total}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
       {/if}
-      <h3>{fr ? 'Sur cet appareil' : 'On this device'}</h3>
-      {#if !status.missing && profile.chapter === limit}
-        <p>
-          {fr
-            ? 'Cet appareil contient déjà les favoris et la limite de lecture du compte.'
-            : 'This device already has the favorites and reading limit from your account.'}
-        </p>
-      {/if}
-      {#if status.missing}
-        <button class="action" on:click={restore}>
-          {fr ? 'Ajouter les favoris du compte' : 'Add favorites from account'} · {status.missing}
-        </button>
-      {/if}
-      {#if profile.chapter !== limit}
+      {#if status.differentLimit}
+        <h3>{fr ? 'Limite de lecture sur cet appareil' : 'Reading limit on this device'}</h3>
         <form method="POST" action="/spoiler-limit">
           <input type="hidden" name="redirectTo" value={$link('/hunter') + '#sync'} />
           <input type="hidden" name="chapter" value={profile.chapter ?? ''} />
@@ -86,30 +97,18 @@
           </button>
         </form>
       {/if}
-      <h3>{fr ? 'Sur mon Hunter ID' : 'On my Hunter ID'}</h3>
-      {#if $temporary}
-        <p class="warning">{fr ? 'Stockage local indisponible.' : 'Local storage unavailable.'}</p>
-      {:else if status.current}
-        <p>{status.title}</p>
-      {:else}
-        <p id="backup-effect">{status.effect}</p>
+      {#if status.differentFavorites}
+        <FavoriteComparison {status} {fr} {restore}>
+          {@render save()}
+        </FavoriteComparison>
       {/if}
-      {#if status.missing}
-        <p class="warning">
-          {fr
-            ? 'Fusionne d’abord les favoris pour conserver les deux listes.'
-            : 'Merge favorites first to keep both lists.'}
-        </p>
-      {/if}
-      {#if !status.current || $temporary}
-        <button
-          class="action replace"
-          disabled={$temporary}
-          aria-describedby={$temporary ? undefined : 'backup-effect'}
-          on:click={() => run('save')}
-        >
-          {fr ? 'Remplacer la sauvegarde' : 'Replace backup'}
-        </button>
+      {#if !status.missing}
+        <h3>{fr ? 'Sur mon Hunter ID' : 'On my Hunter ID'}</h3>
+        {#if status.current}
+          {#if !$temporary}<p>{status.title}</p>{/if}
+        {:else}
+          {@render save()}
+        {/if}
       {/if}
       <p class="earth-note">
         {fr
@@ -184,10 +183,10 @@
   .action {
     margin-top: 1rem;
   }
-  .comparison .action {
+  .comparison .action:not(.primary) {
     border-color: #536575;
   }
-  .comparison .replace {
+  .comparison .action.replace {
     background: #15273a;
     border-color: transparent;
   }

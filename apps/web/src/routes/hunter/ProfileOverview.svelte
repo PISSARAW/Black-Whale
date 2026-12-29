@@ -19,7 +19,7 @@
   <div class="avatar" aria-hidden="true">{Array.from(profile.alias)[0]?.toUpperCase()}</div>
   <div class="name">
     <h2 dir="auto">{profile.alias}</h2>
-    <p>Hunter ID · <span>{profile.id.slice(0, 8).toUpperCase()}</span></p>
+    <p>ID · <span>{profile.id.slice(0, 8).toUpperCase()}</span></p>
   </div>
   <License id={profile.id} alias={profile.alias} {fr} />
 </header>
@@ -49,10 +49,18 @@
         </form>
       {/if}
     </details>
-    <a class="account-row" href={$link('/theories/community') + '#favorites'}>
+    <a
+      class="account-row"
+      href={$favorites.length ? $link('/theories/community') + '#favorites' : $link('/theories')}
+    >
       <ArchiveIcon name="notes" />
       <span>{fr ? 'Théories favorites' : 'Favorite theories'}</span>
-      <strong>{$favorites.length}</strong><Icon name="next" size={18} />
+      {#if $favorites.length}
+        <strong>{$favorites.length}</strong>
+      {:else}
+        <strong class="explore">{fr ? 'Explorer' : 'Explore'}</strong>
+      {/if}
+      <Icon name="next" size={18} />
     </a>
     <a class="account-row mobile-only" href="#earth-book">
       <ArchiveIcon name="globe" />
@@ -63,7 +71,11 @@
     <a class="account-row" href={$link('/nen-academy')}>
       <ArchiveIcon name="scroll" />
       <span>Nen Academy</span>
-      {#if profile.diploma}<strong>{fr ? 'Diplôme obtenu' : 'Graduated'}</strong>{/if}
+      {#if profile.diploma}
+        <strong>{fr ? 'Diplôme obtenu' : 'Graduated'}</strong>
+      {:else}
+        <strong class="explore">{fr ? 'Découvrir' : 'Discover'}</strong>
+      {/if}
       <Icon name="next" size={18} />
     </a>
   </div>
@@ -71,7 +83,7 @@
 
 <section class="management">
   <h3>
-    <span class="desktop-only">{fr ? 'Sauvegarde manuelle' : 'Manual backup'}</span>
+    <span class="desktop-only">{fr ? 'Sauvegarde' : 'Backup'}</span>
     <span class="mobile-only">{fr ? 'Compte' : 'Account'}</span>
   </h3>
   <div class="setting-group">
@@ -122,6 +134,10 @@
   }
   .management {
     margin-top: 2.625rem;
+  }
+  .reading .account-row .explore {
+    color: var(--sky);
+    font-weight: 600;
   }
   section h3 {
     font-size: 1.1875rem;

@@ -12,6 +12,7 @@
   export let busy: boolean
   export let ready: boolean
   export let message: string
+  export let invalidKey: boolean
   export let issued: string
   export let onSaved: () => void
   let create = false
@@ -26,6 +27,7 @@
     if (create === signup) return
     create = signup
     show = false
+    invalidKey = false
     message = ''
     key = ''
     await tick()
@@ -131,10 +133,13 @@
               </form>
             {:else}
               <form on:submit|preventDefault={() => run('login', key.trim())}>
-                <div class="field">
+                <div class="field" class:invalid={invalidKey}>
                   <label for="hunter-key">{fr ? 'Clé secrète' : 'Secret key'}</label>
                   <input
                     id="hunter-key"
+                    aria-invalid={invalidKey || undefined}
+                    aria-describedby={invalidKey ? 'hunter-key-error' : undefined}
+                    on:input={() => (invalidKey = false)}
                     type={show ? 'text' : 'password'}
                     required
                     bind:this={field}
@@ -158,6 +163,14 @@
                     <Icon name={show ? 'hidden' : 'eye'} />
                   </button>
                 </div>
+                {#if invalidKey}
+                  <p class="key-error" id="hunter-key-error" role="alert">
+                    <span aria-hidden="true">!</span>
+                    {fr
+                      ? 'Clé incorrecte. Vérifie que tu l’as copiée en entier.'
+                      : 'Incorrect key. Check that you copied the entire key.'}
+                  </p>
+                {/if}
                 <details>
                   <summary>
                     {fr ? 'Où trouver ma clé ?' : 'Where can I find my key?'}
@@ -259,6 +272,32 @@
   }
   .field:focus-within label {
     color: var(--sky);
+  }
+  .field.invalid {
+    border-color: #ffb6ae;
+    box-shadow: inset 0 0 0 1px #ffb6ae;
+  }
+  .field.invalid label,
+  .key-error {
+    color: #ffb6ae;
+  }
+  .key-error {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.5625rem 0 1px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .key-error span {
+    flex: 0 0 1rem;
+    background: #ffb6ae;
+    color: #391817;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1rem;
   }
   input {
     flex: 1;

@@ -16,7 +16,7 @@ export type Match = Pick<Pin, 'x' | 'y' | 'deck' | 'label'> & {
 export function results(
   places: Place[],
   pins: Pin[],
-  search: { text: string; fr: boolean; deck: Deck },
+  search: { text: string; fr: boolean; deck: Deck; allowed?: (pin: Pin) => boolean },
 ) {
   const words = foldSearch(search.text).split(' ').filter(Boolean)
   if (!words.length) return []
@@ -24,7 +24,9 @@ export function results(
     const haystack = foldSearch(name + ' ' + deckName(deck))
     return words.every((w) => haystack.includes(w))
   }
-  const own = pins.flatMap((p, index) => (matches(p.label, p.deck) ? [{ ...p, index }] : []))
+  const own = pins.flatMap((p, index) =>
+    matches(p.label, p.deck) && (search.allowed?.(p) ?? true) ? [{ ...p, index }] : [],
+  )
   const found = places
     .filter((p) => matches(p.name + ' ' + p.nameFr, p.deck))
     .sort((a, b) => Number(b.deck === search.deck) - Number(a.deck === search.deck))

@@ -18,6 +18,8 @@ import {
   type Shape,
 } from './atlas'
 import type { Point } from './camera'
+import { Items } from './items.svelte'
+import { accepts, emptyFilters, type Story } from './narrative'
 import type { Match } from './places'
 
 export function blank(chapter: number): Plan {
@@ -28,6 +30,29 @@ type Snapshot = { plan: Plan; selected: number; deck: Deck; active: number; draw
 // Focusing and panning are transient. A completed drawing, a drag or a typing
 // session each produce exactly one immutable history entry.
 export class Editor {
+  items = new Items(this)
+  filters = $state(emptyFilters())
+  filtering = $derived(Object.values(this.filters).some(Boolean))
+  catalogue = $state.raw<Story>({ characters: [], factions: [], events: [], cap: 0, first: 0 })
+  table = $state(false)
+  allowed(pin: Pin) {
+    return accepts(pin, this.filters, this.plan.chapter)
+  }
+  clearFilters() {
+    this.filters = emptyFilters()
+  }
+  setThreshold(chapter: number) {
+    const protect = <T extends { chapter?: number }>(v: T) => ({
+      ...v,
+      chapter: v.chapter ?? this.plan.chapter,
+    })
+    const layers = this.plan.layers.map((l) => ({
+      ...l,
+      pins: l.pins.map(protect),
+      drawings: l.drawings.map(protect),
+    }))
+    this.edit({ chapter, layers })
+  }
   plan = $state.raw<Plan>(blank(0))
   deck = $state<Deck>('tier-1')
   selected = $state(-1)
@@ -58,6 +83,9 @@ export class Editor {
   ) {}
 
   reset(plan: Plan, deck?: Deck) {
+    this.items.clear()
+    this.clearFilters()
+    this.table = false
     this.plan = this.saved = plan
     this.active = initialLayer(plan)
     this.selected = this.layer.visible && this.layer.pins.length ? 0 : -1
@@ -98,6 +126,8 @@ export class Editor {
     }
   }
   private restore(state: Snapshot) {
+    this.items.clear()
+    this.clearFilters()
     this.plan = state.plan
     this.active = state.active
     this.deck = state.deck
@@ -136,7 +166,13 @@ export class Editor {
     if (!field || field !== this.field) this.past = [...this.past.slice(-79), this.snapshot()]
     this.field = field
     this.future = []
-    this.plan = { ...this.plan, ...patch, chapter: Math.max(this.plan.chapter, this.cap()) }
+    const restricted =
+      this.plan.chapter < this.cap() &&
+      this.plan.layers.every((l) =>
+        [...l.pins, ...l.drawings].every((p) => p.chapter !== undefined),
+      )
+    const chapter = restricted ? this.plan.chapter : Math.max(this.plan.chapter, this.cap())
+    this.plan = { ...this.plan, chapter, ...patch }
     this.changed()
   }
   patchLayer(patch: Partial<Layer>, field = '') {
@@ -193,17 +229,22 @@ export class Editor {
     this.edit({ layers: this.plan.layers.filter((_, n) => n !== this.active) })
     this.activate(initialLayer(this.plan))
   }
+  changePin(index: number, patch: Partial<Pin>, field = '') {
+    const pins = this.layer.pins.slice()
+    if (!pins[index]) return
+    pins[index] = { ...pins[index], ...patch }
+    this.patchLayer({ pins }, field)
+  }
   update(patch: Partial<Pin>, field = '') {
     if (!this.pin) return
-    const pins = this.layer.pins.slice()
-    pins[this.selected] = { ...this.pin, ...patch }
-    this.patchLayer({ pins }, field)
+    this.changePin(this.selected, patch, field)
   }
   reveal() {
     this.collapsed = false
     if (this.sheet === 'small') this.sheet = 'medium'
   }
   pick(index: number, layer = this.active) {
+    this.items.clear()
     this.field = ''
     this.moving = false
     this.drawing = -1
@@ -225,6 +266,7 @@ export class Editor {
   }
   browse(deck: Deck) {
     if (deck === this.deck || this.draft.length) return
+    if (!this.items.multiple) this.items.clear()
     this.deck = deck
     if (!this.moving) this.selected = -1
     this.drawing = -1
@@ -234,7 +276,16 @@ export class Editor {
   add(at: Position, label = '', space?: string) {
     const { pins, color, icon } = this.layer
     if (this.viewing || pins.length >= maxPins) return false
-    const pin = { ...at, label: label.slice(0, 60), note: '', color, icon, ...(space && { space }) }
+    this.clearFilters()
+    const pin = {
+      ...at,
+      chapter: this.cap(),
+      label: label.slice(0, 60),
+      note: '',
+      color,
+      icon,
+      ...(space && { space }),
+    }
     this.patchLayer({ pins: [...pins, pin], visible: true })
     this.pick(pins.length)
     this.focus = null
@@ -297,6 +348,7 @@ export class Editor {
     if (!this.canFinish || !this.shape || this.viewing) return
     const drawing = {
       kind: this.shape,
+      chapter: this.cap(),
       deck: this.deck,
       points: this.draft,
       color: this.layer.color,

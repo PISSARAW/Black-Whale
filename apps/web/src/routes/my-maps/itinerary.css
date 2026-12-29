@@ -290,3 +290,34 @@
     text-align: right;
   }
 }
+.map-studio .threshold {
+  padding: 0 16px 12px;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+.map-studio .threshold label,
+.map-studio .info label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-block: 6px;
+}
+.map-studio .threshold select,
+.map-studio .info select {
+  color: white;
+  background: #091b23;
+  border: 1px solid var(--rule);
+  padding: 5px;
+  border-radius: 5px;
+}
+.map-studio .quick button[aria-pressed='true'] {
+  background: #1b333e;
+  box-shadow: inset 3px 0 #81d8cc;
+}
+.map-studio .status button {
+  gap: 4px;
+}
+.map-studio .stops button[draggable='true'] {
+  cursor: grab;
+}

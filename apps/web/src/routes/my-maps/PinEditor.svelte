@@ -1,5 +1,6 @@
 <script lang="ts">
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
+  import StoryCard from './StoryCard.svelte'
   import Palette from './Palette.svelte'
   import ToolIcon from './ToolIcon.svelte'
   import { colors, deckName } from './atlas'
@@ -15,6 +16,14 @@
   style:--pin={colors[pin.color]}
 >
   <div class="row heading">
+    <button
+      aria-label={fr ? 'Actions du repère' : 'Pin actions'}
+      onclick={(e) =>
+        editor.items.menu({ kind: 'pin', index: editor.selected }, editor.active, {
+          x: e.clientX,
+          y: e.clientY,
+        })}><ToolIcon name="more" /></button
+    >
     <b>{number}</b><strong>{fr ? 'Pont' : 'Deck'} {deckName(pin.deck)}</strong>
     <button
       aria-label={fr ? 'Monter' : 'Move up'}
@@ -48,6 +57,7 @@
     value={pin.note}
     oninput={(e) => editor.update({ note: e.currentTarget.value }, 'note')}
     onblur={editor.endField}></textarea>
+  <StoryCard {editor} {fr} />
   <Palette {fr} color={pin.color} icon={pin.icon} change={(patch) => editor.update(patch)} />
   <div class="row actions">
     <button

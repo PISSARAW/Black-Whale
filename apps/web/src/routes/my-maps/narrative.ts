@@ -1,0 +1,86 @@
+import { colors, categories, type Drawing, type Layer, type Pin, type Plan } from './atlas'
+import type { MangaIconName } from '$lib/components/icons/mangaIcons'
+
+export type Story = {
+  characters: { id: string; name: string; chapter: number }[]
+  factions: { id: string; name: string }[]
+  events: { id: string; name: string; chapter: number }[]
+  cap: number
+  first: number
+}
+export type Filters = { character: string; faction: string; chapter: number; status: string }
+export function emptyFilters(): Filters {
+  return { character: '', faction: '', chapter: 0, status: '' }
+}
+export function statuses(fr: boolean) {
+  return fr
+    ? { confirmed: 'Confirmé', deduction: 'Déduction', theory: 'Théorie' }
+    : { confirmed: 'Confirmed', deduction: 'Deduction', theory: 'Theory' }
+}
+export function emblem(id: string): MangaIconName {
+  if (id.startsWith('prince-') || id === 'kakin-royal-family') return 'crown'
+  if (id === 'phantom-troupe') return 'spider'
+  if (id === 'hunter-association' || id === 'zodiacs') return 'hunter'
+  if (id === 'kakin-royal-army' || id === 'justice-bureau') return 'shield'
+  return 'factions'
+}
+export function markerColor(layer: Layer, p: Pin) {
+  if (layer.style === 'status' && p.status) return [1, 0, 3][categories.indexOf(p.status)]
+  if (layer.style === 'faction' && p.faction)
+    return [...p.faction].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % colors.length, 0)
+  return p.color
+}
+export function accepts(pin: Pin, f: Filters, chapter = 0) {
+  return (
+    (!f.character || pin.character === f.character) &&
+    (!f.faction || pin.faction === f.faction) &&
+    (!f.chapter || (pin.chapter ?? chapter) === f.chapter) &&
+    (!f.status || pin.status === f.status)
+  )
+}
+export function permitted(pin: Pin, catalog: Story) {
+  if ((pin.chapter ?? 0) > catalog.cap) return false
+  if (pin.character && !catalog.characters.some((p) => p.id === pin.character)) return false
+  if (pin.event && !catalog.events.some((p) => p.id === pin.event)) return false
+  if (pin.faction && !catalog.factions.some((p) => p.id === pin.faction)) return false
+  return true
+}
+// Remove restricted entries before any rendering, search, preview, export or
+// re-sharing. A missing waypoint must never create an invented shortcut.
+export function project(plan: Plan, catalog: Story): Plan {
+  if (plan.chapter > catalog.cap) return { ...plan, name: '', layers: [] }
+  let changed = false
+  const layers = plan.layers.map((layer) => {
+    const pins = layer.pins.filter((p) => permitted(p, catalog))
+    const drawings = layer.drawings.filter((a) => (a.chapter ?? 0) <= catalog.cap)
+    if (pins.length === layer.pins.length && drawings.length === layer.drawings.length) return layer
+    changed = true
+    return {
+      ...layer,
+      pins,
+      drawings,
+      mode: pins.length === layer.pins.length ? layer.mode : ('manual' as const),
+    }
+  })
+  return changed ? { ...plan, layers } : plan
+}
+export function measurement(art: Drawing, fr: boolean) {
+  const pts = art.points
+  let length = 0,
+    area = 0
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i],
+      b = pts[(i + 1) % pts.length]
+    if (i < pts.length - 1 || art.kind === 'zone') length += Math.hypot(b.x - a.x, b.y - a.y) * 0.35
+    area += a.x * b.y - b.x * a.y
+  }
+  const number = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 1 })
+  const distance = number.format(length) + ' m'
+  return art.kind === 'zone'
+    ? (fr ? 'Périmètre ' : 'Perimeter ') +
+        distance +
+        ' · ' +
+        number.format((Math.abs(area) * 0.35 ** 2) / 2) +
+        ' m²'
+    : distance
+}

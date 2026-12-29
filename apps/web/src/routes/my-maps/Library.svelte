@@ -2,16 +2,21 @@
   import { onMount } from 'svelte'
   import { foldSearch } from '$lib/search/text'
   import {
-    colors,
     deckName,
     firstDeck,
     initialLayer,
     maxPlans,
     maxFileSize,
     readPlan,
-    segments,
     type Plan,
   } from './atlas'
+  import Thumbnail from './Thumbnail.svelte'
+  import { fromCSV } from './csv'
+  import type { Route } from './routing'
+  import type { Layer } from './atlas'
+  import type { Shelf } from './shelf'
+  import type { Story } from './narrative'
+  import { project } from './narrative'
   import ToolIcon from './ToolIcon.svelte'
   let {
     fr,
@@ -21,6 +26,11 @@
     open,
     close,
     load,
+    route,
+    story,
+    shelf,
+    favorite,
+    restore,
   }: {
     fr: boolean
     plans: Plan[]
@@ -29,16 +39,32 @@
     open: (slot: number) => void
     close: () => void
     load: (plan: Plan) => void
+    route: (l: Layer) => Route
+    story: Story
+    shelf: Shelf
+    favorite: (slot: number) => void
+    restore: (slot: number, plan: Plan) => void
   } = $props()
   let dialog: HTMLDialogElement
   let input: HTMLInputElement
   let text = $state('')
   let error = $state('')
+  let revisions = $state(-1)
+  let order = $state('recent')
+  function star(i: number) {
+    return !!shelf.entries[i]?.favorite
+  }
   let rows = $derived(
     plans
       .map((plan, slot) => ({ plan, slot }))
       .filter(({ plan }) => plan.chapter <= cap && foldSearch(plan.name).includes(foldSearch(text)))
-      .sort((a, b) => (b.plan.modified ?? 0) - (a.plan.modified ?? 0)),
+      .filter(({ slot }) => order !== 'favorites' || star(slot))
+      .map(({ slot, plan }) => ({ slot, plan: project(plan, story) }))
+      .sort((a, b) =>
+        order === 'name'
+          ? a.plan.name.localeCompare(b.plan.name)
+          : (b.plan.modified ?? 0) - (a.plan.modified ?? 0),
+      ),
   )
   let date = $derived(
     new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
@@ -52,7 +78,10 @@
     error = ''
     try {
       if (file.size > maxFileSize) throw Error('size')
-      const plan = readPlan(JSON.parse(await file.text()))
+      const raw = await file.text()
+      const plan = /\.csv$/i.test(file.name)
+        ? fromCSV(raw, file.name.slice(0, -4), cap)
+        : readPlan(JSON.parse(raw))
       if (plan.chapter > cap) {
         error =
           (fr ? 'Carte masquée jusqu’au chapitre ' : 'Map hidden until chapter ') + plan.chapter
@@ -61,8 +90,8 @@
       if (dialog.open) load(plan)
     } catch {
       error = fr
-        ? 'Fichier invalide. Choisis une carte Hunter My Maps au format JSON.'
-        : 'Invalid file. Choose a Hunter My Maps JSON file.'
+        ? 'Fichier invalide. Choisis une carte Hunter My Maps JSON ou un CSV de repères.'
+        : 'Invalid file. Choose a Hunter My Maps JSON file or a pin CSV.'
     } finally {
       input.value = ''
     }
@@ -86,7 +115,7 @@
     />
     <input
       type="file"
-      accept=".json,application/json"
+      accept=".json,application/json,.csv,text/csv"
       hidden
       bind:this={input}
       onchange={() => read(input.files?.[0])}
@@ -98,66 +127,81 @@
       ><ToolIcon name="plus" />{fr ? 'Nouvelle carte' : 'New map'}</button
     >
   </div>
+  <div class="sort">
+    <select aria-label={fr ? 'Classer les cartes' : 'Sort maps'} bind:value={order}>
+      <option value="recent">{fr ? 'Modifications récentes' : 'Recently modified'}</option>
+      <option value="name">{fr ? 'Nom de la carte' : 'Map name'}</option>
+      <option value="favorites">{fr ? 'Favoris' : 'Favorites'}</option>
+    </select>
+    <small>{fr ? 'Sur cet appareil' : 'On this device'}</small>
+  </div>
+  <details>
+    <summary>{fr ? 'Format CSV des repères' : 'Pin CSV format'}</summary>
+    <p>
+      {fr ? 'Colonnes requises' : 'Required columns'} · deck, x, y<br />deck,x,y,label,layer<br
+      />2,350,240,Entrée,Patrouille<br />x ∈ [0,1000] · y ∈ [0,600]
+    </p>
+  </details>
   {#if error}<p class="notice" role="alert">{error}</p>{/if}
   {#each rows as { plan, slot } (slot)}
     {@const deck = firstDeck(plan.layers[initialLayer(plan)]) ?? 'tier-1'}
     {@const name = plan.name || (fr ? 'Carte sans titre ' : 'Untitled map ') + (slot + 1)}
-    <button
-      class="entry"
-      aria-label={name}
-      aria-current={slot === index}
-      onclick={() => open(slot)}
-    >
-      <svg viewBox="0 0 1000 600" aria-hidden="true">
-        <path
-          d="M92 300Q145 72 350 72H845Q945 98 945 300T845 528H350Q145 528 92 300Z"
-          fill="#20414f"
-          stroke="#90b1b8"
-          stroke-width="12"
-        />
-        <path d="M120 300H930M320 84V516M540 84V516M760 84V516" stroke="#426674" stroke-width="9" />
-        {#each plan.layers as layer, l (l)}
-          {#if layer.visible}
-            {#each layer.drawings.filter((a) => a.deck === deck) as art, i (i)}
-              <polyline
-                points={art.points.map((p) => p.x + ',' + p.y).join(' ')}
-                fill={art.kind === 'zone' ? colors[art.color] : 'none'}
-                fill-opacity=".4"
-                stroke={colors[art.color]}
-                stroke-width="17"
-              />
-            {/each}
-            {#if layer.mode === 'direct'}
-              {#each segments(layer.pins, deck) as { p, next, i } (i)}<line
-                  x1={p.x}
-                  x2={next.x}
-                  y1={p.y}
-                  y2={next.y}
-                  stroke={colors[layer.color]}
-                  stroke-width="16"
-                />{/each}
-            {/if}
-            {#each layer.pins.filter((p) => p.deck === deck) as pin, i (i)}<circle
-                cx={pin.x}
-                cy={pin.y}
-                r="35"
-                fill={colors[pin.color]}
-                stroke="#08171f"
-                stroke-width="10"
-              />{/each}
-          {/if}
+    {@const versions =
+      plan !== plans[slot]
+        ? []
+        : (shelf.entries[slot]?.versions ?? []).filter(
+            (v) => v.chapter <= cap && project(v, story) === v,
+          )}
+    <div class="record">
+      <button
+        class="entry"
+        aria-label={name}
+        aria-current={slot === index}
+        onclick={() => open(slot)}
+      >
+        <Thumbnail {deck} {plan} {route} />
+        <span
+          ><strong>{name}</strong><small
+            >{fr ? 'Pont' : 'Deck'}
+            {deckName(deck)} · {plan.layers.length}
+            {fr ? 'calque' : 'layer'}{plan.layers.length > 1 ? 's' : ''} · Ch. {plan.chapter}</small
+          >
+          {#if plan.modified}<small>{date.format(plan.modified)}</small>{/if}
+        </span>
+        {#if slot === index}<ToolIcon name="check" />{/if}
+      </button>
+      <button
+        class="star"
+        aria-label={(fr ? 'Favori · ' : 'Favorite · ') + name}
+        aria-pressed={star(slot)}
+        onclick={() => favorite(slot)}><ToolIcon name="star" /></button
+      >
+      <button
+        aria-label={(fr ? 'Historique · ' : 'History · ') + name}
+        disabled={!versions.length}
+        aria-expanded={revisions === slot}
+        onclick={() => (revisions = revisions === slot ? -1 : slot)}
+        ><ToolIcon name="past" /></button
+      >
+    </div>
+    {#if revisions === slot}
+      <div class="history-list">
+        {#each versions as version, i (i)}
+          <button onclick={() => restore(slot, version)}>
+            <span
+              >{version.name || name}<small
+                >{version.modified ? date.format(version.modified) : '—'} · {version.layers.reduce(
+                  (n, l) => n + l.pins.length,
+                  0,
+                )}
+                {fr ? 'repère(s)' : 'pin(s)'}</small
+              ></span
+            >
+            {fr ? 'Restaurer' : 'Restore'}
+          </button>
         {/each}
-      </svg>
-      <span
-        ><strong>{name}</strong><small
-          >{fr ? 'Pont' : 'Deck'}
-          {deckName(deck)} · {plan.layers.length}
-          {fr ? 'calque' : 'layer'}{plan.layers.length > 1 ? 's' : ''} · Ch. {plan.chapter}</small
-        >
-        {#if plan.modified}<small>{date.format(plan.modified)}</small>{/if}
-      </span>
-      {#if slot === index}<ToolIcon name="check" />{/if}
-    </button>
+      </div>
+    {/if}
   {:else}
     <p>
       {text
@@ -228,9 +272,54 @@
     background: #091921;
     font-size: 1rem;
   }
-  .entry {
-    width: 100%;
+  .sort,
+  .record,
+  .history-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sort select {
+    font: inherit;
+    font-size: 0.81rem;
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    color: white;
+    background: #091921;
+  }
+  .record {
     border-top: 1px solid var(--rule);
+  }
+  .record > button:not(.entry) {
+    width: 34px;
+    height: 40px;
+    color: var(--quiet);
+  }
+  .record .star[aria-pressed='true'] :global(svg) {
+    fill: var(--gold);
+    color: var(--gold);
+  }
+  .history-list button {
+    padding: 9px 10px;
+    width: 100%;
+    text-align: left;
+    color: var(--gold);
+    gap: 10px;
+  }
+  .history-list span {
+    overflow-wrap: anywhere;
+    color: white;
+  }
+  details summary {
+    font-size: 0.77rem;
+    justify-content: flex-start;
+    padding: 0;
+    color: var(--quiet);
+  }
+  .entry {
+    flex: 1;
+    min-width: 0;
     padding: 10px 4px;
     justify-content: flex-start;
     text-align: left;
@@ -238,12 +327,8 @@
   .entry[aria-current='true'] {
     color: var(--gold);
   }
-  .entry > svg:first-child {
-    width: 96px;
-    background: #0a1a22;
-    border-radius: 6px;
-  }
-  .entry span {
+
+  .entry > span:not(.mini) {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -266,9 +351,6 @@
     }
     input[type='search'] {
       flex-basis: 100%;
-    }
-    .entry > svg:first-child {
-      width: 74px;
     }
   }
 </style>

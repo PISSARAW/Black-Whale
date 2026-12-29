@@ -62,7 +62,9 @@
     ),
   )
   let visible = $derived(
-    pins.flatMap((rows, l) => (editor.visible(l) ? rows.filter((p) => p.deck === deck) : [])),
+    pins.flatMap((rows, l) =>
+      editor.visible(l) ? rows.filter((p) => p.deck === deck && editor.allowed(p)) : [],
+    ),
   )
   let ink = $derived(
     visible.map((p) => p.x + ',' + p.y).join('|') + editor.plan.layers.map((l) => l.mode).join('|'),
@@ -130,11 +132,15 @@
     return match ? { x: match.x, y: match.y, deck, space: match.space } : at
   }
   function place(event: MouseEvent) {
+    if (editor.items.multiple) return
     const box = viewport.getBoundingClientRect()
     const at = event.detail
       ? { x: event.clientX, y: event.clientY }
       : { x: box.x + width / 2, y: box.y + height / 2 }
     const point = { ...coordinates(paper.getBoundingClientRect(), at), deck }
+    addAt(point)
+  }
+  function addAt(point: Point & { deck: Deck }) {
     const match =
       editor.layer.mode === 'ship' && editor.tool === 'pin' && !editor.moving ? room(point) : null
     if (match) {
@@ -172,9 +178,9 @@
       {@const marked = editor.plan.layers.some(
         (l, i) =>
           editor.visible(i) &&
-          (l.pins.some((p) => p.deck === d) ||
+          (l.pins.some((p) => p.deck === d && editor.allowed(p)) ||
             l.drawings.some((a) => a.deck === d) ||
-            routes[i].legs.some((leg) => leg.decks.includes(d))),
+            (!editor.filtering && routes[i].legs.some((leg) => leg.decks.includes(d)))),
       )}
       <button
         data-deck={d}
@@ -211,7 +217,14 @@
         style:left={width / 2 + view.x + 'px'}
         style:top={height / 2 + view.y + 'px'}
       >
-        <div class="underlay" inert class:masked={masked || compact}><Asset /></div>
+        <div
+          class="underlay"
+          inert
+          data-protected={masked || undefined}
+          class:masked={masked || compact}
+        >
+          <Asset />
+        </div>
         {#each signs as item (item.place.name)}
           <span
             class="landmark"

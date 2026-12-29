@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { contextPress } from './items.svelte'
+  import { markerColor, measurement, statuses } from './narrative'
+  import { passengerPhoto } from '$lib/photos'
   import ToolIcon from './ToolIcon.svelte'
   import { colors, segments, type Pin } from './atlas'
   import type { Editor } from './editor.svelte'
@@ -60,8 +63,12 @@
         {@const color = colors[layer.color]}
         {#each layer.drawings as art, i (i)}
           {#if art.deck === deck}
-            {@const active = editor.active === l && editor.drawing === i}
-            {@const path = points(active ? handles : art.points)}
+            {@const active =
+              editor.active === l &&
+              (editor.drawing === i || editor.items.has({ kind: 'drawing', index: i }))}
+            {@const path = points(
+              editor.active === l && editor.drawing === i ? handles : art.points,
+            )}
             {@const fill = colors[art.color]}
             <g
               class:chosen={active}
@@ -78,7 +85,7 @@
                   marker-end={art.kind === 'arrow' ? 'url(#mm-tip-' + art.color + ')' : undefined}
                 />
               {/if}
-              {#if selecting}
+              {#if selecting || editor.items.multiple}
                 <!-- The list exposes the same action to keyboard and screen reader users. -->
                 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
                 <polyline
@@ -87,13 +94,17 @@
                   stroke="transparent"
                   stroke-width="14"
                   fill={art.kind === 'zone' ? 'transparent' : 'none'}
-                  onclick={() => editor.selectDrawing(i, l)}
-                />
+                  use:contextPress={(pos) =>
+                    editor.items.menu({ kind: 'drawing', index: i }, l, pos)}
+                  onclick={(e) => editor.items.choose({ kind: 'drawing', index: i }, l, e.shiftKey)}
+                  ><title>{art.label ? art.label + ' · ' : ''}{measurement(art, fr)}</title
+                  ></polyline
+                >
               {/if}
             </g>
           {/if}
         {/each}
-        {#if layer.mode === 'direct'}
+        {#if !editor.filtering && layer.mode === 'direct'}
           {#each segments(pins[l], deck) as { p, next, i } (i)}
             <polyline class="road" points={points([p, next])} stroke="#051621" stroke-width="5" />
             <line
@@ -106,7 +117,7 @@
               stroke-dasharray="9 6"
             />
           {/each}
-        {:else if layer.mode === 'ship'}
+        {:else if !editor.filtering && layer.mode === 'ship'}
           {#each routes[l].legs as leg (leg.from)}
             {#each leg.segments.filter((s) => s.deck === deck) as s, j (j)}
               <polyline
@@ -167,25 +178,47 @@
   {#each pins as rows, l (l)}
     {#if editor.visible(l)}
       {#each rows as pin, index (index)}
-        {#if pin.deck === deck}
+        {#if pin.deck === deck && editor.allowed(pin)}
+          {@const person = editor.catalogue.characters.find((c) => c.id === pin.character)}
+          {@const photo = person && passengerPhoto(person.id)}
+          {@const item = { kind: 'pin' as const, index }}
           {@const name = pin.label || (fr ? 'Repère ' : 'Pin ') + (index + 1)}
           <button
             class="pin"
-            data-index={!editor.viewing && l === editor.active ? index : undefined}
+            use:contextPress={(pos) => editor.items.menu(item, l, pos)}
+            data-index={!editor.viewing && !editor.items.multiple && l === editor.active
+              ? index
+              : undefined}
             aria-label={name}
-            aria-pressed={editor.active === l && editor.selected === index}
+            aria-pressed={editor.active === l &&
+              (editor.selected === index || editor.items.has(item))}
             style:left={pin.x / 10 + '%'}
             style:top={pin.y / 6 + '%'}
-            style:--pin={colors[pin.color]}
-            title={name}
-            onclick={() => editor.pick(index, l)}
+            style:--pin={colors[markerColor(editor.plan.layers[l], pin)]}
+            onclick={(e) => editor.items.choose(item, l, e.shiftKey)}
           >
             <span class="waypoint"
-              >{#if pin.icon === 'number'}{index + 1}{:else}<ToolIcon
+              >{#if photo && pin.icon === 'person'}<img
+                  src={photo}
+                  alt=""
+                  width="22"
+                  height="22"
+                />{:else if pin.icon === 'number'}{index + 1}{:else}<ToolIcon
                   name={pin.icon}
                   size={17}
                 />{/if}</span
             >
+            <strong
+              class="tip"
+              class:edge={pin.y < 140}
+              class:west={pin.x < 210}
+              class:east={pin.x > 790}
+              >{name}
+              {#if person && person.name !== name}<small>{person.name}</small>{/if}
+              {#if pin.status}<small
+                  >{statuses(fr)[pin.status]} · Ch. {pin.chapter ?? editor.plan.chapter}</small
+                >{/if}
+            </strong>
           </button>
         {/if}
       {/each}
@@ -194,6 +227,50 @@
 </div>
 
 <style>
+  .waypoint img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .tip {
+    position: absolute;
+    bottom: calc(100% + 3px);
+    padding: 6px 10px;
+    display: none;
+    background: #06161ef5;
+    color: #f4f6ed;
+    border: 1px solid #536a73;
+    border-radius: 6px;
+    width: max-content;
+    max-width: 180px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 14px #0008;
+    font-size: 0.78rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .tip.edge {
+    top: calc(100% + 3px);
+    bottom: auto;
+  }
+  .tip.west {
+    left: 50%;
+  }
+  .tip.east {
+    right: 50%;
+  }
+  .tip small {
+    display: block;
+    color: #a6d9d4;
+    font-weight: 500;
+  }
+  .pin:focus-visible .tip {
+    display: block;
+  }
+  @media (hover: hover) {
+    .pin:hover .tip {
+      display: block;
+    }
+  }
   .vertex {
     position: absolute;
     width: 26px;

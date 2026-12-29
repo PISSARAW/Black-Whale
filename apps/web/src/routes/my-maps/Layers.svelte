@@ -6,6 +6,7 @@
   import type { Editor } from './editor.svelte'
   let { editor, fr }: { editor: Editor; fr: boolean } = $props()
   let editing = $state(false)
+  let target = $state(-1)
   $effect(() => {
     if (editor.selected >= 0 || editor.drawing >= 0 || editor.shape || editor.viewing)
       editing = false
@@ -29,6 +30,7 @@
   }
 </script>
 
+<svelte:window ondragend={() => (target = -1)} />
 <section class="layers" aria-label={fr ? 'Calques' : 'Layers'}>
   <div class="top">
     <h2><ShipIcon name="layers" />{fr ? 'Calques' : 'Layers'}</h2>
@@ -45,7 +47,26 @@
   </div>
   {#each layers as row, i (i)}
     {@const name = layerName(row, i, fr)}
-    <div class="layer" class:current={i === editor.active} style:--paint={colors[row.color]}>
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div
+      ondragover={(e) => {
+        const drag = editor.items.drag
+        if (!drag || drag.layer === i) return
+        e.preventDefault()
+        target = i
+      }}
+      ondragleave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) target = -1
+      }}
+      ondrop={(e) => {
+        target = -1
+        editor.items.drop(e, i)
+      }}
+      class:destination={target === i}
+      class="layer"
+      class:current={i === editor.active}
+      style:--paint={colors[row.color]}
+    >
       <button
         class="visible"
         aria-label={(editor.visible(i) ? (fr ? 'Masquer ' : 'Hide ') : fr ? 'Afficher ' : 'Show ') +
@@ -60,6 +81,9 @@
         <ToolIcon name={editor.visible(i) ? 'eye' : 'hidden'} size={17} />
       </button>
       <button
+        draggable={!editor.viewing && !editor.draft.length}
+        ondragstart={(e) => editor.items.begin(e, { layer: i })}
+        ondragend={() => (editor.items.drag = null)}
         class="choose"
         aria-pressed={i === editor.active}
         disabled={!!editor.draft.length}
@@ -89,6 +113,20 @@
           oninput={(e) => editor.patchLayer({ name: e.currentTarget.value }, 'layer')}
           onblur={editor.endField}
         />
+        <label
+          >{fr ? 'Couleur des repères' : 'Marker colours'}
+          <select
+            value={layer.style ?? ''}
+            onchange={(e) =>
+              editor.patchLayer({
+                style: (e.currentTarget.value as 'status' | 'faction') || undefined,
+              })}
+          >
+            <option value="">{fr ? 'Individuelle' : 'Individual'}</option>
+            <option value="status">{fr ? 'Par statut' : 'By status'}</option>
+            <option value="faction">{fr ? 'Par faction' : 'By faction'}</option>
+          </select>
+        </label>
         <Palette
           {fr}
           color={layer.color}
@@ -124,6 +162,26 @@
 </section>
 
 <style>
+  .properties label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    color: var(--quiet);
+    font-size: 0.78rem;
+    margin-block: 7px;
+  }
+  .properties select {
+    background: #091b23;
+    color: white;
+    border: 1px solid #385360;
+    border-radius: 5px;
+    font: inherit;
+    padding: 5px;
+  }
+  .choose[draggable='true'] {
+    cursor: grab;
+  }
   .layers {
     padding: 0 12px 12px;
     border-top: 1px solid var(--rule);
@@ -158,6 +216,11 @@
   .layer.current {
     background: #19333e;
     border-left-color: var(--paint);
+  }
+  .layer.destination {
+    outline: 2px solid var(--paint);
+    outline-offset: -2px;
+    background: #20404b;
   }
   .layer button,
   .controls button {

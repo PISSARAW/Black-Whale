@@ -86,7 +86,8 @@ test('search adds rooms, history restores a crossing and a link can omit notes',
     note: '',
   })
   await page.keyboard.press('Escape')
-  await expect(main.getByLabel('Notes')).toHaveValue('Ne pas publier')
+  await expect(main.locator('dialog')).toHaveCount(0)
+  await expect(main.getByLabel('Notes', { exact: true })).toHaveValue('Ne pas publier')
 })
 
 test('dragging a pin edits it once and dragging the chart never drops a pin', async ({ page }) => {
@@ -227,7 +228,7 @@ test('JSON import previews a legacy map and export includes layered data', async
   await upload({ name: 'Ancienne carte', chapter: 359, pins: [], route: true })
   await expect(main.getByText('Copie partagée')).toBeVisible()
   await btn('Créer ma copie').click()
-  await main.locator('summary').click()
+  await main.locator('.map-actions summary').click()
   const downloading = page.waitForEvent('download')
   await btn('Exporter en JSON').click()
   const download = await downloading
@@ -274,7 +275,7 @@ test('view mode is transient, and capped readers do not receive the Ship graph',
   await search.press('Enter')
   await btn('Étoile').click()
   await btn('Terminé').click()
-  await main.locator('summary').click()
+  await main.locator('.map-actions summary').click()
   await btn('Consulter').click()
   await expect(main.locator('.pin .waypoint svg')).toHaveCount(1)
   await btn('Masquer Calque 1').click()
@@ -288,4 +289,205 @@ test('view mode is transient, and capped readers do not receive the Ship graph',
   await expect(btn('Itinéraire Ship')).toBeDisabled()
   await btn('Mes cartes').click()
   await expect(main.locator('.entry')).toHaveCount(0)
+})
+
+test('narrative cards, filters, table and selective sharing protect the hidden layer', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 840 })
+  await page.goto('/fr/my-maps?tier=tier-2')
+  const main = page.locator('.map-studio')
+  const btn = (name: string) => main.getByRole('button', { name, exact: true })
+  await main.getByLabel('Nom de la carte').fill('Enquête')
+  await btn('Placer un repère').click({ position: { x: 350, y: 230 } })
+  await main.locator('.edit-pin summary').click()
+  const story = main.locator('.edit-pin details')
+  await story.getByLabel('Personnage').selectOption('kurapika')
+  await story.getByLabel('Faction').selectOption('prince-woble')
+  await story.getByLabel('Statut').selectOption('theory')
+  await story.getByLabel('Source').fill('Tome 35')
+  await expect(story.locator('.identity a')).toHaveText('Kurapika')
+  await btn('Terminé').click()
+  await btn('Tableau').click()
+  await main.getByRole('dialog').getByLabel('Notes 1').fill('Relire le chapitre')
+  await btn('Fermer').click()
+  await main.locator('.tools-row summary').click()
+  await main.getByLabel('Filtrer par statut').selectOption('confirmed')
+  await expect(main.locator('.pin')).toHaveCount(0)
+  await btn('Réinitialiser les filtres').click()
+  await expect(main.locator('.pin')).toHaveCount(1)
+  await btn('Ajouter un calque').click()
+  await main.getByLabel('Nom du calque').fill('Privé')
+  await btn('Terminé').click()
+  await btn('Placer un repère').click({ position: { x: 495, y: 270 } })
+  await main.getByPlaceholder('Nom du repère').fill('Information cachée')
+  await btn('Terminé').click()
+  await btn('Masquer Privé').click()
+  await btn('Partager').click()
+  const url = await main.getByLabel('URL').inputValue()
+  const raw = Buffer.from(url.split('#map2=')[1], 'base64url').toString('utf8')
+  expect(raw).not.toContain('Privé')
+  expect(raw).not.toContain('Information cachée')
+  expect(JSON.parse(raw).layers[0].pins[0]).toMatchObject({
+    character: 'kurapika',
+    faction: 'prince-woble',
+    status: 'theory',
+    source: 'Tome 35',
+    note: 'Relire le chapitre',
+  })
+  await main.getByLabel('Privé (masqué)').check()
+  expect(await main.getByLabel('URL').inputValue()).not.toBe(url)
+})
+test('dragging between layers, context menu and multiple selection', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 840 })
+  await page.goto('/fr/my-maps')
+  const main = page.locator('.map-studio')
+  const btn = (name: string) => main.getByRole('button', { name, exact: true })
+  await btn('Ajouter un calque').click()
+  await main.getByLabel('Nom du calque').fill('Archives')
+  await btn('Terminé').click()
+  await btn('Placer un repère').click({ position: { x: 300, y: 260 } })
+  await main.getByPlaceholder('Nom du repère').fill('Rencontre')
+  await btn('Terminé').click()
+  await main.locator('.stops button').first().dragTo(main.locator('.choose').first())
+  await expect(main.locator('.layer.current')).toContainText('Calque 1')
+  await main.locator('.pin').click({ button: 'right' })
+  await btn('Dupliquer la sélection').click()
+  await expect(main.locator('.pin')).toHaveCount(2)
+  await btn('Terminé').click()
+  await btn('Sélection').click()
+  await main.locator('.stops button').first().click()
+  await main.locator('.stops button').last().click()
+  await btn('2 · Actions').click()
+  await btn('Archives').click()
+  await expect(main.locator('.layer.current')).toContainText('Archives')
+  await expect(main.locator('.stops li')).toHaveCount(2)
+  await btn('Terminé').click()
+  await main.locator('.choose').last().dragTo(main.locator('.choose').first())
+  await expect(main.locator('.choose').first()).toContainText('Archives')
+})
+test('local history, resume, favourites, presentation and downloads', async ({ page }) => {
+  await page.goto('/fr/my-maps')
+  const main = page.locator('.map-studio')
+  const btn = (name: string) => main.getByRole('button', { name, exact: true })
+  const title = main.getByLabel('Nom de la carte', { exact: true })
+  await title.fill('Initiale')
+  await btn('Enregistrer').click()
+  await title.fill('Corrigée')
+  await btn('Enregistrer').click()
+  await page.reload()
+  await expect(title).toHaveValue('Corrigée')
+  await btn('Mes cartes').click()
+  await btn('Favori · Corrigée').click()
+  await expect(btn('Favori · Corrigée')).toHaveAttribute('aria-pressed', 'true')
+  await btn('Historique · Corrigée').click()
+  page.once('dialog', (d) => d.accept())
+  await main.locator('.history-list button').filter({ hasText: 'Initiale' }).first().click()
+  await expect(title).toHaveValue('Initiale')
+  await main.locator('.map-actions summary').click()
+  await btn('Présenter en plein écran').click()
+  await expect(main.locator('.itinerary')).toBeHidden()
+  await btn('Quitter').click()
+  await expect(main.locator('.itinerary')).toBeVisible()
+  await main.locator('.surface').click()
+  await btn('Terminé').click()
+  for (const ext of ['PNG', 'PDF', 'CSV']) {
+    await main.locator('.map-actions summary').click()
+    const downloaded = page.waitForEvent('download')
+    await btn('Exporter en ' + ext).click()
+    const file = await downloaded
+    expect(file.suggestedFilename()).toMatch(new RegExp(ext + '$', 'i'))
+    const stream = await file.createReadStream()
+    const chunks: Buffer[] = []
+    for await (const chunk of stream) chunks.push(chunk)
+    const data = Buffer.concat(chunks)
+    if (ext === 'PNG') {
+      // The centre marker must remain in the middle of the exported deck,
+      // not offset by the editor's viewport or logical CSS insets.
+      const gold = await page.evaluate(async (encoded) => {
+        const image = new Image()
+        image.src = 'data:image/png;base64,' + encoded
+        await image.decode()
+        const ctx = document.createElement('canvas').getContext('2d')!
+        ctx.drawImage(image, 1010, 700, 60, 60, 0, 0, 60, 60)
+        const pixels = ctx.getImageData(0, 0, 60, 60).data
+        let count = 0
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i] > 230 && pixels[i + 1] > 180 && pixels[i + 2] < 130) count++
+        }
+        return count
+      }, data.toString('base64'))
+      expect(gold).toBeGreaterThan(300)
+    }
+    if (ext === 'CSV') expect(data.toString()).toContain('deck,x,y')
+    else {
+      expect(data.length).toBeGreaterThan(10000)
+      expect(data.subarray(0, 5).toString('ascii')).toContain(ext === 'PDF' ? '%PDF' : 'PNG')
+    }
+  }
+})
+
+test('CSV import and chapter-limited copies preserve the complete local original', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await page.goto('/fr/my-maps')
+  const main = page.locator('.map-studio')
+  const btn = (name: string) => main.getByRole('button', { name, exact: true })
+  await btn('Mes cartes').click()
+  await main.locator('input[type=file]').setInputFiles({
+    name: 'Passages.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      'deck;x;y;label;chapter;mapChapter\n2;300;300;Entrée;359;359\n2;700;300;Secret;410;359',
+    ),
+  })
+  await expect(main.locator('.pin')).toHaveCount(2)
+  await btn('Créer ma copie').click()
+  await btn('Enregistrer').click()
+  await context.addCookies([{ name: 'userSpoilerLimit', value: '359', url: baseURL! }])
+  await page.reload()
+  await expect(main.locator('.pin')).toHaveCount(1)
+  await expect(main).not.toContainText('Secret')
+  await btn('Mes cartes').click()
+  await expect(btn('Historique · Passages')).toBeDisabled()
+  await btn('Fermer').click()
+  await btn('Partager').click()
+  const url = await main.getByLabel('URL').inputValue()
+  expect(Buffer.from(url.split('#map2=')[1], 'base64url').toString('utf8')).not.toContain('Secret')
+  await btn('Fermer').click()
+  await btn('Créer ma copie').click()
+  await context.addCookies([{ name: 'userSpoilerLimit', value: '420', url: baseURL! }])
+  await page.reload()
+  await btn('Mes cartes').click()
+  await expect(btn('Passages')).toHaveCount(2)
+  await btn('Passages').last().click()
+  await expect(main.locator('.pin')).toHaveCount(2)
+})
+
+test('touch release after a long press leaves the pin actions open', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Touch input via Chrome DevTools Protocol')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/fr/my-maps')
+  const main = page.locator('.map-studio')
+  await main.locator('.surface').click()
+  await main.getByRole('button', { name: 'Terminé', exact: true }).click()
+  const touch = await page.context().newCDPSession(page)
+  await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true })
+  const pin = main.locator('.pin')
+  await pin.hover({ trial: true })
+  const box = (await pin.boundingBox())!
+  await touch.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+  })
+  const duplicate = main.getByRole('button', { name: 'Dupliquer la sélection' })
+  await expect(duplicate).toBeVisible()
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await duplicate.click()
+  await expect(pin).toHaveCount(2)
 })

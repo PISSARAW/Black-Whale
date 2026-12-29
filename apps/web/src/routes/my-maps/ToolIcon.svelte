@@ -1,5 +1,8 @@
 <script lang="ts">
   const icons = {
+    table: 'M3 4h18v16H3ZM3 10h18M3 15h18M10 10v10',
+    filter: 'M3 5h18l-7 8v6l-4 2v-8Z',
+    expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
     select: 'M5 3l15 10-7 1-3 7Z',
     pin: 'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
     person: 'M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z M16 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0',

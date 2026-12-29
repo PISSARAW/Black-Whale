@@ -17,7 +17,12 @@
   let rows = $derived.by(() => {
     const query = { text, fr, deck: editor.deck }
     const pins = editor.plan.layers.flatMap((layer, i) =>
-      editor.visible(i) ? results([], layer.pins, query).map((row) => ({ ...row, layer: i })) : [],
+      editor.visible(i)
+        ? results([], layer.pins, { ...query, allowed: (p) => editor.allowed(p) }).map((row) => ({
+            ...row,
+            layer: i,
+          }))
+        : [],
     )
     return [...pins, ...results(places, [], query)].slice(0, 8)
   })

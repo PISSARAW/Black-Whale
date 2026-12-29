@@ -1,13 +1,18 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { afterNavigate, beforeNavigate, replaceState } from '$app/navigation'
   import { page } from '$app/state'
-  import { locale, link } from '$lib/i18n'
+  import { locale } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import Chart from './Chart.svelte'
   import Itinerary from './Itinerary.svelte'
   import ShareMap from './ShareMap.svelte'
   import Library from './Library.svelte'
+  import TopBar from './TopBar.svelte'
+  import ItemMenu from './ItemMenu.svelte'
+  import Dataset from './Dataset.svelte'
+  import { project } from './narrative'
+  import { align, readShelf, storeShelf, remember, type Shelf } from './shelf'
   import ToolIcon from './ToolIcon.svelte'
   import { storageKey, library, decode, isDeck, maxPlans, type Plan } from './atlas'
   import { Editor, blank } from './editor.svelte'
@@ -26,7 +31,54 @@
   let session = $state(0)
   let message = $state('')
   let source: string | null = null
-  let more: HTMLDetailsElement | undefined = $state()
+  let shelf = $state.raw<Shelf>({ last: -1, entries: [] })
+  let studio: HTMLElement
+  let presenting = $state(false)
+  let wasViewing = false
+  let projected = $state(false)
+  let original: { plan: Plan; slot: number; preview: boolean } | null = null
+  function present() {
+    wasViewing = editor.viewing
+    if (!wasViewing) editor.view(true)
+    presenting = true
+    void studio.requestFullscreen?.().catch(() => {})
+  }
+  function endPresentation() {
+    if (!presenting) return
+    presenting = false
+    if (document.fullscreenElement === studio) void document.exitFullscreen()
+    if (!wasViewing) editor.view(false)
+  }
+  function updateShelf(next: Shelf) {
+    shelf = next
+    try {
+      storeShelf(next)
+    } catch {
+      notify(
+        fr ? 'Historique indisponible sur cet appareil.' : 'History unavailable on this device.',
+      )
+    }
+  }
+  function favorite(slot: number) {
+    const entries = align(shelf, plans.length)
+    entries[slot] = { ...entries[slot], favorite: !entries[slot].favorite }
+    updateShelf({ ...shelf, entries })
+  }
+  function restore(slot: number, version: Plan) {
+    if (failed || project(plans[slot], data.story) !== plans[slot]) return
+    if (project(version, data.story) !== version || !discard()) return
+    if (
+      !confirm(
+        fr
+          ? 'Restaurer cette version ? La version actuelle restera dans l’historique.'
+          : 'Restore this version? The current one will stay in history.',
+      )
+    )
+      return
+    if (!persist(slot, version, false)) return
+    unlink()
+    reset(plans[slot], slot)
+  }
   let fr = $derived($locale === 'fr')
   let last = $derived(data.spoilerFilter.chapters?.last ?? 0)
   let cap = $derived(Math.min(data.spoilerFilter.limit ?? last, last))
@@ -62,15 +114,20 @@
     if (!editor.dirty || imported || locked || failed) return
     save(false, true)
   }
-  function reset(plan: Plan, slot = -1) {
+  function reset(plan: Plan, slot = -1, preview = false) {
     clearTimeout(pending)
     session++
-    editor.reset(plan)
+    editor.catalogue = data.story
+    const safe = plan.chapter > cap ? plan : project(plan, data.story)
+    projected = safe !== plan
+    editor.reset(safe)
     editor.pick(-1)
-    index = slot
-    imported = sharing = browsing = false
+    original = projected || plan.chapter > cap ? { plan, slot, preview } : null
+    imported = preview || projected
+    if (imported) editor.view(true)
+    index = imported ? -1 : slot
+    sharing = browsing = false
     message = ''
-    if (more) more.open = false
   }
   function discard() {
     flush()
@@ -89,12 +146,11 @@
     if (plan.chapter > cap) return
     unlink()
     reset(plan, slot)
+    updateShelf({ ...shelf, last: slot })
   }
   function preview(plan: Plan) {
     if (!discard()) return
-    reset(plan)
-    imported = true
-    editor.view(true)
+    reset(plan, -1, true)
   }
   function loadLink() {
     const hash = location.hash
@@ -107,12 +163,15 @@
     try {
       source = localStorage.getItem(storageKey)
       plans = library(source)
+      shelf = readShelf(plans.length)
     } catch {
       failed = true
     }
     reset(blank(cap))
     const requested = new URL(location.href).searchParams.get('tier')
+    const recent = plans[shelf.last]
     if (isDeck(requested)) editor.browse(requested)
+    else if (!location.hash && recent && recent.chapter <= cap) reset(recent, shelf.last)
     loadLink()
     ready = true
     return () => {
@@ -156,17 +215,16 @@
   function save(copy: boolean, automatic = false) {
     if (!automatic && editor.draft.length) return unfinished()
     if (locked || failed) return
-    if (!automatic && more) more.open = false
     saveSlot(copy || index < 0 ? plans.length : index, automatic)
   }
   function saveSlot(slot: number, automatic: boolean) {
     if (slot >= maxPlans)
       return notify(fr ? 'Limite de 30 cartes atteinte.' : '30 map limit reached.')
 
-    const next = plans.slice()
-    next[slot] = { ...editor.plan, modified: Date.now() }
-    if (!write(next)) return
+    if (!persist(slot, editor.plan, automatic)) return
+    original = null
     index = slot
+    projected = false
     editor.markSaved(automatic)
     if (imported) {
       imported = false
@@ -175,34 +233,35 @@
     }
     if (!automatic) notify(fr ? 'Carte enregistrée sur cet appareil.' : 'Map saved on this device.')
   }
-  function download() {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(editor.plan)], { type: 'application/json' }),
-    )
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = (editor.plan.name.trim() || 'hunter-my-maps') + '.json'
-    anchor.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-    if (more) more.open = false
+  function persist(slot: number, plan: Plan, automatic: boolean) {
+    const history = remember(shelf, plans, { slot, automatic })
+    const next = plans.slice()
+    next[slot] = { ...plan, modified: Date.now() }
+    if (!write(next)) return false
+    updateShelf(history)
+    return true
   }
   function remove() {
-    if (more) more.open = false
     if (
       index < 0 ||
       !confirm(fr ? 'Supprimer cette carte enregistrée ?' : 'Delete this saved map?')
     )
       return
-    if (write(plans.filter((_, i) => i !== index))) reset(blank(cap))
+    const entries = align(shelf, plans.length).filter((_, i) => i !== index)
+    if (write(plans.filter((_, i) => i !== index))) {
+      updateShelf({ last: -1, entries })
+      reset(blank(cap))
+    }
   }
   function dismiss() {
-    if (more?.open) more.open = false
+    if (presenting) endPresentation()
+    else if (editor.items.multiple) editor.items.clear()
     else if (editor.shape) editor.use('pin')
     else if (editor.moving) editor.toggleMove()
     else editor.pick(-1)
   }
   function key(e: KeyboardEvent) {
-    if (!ready || locked || sharing || browsing || e.defaultPrevented) return
+    if (!ready || locked || e.defaultPrevented || document.querySelector('dialog:modal')) return
     if (e.key === 'Escape') return dismiss()
     if (!editor.viewing) editKey(e)
   }
@@ -235,136 +294,62 @@
     if (action === 'y' || e.shiftKey) editor.redo()
     else editor.undo()
   }
-  function outside(e: MouseEvent) {
-    if (more?.open && !more.contains(e.target as Node)) more.open = false
-  }
+  $effect(() => {
+    const story = data.story
+    untrack(() => {
+      if (!ready || editor.catalogue === story) return
+      if (story.cap < editor.catalogue.cap) {
+        // Undo, redo and filter options may refer to a now-hidden identity.
+        editor.past = []
+        editor.future = []
+        editor.clearFilters()
+      }
+      editor.catalogue = story
+      if (original || project(editor.plan, story) !== editor.plan) {
+        if (presenting) endPresentation()
+        const current = original ?? { plan: editor.plan, slot: index, preview: imported }
+        reset(current.plan, current.slot, current.preview)
+      }
+    })
+  })
 </script>
 
 <svelte:head>
   <title>Hunter My Maps · Explore Black Whale</title>
   <meta name="robots" content="noindex,nofollow" />
 </svelte:head>
-<svelte:window onkeydown={key} onclick={outside} onpagehide={flush} />
-<main class="my-maps map-studio">
-  <header class="maps-bar">
-    <div class="maps-brand">
-      <a
-        href={$link('/ship?tier=' + editor.deck)}
-        aria-label={fr ? 'Explorer le navire' : 'Explore the ship'}
-        title={fr ? 'Explorer le navire' : 'Explore the ship'}><ToolIcon name="back" size={20} /></a
-      >
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-        <path d="M2 7 11 4v22l-9 3Z" fill="#e1ae53" /><path
-          d="m11 4 10 4v22l-10-4Z"
-          fill="#f3d996"
-        />
-        <path d="M21 8 30 5v22l-9 3Z" fill="#7fcfc5" /><path
-          d="m5 21 5-6 7 2 9-7"
-          fill="none"
-          stroke="#142930"
-          stroke-width="1.7"
-          stroke-dasharray="3 2"
-        />
-        <circle cx="25" cy="10" r="3" fill="#112830" />
-      </svg>
-      <h1>Hunter My Maps</h1>
-      {#if ready && !locked}
-        <button
-          class="fold"
-          aria-pressed={!editor.collapsed}
-          aria-label={fr ? 'Panneau de la carte' : 'Map panel'}
-          title={fr ? 'Panneau de la carte' : 'Map panel'}
-          onclick={() => (editor.collapsed = !editor.collapsed)}><ToolIcon name="panel" /></button
-        >
-      {/if}
-    </div>
-    {#if ready}
-      <button
-        class="library"
-        aria-label={fr ? 'Mes cartes' : 'My maps'}
-        title={fr ? 'Mes cartes' : 'My maps'}
-        onclick={() => {
-          flush()
-          browsing = true
-        }}><ToolIcon name="library" /><span>{fr ? 'Mes cartes' : 'My maps'}</span></button
-      >
-      <button class="new" aria-label={fr ? 'Nouvelle carte' : 'New map'} onclick={() => open(-1)}
-        ><ToolIcon name="plus" /><span>{fr ? 'Nouvelle carte' : 'New map'}</span></button
-      >
-      {#if !locked}
-        <div class="map-actions">
-          <details bind:this={more}>
-            <summary aria-label={fr ? 'Options de la carte' : 'Map options'}
-              ><ToolIcon name="more" size={21} /></summary
-            >
-            <div>
-              {#if !imported}
-                <button
-                  disabled={!!editor.draft.length}
-                  onclick={() => {
-                    editor.view(!editor.viewing)
-                    if (more) more.open = false
-                  }}
-                  ><ToolIcon name={editor.viewing ? 'edit' : 'eye'} />{editor.viewing
-                    ? fr
-                      ? 'Modifier'
-                      : 'Edit'
-                    : fr
-                      ? 'Consulter'
-                      : 'View map'}</button
-                >
-              {/if}
-              <button disabled={!!editor.draft.length} onclick={download}
-                ><ToolIcon name="export" />{fr ? 'Exporter en JSON' : 'Export JSON'}</button
-              >
-              {#if index >= 0 && !editor.viewing}
-                <button disabled={failed} onclick={() => save(true)}
-                  ><ToolIcon name="copy" />{fr ? 'Dupliquer' : 'Duplicate'}</button
-                >
-                <button class="remove" disabled={failed} onclick={remove}
-                  ><ToolIcon name="delete" />{fr ? 'Supprimer la carte' : 'Delete map'}</button
-                >
-              {/if}
-            </div>
-          </details>
-          <button
-            disabled={!!editor.draft.length}
-            aria-label={fr ? 'Partager' : 'Share'}
-            title={fr ? 'Partager' : 'Share'}
-            onclick={() => (sharing = true)}
-            ><ToolIcon name="share" /><span>{fr ? 'Partager' : 'Share'}</span></button
-          >
-          {#if imported}
-            <button
-              class="gold"
-              aria-label={fr ? 'Créer ma copie' : 'Make a copy'}
-              disabled={failed}
-              onclick={() => save(true)}
-              ><ToolIcon name="copy" /><span>{fr ? 'Créer ma copie' : 'Make a copy'}</span></button
-            >
-          {:else if editor.viewing}
-            <button
-              class="gold"
-              aria-label={fr ? 'Modifier' : 'Edit'}
-              onclick={() => editor.view(false)}
-              ><ToolIcon name="edit" /><span>{fr ? 'Modifier' : 'Edit'}</span></button
-            >
-          {:else}
-            <button
-              class="gold"
-              aria-label={fr ? 'Enregistrer' : 'Save'}
-              title={fr ? 'Enregistrer' : 'Save'}
-              disabled={failed}
-              onclick={() => save(false)}
-              ><ToolIcon name={index >= 0 && !editor.dirty ? 'check' : 'save'} /><span
-                >{fr ? 'Enregistrer' : 'Save'}</span
-              ></button
-            >
-          {/if}
-        </div>
-      {/if}
-    {/if}
-  </header>
+<svelte:window onkeydown={key} onpagehide={flush} />
+<svelte:document
+  onfullscreenchange={() => {
+    if (!document.fullscreenElement) endPresentation()
+  }}
+/>
+<main bind:this={studio} class="my-maps map-studio" class:presenting>
+  {#if presenting}
+    <button class="exit-presentation" onclick={endPresentation}
+      ><ToolIcon name="close" />{fr ? 'Quitter' : 'Exit'}</button
+    >
+  {:else}
+    <TopBar
+      {editor}
+      {ready}
+      {locked}
+      {failed}
+      {fr}
+      {imported}
+      {index}
+      browse={() => {
+        flush()
+        browsing = true
+      }}
+      create={() => open(-1)}
+      share={() => (sharing = true)}
+      {present}
+      {save}
+      {remove}
+      {notify}
+    />
+  {/if}
   {#if failed}<p class="notice" role="alert">
       {fr
         ? 'Stockage local indisponible. Exporte la carte pour la conserver.'
@@ -379,6 +364,11 @@
       </h2>
     </div>
   {:else if ready}
+    {#if projected}<p class="notice">
+        {fr
+          ? 'Certains éléments sont protégés. Crée une copie pour modifier cette vue.'
+          : 'Some items are protected. Make a copy to edit this view.'}
+      </p>{/if}
     {#key session}
       <div
         class="workspace"
@@ -392,17 +382,36 @@
           {fr}
           {limit}
           {places}
-          {imported}
+          imported={imported && !projected}
           route={routes[editor.active]}
           stored={index >= 0}
         />
       </div>
     {/key}
-    {#if sharing}<ShareMap plan={editor.plan} {fr} close={() => (sharing = false)} />{/if}
+    {#if editor.table}<Dataset {editor} {fr} />{/if}
+    {#if editor.items.popup}<ItemMenu {editor} {fr} />{/if}
+    {#if sharing}<ShareMap
+        plan={{
+          ...editor.plan,
+          layers: editor.plan.layers.map((l, i) => ({
+            ...l,
+            visible: editor.visible(i),
+            pins: l.pins.filter((p) => editor.allowed(p)),
+            mode: editor.filtering ? 'manual' : l.mode,
+          })),
+        }}
+        {fr}
+        close={() => (sharing = false)}
+      />{/if}
   {/if}
   {#if browsing}<Library
       {fr}
       {plans}
+      {shelf}
+      {favorite}
+      {restore}
+      story={data.story}
+      route={navigation.route}
       {cap}
       {index}
       {open}

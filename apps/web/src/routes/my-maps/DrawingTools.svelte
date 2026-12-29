@@ -3,6 +3,7 @@
   import type { Editor } from './editor.svelte'
   import { minimum, type Tool } from './atlas'
   let { editor, fr, masked }: { editor: Editor; fr: boolean; masked: boolean } = $props()
+  let expanded = $state(false)
   const tools: Tool[] = ['select', 'pin', 'line', 'arrow', 'zone']
   const labels = $derived(
     fr
@@ -16,16 +17,32 @@
   }
 </script>
 
-<div class="history tools" role="group" aria-label={fr ? 'Outils de dessin' : 'Drawing tools'}>
+<div
+  class="history tools"
+  class:expanded
+  role="group"
+  aria-label={fr ? 'Outils de dessin' : 'Drawing tools'}
+>
   {#each tools as tool, i (tool)}
     <button
+      class:extra={i > 1}
       aria-pressed={editor.tool === tool}
       disabled={!!editor.draft.length}
       aria-label={labels[i]}
       title={labels[i]}
-      onclick={() => editor.use(tool)}><ToolIcon name={tool} /></button
+      onclick={() => {
+        editor.use(tool)
+        expanded = false
+      }}><ToolIcon name={tool} /></button
     >
   {/each}
+  <button
+    class="draw"
+    aria-label={fr ? 'Outils de dessin' : 'Drawing tools'}
+    aria-expanded={expanded}
+    aria-pressed={!!editor.shape}
+    onclick={() => (expanded = !expanded)}><ToolIcon name={editor.shape ?? 'edit'} /></button
+  >
   <button
     aria-label={fr ? 'Itinéraire Ship' : 'Ship directions'}
     title={fr ? 'Itinéraire Ship' : 'Ship directions'}
@@ -68,7 +85,10 @@
     width: 38px;
     height: 36px;
   }
-  .history.tools button:nth-child(7) {
+  .history.tools .draw {
+    display: none;
+  }
+  .history.tools button:nth-child(8) {
     border-left: 1px solid #38515d;
   }
   .history.tools button[aria-pressed='true'] {
@@ -95,6 +115,21 @@
     min-height: 34px;
   }
   @media (max-width: 780px) {
+    .history.tools .draw {
+      display: flex;
+    }
+    .history.tools:not(.expanded) .extra {
+      display: none;
+    }
+    .history.tools:not(.expanded) {
+      width: 258px;
+    }
+    .history.tools.expanded button:not(.extra, .draw) {
+      display: none;
+    }
+    .history.tools.expanded {
+      width: 192px;
+    }
     .history.tools {
       margin: auto;
       max-width: 100%;

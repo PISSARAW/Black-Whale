@@ -22,7 +22,10 @@
 </script>
 
 <div class="itinerary-head">
-  <h2>{fr ? 'Parcours' : 'Itinerary'} <span>{layer.pins.length} / {maxPins}</span></h2>
+  <h2>
+    {fr ? 'Parcours' : 'Itinerary'}
+    <span>{layer.pins.filter((p) => editor.allowed(p)).length} / {maxPins}</span>
+  </h2>
   {#if editor.viewing}
     <small>{modes[layer.mode]}</small>
   {:else}
@@ -45,7 +48,13 @@
       : 'Select two rooms on the plan or use search.'}
   </p>
 {/if}
-{#if layer.mode !== 'manual' && layer.pins.length > 1}
+{#if editor.filtering}
+  <p class="help">
+    {fr
+      ? 'Tracés suspendus pendant le filtrage des repères.'
+      : 'Routes hidden while filtering pins.'}
+  </p>
+{:else if layer.mode !== 'manual' && layer.pins.length > 1}
   <div class="measure">
     {#if route.metres}
       <strong

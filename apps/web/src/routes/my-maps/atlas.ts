@@ -1,3 +1,5 @@
+export const categories = ['confirmed', 'deduction', 'theory'] as const
+export type Category = (typeof categories)[number]
 import type { Point } from './camera'
 
 export const decks = [
@@ -32,16 +34,30 @@ export type Pin = Position & {
   color: number
   icon: SymbolName
   space?: string
+  character?: string
+  faction?: string
+  event?: string
+  chapter?: number
+  status?: Category
+  source?: string
 }
 export const shapes = ['line', 'arrow', 'zone'] as const
 export type Shape = (typeof shapes)[number]
-export type Drawing = { kind: Shape; deck: Deck; points: Point[]; label: string; color: number }
+export type Drawing = {
+  chapter?: number
+  kind: Shape
+  deck: Deck
+  points: Point[]
+  label: string
+  color: number
+}
 export type Tool = 'select' | 'pin' | Shape
 export type Layer = {
   name: string
   visible: boolean
   color: number
   icon: SymbolName
+  style?: 'status' | 'faction'
   mode: 'direct' | 'ship' | 'manual'
   pins: Pin[]
   drawings: Drawing[]
@@ -106,12 +122,28 @@ function style({ color, icon }: Pick<Pin, 'color' | 'icon'>) {
   if (!bounded(color, colors.length - 1) || !symbols.includes(icon)) throw Error('style')
   return { color, icon }
 }
+function threshold(value: { chapter?: number }) {
+  if (value.chapter === undefined) return {}
+  if (!bounded(value.chapter, 99999)) throw Error('chapter')
+  return { chapter: value.chapter }
+}
+function storyFields(value: Pin) {
+  const { status } = value
+  if (status !== undefined && !categories.includes(status)) throw Error('status')
+  const result: Partial<Pin> = { ...threshold(value), ...(status && { status }) }
+  for (const key of ['character', 'event', 'faction', 'source'] as const) {
+    const text = value[key]
+    if (text !== undefined) result[key] = field(text, 200)
+  }
+  return result
+}
 function pin(value: Pin): Pin {
   const { deck, space } = value
   if (!isDeck(deck)) throw Error('deck')
   return {
     deck,
     ...point(value),
+    ...storyFields(value),
     ...style(value),
     label: field(value.label, 60),
     note: field(value.note, 240),
@@ -127,6 +159,7 @@ function drawing(value: Drawing): Drawing {
     throw Error('drawing')
   return {
     kind,
+    ...threshold(value),
     deck,
     color,
     label: field(value.label, 60),
@@ -142,6 +175,7 @@ function layer(value: Layer): Layer {
     visible,
     mode,
     ...style(value),
+    ...((value.style === 'status' || value.style === 'faction') && { style: value.style }),
     pins: list(value.pins, maxPins).map(pin),
     drawings: list(value.drawings, maxDrawings).map(drawing),
   }

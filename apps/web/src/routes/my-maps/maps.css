@@ -298,3 +298,39 @@ main.map-studio {
     grid-template-rows: minmax(0, 1fr) min(42dvh, calc(100% - 165px));
   }
 }
+main.map-studio.presenting {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  height: 100dvh;
+  width: 100vw;
+}
+.map-studio.presenting .workspace {
+  grid-template-columns: 0 minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.map-studio.presenting .chart {
+  grid-column: 2;
+  grid-row: 1;
+}
+.map-studio.presenting .itinerary {
+  display: none;
+}
+.map-studio .exit-presentation {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  top: 50px;
+  background: #102732;
+  color: var(--gold);
+  padding: 8px;
+  gap: 4px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.map-studio .map-actions details > div {
+  min-width: min(300px, calc(100vw - 16px));
+}
+.map-studio .map-actions details > div button {
+  font-size: 0.82rem;
+}

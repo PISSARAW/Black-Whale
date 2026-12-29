@@ -1,5 +1,12 @@
 <script lang="ts">
   const paths = {
+    back: 'm15 5-7 7 7 7',
+    next: 'm9 5 7 7-7 7',
+    down: 'm5 9 7 7 7-7',
+    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    row: 'M2 5h8v14H2zM14 5h8v14h-8z',
+    gamepad:
+      'M8 5h8c3 0 4 2 5 6l1 5c.6 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.6 1-4-2l1-5c1-4 2-6 5-6ZM6 10h4M8 8v4m7-1h.2M18 9h.2',
     pause: 'M6 5h4v14H6zM14 5h4v14h-4z',
     online:
       'M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7ZM2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-16.5a3.5 3.5 0 0 1 0 6.6m2 4.4a5 5 0 0 1 4 5.5',

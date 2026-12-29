@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { controller, controls } from '$lib/games/gamepad'
   import { onMount } from 'svelte'
   import { page } from '$app/stores'
   import { link, locale, t } from '$lib/i18n'
@@ -17,14 +18,12 @@
   } from '$lib/games/library'
   import { catalogue, collection, sections, sectionOf, type Section } from '$lib/games/catalog'
   import Launcher from './Launcher.svelte'
-  import GameList from './GameList.svelte'
   import Icon from './Icon.svelte'
   import Multiplayer from './Multiplayer.svelte'
   import PlayerProgress from './PlayerProgress.svelte'
   import { createClub } from '$lib/games/client.svelte'
   import { suggestions } from '$lib/games/platform'
   import Club from './community/Club.svelte'
-  import Cloud from './community/Cloud.svelte'
   import Alerts from './community/Alerts.svelte'
   import './games.css'
   import './community/club.css'
@@ -59,6 +58,15 @@
   function refresh(event?: StorageEvent) {
     if (!event?.key || event.key === libraryKey) library = readLibrary()
   }
+  let hub: HTMLElement
+  let pad = $state(false)
+  onMount(() =>
+    controller((key) => {
+      if (document.querySelector('dialog[open]')) return
+      pad = true
+      controls(hub, key)
+    }),
+  )
   onMount(() => {
     refresh()
     return model.start()
@@ -78,7 +86,7 @@
   ])}
 />
 
-<div class="games-hub">
+<div class="games-hub showcase" bind:this={hub} class:pad>
   <header class="hub-menu">
     <h1 class="sr-only-focusable">{fr ? 'Jeux Black Whale' : 'Black Whale games'}</h1>
     <nav aria-label={$t.nav.tourModes}>
@@ -86,7 +94,7 @@
         <a
           href={$link(tab === 'discover' ? '/tour/modes' : '/tour/modes?view=' + tab)}
           aria-current={tab === view ? 'page' : undefined}
-          >{tab === 'discover'
+          >{#if tab === 'discover'}<Icon name="gamepad" size={21} />{/if}{tab === 'discover'
             ? fr
               ? 'Jeux'
               : 'Games'
@@ -103,6 +111,13 @@
       <Icon name="user" size={17} /><span>{alias || 'Hunter ID'}</span>
     </a>
   </header>
+  {#if pad}
+    <p class="controls-hint">
+      {fr
+        ? 'LB / RB · Onglets    A · Choisir    B · Jeux    ← → · Options'
+        : 'LB / RB · Tabs    A · Choose    B · Games    ← → · Options'}
+    </p>
+  {/if}
   <Alerts />
   {#if model.cloud === 'conflict' && view !== 'community' && view !== 'library'}
     <a class="club-ui notification" href={$link('/tour/modes?view=library')}
@@ -127,63 +142,18 @@
       {#if view === 'community'}
         <Club {games} />
       {:else if view === 'online'}
-        <Multiplayer />
+        <Multiplayer {games} />
       {:else}
-        <PlayerProgress {view} {games} {limit} {...grid} />
-        {#if view === 'library'}
-          <Cloud />
-          <section>
-            <div class="section-head">
-              <h2>
-                {fr ? 'Mes favoris' : 'Favorites'} <span class="count">{favorites.length}</span>
-              </h2>
-            </div>
-            {#if favorites.length}
-              <GameList games={favorites} {...grid} />
-            {:else}
-              <div class="empty">
-                <p>
-                  {fr
-                    ? 'Sélectionne le cœur sur un jeu pour le retrouver ici.'
-                    : 'Tap the heart on a game to save it here.'}
-                </p>
-                <a class="action primary" href={$link('/tour/modes')}
-                  >{fr ? 'Découvrir les jeux' : 'Browse games'}</a
-                >
-              </div>
-            {/if}
-          </section>
-          <section>
-            <div class="section-head">
-              <h2>{fr ? 'Jeux récents' : 'Recently opened'}</h2>
-              {#if recent.length}
-                <button
-                  class="text-action"
-                  type="button"
-                  onclick={() => update({ ...readLibrary(), recent: [] })}
-                  >{fr ? 'Effacer l’historique' : 'Clear history'}</button
-                >
-              {/if}
-            </div>
-            {#if recent.length}
-              <GameList games={recent} {...grid} />
-            {:else}
-              <p class="note">
-                {fr
-                  ? 'Les derniers jeux ouverts sur cet appareil apparaîtront ici.'
-                  : 'Games opened on this device will appear here.'}
-              </p>
-            {/if}
-          </section>
-          {#if picks.length}
-            <section>
-              <div class="section-head">
-                <h2>{fr ? 'Selon tes jeux préférés' : 'Based on your games'}</h2>
-              </div>
-              <GameList games={picks} {...grid} />
-            </section>
-          {/if}
-        {/if}
+        <PlayerProgress
+          {view}
+          {games}
+          {limit}
+          {toggle}
+          {recent}
+          {picks}
+          {favorites}
+          clear={() => update({ ...readLibrary(), recent: [] })}
+        />
       {/if}
     </div>
   {/if}

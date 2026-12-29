@@ -1,10 +1,11 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
   import { club } from '$lib/games/client.svelte'
-  import { level, type Dashboard } from '$lib/games/platform'
+  import { type Dashboard } from '$lib/games/platform'
   import type { Game } from '$lib/games/catalog'
   import GameIcon from '../GameIcon.svelte'
   import Cloud from './Cloud.svelte'
+  import GameList from '../GameList.svelte'
   let { data, games }: { data: Dashboard; games: Game[] } = $props()
   const model = club()
   const fr = $derived($locale === 'fr')
@@ -30,18 +31,7 @@
 
 <div class="columns">
   <div>
-    <div class="identity">
-      <span class="rank">{level(me.xp)}</span>
-      <div>
-        <h2>{me.alias}</h2>
-        <p>{fr ? 'Niveau' : 'Level'} {level(me.xp)} · {me.xp} XP</p>
-      </div>
-    </div>
-    <progress max="250" value={me.xp % 250} aria-label={fr ? 'Niveau suivant' : 'Next level'}
-    ></progress>
-    <small
-      >{250 - (me.xp % 250)} XP {fr ? 'avant le prochain niveau' : 'until the next level'}</small
-    >
+    <h2>{fr ? 'Mon activité' : 'My activity'}</h2>
     <dl>
       <div>
         <dt>{fr ? 'Temps de jeu' : 'Play time'}</dt>
@@ -97,16 +87,12 @@
         ? 'Joue une minute à chaque jeu pour gagner le trophée de la semaine.'
         : 'Play each game for a minute to earn this week’s trophy.'}
     </p>
-    {#each week.targets as id (id)}
-      {@const game = games.find((g) => g.id === id)}
-      {#if game}
-        <a class="record" href={$link(game.href)}
-          ><GameIcon {id} /><strong>{game.title}</strong>
-          {#if week.done.includes(id)}<span class="online">{fr ? 'Terminé' : 'Done'}</span
-            >{:else}<span>{fr ? 'Jouer' : 'Play'} →</span>{/if}
-        </a>
-      {/if}
-    {/each}
+    <div class="weekly">
+      <GameList
+        games={week.targets.flatMap((id) => games.filter((game) => game.id === id))}
+        done={week.done}
+      />
+    </div>
     <div class="line">
       <strong>{week.done.length}/3</strong><small
         >{fr ? 'Fin le' : 'Ends'}
@@ -155,28 +141,12 @@
 </div>
 
 <style>
-  .identity {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
+  .weekly :global(ul) {
+    margin: 0;
+    padding-inline: 0.25rem;
   }
-  .identity p {
-    font-size: 0.92rem;
-    color: var(--muted);
-    margin-top: 0.3rem;
-  }
-  .rank {
-    display: grid;
-    place-items: center;
-    min-width: 3.75rem;
-    height: 3.75rem;
-    border-radius: 50%;
-    border: 3px solid #8fc5ef;
-    color: #b1dbff;
-    font-size: 1.45rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+  .weekly :global(li) {
+    flex-basis: calc((100% - 2 * clamp(13px, 1.4vw, 25px)) / 3);
   }
   progress {
     display: block;

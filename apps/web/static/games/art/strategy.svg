@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 284">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#131947"/><stop offset="1" stop-color="#5363a1"/></linearGradient>
+<pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx=".8" cy=".8" r=".72" fill="#101127"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H220V284H0z"/>
+<defs><pattern id="board" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="skewX(-35) scale(1 .5)"><path fill="#f3c97d" d="M0 0h28v28H0zM28 28h28v28H28z"/></pattern></defs>
+<circle fill="#dbc186" cx="113" cy="93" r="73"/><circle fill="#f1d59c" cx="113" cy="93" r="67"/>
+<path fill="#364582" d="M0 17 20 2l13 17v81l-5 7v44H0zm220 0L200 2l-13 17v81l5 7v44h28Z"/>
+<path fill="url(#board)" d="M0 130h220v84H0Z"/>
+<path stroke="#121329" stroke-width="4" fill="#222142" d="M52 167h120l-9-18 2-36-11-40-27-31-31-7-8-16-9 24-19 9 10 5-24 43 15 11 22-12 20-2 2 9-27 19-17 27Z"/>
+<path fill="#c89253" d="m88 31 6 13 32 5 23 25 10 40-6 34h-17l6-41-5-23-15-22-25-10-19 6-14 28 17-17 15-6-4-7-27 36-9 6 19-38Z"/>
+<path fill="#fbdda0" d="m95 45 32 6 16 17-24-11-23-8zm-20 99 10-15 28-23-3-18 15-11-7 11 4 20-21 25-2 11zm1-72 13-7-6 9z"/>
+<path fill="#0b132d" d="M50 145h115l9 15h-6l12 12 3 19 37 2v91H0v-93l39-3 3-16 12-10h-7Z"/>
+<path fill="#d9a95e" d="M58 148h96l-5 4H54zm-7 19h53l-5 4H47zm122 18-61-4H44v4Z"/>
+<path fill="url(#dots)" opacity=".15" d="M0 0H220V284H0z"/>
+</svg>

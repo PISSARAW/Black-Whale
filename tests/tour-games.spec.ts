@@ -49,11 +49,46 @@ test('discovery, favorites and game history work together across locales', async
     .toBe('island')
   await open(page, '/tour/modes?view=library')
   await expect(hub.getByRole('link', { name: 'Play · Arena' })).toBeVisible()
-  await expect(hub.getByRole('link', { name: 'Play · Greed Island' })).toBeVisible()
-  await hub.getByRole('button', { name: 'Clear history' }).click()
-  await expect(hub.getByRole('link', { name: 'Play · Greed Island' })).toHaveCount(0)
+  const recent = hub.getByRole('region', { name: 'Recently opened' })
+  await expect(recent.getByRole('link', { name: 'Play · Greed Island' })).toBeVisible()
+  await recent.getByRole('button', { name: 'Clear history' }).click()
+  await expect(recent.getByRole('link')).toHaveCount(0)
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('black-whale:games:v1') ?? '{}').recent,
+    ),
+  ).toEqual([])
   await hub.getByRole('button', { name: 'Remove from favorites · Arena' }).click()
   await expect(hub.getByRole('link', { name: 'Browse games' })).toBeVisible()
+})
+
+test('illustrated covers keep the selected game across row and grid layouts', async ({ page }) => {
+  await open(page)
+  const shelf = page.getByRole('complementary', { name: 'Catalogue de jeux' })
+  const covers = shelf.locator('li img')
+  await expect(covers).toHaveCount(11)
+  await expect
+    .poll(() =>
+      covers.evaluateAll((images) =>
+        images.every((image) => (image as HTMLImageElement).naturalWidth > 0),
+      ),
+    )
+    .toBe(true)
+  await shelf.getByRole('button', { name: 'Visite libre', exact: true }).focus()
+  await page.keyboard.press('ArrowRight')
+  const arena = shelf.getByRole('button', { name: 'Arène', exact: true })
+  await expect(arena).toBeFocused()
+  await expect(arena).toHaveAttribute('aria-pressed', 'true')
+  await shelf.getByRole('button', { name: 'Afficher en grille' }).click()
+  await expect(shelf.getByRole('list')).toHaveCSS('display', 'grid')
+  const meteor = shelf.getByRole('button', { name: 'Meteor City', exact: true })
+  await meteor.click()
+  await expect(page.getByRole('heading', { name: 'Meteor City', exact: true })).toBeInViewport()
+  await shelf.getByRole('button', { name: 'Afficher en rangée' }).click()
+  await expect(shelf.getByRole('list')).toHaveCSS('display', 'flex')
+  await expect(meteor).toHaveAttribute('aria-pressed', 'true')
+  await expect(meteor).toBeInViewport({ ratio: 0.95 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
 test('previews respect reduced motion, keyboard navigation and the chapter limit', async ({
@@ -112,10 +147,45 @@ test('library and achievements keep local saves behind the chapter limit', async
   await hub.getByRole('link', { name: 'Succès' }).click()
   await expect(hub.getByRole('progressbar')).toHaveAttribute('value', '1')
   await expect(hub.getByText('Résoudre une affaire')).toHaveCount(0)
+  await hub.getByRole('button', { name: /^Débloqués/ }).click()
+  await expect(hub.locator('.goals a')).toHaveCount(1)
+  await expect(hub.getByRole('link', { name: /Gagner un concours/ })).toHaveAttribute(
+    'href',
+    '/fr/greed-island',
+  )
+  await hub.getByRole('button', { name: /^À débloquer/ }).click()
+  await expect(hub.getByText('Gagner un concours')).toHaveCount(0)
+  await expect(hub.getByText('Réunir 3 sorts différents')).toBeVisible()
   await context.addCookies([{ name: 'userSpoilerLimit', value: '410', url: baseURL! }])
   await open(page, path + '?view=library')
   await expect(hub.locator('a[href$="/tour/morena"]')).toHaveCount(2)
   await expect(hub.locator('a[href$="/investigation/eleven-seconds"]')).toBeVisible()
+})
+
+test('guest players can build a collection and explore the weekly Club selection', async ({
+  page,
+}) => {
+  await open(page, path + '?view=library')
+  const hub = page.locator('.games-hub')
+  await expect(hub.getByRole('heading', { name: 'Ajouter à mes favoris' })).toBeVisible()
+  await hub.getByRole('button', { name: 'Ajouter aux favoris · Arène', exact: true }).click()
+  await expect(hub.getByRole('heading', { name: /Mes favoris/ })).toBeVisible()
+  await expect(hub.getByRole('button', { name: 'Retirer des favoris · Arène' })).toBeVisible()
+  await hub.getByRole('button', { name: 'Modifier', exact: true }).click()
+  await hub.getByRole('button', { name: 'Ajouter aux favoris · Greed Island' }).click()
+  await hub.getByRole('button', { name: 'Terminé', exact: true }).click()
+  await expect(hub.getByRole('heading', { name: /Mes favoris 2/ })).toBeVisible()
+  await hub.getByRole('link', { name: 'Club', exact: true }).click()
+  await expect(hub.locator('.challenge a')).toHaveCount(3)
+  await expect(hub.getByRole('link', { name: 'Se connecter avec Hunter ID' })).toHaveAttribute(
+    'href',
+    '/fr/hunter',
+  )
+  await hub.getByRole('button', { name: 'Classements', exact: true }).click()
+  await expect(hub.getByRole('button', { name: 'Général' })).toBeVisible()
+  await hub.getByRole('button', { name: 'Amis', exact: true }).click()
+  await expect(hub.getByRole('heading', { name: 'Retrouve tes amis' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
 test('online play uses season data and accepts a local Arena invite', async ({ page, baseURL }) => {

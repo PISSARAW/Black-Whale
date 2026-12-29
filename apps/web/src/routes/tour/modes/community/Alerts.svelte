@@ -19,12 +19,40 @@
       'Too many requests. Try again in a minute.',
     ],
   }
+  let last = -1
+  let fresh = $state(false)
+  const count = $derived(model.unread - (model.dashboard?.invitations.length ?? 0))
+  const messages = $derived(model.dashboard?.friends.some((f) => f.unread > 0))
+  $effect(() => {
+    if (!model.dashboard) return
+    if (last >= 0 && count > last) fresh = true
+    if (count === 0) fresh = false
+    last = count
+  })
   async function join(item: string) {
     const result = await model.run<{ href: string }>({ action: 'join', item })
     if (result?.href) await goto($link(result.href))
   }
 </script>
 
+{#if fresh && count > 0}
+  <div class="club-ui notification" role="status">
+    <a
+      class="text-action"
+      onclick={() => (fresh = false)}
+      href={$link('/tour/modes?view=community&tab=' + (messages ? 'chat' : 'friends'))}
+    >
+      {messages
+        ? fr
+          ? 'Nouveau message'
+          : 'New message'
+        : fr
+          ? 'Nouvelle demande d’ami'
+          : 'New friend request'} →
+    </a>
+    <button class="quiet" onclick={() => (fresh = false)}>{fr ? 'Fermer' : 'Dismiss'}</button>
+  </div>
+{/if}
 {#if model.issue}
   <div role="alert" class="club-ui notification">
     {errors[model.issue]?.[fr ? 0 : 1] ??

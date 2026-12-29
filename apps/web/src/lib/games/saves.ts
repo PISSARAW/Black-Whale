@@ -4,6 +4,7 @@ export type Backup = { revision: number; data: Saves; updated: string }
 const allowed = new Set(
   [
     'games:v1',
+    'games:exploration:v1',
     'greed-island',
     'clash:career:1',
     'arena-profile-v3',

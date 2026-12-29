@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 284">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#126996"/><stop offset="1" stop-color="#87e7ca"/></linearGradient>
+<pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx=".8" cy=".8" r=".72" fill="#001935"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H220V284H0z"/>
+<circle cx="92" cy="96" r="77" fill="#ffd67d"/>
+<path fill="#fff1ba" d="M0 38h21l18-3 15 3h31l-34 4H0zm166 18h54v6h-33l-46-3 35-1zm-49 14 54-3 49 1v6zM0 86l43-3 24 4 55 1-122 5z"/>
+<g fill="#093047"><path d="M20 59q4-1 8 3 2-6 10-6-7 3-9 10-5-5-9-7Zm22-12q5-2 9 2 3-5 9-4-6 2-8 7Zm113-23q4-3 11 1 4-6 11-4-6 1-10 8zm26 9q5-3 10 1 1-4 9-3-7 2-9 6z"/></g>
+<path fill="#177a91" d="M0 132q21 6 45 0t46 0 45 0 84-3v155H0z"/>
+<path fill="#06253b" d="m8 152 67-52 3-22 8-7 4-6 9-3 2-12h6l6-11 6 9 3 16 11 7 11 15 4 13q35 24 50 71l-164 4Z"/>
+<path fill="#fbdfa7" d="m77 93 4-14 3-3-1 17zm10-17 2-7 13-4 5 1-1 3-15 2-2 5zm19-24 5-7 4 5zm7-10V27h1v15zm8 16 13 19-9-6zm14 25 6 6 1 5z"/>
+<path fill="#02172b" d="M-1 159q49-50 102-63c35-12 69-5 92 44l17 42H-1z"/>
+<path fill="#27849b" d="M4 157q51-46 97-55L64 122l45-17-46 26 19-4-54 32z"/>
+<ellipse cx="153" cy="120" rx="8" ry="12" transform="rotate(-27 153 120)" fill="#fff3c9"/><ellipse cx="154" cy="119" rx="6" ry="9.5" transform="rotate(-27 154 119)" fill="#04192c"/>
+<path fill="#ffe1a3" d="M50 172q113-57 142-18l15 25z"/>
+<path fill="none" stroke="#001928" stroke-width="2.4" d="m80 155-7 21m24-26-6 23m22-27-4 28m19-31-1 28m15-29 1 32m15-33 3 33m11-30 6 31m6-29 8 27"/>
+<path fill="#148a9f" d="M0 140q29 1 50 25 31-15 68 2 27-16 67 0l35-17v134H0Z"/>
+<path fill="#b9f1dc" d="M0 136q19-7 40 14l-11-3q32 19 35 14 18-13 37 2l-15-6-15 9-20 1-30-14L0 150zm129 40q22-23 51-12 26-10 40-30v33l-14-6-23 11-24-5-22 12zm-29-6 19-5 16 6-15-2z"/>
+<path fill="#042743" d="M0 156q24-2 48 19l17 2 13-9 16 4 33 11q13-8 27-7l26 5 40-16v119H0Z"/>
+<path fill="#38b3b0" d="m0 173 17-2 39 15 39-2-26 7-25 1-27-14zm146 22 22-10 24 4 28-15v5l-27 14-22-4zM8 202l23-8 16 8-18-3z"/>
+<path fill="#b9f1dc" d="m10 130 3-5 8 5-9-2zm26 10 4 2-4 1zm-13 16 7 3-9 1zm176-14 6-9 1 4zm7-14 2-6 2 3z"/>
+<path fill="url(#dots)" opacity=".15" d="M0 0H220V284H0z"/>
+</svg>

@@ -6,6 +6,17 @@ import { requireCompetition } from './error'
 /** A nonce round trip measures server→client→server time; no client clock is trusted. */
 export class CompetitionQueue {
   tickets = new Map<string, OnlineTicket>()
+  private recent = new Map<string, { peer: string; until: number }>()
+  paired(a: string, b: string) {
+    const until = this.now() + 180000
+    this.recent.set(a, { peer: b, until })
+    this.recent.set(b, { peer: a, until })
+  }
+  private score(ticket: OnlineTicket, other: OnlineTicket) {
+    // Prefer a new opponent when two eligible connections are otherwise comparable.
+    const rematch = this.recent.get(ticket.profile.id)?.peer === other.profile.id
+    return cost(ticket, other) + (rematch ? 40 : 0)
+  }
   private probes = new Map<string, { owner: string; at: number }>()
   constructor(
     private now: () => number,
@@ -35,6 +46,7 @@ export class CompetitionQueue {
     return rtt
   }
   sweep() {
+    for (const [id, row] of this.recent) if (row.until <= this.now()) this.recent.delete(id)
     for (const [id, p] of this.probes) if (this.now() - p.at > 30_000) this.probes.delete(id)
     for (const [id, t] of this.tickets) if (this.now() - t.seenAt > 15_000) this.tickets.delete(id)
   }
@@ -45,7 +57,7 @@ export class CompetitionQueue {
     const oldest = Math.min(...eligible.map((other) => other.joinedAt))
     return eligible
       .filter((other) => other.joinedAt - oldest < 10000)
-      .sort((a, b) => cost(ticket, a) - cost(ticket, b) || a.joinedAt - b.joinedAt)[0]
+      .sort((a, b) => this.score(ticket, a) - this.score(ticket, b) || a.joinedAt - b.joinedAt)[0]
   }
 }
 function compatible(a: OnlineTicket, b: OnlineTicket, now: number) {

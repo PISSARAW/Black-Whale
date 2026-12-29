@@ -1,4 +1,5 @@
 import { getContext, setContext } from 'svelte'
+import { listen } from './live'
 import { account, Failure, read, send } from './api'
 import { linked, sync, unlink, type Choice } from './sync'
 import type { Account, Boards, Command, Dashboard } from './platform'
@@ -34,7 +35,22 @@ class Club {
   private lastBeat = 0
   private generation = 0
 
+  private close = () => {}
+  private connect() {
+    this.close()
+    if (this.stopped || !this.user) return
+    this.close = listen(this.user.id, () => {
+      if (document.hidden) return
+      window.dispatchEvent(new Event('bw:inbox'))
+      void this.refresh()
+    })
+  }
   start() {
+    this.stopped = false
+    const online = () => {
+      if (!this.pending && !this.busy) void this.init()
+    }
+    window.addEventListener('online', online)
     void this.init()
     const poll = () => {
       if (!document.hidden && !this.pending && !this.busy) void this.refresh()
@@ -43,6 +59,8 @@ class Club {
     document.addEventListener('visibilitychange', poll)
     return () => {
       this.stopped = true
+      this.close()
+      window.removeEventListener('online', online)
       clearInterval(timer)
       document.removeEventListener('visibilitychange', poll)
     }
@@ -51,8 +69,17 @@ class Club {
     this.pending = true
     this.issue = 0
     try {
-      this.user = await account()
+      const user = await account()
+      if (this.stopped) return
+      if (this.user?.id !== user?.id) {
+        this.generation++
+        this.dashboard = null
+        this.lastBeat = 0
+        this.cloud = 'off'
+      }
+      this.user = user
       await this.refresh()
+      this.connect()
       if (this.user && linked(this.user.id)) await this.synchronize(undefined, true)
       await this.loadBoards()
     } catch (e) {
@@ -76,6 +103,7 @@ class Club {
       const data = await read<Dashboard>('dashboard', { id })
       if (request !== this.generation || this.stopped) return
       this.dashboard = data
+      if (this.issue >= 500) this.issue = 0
       this.checkRevision(data.backup?.revision ?? 0)
     } catch (e) {
       this.fail(e)
@@ -88,6 +116,7 @@ class Club {
   fail(e: unknown) {
     this.issue = status(e)
     if (this.issue === 401) {
+      this.close()
       this.user = null
       this.dashboard = null
       this.cloud = 'off'

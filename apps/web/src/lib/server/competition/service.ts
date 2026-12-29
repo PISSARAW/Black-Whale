@@ -335,6 +335,7 @@ export class ClashCompetition {
     const series = this.newSeries(players, { queue: ticket.queue })
     this.queue.tickets.delete(id)
     this.queue.tickets.delete(other.profile.id)
+    this.queue.paired(id, other.profile.id)
     this.openGame(series)
   }
   private newSeries(

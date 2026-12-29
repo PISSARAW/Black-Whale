@@ -2,6 +2,9 @@ import type { GameId, Library } from './library'
 import type { Game } from './catalog'
 
 export interface Player {
+  avatar?: GameId
+  sharing?: boolean
+  tagline?: string
   code: string
   alias: string
   xp: number
@@ -51,6 +54,7 @@ export interface Ranking {
   xp: number
 }
 export interface Dashboard {
+  circle: (import('./badges').Stamp & { code: string })[]
   me: Player & { seconds: number; presence: boolean; listed: boolean; joined: string }
   friends: Contact[]
   rooms: Room[]

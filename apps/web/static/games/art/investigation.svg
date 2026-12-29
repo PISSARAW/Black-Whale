@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 284">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e8a837"/><stop offset="1" stop-color="#ffcd73"/></linearGradient>
+<pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx=".8" cy=".8" r=".72" fill="#382422"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H220V284H0z"/>
+<g transform="rotate(-13 110 110)">
+<path fill="#422722" d="M-25 34H80l18 13h139v188H-25Z"/><path fill="#9c4931" d="M-25 38H78l18 13h141v188H-25Z"/>
+<path fill="#f3cf86" d="M13 18h139v190H13Z"/>
+<path fill="#603d2e" d="M23 32h83v6H23zm0 10h111v2H23zm0 11h49v2H23zm0 8h56v2H23zm0 8h49v2H23zm0 8h46v2H23zm0 71h120v3H23zm0 9h52v2H23z"/>
+<path fill="#302025" d="M24 99h48v38H24Z"/><circle fill="#efb95b" cx="44" cy="111" r="7"/><path fill="#efb95b" d="M28 137q13-34 34 0Z"/>
+</g>
+<path fill="#f4cd8a" stroke="#3b2420" stroke-width="2" d="m122 24 96 14-22 146-96-14z"/>
+<path fill="none" stroke="#b42520" stroke-width="2.5" d="m-4 23 169 89L56 163l-8-92L220 43"/>
+<g fill="#b3331d" stroke="#542721" stroke-width="2"><circle cx="48" cy="70" r="7"/><circle cx="55" cy="162" r="7"/><circle cx="168" cy="110" r="7"/></g>
+<g transform="rotate(41 118 92)">
+<rect fill="#1c1b22" x="107" y="134" width="22" height="96" rx="8"/>
+<path fill="#ad642d" d="M111 160h5v61h-5z"/><path fill="#301c19" d="M104 146h28v13h-28z"/>
+<circle cx="118" cy="92" r="54" fill="#191921"/><circle cx="118" cy="92" r="45" fill="#fecf68" stroke="#8f4c20" stroke-width="3"/>
+<g fill="none" stroke="#462f25" stroke-width="2.2" stroke-linecap="round">
+<path d="M85 102c12-17-1-45 30-45q42 0 34 44"/>
+<path d="M90 105c12-17-1-40 26-40q36 0 29 40"/>
+<path d="M95 108c12-17-1-35 22-35q30 0 24 36"/>
+<path d="M100 111c12-17-1-30 18-30q24 0 19 32"/>
+<path d="M105 114c12-17-1-25 14-25q18 0 14 28"/>
+<path d="M110 117c12-17-1-20 10-20q12 0 9 24"/>
+<path d="M116 88q2 15-12 33m16-25q0 11-11 30m16-23-8 22m14-21-5 17"/>
+</g>
+<path fill="#fff1bc" d="M76 90q7-31 31-37l7 22-26 26Z" opacity=".62"/>
+</g>
+<path fill="#221d22" d="m0 176 88 11 132-28v125H0Z"/><path fill="#dd572c" d="m0 174 59 9-59-3zm57 25 163-36v6Z"/>
+<path fill="url(#dots)" opacity=".15" d="M0 0H220V284H0z"/>
+</svg>

@@ -21,9 +21,11 @@
   export let onPlay: (session: PvpSession) => void
   let credential: RankingCredential | null = null,
     view: OnlineView | null = null
+  const queuePreferences = get(page).url.searchParams
+  const tolerance = Number(queuePreferences.get('rtt'))
   let fighter: FighterId = readableFighter(get(page).data.playable?.fighters, 'kurapika'),
-    queue: OnlineQueue = 'casual',
-    maxRtt = 300
+    queue: OnlineQueue = queuePreferences.get('queue') === 'ranked' ? 'ranked' : 'casual',
+    maxRtt = [100, 200, 300, 500].includes(tolerance) ? tolerance : 300
   let error = '',
     busy = false,
     polling = false,

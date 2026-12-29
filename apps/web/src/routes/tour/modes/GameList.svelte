@@ -3,7 +3,7 @@
   import type { GameId } from '$lib/games/library'
   import type { Game } from '$lib/games/catalog'
   import Favorite from './Favorite.svelte'
-  import GameIcon from './GameIcon.svelte'
+  import GameName from './GameName.svelte'
   import Icon from './Icon.svelte'
 
   let {
@@ -11,82 +11,189 @@
     favorites,
     toggle,
     resume = false,
+    done = [],
   }: {
     games: Game[]
-    favorites: GameId[]
-    toggle: (id: GameId) => void
+    favorites?: GameId[]
+    toggle?: (id: GameId) => void
     resume?: boolean
+    done?: GameId[]
   } = $props()
   const fr = $derived($locale === 'fr')
   const play = $derived(resume ? (fr ? 'Reprendre' : 'Resume') : fr ? 'Jouer' : 'Play')
+  let shelf = $state<HTMLUListElement>()
+  let previous = $state(false)
+  let more = $state(false)
+  function measure() {
+    if (!shelf) return
+    previous = shelf.scrollLeft > 2
+    more = shelf.scrollWidth - shelf.clientWidth - shelf.scrollLeft > 2
+  }
+  $effect(() => {
+    if (!shelf || !toggle || !games.length) return
+    const resize = new ResizeObserver(measure)
+    resize.observe(shelf)
+    for (const child of shelf.children) resize.observe(child)
+    return () => resize.disconnect()
+  })
+  function move(direction: number) {
+    if (!shelf) return
+    shelf.scrollBy({
+      left: direction * shelf.clientWidth * 0.78,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
 </script>
 
-<ul>
+{#if toggle && (more || previous)}
+  <div class="scroll-buttons">
+    <button
+      type="button"
+      disabled={!previous}
+      aria-label={fr ? 'Jeux précédents' : 'Previous games'}
+      onclick={() => move(-1)}><Icon name="back" /></button
+    >
+    <button
+      type="button"
+      disabled={!more}
+      aria-label={fr ? 'Jeux suivants' : 'Next games'}
+      onclick={() => move(1)}><Icon name="next" /></button
+    >
+  </div>
+{/if}
+<ul bind:this={shelf} onscroll={measure}>
   {#each games as game (game.id)}
     <li>
       <a href={$link(game.href)} aria-label={play + ' · ' + game.title}>
-        <GameIcon id={game.id} size={44} />
-        <div>
-          <h3>{game.title}</h3>
-          <span>{game.tag}</span>
+        <div class="poster">
+          <img src={'/games/art/' + game.id + '.svg'} alt="" width="220" height="284" />
+          <span class="cover-name"><GameName {game} compact /></span>
         </div>
-        <strong><Icon name="play" filled size={13} />{play}</strong>
+        {#if resume || !toggle}
+          <strong class:earned={done.includes(game.id)}>
+            {#if done.includes(game.id)}
+              <Icon name="check" size={16} />{fr ? 'Terminé' : 'Done'}
+            {:else}
+              <Icon name="play" filled size={12} />{play}
+            {/if}
+          </strong>
+        {/if}
       </a>
-      <Favorite {game} saved={favorites.includes(game.id)} {toggle} />
+      {#if toggle && favorites}
+        <Favorite {game} saved={favorites.includes(game.id)} {toggle} />
+      {/if}
     </li>
   {/each}
 </ul>
 
 <style>
-  ul {
-    padding: 0;
-    list-style: none;
+  .scroll-buttons {
+    display: flex;
+    justify-content: end;
+    gap: 0.22rem;
+    height: 0;
+    position: relative;
+    bottom: 2.9rem;
   }
-  li,
-  a,
+  .scroll-buttons button {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+  }
+  .scroll-buttons button:disabled {
+    opacity: 0.34;
+    cursor: default;
+  }
+  .scroll-buttons button:hover:not(:disabled) {
+    background: #ffffff1a;
+  }
+  @media (max-width: 760px) {
+    .scroll-buttons {
+      display: none;
+    }
+  }
+  ul {
+    display: flex;
+    gap: clamp(13px, 1.4vw, 25px);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.35rem var(--gutter) 0.65rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    scrollbar-color: #39434a transparent;
+  }
+  li {
+    position: relative;
+    flex: 0 0 clamp(143px, 13.3vw, 239px);
+    scroll-snap-align: start;
+  }
+  a {
+    display: block;
+    border-radius: 6px;
+  }
+  .poster {
+    position: relative;
+    aspect-ratio: 220/284;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px #02050873;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px #ffffff25;
+    border-radius: inherit;
+  }
+  .cover-name {
+    position: absolute;
+    inset: 68% 3% 3%;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+  }
+  a:hover .poster {
+    outline: 2px solid #fff9e8;
+    outline-offset: 3px;
+  }
   strong {
     display: flex;
     align-items: center;
-    gap: 1rem;
-  }
-  li {
-    border-top: 1px solid var(--stroke);
-  }
-  a {
-    flex: 1;
-    padding: 0.9rem 0;
-  }
-  h3 {
-    font: 700 1rem/1.35 var(--font-sans);
-    letter-spacing: -0.02em;
-  }
-  span,
-  strong {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-  strong {
-    margin-left: auto;
     gap: 0.45rem;
-    color: inherit;
+    margin-top: 0.7rem;
+    font-size: 0.86rem;
   }
-  a:hover strong {
+  .earned {
     color: var(--accent);
   }
-  @media (max-width: 600px) {
-    li,
-    a {
-      gap: 0.7rem;
+  li :global(.round.favorite) {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: #061018bf;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+  }
+  li :global(.round.favorite:hover) {
+    background: #141c25;
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    ul {
+      scrollbar-width: none;
     }
-    h3 {
-      font-size: 0.93rem;
-    }
-    strong {
-      font-size: 0;
-      gap: 0;
-    }
-    span {
-      font-size: 0.75rem;
+    li {
+      flex-basis: clamp(121px, 35vw, 165px);
     }
   }
 </style>

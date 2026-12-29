@@ -1,23 +1,36 @@
 import { error, json, type RequestEvent } from '@sveltejs/kit'
+import { concurrent } from '$lib/games/server/coalesce'
 import { rateLimit } from '$lib/server/rateLimit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
-import { identity, type Input } from '$lib/games/server/common'
+import { identity, type Identity, type Input } from '$lib/games/server/common'
+import { book, record, rarity } from '$lib/games/server/awards'
+import { customize } from '$lib/games/server/cards'
+import { signal, stream } from '$lib/games/server/radio'
 import { pulse } from '$lib/games/server/activity'
 import { backup, save } from '$lib/games/server/backup'
 import { contact, privacy, makeRoom, leave, dashboard } from '$lib/games/server/social'
-import { chat, invite, answer } from '$lib/games/server/messages'
+import { chat, invite, answer, offer, claim } from '$lib/games/server/messages'
 import { boards, reviews, rate, report } from '$lib/games/server/reviews'
 
+const distribution = concurrent(rarity)
+const publicBoards = concurrent((limit) => boards({ limit }))
 const options = { headers: { 'cache-control': 'private, no-store', vary: 'Cookie' } }
-export async function GET({ url, cookies, getClientAddress }: RequestEvent) {
+export async function GET({ url, cookies, getClientAddress, request }: RequestEvent) {
   if (!rateLimit('games-read:' + getClientAddress(), 300, 60000).allowed) error(429)
   const query = url.searchParams
   const scope = query.get('scope')
   const user = await identity(cookies)
   const viewer = user ?? { limit: readSpoilerLimit(cookies) ?? null }
-  if (scope === 'boards') return json(await boards(viewer), options)
+  if (scope === 'rarity') return json(await distribution(viewer.limit), options)
+  if (scope === 'boards')
+    return json(await (user ? boards(user) : publicBoards(viewer.limit)), options)
   if (scope === 'reviews') return json(await reviews(viewer, query.get('game')), options)
   if (!user || user.id !== query.get('id')) error(401)
+  return personal(user, scope, request)
+}
+async function personal(user: Identity, scope: string | null, request: Request) {
+  if (scope === 'events') return stream(user.code, request)
+  if (scope === 'book') return json(await book(user), options)
   if (scope === 'backup') return json(await backup(user), options)
   if (scope === 'dashboard') return json(await dashboard(user), options)
   error(400)
@@ -36,6 +49,8 @@ async function parse(request: Request): Promise<Input> {
   error(400)
 }
 const actions = {
+  customize,
+  record,
   pulse,
   save,
   request: contact,
@@ -48,6 +63,8 @@ const actions = {
   thread: chat,
   post: chat,
   invite,
+  offer,
+  claim,
   join: answer,
   decline: answer,
   rate,
@@ -56,8 +73,12 @@ const actions = {
 }
 type Action = keyof typeof actions
 const limits: Partial<Record<Action, number>> = {
+  record: 20,
+  customize: 10,
   request: 12,
   invite: 8,
+  offer: 8,
+  claim: 15,
   report: 15,
   post: 40,
   rate: 15,
@@ -73,5 +94,7 @@ export async function POST({ request, url, cookies, getClientAddress }: RequestE
   if (!user || user.id !== input.id) error(401)
   if (!rateLimit('games:' + action + ':' + user.code, limits[action] ?? 90, 60000).allowed)
     error(429)
-  return json(await actions[action](user, input, cookies), options)
+  const result = await actions[action](user, input, cookies)
+  await signal(user.code, input).catch(() => undefined)
+  return json(result, options)
 }

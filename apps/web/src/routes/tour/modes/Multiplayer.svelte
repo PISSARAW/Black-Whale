@@ -6,8 +6,12 @@
   import { rankingCredential } from '$lib/fighting/career/ranking'
   import type { SeasonEntry } from '$lib/server/clashSeasons'
   import { invitationPath } from './invitation'
+  import Competition from './Competition.svelte'
   import Icon from './Icon.svelte'
-  import GameIcon from './GameIcon.svelte'
+  import Masthead from './Masthead.svelte'
+  import GameName from './GameName.svelte'
+  import type { Game } from '$lib/games/catalog'
+  let { games }: { games: Game[] } = $props()
 
   const duels = ['clash', 'arena'] as const
 
@@ -62,41 +66,45 @@
   })
 </script>
 
-<section class="match">
-  <GameIcon id="clash" size={60} />
-  <div>
-    <strong>Black Whale Clash</strong>
-    <h2>{fr ? 'Trouver un adversaire' : 'Find an opponent'}</h2>
-    <p>
-      {fr
-        ? 'Choisis ton combattant et lance une série classée ou amicale.'
-        : 'Pick your fighter and queue for a ranked or casual series.'}
-    </p>
-  </div>
+<Masthead art="online">
+  <h2 class="match" aria-label="Black Whale Clash"><span>Black Whale</span>Clash</h2>
+  <p>
+    {fr
+      ? 'Choisis ton combattant et trouve un adversaire pour une série classée ou amicale.'
+      : 'Pick your fighter and find an opponent for a ranked or casual series.'}
+  </p>
   <a class="action primary" href={$link('/fighting/pvp/online')}>
-    <Icon name="online" size={18} />{fr ? 'Jouer en ligne' : 'Play online'}
+    <Icon name="online" size={19} />{fr ? 'Jouer en ligne' : 'Play online'}
   </a>
-</section>
-<div class="columns">
+</Masthead>
+<Competition />
+<div class="columns deck">
   <div>
     <section class="pane">
-      <h2>{fr ? 'Inviter un ami' : 'Invite a friend'}</h2>
+      <header>
+        <h2>{fr ? 'Duels privés' : 'Private duels'}</h2>
+        <a class="text-action" href={$link('/tour/modes?view=community&tab=friends')}>
+          {fr ? 'Défier un ami du Club' : 'Challenge a Club friend'}
+          <Icon name="arrow" size={16} />
+        </a>
+      </header>
       <p class="note">
         {fr
-          ? 'Choisis un jeu pour créer un duel privé et partager son lien.'
-          : 'Choose a game to create a private duel and share its link.'}
+          ? 'Choisis un jeu pour créer une invitation à partager.'
+          : 'Choose a game to create an invite link.'}
       </p>
-      <a class="text-action" href={$link('/tour/modes?view=community&tab=friends')}>
-        {fr ? 'Défier un ami du Club' : 'Challenge a Club friend'}
-        <Icon name="arrow" size={16} />
-      </a>
-      {#each duels as id (id)}
-        <a class="duel" href={$link(id === 'clash' ? '/fighting/pvp' : '/arena/pvp')}>
-          <GameIcon {id} />
-          {id === 'clash' ? 'Black Whale Clash' : fr ? 'Arène' : 'Arena'}
-          <Icon name="arrow" size={18} />
-        </a>
-      {/each}
+      <div class="duels">
+        {#each duels as id (id)}
+          {@const game = games.find((item) => item.id === id)}
+          {#if game}
+            <a class="duel" href={$link(game.href + '/pvp')} aria-label={game.title}>
+              <img src={'/games/art/' + id + '.svg'} alt="" />
+              <span><GameName {game} compact /></span>
+              <Icon name="arrow" size={18} />
+            </a>
+          {/if}
+        {/each}
+      </div>
     </section>
     <form class="pane" onsubmit={join}>
       <h2><label for="invitation">{fr ? 'Rejoindre un duel' : 'Join a duel'}</label></h2>
@@ -202,63 +210,92 @@
 
 <style>
   .match {
-    display: flex;
-    align-items: center;
-    gap: 1.3rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--stroke);
+    font: 700 clamp(5.5rem, 8vw, 9rem)/0.87 var(--font-condensed);
+    transform: skewX(-11deg);
+    width: fit-content;
+    text-transform: uppercase;
+    transform-origin: bottom left;
+    letter-spacing: -0.045em;
+    color: #ffdc6b;
+    text-shadow: 0.035em 0.035em #a73d7e;
   }
-  .match div {
-    flex: 1;
-  }
-  strong {
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-  .match h2 {
-    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
-    margin-block: 0.4rem;
-  }
-  .match p {
-    font-size: 0.93rem;
-    color: #cbd1d9;
-    line-height: 1.55;
-    text-wrap: pretty;
+  .match span {
+    display: block;
+    color: white;
+    text-shadow: none;
+    text-align: center;
+    letter-spacing: 0.13em;
+    font-size: 0.23em;
+    line-height: 1.35;
   }
   .columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 5vw, 5rem);
-    margin-top: 2rem;
+    gap: clamp(2rem, 6.6vw, 8rem);
+    padding-top: 1.15rem;
   }
   .pane + .pane {
-    margin-top: 2.4rem;
+    margin-top: 2rem;
   }
   .pane h2 {
-    font-size: 1.3rem;
+    font-size: clamp(1.33rem, 1.76vw, 2rem);
   }
   .note {
-    margin-block: 0.6rem 1rem;
+    margin-block: 0.55rem 1rem;
   }
-  .duel,
   header,
   .join {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  header {
+    min-height: 36px;
+  }
+  .duels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
   .duel {
-    font-weight: 700;
-    border-top: 1px solid var(--stroke);
-    padding-block: 0.9rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 6px;
+    isolation: isolate;
+    aspect-ratio: 2.32;
+    background: #130b26;
+    padding-left: 4%;
   }
-  .duel:last-child {
-    padding-bottom: 0;
+  .duel:nth-child(2) {
+    background: #300e19;
   }
-  .duel :global(svg:last-child) {
-    margin-left: auto;
+  .duel img {
+    position: absolute;
+    width: 69%;
+    right: -6%;
+    top: -4%;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent 1%, #000 46%);
   }
-  .duel:hover,
+  .duel span {
+    display: block;
+    container-type: inline-size;
+    width: 49%;
+    text-shadow: 1px 2px 3px #020508;
+  }
+  .duel :global(svg) {
+    position: absolute;
+    bottom: 0.4rem;
+    right: 0.55rem;
+    filter: drop-shadow(0 1px 3px black);
+  }
+  .duel:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
   .me {
     color: var(--accent);
   }
@@ -327,7 +364,16 @@
   td {
     white-space: nowrap;
   }
-  @media (max-width: 830px) {
+  td:first-child {
+    font: 600 0.94rem var(--font-mono);
+  }
+  tr:nth-child(-n + 3) td:first-child {
+    color: var(--accent);
+  }
+  td:last-child {
+    font-weight: 700;
+  }
+  @media (max-width: 885px) {
     .columns {
       grid-template-columns: minmax(0, 1fr);
       gap: 2.5rem;
@@ -335,20 +381,40 @@
     .join input {
       font-size: 1rem;
     }
-    .match {
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .match div {
-      min-width: calc(100% - 80px);
-    }
   }
-  @media (max-width: 520px) {
-    .match > :global(svg) {
-      display: none;
+  @media (max-width: 760px) {
+    .match {
+      font-size: clamp(4rem, 16vw, 5rem);
     }
-    .match div {
-      min-width: 100%;
+    .columns {
+      padding-top: 0.6rem;
+    }
+    .duels {
+      gap: 0.65rem;
+    }
+    .duel {
+      aspect-ratio: 1.85;
+    }
+    .duel img {
+      width: 77%;
+      right: -14%;
+    }
+    .duel span {
+      width: 52%;
+    }
+    .join input {
+      flex: 1 1 8rem;
+      padding-inline: 0.65rem;
+    }
+    .join input::placeholder {
+      font-size: 0.82rem;
+    }
+    .duel :global(svg) {
+      bottom: 0.13rem;
+      right: 0.22rem;
+    }
+    .pane header .text-action {
+      font-size: 0.78rem;
     }
   }
 </style>

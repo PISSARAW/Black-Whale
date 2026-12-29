@@ -42,11 +42,16 @@ export async function pulse(user: Identity, input: Input) {
   if (game !== null && !allowed(game, user.limit)) error(400)
   const { code } = user
   if (game === null) {
-    await prisma.gamePlayer.update({ where: { code }, data: { seen: new Date(), playing: null } })
+    const updated = await prisma.gamePlayer.updateMany({
+      where: { code },
+      data: { seen: new Date(), playing: null },
+    })
+    if (!updated.count) error(401)
     return { points: 0 }
   }
   return transaction(async (tx) => {
-    const player = await tx.gamePlayer.findUniqueOrThrow({ where: { code } })
+    const player = await tx.gamePlayer.findUnique({ where: { code } })
+    if (!player) error(401)
     const now = new Date()
     const seconds = player.playing === game ? elapsed(player.seen, now) : 0
     const points = seconds ? await credit(tx, { code, game, now, seconds }) : 0

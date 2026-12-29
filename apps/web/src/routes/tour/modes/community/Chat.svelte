@@ -1,6 +1,8 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import { locale } from '$lib/i18n'
+  import { goto } from '$app/navigation'
+  import { challenge } from './challenge'
+  import { locale, link } from '$lib/i18n'
   import { club } from '$lib/games/client.svelte'
   import { send } from '$lib/games/api'
   import type { Dashboard, Post, Thread } from '$lib/games/platform'
@@ -51,9 +53,11 @@
     if (!key) return
     const load = () => void refresh(key)
     queueMicrotask(load)
-    const timer = setInterval(load, 5000)
+    window.addEventListener('bw:inbox', load)
+    const timer = setInterval(load, 12000)
     return () => {
       clearInterval(timer)
+      window.removeEventListener('bw:inbox', load)
       version++
     }
   })
@@ -76,6 +80,12 @@
     name = ''
     members = []
     create = false
+  }
+  async function claim(item: string) {
+    if (!room) return
+    const result = await model.run<{ href: string }>({ action: 'claim', room: room.id, item })
+    if (result?.href) await goto($link(result.href))
+    else if (channel) await refresh(channel)
   }
   async function leave() {
     if (!room) return
@@ -143,6 +153,19 @@
           >
         {/if}
       </div>
+      {#if room}
+        <div class="line offers">
+          <small>{fr ? 'Ouvrir une place pendant 5 min' : 'Offer a seat for 5 min'}</small>
+          {#each ['arena', 'clash'] as game (game)}
+            <button
+              class="text-action"
+              disabled={model.busy}
+              onclick={() => room && challenge(model, { room: room.id }, game)}
+              >{game === 'arena' ? (fr ? 'Arène' : 'Arena') : 'Clash'}</button
+            >
+          {/each}
+        </div>
+      {/if}
       <div class="log" role="log" bind:this={log}>
         {#each posts as post (post.id)}
           <article>
@@ -156,7 +179,18 @@
             {#if post.author !== data.me.code}<button class="quiet" onclick={() => report(post.id)}
                 >{fr ? 'Signaler' : 'Report'}</button
               >{/if}
-            <p>{post.body}</p>
+            {#if post.invite}
+              <p>
+                {post.invite === 'arena' ? (fr ? 'Arène' : 'Arena') : 'Clash'} · {fr
+                  ? 'Duel ouvert'
+                  : 'Open duel'}
+              </p>
+              {#if post.author !== data.me.code}
+                <button class="action primary" disabled={model.busy} onclick={() => claim(post.id)}
+                  >{fr ? 'Prendre la place' : 'Join duel'}</button
+                >
+              {/if}
+            {:else}<p>{post.body}</p>{/if}
           </article>
         {:else}<p class="note">
             {fr ? 'Aucun message pour le moment.' : 'No messages yet.'}

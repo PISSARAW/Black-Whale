@@ -857,6 +857,10 @@ model GamePlayer {
   playing    String?
   presence   Boolean @default(true)
   listed     Boolean @default(false)
+  avatar     String @default("free")
+  tagline    String @default("")
+  sharing    Boolean @default(false)
+  awards     GameAward[]
   xp         Int @default(0)
   seconds    Int @default(0)
   backup     GameBackup?
@@ -870,6 +874,17 @@ model GamePlayer {
   reviews    GameReview[]
   reports    GameReport[]
   @@index([listed, xp])
+}
+
+model GameAward {
+  code String
+  player GamePlayer @relation(fields:[code], references:[code], onDelete:Cascade)
+  game String
+  badge String
+  earned DateTime @default(now())
+  @@id([code, badge])
+  @@index([game, badge])
+  @@index([code, earned])
 }
 
 model GameBackup {

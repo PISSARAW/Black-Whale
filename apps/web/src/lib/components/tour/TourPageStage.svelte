@@ -117,6 +117,13 @@
     concertPanel,
     route = null,
   }: Props = $props()
+  import { visit as recordVisit } from '$lib/games/explore'
+  $effect(() => {
+    const room = navigation.currentSpace
+    if (!room || $page.url.searchParams.get('world') !== 'free') return
+    recordVisit('cabins', room.id)
+    recordVisit('decks', room.tierId)
+  })
   const { reserve, field, ...sceneProps } = $derived(scene)
   const open = $derived(!walk || walk.prefs.open)
   const cinematic = $derived(walk?.prefs.mode === 'cinema')

@@ -1,11 +1,10 @@
 <script lang="ts">
-  import { locale, link } from '$lib/i18n'
-  import { goto } from '$app/navigation'
+  import GameIcon from '../GameIcon.svelte'
+  import { locale } from '$lib/i18n'
+  import { challenge } from './challenge'
   import { club } from '$lib/games/client.svelte'
   import type { Game } from '$lib/games/catalog'
   import { level, type Dashboard } from '$lib/games/platform'
-  import { pvpSessionKey as arenaKey, type ArenaPvpSession } from '$lib/arena/pvp/transport'
-  import { pvpSessionKey as clashKey, type PvpSession } from '$lib/fighting/pvp/types'
   let { data, games, chat }: { data: Dashboard; games: Game[]; chat: (code: string) => void } =
     $props()
   const fr = $derived($locale === 'fr')
@@ -23,22 +22,6 @@
   async function add(event: SubmitEvent) {
     event.preventDefault()
     if (await model.run({ action: 'request', peer: code.trim() })) code = ''
-  }
-  async function challenge(peer: string, game: string) {
-    const session = await model.run<ArenaPvpSession | PvpSession>({ action: 'invite', peer, game })
-    if (!session) return
-    try {
-      if ('playerToken' in session)
-        sessionStorage.setItem(arenaKey(session.matchId), session.playerToken)
-      else {
-        sessionStorage.setItem(clashKey(session.matchId), session.token)
-        if (session.watchHref)
-          sessionStorage.setItem('clash:watch:' + session.matchId, session.watchHref)
-      }
-      await goto($link(session.inviteHref))
-    } catch (e) {
-      model.fail(e)
-    }
   }
   function remove(peer: string, action: string) {
     if (confirm(fr ? 'Confirmer cette action ?' : 'Confirm this action?'))
@@ -73,7 +56,9 @@
 {#each data.friends as friend (friend.code)}
   {@const peer = friend.code}
   <div class="record wrap">
+    <GameIcon id={friend.avatar ?? 'free'} size={40} />
     <div class="grow">
+      {#if friend.tagline}<p><small>{friend.tagline}</small></p>{/if}
       <strong>{friend.alias}</strong> <small>· {fr ? 'Niv.' : 'Lv.'} {level(friend.xp)}</small>
       <p>
         <small class:online={friend.online}>
@@ -91,10 +76,16 @@
     </div>
     {#if friend.state === 'friend'}
       <button class="text-action" onclick={() => chat(peer)}>Message {friend.unread || ''}</button>
-      <button class="action" disabled={model.busy} onclick={() => challenge(peer, 'clash')}
+      <button
+        class="action"
+        disabled={model.busy}
+        onclick={() => challenge(model, { peer }, 'clash')}
         >{fr ? 'Défier · Clash' : 'Invite · Clash'}</button
       >
-      <button class="action" disabled={model.busy} onclick={() => challenge(peer, 'arena')}
+      <button
+        class="action"
+        disabled={model.busy}
+        onclick={() => challenge(model, { peer }, 'arena')}
         >{fr ? 'Défier · Arène' : 'Invite · Arena'}</button
       >
     {:else if friend.state === 'received'}

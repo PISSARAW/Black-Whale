@@ -9,6 +9,7 @@
   export let fighter: FighterId
   export let base: string
   export let execute: (command: OnlineCommand) => Promise<unknown>
+  let panel: HTMLDetailsElement
   let uniquePicks = false
   let name = 'Clash Cup',
     id = '',
@@ -25,6 +26,10 @@
   }
   onMount(() => {
     const parts = location.hash.slice(1).split(':')
+    if (new URL(location.href).searchParams.get('queue') === 'tournament' || parts.length === 2) {
+      panel.open = true
+      panel.scrollIntoView({ block: 'start' })
+    }
     if (parts.length === 2 && parts.every((part) => part.length > 0 && part.length <= 100)) {
       ;[id, secret] = parts
       history.replaceState(null, '', location.pathname + location.search)
@@ -32,7 +37,7 @@
   })
 </script>
 
-<details class="online-tournaments">
+<details class="online-tournaments" bind:this={panel}>
   <summary>{fr ? 'Tournois en ligne' : 'Online tournaments'}</summary>
   <p>
     {fr

@@ -10,6 +10,9 @@ export type Tx = Prisma.TransactionClient
 export type Input = Record<string, unknown>
 export type Identity = { id: string; code: string; limit: number | null }
 export const profileSelect = {
+  avatar: true,
+  tagline: true,
+  sharing: true,
   code: true,
   seen: true,
   playing: true,
@@ -29,6 +32,9 @@ export function asPlayer(row: PublicRow, limit: number | null) {
   return {
     code: row.code,
     alias: row.hunter.alias,
+    avatar: allowed(row.avatar, limit) ? row.avatar : ('free' as const),
+    sharing: row.sharing,
+    tagline: row.tagline,
     xp: row.xp,
     online,
     playing: online && allowed(row.playing, limit) ? row.playing : null,

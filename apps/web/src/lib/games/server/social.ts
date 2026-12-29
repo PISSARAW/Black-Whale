@@ -12,6 +12,7 @@ import {
   type Input,
   type Tx,
 } from './common'
+import { circle } from './cards'
 import { activity } from './activity'
 import type { Contact, Dashboard } from '../platform'
 
@@ -122,7 +123,8 @@ async function contacts({ code, limit }: Identity): Promise<Contact[]> {
       const other = r.a === code ? r.second : r.first
       const state = r.state === 'pending' ? (r.sender === code ? 'sent' : 'received') : r.state
       const player = asPlayer(other, limit)
-      if (state !== 'friend') Object.assign(player, { online: false, playing: null })
+      if (state !== 'friend')
+        Object.assign(player, { online: false, playing: null, tagline: '', sharing: false })
       return {
         ...player,
         state: state as Contact['state'],
@@ -143,7 +145,11 @@ async function rooms(code: string) {
   }))
 }
 export const aliasSelect = { select: { hunter: { select: { alias: true } } } } as const
-const invites = new Map<string, { href: string; expires: number }>()
+// Use the same process lifetime as the Arena and Clash registries, including during hot reload.
+const runtime = globalThis as typeof globalThis & {
+  __blackWhaleGameInvites?: Map<string, { href: string; expires: number }>
+}
+const invites = (runtime.__blackWhaleGameInvites ??= new Map())
 export function keepInvite(id: string, href: string) {
   for (const [key, invitation] of invites) if (invitation.expires <= Date.now()) invites.delete(key)
   invites.set(id, { href, expires: Date.now() + 300000 })
@@ -179,7 +185,7 @@ async function invitations(code: string, friends: Contact[]) {
 export async function dashboard(user: Identity): Promise<Dashboard> {
   const { code } = user
   const [row, friends, groups, stats] = await Promise.all([
-    prisma.gamePlayer.findUniqueOrThrow({
+    prisma.gamePlayer.findUnique({
       where: { code },
       select: {
         ...profileSelect,
@@ -193,6 +199,7 @@ export async function dashboard(user: Identity): Promise<Dashboard> {
     rooms(code),
     activity(user),
   ])
+  if (!row) error(401)
   const me = {
     ...asPlayer(row, user.limit),
     seconds: row.seconds,
@@ -206,6 +213,7 @@ export async function dashboard(user: Identity): Promise<Dashboard> {
   return {
     me,
     friends,
+    circle: await circle(friends, user.limit),
     rooms: groups,
     ...stats,
     backup,

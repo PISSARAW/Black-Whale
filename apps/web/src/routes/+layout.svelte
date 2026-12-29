@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { browser } from '$app/environment'
   import { trackNavigation } from '$lib/search/currentView'
   import AlertBadge from '$lib/alerts/AlertBadge.svelte'
   import TheoryEditionNav from '$lib/components/TheoryEditionNav.svelte'
@@ -60,7 +61,7 @@
     const game = gameAt(to.url)
     if (game)
       void import('$lib/games/tracking').then(({ track }) => {
-        if (current === visit) stopTracking = track(game)
+        if (current === visit) stopTracking = track(game, $page.data.spoilerFilter?.limit ?? null)
       })
   })
 
@@ -271,6 +272,12 @@
         </div>
       {/key}
     </main>
+  {/if}
+
+  {#if browser && gameAt($page.url) && $page.status === 200}
+    {#await import('$lib/games/GameOverlay.svelte') then overlayModule}
+      <svelte:component this={overlayModule.default} game={gameAt($page.url)} />
+    {/await}
   {/if}
 
   <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->

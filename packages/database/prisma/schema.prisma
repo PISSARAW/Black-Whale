@@ -798,6 +798,7 @@ model Hunter {
   cinema Json @default("{}")
   cinemaRevision Int @default(0)
   academy AcademyMember[]
+  academyProgress AcademyProgress?
   school AcademyDojo[]
   diploma Boolean @default(false)
   id        String          @id @default(uuid())
@@ -817,6 +818,13 @@ model HunterSession {
 
   @@index([hunterId])
   @@index([expiresAt])
+}
+
+model AcademyProgress {
+  hunterId String @id
+  hunter Hunter @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+  revision Int @default(1)
+  data Json
 }
 
 model AcademyDojo {

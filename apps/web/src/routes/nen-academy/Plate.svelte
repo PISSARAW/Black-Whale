@@ -5,8 +5,21 @@
   export let index: number
   export let fr: boolean
   export let groups: PageData['lessons'][number]['groups']
+  import Model from './Model.svelte'
+  export let pick: (i: number) => void
   let selected = [1, 2][index] ?? 0
   let actor = 0
+  let interactive = false,
+    visible = false,
+    split = false
+  export function compare() {
+    split = true
+    zoom.showModal()
+  }
+  function toggle() {
+    interactive = !interactive
+    visible = false
+  }
   let zoom: HTMLDialogElement
   $: options = groups[actor]
   $: current = options[selected]
@@ -21,8 +34,17 @@
 <figure class="plate" class:ship>
   {#if current.src}
     <div class="stage" class:perimeter={current.pose === 'en'}>
-      <img class="drawing" src={current.src} alt={description} fetchpriority="high" />
+      <img
+        hidden={visible}
+        class="drawing"
+        src={current.src}
+        alt={description}
+        fetchpriority="high"
+      />
     </div>
+    {#if interactive && current.id}
+      <Model bind:visible id={current.id} pose={current.pose} {fr} />
+    {/if}
     {#if groups.length > 1}
       <label class="picker">
         <span>{current.fighter}</span><Mark name="down" size={16} />
@@ -35,12 +57,16 @@
     {:else}
       <span class="credit">{current.fighter}</span>
     {/if}
+    <button class="expand dimension" aria-pressed={interactive} on:click={toggle}>3D</button>
     <button
       class="expand"
       aria-label={title}
       {title}
       aria-haspopup="dialog"
-      on:click={() => zoom.showModal()}
+      on:click={() => {
+        split = false
+        zoom.showModal()
+      }}
     >
       <Mark name="enlarge" size={18} />
     </button>
@@ -48,13 +74,16 @@
     <div class="symbol"><Mark name="affinity" size={90} /></div>
   {/if}
   <figcaption>
-    {#if options.length > 1}
+    {#if options.length > 1 || index === 3 || index === 7 || index === 9}
       <div role="group" class:portraits aria-label={fr ? 'Comparer' : 'Compare'}>
         {#each options as option, i (option.label)}
           <button
             aria-pressed={i === selected}
             title={option.label}
-            on:click={() => (selected = i)}
+            on:click={() => {
+              selected = i
+              pick(i)
+            }}
           >
             {#if portraits}<img src={option.thumb} alt={option.label} />{:else}{option.label}{/if}
           </button>
@@ -67,13 +96,35 @@
 <dialog
   class="lightbox"
   class:ship
-  aria-label={current.fighter + ' · ' + current.label}
+  class:paired={split}
+  aria-label={split ? 'Ten / Ren' : current.fighter + ' · ' + current.label}
   bind:this={zoom}
 >
-  {#if current.src}
+  {#if split}
+    {#if groups.length > 1}
+      <label class="picker">
+        <span>{current.fighter}</span><Mark name="down" size={16} />
+        <select bind:value={actor} aria-label={fr ? 'Comparer un combattant' : 'Compare a fighter'}>
+          {#each groups as group, i (group[0].id)}
+            <option value={i}>{group[0].fighter}</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
+    <div class="comparison">
+      {#each options.slice(1, 3) as pose (pose.label)}
+        <section>
+          <strong>{pose.fighter} · {pose.label}</strong>
+          <img src={pose.src} alt={pose.label} />
+          <p>{pose.note}</p>
+        </section>
+      {/each}
+    </div>
+  {:else if current.src}
     <div class="stage" class:perimeter={current.pose === 'en'}>
       <img src={current.src} alt={description} />
     </div>
+    {#if index === 0}<button class="compare" on:click={() => (split = true)}>Ten / Ren</button>{/if}
     <div class="caption">
       <strong>{current.fighter}{portraits ? '' : ' · ' + current.label}</strong>
       {#if current.id !== 'gon'}<a href={$link('/clash/' + current.id)}
@@ -356,6 +407,58 @@
     figcaption span {
       font-size: 0.75rem;
       line-height: 1.22;
+    }
+  }
+
+  .expand.dimension {
+    right: 74px;
+  }
+  .dimension[aria-pressed='true'] {
+    color: var(--gold);
+    border-color: currentColor;
+  }
+  dialog.lightbox.paired {
+    width: min(96vw, 1100px);
+    aspect-ratio: auto;
+    overflow-y: auto;
+  }
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: center;
+  }
+  .comparison section {
+    padding: 72px 0 16px;
+  }
+  .comparison section + section {
+    border-left: 1px solid #fff3;
+  }
+  .comparison img {
+    display: block;
+    width: 100%;
+    height: min(55dvh, 52vw);
+    object-fit: contain;
+  }
+  .comparison p {
+    font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+    padding: 0 12px;
+    text-wrap: balance;
+  }
+  .comparison strong {
+    color: var(--gold);
+  }
+  .compare {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    min-height: 44px;
+    background: #070a0caa;
+    border: 1px solid #fff4;
+    padding: 0 12px;
+  }
+  @media (max-width: 850px) {
+    .expand.dimension {
+      right: 60px;
     }
   }
 </style>

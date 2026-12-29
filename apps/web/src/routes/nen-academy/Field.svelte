@@ -4,9 +4,38 @@
   export let views: string[]
   export let fr: boolean
   export let review: () => void
-  export let step: number
+  let step = 0
   const solution = ['En', 'Gyo', 'Ken']
-  let missed = false
+  export let award: (i: number, clean: boolean) => void
+  let missed = false,
+    clean = true,
+    aiming = false
+  let radius = 4,
+    focus = -1,
+    reason = ''
+  let target = Math.floor(Math.random() * 3)
+  const distances = [3, 5, 7]
+  const traces = [
+    'M5 26 21 5a3 3 0 1 1 5 4ZM22 9l2-2',
+    'M3 9v14m26-14v14M3 13q13 6 26 0M3 18q13-4 26 0',
+    'M16 2 28 9v14l-12 7-12-7V9Zm0 6 6 8-6 8-6-8Z',
+  ]
+  $: clues = fr
+    ? ['une aiguille dans le chambranle', 'un fil tendu devant la porte', 'un sceau sur la poignée']
+    : ['a needle in the doorframe', 'a wire across the door', 'a seal on the handle']
+  $: signals = fr
+    ? ['un pas léger', 'deux coups secs', 'un frottement']
+    : ['a light footstep', 'two sharp knocks', 'a scraping sound']
+  function restart() {
+    step = 0
+    target = (target + 1 + Math.floor(Math.random() * 2)) % 3
+    radius = 4
+    clean = true
+    focus = -1
+    aiming = false
+    missed = false
+    reason = ''
+  }
   $: instructions = fr
     ? [
         'Quelqu’un approche de ta cabine. Comment sentir ses mouvements derrière la porte ?',
@@ -32,14 +61,75 @@
         'Maintain a dense layer of aura.',
       ]
   $: stages = fr ? ['Détecter', 'Vérifier', 'Résister'] : ['Detect', 'Inspect', 'Defend']
+  function fail(text: string) {
+    aiming = false
+    clean = false
+    missed = true
+    reason = text
+  }
+  function aim(i: number) {
+    missed = false
+    focus = i
+    if (aiming) choose('Gyo')
+  }
   function choose(skill: string) {
-    missed = solution[step] !== skill
-    if (!missed) step++
+    missed = false
+    if (solution[step] !== skill) return fail(tips[step])
+    if (step === 0 && radius < distances[target])
+      return fail(
+        fr
+          ? 'Aucun mouvement dans ce rayon. Étends En plus loin.'
+          : 'No movement in range. Expand En further.',
+      )
+    if (step === 1) {
+      aiming = true
+      if (focus === -1) return
+      if (focus !== target)
+        return fail(
+          fr
+            ? 'La porte visée est libre. Cherche le signal bleu.'
+            : 'That doorway is clear. Look for the blue signal.',
+        )
+    }
+    aiming = false
+    step++
+    if (step === 3) award(2, clean)
   }
 </script>
 
 <div class="field">
-  <div class="corridor" class:perimeter={step === 1}>
+  <div class="corridor" class:perimeter={step < 2} style:--radius={radius * 11 + '%'}>
+    <div class="doors">
+      {#each distances as metres, i (metres)}
+        <button
+          disabled={step !== 1}
+          class:signal={step > 0 && i === target}
+          aria-pressed={i === focus}
+          aria-label={(fr ? 'Porte ' : 'Door ') +
+            (101 + i) +
+            ' · ' +
+            metres +
+            ' m' +
+            (step > 0 && i === target ? ' · signal' : '')}
+          on:click={() => aim(i)}
+        >
+          {#if step >= 2 && i === target}
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"><path d={traces[i]} /></svg
+            >
+          {:else}
+            {'10' + (i + 1)}
+          {/if}
+          <span>{metres} m</span></button
+        >
+      {/each}
+    </div>
     {#if views[step]}<img src={views[step]} alt="Kurapika" />{/if}
   </div>
   <section class="task">
@@ -53,7 +143,21 @@
         </li>
       {/each}
     </ol>
-    <p aria-live="polite">{instructions[step]}</p>
+    {#if step === 0}
+      <label
+        >{fr ? 'Rayon d’En' : 'En radius'} · {radius} m
+        <input type="range" min="1" max="8" bind:value={radius} />
+      </label>
+    {:else}
+      <strong>{'10' + (target + 1)} · {step === 1 ? signals[target] : clues[target]}</strong>
+    {/if}
+    <p aria-live="polite">
+      {aiming
+        ? fr
+          ? 'Touche la porte à examiner avec Gyo.'
+          : 'Tap a door to inspect with Gyo.'
+        : instructions[step]}
+    </p>
     {#if step < solution.length}
       <div class="actions">
         {#each ['Gyo', 'Ken', 'En', 'Zetsu'] as skill (skill)}
@@ -61,13 +165,23 @@
         {/each}
       </div>
       {#if missed}<p role="status">
-          {tips[step]}
+          {reason}
           <button class="review" on:click={review}
             >{fr ? 'Revoir la leçon 3' : 'Review lesson 3'}</button
           >
         </p>{/if}
     {:else}
-      <button on:click={() => (step = 0)}>{fr ? 'Recommencer' : 'Try again'}</button>
+      <p role="status">
+        <strong
+          >{fr ? 'Détection réussie' : 'Detection complete'}{clean
+            ? fr
+              ? ' · sans indice'
+              : ' · unaided'
+            : ''}</strong
+        >
+      </p>
+      <button on:click={review}>{fr ? 'Retour au cours' : 'Back to lesson'}</button>
+      <button on:click={restart}>{fr ? 'Recommencer' : 'Try again'}</button>
     {/if}
     <a href={$link('/tour')}>{fr ? 'Explorer le navire' : 'Explore the ship'} →</a>
   </section>
@@ -128,7 +242,11 @@
   .perimeter::before {
     content: '';
     position: absolute;
-    inset: 4% 5%;
+    width: var(--radius);
+    height: var(--radius);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     border: 2px solid #90defd;
     border-radius: 50%;
     box-shadow:
@@ -136,6 +254,43 @@
       inset 0 0 30px #57b2ff;
     background: #4eaaff40;
     z-index: -1;
+  }
+  .doors {
+    display: flex;
+    position: absolute;
+    inset: auto 6% 14%;
+    justify-content: space-between;
+    z-index: 1;
+  }
+  .doors button {
+    display: grid;
+    min-width: 60px;
+    font: 600 0.85rem var(--font-mono);
+    padding: 6px 12px;
+    color: white;
+    background: #080e13db;
+  }
+  .doors span {
+    font-size: 0.77rem;
+  }
+  .field .doors button:disabled {
+    opacity: 1;
+  }
+  .doors svg {
+    justify-self: center;
+  }
+  .field .doors button.signal {
+    border-color: #9eeaff;
+    color: #b9f1ff;
+    box-shadow: 0 0 16px #59dcff97;
+  }
+  .field .doors button[aria-pressed='true'] {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .task label {
+    margin: 0;
+    gap: 0;
   }
   .field a {
     display: block;
@@ -157,6 +312,12 @@
     .corridor {
       height: clamp(160px, 28svh, 310px);
       margin-top: -24px;
+    }
+    ol {
+      margin: 14px 0 10px;
+    }
+    .task p {
+      margin: 8px 0 12px;
     }
     li {
       font-size: 0.84rem;

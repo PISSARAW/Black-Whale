@@ -350,7 +350,7 @@ export function demonstrations(visible: readonly FighterId[] | null, cap: number
     const entries = examples[index]
     if (entries) {
       const options = comparison(index, entries)
-      if (options.length) return [options]
+      if (options.length && (index !== 9 || options.length === 2)) return [options]
       return [anonymous[index].map((detail) => view(null, detail))]
     }
     const ids: (FighterId | null)[] = presenters[index].filter(allowed)

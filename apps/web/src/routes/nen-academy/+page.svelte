@@ -10,7 +10,9 @@
   import Casebook from './Casebook.svelte'
   import Dojo from './Dojo.svelte'
   import Studio from './Studio.svelte'
-  import { initial, names } from './model'
+  import { emptyBook, arenaIds } from './notebook'
+  import { connect, imported, type SaveStatus } from './sync'
+  import Logbook from './Logbook.svelte'
   import Lessons from './Lessons.svelte'
   import Programme from './Programme.svelte'
   import Mark from './Mark.svelte'
@@ -32,12 +34,13 @@
   export let data: PageData
   let tab = 0,
     ready = false,
-    temporary = false,
-    profile = initial(),
-    done: number[] = [],
+    account = '',
+    book = emptyBook(),
+    visited = false,
     passed = false
-  let drill = 0
-  const storage = 'academy-v1'
+  let sync: ReturnType<typeof connect>
+  let status: SaveStatus = 'loading'
+  $: if (tab === 4) visited = true
   $: fr = data.french
   $: tabs = fr
     ? ['Parcours', 'Affinités', 'Atelier Hatsu', 'Dossiers', 'Terrain', 'Dojo']
@@ -57,33 +60,23 @@
     provider: { '@type': 'Organization', name: 'Explore Black Whale' },
     hasPart: data.lessons.map((l) => ({ '@type': 'LearningResource', name: l.title })),
   }
-  function validProfile(p: ReturnType<typeof initial>) {
-    return (
-      Array.isArray(p?.levels) &&
-      p.levels.length === 6 &&
-      names(false)[p.native] &&
-      Math.abs(p.lean) <= 50
-    )
+  function award(i: number, clean: boolean) {
+    if (!book.missions.includes(i)) book.missions = [...book.missions, i]
+    if (clean && !book.perfect.includes(i)) book.perfect = [...book.perfect, i]
   }
   onMount(() => {
-    try {
-      const p = JSON.parse(localStorage.getItem(storage) || 'null')
-      if (Array.isArray(p?.done))
-        done = data.lessons.flatMap((_, i) => (p.done.includes(i) ? [i] : []))
-      if (validProfile(p?.profile)) profile = p.profile
-      passed = p?.passed === true && done.length === data.lessons.length
-    } catch {
-      temporary = true
-    }
-    ready = true
+    sync = connect({
+      load: (update) => {
+        book = update.book
+        passed = update.passed
+        account = update.id
+        ready = true
+      },
+      state: (s) => (status = s),
+    })
+    return () => sync.close()
   })
-  $: if (ready && !temporary) {
-    try {
-      localStorage.setItem(storage, JSON.stringify({ done, profile, passed }))
-    } catch {
-      temporary = true
-    }
-  }
+  $: if (ready) sync?.change(book, passed)
 </script>
 
 <Seo title="Nen Academy" {description} jsonLd={schema} />
@@ -98,25 +91,59 @@
         </button>
       {/each}
     </nav>
-    <Programme {fr} {done} {index} {passed} lessons={data.lessons} select={openLesson} />
+    <Programme
+      {fr}
+      done={book.done}
+      missions={book.missions}
+      {index}
+      {passed}
+      lessons={data.lessons}
+      select={openLesson}
+    >
+      <Logbook
+        {book}
+        {status}
+        {fr}
+        account={!!account}
+        retry={() => sync.retry()}
+        importGuest={() => (book = imported(book))}
+      />
+    </Programme>
   </header>
-  {#if temporary}<p>{fr ? 'Sauvegarde locale indisponible' : 'Local storage unavailable'}</p>{/if}
+  {#if status === 'memory'}<p>
+      {fr ? 'Sauvegarde locale indisponible' : 'Local storage unavailable'}
+    </p>{/if}
   {#key data.cap + ':' + fr}
-    <div hidden={tab !== 0}>
+    <div hidden={tab !== 0} inert={!ready} aria-busy={!ready}>
       <Lessons
         bind:this={course}
+        account={!!account}
+        distinction={book.perfect.includes(2)}
         bind:index
         questions={data.exam}
         {fr}
         lessons={data.lessons}
-        bind:done
+        bind:done={book.done}
+        {award}
+        missions={book.missions}
+        field={() => switchTab(4)}
         bind:passed
         {ready}
       />
     </div>
-    {#if tab === 1}<div class="desk"><Profile {fr} {insight} bind:profile /></div>{/if}
+    {#if ready && tab === 1}<div class="desk">
+        <Profile {fr} {insight} bind:profile={book.profile} />
+      </div>{/if}
     <div class="desk" hidden={tab !== 2}>
-      <Studio jajanken={data.art.jajanken} {fr} {insight} bind:profile />
+      {#if ready}<Studio
+          {award}
+          bind:drafts={book.drafts}
+          account={!!account}
+          jajanken={data.art.jajanken}
+          {fr}
+          {insight}
+          bind:profile={book.profile}
+        />{/if}
     </div>
     {#if tab === 3}
       <Casebook
@@ -126,9 +153,18 @@
         select={openLesson}
         cap={data.cap}
       />
-    {:else if tab === 4}
-      <div class="desk">
-        <Field views={data.art.field} {fr} bind:step={drill} review={() => openLesson(2)} />
+    {/if}
+    {#if visited}
+      <div class="desk" hidden={tab !== 4}>
+        <Field
+          {award}
+          views={data.art.field}
+          {fr}
+          review={() => {
+            switchTab(0)
+            course.resumeField()
+          }}
+        />
         <section class="practice">
           <small>Clash / Arena</small>
           <h2>{fr ? 'Mise en pratique' : 'Practice'}</h2>
@@ -142,7 +178,7 @@
               >{fr ? 'Simulateur' : 'Simulator'}</a
             ><a href={$appLink('/nen-archive')}>NenDex</a>
           </div>
-          {#each ['ryu', 'in-gyo', 'guard', 'ko'] as code, i (code)}<article>
+          {#each arenaIds as code, i (code)}<article>
               <a href={$appLink('/arena?challenge=' + code + '&difficulty=initiate')}
                 >{(fr
                   ? [
@@ -156,12 +192,14 @@
                       'Use Gyo and win',
                       'Block twice',
                       'Land Ko accurately',
-                    ])[i]} →</a
+                    ])[i]}
+                {book.arena.includes(code) ? '· S ✓' : ''} →</a
               >
             </article>{/each}
         </section>
       </div>
-    {:else if tab === 5}<div class="desk">
+    {/if}
+    {#if tab === 5}<div class="desk">
         <Dojo portrait={data.art.dojo} {fr} cap={data.cap} />
       </div>{/if}
   {/key}

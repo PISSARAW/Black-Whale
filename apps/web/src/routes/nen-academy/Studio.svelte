@@ -9,10 +9,15 @@
     type Profile,
     type Step,
   } from './model'
+  import { limits as max, addDraft, validDraft, type Draft } from './notebook'
+  import Range from './Range.svelte'
   import Mark from './Mark.svelte'
   export let jajanken: string
   export let fr: boolean
   export let profile: Profile
+  export let drafts: Draft[]
+  export let account: boolean
+  export let award: (i: number, clean: boolean) => void
   export let insight: string
   let editor: HTMLElement
   let report: HTMLElement
@@ -26,9 +31,14 @@
     condition = '',
     counter = '',
     vow = '',
-    saved = false
+    saved = ''
   let stats = { pool: 2000, output: 50, range: 10, seconds: 10, targets: 1, attack: 65 }
-  const max = { pool: 10000, output: 500, range: 100, seconds: 90, targets: 10, attack: 100 }
+  let choice = 0
+  $: gon = title === 'Gon · Jajanken'
+  $: branches = [1, 2, 3].map(
+    (n) => steps.find((s) => s.branch === n)?.effect.trim() || (fr ? 'Variante ' : 'Branch ') + n,
+  )
+  $: reach = gon ? Math.min(stats.range, [1, stats.range, 3][branch - 1]) : stats.range
   const keys = Object.keys(max) as (keyof typeof max)[]
   $: types = names(fr)
   $: active = activeSteps(steps, branch)
@@ -61,6 +71,7 @@
   ].filter(Boolean)
   function load(i: number) {
     const p = presets(fr)[i]
+    saved = ''
     title = p.title
     steps = p.steps
     profile.native = p.native
@@ -79,24 +90,18 @@
     vow = ''
   }
   function save() {
-    try {
-      localStorage.setItem(
-        'nen-studio-v1',
-        JSON.stringify({ title, steps, condition, counter, vow, branch, stats, profile }),
-      )
-      saved = true
-    } catch {
-      saved = false
-    }
+    const draft = { title, steps, condition, counter, vow, branch, stats, profile }
+    if (!validDraft(draft)) return
+    drafts = addDraft(drafts, draft)
+    choice = 0
+    saved = JSON.stringify(draft)
   }
   function restore() {
-    try {
-      const p = JSON.parse(localStorage.getItem('nen-studio-v1') || 'null')
-      if (!p?.steps?.length || !Array.isArray(p.profile?.levels)) return
-      ;({ title, steps, condition, counter, vow, branch, stats, profile } = p)
-    } catch {
-      return
-    }
+    if (!drafts[choice]) return
+    ;({ title, steps, condition, counter, vow, branch, stats, profile } = structuredClone(
+      drafts[choice],
+    ))
+    saved = ''
   }
 </script>
 
@@ -105,6 +110,7 @@
   <button on:click={() => jump(report)}
     >{fr ? 'Analyse' : 'Analysis'} · {cost.cost} / {stats.pool} ↓</button
   >
+  <span>{fr ? 'Portée' : 'Reach'} {reach} m · {fr ? 'Garde' : 'Guard'} {cost.guard}%</span>
 </div>
 <div class="split workshop">
   <section bind:this={editor} tabindex="-1">
@@ -148,7 +154,7 @@
         <label
           >{fr ? 'Application' : 'Applies to'}<select bind:value={s.branch}
             ><option value={0}>{fr ? 'Toutes' : 'All'}</option>{#each [1, 2, 3] as n (n)}<option
-                value={n}>{fr ? 'Variante' : 'Branch'} {n}</option
+                value={n}>{branches[n - 1]}</option
               >{/each}</select
           ></label
         >
@@ -164,39 +170,79 @@
       on:click={() => (steps = [...steps, { type: profile.native, branch: 0, effect: '' }])}
       >+ {fr ? 'Étape' : 'Step'}</button
     >
-    <label
-      >{fr ? 'Condition d’activation' : 'Activation condition'}<input
-        bind:value={condition}
-      /></label
+    <details>
+      <summary>{fr ? 'Conditions, serment et parade' : 'Conditions, vow and counter'}</summary>
+      <label
+        >{fr ? 'Condition d’activation' : 'Activation condition'}<input
+          maxlength="400"
+          bind:value={condition}
+        /></label
+      >
+      <label
+        >{fr ? 'Serment et sanction éventuels' : 'Optional vow and penalty'}<input
+          maxlength="400"
+          bind:value={vow}
+        /></label
+      >
+      <label
+        >{fr ? 'Parade adverse' : 'Counterplay'}<input
+          maxlength="400"
+          bind:value={counter}
+        /></label
+      >
+    </details>
+    <button on:click={save}
+      >{account ? (fr ? 'Sauvegarder' : 'Save') : fr ? 'Sauvegarder ici' : 'Save locally'}</button
     >
-    <label
-      >{fr ? 'Serment et sanction éventuels' : 'Optional vow and penalty'}<input
-        bind:value={vow}
-      /></label
-    >
-    <label>{fr ? 'Parade adverse' : 'Counterplay'}<input bind:value={counter} /></label>
-    <button on:click={save}>{fr ? 'Sauvegarder ici' : 'Save locally'}</button>
-    <button on:click={restore}>{fr ? 'Recharger' : 'Restore'}</button>
-    {#if saved}<small>{fr ? 'Copie locale créée' : 'Local copy saved'}</small>{/if}
+    {#if saved === JSON.stringify( { title, steps, condition, counter, vow, branch, stats, profile } )}<small
+        role="status">{fr ? 'Hatsu enregistré' : 'Hatsu saved'}</small
+      >{/if}
+    {#if drafts.length}
+      <label
+        >{fr ? 'Mes Hatsu' : 'My Hatsu'} · {drafts.length}/10<select bind:value={choice}>
+          {#each drafts as draft, i (draft.title)}<option value={i}
+              >{draft.title || (fr ? 'Sans titre' : 'Untitled')}</option
+            >{/each}
+        </select></label
+      >
+      <button on:click={restore}>{fr ? 'Recharger' : 'Restore'}</button>
+    {/if}
   </section>
   <section bind:this={report} tabindex="-1">
     <small>{types[profile.native]}</small>
     <h2>{title || 'Hatsu'}</h2>
-    <div class="aura-meter" class:over={cost.cost > stats.pool}>
-      <div class="row">
-        <span>{fr ? 'Coût en aura' : 'Aura cost'}</span><b>{cost.cost} / {stats.pool}</b>
+    <div class="preview">
+      <div class="aura-meter" class:over={cost.cost > stats.pool}>
+        <div class="row">
+          <span>{fr ? 'Coût en aura' : 'Aura cost'}</span><b>{cost.cost} / {stats.pool}</b>
+        </div>
+        <meter
+          aria-label={fr ? 'Coût en aura' : 'Aura cost'}
+          min="0"
+          max={stats.pool}
+          value={cost.cost}
+        ></meter>
       </div>
-      <meter
-        aria-label={fr ? 'Coût en aura' : 'Aura cost'}
-        min="0"
-        max={stats.pool}
-        value={cost.cost}
-      ></meter>
+      {#if steps.some((s) => s.branch)}{#each [1, 2, 3] as n (n)}<button
+            aria-pressed={branch === n}
+            on:click={() => (branch = n)}>{branches[n - 1]}</button
+          >{/each}{/if}
+      {#if gon}
+        <Range
+          {award}
+          {fr}
+          selected={branch - 1}
+          art={!!jajanken}
+          range={stats.range}
+          guard={cost.guard}
+          cost={cost.cost}
+          pool={stats.pool}
+          active={active.length > 0}
+        />
+      {:else}<strong
+          >{fr ? 'Portée' : 'Reach'} {reach} m · {fr ? 'Garde' : 'Guard'} {cost.guard}%</strong
+        >{/if}
     </div>
-    {#if steps.some((s) => s.branch)}{#each [1, 2, 3] as n (n)}<button
-          aria-pressed={branch === n}
-          on:click={() => (branch = n)}>{fr ? 'Variante' : 'Branch'} {n}</button
-        >{/each}{/if}
     <h3>
       {mixed ? (fr ? 'Capacité mixte' : 'Mixed ability') : fr ? 'Catégorie unique' : 'Single type'}
     </h3>
@@ -280,6 +326,16 @@
 </div>
 
 <style>
+  summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding-block: 10px;
+    color: var(--gold);
+  }
+  details {
+    margin: 12px 0;
+    border-block: 1px solid var(--line-default);
+  }
   .studio-nav {
     display: none;
   }
@@ -376,7 +432,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 0 6px;
+      flex-wrap: wrap;
       position: sticky;
       z-index: 4;
       top: calc(var(--bar) + var(--header-height));
@@ -394,6 +451,42 @@
     .workshop .presets span {
       font-size: 0.86rem;
       line-height: 1.35;
+    }
+  }
+
+  .studio-nav span {
+    width: 100%;
+    font-size: 0.8rem;
+    margin: -4px 0 6px;
+    text-align: right;
+  }
+  .workshop .preview {
+    background: var(--surface-void);
+    padding: 4px 0 8px;
+    border-bottom: 1px solid var(--line-default);
+  }
+  .workshop .aura-meter {
+    margin: 8px 0;
+  }
+  @media (min-width: 680px) and (min-height: 810px) {
+    .workshop.split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .workshop .preview {
+      position: sticky;
+      top: calc(var(--bar) + var(--header-height));
+      z-index: 2;
+    }
+    .studio-nav {
+      display: none;
+    }
+    .workshop.split section + section {
+      padding-top: 0;
+      border: 0;
+    }
+    .workshop .stats input {
+      scroll-margin-top: calc(var(--bar) + var(--header-height) + 390px);
     }
   }
 </style>

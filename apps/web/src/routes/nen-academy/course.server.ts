@@ -3,7 +3,7 @@ type Card = [string, string, string, string, string, string]
 const fr: Card[] = [
   [
     'Percevoir l’aura',
-    'Gon dispose d’une réserve d’aura. Chaque seconde, il en libère une partie. C’est son débit. Passe de Ten à Ren et observe le contour de sa silhouette.',
+    'La réserve, c’est toute l’aura disponible. Le débit, c’est la quantité libérée chaque seconde. Passe de Ten à Ren et observe la silhouette.',
     'De Ten à Ren, qu’est-ce qui augmente ?',
     'Le débit d’aura.',
     'La réserve d’aura.',
@@ -85,7 +85,7 @@ const fr: Card[] = [
 const en: Card[] = [
   [
     'Sensing aura',
-    'Gon has a reserve of aura. Each second, he releases a portion of it. That is his output. Switch from Ten to Ren and watch the outline of his body.',
+    'Reserves are all the aura available. Output is the amount released each second. Switch from Ten to Ren and watch the fighter’s outline.',
     'What increases when you switch from Ten to Ren?',
     'Your aura output.',
     'Your aura reserve.',

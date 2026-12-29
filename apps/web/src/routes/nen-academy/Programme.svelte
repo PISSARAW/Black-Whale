@@ -5,6 +5,7 @@
   export let lessons: PageData['lessons']
   export let fr: boolean
   export let done: number[]
+  export let missions: number[]
   export let index: number
   export let passed: boolean
   export let select: (i: number) => void
@@ -28,6 +29,7 @@
       ><Mark name="close" /></button
     >
   </div>
+  <slot />
   {#each lessons as lesson, i (lesson.title)}
     <button class="chapter" aria-current={index === i ? 'step' : undefined} on:click={() => go(i)}>
       <b>{number(i)}</b>
@@ -38,7 +40,18 @@
           alt=""
           loading="lazy"
         />{:else}<Mark name="affinity" />{/if}
-      {lesson.title}
+      <span
+        >{lesson.title}
+        {#if missions.includes(i)}<em
+            >{i === 2
+              ? fr
+                ? 'Détection réussie'
+                : 'Detection complete'
+              : fr
+                ? 'Mission réussie'
+                : 'Mission complete'}</em
+          >{/if}
+      </span>
       {#if done.includes(i)}
         <span class="sr-only">{fr ? 'Validée' : 'Complete'}</span><Mark name="check" size={16} />
       {/if}
@@ -56,6 +69,11 @@
 </dialog>
 
 <style>
+  em {
+    display: block;
+    color: var(--gold);
+    font: 500 0.77rem/1.5 var(--font-sans);
+  }
   .open-list,
   .chapter {
     display: flex;

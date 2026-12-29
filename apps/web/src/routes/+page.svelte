@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { practiceOpen, voyageHatsuAction } from '$lib/nen/hatsuState'
+  import { practiceOpen, voyageHatsuAction, switchingVoyageHatsu } from '$lib/nen/hatsuState'
   import SearchBox from '$lib/search/SearchBox.svelte'
   import HomeWordmark from '$lib/components/home/HomeWordmark.svelte'
   import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
@@ -23,7 +23,10 @@
 
   onMount(() => {
     voyageHatsuAction.set(() => viewer?.show('hatsu'))
-    return () => voyageHatsuAction.set(null)
+    return () => {
+      voyageHatsuAction.set(null)
+      switchingVoyageHatsu.set(false)
+    }
   })
 
   // A fixed time zone keeps the server render and the hydrated markup identical
@@ -89,7 +92,7 @@
     <VoyageIcon name="down" size={19} />
   </a>
 </section>
-<VoyageDialog bind:this={viewer} bind:open={dialogueOpen} />
+<VoyageDialog bind:this={viewer} bind:open={dialogueOpen} bind:choosing={$switchingVoyageHatsu} />
 
 <section id="archives" class="log" aria-labelledby="log-title" data-hatsu-pass>
   <div class="paper">

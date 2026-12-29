@@ -6,12 +6,14 @@
   import VoyageHatsu from './VoyageHatsu.svelte'
   import { voyageCopy } from './voyageCopy'
 
-  let { open = $bindable(false) }: { open?: boolean } = $props()
+  let {
+    open = $bindable(false),
+    choosing = $bindable(false),
+  }: { open?: boolean; choosing?: boolean } = $props()
   let mode = $state<'film' | 'hatsu'>('film')
   let dialog: HTMLDialogElement
   let player: HTMLVideoElement
   let trigger: HTMLElement | null = null
-  let choosing = $state(false)
   const copy = $derived(voyageCopy[$locale])
   const active = $derived($activeHatsu ? localizeHatsu($activeHatsu, $locale) : null)
   const media = `${base}/voyage/la-traversee`

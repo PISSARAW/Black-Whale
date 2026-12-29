@@ -13,7 +13,7 @@ dialog.home-picker {
   color-scheme: light;
   background: #e9eff7;
   color: #202d40;
-  font: 400 0.9rem/1.35 system-ui;
+  font: 400 0.9rem/1.4 system-ui;
   box-shadow:
     0 6px 26px #0005,
     0 1px 5px #0003;
@@ -21,129 +21,341 @@ dialog.home-picker {
 dialog.home-picker::backdrop {
   background: transparent;
 }
-dialog.home-picker .picker {
-  position: static;
-  width: 100%;
-  height: min(40rem, calc(100dvh - var(--header-height) - 1.25rem));
-  max-height: none;
-  border: 0;
-  border-radius: inherit;
-  box-shadow: none;
-  background: transparent;
+.home-picker .picker {
+  height: min(39rem, calc(100dvh - var(--header-height) - 1.25rem));
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.5rem 0.5rem;
 }
-dialog.home-picker .picker header {
-  align-items: center;
-  padding: 0.4rem 0.6rem 0.4rem 1.25rem;
+.home-picker .catalogue:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
-dialog.home-picker .picker h2 {
+.home-picker button:not(:where(.uses *)) {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  color: inherit;
-  font: 600 1.15rem/1.25 system-ui;
-  letter-spacing: -0.02em;
-}
-dialog.home-picker .picker .close {
-  min-height: 44px;
-  min-width: 44px;
-  color: #354353;
-  border-radius: 50%;
-}
-dialog.home-picker .picker :is(.voyage-action, .voyage-hint) {
-  flex-shrink: 0;
   justify-content: center;
-  margin: 0 0.75rem 0.6rem;
-  border: none;
-  border-radius: 1.4rem;
-  background: #d2e4ff;
-  color: #104da4;
-  font: 500 0.875rem/1.25 system-ui;
-}
-dialog.home-picker .picker :is(.close, .voyage-action):hover {
-  background: #c1d9fa;
-}
-dialog.home-picker .picker input {
-  flex: none;
-  margin: 0 0.75rem 0.6rem;
-  min-width: 0;
-  height: 44px;
-  border: 1px solid #bac7d6;
-  padding-inline: 1rem;
-  border-radius: 1.5rem;
-  background: white;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
   color: inherit;
-  font: 400 1rem system-ui;
+  background: transparent;
+  border: none;
+  border-radius: 1.5rem;
+  font: 500 0.9rem/1.25 system-ui;
+  cursor: pointer;
 }
-dialog.home-picker .picker input::placeholder {
-  color: #5c697d;
+.home-picker button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
-dialog.home-picker .picker :focus-visible {
+.home-picker button:hover:not(:disabled, :where(.uses *)) {
+  background: #dce7f8;
+}
+.home-picker button:focus-visible {
   outline: 2px solid #2966b0;
   outline-offset: -2px;
 }
-dialog.home-picker .ability-list {
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
+.home-picker svg {
+  flex: none;
+}
+.home-picker header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  padding: 0.35rem 0 0.35rem 0.65rem;
+}
+.home-picker h2 {
+  margin: 0;
   flex: 1;
-  gap: 0;
-  margin: 0 0.5rem;
-  padding: 0.35rem;
-  border-radius: 1.1rem;
-  background: #f8fafd;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  font: 600 1.15rem/1.25 system-ui;
+  letter-spacing: -0.02em;
+  color: inherit;
 }
-dialog.home-picker .ability-list button {
-  min-height: 60px;
-  padding: 0.55rem;
-  gap: 0.75rem;
+.home-picker .back {
+  margin-left: -0.6rem;
+}
+.home-picker :is(.close, .back, .favorite, .find button) {
+  width: 44px;
+  flex: none;
+  color: #405067;
+}
+.home-picker :is(.close, .find button) {
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+.home-picker .find {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: none;
+  margin: 0 0.35rem;
+  padding: 0 0 0 0.9rem;
+  background: white;
+  color: #506077;
+  border-radius: 1.6rem;
+  border: 1px solid #d4dfef;
+}
+.home-picker .find:focus-within {
+  border-color: #387bf0;
+  box-shadow: 0 0 0 1px #387bf0;
+}
+.home-picker .find input {
+  min-width: 0;
+  flex: 1;
   border: 0;
-  border-radius: 0.9rem;
-  color: #1e2939;
   background: transparent;
+  font: 400 1rem system-ui;
+  outline: none;
+  color: #202d40;
+  height: 44px;
+  padding: 0;
 }
-dialog.home-picker .ability-list button:is(:hover, :focus-visible, .current):not(:disabled) {
-  background: #dce9ff;
+.home-picker input::placeholder {
+  color: #5c697d;
 }
-dialog.home-picker .ability-list .mini-sigil {
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  color: color-mix(in srgb, var(--hatsu) 60%, #0c243b);
-  background: color-mix(in srgb, var(--hatsu) 18%, white);
+.home-picker .filters {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-evenly;
+  flex: none;
+  gap: 0.3rem;
+  margin: 0.25rem 0.4rem;
 }
-dialog.home-picker .ability-list strong,
-dialog.home-picker .ability-list small {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  line-height: 1.35;
+.home-picker .filters button {
+  position: relative;
+  flex: 1;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: #4b5c73;
 }
-dialog.home-picker .ability-list strong {
-  font-size: 0.93rem;
+.home-picker .filters span {
+  font-size: 0.77rem;
+  line-height: 1.6;
+  min-width: 1.35rem;
+  padding-inline: 0.35rem;
+  border-radius: 1rem;
+  background: #d6e0ef;
+}
+.home-picker .filters button[aria-pressed='true'] {
+  color: #1454b5;
   font-weight: 600;
 }
-dialog.home-picker .ability-list small {
-  font-size: 0.8rem;
+.home-picker .filters [aria-pressed='true'] span {
+  color: white;
+  background: #2366c7;
+}
+.home-picker .filters [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -0.25rem;
+  width: 64%;
+  height: 3px;
+  border-radius: 1rem;
+  background: #2366c7;
+}
+.home-picker :is(.ability-list, .hatsu-detail) {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #fbfcff;
+  border-radius: 1.1rem;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.home-picker .ability-list {
+  padding: 0.25rem;
+  scroll-padding: 0.25rem;
+}
+.home-picker .ability-list > button {
+  justify-content: flex-start;
+  gap: 0.85rem;
+  padding: 0.54rem 0.7rem;
+  width: 100%;
+  min-height: 61px;
+  text-align: left;
+  border-radius: 0.9rem;
+}
+.home-picker .ability-list > button.current {
+  background: #dfebff;
+}
+.home-picker :is(.ability-list, .equipped) button > span {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.12rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.home-picker :is(.catalogue, .equipped) strong {
+  font: 600 0.94rem/1.3 system-ui;
+}
+.home-picker .catalogue small {
+  color: #58677c;
+  font: 400 0.82rem/1.35 system-ui;
+}
+.home-picker .empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 2rem 0.8rem;
+  text-align: center;
   color: #536176;
 }
-dialog.home-picker .picker footer {
-  border: none;
+.home-picker .empty p {
+  margin: 0;
+  max-width: 15rem;
+}
+.home-picker .empty button {
+  color: #1854ab;
+  padding: 0 1rem;
+}
+.home-picker .equipped {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.2rem;
+}
+.home-picker .equipped button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.home-picker .equipped strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-picker .equipped .release {
+  color: #1253b6;
+  font-size: 0.83rem;
+}
+.home-picker .voyage-hint {
+  margin: 0.75rem 0.45rem;
+  font-weight: 500;
+}
+.home-picker .hatsu-detail {
+  padding: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.home-picker .identity {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-right: -0.5rem;
+}
+.home-picker .identity div {
+  flex: 1;
+  min-width: 0;
+}
+.home-picker .identity h3 {
+  font: 600 1.18rem/1.2 system-ui;
+  margin: 0 0 0.15rem;
+  color: #14223a;
+}
+.home-picker .identity span {
+  color: #536176;
+}
+.home-picker dl {
+  margin: 1rem 0 0.4rem;
+  border-top: 1px solid #dee5ef;
+}
+.home-picker dt {
+  font-weight: 600;
+  margin: 0.85rem 0 0.16rem;
+}
+.home-picker dd {
+  margin: 0;
+  color: #46556b;
+  line-height: 1.5;
+}
+.home-picker .training-note {
+  margin: 0.6rem 0.5rem 0;
+  color: #46556b;
   text-align: center;
-  font-size: 0.75rem;
-  color: #47566d;
+  font-size: 0.8rem;
+}
+.home-picker .detail-actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  padding: 0.65rem 0.3rem 0.1rem;
+}
+.home-picker .detail-actions button {
+  color: #164fa5;
+  background: #d2e3ff;
+  flex: 1;
+}
+.home-picker .detail-actions button:hover:not(:disabled) {
+  background: #b9d4ff;
+}
+.home-picker .detail-actions .primary {
+  background: #185bc1;
+  color: white;
+}
+.home-picker .detail-actions .primary:hover:not(:disabled) {
+  background: #114b9f;
+}
+.home-picker .uses details {
+  margin-top: 0.85rem;
+  border-radius: 0.9rem;
+  background: #e9eff7;
+  padding: 0 0.8rem;
+}
+.home-picker .uses details[open] {
+  color: #f4f8ff;
+  background: #152133;
+  padding-bottom: 0.8rem;
+}
+.home-picker .uses details > summary {
+  min-height: 44px;
+  color: inherit;
+  font: 500 0.9rem system-ui;
+}
+.home-picker .uses summary::after {
+  content: '';
+  margin-left: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.home-picker .uses [open] > summary::after {
+  transform: rotate(225deg);
+}
+@media (max-width: 370px) {
+  .home-picker .identity {
+    gap: 0.5rem;
+  }
+  .home-picker .hatsu-detail {
+    padding: 0.9rem;
+  }
+  .home-picker .detail-actions button {
+    font-size: 0.82rem;
+    padding-inline: 0.35rem;
+  }
+  .home-picker .ability-list > button {
+    gap: 0.55rem;
+  }
+  .home-picker h2 {
+    font-size: 1.05rem;
+  }
 }
 @media (max-height: 520px) {
   dialog.home-picker {
     inset: 0.5rem 0.75rem auto auto;
   }
-  dialog.home-picker .picker {
+  .home-picker .picker {
     height: calc(100dvh - 1rem);
   }
-  dialog.home-picker .picker footer {
-    display: none;
-  }
-  dialog.home-picker .picker header {
+  .home-picker header {
     padding-block: 0;
+  }
+  .home-picker .filters {
+    margin-block: 0;
   }
 }

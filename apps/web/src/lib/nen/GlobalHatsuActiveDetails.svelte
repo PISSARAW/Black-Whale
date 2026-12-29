@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores'
   import { reducedMotion } from '$lib/tour/comfort'
   import { link, locale, t } from '$lib/i18n'
   import AbilityActionWheel from './AbilityActionWheel.svelte'
@@ -8,7 +9,16 @@
 
   let { abilityId, name, owner }: { abilityId: string; name: string; owner: string } = $props()
   let selectedActionId = $state('')
-  const presentation = $derived(presentationFor(abilityId))
+  const presentation = $derived.by(() => {
+    const source = presentationFor(abilityId)
+    const limit = $page.data.spoilerFilter?.limit
+    if (!source || limit == null) return source
+    // A known ability can acquire new uses later than its first appearance.
+    const actions = source.actions.filter(
+      ({ entry }) => entry.source?.kind !== 'chapter' || entry.source.chapter <= limit,
+    )
+    return { ...source, actions }
+  })
   const actions = $derived(
     presentation?.actions.filter(({ entry }) => entry.visibility !== 'hidden') ?? [],
   )

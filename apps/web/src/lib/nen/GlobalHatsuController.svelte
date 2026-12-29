@@ -1,8 +1,5 @@
 <script lang="ts">
-  import { iconForHatsu } from '$lib/nen/hatsuIcons'
-  import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
-  import './home-picker.css'
-  import { cycleNavigationFocus } from '$lib/components/navigationDialog'
+  import HatsuIcon from './HatsuIcon.svelte'
   import { browser } from '$app/environment'
   import { onMount } from 'svelte'
   import { trackEvent } from '$lib/analytics/client'
@@ -19,6 +16,8 @@
     setReadableHatsus,
   } from './hatsuState.js'
   import { HATSU_PROFILES, hatsuById } from './hatsuRegistry.js'
+  import HomeHatsuPicker from './HomeHatsuPicker.svelte'
+  import HomeHatsuActive from './HomeHatsuActive.svelte'
   import HatsuPickerHeader from './HatsuPickerHeader.svelte'
   import { locale, routePath, t } from '$lib/i18n'
   import { localizeHatsu, localizeHatsuList } from '$lib/i18n/hatsu'
@@ -28,6 +27,7 @@
   import NenPractice from './NenPractice.svelte'
 
   let query = ''
+  let showActive = false
   let now = Date.now()
   let surface: ReturnType<typeof nenSurface>
 
@@ -52,15 +52,6 @@
   $: admitted = filtered.filter((profile) => !blockedIds.has(profile.id)).length
   $: activeIsBlocked = Boolean($activeHatsu) && hatsuIsBlocked($activeHatsu!, $hatsuGate)
 
-  function showPicker(dialog: HTMLDialogElement) {
-    dialog.showModal()
-    // Close before Svelte removes the dialog so the browser restores keyboard focus.
-    const destroy = hatsuPanelOpen.subscribe((open) => {
-      if (!open) dialog.close()
-    })
-    return { destroy }
-  }
-
   function formatRemaining(milliseconds: number) {
     const totalSeconds = Math.ceil(milliseconds / 1000)
     const minutes = Math.floor(totalSeconds / 60)
@@ -77,7 +68,10 @@
     let panelWasOpen = false
     const stopPanel = hatsuPanelOpen.subscribe((open) => {
       if (open && !panelWasOpen) trackEvent('hatsu_panel_open')
-      if (!open) query = ''
+      if (!open) {
+        query = ''
+        showActive = false
+      }
       panelWasOpen = open
     })
 
@@ -110,18 +104,24 @@
         <small>{$t.nen.zetsuCost}</small>
       </div>
     </section>
+  {:else if activeProfile && $routePath === '/'}
+    <HomeHatsuActive
+      profile={activeProfile}
+      inspect={() => {
+        showActive = true
+        hatsuPanelOpen.set(true)
+      }}
+    />
   {:else if activeProfile}
     <section class="active-card" style:--hatsu={activeProfile.color} aria-live="polite">
-      {#if $routePath !== '/'}
-        <button
-          class="sigil active"
-          onclick={() => hatsuPanelOpen.update((open) => !open)}
-          aria-label={$t.nen.changeHatsu}
-        >
-          <span class="aura-dot"></span>
-          NEN
-        </button>
-      {/if}
+      <button
+        class="sigil active"
+        onclick={() => hatsuPanelOpen.update((open) => !open)}
+        aria-label={$t.nen.changeHatsu}
+      >
+        <span class="aura-dot"></span>
+        NEN
+      </button>
       <div class="active-copy">
         <span class="eyebrow">{$t.nen.activeHatsu(activeProfile.owner)}</span>
         <strong>{activeProfile.name}</strong>
@@ -157,18 +157,7 @@
 
   {#if $hatsuPanelOpen}
     {#if $routePath === '/'}
-      <dialog
-        class="home-picker"
-        aria-label={$t.nen.pickerLabel}
-        use:showPicker
-        onkeydown={(event) => cycleNavigationFocus(event, event.currentTarget)}
-        oncancel={() => hatsuPanelOpen.set(false)}
-        onclick={(event) => {
-          if (event.target === event.currentTarget) hatsuPanelOpen.set(false)
-        }}
-      >
-        <div class="picker">{@render choices()}</div>
-      </dialog>
+      <HomeHatsuPicker profiles={localizedProfiles} {blockedIds} {showActive} />
     {:else}
       <div class="backdrop" onclick={() => hatsuPanelOpen.set(false)} role="presentation"></div>
       <section class="picker" aria-label={$t.nen.pickerLabel}>{@render choices()}</section>
@@ -188,7 +177,7 @@
         onclick={() => activateHatsu(profile)}
         style:--hatsu={profile.color}
       >
-        <span class="mini-sigil"><MangaIcon name={iconForHatsu(profile.kind)} /></span>
+        <span class="mini-sigil"><HatsuIcon kind={profile.kind} size={26} /></span>
         <span
           ><strong>{profile.name}</strong><small
             >{profile.owner} · {blockedIds.has(profile.id)
@@ -436,6 +425,8 @@
     cursor: not-allowed;
   }
   .ability-list button.blocked .mini-sigil {
+    opacity: 0.45;
+    filter: grayscale(1);
     border-color: #3a464f;
     background: transparent;
     box-shadow: none;

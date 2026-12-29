@@ -30,6 +30,8 @@ export const practiceOpen = writable(false)
 export const hatsuPanelOpen = writable(false)
 // Registered only while the home page owns the interactive voyage dialog.
 export const voyageHatsuAction = writable<(() => void) | null>(null)
+// A change requested from an exercise returns there when the picker closes.
+export const switchingVoyageHatsu = writable(false)
 export const emperorTimeLifeHours = writable(0)
 export const forcedZetsuUntil = writable(0)
 export const parallelFutureVisible = writable(false)

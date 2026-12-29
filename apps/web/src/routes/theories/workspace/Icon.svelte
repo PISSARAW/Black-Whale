@@ -1,5 +1,10 @@
 <script lang="ts">
   const paths = {
+    newspaper:
+      'M6 4h15v15a2 2 0 0 1-2 2H5m1-17v15a2 2 0 0 1-4 0V8h4m4 0h7m-7 4h2v4h-2zm6 0h1m-1 4h1',
+    pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+    more: 'M5 12h.2M12 12h.2M19 12h.2',
+    show: 'M2 12Q12 -4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
     search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
     library: 'M4 4v16m5-16v16m4-15 4-1 5 15-4 1z',
     swords:

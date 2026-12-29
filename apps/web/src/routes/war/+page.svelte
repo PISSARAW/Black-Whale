@@ -1,6 +1,5 @@
 <script lang="ts">
   import Movements from '$lib/war/movements/Movements.svelte'
-  import RoyalCouncil from '$lib/war/council/RoyalCouncil.svelte'
   import Desk from '$lib/war/desk/Desk.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { warPages } from '$lib/war/pages'
@@ -9,7 +8,7 @@
   import { link, locale } from '$lib/i18n'
   import { warTabs, warViews, type WarTab } from '$lib/war/tabs'
   import { readingCopy } from '$lib/reading/copy'
-  import { recapPath } from '$lib/reading/storylines'
+  import Journal from './journal/Journal.svelte'
   import type { PageData } from './$types'
   import './war.css'
   let { data }: { data: PageData } = $props()
@@ -53,7 +52,7 @@
 />
 {#snippet navigation()}
   <nav aria-label={fr ? 'Analyses' : 'Analysis'}>
-    {#each warViews as tab (tab)}
+    {#each warViews.filter((view) => panel.view !== 'recap' || view !== 'recap') as tab (tab)}
       <a href={jump(tab)} aria-current={tab === panel.view ? 'page' : undefined}>{title(tab)}</a>
     {/each}
     <a href={$link('/scenarios?chapter=' + data.chapter)}>{fr ? 'Scénarios' : 'Scenarios'}</a>
@@ -65,7 +64,7 @@
   {/key}
 {:else if panel.view === 'council'}
   {#key data.chapter}
-    <RoyalCouncil
+    <panel.RoyalCouncil
       princes={panel.princes}
       chapter={data.chapter}
       max={data.max}
@@ -75,6 +74,10 @@
   {/key}
 {:else if panel.view === 'cases'}
   <Desk files={panel.files} chapter={data.chapter} max={data.max} />
+{:else if panel.view === 'recap'}
+  {#key data}
+    <Journal {panel} {fr} range={data}>{@render navigation()}</Journal>
+  {/key}
 {:else}
   <div class="war-desk" data-hatsu-pass>
     <header>
@@ -134,40 +137,7 @@
         <a href={$link(documentPage.path)}>{fr ? 'Réinitialiser' : 'Reset'}</a>
       </form>
     {/key}
-    {#if panel.view === 'recap'}
-      <p>
-        {fr
-          ? 'Les derniers changements de chaque intrigue dans la période choisie.'
-          : 'Latest changes in each storyline for the selected period.'}
-      </p>
-      <div class="lanes">
-        {#each panel.stories as story (story.id)}
-          <section>
-            <h2><a href={$link(recapPath(story.id, data.chapter))}>{story.title} ↗</a></h2>
-            {#each story.chapters.slice(-2).reverse() as step (step.href)}
-              <article>
-                <small>Ch. {step.number}</small>
-                <h3><a href={$link(step.href)}>{step.title}</a></h3>
-                <p>{step.recap}</p>
-              </article>
-            {/each}
-          </section>
-        {:else}<p>{empty}</p>{/each}
-      </div>
-      {#if panel.crossings.length}<h2>{fr ? 'Croisements' : 'Intersections'}</h2>
-        {#each panel.crossings as cross (cross.key)}
-          <article>
-            <small>Ch. {cross.chapter}</small>
-            <p>
-              <a href={$link(cross.from.href)}>{cross.from.title}</a> ↔
-              <a href={$link(cross.to.href)}>{cross.to.title}</a>
-            </p>
-          </article>
-        {/each}{/if}
-      <a href={$link('/timeline/parallel?chapter=' + data.chapter)}
-        >{fr ? 'Ouvrir la chronologie parallèle' : 'Open parallel timeline'} →</a
-      >
-    {:else if panel.view === 'network'}
+    {#if panel.view === 'network'}
       <p>
         {fr
           ? 'Sélectionnez un nom pour suivre ses relations. Chaque ligne décrit un changement documenté à cette date.'

@@ -106,12 +106,13 @@
 
   $: surface = nenSurface($routePath)
   $: localizedWalk = $arabicWalk || $spanishWalk || $portugueseWalk
-  $: theoryWorkspace =
+  $: floatingWorkspace =
     !$theoryEdition &&
     $page.status === 200 &&
-    ['/theories', '/mysteries/[slug]', '/theories/arena', '/theories/arena/[comparison]'].includes(
+    (['/theories', '/mysteries/[slug]', '/theories/arena', '/theories/arena/[comparison]'].includes(
       $page.route.id ?? '',
-    )
+    ) ||
+      ($routePath === '/war' && $page.data.panel?.view === 'recap'))
   // Links from partial translations can change the document language and direction.
   $: reloadMenuLinks = localizedWalk || !!$theoryEdition
 
@@ -253,7 +254,7 @@
           <div class="menu-audio">
             <AmbientToggle />
           </div>
-          {#if theoryWorkspace}
+          {#if floatingWorkspace}
             <details class="workspace-links">
               <summary>{$t.layout.archiveSections}</summary>
               <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
@@ -301,7 +302,7 @@
 
   {#if $theoryEdition}
     <TheoryEditionNav />
-  {:else if !localizedWalk && !theoryWorkspace}
+  {:else if !localizedWalk && !floatingWorkspace}
     <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
   {/if}
 </div>

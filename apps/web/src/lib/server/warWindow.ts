@@ -1,3 +1,4 @@
+import { journalEntry } from './warJournal'
 import { hideoutClues } from './hideout'
 import { loadReadingKnowledgeGraph } from './reading-knowledge'
 import { loadReading, loadParallelTimeline } from './reading'
@@ -105,7 +106,13 @@ export async function warView(view: WarTab, filters: WindowFilters) {
       const rows = await loadParallelTimeline(chapter, locale)
       return {
         view,
-        stories: await reading(filters),
+        stories: (await reading(filters)).map((story) => ({
+          ...story,
+          chapters: story.chapters.map((step) => ({
+            ...step,
+            journal: journalEntry(step, story.id, filters),
+          })),
+        })),
         crossings: rows.filter((r) => r.chapter >= since).flatMap((r) => r.crossings),
       }
     }

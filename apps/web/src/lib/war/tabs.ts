@@ -1,5 +1,5 @@
 export const warTabs = {
-  recap: ['Catch up', 'Reprise'],
+  recap: ['Recap', 'Résumé'],
   network: ['Relations', 'Relations'],
   council: ['Royal council', 'Conseil royal'],
   cases: ['Mysteries', 'Mystères'],

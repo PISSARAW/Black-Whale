@@ -64,6 +64,7 @@ services:
       BODY_SIZE_LIMIT: '512K'
       DATABASE_URL: postgresql://${POSTGRES_USER:-bw_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-black_whale}
       CLASH_DATA_DIR: /var/lib/black-whale/state/clash
+      FACTIONS_DATA_DIR: /var/lib/black-whale/state/factions
       # Optional language model for the walk's finder. Empty means there is
       # none and the finder searches by name only, exactly as before.
       OLLAMA_URL: ${OLLAMA_URL:-}

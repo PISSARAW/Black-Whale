@@ -1,0 +1,211 @@
+.factions-app .board {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--board);
+  isolation: isolate;
+  container-type: inline-size;
+}
+.factions-app .board .paper {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  background-image: radial-gradient(circle, #bac2ce88 0.85px, transparent 1px);
+}
+.factions-app .board .paper:focus-visible {
+  outline-offset: -3px;
+}
+.factions-app .board .world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.factions-app .board .paper.moving,
+.factions-app .board .paper.moving button {
+  cursor: grabbing;
+}
+.factions-app .board .bar {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  border: 1px solid #d6dae0;
+  background: #fff;
+  box-shadow:
+    0 2px 6px #101e3310,
+    0 1px 2px #101e3308;
+  border-radius: 9px;
+  min-height: 38px;
+  padding: 2px;
+}
+.factions-app .board .picker {
+  top: 18px;
+  left: 18px;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 12px;
+}
+.factions-app .board .picker span::first-letter {
+  text-transform: uppercase;
+}
+.factions-app .board .picker select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+  color: #222;
+  background: white;
+}
+.factions-app .board .picker:focus-within {
+  outline: 2px solid var(--blue);
+}
+.factions-app .board .picker.tree {
+  background: #fff;
+  font-weight: 600;
+}
+.factions-app .board .zoom {
+  left: 18px;
+  bottom: 18px;
+}
+.factions-app .board .tools {
+  right: 18px;
+  bottom: 18px;
+}
+.factions-app .board i {
+  height: 20px;
+  width: 1px;
+  background: var(--rule);
+  margin: 0 2px;
+}
+.factions-app .board .value {
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 13px;
+}
+.factions-app .board .warning {
+  position: absolute;
+  bottom: 62px;
+  left: 16px;
+  background: white;
+  padding: 8px;
+  color: #8a4306;
+}
+.factions-app .board .unlinked {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 118px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--dim);
+  font-size: 14px;
+}
+.factions-app .board .unlinked button {
+  display: block;
+  margin: 8px auto;
+  color: var(--blue);
+}
+.factions-app .board .note {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  width: 170px;
+  max-height: 210px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: #fff1b0;
+  box-shadow: 0 4px 10px #38281424;
+  color: #473921;
+  font-size: 14px;
+  text-align: left;
+}
+.factions-app .sheet-popup {
+  width: min(380px, 94vw);
+  margin: auto;
+  border-radius: 14px;
+  background: white;
+  color: var(--text);
+  padding: 22px;
+}
+.factions-app .sheet-popup::backdrop {
+  background: #17203555;
+}
+.factions-app .sheet-popup form label {
+  font-weight: 650;
+  font-size: 17px;
+}
+.factions-app .sheet-popup textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  background: #fff6cd;
+  padding: 10px;
+  border-radius: 6px;
+  resize: vertical;
+}
+.factions-app .sheet-popup form p {
+  color: var(--dim);
+  font-size: 13px;
+}
+.factions-app .sheet-popup form div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.factions-app .sheet-popup form .delete {
+  color: #b02427;
+  margin-right: auto;
+}
+.factions-app .sheet-popup form button[type='submit'] {
+  background: var(--blue);
+  color: white;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+.factions-app .sheet-popup form button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 780px) {
+  .factions-app .board .picker {
+    top: 12px;
+    left: 12px;
+  }
+  .factions-app .board .zoom {
+    left: 12px;
+    bottom: 12px;
+  }
+  .factions-app .board .tools {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+.factions-app .board .unfold {
+  padding: 0 8px;
+  color: var(--blue);
+  font-size: 12px;
+}
+.factions-app .board .picker.tree {
+  max-width: calc(100% - 178px);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 36px;
+}
+@container (max-width:510px) {
+  .factions-app .board .picker.tree {
+    max-width: calc(100% - 100px);
+  }
+}

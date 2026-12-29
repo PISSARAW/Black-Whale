@@ -1,0 +1,331 @@
+.factions-app {
+  --text: #19212c;
+  --dim: #606976;
+  --blue: #205ac1;
+  --rule: #dfe3e8;
+  --board: #f6f7f9;
+  color-scheme: light;
+  height: calc(100dvh - var(--header-height));
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  font:
+    400 14px/1.4 system-ui,
+    sans-serif;
+  color: var(--text);
+  letter-spacing: normal;
+}
+.factions-app button {
+  cursor: pointer;
+}
+.factions-app button:disabled {
+  cursor: default;
+  color: #a6aeb9;
+}
+.factions-app :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.factions-app .tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.factions-app .tool:enabled:hover {
+  background: #e8ebef;
+}
+.factions-app .tool:active {
+  background: #dce1ea;
+}
+.factions-app svg {
+  flex: none;
+}
+.factions-tools {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 16px;
+  height: 62px;
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  z-index: 7;
+  background: white;
+}
+.factions-tools .start,
+.factions-tools .end,
+.factions-tools .date,
+.factions-tools .views,
+.factions-tools label,
+.factions-tools .views button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.factions-tools .end {
+  justify-content: flex-end;
+  gap: 4px;
+}
+.factions-tools .start h1 {
+  font: 670 22px/1.25 system-ui;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+.factions-tools .views {
+  background: #eff1f4;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+}
+.factions-tools .views button {
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  color: #555f6b;
+}
+.factions-tools .views button[aria-pressed='true'] {
+  background: white;
+  color: #1c2531;
+  box-shadow:
+    0 1px 3px #16213424,
+    0 0 0 1px #1724350a;
+}
+.factions-tools .views button:hover {
+  color: var(--blue);
+}
+.factions-tools .date {
+  gap: 0;
+  position: relative;
+  margin-right: 8px;
+  padding-right: 8px;
+}
+.factions-tools .date:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  height: 22px;
+  border-right: 1px solid var(--rule);
+}
+.factions-tools .date button {
+  width: 28px;
+}
+.factions-tools .date label {
+  position: relative;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 0 4px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.factions-tools .date label:focus-within {
+  outline: 2px solid var(--blue);
+}
+.factions-tools label:hover {
+  color: var(--blue);
+}
+.factions-tools select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.factions-tools .copied {
+  position: absolute;
+  right: 16px;
+  top: calc(100% + 8px);
+  background: #26303b;
+  color: white;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.factions-content {
+  --left: 0px;
+  --right: 0px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.factions-content.with-index {
+  --left: clamp(240px, 19vw, 288px);
+}
+.factions-content.with-info {
+  --right: clamp(306px, 24vw, 368px);
+}
+.factions-content .directory {
+  grid-column: 1;
+  grid-row: 1;
+}
+.factions-content .board {
+  grid-column: 2;
+  grid-row: 1;
+}
+.factions-content .inspector {
+  grid-column: 3;
+  grid-row: 1;
+}
+.factions-app .veil {
+  position: absolute;
+  inset: 0;
+  background: #101b2c2e;
+  z-index: 5;
+}
+.factions-app .veil.lower {
+  z-index: 3;
+}
+.factions-app .no-factions {
+  margin: auto;
+  padding: 20px;
+}
+@media (max-width: 1050px) {
+  .factions-content.with-index {
+    --left: 0px;
+  }
+  .factions-content .directory {
+    grid-column: 1/-1;
+  }
+  .factions-content .directory.directory {
+    z-index: 6;
+  }
+  .factions-tools {
+    grid-template-columns: auto 1fr auto;
+  }
+  .factions-tools .views {
+    justify-self: center;
+  }
+}
+@media (max-width: 780px) {
+  .factions-tools {
+    height: auto;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 48px 45px;
+    padding: 1px 10px 5px;
+  }
+  .factions-tools .views {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-self: stretch;
+  }
+  .factions-tools .views button {
+    flex: 1;
+    justify-content: center;
+    min-height: 34px;
+  }
+  .factions-tools .start {
+    gap: 3px;
+  }
+  .factions-tools .start h1 {
+    font-size: 19px;
+  }
+  .factions-tools .end {
+    gap: 1px;
+  }
+  .factions-tools .date {
+    margin: 0;
+    padding: 0;
+  }
+  .factions-tools .date:after,
+  .factions-tools .date label svg:first-child {
+    display: none;
+  }
+  .factions-content.with-info {
+    --right: 0px;
+  }
+  .factions-content {
+    grid-template-rows: minmax(0, 1fr) 64px;
+  }
+  .factions-content .directory,
+  .factions-content .inspector {
+    grid-column: 1/-1;
+    grid-row: 1/-1;
+  }
+  .factions-content .inspector.inspector {
+    z-index: 4;
+  }
+  .factions-app .preview-faction {
+    grid-area: 2/2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    text-align: left;
+    background: white;
+    border-top: 1px solid var(--rule);
+  }
+  .preview-faction span {
+    flex: 1;
+  }
+  .preview-faction strong {
+    font-weight: 620;
+    font-size: 15px;
+  }
+  .preview-faction small {
+    display: block;
+    color: var(--dim);
+    font-size: 12px;
+  }
+  .factions-app .tool {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .factions-tools .date .tool {
+    min-width: 28px;
+  }
+}
+@media (max-width: 365px) {
+  .factions-tools .date .tool {
+    display: none;
+  }
+  .factions-tools .views button {
+    padding: 0 5px;
+  }
+}
+/* Avoid covering a phone's canvas with desktop panes before hydration. */
+@media (max-width: 1050px) {
+  .factions-content:has(.board[aria-busy='true']) .directory {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .factions-content:has(.board[aria-busy='true']) .inspector {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  .factions-tools .views button {
+    padding: 0 10px;
+  }
+  .factions-tools .views button svg {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .factions-tools .views button {
+    padding: 0 6px;
+    font-size: 12px;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .factions-tools .views button:last-child {
+    flex: 1.3;
+  }
+}
+@media (max-width: 365px) {
+  .factions-tools .views button {
+    font-size: 11px;
+    padding: 0 3px;
+  }
+}

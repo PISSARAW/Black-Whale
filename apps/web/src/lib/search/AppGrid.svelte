@@ -1,39 +1,37 @@
 <script lang="ts">
-  import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
-  import type { MangaIconName } from '$lib/components/icons/mangaIcons'
   import AppIcon from './AppIcon.svelte'
   import { link, locale, routePath } from '$lib/i18n'
   type Destination = { href: string; label: string }
   let { close, additional }: { close: () => void; additional: Destination[] } = $props()
   const apps = [
-    ['/hunter', 'aura', 'Hunter ID', 'Hunter ID'],
-    ['/discover/feed', 'compass', 'Discover', 'Découvrir'],
-    ['/news', 'scroll', 'Hunter News', 'Hunter News'],
-    ['/alerts', 'pendulum', 'Hunter Alerts', 'Hunter Alerts'],
-    ['/', 'search', 'Search', 'Recherche'],
-    ['/journeys', 'compass', 'Journeys', 'Parcours'],
-    ['/earth', 'compass', 'Hunter Earth', 'Hunter Earth'],
-    ['/ship', 'compass', 'Map', 'Carte'],
-    ['/my-maps', 'compass', 'Hunter My Maps', 'Mes cartes'],
-    ['/tour', 'whale', 'Tour', 'Visite'],
-    ['/characters', 'book', 'Characters', 'Personnages'],
-    ['/timeline', 'pendulum', 'Timeline', 'Chronologie'],
-    ['/relationships', 'factions', 'Factions', 'Factions'],
-    ['/nen-academy', 'aura', 'Nen Academy', 'Nen Academy'],
-    ['/nen-archive', 'aura', 'NenDex', 'NenDex'],
-    ['/war', 'scroll', 'Recap', 'Résumé'],
-    ['/war?view=knowledge', 'eye', 'Who knows?', 'Qui sait quoi ?'],
-    ['/theories', 'question', 'Theories', 'Théories'],
-    ['/war?view=cases', 'scales', 'Mysteries', 'Mystères'],
-    ['/war?view=council', 'crown', 'Council', 'Conseil'],
-    ['/war?view=positions', 'pendulum', 'Movements', 'Déplacements'],
-    ['/cinema', 'play', 'Cinema', 'Cinéma'],
-    ['/tour/modes', 'swords', 'Play', 'Jouer'],
-    ['/results', 'book', 'Assistant', 'Assistant'],
-    ['/archive-coverage', 'scroll', 'Coverage', 'Couverture'],
-    ['/war?view=network', 'factions', 'Relations', 'Relations'],
-    ['/scenarios', 'scales', 'Scenarios', 'Scénarios'],
-    ['/simulations', 'flask', 'Lab', 'Labo'],
+    ['/hunter', 'Hunter ID', 'Hunter ID'],
+    ['/discover/feed', 'Discover', 'Découvrir'],
+    ['/news', 'Hunter News', 'Hunter News'],
+    ['/alerts', 'Hunter Alerts', 'Hunter Alerts'],
+    ['/', 'Search', 'Recherche'],
+    ['/journeys', 'Journeys', 'Parcours'],
+    ['/earth', 'Hunter Earth', 'Hunter Earth'],
+    ['/ship', 'Map', 'Carte'],
+    ['/my-maps', 'Hunter My Maps', 'Mes cartes'],
+    ['/tour', 'Tour', 'Visite'],
+    ['/characters', 'Characters', 'Personnages'],
+    ['/timeline', 'Timeline', 'Chronologie'],
+    ['/relationships', 'Factions', 'Factions'],
+    ['/nen-academy', 'Nen Academy', 'Nen Academy'],
+    ['/nen-archive', 'NenDex', 'NenDex'],
+    ['/war', 'Recap', 'Résumé'],
+    ['/war?view=knowledge', 'Who knows?', 'Qui sait quoi ?'],
+    ['/theories', 'Theories', 'Théories'],
+    ['/war?view=cases', 'Mysteries', 'Mystères'],
+    ['/war?view=council', 'Council', 'Conseil'],
+    ['/war?view=positions', 'Movements', 'Déplacements'],
+    ['/cinema', 'Cinema', 'Cinéma'],
+    ['/tour/modes', 'Play', 'Jouer'],
+    ['/results', 'Assistant', 'Assistant'],
+    ['/archive-coverage', 'Coverage', 'Couverture'],
+    ['/war?view=network', 'Relations', 'Relations'],
+    ['/scenarios', 'Scenarios', 'Scénarios'],
+    ['/simulations', 'Lab', 'Labo'],
   ] as const
   const first = [
     '/hunter',
@@ -54,12 +52,10 @@
   ]
 
   function destinations() {
-    const all: (Destination & { icon?: MangaIconName })[] = apps.map(([href, icon, en, fr]) => ({
+    const all: Destination[] = apps.map(([href, en, fr]) => ({
       href,
-      icon,
       label: $locale === 'fr' ? fr : en,
     }))
-    if ($routePath !== '/') return [all]
     for (const entry of additional) {
       if (!all.some((item) => item.href === entry.href)) all.push(entry)
     }
@@ -69,7 +65,7 @@
   const groups = $derived(destinations())
 </script>
 
-<nav aria-label="Applications" class:landing={$routePath === '/'}>
+<nav aria-label="Applications">
   {#each groups as group, i (i)}
     <div class="apps">
       {#each group as app (app.href)}
@@ -85,11 +81,7 @@
             input?.scrollIntoView({ block: 'center', behavior: 'instant' })
           }}
         >
-          {#if $routePath === '/'}
-            <AppIcon href={app.href} />
-          {:else}
-            <MangaIcon name={app.icon ?? 'book'} size="1.65rem" />
-          {/if}
+          <AppIcon href={app.href} />
           <span>{app.label}</span>
           {#if app.href === '/news'}<small
               >{$locale === 'fr' ? 'Bientôt disponible' : 'Coming soon'}</small
@@ -104,49 +96,20 @@
   .apps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem;
+    padding: 0.5rem 0.25rem;
+    border-radius: 1.4rem;
+    background: #f8fafd;
+  }
+  .apps + .apps {
+    margin-top: 0.5rem;
   }
   a {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.55rem;
-    padding: 0.85rem 0;
-    border-radius: 0.75rem;
-    color: var(--text-primary);
     text-decoration: none;
-    font-size: 0.81rem;
     overflow-wrap: anywhere;
-  }
-  small {
-    color: #efc785;
-    font-size: 0.71rem;
-    line-height: 1.25;
-    margin-top: -0.25rem;
-  }
-  a:is(:hover, :focus-visible) {
-    background: #ffffff12;
-  }
-  nav:not(.landing) a :global(svg) {
-    color: #efc785;
-  }
-  nav:not(.landing) a:nth-child(3n + 2) :global(svg) {
-    color: #8fced8;
-  }
-  nav:not(.landing) a:nth-child(3n) :global(svg) {
-    color: #c3b9eb;
-  }
-  .landing .apps {
-    gap: 0;
-    padding: 0.5rem 0.25rem;
-    border-radius: 1.4rem;
-    background: #f8fafd;
-  }
-  .landing .apps + .apps {
-    margin-top: 0.5rem;
-  }
-  .landing a {
     padding: 0.85rem 0.12rem 0.55rem;
     min-height: 5.85rem;
     gap: 0.45rem;
@@ -155,18 +118,21 @@
     border-radius: 1rem;
     hyphens: auto;
   }
-  .landing a:is(:hover, :focus-visible) {
+  a:is(:hover, :focus-visible) {
     background: #e2edff;
   }
-  .landing a:focus-visible {
+  a:focus-visible {
     outline: 2px solid #2966b0;
     outline-offset: -2px;
   }
-  .landing small {
+  small {
+    font-size: 0.71rem;
+    line-height: 1.25;
+    margin-top: -0.25rem;
     color: #64522b;
   }
   @media (max-width: 370px) {
-    .landing a {
+    a {
       font-size: 0.78rem;
       min-height: 5.25rem;
     }

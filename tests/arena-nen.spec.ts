@@ -49,3 +49,29 @@ test('Arena Nen shows En range and clears it in Zetsu on keyboard and touch', as
   await expect(shu).toBeDisabled()
   expect(errors).toEqual([])
 })
+
+test('the shared Nen search takes keyboard input without firing arena commands', async ({
+  page,
+}) => {
+  await page.goto('/fr/arena')
+  const launcher = page.locator('.hatsu-dock .launcher')
+  const picker = page.locator('dialog.hatsu-picker')
+  await expect(async () => {
+    if (!(await picker.isVisible())) await launcher.click()
+    await expect(picker.locator('.gate-hint')).toBeVisible({ timeout: 1000 })
+  }).toPass({ timeout: 15000 })
+  const field = picker.getByRole('textbox')
+  await field.pressSequentially('texture')
+  await expect(field).toHaveValue('texture')
+  await expect(picker.getByRole('button', { name: /Texture Surprise/ })).toBeDisabled()
+  await field.press('Enter')
+  await expect(field).toBeFocused()
+  await field.fill('bungee')
+  await field.press('Enter')
+  await expect(picker.locator('.hatsu-detail')).toContainText('Bungee Gum')
+  await expect(picker.locator('.voyage-action')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(field).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(launcher).toBeFocused()
+})

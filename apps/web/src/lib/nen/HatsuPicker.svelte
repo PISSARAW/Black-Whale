@@ -12,21 +12,25 @@
     deactivateHatsu,
     hatsuPanelOpen,
     switchingVoyageHatsu,
-    voyageHatsuAction,
     hatsuGate,
   } from './hatsuState'
   import { indexHatsu, normalizeHatsu, readHatsuFavorites, saveHatsuFavorites } from './hatsuPicker'
   import type { HatsuProfile } from './hatsuRegistry'
-  import './home-picker.css'
+  import { surfaceHint, usesSiteEffects, type NenSurface } from './surface'
+  import './hatsu-picker.css'
 
   let {
     profiles,
     blockedIds,
     showActive,
+    surface,
+    train,
   }: {
     profiles: HatsuProfile[]
     blockedIds: Set<string>
     showActive: boolean
+    surface: NenSurface
+    train?: (() => void) | null
   } = $props()
 
   const fr = $derived($locale === 'fr')
@@ -42,7 +46,12 @@
 
   const active = $derived(profiles.find((p) => p.id === $activeHatsu?.id))
   const detail = $derived(profiles.find((p) => p.id === selected))
-  const index = $derived(profiles.map(indexHatsu))
+  // Put usable techniques first without changing the order within either group.
+  const index = $derived(
+    profiles
+      .map(indexHatsu)
+      .sort((a, b) => Number(blockedIds.has(a.profile.id)) - Number(blockedIds.has(b.profile.id))),
+  )
   const terms = $derived(normalizeHatsu(query).split(' '))
   const results = $derived(
     index
@@ -52,6 +61,11 @@
   const saved = $derived(results.filter((p) => favorites.includes(p.id)))
   const pinned = $derived(!query && !favoritesOnly && !$switchingVoyageHatsu ? active : undefined)
   const visible = $derived(favoritesOnly ? saved : results.filter((p) => p !== pinned))
+
+  const admitted = $derived(
+    (favoritesOnly ? saved : results).filter((p) => !blockedIds.has(p.id)).length,
+  )
+  const selectable = ':scope > button:not(:disabled)'
 
   function show(dialog: HTMLDialogElement) {
     dialog.showModal()
@@ -97,17 +111,18 @@
     field.focus()
   }
   function keyboard(event: KeyboardEvent, dialog: HTMLDialogElement) {
+    event.stopPropagation()
     cycleNavigationFocus(event, dialog)
     if (detail || event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return
     if (event.key === 'Enter' && event.target === field) {
       event.preventDefault()
-      list.querySelector<HTMLButtonElement>(':scope > button')?.click()
+      list.querySelector<HTMLButtonElement>(selectable)?.click()
     } else if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
       moveFocus(event)
     }
   }
   function moveFocus(event: KeyboardEvent) {
-    const buttons = Array.from(list.querySelectorAll<HTMLButtonElement>(':scope > button'))
+    const buttons = Array.from(list.querySelectorAll<HTMLButtonElement>(selectable))
     const position = buttons.findIndex((button) => button === event.target)
     if (event.target !== field && position < 0) return
     event.preventDefault()
@@ -116,10 +131,10 @@
     if (next < 0) field.focus()
     else buttons[next]?.focus()
   }
-  function equip(profile: HatsuProfile, train = false) {
+  function equip(profile: HatsuProfile, startTraining = false) {
     if (profile.id === active?.id) close()
     else if (!activateHatsu(profile)) return
-    if (train) $voyageHatsuAction?.()
+    if (startTraining) train?.()
   }
   function release() {
     deactivateHatsu()
@@ -140,7 +155,7 @@
 {/snippet}
 
 <dialog
-  class="home-picker"
+  class="hatsu-picker"
   aria-labelledby="nen-title"
   use:show
   onkeydown={(e) => keyboard(e, e.currentTarget)}
@@ -153,7 +168,7 @@
     if (e.target === e.currentTarget) close()
   }}
 >
-  <div class="picker">
+  <section class="picker" aria-label={$t.nen.pickerLabel}>
     <header>
       {#if detail}
         <button
@@ -184,6 +199,7 @@
       {@const current = detail.id === active?.id}
       {@const starred = favorites.includes(detail.id)}
       {@const blocked = blockedIds.has(detail.id)}
+      {@const hint = surfaceHint(surface, detail, { fr, equipped: !!$hatsuGate?.equip })}
       <div class="hatsu-detail">
         <div class="identity">
           <HatsuIcon kind={detail.kind} size={48} />
@@ -212,12 +228,19 @@
           <dd>{detail.cost}</dd>
           <dt>Conditions</dt>
           <dd>{detail.rule}</dd>
+          {#if !blocked && surface !== 'practice' && hint !== detail.instruction && hint !== detail.rule}
+            <dt>{fr ? 'Sur cette page' : 'On this page'}</dt>
+            <dd>{hint}</dd>
+          {/if}
         </dl>
         {#if blocked && $hatsuGate}<p>{$hatsuGate.reason}</p>{/if}
         {#if current && !blocked}
           {#if detail.kind === 'infection'}<a href={$link('/tour/morena')} onclick={close}
               >{fr ? 'Table de Morena' : 'Morena’s table'}</a
             >{/if}
+          {#if surface === 'site' && usesSiteEffects('map', detail) && !usesSiteEffects(surface, detail)}
+            <a href={$link('/ship')} onclick={close}>{fr ? 'Carte' : 'Map'}</a>
+          {/if}
           <div class="uses">
             <GlobalHatsuActiveDetails
               abilityId={detail.id}
@@ -227,7 +250,7 @@
           </div>
         {/if}
       </div>
-      {#if !current && !blocked && $voyageHatsuAction && !$switchingVoyageHatsu}
+      {#if !current && !blocked && train && !$switchingVoyageHatsu}
         <p class="training-note" id="training-note">
           {fr
             ? 'L’entraînement active ce Hatsu et ouvre La Traversée.'
@@ -247,7 +270,7 @@
               >{fr ? 'Activer' : 'Activate'}</button
             >
           {/if}
-          {#if $voyageHatsuAction}
+          {#if train}
             <button
               class="voyage-action"
               aria-describedby={current || blocked ? undefined : 'training-note'}
@@ -288,6 +311,9 @@
           >{fr ? 'Favoris' : 'Favorites'} <span>{saved.length}</span></button
         >
       </div>
+      {#if $hatsuGate}
+        <p class="gate-hint" role="status">{$t.nen.gateFooter(admitted, $hatsuGate.reason)}</p>
+      {/if}
       {#if $switchingVoyageHatsu}
         <p class="voyage-hint">
           {fr ? 'Choisissez un Hatsu pour La Traversée.' : 'Choose an ability for The Crossing.'}
@@ -296,8 +322,13 @@
         <div class="equipped">
           <button onclick={(e) => inspect(pinned, e.currentTarget)}
             ><HatsuIcon kind={pinned.kind} size={28} /><span
-              ><small>{fr ? 'Hatsu actif' : 'Active Hatsu'}</small><strong>{pinned.name}</strong
-              ></span
+              ><small
+                >{blockedIds.has(pinned.id)
+                  ? $t.nen.gateBadge
+                  : fr
+                    ? 'Hatsu actif'
+                    : 'Active Hatsu'}</small
+              ><strong>{pinned.name}</strong></span
             ></button
           >
           <button class="release" onclick={release}>{fr ? 'Désactiver' : 'Deactivate'}</button>
@@ -306,12 +337,19 @@
       <div class="ability-list" bind:this={list}>
         {#each visible as profile (profile.id)}
           <button
+            disabled={blockedIds.has(profile.id)}
+            title={blockedIds.has(profile.id) ? $hatsuGate?.reason : undefined}
             class:current={active?.id === profile.id}
             aria-current={active?.id === profile.id ? 'true' : undefined}
             onclick={(e) => inspect(profile, e.currentTarget)}
           >
             <HatsuIcon kind={profile.kind} />
-            <span><strong>{profile.name}</strong><small>{profile.owner}</small></span>
+            <span
+              ><strong>{profile.name}</strong><small
+                >{profile.owner}{#if blockedIds.has(profile.id)}
+                  · {$t.nen.gateBadge}{/if}</small
+              ></span
+            >
             {#if favorites.includes(profile.id)}{@render favoriteStar(true)}{/if}
             <svg
               width="18"
@@ -348,5 +386,5 @@
         {/each}
       </div>
     </div>
-  </div>
+  </section>
 </dialog>

@@ -236,13 +236,25 @@
     font-size: 0.68rem;
   }
 }
-/* Keep the active Nen card clear of the timeline even when its selector opens. */
-body:has(.ship-workspace) .hatsu-dock.on-ship:has(.active-card) {
-  bottom: clamp(1rem, calc(var(--ship-timeline-inset, 4.5rem) + 0.5rem), 60dvh);
+/* Reserve the timeline for both the active technique and its visual effect. */
+body:has(.ship-workspace) {
+  --ship-nen-bottom: clamp(1rem, calc(var(--ship-timeline-inset, 4.5rem) + 0.5rem), 60dvh);
+}
+body:has(.ship-workspace) .hatsu-dock.on-ship:has(.active-card),
+body:has(.ship-workspace) .world-effect .visual-signature {
+  bottom: var(--ship-nen-bottom);
+}
+@media (max-width: 700px) {
+  body:has(.ship-workspace) .world-effect .visual-signature {
+    bottom: calc(var(--ship-nen-bottom) + 4.75rem);
+  }
 }
 
-/* Keep the 37rem card beside the 22rem room sheet, or below the map when
+/* Keep the card beside the room sheet, or below the map when
    both no longer fit. The open picker still needs its viewport anchor. */
+body:has(.ship-workspace .location-panel) .world-effect .visual-signature {
+  bottom: calc(var(--ship-nen-bottom) + 4.75rem);
+}
 body:has(.ship-workspace .location-panel) .hatsu-dock.on-ship:has(.active-card):not(:has(.picker)) {
   right: auto;
   left: 1rem;

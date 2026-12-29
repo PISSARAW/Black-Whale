@@ -1,20 +1,26 @@
 <script lang="ts">
-  import VoyageIcon from './VoyageIcon.svelte'
+  import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
   import { t } from '$lib/i18n'
   import { activeHatsu, forcedZetsuUntil, hatsuPanelOpen } from '$lib/nen/hatsuState'
+  let { floating = false }: { floating?: boolean } = $props()
+  const label = $derived($activeHatsu ? $t.nen.changeHatsu : $t.nen.activateAHatsu)
 </script>
 
 <button
   class="nen-toggle"
+  class:launcher={floating && !$activeHatsu}
+  class:compact={floating && !!$activeHatsu}
   class:active={!!$activeHatsu}
   type="button"
   disabled={!!$forcedZetsuUntil}
-  aria-label={`NEN · ${$activeHatsu ? $t.nen.changeHatsu : $t.nen.activateAHatsu}`}
+  aria-label={floating ? label : `NEN · ${label}`}
+  title={label}
   aria-expanded={$hatsuPanelOpen}
   aria-haspopup="dialog"
   onclick={() => hatsuPanelOpen.set(true)}
 >
-  <VoyageIcon name={$activeHatsu ? 'hatsu' : 'aura'} /> NEN
+  <VoyageIcon name={$activeHatsu ? 'hatsu' : 'aura'} />{#if !floating || !$activeHatsu}
+    NEN{/if}
 </button>
 
 <style>
@@ -46,6 +52,22 @@
       padding-inline: 0.3rem;
       font-size: 0.8125rem;
     }
+  }
+  .nen-toggle.launcher {
+    background: #101c2a;
+    border: 1px solid #ffffff38;
+    box-shadow: 0 3px 14px #0005;
+    padding-inline: 0.85rem;
+    font: 500 0.875rem system-ui;
+  }
+  .nen-toggle.launcher:hover {
+    background: #233649;
+  }
+  .nen-toggle.compact {
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    padding: 0;
   }
   .nen-toggle:disabled {
     opacity: 0.55;

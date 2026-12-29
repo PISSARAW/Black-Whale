@@ -3596,7 +3596,7 @@ export const en = {
      * What the dock says where only some techniques work. The room supplies
      * the reason — the dock is site-wide and knows nothing about card tables.
      */
-    gateBadge: 'Nothing to do here',
+    gateBadge: 'Unavailable here',
     gateFooter: (usable: number, reason: string) => `${usable} usable here · ${reason}`,
     why: 'WHY?',
     conditions: 'CONDITIONS',

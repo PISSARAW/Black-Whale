@@ -1,22 +1,40 @@
 <script lang="ts">
   import { locale, t } from '$lib/i18n'
+  import NenButton from './NenButton.svelte'
   import HatsuIcon from './HatsuIcon.svelte'
   import type { HatsuProfile } from './hatsuRegistry'
-  import { deactivateHatsu, hatsuPanelOpen, voyageHatsuAction } from './hatsuState'
-  let { profile, inspect }: { profile: HatsuProfile; inspect: () => void } = $props()
+  import { deactivateHatsu, hatsuPanelOpen, hatsuGate, hatsuIsBlocked } from './hatsuState'
+  let {
+    profile,
+    inspect,
+    train,
+    floating,
+  }: {
+    profile: HatsuProfile
+    inspect: () => void
+    train?: (() => void) | null
+    floating: boolean
+  } = $props()
+  const blocked = $derived(hatsuIsBlocked(profile, $hatsuGate))
 </script>
 
-<section class="active-card" class:concealed={$hatsuPanelOpen} aria-live="polite">
-  <button type="button" class="active-copy" onclick={inspect} title={$t.nen.changeHatsu}>
+<section class="active-card" class:floating class:concealed={$hatsuPanelOpen} aria-live="polite">
+  {#if floating}<NenButton floating />{/if}
+  <button
+    type="button"
+    class="active-copy"
+    onclick={inspect}
+    title={blocked ? $hatsuGate?.reason : profile.name}
+  >
     <HatsuIcon kind={profile.kind} size={31} />
     <span
-      ><small>{$locale === 'fr' ? 'Hatsu actif' : 'Active Hatsu'}</small><strong
-        >{profile.name}</strong
-      ></span
+      ><small
+        >{blocked ? $t.nen.gateBadge : $locale === 'fr' ? 'Hatsu actif' : 'Active Hatsu'}</small
+      ><strong>{profile.name}</strong></span
     >
   </button>
-  {#if $voyageHatsuAction}
-    <button type="button" class="train" onclick={$voyageHatsuAction}>
+  {#if train}
+    <button type="button" class="train" onclick={train}>
       {$locale === 'fr' ? 'S’entraîner' : 'Train'}
     </button>
   {/if}
@@ -79,6 +97,7 @@
     color: #4b617d;
   }
   .release {
+    flex: none;
     width: 44px;
     font-size: 1.4rem;
   }
@@ -91,7 +110,15 @@
   button:hover {
     background: #c1d9fa;
   }
+  @media (max-width: 390px) {
+    .floating .active-copy :global(svg) {
+      display: none;
+    }
+  }
   @media (max-width: 370px) {
+    .floating .active-copy {
+      padding-inline: 0.1rem;
+    }
     .active-copy {
       gap: 0.3rem;
     }

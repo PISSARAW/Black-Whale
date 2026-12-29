@@ -12,6 +12,8 @@ function isTabStop(element: HTMLElement): boolean {
 
 /** Keep Tab inside the modal even on browsers that can tab into browser chrome. */
 export function cycleNavigationFocus(event: KeyboardEvent, dialog: HTMLDialogElement): void {
+  // Closing an overlay must not dismiss a map panel or exit an immersive view underneath.
+  if (event.key === 'Escape') event.stopPropagation()
   if (event.key !== 'Tab' || event.defaultPrevented) return
   const elements = [...dialog.querySelectorAll<HTMLElement>(TAB_STOPS)].filter(isTabStop)
   const active = document.activeElement

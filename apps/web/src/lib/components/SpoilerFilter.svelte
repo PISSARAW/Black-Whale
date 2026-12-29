@@ -7,12 +7,10 @@
     limit,
     chapters,
     compact = false,
-    featured = false,
   }: {
     limit: number | null
     chapters: { first: number; last: number } | null
     compact?: boolean
-    featured?: boolean
   } = $props()
 
   // A plain form posting to /spoiler-limit: the cap is a cookie every loader
@@ -22,9 +20,6 @@
   // back on `redirectTo`.
   let redirectTo = $derived(`${$page.url.pathname}${$page.url.search}`)
 
-  let summary = $derived(
-    limit === null ? $t.layout.spoiler.summaryFull : $t.layout.spoiler.summaryLimited(limit),
-  )
   let details: HTMLDetailsElement
   let open = $state(false)
   const fr = $derived($locale === 'fr')
@@ -35,7 +30,6 @@
   }
 
   $effect(() => {
-    if (!featured) return
     if (!open) {
       details.querySelector('form')?.reset()
       return
@@ -45,6 +39,7 @@
     }
     function escape(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
+      event.stopPropagation()
       closePanel()
     }
     document.addEventListener('pointerdown', dismiss)
@@ -58,48 +53,35 @@
   })
 </script>
 
-<details bind:this={details} bind:open class="spoiler-filter" class:compact class:featured>
-  <summary
-    aria-label={featured ? undefined : $t.layout.spoiler.label}
-    title={$t.layout.spoiler.intro}
-  >
-    {#if featured}
-      <VoyageIcon name={filterIcon} />
-      <span class="filter-label">
-        {$locale === 'fr' ? 'Anti-spoilers' : 'Spoiler filter'}
-        <span class="filter-state" class:inactive={limit === null}
-          >{limit === null ? ($locale === 'fr' ? 'Désactivé' : 'Off') : `Ch. ${limit}`}</span
-        >
-      </span>
-    {:else}
-      <i class="dot" class:capped={limit !== null} aria-hidden="true"></i>
-      <span>{summary}</span>
-    {/if}
+<details bind:this={details} bind:open class="spoiler-filter" class:compact>
+  <summary title={$t.layout.spoiler.intro}>
+    <VoyageIcon name={filterIcon} />
+    <span class="filter-label">
+      {$locale === 'fr' ? 'Anti-spoilers' : 'Spoiler filter'}
+      <span class="filter-state" class:inactive={limit === null}
+        >{limit === null ? ($locale === 'fr' ? 'Désactivé' : 'Off') : `Ch. ${limit}`}</span
+      >
+    </span>
   </summary>
 
   <form class="panel" method="POST" action="/spoiler-limit">
     <input type="hidden" name="redirectTo" value={redirectTo} />
 
-    {#if featured}
-      <header>
-        <strong><VoyageIcon name={filterIcon} />{fr ? 'Anti-spoilers' : 'Spoiler filter'}</strong>
-        <button type="button" class="dismiss" aria-label={$t.common.close} onclick={closePanel}
-          >×</button
-        >
-      </header>
-      <p class="intro">
-        {limit === null
-          ? fr
-            ? 'Le filtre est désactivé. Choisissez le dernier chapitre lu pour masquer la suite.'
-            : 'The filter is off. Choose the last chapter you read to hide later events.'
-          : fr
-            ? `Les événements après le chapitre ${limit} sont masqués.`
-            : `Events after chapter ${limit} are hidden.`}
-      </p>
-    {:else}
-      <p class="intro">{$t.layout.spoiler.intro}</p>
-    {/if}
-
+    <header>
+      <strong><VoyageIcon name={filterIcon} />{fr ? 'Anti-spoilers' : 'Spoiler filter'}</strong>
+      <button type="button" class="dismiss" aria-label={$t.common.close} onclick={closePanel}
+        >×</button
+      >
+    </header>
+    <p class="intro">
+      {limit === null
+        ? fr
+          ? 'Le filtre est désactivé. Choisissez le dernier chapitre lu pour masquer la suite.'
+          : 'The filter is off. Choose the last chapter you read to hide later events.'
+        : fr
+          ? `Les événements après le chapitre ${limit} sont masqués.`
+          : `Events after chapter ${limit} are hidden.`}
+    </p>
     <label>
       <span>{$t.layout.spoiler.chapterField}</span>
       <input
@@ -111,11 +93,7 @@
         min={chapters?.first ?? 0}
         max={chapters?.last}
         defaultValue={limit ?? ''}
-        placeholder={featured
-          ? fr
-            ? 'N° de chapitre'
-            : 'Chapter number'
-          : String(chapters?.last ?? '')}
+        placeholder={fr ? 'N° de chapitre' : 'Chapter number'}
       />
     </label>
 
@@ -125,16 +103,9 @@
 
     <div class="actions">
       <button type="submit" name="intent" value="apply">{$t.layout.spoiler.apply}</button>
-      {#if !featured || limit !== null}
-        <button
-          type="submit"
-          name="intent"
-          value="clear"
-          formnovalidate
-          class="ghost"
-          disabled={limit === null}
-        >
-          {featured ? (fr ? 'Désactiver' : 'Turn off') : $t.layout.spoiler.clear}
+      {#if limit !== null}
+        <button type="submit" name="intent" value="clear" formnovalidate class="ghost">
+          {fr ? 'Désactiver' : 'Turn off'}
         </button>
       {/if}
     </div>
@@ -142,154 +113,16 @@
 </details>
 
 <style>
-  .spoiler-filter {
-    position: relative;
+  summary::-webkit-details-marker {
+    display: none;
   }
-
   summary {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.45rem;
-    border-radius: 0.3rem;
-    color: var(--text-faint);
     cursor: pointer;
-    font: inherit;
-    letter-spacing: inherit;
     list-style: none;
-    text-transform: uppercase;
     white-space: nowrap;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary:hover,
-  details[open] summary {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-primary);
-  }
-
-  .dot {
-    width: 0.35rem;
-    height: 0.35rem;
-    flex: none;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-  }
-
-  .dot.capped {
-    border-color: var(--accent-gold);
-    background: var(--accent-gold);
-    box-shadow: 0 0 8px var(--accent-gold-glow);
-  }
-
-  .panel {
-    position: absolute;
-    z-index: 90;
-    top: calc(100% + 0.45rem);
-    right: 0;
-    display: grid;
-    width: 17rem;
-    gap: 0.6rem;
-    border: 1px solid var(--line-default);
-    border-radius: var(--radius-sm);
-    background: linear-gradient(150deg, rgba(19, 30, 40, 0.98), rgba(7, 10, 12, 0.99));
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-    padding: 0.85rem 0.9rem;
-    text-transform: none;
-  }
-
-  .intro {
-    margin: 0;
-    color: var(--text-muted);
-    font-family: var(--font-body, inherit);
-    font-size: 0.72rem;
-    letter-spacing: 0;
-    line-height: 1.45;
-  }
-
-  label {
-    display: grid;
-    gap: 0.3rem;
-  }
-
-  label span {
-    color: var(--accent-gold);
-    font-size: 0.52rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  input[type='number'] {
-    min-height: 2.25rem;
-    padding: 0 0.55rem;
-    border: 1px solid var(--line-default);
-    border-radius: var(--radius-sm);
-    background: rgba(0, 0, 0, 0.35);
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-  }
-
-  small {
-    color: var(--text-faint);
-    font-size: 0.52rem;
-    letter-spacing: 0.12em;
-  }
-
-  .actions {
-    display: flex;
-    gap: 0.4rem;
-  }
-
-  .actions button {
-    flex: 1;
-    min-height: 2.25rem;
-    border: 1px solid var(--line-default);
-    border-radius: var(--radius-sm);
-    background: var(--accent-gold-glow);
-    color: var(--accent-gold-bright);
-    cursor: pointer;
-    font-family: var(--font-mono);
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .actions button:hover {
-    border-color: var(--line-strong);
-    color: var(--text-primary);
-  }
-
-  .actions .ghost {
-    background: transparent;
-    color: var(--text-muted);
-  }
-
-  .actions .ghost:disabled {
-    color: var(--text-faint);
-    cursor: default;
-    opacity: 0.5;
-  }
-
-  /* In the mobile drawer and on the map toolbar the panel has no header row to
-     hang from, so it opens inline instead of over the page. */
-  .compact .panel {
-    position: static;
-    width: auto;
-    box-shadow: none;
-  }
-
-  .compact summary {
-    min-height: 2.75rem;
-    padding-inline: 0.6rem;
-    border: 1px solid var(--line-subtle);
-  }
-
-  .featured summary {
     min-height: 44px;
     padding: 0.25rem 0.65rem;
     border-radius: 2rem;
@@ -297,8 +130,8 @@
     font: inherit;
     text-transform: none;
   }
-  .featured summary:is(:hover, :focus-visible),
-  .featured[open] summary {
+  summary:is(:hover, :focus-visible),
+  details[open] summary {
     color: #f8fafd;
     background: #ffffff20;
   }
@@ -319,8 +152,19 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .featured .panel {
+  .compact .panel {
+    position: static;
+    width: auto;
+    margin-top: 0.5rem;
+    box-shadow: none;
+  }
+  .compact summary {
+    border: 1px solid var(--line-subtle);
+  }
+  .panel {
+    display: grid;
     position: fixed;
+    z-index: 90;
     inset: calc(var(--header-height) + 0.4rem) 1rem auto auto;
     width: min(22rem, calc(100vw - 2rem));
     max-height: calc(100dvh - var(--header-height) - 1.25rem);
@@ -338,13 +182,13 @@
       0 6px 26px #0005,
       0 1px 5px #0003;
   }
-  .featured header {
+  header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-right: -0.55rem;
   }
-  .featured strong {
+  strong {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -364,26 +208,34 @@
   .dismiss:hover {
     background: #e3ebf7;
   }
-  .featured .intro {
-    margin-top: -0.45rem;
+  label {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .intro {
+    margin: -0.45rem 0 0;
     color: #4c5a6e;
     font: inherit;
   }
-  .featured label span,
-  .featured small,
-  .featured .actions button {
+  label span,
+  small,
+  .actions button {
     font: 500 0.875rem/1.4 system-ui;
     letter-spacing: normal;
     text-transform: none;
     color: inherit;
   }
-  .featured small {
+  small {
     color: #546274;
     font-size: 0.8rem;
     margin-top: -0.45rem;
     font-weight: 400;
   }
-  .featured input[type='number'] {
+  input[type='number'] {
     width: 100%;
     min-width: 0;
     min-height: 46px;
@@ -394,29 +246,31 @@
     font: 400 1rem system-ui;
     padding-inline: 0.8rem;
   }
-  .featured input::placeholder {
+  input::placeholder {
     color: #687485;
   }
-  .featured .actions button {
+  .actions button {
+    flex: 1;
+    cursor: pointer;
     min-height: 44px;
     border: none;
     border-radius: 2rem;
     background: #1259af;
     color: white;
   }
-  .featured .actions .ghost {
+  .actions .ghost {
     background: #e0ebfc;
     color: #104da4;
   }
-  .featured .actions button:hover {
+  .actions button:hover {
     filter: brightness(0.92);
   }
-  .featured .panel :focus-visible {
+  .panel :focus-visible {
     outline: 2px solid #175abc;
     outline-offset: 2px;
   }
   @media (max-height: 380px) {
-    .featured .panel {
+    .panel {
       top: 0.5rem;
       max-height: calc(100dvh - 1rem);
       padding-block: 0.35rem 0.8rem;
@@ -429,7 +283,7 @@
     }
   }
   @media (max-width: 800px) {
-    .featured summary {
+    summary {
       padding-inline: 0.5rem;
       font-size: 0.8125rem;
     }

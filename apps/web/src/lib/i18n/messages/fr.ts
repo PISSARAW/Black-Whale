@@ -3393,7 +3393,7 @@ export const fr: Messages = {
     searchPlaceholder: 'Technique ou utilisateur…',
     pickerFooter: (count) =>
       `${count} techniques connues · l’activation persiste pendant la navigation`,
-    gateBadge: 'Rien à y faire',
+    gateBadge: 'Indisponible ici',
     gateFooter: (usable, reason) => `${usable} utilisables ici · ${reason}`,
     why: 'POURQUOI ?',
     conditions: 'CONDITIONS',

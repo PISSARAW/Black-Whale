@@ -43,7 +43,7 @@ test('the app launcher has distinct links and returns to the home search field',
 
 test('closing Nen resets the technique filter and restores keyboard focus', async ({ page }) => {
   const button = page.locator('.nen-toggle')
-  const picker = page.locator('dialog.home-picker')
+  const picker = page.locator('dialog.hatsu-picker')
   await button.click()
   await picker.locator('input').fill('zz-no-match')
   await expect(picker.getByRole('status')).toBeVisible()
@@ -59,7 +59,7 @@ test('closing Nen resets the technique filter and restores keyboard focus', asyn
 test('an empty edit cannot turn off the chapter limit and clearing it is explicit', async ({
   page,
 }) => {
-  const filter = page.locator('.featured.spoiler-filter')
+  const filter = page.locator('.app-header .spoiler-filter')
   const chapter = filter.locator('input[name=chapter]')
   await filter.locator('summary').click()
   await chapter.fill('380')
@@ -82,7 +82,7 @@ test('an empty edit cannot turn off the chapter limit and clearing it is explici
 test('Nen previews abilities, preserves keyboard position and remembers favorites', async ({
   page,
 }) => {
-  const picker = page.locator('dialog.home-picker')
+  const picker = page.locator('dialog.hatsu-picker')
   const field = picker.getByRole('textbox')
   const list = picker.locator('.ability-list > button')
   await page.locator('.nen-toggle').click()
@@ -112,8 +112,8 @@ test('Nen previews abilities, preserves keyboard position and remembers favorite
 })
 
 test('Nen keeps favorites above the chapter limit out of search and training', async ({ page }) => {
-  const picker = page.locator('dialog.home-picker')
-  const filter = page.locator('.featured.spoiler-filter')
+  const picker = page.locator('dialog.hatsu-picker')
+  const filter = page.locator('.app-header .spoiler-filter')
   await page.locator('.nen-toggle').click()
   await picker.getByRole('textbox').fill('contagion')
   await picker.getByRole('button', { name: /Contagion/ }).click()
@@ -144,7 +144,7 @@ test('Nen keeps favorites above the chapter limit out of search and training', a
 test('training starts from a Nen preview and can switch and release the active ability', async ({
   page,
 }) => {
-  const picker = page.locator('dialog.home-picker')
+  const picker = page.locator('dialog.hatsu-picker')
   const field = picker.getByRole('textbox')
   await page.locator('.nen-toggle').click()
   await field.fill('bungee')
@@ -161,4 +161,49 @@ test('training starts from a Nen preview and can switch and release the active a
   await expect(page.locator('.active-copy')).toContainText('Texture Surprise')
   await page.locator('.active-card .release').click()
   await expect(page.locator('.active-card')).toHaveCount(0)
+})
+
+test('the same apps, spoiler control and Nen favorites follow navigation to the archive and map', async ({
+  page,
+}) => {
+  const nen = page.locator('.nen-toggle')
+  const picker = page.locator('dialog.hatsu-picker')
+  const menu = page.locator('#site-navigation-dialog')
+  const apps = () =>
+    menu
+      .locator('.apps a')
+      .evaluateAll((links) =>
+        links.map((link) => [link.textContent, link.querySelector('svg')?.innerHTML]),
+      )
+
+  await nen.click()
+  await picker.getByRole('textbox').fill('bungee')
+  await picker.getByRole('button', { name: /Bungee Gum/ }).click()
+  await picker.locator('.favorite').click()
+  await picker.locator('.close').click()
+  await page.locator('.menu-toggle').click()
+  const original = await apps()
+  expect(original.length).toBeGreaterThan(30)
+  expect(original.every(([, svg]) => !!svg)).toBe(true)
+
+  for (const path of ['/fr/characters', '/fr/ship']) {
+    await menu.locator(`a[href="${path}"]`).click()
+    await expect(page).toHaveURL((url) => url.pathname === path)
+    await expect(nen).toHaveCount(1)
+    await expect(nen).toBeInViewport()
+    const filter = page.locator('.app-header .spoiler-filter')
+    await filter.locator('summary').click()
+    await expect(filter.locator('[name=chapter]')).toBeInViewport()
+    await filter.locator('.dismiss').click()
+    await nen.click()
+    await picker.getByRole('button', { name: /Favoris/ }).click()
+    await expect(picker.locator('.ability-list > button')).toHaveCount(1)
+    await picker.getByRole('button', { name: /Bungee Gum/ }).click()
+    await picker.locator('.voyage-action').click()
+    await expect(page.locator('dialog[open] h2')).toContainText('Bungee Gum')
+    await page.keyboard.press('Escape')
+    await page.locator('.active-card .release').click()
+    await page.locator('.menu-toggle').click()
+    expect(await apps()).toEqual(original)
+  }
 })

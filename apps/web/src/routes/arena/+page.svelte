@@ -714,8 +714,14 @@
     last = owed = 0
     document.exitPointerLock?.()
   }
+  function inSiteMenu(event: KeyboardEvent) {
+    return (
+      event.target instanceof Element && event.target.closest('dialog:modal, .spoiler-filter[open]')
+    )
+  }
+
   function onKeyDown(event: KeyboardEvent) {
-    if (view.problem) return
+    if (view.problem || inSiteMenu(event)) return
     if (
       event.key === 'Escape' &&
       !arenaPanel &&
@@ -762,6 +768,7 @@
   function onKeyUp(event: KeyboardEvent | FocusEvent) {
     if ('code' in event) {
       heldDirection.up(event.code)
+      if (inSiteMenu(event)) return releaseControls()
       if (useArenaSpatialCommand(event, false) || useClashCommand(event, false)) {
         event.preventDefault()
         event.stopPropagation()

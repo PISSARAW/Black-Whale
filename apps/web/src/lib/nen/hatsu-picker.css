@@ -1,7 +1,7 @@
-html:has(dialog.home-picker[open]) {
+html:has(dialog.hatsu-picker[open]) {
   overflow: hidden;
 }
-dialog.home-picker {
+dialog.hatsu-picker {
   inset: calc(var(--header-height) + 0.4rem) 0.75rem auto auto;
   width: min(25rem, calc(100vw - 1.5rem));
   max-width: none;
@@ -18,22 +18,22 @@ dialog.home-picker {
     0 6px 26px #0005,
     0 1px 5px #0003;
 }
-dialog.home-picker::backdrop {
+dialog.hatsu-picker::backdrop {
   background: transparent;
 }
-.home-picker .picker {
+.hatsu-picker .picker {
   height: min(39rem, calc(100dvh - var(--header-height) - 1.25rem));
   display: flex;
   flex-direction: column;
   padding: 0 0.5rem 0.5rem;
 }
-.home-picker .catalogue:not([hidden]) {
+.hatsu-picker .catalogue:not([hidden]) {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
 }
-.home-picker button:not(:where(.uses *)) {
+.hatsu-picker button:not(:where(.uses *)) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,47 +47,47 @@ dialog.home-picker::backdrop {
   font: 500 0.9rem/1.25 system-ui;
   cursor: pointer;
 }
-.home-picker button:disabled {
+.hatsu-picker button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-.home-picker button:hover:not(:disabled, :where(.uses *)) {
+.hatsu-picker button:hover:not(:disabled, :where(.uses *)) {
   background: #dce7f8;
 }
-.home-picker button:focus-visible {
+.hatsu-picker button:focus-visible {
   outline: 2px solid #2966b0;
   outline-offset: -2px;
 }
-.home-picker svg {
+.hatsu-picker svg {
   flex: none;
 }
-.home-picker header {
+.hatsu-picker header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   flex: none;
   padding: 0.35rem 0 0.35rem 0.65rem;
 }
-.home-picker h2 {
+.hatsu-picker h2 {
   margin: 0;
   flex: 1;
   font: 600 1.15rem/1.25 system-ui;
   letter-spacing: -0.02em;
   color: inherit;
 }
-.home-picker .back {
+.hatsu-picker .back {
   margin-left: -0.6rem;
 }
-.home-picker :is(.close, .back, .favorite, .find button) {
+.hatsu-picker :is(.close, .back, .favorite, .find button) {
   width: 44px;
   flex: none;
   color: #405067;
 }
-.home-picker :is(.close, .find button) {
+.hatsu-picker :is(.close, .find button) {
   font-size: 1.45rem;
   font-weight: 400;
 }
-.home-picker .find {
+.hatsu-picker .find {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -99,11 +99,11 @@ dialog.home-picker::backdrop {
   border-radius: 1.6rem;
   border: 1px solid #d4dfef;
 }
-.home-picker .find:focus-within {
+.hatsu-picker .find:focus-within {
   border-color: #387bf0;
   box-shadow: 0 0 0 1px #387bf0;
 }
-.home-picker .find input {
+.hatsu-picker .find input {
   min-width: 0;
   flex: 1;
   border: 0;
@@ -114,10 +114,10 @@ dialog.home-picker::backdrop {
   height: 44px;
   padding: 0;
 }
-.home-picker input::placeholder {
+.hatsu-picker input::placeholder {
   color: #5c697d;
 }
-.home-picker .filters {
+.hatsu-picker .filters {
   display: flex;
   align-items: stretch;
   justify-content: space-evenly;
@@ -125,14 +125,14 @@ dialog.home-picker::backdrop {
   gap: 0.3rem;
   margin: 0.25rem 0.4rem;
 }
-.home-picker .filters button {
+.hatsu-picker .filters button {
   position: relative;
   flex: 1;
   gap: 0.45rem;
   font-size: 0.875rem;
   color: #4b5c73;
 }
-.home-picker .filters span {
+.hatsu-picker .filters span {
   font-size: 0.77rem;
   line-height: 1.6;
   min-width: 1.35rem;
@@ -140,15 +140,15 @@ dialog.home-picker::backdrop {
   border-radius: 1rem;
   background: #d6e0ef;
 }
-.home-picker .filters button[aria-pressed='true'] {
+.hatsu-picker .filters button[aria-pressed='true'] {
   color: #1454b5;
   font-weight: 600;
 }
-.home-picker .filters [aria-pressed='true'] span {
+.hatsu-picker .filters [aria-pressed='true'] span {
   color: white;
   background: #2366c7;
 }
-.home-picker .filters [aria-pressed='true']::after {
+.hatsu-picker .filters [aria-pressed='true']::after {
   content: '';
   position: absolute;
   bottom: -0.25rem;
@@ -157,7 +157,7 @@ dialog.home-picker::backdrop {
   border-radius: 1rem;
   background: #2366c7;
 }
-.home-picker :is(.ability-list, .hatsu-detail) {
+.hatsu-picker :is(.ability-list, .hatsu-detail) {
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -166,11 +166,11 @@ dialog.home-picker::backdrop {
   scrollbar-width: thin;
   overscroll-behavior: contain;
 }
-.home-picker .ability-list {
+.hatsu-picker .ability-list {
   padding: 0.25rem;
   scroll-padding: 0.25rem;
 }
-.home-picker .ability-list > button {
+.hatsu-picker .ability-list > button {
   justify-content: flex-start;
   gap: 0.85rem;
   padding: 0.54rem 0.7rem;
@@ -179,10 +179,10 @@ dialog.home-picker::backdrop {
   text-align: left;
   border-radius: 0.9rem;
 }
-.home-picker .ability-list > button.current {
+.hatsu-picker .ability-list > button.current {
   background: #dfebff;
 }
-.home-picker :is(.ability-list, .equipped) button > span {
+.hatsu-picker :is(.ability-list, .equipped) button > span {
   display: flex;
   flex: 1;
   min-width: 0;
@@ -191,14 +191,14 @@ dialog.home-picker::backdrop {
   text-align: left;
   overflow-wrap: anywhere;
 }
-.home-picker :is(.catalogue, .equipped) strong {
+.hatsu-picker :is(.catalogue, .equipped) strong {
   font: 600 0.94rem/1.3 system-ui;
 }
-.home-picker .catalogue small {
+.hatsu-picker .catalogue small {
   color: #58677c;
   font: 400 0.82rem/1.35 system-ui;
 }
-.home-picker .empty {
+.hatsu-picker .empty {
   display: grid;
   justify-items: center;
   gap: 0.55rem;
@@ -206,116 +206,126 @@ dialog.home-picker::backdrop {
   text-align: center;
   color: #536176;
 }
-.home-picker .empty p {
+.hatsu-picker .empty p {
   margin: 0;
   max-width: 15rem;
 }
-.home-picker .empty button {
+.hatsu-picker .empty button {
   color: #1854ab;
   padding: 0 1rem;
 }
-.home-picker .equipped {
+.hatsu-picker .equipped {
   display: flex;
   align-items: center;
   gap: 0.25rem;
   padding: 0.35rem 0.2rem;
 }
-.home-picker .equipped button:first-child {
+.hatsu-picker .equipped button:first-child {
   flex: 1;
   min-width: 0;
 }
-.home-picker .equipped strong {
+.hatsu-picker .equipped strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.home-picker .equipped .release {
+.hatsu-picker .equipped .release {
   color: #1253b6;
   font-size: 0.83rem;
 }
-.home-picker .voyage-hint {
+.hatsu-picker .gate-hint {
+  margin: 0.4rem 0.6rem;
+  color: #46556b;
+  font-size: 0.8rem;
+  max-height: 15dvh;
+  overflow: auto;
+}
+.hatsu-picker .hatsu-detail a {
+  color: #1253b6;
+}
+.hatsu-picker .voyage-hint {
   margin: 0.75rem 0.45rem;
   font-weight: 500;
 }
-.home-picker .hatsu-detail {
+.hatsu-picker .hatsu-detail {
   padding: 1.1rem;
   overflow-wrap: anywhere;
 }
-.home-picker .identity {
+.hatsu-picker .identity {
   display: flex;
   align-items: center;
   gap: 0.8rem;
   margin-right: -0.5rem;
 }
-.home-picker .identity div {
+.hatsu-picker .identity div {
   flex: 1;
   min-width: 0;
 }
-.home-picker .identity h3 {
+.hatsu-picker .identity h3 {
   font: 600 1.18rem/1.2 system-ui;
   margin: 0 0 0.15rem;
   color: #14223a;
 }
-.home-picker .identity span {
+.hatsu-picker .identity span {
   color: #536176;
 }
-.home-picker dl {
+.hatsu-picker dl {
   margin: 1rem 0 0.4rem;
   border-top: 1px solid #dee5ef;
 }
-.home-picker dt {
+.hatsu-picker dt {
   font-weight: 600;
   margin: 0.85rem 0 0.16rem;
 }
-.home-picker dd {
+.hatsu-picker dd {
   margin: 0;
   color: #46556b;
   line-height: 1.5;
 }
-.home-picker .training-note {
+.hatsu-picker .training-note {
   margin: 0.6rem 0.5rem 0;
   color: #46556b;
   text-align: center;
   font-size: 0.8rem;
 }
-.home-picker .detail-actions {
+.hatsu-picker .detail-actions {
   display: flex;
   flex: none;
   gap: 0.5rem;
   padding: 0.65rem 0.3rem 0.1rem;
 }
-.home-picker .detail-actions button {
+.hatsu-picker .detail-actions button {
   color: #164fa5;
   background: #d2e3ff;
   flex: 1;
 }
-.home-picker .detail-actions button:hover:not(:disabled) {
+.hatsu-picker .detail-actions button:hover:not(:disabled) {
   background: #b9d4ff;
 }
-.home-picker .detail-actions .primary {
+.hatsu-picker .detail-actions .primary {
   background: #185bc1;
   color: white;
 }
-.home-picker .detail-actions .primary:hover:not(:disabled) {
+.hatsu-picker .detail-actions .primary:hover:not(:disabled) {
   background: #114b9f;
 }
-.home-picker .uses details {
+.hatsu-picker .uses details {
   margin-top: 0.85rem;
   border-radius: 0.9rem;
   background: #e9eff7;
   padding: 0 0.8rem;
 }
-.home-picker .uses details[open] {
+.hatsu-picker .uses details[open] {
   color: #f4f8ff;
   background: #152133;
   padding-bottom: 0.8rem;
 }
-.home-picker .uses details > summary {
+.hatsu-picker .uses details > summary {
   min-height: 44px;
   color: inherit;
   font: 500 0.9rem system-ui;
 }
-.home-picker .uses summary::after {
+.hatsu-picker .uses summary::after {
   content: '';
   margin-left: auto;
   width: 0.5rem;
@@ -324,38 +334,38 @@ dialog.home-picker::backdrop {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-.home-picker .uses [open] > summary::after {
+.hatsu-picker .uses [open] > summary::after {
   transform: rotate(225deg);
 }
 @media (max-width: 370px) {
-  .home-picker .identity {
+  .hatsu-picker .identity {
     gap: 0.5rem;
   }
-  .home-picker .hatsu-detail {
+  .hatsu-picker .hatsu-detail {
     padding: 0.9rem;
   }
-  .home-picker .detail-actions button {
+  .hatsu-picker .detail-actions button {
     font-size: 0.82rem;
     padding-inline: 0.35rem;
   }
-  .home-picker .ability-list > button {
+  .hatsu-picker .ability-list > button {
     gap: 0.55rem;
   }
-  .home-picker h2 {
+  .hatsu-picker h2 {
     font-size: 1.05rem;
   }
 }
 @media (max-height: 520px) {
-  dialog.home-picker {
+  dialog.hatsu-picker {
     inset: 0.5rem 0.75rem auto auto;
   }
-  .home-picker .picker {
+  .hatsu-picker .picker {
     height: calc(100dvh - 1rem);
   }
-  .home-picker header {
+  .hatsu-picker header {
     padding-block: 0;
   }
-  .home-picker .filters {
+  .hatsu-picker .filters {
     margin-block: 0;
   }
 }

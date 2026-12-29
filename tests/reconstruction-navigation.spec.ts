@@ -219,7 +219,7 @@ test('opens the Nen chooser from filters with usable focus', async ({ page }) =>
   const search = picker.getByRole('textbox', { name: 'Rechercher un Hatsu', exact: true })
   await search.fill('zzzz-no-ability')
   await expect(search).toBeFocused()
-  await expect(picker.locator('.ability-list button')).toHaveCount(0)
+  await expect(picker.locator('.ability-list > button')).toHaveCount(0)
   await picker.getByRole('button', { name: 'Fermer', exact: true }).click()
   await expect(picker).toBeHidden()
 })

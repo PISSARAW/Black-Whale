@@ -33,6 +33,7 @@
   let item = $derived(target ?? results[0])
   let position = $derived(item ? results.indexOf(item) : -1)
   let step = $derived(item ? selectedStage(item, page.url.searchParams.get('step')) : 0)
+  let followed = $derived(item?.stages[step]?.people.find((p) => p.id === filters.follow))
   let search = $derived(fr ? 'Personnage, lieu, chapitre…' : 'Character, place, chapter…')
   let input = $state<HTMLInputElement>()
   let list = $state<HTMLOListElement>()
@@ -43,7 +44,7 @@
     replaceState($link(url), page.state)
   }
   function reset() {
-    change({ q: '', format: 'all' })
+    change({ q: '', format: 'all', view: filters.view })
     input?.focus()
   }
   function indexSelection(node: HTMLElement) {
@@ -66,7 +67,7 @@
 <div class="journey-desk" class:reading={!!target} data-hatsu-pass>
   <header class="shelf">
     {#if target}
-      <a class="back" href={$link(journeyUrl('/journeys', filters))}
+      <a class="back" href={$link(journeyUrl('/journeys', { ...filters, follow: undefined }))}
         ><ShipIcon name="arrow" /><span>{title}</span></a
       >
     {:else}
@@ -136,7 +137,7 @@
             <li>
               <a
                 aria-current={entry === item ? (target ? 'page' : 'true') : undefined}
-                href={$link(journeyUrl(entry.href, filters))}
+                href={$link(journeyUrl(entry.href, { ...filters, follow: undefined }))}
               >
                 {#if portrait}<img src={portrait} width="46" height="46" alt="" />{:else}<ShipIcon
                     name="character"
@@ -166,7 +167,9 @@
             <div class="source">
               <a href={$link(item.paths.chapter)}>{fr ? 'Chapitre' : 'Chapter'} {item.chapter}</a>
               <span>·</span>
-              <a href={$link(item.paths.person)}>{item.person}</a>
+              <a href={$link(followed ? '/characters/' + followed.id : item.paths.person)}
+                >{followed?.name ?? item.person}</a
+              >
             </div>
             {#if position >= 0 && results.length > 1}
               <nav class="stepper" aria-label={fr ? 'Changer de parcours' : 'Change journey'}>
@@ -176,7 +179,7 @@
               </nav>
             {/if}
           </div>
-          {#key item.slug}<Story {item} {step} {filters} detail={!!target} />{/key}
+          <Story {item} {step} {filters} {results} detail={!!target} />
         </div>
       {:else}
         <div class="blank">
@@ -221,8 +224,11 @@
       ? 'Parcours suivant'
       : 'Next journey'}
   {#if to}
-    <a class:previous href={$link(journeyUrl(to.href, filters))} aria-label={label} title={to.title}
-      ><ShipIcon name="arrow" /></a
+    <a
+      class:previous
+      href={$link(journeyUrl(to.href, { ...filters, follow: undefined }))}
+      aria-label={label}
+      title={to.title}><ShipIcon name="arrow" /></a
     >
   {:else}
     <button class:previous disabled aria-label={label}><ShipIcon name="arrow" /></button>

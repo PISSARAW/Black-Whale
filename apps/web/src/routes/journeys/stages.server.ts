@@ -1,6 +1,7 @@
 import type { Locale } from '$lib/i18n/config'
 import type { Journey } from '$lib/server/journeyCatalog'
 import { stagePlace, type Stop } from './stagePlaces.server'
+import { shotFor } from './itinerary.server'
 
 // One chapter can contain several distinct observations of the same event.
 // Use its public Timeline anchor unless a beat has a more specific one.
@@ -447,7 +448,7 @@ const sequences: Record<string, Beat[]> = {
 // The trap is shown in chapter 394. Its destination on the map is only
 // identified in 398, including in the filenames of the reconstructed rooms.
 export function stages(journey: Journey, locale: Locale, limit?: number) {
-  return sequences[journey.slug]!.map((beat) => {
+  return sequences[journey.slug]!.map((beat, index) => {
     const id = beat.event ? 'ch-' + journey.chapter + '-' + beat.event : journey.event
     const hidden = (limit ?? Infinity) < 398 && beat.beforeReveal
     const shot = hidden || beat.shot
@@ -457,6 +458,7 @@ export function stages(journey: Journey, locale: Locale, limit?: number) {
       text,
       photo: shot.startsWith('/') ? shot : '/photos/timeline/' + shot + '.webp',
       timeline: '/timeline#event-' + id,
+      ...shotFor(journey.slug, index, { chapter: journey.chapter, id, masked: !!hidden }),
       ...stagePlace(hidden ? journey.place : (beat.stop ?? journey.place), id, locale),
     }
   })

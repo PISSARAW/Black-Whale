@@ -1,68 +1,189 @@
 <script lang="ts">
-  import { base } from '$app/paths'
+  import { goto, afterNavigate, replaceState } from '$app/navigation'
+  import { page } from '$app/state'
   import { link, locale } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
-  import { journeyUrl, resources, type Filters, type Journey } from './journeyReader'
+  import { passengerPhoto } from '$lib/photos'
+  import { resources, type Filters, type Journey, type Mode } from './journeyReader'
+  import { closest, linkTo, tracks, type Stop } from './track'
+  import SceneWindow from './SceneWindow.svelte'
   import './story.css'
+  import './guide.css'
 
   let {
     item,
     step,
     filters,
     detail,
-  }: { item: Journey; step: number; filters: Filters; detail: boolean } = $props()
+    results,
+  }: { item: Journey; step: number; filters: Filters; detail: boolean; results: Journey[] } =
+    $props()
   let fr = $derived($locale === 'fr')
   let stage = $derived(item.stages[step]!)
+  let current = $derived({ item, stage, step })
+  let track = $derived(tracks(results, current, filters.follow))
+  let mode = $derived(filters.view ?? 'scene')
   let groups = $derived(resources(item, fr))
+  let focus = $derived(track.active ?? stage.people[0])
+  let portrait = $derived(focus && passengerPhoto(focus.id))
+  let labels = $derived(
+    fr ? { scene: 'Scène', map: 'Carte', '3d': '3D' } : { scene: 'Scene', map: 'Map', '3d': '3D' },
+  )
+  const modes = ['scene', 'map', '3d'] as const
+  const icons = { scene: 'eye', map: 'guide', '3d': 'object' } as const
   let photo = $state<HTMLDialogElement>()
-  let chapter = $derived((fr ? 'Chapitre ' : 'Chapter ') + item.chapter)
-  const to = (i: number) => $link(journeyUrl(item.href, filters, i))
+  let rail = $state<HTMLElement>()
+  let expanded = $state(false)
+  let playing = $state(false)
+  let end = $derived(track.position === track.path.length - 1)
+  let counter = $derived(track.position + 1 + ' / ' + track.path.length)
+  const stopAt = (i: number) => ({ item, stage: item.stages[i]!, step: i })
+  const url = (s: Stop) => $link(linkTo(s, filters))
+  function pause() {
+    playing = false
+  }
+  function navigate(stop: Stop, next: Filters = filters, autoplay = false) {
+    return goto($link(linkTo(stop, next)), {
+      noScroll: true,
+      keepFocus: true,
+      replaceState: detail,
+      state: { journeyPlayback: autoplay, journeyExpanded: expanded },
+    })
+  }
+  function jump(i: number) {
+    pause()
+    void navigate(stopAt(i))
+  }
+  function switchTo(view: Mode) {
+    pause()
+    void navigate(current, { ...filters, view })
+  }
+  function follow(id: string) {
+    pause()
+    const choice = track.choices.find((p) => p.id === id)
+    const stop = choice ? closest(choice.stops, current) : current
+    void navigate(stop, { ...filters, follow: choice?.id })
+  }
+  function expand() {
+    pause()
+    expanded = true
+    photo?.showModal()
+  }
+  function close() {
+    pause()
+    expanded = false
+  }
+  $effect(() => {
+    const node = rail
+    const index = track.position
+    if (!node || index < 0) return
+    const id = requestAnimationFrame(() => {
+      const current = node.children[index]?.getBoundingClientRect()
+      if (!current) return
+      const bounds = node.getBoundingClientRect()
+      node.scrollLeft += current.left - bounds.left - (bounds.width - current.width) / 2
+    })
+    return () => cancelAnimationFrame(id)
+  })
+  function play() {
+    if (playing) return pause()
+    if (end) return void navigate(track.path[0]!, filters, true)
+    playing = true
+  }
+  afterNavigate(({ type }) => {
+    const state = page.state as { journeyPlayback?: boolean; journeyExpanded?: boolean }
+    if (type === 'goto' && state.journeyExpanded && !expanded) expand()
+    playing = type === 'goto' && !!state.journeyPlayback && !end
+    if (state.journeyPlayback || state.journeyExpanded) replaceState(page.url, {})
+  })
+  $effect(() => {
+    if (!playing) return
+    const next = track.path[track.position + 1]
+    if (!next) return pause()
+    const timer = setTimeout(
+      () => void navigate(next, filters, true),
+      Math.max(6500, stage.text.length * 63),
+    )
+    return () => clearTimeout(timer)
+  })
 </script>
+
+<svelte:document
+  onvisibilitychange={() => {
+    if (document.hidden) pause()
+  }}
+/>
 
 <article class="story" aria-labelledby="journey-title">
   <svelte:element this={detail ? 'h1' : 'h2'} id="journey-title">{item.title}</svelte:element>
   <p class="lead">{item.focus}</p>
+  <div class="guide-bar">
+    {@render views()}
+    {#if track.choices.length}
+      <label class="follow" class:following={!!track.active}>
+        <span class="faces">
+          {#each track.active ? [track.active] : track.choices.slice(0, 3) as person (person.id)}
+            {@const src = passengerPhoto(person.id)}
+            {#if src}<img alt="" {src} width="26" height="26" />{:else}<span>{person.name[0]}</span
+              >{/if}
+          {/each}
+        </span>
+        <span>{track.active?.name ?? (fr ? 'Suivre' : 'Follow')}</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"
+          ><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" /></svg
+        >
+        <select
+          aria-label={fr ? 'Suivre un personnage' : 'Follow a character'}
+          value={track.active?.id ?? ''}
+          onchange={(e) => follow(e.currentTarget.value)}
+        >
+          <option value="">{fr ? 'Toutes les étapes du parcours' : 'All journey steps'}</option>
+          {#each track.choices as person (person.id)}
+            <option value={person.id}
+              >{person.name} · {person.stops.length}
+              {fr
+                ? person.stops.length === 1
+                  ? 'scène'
+                  : 'scènes'
+                : person.stops.length === 1
+                  ? 'scene'
+                  : 'scenes'}</option
+            >
+          {/each}
+        </select>
+      </label>
+    {/if}
+  </div>
   <div class="sequence">
     <figure>
-      <button
-        class="frame"
-        aria-label={(fr ? 'Agrandir la vue' : 'Enlarge view') + ' · ' + stage.title}
-        onclick={() => photo?.showModal()}
-      >
-        <img
-          src={base + stage.photo}
-          alt={stage.title}
-          width="896"
-          height="504"
-          fetchpriority="high"
+      {#if !expanded}
+        <SceneWindow
+          {stage}
+          stages={item.stages}
+          {portrait}
+          {mode}
+          {switchTo}
+          {jump}
+          {expand}
+          {pause}
         />
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          aria-hidden="true"
-        >
-          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
-        </svg>
-      </button>
+      {:else}<div class="reserve"></div>{/if}
       <figcaption>
-        <a href={$link(stage.timeline)} title={stage.title}
-          ><ShipIcon name="event" />{fr ? 'Voir dans la chronologie' : 'View on timeline'}
+        <a
+          href={$link(stage.timeline)}
+          title={stage.title}
+          aria-label={fr ? 'Voir dans la chronologie' : 'View on timeline'}
+          ><ShipIcon name="event" />{fr ? 'Chronologie' : 'Timeline'}
           <span aria-hidden="true">↗</span></a
         >
-        <nav class="stepper" aria-label={fr ? 'Changer d’étape' : 'Change step'}>
-          {@render advance(step - 1, true)}
-          <span aria-live="polite">{step + 1} / {item.stages.length}</span>
-          {@render advance(step + 1, false)}
-        </nav>
+        {@render controls()}
       </figcaption>
     </figure>
     <ol class="stages" aria-label={fr ? 'Étapes du parcours' : 'Journey steps'}>
       {#each item.stages as beat, i (beat.title)}
         <li>
           <a
-            href={to(i)}
+            href={url(stopAt(i))}
             aria-current={i === step ? 'step' : undefined}
             data-sveltekit-noscroll
             data-sveltekit-keepfocus
@@ -75,49 +196,106 @@
       {/each}
     </ol>
   </div>
+  {#if track.active}
+    <div class="trail">
+      <span>{track.active.name} · {counter}</span>
+      <nav bind:this={rail} aria-label={fr ? 'Scènes du personnage' : 'Character scenes'}>
+        {#each track.path as s, i (s.stage.title + s.item.slug)}
+          <a
+            href={url(s)}
+            data-sveltekit-noscroll
+            data-sveltekit-keepfocus
+            data-sveltekit-replacestate={detail}
+            aria-current={i === track.position ? 'step' : undefined}
+            title={s.stage.title}
+            aria-label={'Ch. ' + s.item.chapter + ' · ' + s.stage.title}
+            >{s.item.chapter}<small>·{s.step + 1}</small></a
+          >
+        {/each}
+      </nav>
+      <button onclick={() => follow('')} aria-label={fr ? 'Arrêter le suivi' : 'Stop following'}
+        ><ShipIcon name="close" /></button
+      >
+    </div>
+  {/if}
   <div class="locations">
     <a class="on-map" href={$link(stage.map)}>
-      <ShipIcon name="place" />
-      <span>{stage.place}</span>
+      <ShipIcon name="place" /><span>{stage.place}</span>
       <span>{fr ? 'Ouvrir la carte' : 'Open map'} ↗</span>
     </a>
-    {#if item.paths.view}
-      <a href={$link(item.paths.view)}
-        ><ShipIcon name="object" />{fr ? 'Visite 3D' : '3D tour'}{stage.place.includes(item.place)
-          ? ''
-          : ' · ' + item.place} ↗</a
-      >
-    {/if}
+    <a href={$link(stage.walk)}><ShipIcon name="object" />{fr ? 'Visite 3D' : '3D tour'} ↗</a>
   </div>
-  {#if item.question && item.answer}
-    <details class="evidence">
-      <summary><ShipIcon name="guide" />{item.question}<ShipIcon name="arrow" /></summary>
-      <p>{item.answer}</p>
-      <a href={$link(item.paths.question)}>{fr ? 'Voir les sources' : 'View sources'} ↗</a>
-    </details>
-  {/if}
-  <div class="resources">
-    {#each groups as group (group.title)}
-      <section>
-        <h3>{group.title}</h3>
-        <ul>
-          {#each group.links as entry (entry.path)}
-            <li><a href={$link(entry.path)}>{entry.name} <ShipIcon name="arrow" /></a></li>
-          {/each}
-        </ul>
-      </section>
+  {#key item.slug}
+    {#if item.question && item.answer}
+      <details class="evidence">
+        <summary><ShipIcon name="guide" />{item.question}<ShipIcon name="arrow" /></summary>
+        <p>{item.answer}</p>
+        <a href={$link(item.paths.question)}>{fr ? 'Voir les sources' : 'View sources'} ↗</a>
+      </details>
+    {/if}
+    <div class="resources">
+      {#each groups as group (group.title)}
+        <section>
+          <h3>{group.title}</h3>
+          <ul>
+            {#each group.links as entry (entry.path)}
+              <li><a href={$link(entry.path)}>{entry.name} <ShipIcon name="arrow" /></a></li>
+            {/each}
+          </ul>
+        </section>
+      {/each}
+    </div>
+    <footer>
+      <p>
+        {fr
+          ? 'Les vues du navire sont des reconstitutions. Le repère indique le point de vue de la scène. Les créations de fans et les simulations restent distinctes du récit du manga.'
+          : 'Ship views are reconstructions. The marker shows the viewpoint of each scene. Fan works and simulations are separate from the manga’s account.'}
+      </p>
+      <a href={$link('/about')}>{fr ? 'Méthode et sources' : 'Method and sources'} ↗</a>
+    </footer>
+  {/key}
+</article>
+{#snippet views()}
+  <div class="modes" role="group" aria-label={fr ? 'Vue de la scène' : 'Scene view'}>
+    {#each modes as id (id)}
+      <button aria-pressed={mode === id} onclick={() => switchTo(id)}
+        ><ShipIcon name={icons[id]} />{labels[id]}</button
+      >
     {/each}
   </div>
-  <footer>
-    <p>
-      {fr
-        ? 'Les vues du navire sont des reconstitutions. Les créations de fans et les simulations restent distinctes du récit du manga.'
-        : 'Ship views are reconstructions. Fan works and simulations are separate from the manga’s account.'}
-    </p>
-    <a href={$link('/about')}>{fr ? 'Méthode et sources' : 'Method and sources'} ↗</a>
-  </footer>
-</article>
-
+{/snippet}
+{#snippet controls()}
+  <nav class="stepper" aria-label={fr ? 'Changer d’étape' : 'Change step'}>
+    {@render advance(track.position - 1, true)}
+    {#if track.path.length > 1}
+      {@const action = playing
+        ? fr
+          ? 'Mettre en pause'
+          : 'Pause'
+        : end
+          ? fr
+            ? 'Revoir le parcours'
+            : 'Replay journey'
+          : fr
+            ? 'Lecture automatique'
+            : 'Autoplay'}
+      <button class="play" aria-label={action} aria-pressed={playing} title={action} onclick={play}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          {#if playing}<path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+          {:else if end}<path
+              d="M4 10a8 8 0 1 1 1 7M4 4v6h6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          {:else}<path d="M7 4L20 12 7 20Z" />{/if}
+        </svg>
+      </button>
+    {/if}
+    <span aria-live="polite">{counter}</span>
+    {@render advance(track.position + 1, false)}
+  </nav>
+{/snippet}
 {#snippet advance(i: number, previous: boolean)}
   {@const label = previous
     ? fr
@@ -126,25 +304,52 @@
     : fr
       ? 'Étape suivante'
       : 'Next step'}
-  {#if item.stages[i]}
+  {@const s = track.path[i]}
+  {#if s}
     <a
       class:previous
-      href={to(i)}
+      href={url(s)}
       data-sveltekit-noscroll
       data-sveltekit-keepfocus
       data-sveltekit-replacestate={detail}
       aria-label={label}
-      title={item.stages[i]!.title}><ShipIcon name="arrow" /></a
+      onclick={(event) => {
+        if (!expanded || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        pause()
+        void navigate(s)
+      }}
+      title={s.stage.title}><ShipIcon name="arrow" /></a
     >
-  {:else}<button class:previous aria-label={label} disabled><ShipIcon name="arrow" /></button>{/if}
+  {:else}
+    <button class:previous disabled aria-label={label}><ShipIcon name="arrow" /></button>
+  {/if}
 {/snippet}
-<dialog class="journey-photo" bind:this={photo} aria-label={stage.title}>
-  {#if photo}
-    <img src={base + stage.photo} alt={stage.title} width="896" height="504" />
-    <form method="dialog">
-      <span>{chapter} · {stage.title}</span><button aria-label={fr ? 'Fermer' : 'Close'}
+<dialog class="journey-photo" bind:this={photo} aria-label={stage.title} onclose={close}>
+  {#if expanded}
+    <div class="guide-bar">
+      {@render views()}
+      <button class="exit-guide" aria-label={fr ? 'Fermer' : 'Close'} onclick={() => photo?.close()}
         ><ShipIcon name="close" /></button
       >
-    </form>
+    </div>
+    <SceneWindow
+      large
+      {stage}
+      stages={item.stages}
+      {portrait}
+      {mode}
+      {switchTo}
+      {jump}
+      {expand}
+      {pause}
+    />
+    <div class="guide-note">
+      <div aria-live="polite">
+        <strong>{focus ? focus.name + ' · ' : ''}{stage.title}</strong>
+        <p>{stage.text}</p>
+      </div>
+      {@render controls()}
+    </div>
   {/if}
 </dialog>

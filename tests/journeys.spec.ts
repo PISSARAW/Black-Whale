@@ -32,6 +32,7 @@ test('filters journeys, shares the selected step and opens its evidence', async 
   await expect(page.locator('.evidence p')).toBeVisible()
   await expect(page.locator('.evidence a')).toHaveAttribute('href', '/fr/questions/morena#q9')
   await page.locator('.shelf .back').click()
+  await expect(page.locator('.shelf h1')).toHaveText('Parcours du Black Whale')
   await expect(rows).toHaveCount(1)
   await search.fill('xyzxyz')
   await expect(page.locator('.no-results')).toBeVisible()
@@ -103,4 +104,97 @@ test('restricts the English list and direct entry on the server', async ({
     'The first journey starts at chapter 359.',
   )
   await expect(page.locator('.frame')).toHaveCount(0)
+})
+
+test('follows a character to another chapter and restores the map on reload', async ({ page }) => {
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  const viewer = page.locator('.viewport')
+  await page.getByLabel('Suivre un personnage').selectOption('kurapika')
+  await expect(page).toHaveURL(/suite-1014\?step=2&follow=kurapika$/)
+  await page.getByRole('button', { name: 'Carte', exact: true }).click()
+  await expect(viewer.locator('.map-label')).toContainText('1014')
+  await expect(viewer.locator('image')).toHaveAttribute('href', /kurapika.webp/)
+  await page.getByRole('button', { name: 'Zoom avant' }).click()
+  await page.getByRole('button', { name: 'Recentrer la carte' }).click()
+  const next = page.getByRole('link', { name: 'Étape suivante' })
+  await next.click()
+  await expect(page).toHaveURL(/suite-1014\?step=3&view=map&follow=kurapika$/)
+  await next.click()
+  await expect(page).toHaveURL(/nen-lessons\?view=map&follow=kurapika$/)
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(viewer.locator('.map-label')).toContainText('Salon')
+  await expect(page.locator('.trail')).toContainText('Kurapika')
+  await page.getByRole('button', { name: 'Arrêter le suivi' }).click()
+  await expect(page.locator('.trail')).toHaveCount(0)
+  await expect(viewer).toHaveAttribute('data-mode', 'map')
+})
+
+test('turns the 3D camera, changes rooms and opens a scene in the large viewer', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/fr/journeys/melody?view=3d', { waitUntil: 'networkidle' })
+  const camera = page.locator('.turn')
+  await expect(camera).toHaveAttribute('aria-valuenow', '0')
+  await camera.press('ArrowLeft')
+  await expect(camera).not.toHaveAttribute('aria-valuenow', '0')
+  await page.getByRole('link', { name: 'Étape suivante' }).click()
+  await expect(page.locator('.locations a').last()).toHaveAttribute(
+    'href',
+    /space=tier-1-lifeboats-port-pod-cabin/,
+  )
+  await expect(camera).toHaveAttribute('aria-valuenow', '0')
+  await page.locator('.expand').click()
+  const big = page.locator('dialog.journey-photo')
+  await expect(big).toBeVisible()
+  await big.getByRole('button', { name: 'Carte', exact: true }).click()
+  await expect(big.locator('.map-label')).toContainText('Cabine de la capsule')
+  await big.getByRole('link', { name: 'Étape suivante' }).click()
+  await expect(big.locator('.map-label')).toContainText('Magical Worm')
+  await big.getByRole('button', { name: 'Fermer', exact: true }).click()
+  await expect(big).toBeHidden()
+  await expect(page.locator('.stages [aria-current]')).toContainText('Le retour de Fugetsu')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+})
+
+test('plays from the preview through the last step and stops', async ({ page }) => {
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Lecture automatique' }).click()
+  await expect(page).toHaveURL(/suite-1014\?step=2$/, { timeout: 16000 })
+  await expect(page.getByRole('button', { name: 'Mettre en pause' })).toBeVisible()
+  await expect(page).toHaveURL(/suite-1014\?step=3$/, { timeout: 16000 })
+  await expect(page.getByRole('button', { name: 'Revoir le parcours' })).toBeVisible()
+})
+
+test('keeps the expanded story open when leaving the directory preview', async ({ page }) => {
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  await page.locator('.frame').click()
+  const modal = page.locator('dialog.journey-photo')
+  await modal.getByRole('link', { name: 'Étape suivante' }).click()
+  await expect(modal).toBeVisible()
+  await expect(modal.locator('.guide-note strong')).toHaveText('Kurapika · La salle de bains')
+  await page.keyboard.press('Escape')
+  await expect(modal).toBeHidden()
+  await expect(page.locator('.stages [aria-current]')).toContainText('La salle de bains')
+})
+
+test('keeps the unknown destination off the map until the reveal', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const limit = (value: string) =>
+    context.addCookies([{ name: 'userSpoilerLimit', value, url: baseURL! }])
+  await limit('394')
+  await page.goto('/fr/journeys/room-3101?step=2&view=map&follow=tassi', {
+    waitUntil: 'networkidle',
+  })
+  const viewer = page.locator('.viewport')
+  await expect(viewer.locator('.map-label')).toContainText('Dernier repère connu')
+  await expect(viewer.locator('image')).toHaveCount(0)
+  await expect(page.locator('.locations a').last()).toHaveAttribute('href', /space=tier-3-/)
+  await limit('398')
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(viewer.locator('.map-label')).not.toContainText('Dernier repère connu')
+  await expect(page.locator('.locations a').last()).toHaveAttribute('href', /space=tier-2-/)
 })

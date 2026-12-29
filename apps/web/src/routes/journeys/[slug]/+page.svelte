@@ -13,9 +13,6 @@
     { path: data.paths.map, name: data.place },
     ...data.stages.map((s) => ({ path: s.timeline, name: s.title })),
     ...(data.question ? [{ path: data.paths.question, name: data.question }] : []),
-    ...(data.paths.view
-      ? [{ path: data.paths.view, name: fr ? 'Reconstitution 3D' : '3D reconstruction' }]
-      : []),
   ])
 </script>
 

@@ -1,17 +1,23 @@
 import { foldSearch } from '$lib/search/text'
 import type { PageData } from './$types'
 export type Journey = PageData['journeys'][number]
+export type Stage = Journey['stages'][number]
+export type Mode = 'scene' | 'map' | '3d'
 export const formats = ['all', 'view', 'film', 'game'] as const
 export type Format = (typeof formats)[number]
-export type Filters = { q: string; format: Format }
+export type Filters = { q: string; format: Format; view?: Mode; follow?: string }
 
 export function readFilters(
   params: URLSearchParams,
   available: readonly Format[] = formats,
 ): Filters {
+  const view = params.get('view')
+  const follow = params.get('follow')
   return {
     q: params.get('q') ?? '',
     format: available.find((v) => v === params.get('format')) ?? 'all',
+    ...(view === 'map' || view === '3d' ? { view } : {}),
+    ...(follow ? { follow } : {}),
   }
 }
 
@@ -20,6 +26,8 @@ export function journeyUrl(href: string, filters: Filters, step = 0) {
   if (filters.q) search.set('q', filters.q)
   if (filters.format !== 'all') search.set('format', filters.format)
   if (step > 0) search.set('step', String(step + 1))
+  if (filters.view && filters.view !== 'scene') search.set('view', filters.view)
+  if (filters.follow) search.set('follow', filters.follow)
   return href + (search.size ? '?' + search : '')
 }
 
@@ -41,7 +49,7 @@ export function searchable(item: Journey) {
       item.film,
       item.game,
       item.question,
-      ...item.stages.flatMap((s) => [s.title, s.text, s.place]),
+      ...item.stages.flatMap((s) => [s.title, s.text, s.place, ...s.people.map((p) => p.name)]),
     ].join(' '),
   )
 }
@@ -73,6 +81,7 @@ export function resources(item: Journey, fr: boolean) {
       title: fr ? 'Dans le manga' : 'In the manga',
       links: [
         [paths.chapter, (fr ? 'Chapitre ' : 'Chapter ') + item.chapter],
+        [paths.view, fr ? 'Point de vue du chapitre en 3D' : 'Chapter viewpoint in 3D'],
         [paths.event, fr ? 'Fiche de l’événement' : 'Event dossier'],
         [paths.person, item.person],
         [paths.ability, 'Nen · ' + item.ability],

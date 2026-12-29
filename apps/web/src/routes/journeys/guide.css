@@ -1,0 +1,230 @@
+.journey-desk {
+  & .guide-bar,
+  & .modes,
+  & .modes button,
+  & .follow,
+  & .faces,
+  & .guide-note,
+  & .trail,
+  & .trail nav,
+  & .exit-guide {
+    display: flex;
+    align-items: center;
+  }
+  & .guide-bar {
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin-bottom: 1.04rem;
+    border-bottom: 1px solid var(--line-default);
+  }
+  & .modes {
+    gap: clamp(0.65rem, 1.8vw, 1.7rem);
+    color: var(--text-secondary);
+  }
+  & .modes button {
+    gap: 0.45rem;
+    padding: 0 0.24rem;
+    min-height: 44px;
+    font: 550 0.9rem var(--font-sans);
+    border-bottom: 2px solid transparent;
+  }
+  & .modes button svg {
+    width: 18px;
+  }
+  & .modes button[aria-pressed='true'] {
+    color: var(--accent-gold-bright);
+    border-color: var(--accent-gold);
+  }
+  & .follow {
+    position: relative;
+    min-height: 42px;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 550;
+    min-width: 0;
+  }
+  & .follow span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .faces {
+    padding-left: 6px;
+    flex: none;
+  }
+  & .faces :is(img, span) {
+    margin-left: -6px;
+    border-radius: 50%;
+    border: 1.5px solid #0b151a;
+    object-fit: cover;
+    object-position: 50% 20%;
+    background: #213b44;
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+  }
+  & .follow select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  & .follow:is(.following, :hover, :focus-within) {
+    color: var(--accent-gold-bright);
+  }
+  & .follow:focus-within {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
+  }
+  & .reserve {
+    aspect-ratio: 1.75;
+  }
+  & .stepper .play {
+    color: var(--accent-gold-bright);
+    border-radius: 50%;
+    background: #e2c36d13;
+    width: 35px;
+    height: 35px;
+  }
+  & .stepper .play:hover {
+    background: #e2c36d26;
+  }
+  & .trail {
+    gap: 1.1rem;
+    border-top: 1px solid var(--line-default);
+    padding: 0.56rem 0 0;
+    margin-top: 0.62rem;
+    font-size: 0.84rem;
+    color: var(--accent-gold-bright);
+  }
+  & .trail > span {
+    white-space: nowrap;
+  }
+  & .trail nav {
+    overflow-x: auto;
+    gap: 0.3rem;
+    scrollbar-width: thin;
+  }
+  & .trail a {
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    font: 480 0.79rem var(--font-mono);
+    padding: 0 0.55rem;
+    border-bottom: 2px solid transparent;
+  }
+  & .trail a[aria-current] {
+    color: var(--accent-gold-bright);
+    border-color: currentColor;
+    background: #f0d17b0f;
+  }
+  & .trail button {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  & .journey-photo {
+    background: #0b151a;
+    color: var(--text-primary);
+    border: 1px solid var(--line-default);
+    padding: 0;
+    width: min(94vw, 72rem);
+    height: min(92dvh, 56rem);
+    margin: auto;
+  }
+  & .journey-photo[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  & .journey-photo::backdrop {
+    background: #020609df;
+  }
+  & .journey-photo .guide-bar {
+    padding: 0 1rem;
+    margin: 0;
+  }
+  & .exit-guide {
+    min-height: 44px;
+    width: 40px;
+    justify-content: center;
+  }
+  & .guide-note {
+    justify-content: space-between;
+    gap: 1.32rem;
+    padding: 1.15rem 1.25rem;
+  }
+  & .guide-note p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    max-width: 75ch;
+    margin: 0.2rem 0 0;
+  }
+}
+@media (max-width: 600px) {
+  .journey-desk {
+    & .guide-bar {
+      margin-bottom: 0.82rem;
+    }
+    & .modes {
+      gap: 0.65rem;
+    }
+    & .modes button {
+      font-size: 0.85rem;
+      padding: 0 0.1rem;
+      gap: 0.25rem;
+    }
+    & .modes button svg {
+      width: 16px;
+    }
+    & .follow {
+      font-size: 0.83rem;
+      gap: 0.27rem;
+    }
+    & .faces :is(img, span) {
+      width: 23px;
+      height: 23px;
+      margin-left: -7px;
+    }
+    & .guide-note {
+      padding: 0.75rem;
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    & .guide-note .stepper {
+      justify-content: center;
+    }
+    & .guide-note p {
+      font-size: 0.85rem;
+    }
+    & .trail {
+      gap: 0.5rem;
+    }
+    & .journey-photo {
+      width: 100vw;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+    }
+  }
+}
+@media (max-width: 370px) {
+  .journey-desk {
+    & .modes svg {
+      display: none;
+    }
+    & .faces :is(img, span):not(:first-child) {
+      display: none;
+    }
+    & .story figcaption .stepper :is(a, button) {
+      width: 33px;
+    }
+  }
+}

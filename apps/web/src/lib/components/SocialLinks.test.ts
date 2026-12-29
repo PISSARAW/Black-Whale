@@ -31,6 +31,7 @@ describe('Explore Black Whale profiles', () => {
       const url = new URL(locale === 'fr' ? '/fr/about' : '/about', 'https://exploreblackwhale.com')
       const data = {
         coverage: { first: 340, last: 420 },
+        example: null,
         modifiedAt: '2026-12-15',
         ...layoutFixture(),
       }

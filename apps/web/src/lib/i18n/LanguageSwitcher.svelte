@@ -25,6 +25,7 @@
     !$theoryEdition && !$arabicWalk && !$spanishWalk && !$portugueseWalk ? $locale : undefined,
   )
   const keepScene = $derived($routePath === '/tour/meteor-city')
+  const dropdown = $derived(!compact && $routePath === '/about')
   let targets = $derived(
     LOCALES.map((candidate) => ({
       code: candidate,
@@ -34,7 +35,43 @@
   )
 </script>
 
+{#if dropdown}
+  <button
+    type="button"
+    class="language-picker"
+    aria-label={$t.layout.chooseLanguage}
+    popovertarget="about-languages"
+  >
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M2.5 12h19M12 2.5c-5.3 5.2-5.3 13.8 0 19 5.3-5.2 5.3-13.8 0-19Z" />
+    </svg>
+    <span>{$locale.toUpperCase()}</span>
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+{/if}
+
 <nav
+  id={dropdown ? 'about-languages' : undefined}
+  popover={dropdown ? 'auto' : undefined}
   class="language-switcher"
   class:compact
   aria-label={$portugueseWalk || $spanishWalk
@@ -53,7 +90,11 @@
       data-sveltekit-reload={keepScene ? 'off' : 'true'}
       data-sveltekit-noscroll={keepScene}
     >
-      <abbr title={target.label}>{target.code.toUpperCase()}</abbr>
+      {#if dropdown}
+        {target.label}
+      {:else}
+        <abbr title={target.label}>{target.code.toUpperCase()}</abbr>
+      {/if}
     </a>
   {/each}
   {#if $routePath === '/tour'}

@@ -1,3 +1,4 @@
+import { aboutFr } from './about'
 import { frLocalMaps } from './localMapsFr'
 import type { Messages } from './types'
 
@@ -4526,30 +4527,7 @@ export const fr: Messages = {
       seoDescription: (name: string, chapter: number) =>
         `${name}, événement documenté de Hunter × Hunter au chapitre ${chapter}, avec chronologie et sources.`,
     },
-    about: {
-      nav: 'À propos et méthode',
-      eyebrow: 'Méthode éditoriale',
-      title: 'À propos d’Explore Black Whale',
-      lede: 'Explore Black Whale est un moteur de recherche et une base de connaissances sur Hunter × Hunter. Ginks assure la maintenance de ce projet non officiel et non commercial.',
-      scopeTitle: 'Ce que couvre l’archive',
-      scope: (first: number, last: number) =>
-        `Le catalogue public documente une sélection d’événements des chapitres ${first} à ${last}, autour de la guerre de succession, du voyage et des personnes à bord du Black Whale.`,
-      methodTitle: 'Comment les faits sont vérifiés',
-      method:
-        'Les faits sont déclarés dans un catalogue structuré, confrontés au manga puis compilés dans la chronologie, les dossiers des personnages et la reconstruction du navire. Des références de chapitre visibles indiquent les preuves utilisées par les résumés indexables.',
-      uncertaintyTitle: 'Incertitude et spoilers',
-      uncertainty:
-        'Les inférences et les dates provenant de la communauté sont signalées. La limite de spoilers est appliquée sur le serveur : les noms et résumés masqués ne sont jamais envoyés au navigateur.',
-      correctionsTitle: 'Corrections et réutilisation',
-      corrections:
-        'Les corrections sont relues dans le dépôt public. Les données du catalogue et les cartes du navire sont sous licence CC BY 4.0 ; le code source est sous licence MIT.',
-      shipSources: 'Consulter le registre des sources de la reconstruction',
-      repository: 'Ouvrir le dépôt du projet',
-      disclaimer:
-        'Hunter × Hunter a été créé par Yoshihiro Togashi et est publié par Shueisha. Black Whale n’est affilié à aucun de ces ayants droit et n’héberge aucun scan.',
-      seoDescription:
-        'Qui maintient Black Whale, comment les faits de Hunter × Hunter sont vérifiés, comment les incertitudes et spoilers sont gérés et comment proposer une correction.',
-    },
+    about: aboutFr,
   },
 
   investigation: {

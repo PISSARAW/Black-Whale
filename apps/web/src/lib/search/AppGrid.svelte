@@ -1,6 +1,7 @@
 <script lang="ts">
   import AppIcon from './AppIcon.svelte'
-  import { link, locale, routePath } from '$lib/i18n'
+  import { link, locale, routePath, t } from '$lib/i18n'
+  import { catalogueUrl } from '$lib/reading/citation'
   type Destination = { href: string; label: string }
   let { close, additional }: { close: () => void; additional: Destination[] } = $props()
   const apps = [
@@ -65,6 +66,18 @@
   const groups = $derived(destinations())
 </script>
 
+{#if $routePath === '/about'}
+  <nav class="about-shortcuts" aria-label={$locale === 'fr' ? 'Accès rapides' : 'Quick links'}>
+    <a href={$link('/')} onclick={close}>{$t.common.home}</a>
+    <a href={$link('/tour/sources')} onclick={close}>{$t.discovery.about.register}</a>
+    <a href={$link('/community')} onclick={close}>{$locale === 'fr' ? 'Communauté' : 'Community'}</a
+    >
+    <a href={catalogueUrl} rel="noreferrer" target="_blank" onclick={close}>
+      {$locale === 'fr' ? 'Dépôt GitHub' : 'GitHub repository'}
+    </a>
+  </nav>
+{/if}
+
 <nav aria-label="Applications">
   {#each groups as group, i (i)}
     <div class="apps">
@@ -93,6 +106,24 @@
 </nav>
 
 <style>
+  .about-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: #17222f;
+    border-radius: 1.2rem;
+    padding: 0.25rem;
+  }
+  .about-shortcuts a {
+    min-height: 44px;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    padding: 0.25rem;
+    color: #dbe9ff;
+  }
+  .about-shortcuts a:is(:hover, :focus-visible) {
+    background: #37516f;
+  }
   .apps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

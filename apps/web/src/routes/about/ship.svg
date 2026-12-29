@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 334" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="wm-blue-grid" patternUnits="userSpaceOnUse" width="23" height="23"><path d="M23 0H0V23" stroke="#92bfef" stroke-opacity=".14" stroke-width=".75"/></pattern>
+    <pattern id="wm-blue-hatch" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V6" stroke="#b3d6fd" stroke-opacity=".27" stroke-width="1"/></pattern>
+    <linearGradient id="wm-keel" x1="0" x2="1"><stop stop-color="#122035"/><stop offset=".44" stop-color="#436581"/><stop offset="1" stop-color="#101c2a"/></linearGradient>
+    <radialGradient id="wm-spot"><stop stop-color="#204c72" stop-opacity=".5"/><stop offset="1" stop-color="#0b223d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wm-bow" x1="0" x2="1"><stop stop-color="#112437"/><stop offset=".3" stop-color="#0a1725"/><stop offset="1" stop-color="#1b364c"/></linearGradient>
+    <radialGradient id="wm-blue-mask"><stop offset=".54" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="wm-ink-mask"><ellipse cx="198" cy="170" rx="214" ry="170" fill="url(#wm-blue-mask)"/></mask>
+  </defs>
+  <ellipse cx="198" cy="170" rx="210" ry="166" fill="url(#wm-spot)"/>
+  <rect x="1" y="1" width="398" height="332" fill="url(#wm-blue-grid)" mask="url(#wm-ink-mask)"/>
+  <g stroke="#7ca6cb" stroke-width=".8" opacity=".55">
+    <circle cx="200" cy="169" r="143" stroke-dasharray="2 5"/>
+    <circle cx="200" cy="169" r="127"/>
+    <circle cx="200" cy="169" r="122" stroke-dasharray=".8 6.87" stroke-width="5"/>
+    <path d="M17 240H383M200 6V325M29 166H371M73 109H327M105 75H295" stroke-dasharray="7 3 1 3"/>
+    <path d="M45 47h14m-7-7v14m289-7h14m-7-7v14M45 283h14m-7-7v14m289-7h14m-7-7v14"/>
+  </g>
+  <g stroke="#b7d4ee" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke-width="1.25">
+      <path d="M160 98l-9-17 19-1 5-7 13-1V60h7v-8h8v9h9v10h10l4 9 23 1-9 17" fill="#122638"/>
+      <path d="M200 50V32m-10 14h20m-16-7h12m-27 33h42m-35-6h28m-51 14h75m-81 6h86m-79 7h72" stroke-width="1"/>
+      <path d="M201 36l18 3-18 4Z" fill="#efd397" stroke="none"/>
+      <path d="M169 83h63m-58-6h52m-35-12h20" stroke-dasharray="2 3" stroke-width="2.1"/>
+      <path d="M55 240Q77 159 131 118Q161 94 200 93Q239 94 269 118Q323 159 345 240Q280 230 200 246Q120 229 55 240Z" fill="url(#wm-bow)" stroke-width="1.9"/>
+      <path d="M200 94Q104 112 56 239L93 230Q101 181 124 148Q147 113 200 94Z" fill="url(#wm-blue-hatch)" stroke="none"/>
+      <path d="M68 208Q100 163 200 163Q300 163 332 208L345 240Q316 241 282 242Q247 244 200 246Q151 245 118 243Q79 240 55 240Z" fill="url(#wm-keel)"/>
+      <path d="M68 211Q104 171 200 170Q296 171 332 211" stroke-width=".6"/>
+      <path d="M200 164V245m-19-81-4 80m-15-78-7 76m-12-72-9 73m-10-68-10 65m-7-59-11 60m-4-52-12 52m-4-40-10 38m153-75 4 80m15-78 7 76m12-72 9 73m10-68 10 65m7-59 11 60m4-52 12 52m4-40 10 38" stroke-width="1.15"/>
+      <path d="M94 181Q110 156 143 149M306 181Q290 156 257 149" opacity=".48"/>
+      <ellipse cx="130" cy="144" rx="14" ry="6.8" transform="rotate(-32 130 144)" stroke-width="3.3"/>
+      <ellipse cx="270" cy="144" rx="14" ry="6.8" transform="rotate(32 270 144)" stroke-width="3.3"/>
+      <path d="M150 123Q197 94 250 123M164 114Q200 98 236 114" stroke-width=".6" opacity=".42"/>
+    </g>
+    <g stroke-width="1.4" fill="#0b1725">
+      <path d="M28 247Q41 245 50 239T76 238Q100 242 110 236T138 237Q161 250 185 239T228 239Q252 247 266 236T289 235Q305 241 321 236T350 240Q365 247 376 244" />
+      <path d="M43 248Q55 238 74 245T110 246M128 244Q142 244 147 249T171 250M190 246Q202 241 217 245T246 247M264 246Q278 237 293 244T330 244M336 245L351 248"/>
+      <path d="M79 254h20m6 0h9m62 1q14-8 31-2t35 0m14 2h13m8-3 15 1m5 1h16m-222 7h27m7-2q18-4 25-2m62 6h31m8-2h32m-145 5h16m15 3h47m8 0h19" stroke-width=".85" opacity=".72"/>
+    </g>
+  </g>
+  <g stroke="#efd397" stroke-width="1" opacity=".94">
+    <path d="M287 145L333 99h37M116 191L63 138H24"/>
+    <circle cx="287" cy="145" r="4" fill="#13243a"/><circle cx="116" cy="191" r="4" fill="#13243a"/>
+    <path d="M184 289H78v-11m138 11h106v-11m-244 7v9m244-9v9m-130-5h16m-8-8v16"/>
+  </g>
+</svg>

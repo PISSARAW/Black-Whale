@@ -1,3 +1,4 @@
+import { aboutEn } from './about'
 import { enLocalMaps } from './localMapsEn'
 /**
  * The English message catalogue. It is the source of truth for the shape of
@@ -4746,30 +4747,7 @@ export const en = {
       seoDescription: (name: string, chapter: number) =>
         `${name}, a documented Hunter × Hunter event from chapter ${chapter}, with chronology and sources.`,
     },
-    about: {
-      nav: 'About and method',
-      eyebrow: 'Editorial method',
-      title: 'About Explore Black Whale',
-      lede: 'Explore Black Whale is an unofficial, non-commercial Hunter × Hunter search engine and knowledge base maintained by Ginks.',
-      scopeTitle: 'What the archive covers',
-      scope: (first: number, last: number) =>
-        `The public catalogue documents selected events from chapters ${first}–${last}, focusing on the succession contest, the voyage and the people aboard the Black Whale.`,
-      methodTitle: 'How claims are checked',
-      method:
-        'Facts are declared in a structured catalogue, checked against the manga and compiled into the timeline, character dossiers and ship reconstruction. Visible chapter citations identify the evidence behind indexable summaries.',
-      uncertaintyTitle: 'Uncertainty and spoilers',
-      uncertainty:
-        'Inferences and community-sourced dates are labelled. The spoiler limit is enforced on the server, so hidden names and summaries are not sent to the browser.',
-      correctionsTitle: 'Corrections and reuse',
-      corrections:
-        'Corrections are reviewed in the public repository. Catalogue data and ship maps are licensed under CC BY 4.0; the source code is MIT licensed.',
-      shipSources: 'Read the reconstruction source register',
-      repository: 'Open the project repository',
-      disclaimer:
-        'Hunter × Hunter was created by Yoshihiro Togashi and is published by Shueisha. Black Whale is not affiliated with either rights holder and hosts no scans.',
-      seoDescription:
-        'Who maintains Black Whale, how Hunter × Hunter facts are verified, how uncertainty and spoilers are handled, and how to submit corrections.',
-    },
+    about: aboutEn,
   },
 
   investigation: {

@@ -10,17 +10,27 @@ function isTabStop(element: HTMLElement): boolean {
   )
 }
 
+// WebKit can skip every link and button between the current control and the dialog.
+function nextTabStop(elements: HTMLElement[], backwards: boolean) {
+  const index = elements.findIndex((element) => element === document.activeElement)
+  if (index < 0) return backwards ? elements.at(-1) : elements[0]
+  return backwards ? elements.at(index - 1) : (elements[index + 1] ?? elements[0])
+}
+
 /** Keep Tab inside the modal even on browsers that can tab into browser chrome. */
 export function cycleNavigationFocus(event: KeyboardEvent, dialog: HTMLDialogElement): void {
   // Closing an overlay must not dismiss a map panel or exit an immersive view underneath.
   if (event.key === 'Escape') event.stopPropagation()
-  if (event.key !== 'Tab' || event.defaultPrevented) return
+  if (
+    event.key !== 'Tab' ||
+    event.defaultPrevented ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey
+  )
+    return
   const elements = [...dialog.querySelectorAll<HTMLElement>(TAB_STOPS)].filter(isTabStop)
-  const active = document.activeElement
-  const edge = event.shiftKey ? elements.at(0) : elements.at(-1)
-  const isInside = elements.some((element) => element === active)
-  if (active !== edge && isInside) return
-  const next = event.shiftKey ? elements.at(-1) : elements[0]
+  const next = nextTabStop(elements, event.shiftKey)
   if (!next) return
   event.preventDefault()
   next.focus()

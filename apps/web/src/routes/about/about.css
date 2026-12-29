@@ -1,0 +1,370 @@
+.about-page {
+  --about-black: #04080e;
+  --about-sky: #dbe9ff;
+  --about-text: #f8fafd;
+  --about-sub: #c3ceda;
+  --about-dim: #9caabb;
+  --about-gold: #efd397;
+  --about-line: rgb(193 219 251 / 17%);
+  --about-title: Baskerville, 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --about-gutter: clamp(34px, 6.35vw, 100px);
+  background: var(--about-black);
+  color: var(--about-text);
+  -webkit-font-smoothing: auto;
+  text-rendering: auto;
+  font:
+    400 15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.about-page :is(h1, h2, h3, p) {
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+.about-page a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.about-page :is(a, summary):focus-visible {
+  outline: 2px solid #8fc2ff;
+  outline-offset: 3px;
+}
+.about-page .scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.about-page .scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  filter: saturate(1.05);
+  transform: scale(1.002);
+}
+.about-page .scene::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.about-page .about-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.about-page .hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--about-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(408px, 47.5vw, 730px);
+  padding: clamp(90px, 9.7vw, 150px) var(--about-gutter) clamp(44px, 5.9vw, 90px);
+}
+.about-page .scene::after {
+  background:
+    linear-gradient(180deg, rgba(2, 7, 13, 0.83), rgba(4, 8, 14, 0.32) 16%, transparent 34%),
+    linear-gradient(
+      0deg,
+      #04080e 0%,
+      rgba(4, 8, 14, 0.88) 5%,
+      rgba(4, 8, 14, 0.32) 22%,
+      transparent 39%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(2, 7, 14, 0.97) 0%,
+      rgba(3, 10, 19, 0.89) 19%,
+      rgba(4, 12, 22, 0.71) 34%,
+      rgba(4, 12, 22, 0.27) 51%,
+      rgba(4, 8, 14, 0.035) 71%,
+      rgba(4, 8, 14, 0.1)
+    );
+}
+.about-page .intro {
+  position: relative;
+  width: 52%;
+}
+.about-page .page-label,
+.about-page .kicker {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: clamp(10.5px, 1.12vw, 14px);
+  line-height: 1.45;
+  letter-spacing: 0.175em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--about-gold);
+}
+.about-page .page-label:before {
+  content: '';
+  height: 1px;
+  width: clamp(24px, 3.1vw, 47px);
+  background: var(--about-gold);
+}
+.about-page .intro h1 {
+  width: min-content;
+  font-family: var(--about-title);
+  font-weight: 400;
+  font-size: clamp(52px, 7.56vw, 123px);
+  letter-spacing: -0.049em;
+  line-height: 0.95;
+  color: #fafaf7;
+  margin: clamp(14px, 1.55vw, 26px) 0 clamp(16px, 1.9vw, 24px) -0.04em;
+  text-shadow: 0 2px 20px #0001;
+}
+.about-page .intro .lede {
+  font-size: clamp(15px, 1.71vw, 23px);
+  color: #e1e9f2;
+  line-height: 1.46;
+  letter-spacing: -0.012em;
+  max-width: 22em;
+  text-wrap: pretty;
+}
+.about-page .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 40px);
+  margin-top: clamp(22px, 2.8vw, 42px);
+}
+.about-page .primary,
+.about-page .secondary {
+  font-size: clamp(13px, 1.38vw, 17px);
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+  min-height: clamp(44px, 4.6vw, 56px);
+  gap: 10px;
+}
+.about-page .primary {
+  background: var(--about-sky);
+  color: #102d4e;
+  border-radius: 40px;
+  padding: 0 clamp(17px, 2.15vw, 30px);
+}
+.about-page .primary:hover {
+  background: #f2f7ff;
+}
+.about-page .secondary {
+  gap: 7px;
+  color: #f8fbff;
+}
+.about-page .secondary:hover span,
+.about-page .text-link:hover span,
+.about-page .social-links a:hover span,
+.about-page .license:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.about-page .primary svg,
+.about-page .secondary svg,
+.about-page .text-link svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.95;
+}
+
+.about-page #about-sections {
+  margin-inline: var(--about-gutter);
+  scroll-margin-top: var(--header-height);
+  display: flex;
+  border-bottom: 1px solid var(--about-line);
+  gap: clamp(32px, 5.1vw, 98px);
+  align-items: stretch;
+}
+.about-page #about-sections a {
+  position: relative;
+  padding: 0 3px;
+  min-height: clamp(54px, 5.65vw, 69px);
+  font-size: clamp(14px, 1.52vw, 18px);
+  font-weight: 500;
+  gap: 10px;
+  letter-spacing: -0.012em;
+  color: #adbac9;
+  white-space: nowrap;
+}
+.about-page #about-sections a[aria-current] {
+  color: #bfdaff;
+}
+.about-page #about-sections a:hover {
+  color: white;
+}
+.about-page #about-sections a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 5px 5px 0 0;
+  background: #b9d6ff;
+}
+.about-page #about-sections .about-icon {
+  width: clamp(18px, 2vw, 23px);
+  height: clamp(18px, 2vw, 23px);
+}
+@media (max-width: 840px) {
+  .about-page {
+    --about-gutter: 5vw;
+  }
+  .about-page .hero {
+    padding-block: 81px 44px;
+    min-height: clamp(382px, 51vw, 430px);
+  }
+  .about-page .intro {
+    width: 55%;
+  }
+  .about-page .intro .lede {
+    max-width: 21em;
+  }
+  .about-page .actions {
+    gap: 18px;
+  }
+  .about-page .primary {
+    padding-inline: 16px;
+  }
+  .about-page .scene img {
+    object-position: 45% 45%;
+  }
+  .about-page #about-sections {
+    gap: 0;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 690px) {
+  .about-page {
+    --about-gutter: 6vw;
+  }
+  .about-page .hero {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: clamp(174px, 46vw, 295px) var(--about-gutter) 27px;
+  }
+  .about-page .scene img {
+    inset: 0 0 auto;
+    height: clamp(245px, 68vw, 445px);
+    object-position: 76% 46%;
+  }
+  .about-page .scene::after {
+    height: clamp(247px, 68.3vw, 448px);
+    background:
+      linear-gradient(180deg, #030811d5, transparent 34%),
+      linear-gradient(0deg, #04080e 0%, #04080edd 13%, #04080e67 35%, transparent 57%),
+      linear-gradient(90deg, #03081272 0%, transparent 74%);
+  }
+  .about-page .page-label {
+    text-shadow: 0 1px 5px #030811;
+  }
+  .about-page .intro {
+    width: 100%;
+  }
+  .about-page .intro h1 {
+    font-size: clamp(47px, 12.9vw, 68px);
+    margin-block: 12px 14px;
+    line-height: 0.97;
+  }
+  .about-page .intro .lede {
+    font-size: clamp(14.5px, 3.65vw, 17px);
+    line-height: 1.48;
+    max-width: 24em;
+    text-wrap: pretty;
+  }
+  .about-page .actions {
+    margin-top: 20px;
+    gap: clamp(13px, 4.6vw, 28px);
+  }
+  .about-page .primary,
+  .about-page .secondary {
+    font-size: clamp(12px, 3.32vw, 14px);
+    gap: 6px;
+  }
+  .about-page .primary {
+    padding-inline: clamp(13px, 4.1vw, 20px);
+  }
+  .about-page .secondary {
+    gap: 4px;
+  }
+  .about-page #about-sections a {
+    min-height: 54px;
+    padding-inline: 0;
+    gap: 6px;
+    font-size: clamp(12px, 3.25vw, 15px);
+  }
+}
+@media (max-width: 520px) {
+  .about-page #about-sections a {
+    min-height: 62px;
+    padding: 5px 2px 12px;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.3;
+  }
+  .about-page #about-sections .about-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .about-page .page-label {
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+  }
+}
+@media (max-width: 369px) {
+  .about-page {
+    --about-gutter: 5vw;
+  }
+  .about-page .actions {
+    gap: 11px;
+  }
+  .about-page .primary,
+  .about-page .secondary {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .about-page .primary {
+    padding-inline: 11px;
+  }
+  .about-page .primary svg,
+  .about-page .secondary svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (pointer: coarse) {
+  .about-page #about-sections a {
+    min-height: 60px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-page .pane:not([hidden]),
+  #about-languages:popover-open {
+    animation: about-show 0.24s ease-out both;
+  }
+}
+@keyframes about-show {
+  from {
+    opacity: 0.28;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

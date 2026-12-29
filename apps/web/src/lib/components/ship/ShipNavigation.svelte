@@ -1,5 +1,6 @@
 <script lang="ts">
   import { mapState } from '$lib/state/mapState.svelte'
+  import ShipIcon from './ShipIcon.svelte'
   import { t } from '$lib/i18n'
 
   const levels = [
@@ -16,7 +17,7 @@
   let profiles = $derived($t.ship.tiers as Record<string, { title: string; subtitle: string }>)
 
   function selectLevel(index: number) {
-    if (activeLevel !== index) mapState.selectTier(levels[index][0])
+    mapState.selectTier(activeLevel === index ? mapState.selectedTier : levels[index][0])
   }
 </script>
 
@@ -25,14 +26,19 @@
     <button
       class:active={mapState.currentZoomLevel === 'OVERVIEW'}
       aria-current={mapState.currentZoomLevel === 'OVERVIEW' ? 'page' : undefined}
-      onclick={() => mapState.selectTier(null)}>{$t.ship.overview}</button
+      aria-label={$t.ship.overview}
+      title={$t.ship.overview}
+      onclick={() => {
+        mapState.selectTier(null)
+      }}><ShipIcon name="ship" /></button
     >
     {#each levels as decks, index (decks[0])}
       <button
         class:active={activeLevel === index}
         aria-current={activeLevel === index ? 'page' : undefined}
-        title={$t.ship.tierSummaries[index]}
-        onclick={() => selectLevel(index)}>{$t.ship.workspace.level(index + 1)}</button
+        aria-label={$t.ship.workspace.level(index + 1)}
+        title={$t.ship.workspace.level(index + 1) + ' · ' + $t.ship.tierSummaries[index]}
+        onclick={() => selectLevel(index)}>{index + 1}</button
       >
     {/each}
   </nav>
@@ -44,111 +50,135 @@
             class:active={mapState.selectedTier === deck}
             aria-current={mapState.selectedTier === deck ? 'page' : undefined}
             title={profiles[deck].subtitle}
-            onclick={() => mapState.selectTier(deck)}
+            aria-label={profiles[deck].title}
+            onclick={() => {
+              mapState.selectTier(deck)
+            }}
           >
             <span>{activeLevel + 1}{activeDecks.length > 1 ? `·${'ABC'[index]}` : ''}</span>
-            {profiles[deck].title}
+            <span class="deck-label">{profiles[deck].title}</span>
           </button>
         {/each}
       </nav>
-    {:else}
-      <p>{$t.ship.workspace.chooseDeck}</p>
     {/if}
   </div>
 </div>
 
 <style>
   .deck-navigation {
-    min-width: 0;
-    border-bottom: 1px solid var(--line);
+    display: contents;
   }
   nav {
     display: flex;
-    gap: 0.25rem;
-    min-width: 0;
-    overflow-x: auto;
+    position: absolute;
+    z-index: 25;
+    gap: 0.15rem;
+    padding: 0.24rem;
+    border: 1px solid var(--line);
+    border-radius: 1.55rem;
+    background: var(--surface-panel);
+    box-shadow: 0 6px 24px #0004;
   }
   .levels {
-    padding: 0.5rem 0.75rem 0;
+    flex-direction: column;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
   }
   button {
-    flex-shrink: 0;
-    min-height: 44px;
-    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 42px;
+    min-height: 42px;
+    font: 500 0.84rem var(--font-mono);
+    background: none;
     border: 0;
-    border-radius: 0.35rem;
-    background: transparent;
+    border-radius: 1.5rem;
     color: var(--text-secondary);
-    font-size: 0.8rem;
     cursor: pointer;
   }
   button:hover {
     background: var(--surface-raised);
     color: var(--text-primary);
   }
-  .levels button {
-    border-bottom: 2px solid transparent;
-    border-radius: 0.35rem 0.35rem 0 0;
+  button.active {
+    color: var(--surface-void);
+    background: var(--accent-gold-bright);
   }
-  .levels button.active {
-    border-bottom-color: var(--accent-gold);
-    color: var(--accent-gold-bright);
-    background: rgba(200, 169, 86, 0.07);
-  }
-  .deck-row {
-    min-height: 3.25rem;
-    display: flex;
-    align-items: center;
-    padding: 0.35rem 0.75rem;
-  }
-  .deck-row p {
-    margin: 0;
-    padding: 0.5rem 1rem;
-    color: var(--text-muted);
-    font-size: 0.75rem;
+  .decks {
+    inset: 0.7rem auto auto 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 2rem);
+    overflow: auto;
   }
   .decks button {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 40px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
+    white-space: nowrap;
+    min-height: 36px;
+    font-size: 0.73rem;
+    padding: 0 0.8rem;
   }
-  .decks button.active {
-    background: rgba(200, 169, 86, 0.1);
-    color: var(--text-primary);
+  .deck-label {
+    font: 500 0.75rem var(--font-sans);
   }
-  .decks span {
-    color: var(--accent-gold);
-    font: 0.65rem var(--font-mono);
+  :global(.ship-canvas:has(.location-panel)) nav.decks {
+    left: calc((100% - 22rem) / 2);
   }
-  button:focus-visible {
-    outline: 2px solid var(--accent-gold);
-    outline-offset: -2px;
+  @container (max-width:900px) {
+    .decks button:not(.active) .deck-label {
+      display: none;
+    }
+    .decks button {
+      padding: 0 0.65rem;
+    }
   }
-  @media (max-width: 600px) {
+  @container (max-width:760px) {
     .levels {
-      display: grid;
-      grid-template-columns: 1.5fr repeat(5, minmax(0, 1fr));
-      padding-inline: 0.35rem;
+      flex-direction: row;
+      left: 50%;
+      top: 0.18rem;
+      transform: translateX(-50%);
+      max-width: 100%;
       gap: 0;
     }
     .levels button {
-      flex: 1;
-      padding-inline: 0.2rem;
-      font-size: 0.65rem;
+      min-width: 40px;
+      min-height: 40px;
     }
-    .deck-row {
-      padding-inline: 0.35rem;
+    .decks,
+    :global(.ship-canvas:has(.location-panel)) nav.decks {
+      top: 3.65rem;
+      left: 50%;
+      max-width: calc(100% - 1rem);
     }
-    .deck-row:has(> p) {
+    .decks button {
+      min-height: 32px;
+    }
+    .deck-label {
+      max-width: 42vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    :global(.ship-canvas:has(.location-panel)) .deck-row {
       display: none;
-      min-height: 0;
     }
-    .deck-row p {
-      padding-inline: 0.5rem;
-      font-size: 0.7rem;
+  }
+  @media (max-height: 570px) {
+    .levels {
+      flex-direction: row;
+      top: 0.25rem;
+      left: 1rem;
+      transform: none;
+    }
+    .decks {
+      left: auto;
+      right: 1rem;
+      transform: none;
+      top: 0.25rem;
+    }
+    .deck-label {
+      display: none;
     }
   }
 </style>

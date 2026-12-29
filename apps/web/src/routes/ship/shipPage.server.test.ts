@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   readSpoilerProfile: vi.fn(),
   characterFindMany: vi.fn(),
   affiliationFindMany: vi.fn(),
+  presenceFindMany: vi.fn(),
 }))
 
 vi.mock('$lib/server/timeline', () => ({
@@ -20,6 +21,7 @@ vi.mock('$lib/server/spoiler', () => ({
 vi.mock('$lib/server/db', () => ({
   prisma: {
     character: { findMany: mocks.characterFindMany },
+    presence: { findMany: mocks.presenceFindMany },
     affiliationMembership: { findMany: mocks.affiliationFindMany },
   },
 }))
@@ -217,6 +219,36 @@ describe('the localized ship page loader', () => {
       'Layout label': 'Libellé du layout',
       'The Black Whale': 'Le Black Whale',
     })
+  })
+})
+
+describe('ship movement history', () => {
+  function history(body: string) {
+    return loadShipPage({
+      url: new URL('https://example.test/ship?eventId=event-2&trail=' + body),
+      cookies: {},
+      parent: async () => catalog(),
+    } as never)
+  }
+
+  it('does not fetch positions for hidden bodies, even with a direct URL', async () => {
+    const data = await history('hidden-body')
+    expect(data.trail).toBeNull()
+    expect(mocks.presenceFindMany).not.toHaveBeenCalled()
+  })
+
+  it('stops at the current scene and removes locations unavailable to this reader', async () => {
+    mocks.presenceFindMany.mockResolvedValue([
+      { fromEventId: 'event-3', locationId: 'room-b', certainty: 'CONFIRMED' },
+      { fromEventId: 'event-2', locationId: 'hidden-room', certainty: 'POSSIBLE' },
+      { fromEventId: 'event-1', locationId: 'room-a', certainty: 'CONFIRMED' },
+    ])
+    const data = await history('visible-body')
+    expect(mocks.presenceFindMany.mock.calls[0][0].where.fromEventId.in).toEqual([
+      'event-1',
+      'event-2',
+    ])
+    expect(data.trail?.stops.map((stop) => stop.location)).toEqual(['room-a', null])
   })
 })
 

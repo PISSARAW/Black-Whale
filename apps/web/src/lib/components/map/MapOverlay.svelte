@@ -26,6 +26,7 @@
   import { locale } from '$lib/i18n'
   import type { TrackedObjectSnapshot } from '$lib/importantObjects'
   import { groupMarkersForZoom, nearbyGroups } from './markerGroups'
+  import TrailLines from './TrailLines.svelte'
   import EventDeltaOverlay from './EventDeltaOverlay.svelte'
   import type { ShipEventDelta } from '../../../routes/ship/shipDelta'
 
@@ -231,6 +232,25 @@
     return importantObjects.map(projectObjectMarker).filter((marker) => marker !== null)
   })
 
+  let objectGroups = $derived.by(() => {
+    const groups: ((typeof visibleObjects)[number] & { members: TrackedObjectSnapshot[] })[] = []
+    // Positions are in percentages. Keep the grouping distance in screen pixels.
+    const pixelsX = (layerWidth * scale) / 100
+    const pixelsY = (layerHeight * scale) / 100
+    for (const marker of visibleObjects) {
+      const match = groups.find(
+        (group) =>
+          !marker.follow &&
+          !group.follow &&
+          Math.abs(marker.x - group.x) * pixelsX < 34 &&
+          Math.abs(marker.y - group.y) * pixelsY < 34,
+      )
+      if (match) match.members.push(marker.object)
+      else groups.push({ ...marker, members: [marker.object] })
+    }
+    return groups
+  })
+
   let presenceLayer: HTMLDivElement | undefined = $state()
   let layerStyle = $state('inset: 0;')
 
@@ -278,10 +298,13 @@
     const layer = presenceLayer
     if (!layer) return
     void visibleCharacterGroups
-    void visibleObjects
+    void objectGroups
     void layerStyle
     void scale
-    const frame = requestAnimationFrame(() => layoutMarkers(layer))
+    // Panzoom writes its transform in a frame of its own.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => layoutMarkers(layer))
+    })
     return () => cancelAnimationFrame(frame)
   })
 </script>
@@ -295,6 +318,7 @@
     ? `${visibleCharacters.length} personnages visibles, ${visibleObjects.length} objets visibles`
     : `${visibleCharacters.length} visible characters, ${visibleObjects.length} visible objects`}
 >
+  {#if $page.data.trail}<TrailLines locations={world.locations} />{/if}
   {#if mapState.showEventChanges || mapState.playingTimeline}
     <EventDeltaOverlay
       delta={nextEventDelta}
@@ -309,7 +333,7 @@
   {#each visibleCharacterGroups as group (group.id)}
     <CharacterMarkerGroup {group} compact={mapState.currentZoomLevel === 'OVERVIEW'} />
   {/each}
-  {#each visibleObjects as marker (marker.object.id)}
+  {#each objectGroups as marker (marker.object.id)}
     <ObjectMarker {...marker} />
   {/each}
 </div>

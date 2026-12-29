@@ -1,30 +1,4 @@
 /* The blueprint generator owns the coordinates. Only style its drawings inside Ship. */
-.ship-page .ship-heading {
-  gap: 1rem;
-  margin-bottom: 0.65rem;
-}
-.ship-sources {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--text-muted);
-  font-size: 0.77rem;
-}
-.ship-sources a:hover,
-.ship-sources a:focus-visible {
-  color: var(--accent-gold-bright);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-.ship-workspace .deck-row:has(> p) {
-  display: none;
-}
-.ship-workspace .deck-row:has(.decks) {
-  min-height: 0;
-  padding-block: 0.15rem;
-}
 .ship-page .ship-workspace {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -161,16 +135,21 @@
 @container (max-width: 760px) {
   .ship-canvas:has(.location-panel) .map-frame {
     width: 100%;
-    height: 54%;
+    height: 51%;
   }
   .ship-canvas .location-panel {
     top: auto;
     bottom: 0;
-    height: 46%;
+    height: 49%;
     width: 100%;
     border-left: none;
     border-top: 1px solid var(--accent-gold);
-    padding: 1rem;
+    padding: 0 1rem 1rem;
+    border-radius: 1.2rem 1.2rem 0 0;
+    transition: height 0.2s ease-out;
+  }
+  .ship-canvas .location-panel.raised {
+    height: 91%;
   }
   .ship-canvas .keyboard-hint {
     display: none;
@@ -199,36 +178,11 @@
   }
 }
 @media (max-width: 760px) {
-  .ship-page .ship-heading {
-    gap: 0.4rem;
-  }
-  .ship-sources {
-    display: grid;
-    gap: 0.2rem;
-    text-align: right;
-    font-size: 0.68rem;
-  }
-  .ship-workspace .ship-actions {
-    overflow-x: auto;
-  }
-  .ship-workspace .ship-breadcrumb {
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  .ship-workspace .ship-breadcrumb strong {
-    flex: none;
-  }
-  .ship-workspace .ship-map-body:has(.location-panel) {
-    min-height: min(65dvh, 34rem);
-  }
-  .ship-workspace.expanded .ship-map-body:has(.location-panel) {
-    min-height: 0;
-  }
   .ship-canvas .drawing:not(.detail) > svg :is(.note, .liner-name, .liner-rail) {
     visibility: hidden;
   }
   .ship-canvas .overview:not(.detail) > svg .level-title {
-    font-size: 19px;
+    font-size: 22px;
   }
   .ship-canvas .marker-group .group-badge {
     min-width: 2rem;
@@ -317,4 +271,10 @@ body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.pan
   .ship-canvas .back-to-tier {
     max-width: calc(100% - 11.25rem);
   }
+}
+
+/* The global reduced-motion rule supplies a nonzero duration even for geometry.
+   Screen-space hit testing must see the final transform in the same frame. */
+.ship-canvas :is(.drawing, .presence-layer, .marker-group, .object-marker) {
+  transition-property: none !important;
 }

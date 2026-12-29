@@ -3,7 +3,7 @@
   import { trackView } from '$lib/search/currentView'
   import { page } from '$app/state'
   import { afterNavigate, pushState, replaceState } from '$app/navigation'
-  import { tick, untrack } from 'svelte'
+  import { onMount, tick, untrack } from 'svelte'
   import type { PageData } from './$types'
   import { createShipController } from './shipController.svelte'
   import { reconstructedPositions } from '$lib/components/map/projection/worldFilter'
@@ -18,8 +18,7 @@
   import ShipTracking from '$lib/components/ship/ShipTracking.svelte'
   import ShipGuide from '$lib/components/ship/ShipGuide.svelte'
   import ShipTimeline from '$lib/components/ship/ShipTimeline.svelte'
-  import WhyPanel from '$lib/components/perspective/WhyPanel.svelte'
-  import CharacterDetails from '$lib/components/map/CharacterDetails.svelte'
+  import EntityDetails from '$lib/components/map/EntityDetails.svelte'
   import ConsciousnessTransferTransition from '$lib/components/perspective/ConsciousnessTransferTransition.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema } from '$lib/seo/schema'
@@ -27,6 +26,11 @@
   import { link, locale, t } from '$lib/i18n'
   import { PUBLIC_FEATURES } from '$lib/config/features'
   import { resolveRegionLocationSlug } from '$lib/map/mapAssetRegistry'
+  import SheetHandle from '$lib/components/ship/SheetHandle.svelte'
+  import ShipActions from './ShipActions.svelte'
+  import TrailLog from './TrailLog.svelte'
+  import ShipSearch from './ShipSearch.svelte'
+  import { readKeys, storeKeys, shipEntries } from './shipSearch'
   import './ship.css'
   import './cartography.css'
   import { readShipUrlState, writeShipUrlState } from './shipUrlState'
@@ -58,9 +62,37 @@
       chapter: ship.currentEvt?.chapter.number,
     })
   })
-  type Panel = 'filters' | 'tracking' | 'guide'
+  type Panel = 'filters' | 'tracking' | 'guide' | 'route'
+  let saved = $state<string[]>([])
+  onMount(() => {
+    saved = readKeys('saved')
+  })
+  let locationSlug = $derived(resolveRegionLocationSlug(mapState.selectedLocationId))
+  let savedKey = $derived('place:' + locationSlug)
+  function saveLocation() {
+    if (!locationSlug) return
+    saved = saved.includes(savedKey)
+      ? saved.filter((key) => key !== savedKey)
+      : [savedKey, ...saved]
+    storeKeys('saved', saved)
+  }
+  let routeLabel = $derived($locale === 'fr' ? 'Itinéraire' : 'Directions')
+  let canRoute = $derived(mapState.selectedPerspectiveKind === 'reader' && !!data.routeAtlas)
+  let destination = $derived.by(() => {
+    if (!locationSlug || !canRoute) return ''
+    const space = data.walkTargets[locationSlug]
+    const exact = data.routeAtlas.places.findIndex(
+      (place) => place.space === space && place.location === locationSlug,
+    )
+    const index =
+      exact >= 0
+        ? exact
+        : data.routeAtlas.places.findIndex((place) => place.location === locationSlug)
+    return index >= 0 ? String(index) : ''
+  })
   let panel: Panel | null = $state(null)
   let expanded = $state(false)
+  let raised = $state(false)
   let panelHeading: HTMLHeadingElement | undefined = $state()
   let panelTrigger: HTMLButtonElement | undefined
   let expandButton: HTMLButtonElement | undefined = $state()
@@ -72,6 +104,20 @@
   let positions = $derived(
     reconstructedPositions(data.worldPositions, mapState.positionFilter, reader),
   )
+  let entries = $derived(shipEntries({ data, ship, positions, locale: $locale, copy: $t }))
+  function openEntry(key: string) {
+    entries.find((entry) => entry.key === key)?.open()
+  }
+  // An open record describes a particular scene. Never keep its text across a
+  // chapter limit change or a change of scene.
+  let recordScene = $derived(
+    [data.selectedEventId, data.selectedMoment, data.spoilerLimit].join('|'),
+  )
+  $effect(() => {
+    void recordScene
+    mapState.closeExplainPanel()
+  })
+
   let filterCount = $derived(
     Number(positions !== null) +
       Number(mapState.filters.entityType !== 'all') +
@@ -79,7 +125,7 @@
       Number(mapState.filters.beyondLineage !== 'all'),
   )
   let eventSourceId = $derived(data.events.find(({ id }) => id === data.selectedEventId)?.sourceId)
-  let panelTitle = $derived(panel ? $t.ship.workspace[panel] : '')
+  let panelTitle = $derived(panel === 'route' ? routeLabel : panel ? $t.ship.workspace[panel] : '')
   let profiles = $derived($t.ship.tiers as Record<string, { title: string }>)
   let locationName = $derived(
     (data.locations || data.worldState.locations || []).find(
@@ -100,7 +146,10 @@
       closePanel()
       return
     }
+    mapState.closeExplainPanel()
+    mapState.filters.showUnknownPositions = false
     panelTrigger = event.currentTarget as HTMLButtonElement
+    raised = false
     panel = next
     await tick()
     panelHeading?.focus()
@@ -108,11 +157,13 @@
 
   function closePanel() {
     panel = null
-    panelTrigger?.focus()
+    if (panelTrigger?.isConnected) panelTrigger.focus()
+    else document.querySelector<HTMLButtonElement>('.ship-actions .route-action')?.focus()
   }
 
   function handleEscape(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || document.querySelector('dialog.group-dialog[open]')) return
+    if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]'))
+      return
     if (panel) closePanel()
     else if (mapState.explainPanelOpen) mapState.closeExplainPanel()
     else if (mapState.filters.showUnknownPositions) mapState.filters.showUnknownPositions = false
@@ -181,27 +232,46 @@
   ])}
 />
 
+{#snippet sources()}
+  <div class="ship-sources">
+    {#if data.citationId}
+      <a data-hatsu-pass href={$link('/events/' + encodeURIComponent(data.citationId))}>
+        {$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →
+      </a>
+    {/if}
+    {#if eventSourceId}<a
+        data-hatsu-pass
+        href={$link('/earth?eventId=' + encodeURIComponent(eventSourceId))}>Hunter Earth ↗</a
+      >
+      <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}>
+        {$t.discovery.event.openTimeline} →
+      </a>
+    {/if}
+  </div>
+{/snippet}
+
 <div class="ship-page">
   <header class="ship-heading">
     <div>
       <h1>Black Whale <em>01</em></h1>
-      <p>{$t.ship.workspace.intro}</p>
     </div>
-    <div class="ship-sources">
-      {#if data.citationId}
-        <a data-hatsu-pass href={$link('/events/' + encodeURIComponent(data.citationId))}>
-          {$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →
-        </a>
+    <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
+      {#if mapState.selectedTier}
+        <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
+          Black Whale
+        </button><span aria-hidden="true">/</span>
       {/if}
-      {#if eventSourceId}<a
-          data-hatsu-pass
-          href={$link('/earth?eventId=' + encodeURIComponent(eventSourceId))}>Hunter Earth ↗</a
-        >
-        <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}>
-          {$t.discovery.event.openTimeline} →
-        </a>
+      {#if mapState.currentZoomLevel === 'LOCAL'}
+        <button onclick={() => mapState.selectLocation(null)}>
+          {profiles[mapState.selectedTier || 'overview'].title}
+        </button><span aria-hidden="true">/</span>
       {/if}
-    </div>
+      <strong title={mapTitle}>{mapTitle}</strong>
+      <a class="my-maps" href={$link('/my-maps?tier=' + (mapState.selectedTier ?? 'tier-1'))}>
+        {$locale === 'fr' ? 'Mes cartes' : 'My Maps'}
+      </a>
+    </nav>
+    <div class="desktop-links">{@render sources()}</div>
   </header>
   {#if PUBLIC_FEATURES.perspectives && ship.contextState.hasAnomaly}
     <ConsciousnessTransferTransition
@@ -218,116 +288,47 @@
     class:panel-open={panel !== null}
     aria-label={$t.ship.mapRegion}
   >
-    <ShipNavigation />
     <div class="ship-toolbar">
-      <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
-        {#if mapState.selectedTier}
-          <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
-            Black Whale
-          </button><span aria-hidden="true">/</span>
-        {/if}
-        {#if mapState.currentZoomLevel === 'LOCAL'}
-          <button onclick={() => mapState.selectLocation(null)}>
-            {profiles[mapState.selectedTier || 'overview'].title}
-          </button><span aria-hidden="true">/</span>
-        {/if}
-        <strong title={mapTitle}>{mapTitle}</strong>
-        <a
-          style="flex:none;color:var(--accent-gold-bright)"
-          href={$link('/my-maps?tier=' + (mapState.selectedTier ?? 'tier-1'))}
-        >
-          {$locale === 'fr' ? 'Mes cartes' : 'My Maps'}
-        </a>
-      </nav>
-      <div class="ship-actions">
-        <button
-          class:active={mapState.showEntities}
-          aria-pressed={mapState.showEntities}
-          onclick={() => (mapState.showEntities = !mapState.showEntities)}
-        >
-          {$t.ship.workspace.presences}
-        </button>
-        <button
-          class:active={panel === 'filters'}
-          aria-expanded={panel === 'filters'}
-          aria-controls="ship-panel"
-          onclick={(event) => togglePanel('filters', event)}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-6 1v4" />
-          </svg>
-          {$t.ship.workspace.filters}{#if filterCount}<span class="ship-count">
-              {filterCount}
-            </span>{/if}
-        </button>
-        <button
-          class:active={panel === 'tracking'}
-          class:tracking-active={mapState.trackedTargetKind !== 'reader'}
-          aria-expanded={panel === 'tracking'}
-          aria-controls="ship-panel"
-          title={trackingLabel}
-          onclick={(event) => togglePanel('tracking', event)}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="10" cy="10" r="6" /><circle cx="10" cy="10" r="2" /><path
-              d="M10 1v3m0 12v3M1 10h3m12 0h3"
-            />
-          </svg>
-          {$t.ship.workspace.tracking}
-        </button>
-        <button
-          class:active={panel === 'guide'}
-          aria-expanded={panel === 'guide'}
-          aria-controls="ship-panel"
-          onclick={(event) => togglePanel('guide', event)}
-        >
-          {$t.ship.workspace.guide}
-        </button>
-        <button
-          bind:this={expandButton}
-          class="ship-expand"
-          aria-label={expanded ? $t.ship.workspace.exitFocus : $t.ship.workspace.focus}
-          title={expanded ? $t.ship.workspace.exitFocus : $t.ship.workspace.focus}
-          aria-pressed={expanded}
-          onclick={() => (expanded = !expanded)}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path
-              d={expanded
-                ? 'M7 2v5H2m16 0h-5V2M2 13h5v5m6 0v-5h5'
-                : 'M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4'}
-            />
-          </svg>
-        </button>
-      </div>
+      <ShipSearch {entries} {saved} onselect={() => (panel = null)} />
+      <ShipActions
+        {panel}
+        {togglePanel}
+        {filterCount}
+        {trackingLabel}
+        bind:expanded
+        bind:expandButton
+        {routeLabel}
+        {canRoute}
+      />
     </div>
     <div class="ship-map-body">
       <div class="ship-canvas">
         <MapContainer {positions} {locationName} />
-        {#if mapState.explainPanelOpen && mapState.explainTarget?.kind === 'character'}
-          <CharacterDetails
+        <ShipNavigation />
+        {#if mapState.explainPanelOpen && mapState.explainTarget}
+          <EntityDetails
             target={mapState.explainTarget}
-            onClose={() => mapState.closeExplainPanel()}
-          />
-        {:else if mapState.explainPanelOpen && mapState.explainTarget?.kind === 'object'}
-          <WhyPanel
-            open={true}
-            subject={mapState.explainTarget.subject}
-            displayedValue={mapState.explainTarget.value}
-            source={mapState.explainTarget.source}
-            observedAt={mapState.explainTarget.observedAt}
-            freshness={mapState.explainTarget.freshness}
-            state={mapState.explainTarget.knowledgeState}
-            revealReality={mapState.compareWithReader}
-            canonicalValue={mapState.explainTarget.canonicalValue ?? null}
+            onplace={(slug) => openEntry('place:' + slug)}
             onClose={() => mapState.closeExplainPanel()}
           />
         {/if}
-        <LocationDetails {positions} />
+        {#if !panel && !mapState.explainPanelOpen && !mapState.filters.showUnknownPositions}
+          <LocationDetails
+            {positions}
+            saved={saved.includes(savedKey)}
+            onsave={saveLocation}
+            onperson={(id) => openEntry('character:' + id)}
+            onroute={destination ? (event) => togglePanel('route', event) : undefined}
+          />
+        {/if}
+        {#if data.trail && !mapState.selectedLocationId && !mapState.explainPanelOpen}
+          <TrailLog trail={data.trail} locations={data.locations} />
+        {/if}
         <UnknownPositions {positions} />
       </div>
       {#if panel}
-        <aside class="ship-panel" id="ship-panel" aria-labelledby="ship-panel-title">
+        <aside class="ship-panel" class:raised id="ship-panel" aria-labelledby="ship-panel-title">
+          <SheetHandle bind:raised />
           <header>
             <h2 bind:this={panelHeading} id="ship-panel-title" tabindex="-1">{panelTitle}</h2>
             <button aria-label={$t.ship.workspace.close} onclick={closePanel}>×</button>
@@ -337,16 +338,6 @@
               {#if reader && data.characterStates?.length}<StatePanel
                   rows={data.characterStates}
                 />{/if}
-              {#if reader && data.routeAtlas}
-                {#key [data.routeAtlas, data.selectedEventId]}
-                  <RoutePlanner
-                    atlas={data.routeAtlas}
-                    events={data.events}
-                    windows={data.routeWindows}
-                    notes={data.nenNotes}
-                  />
-                {/key}
-              {/if}
               {#if reader && data.worldPositions?.length}
                 <PositionFilter
                   {positions}
@@ -355,9 +346,21 @@
                 />
               {/if}
               <ShipFilters characters={data.worldState.characters} />
+            {:else if panel === 'route' && data.routeAtlas}
+              {#key [data.routeAtlas, data.selectedEventId]}
+                <RoutePlanner
+                  {destination}
+                  onfocusplace={closePanel}
+                  atlas={data.routeAtlas}
+                  events={data.events}
+                  windows={data.routeWindows}
+                  notes={data.nenNotes}
+                />
+              {/key}
             {:else if panel === 'tracking'}
               <ShipTracking {ship} />
             {:else}
+              <div class="ship-guide-links">{@render sources()}</div>
               <ShipGuide {data} />
             {/if}
           </div>

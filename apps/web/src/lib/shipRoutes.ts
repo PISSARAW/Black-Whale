@@ -5,7 +5,15 @@ import {
   type TravelWindow,
 } from '@black-whale/world-model'
 
-export type RoutePlace = { name: string; nameFr: string; location: string; deck: string }
+export type RoomShape = { level: string; footprint: (readonly [number, number])[]; height: number }
+export type RoutePlace = {
+  shape?: RoomShape
+  space?: string
+  name: string
+  nameFr: string
+  location: string
+  deck: string
+}
 export interface RouteAtlas {
   places: RoutePlace[]
   edges: [number, number, string, boolean?][]

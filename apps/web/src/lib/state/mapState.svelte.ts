@@ -29,6 +29,7 @@ export type KnowledgeState =
 export type ExplainTarget =
   | {
       kind: 'character'
+      bodyId?: string
       subject: string
       location: string
       tier: string
@@ -41,6 +42,7 @@ export type ExplainTarget =
     }
   | {
       kind: 'object'
+      locationSlug?: string
       subject: string
       value: string
       source: string
@@ -80,12 +82,14 @@ export const mapState = $state({
   },
 
   selectTier(tierId: string | null) {
+    this.closeExplainPanel()
     this.selectedTier = tierId
     this.currentZoomLevel = tierId ? 'TIER' : 'OVERVIEW'
     this.selectedLocationId = null
   },
 
   selectLocation(locationId: string | null) {
+    this.closeExplainPanel()
     this.selectedLocationId = locationId
     if (locationId) {
       this.currentZoomLevel = 'LOCAL'

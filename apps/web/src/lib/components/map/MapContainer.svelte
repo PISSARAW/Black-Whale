@@ -46,7 +46,10 @@
       ? fittedMapTransform({
           viewport: { width: containerEl.clientWidth, height: containerEl.clientHeight },
           viewBox: svg.viewBox.baseVal,
-          drawing: svg.getBBox(),
+          drawing:
+            (containerEl.clientWidth <= 760 && containerEl.classList.contains('overview')
+              ? svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox()
+              : undefined) ?? svg.getBBox(),
         })
       : { x: 0, y: 0, scale: 1 }
     fittedScale = transform.scale

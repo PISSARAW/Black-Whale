@@ -241,14 +241,14 @@ test('keyboard, playback and adjacent changes drive the timeline', async ({ page
     name: 'Afficher les changements vers l’événement suivant',
     exact: true,
   })
-  // The select changes before SvelteKit loads the corresponding map. Go directly
-  // to the transition into the voyage and wait for its server-computed delta.
+  // The public catalogue starts at departure. The next documented transition
+  // is the move from room 1014 to the inaugural banquet.
   await expect(changes).toBeDisabled()
   await expect(page.locator('.delta-overlay')).toHaveCount(0)
   const options = await eventSelect.locator('option').allTextContents()
-  const departure = options.findIndex((title) => title.includes('Départ du navire'))
-  expect(departure).toBeGreaterThan(0)
-  await eventSelect.selectOption(String(departure - 1))
+  const banquet = options.findIndex((title) => title.includes('Le banquet inaugural'))
+  expect(banquet).toBeGreaterThan(0)
+  await eventSelect.selectOption(String(banquet - 1))
   await expect(changes).toBeEnabled()
   await changes.click()
   await expect(page.locator('.delta-overlay')).toBeVisible()

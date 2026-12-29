@@ -1,3 +1,4 @@
+import { shipTrail } from './shipTrail.server'
 import { readerReconstruction } from '$lib/server/worldPositions'
 import { redirect } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
@@ -270,6 +271,11 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
 
   return {
     localizedContent: catalog.localizedContent,
+    trail: await shipTrail(catalog, {
+      world: present,
+      index: selection.index,
+      body: perspectiveId === 'reader' ? url.searchParams.get('trail') : null,
+    }),
     sequence: metadata.sequence,
     selectedEventIndex: selection.index,
     citationId: citationId(selected, request),

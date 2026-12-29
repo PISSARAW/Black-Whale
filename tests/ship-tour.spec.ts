@@ -2,6 +2,8 @@ import { expect, test } from 'playwright/test'
 
 test('walking from the map preserves the selected room, event and hour', async ({ page }) => {
   await page.goto('/fr/ship')
+  // The timeline is present in the server HTML before map controls are bound.
+  await expect(page.locator('.ship-canvas .drawing')).toHaveCSS('transform', /matrix/)
   await page.getByRole('button', { name: /^Chronologie/i }).click()
   // The fresh CI catalogue can start with an undated setup event. The departure
   // in chapter 359, sequence 2 is a declared clock anchor in data/events.

@@ -1,53 +1,124 @@
 <script lang="ts">
+  import { objectDetails } from './markerDetails'
   import type { TrackedObjectSnapshot } from '$lib/importantObjects'
   import { mapState } from '$lib/state/mapState.svelte'
   import { t } from '$lib/i18n'
 
   let {
     object,
+    members,
     x,
     y,
     follow = false,
-  }: { object: TrackedObjectSnapshot; x: number; y: number; follow?: boolean } = $props()
+  }: {
+    object: TrackedObjectSnapshot
+    members: TrackedObjectSnapshot[]
+    x: number
+    y: number
+    follow?: boolean
+  } = $props()
 
-  function explain() {
-    const sighting = object.sighting
-    mapState.openExplainPanel({
-      kind: 'object',
-      subject: object.canonicalName,
-      value: object.location?.name || $t.ship.objectTracking.unknownPosition,
-      source: sighting?.note || object.description,
-      observedAt: sighting ? $t.ship.objectTracking.sinceChapter(sighting.fromChapter) : '—',
-      freshness: sighting?.certainty || 'unknown',
-      knowledgeState: sighting?.certainty === 'CONFIRMED' ? 'confirmed' : 'reported',
-    })
+  let list: HTMLDialogElement | undefined = $state()
+  let grouped = $derived(members.length > 1)
+  let label = $derived(members.length + ' · ' + $t.ship.objectTracking.objects)
+  function explain(item: TrackedObjectSnapshot) {
+    list?.close()
+    mapState.openExplainPanel(objectDetails(item, $t))
   }
 </script>
 
 <button
   type="button"
   class="object-marker"
+  class:grouped
   class:follow
-  class:tier-marker={mapState.currentZoomLevel === 'TIER'}
-  class:objects-only={mapState.filters.entityType === 'objects'}
   data-follow-target={follow ? 'true' : undefined}
   style={`left:${x}%;top:${y}%;`}
-  aria-label={$t.ship.objectTracking.markerAria(
-    object.canonicalName,
-    object.location?.name || $t.ship.objectTracking.unknownPosition,
-  )}
-  onclick={explain}
+  aria-haspopup={grouped ? 'dialog' : undefined}
+  aria-label={grouped
+    ? label
+    : $t.ship.objectTracking.markerAria(
+        object.canonicalName,
+        object.location?.name || $t.ship.objectTracking.unknownPosition,
+      )}
+  onclick={() => (grouped ? list?.showModal() : explain(object))}
 >
-  <span class="pulse" aria-hidden="true"></span>
-  <span class="core" aria-hidden="true">◆</span>
-  <span class="tooltip" role="tooltip">
-    <strong>{object.canonicalName}</strong>
-    <span>{object.location?.name || $t.ship.objectTracking.unknownPosition}</span>
-    {#if object.sighting}<small>{object.sighting.note}</small>{/if}
-  </span>
+  {#if grouped}
+    <span aria-hidden="true">◆ {members.length}</span>
+  {:else}
+    <span class="pulse" aria-hidden="true"></span>
+    <span class="core" aria-hidden="true">◆</span>
+    <span class="tooltip" role="tooltip">
+      <strong>{object.canonicalName}</strong>
+      <span>{object.location?.name || $t.ship.objectTracking.unknownPosition}</span>
+      {#if object.sighting}<small>{object.sighting.note}</small>{/if}
+    </span>
+  {/if}
 </button>
+{#if grouped}
+  <dialog class="group-dialog" bind:this={list} aria-label={label}>
+    <header>
+      {label}<button aria-label={$t.common.close} onclick={() => list?.close()}>×</button>
+    </header>
+    {#each members as item (item.id)}
+      <button onclick={() => explain(item)}
+        >{item.canonicalName}<small>{item.location?.name}</small></button
+      >
+    {/each}
+  </dialog>
+{/if}
 
 <style>
+  .object-marker.grouped {
+    width: 2.55rem;
+    height: 1.75rem;
+    border-radius: 1rem;
+    background: #765216;
+    border: 1px solid #ffdc84;
+    font: 600 0.71rem var(--font-mono);
+    color: #fff4c9;
+  }
+  dialog {
+    pointer-events: auto;
+    background: var(--surface-panel);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1rem;
+    width: min(22rem, 90vw);
+    margin: auto;
+    color: var(--accent-gold-bright);
+  }
+  dialog::backdrop {
+    background: #04080a99;
+  }
+  dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  dialog button {
+    display: block;
+    text-align: start;
+    padding: 0.55rem;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 0.86rem;
+    background: none;
+    color: var(--text-primary);
+    border: none;
+    cursor: pointer;
+  }
+  dialog > button {
+    border-top: 1px solid var(--line);
+    width: 100%;
+  }
+  dialog button:hover {
+    background: var(--surface-raised);
+  }
+  dialog small {
+    display: block;
+    color: var(--text-muted);
+  }
   .object-marker {
     position: absolute;
     z-index: 12;
@@ -141,11 +212,6 @@
   }
   @media (hover: none) {
     .tooltip {
-      display: none;
-    }
-  }
-  @media (max-width: 600px) {
-    .tier-marker:not(.objects-only):not(.follow) {
       display: none;
     }
   }

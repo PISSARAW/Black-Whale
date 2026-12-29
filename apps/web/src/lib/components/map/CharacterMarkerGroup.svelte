@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { characterDetails } from './markerDetails'
   import { mapState } from '$lib/state/mapState.svelte'
   import { t } from '$lib/i18n'
   import type { MarkerGroup } from './markerGroups'
@@ -24,20 +25,7 @@
 
   function show(marker: MarkerGroup['markers'][number]) {
     dialog.close()
-    mapState.openExplainPanel({
-      kind: 'character',
-      subject: marker.perceivedIdentity,
-      location: marker.locationLabel || $t.perspectiveUi.unspecifiedLocation,
-      tier: marker.tierLabel || $t.perspectiveUi.outsideTier,
-      certainty: marker.certainty || 'UNKNOWN',
-      temporalLabel: marker.temporalLabel || $t.perspectiveUi.unknownStatus,
-      source: [marker.sourceLabel || $t.mapUi.directObservation, marker.spotLabel]
-        .filter(Boolean)
-        .join(' · '),
-      observedAt: marker.temporalDetail || marker.sinceLabel || '—',
-      knowledgeState: marker.knowledgeState,
-      profileSlug: marker.profileSlug,
-    })
+    mapState.openExplainPanel(characterDetails(marker, $t))
   }
 
   function activate() {

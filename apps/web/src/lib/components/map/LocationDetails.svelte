@@ -1,7 +1,10 @@
 <script lang="ts">
   import { positionCopy } from './projection/worldFilter'
   import type { MapPresence as ProjectedPosition } from './markerProjection'
-  let { positions = null }: { positions?: ProjectedPosition[] | null } = $props()
+  import RoomPreview from './RoomPreview.svelte'
+  import type { RoutePlace } from '$lib/shipRoutes'
+  import LocationActions from './LocationActions.svelte'
+  import SheetHandle from '../ship/SheetHandle.svelte'
   import { page } from '$app/stores'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import { mapState } from '$lib/state/mapState.svelte'
@@ -9,6 +12,21 @@
   import { link, locale, t } from '$lib/i18n'
   import { roomPhoto } from '$lib/photos'
   import { resolveRegionLocationSlug } from '$lib/map/mapAssetRegistry'
+
+  let {
+    positions = null,
+    saved,
+    onsave,
+    onperson,
+    onroute,
+  }: {
+    positions?: ProjectedPosition[] | null
+    saved: boolean
+    onsave: () => void
+    onperson: (id: string) => void
+    onroute?: (event: MouseEvent) => void
+  } = $props()
+  let raised = $state(false)
 
   interface MapLocation {
     id: string
@@ -110,6 +128,11 @@
     return slug ? ($page.data.walkTargets?.[slug] ?? null) : null
   })
   let photo = $derived(roomPhoto(walkTarget))
+  let rooms = $derived(
+    (($page.data.routeAtlas?.places ?? []) as RoutePlace[]).filter(
+      (place) => place.location === resolveRegionLocationSlug(mapState.selectedLocationId),
+    ),
+  )
   let walkHref = $derived.by(() => {
     if (!walkTarget) return null
     const params = new SvelteURLSearchParams({ space: walkTarget })
@@ -123,7 +146,7 @@
 </script>
 
 {#if mapState.selectedLocationId && locationDetails}
-  <aside class="location-panel" aria-label={$t.mapUi.locationDetails}>
+  <aside class="location-panel" class:raised aria-label={$t.mapUi.locationDetails}>
     <button
       type="button"
       onclick={closePanel}
@@ -133,6 +156,7 @@
       ✕
     </button>
 
+    <SheetHandle bind:raised />
     <h2>
       {locationDetails.name}
     </h2>
@@ -143,17 +167,12 @@
         : ''}
     </p>
 
-    {#if photo}
-      <img
-        class="location-photo"
-        src={photo}
-        alt={locationDetails.name}
-        width="640"
-        height="360"
-        decoding="async"
-      />
-    {/if}
-
+    {#key $page.url.href}
+      <LocationActions {saved} {onsave} {onroute} />
+    {/key}
+    {#key mapState.selectedLocationId}
+      <RoomPreview {rooms} {photo} name={locationDetails.name} />
+    {/key}
     {#if walkHref}
       <a href={walkHref} class="walk" data-hatsu-pass>
         {$t.mapUi.walkThere} →
@@ -168,10 +187,10 @@
         <ul>
           {#each locationDetails.presentCharacters as character (character.id)}
             <li class:uncertain={character.certainty !== 'CONFIRMED'}>
-              <span class="person">
+              <button class="person" onclick={() => onperson(character.id)}>
                 <span class="dot"></span>
                 {character.name}
-              </span>
+              </button>
               <span class="certainty">
                 {character.certainty === 'POSSIBLE'
                   ? positionCopy[$locale].labels.POSSIBLE
@@ -194,6 +213,7 @@
 
 <style>
   .location-panel {
+    box-sizing: border-box;
     position: absolute;
     z-index: 40;
     top: 0;
@@ -237,17 +257,9 @@
   }
   .context,
   .empty {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1rem;
     color: var(--text-muted);
     font-size: 0.78rem;
-  }
-  .location-photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    flex: none;
-    margin-bottom: 1.25rem;
-    border-radius: 3px;
   }
   h3 {
     margin: 0 0 0.5rem;
@@ -276,8 +288,20 @@
     font-size: 0.75rem;
   }
   .person {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    min-height: 32px;
+    text-align: start;
     display: flex;
     align-items: center;
+  }
+  .person:hover {
+    color: var(--accent-gold-bright);
+    text-decoration: underline;
   }
   .dot {
     width: 0.45rem;

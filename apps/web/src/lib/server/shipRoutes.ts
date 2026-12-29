@@ -1,8 +1,8 @@
 import { buildTopology } from '@black-whale/world-model'
-import { deckOf, theShip } from '$lib/tour/blueprint'
+import { ceilingOf, deckOf, theShip } from '$lib/tour/blueprint'
 import type { RouteAtlas } from '$lib/shipRoutes'
 
-/** Only names and links in the reader's projection cross the server boundary. */
+/** Only expose geometry for rooms admitted by the same topology as the planner. */
 export function shipAtlas(locations: readonly { slug: string }[], limit?: number): RouteAtlas {
   const ship = theShip()
   const topology = buildTopology(ship.blueprint, {
@@ -16,6 +16,12 @@ export function shipAtlas(locations: readonly { slug: string }[], limit?: number
     const space = ship.spaces.get(id)!
     indices.set(id, atlas.places.length)
     atlas.places.push({
+      space: id,
+      shape: {
+        level: space.tierId,
+        footprint: space.footprint,
+        height: ceilingOf(space, ship.plans.get(space.tierId)!.tier),
+      },
       name: space.name,
       nameFr: space.nameFr,
       location,

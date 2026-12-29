@@ -1,4 +1,5 @@
 import type { Location } from '@black-whale/domain'
+import type { MapLocation } from '$lib/server/mapPayload'
 
 // ──────────────────────────────────────────────
 // Geometry
@@ -177,10 +178,12 @@ function deckDrawing(slug: string): string | null {
   return null
 }
 
+type DeckLocation = Location | MapLocation
+
 /** The tier a location hangs under, walked up the parent chain it declares. */
 function tierAbove(
-  location: Location | null | undefined,
-  byId: Map<string, Location>,
+  location: DeckLocation | null | undefined,
+  byId: ReadonlyMap<string, DeckLocation>,
 ): string | null {
   let current = location
   let depth = 0
@@ -199,8 +202,8 @@ function tierAbove(
 }
 
 export function resolveTierSlug(
-  location: Location | null | undefined,
-  byId: Map<string, Location>,
+  location: DeckLocation | null | undefined,
+  byId: ReadonlyMap<string, DeckLocation>,
 ): string | null {
   // The deck that draws the room comes first. Tier 1 is a liner of three decks
   // and the slug of every room on it still begins `tier-1-`, so the prefix

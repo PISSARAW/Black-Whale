@@ -47,14 +47,16 @@ export function placeBadges(badges: Box[], bounds: Box, labels: Box[]) {
   })
 }
 
-function anchor(el: HTMLElement) {
-  // Undo the preceding layout without writing between DOM measurements.
-  const rect = el.getBoundingClientRect()
+// Measure from the authored percentage, never the previous frame's translated
+// badge. Pan/zoom and Svelte may update their transforms in different frames.
+function anchor(el: HTMLElement, bounds: Box) {
+  const width = el.offsetWidth
+  const height = el.offsetHeight
   return {
-    x: rect.x - Number(el.dataset.shiftX || 0),
-    y: rect.y - Number(el.dataset.shiftY || 0),
-    width: rect.width,
-    height: rect.height,
+    x: bounds.x + (bounds.width * parseFloat(el.style.left)) / 100 - width / 2,
+    y: bounds.y + (bounds.height * parseFloat(el.style.top)) / 100 - height / 2,
+    width,
+    height,
   }
 }
 
@@ -62,21 +64,23 @@ export function layoutMarkers(layer: HTMLElement) {
   const svg = layer.parentElement?.querySelector(':scope > svg')
   if (!svg || !layer.offsetWidth) return
   const bounds = layer.getBoundingClientRect()
-  const labels = [...svg.querySelectorAll('text')]
+  const labels: Box[] = [...svg.querySelectorAll('text')]
     .map((el) => el.getBoundingClientRect())
     .filter((box) => box.width && box.height)
-  for (const area of svg.querySelectorAll('.zone.clickable')) {
+  for (const area of svg.querySelectorAll('[role=button] .zone.clickable, .level-hit')) {
     const rect = area.getBoundingClientRect()
-    labels.push(new DOMRect(rect.x + rect.width / 2 - 5, rect.y + rect.height / 2 - 5, 10, 10))
+    labels.push(new DOMRect(rect.x + rect.width / 2 - 7, rect.y + rect.height / 2 - 7, 14, 14))
   }
   const markers = [...layer.querySelectorAll<HTMLElement>('.marker-group, .object-marker')].filter(
     (el) => el.offsetWidth,
   )
-  const shifts = placeBadges(markers.map(anchor), bounds, labels)
+  const shifts = placeBadges(
+    markers.map((el) => anchor(el, bounds)),
+    bounds,
+    labels,
+  )
   markers.forEach((el, i) => {
     const { x, y } = shifts[i]
-    el.dataset.shiftX = String(x)
-    el.dataset.shiftY = String(y)
     el.style.setProperty('--shift-x', x + 'px')
     el.style.setProperty('--shift-y', y + 'px')
     el.style.setProperty('--lead-length', Math.hypot(x, y) + 'px')

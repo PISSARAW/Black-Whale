@@ -221,6 +221,14 @@ export function resolveRegionLocationSlug(regionId: string | null): string | nul
   return regionId
 }
 
+// Search and route steps start with catalogue slugs. Prefer the same region as a deck click.
+export function regionForLocation(slug: string): string {
+  const region = Object.keys(REGION_LOCATION_SLUGS).find(
+    (id) => REGION_LOCATION_SLUGS[id] === slug && LOCATION_ASSETS[id],
+  )
+  return region ?? slug
+}
+
 export function resolveMapAssetKey(
   level: 'OVERVIEW' | 'TIER' | 'LOCAL',
   tierId: string | null,

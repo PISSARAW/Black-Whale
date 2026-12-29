@@ -9,6 +9,7 @@
   import { reconstructedPositions } from '$lib/components/map/projection/worldFilter'
   import PositionFilter from '$lib/components/ship/PositionFilter.svelte'
   import StatePanel from '$lib/components/ship/StatePanel.svelte'
+  import { routeKeys } from '$lib/components/ship/routeLink'
   import RoutePlanner from '$lib/components/ship/RoutePlanner.svelte'
   import MapContainer from '$lib/components/map/MapContainer.svelte'
   import LocationDetails from '$lib/components/map/LocationDetails.svelte'
@@ -36,6 +37,7 @@
   import './ship.css'
   import './cartography.css'
   import './mobile.css'
+  import { exploreMap } from './exploreMap'
   import { readShipUrlState, writeShipUrlState } from './shipUrlState'
 
   import { createSession } from '$lib/components/ship/shipSession.svelte'
@@ -95,6 +97,7 @@
         : data.routeAtlas.places.findIndex((place) => place.location === locationSlug)
     return index >= 0 ? String(index) : ''
   })
+  let shared = $state.raw<URLSearchParams | null>(null)
   let panel: Panel | null = $state(null)
   let expanded = $state(false)
   let raised = $state(false)
@@ -158,6 +161,7 @@
     mapState.filters.showUnknownPositions = false
     panelTrigger = event.currentTarget as HTMLButtonElement
     raised = false
+    shared = null
     panel = next
     await tick()
     panelHeading?.focus()
@@ -165,6 +169,7 @@
 
   $effect(() => {
     if (session.pick) raised = false
+    if (panel === 'route' && !canRoute) panel = null
   })
 
   function closePanel() {
@@ -221,6 +226,14 @@
   // parameters calls replaceState, which needs the mounted SvelteKit root.
   afterNavigate(() => {
     urlStateReady = true
+    const params = page.url.searchParams
+    shared = null
+    if (data.selectedPerspectiveId !== 'reader' || !params.has('routeFrom')) return
+    const sameScene = !params.has('eventId') || params.get('eventId') === data.selectedEventId
+    const sameMoment = !params.has('moment') || params.get('moment') === data.selectedMoment
+    shared = sameScene && sameMoment ? new URLSearchParams(params) : new URLSearchParams()
+    panel = 'route'
+    raised = false
   })
 
   $effect(() => {
@@ -228,6 +241,7 @@
     const state = currentView()
     const current = new URL(window.location.href)
     const next = writeShipUrlState(current, state)
+    for (const key of routeKeys) next.searchParams.delete(key)
     const spatialKey = `${state.tier || ''}|${state.location || ''}`
     if (next.toString() !== current.toString()) {
       if (spatialKey !== lastSpatialKey) pushState(next, {})
@@ -281,6 +295,7 @@
   {/if}
 
   <section
+    use:exploreMap
     class="ship-workspace"
     class:expanded
     class:panel-open={panel !== null}
@@ -383,10 +398,11 @@
                 />
               {/if}
               <ShipFilters characters={data.worldState.characters} />
-            {:else if panel === 'route' && data.routeAtlas}
-              {#key [data.routeAtlas, data.selectedEventId]}
+            {:else if panel === 'route' && canRoute}
+              {#key [data.routeAtlas, recordScene]}
                 <RoutePlanner
                   {destination}
+                  {shared}
                   atlas={data.routeAtlas}
                   events={data.events}
                   windows={data.routeWindows}
@@ -406,33 +422,3 @@
     <ShipTimeline {data} {ship} reconstructing={reader && !!mapState.positionFilter} />
   </section>
 </div>
-
-<style>
-  .ship-breadcrumb .resume-timeline {
-    display: flex;
-    margin: 0;
-    color: var(--accent-gold-bright);
-    flex: none;
-  }
-  .resume-timeline a {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 40px;
-    padding-inline: 0.35rem;
-    text-decoration: none;
-  }
-  .resume-timeline a:hover {
-    color: var(--paper);
-  }
-  @media (max-width: 760px) {
-    .resume-label {
-      display: none;
-    }
-    .resume-timeline a {
-      font-size: 1.2rem;
-      justify-content: center;
-      min-width: 36px;
-    }
-  }
-</style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deckPalette } from '../map/deckPalette'
   import { mapState } from '$lib/state/mapState.svelte'
   import { t, locale } from '$lib/i18n'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
@@ -43,6 +44,16 @@
     {$locale === 'fr'
       ? 'Les contours gris en pointillés indiquent des espaces déduits. Les hachures signalent les ponts non reconstruits. Un trait fin relie un repère décalé à son emplacement sur le plan.'
       : 'Dashed grey outlines mark inferred spaces. Hatching marks decks without a reconstruction. A fine line connects a displaced marker to its map anchor.'}
+  </p>
+  <ul class="zones">
+    {#each deckPalette as zone (zone.color)}
+      <li><i style:--status-color={zone.color}></i>{$locale === 'fr' ? zone.fr : zone.en}</li>
+    {/each}
+  </ul>
+  <p>
+    {$locale === 'fr'
+      ? 'Les escaliers dorés relient les ponts. Un cadre en pointillés signale une liaison reconstituée.'
+      : 'Gold stairs connect decks. A dashed frame marks a reconstructed connection.'}
   </p>
   <ul aria-label={$t.ship.legendLabel}>
     {#each legend as status (status.label)}
@@ -106,6 +117,11 @@
     border: 1px solid var(--status-color);
     border-radius: 50%;
     background: color-mix(in srgb, var(--status-color) 35%, transparent);
+  }
+  .zones i {
+    border-radius: 2px;
+    width: 1rem;
+    height: 0.75rem;
   }
   button {
     width: 100%;

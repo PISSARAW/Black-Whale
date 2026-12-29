@@ -1,10 +1,49 @@
 <script lang="ts">
-  import type { RouteAtlas } from '$lib/shipRoutes'
+  import { locale } from '$lib/i18n'
+  import { mapState } from '$lib/state/mapState.svelte'
+  import { shipSession } from '../ship/shipSession.svelte'
+  import { deckName } from './guidance'
+  import { deckTints } from './deckPalette'
+  import type { Landing, RouteAtlas } from '$lib/shipRoutes'
   import { anchorFor } from './markerProjection'
-  import { deckPoint } from './journey'
+  import { deckPoint, extent } from './journey'
 
   let { atlas, deck, unit }: { atlas: RouteAtlas; deck: string; unit: number } = $props()
   let ink = $derived(atlas.details?.[deck])
+
+  const session = shipSession()
+  let tints = $derived(deckTints(atlas.places, deck))
+
+  function cross(target: NonNullable<Landing['target']>) {
+    session.landing = { deck: target.deck, box: extent([deckPoint(target.at)]) }
+    mapState.selectTier(target.deck)
+  }
+  function access(stair: Landing, fr: boolean) {
+    const name = stair.kind === 'bulkhead' ? (fr ? 'Sas' : 'Bulkhead') : fr ? 'Escalier' : 'Stairs'
+    const inferred = stair.inferred
+      ? fr
+        ? ' · Liaison reconstituée'
+        : ' · Reconstructed link'
+      : ''
+    return name + ' · ' + deckName(stair.target!.deck, fr) + inferred
+  }
+
+  // Show the documented crossing first if two nearby signs compete for
+  // the same touch target. Both become available as the plan is enlarged.
+  let landings = $derived.by(() => {
+    const visible: Landing[] = []
+    const ordered = [...(ink?.stairs ?? [])].sort((a, b) => Number(a.inferred) - Number(b.inferred))
+    for (const stair of ordered) {
+      if (unit >= (stair.target ? 1.55 : 0.85)) continue
+      const [x, y] = stair.at
+      if (
+        visible.some(({ at }) => Math.abs(at[0] - x) < 12 * unit && Math.abs(at[1] - y) < 12 * unit)
+      )
+        continue
+      visible.push(stair)
+    }
+    return visible
+  })
 
   const court = 'M-10 -4 0 -10 10 -4Z M-7 -1V6 M-2 -1V6 M2 -1V6 M7 -1V6 M-10 9H10'
   const medical = 'M-3 -9H3V-3H9V3H3V9H-3V3H-9V-3H-3Z'
@@ -37,27 +76,59 @@
 </script>
 
 {#if ink}
-  <g class="deck-details" aria-hidden="true">
+  <g class="deck-details">
     <g transform="translate(500 300) scale(2.857142857)">
+      {#each tints as tint (tint.color)}
+        <path class="zone-tint" d={tint.d} fill={tint.color} fill-opacity="0.16" />
+      {/each}
       {#if ink.large}<path class="fittings" d={ink.large} />{/if}
-      {#if ink.fine && unit < 0.83}<path class="fittings fine" d={ink.fine} />{/if}
+      {#if ink.fine && unit < 1}<path class="fittings fine" d={ink.fine} />{/if}
+      {#if ink.fixtures && unit < 0.57}<path class="fittings fine fixtures" d={ink.fixtures} />{/if}
       {#if ink.doors && unit < 1.65}
         <path class="cut" d={ink.doors} />
         <path class="threshold" d={ink.doors} />
       {/if}
     </g>
-    {#if unit < 1.3}
-      {#each ink.stairs as position (position.join(','))}
-        {@const at = deckPoint(position)}
+    {#each landings as stair, i (i)}
+      {@const at = deckPoint(stair.at)}
+      {@const target = stair.target}
+      {@const transform = 'translate(' + at.x + ' ' + at.y + ') scale(' + unit + ')'}
+      {#if target}
+        {@const label = access(stair, $locale === 'fr')}
         <g
-          class="sign stair"
-          transform={'translate(' + at.x + ' ' + at.y + ') scale(' + unit + ')'}
+          class="sign stair crossing"
+          class:inferred={stair.inferred}
+          {transform}
+          role="button"
+          tabindex="0"
+          aria-label={label}
+          onclick={(event) => {
+            event.stopPropagation()
+            cross(target)
+          }}
+          onkeydown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              cross(target)
+            }
+          }}
         >
-          <rect x="-10" y="-10" width="20" height="20" rx="3" />
+          <title>{label}</title>
+          <rect class="target" x="-17" y="-17" width="34" height="34" />
+          <rect x="-12" y="-12" width="24" height="24" rx="4" />
+          <path
+            d={stair.kind === 'stair'
+              ? 'M-8 6H-4V2H0V-2H4V-6H8'
+              : 'M-7 7V-7H7V7 M-3 0H10 M6 -4L10 0 6 4'}
+          />
+        </g>
+      {:else}
+        <g class="sign stair" {transform} aria-hidden="true">
+          <rect x="-9" y="-9" width="18" height="18" rx="3" />
           <path d="M-7 6H-3V2H1V-2H5V-6H8" />
         </g>
-      {/each}
-    {/if}
+      {/if}
+    {/each}
     {#each symbols as sign (sign.id)}
       <g class="sign" transform={'translate(' + sign.x + ' ' + sign.y + ') scale(' + unit + ')'}>
         <path d={signs[sign.id]} />
@@ -101,5 +172,20 @@
   .stair rect {
     fill: #17323a;
     stroke-width: 0.9;
+  }
+  .crossing {
+    pointer-events: all;
+    cursor: pointer;
+  }
+  .crossing:is(:hover, :focus-visible) rect:not(.target) {
+    fill: #735126;
+    stroke-width: 2;
+  }
+  .inferred rect {
+    stroke-dasharray: 3 2;
+  }
+  .stair rect.target {
+    fill: transparent;
+    stroke: none;
   }
 </style>

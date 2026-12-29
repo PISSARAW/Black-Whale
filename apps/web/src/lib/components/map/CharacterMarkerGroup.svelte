@@ -6,7 +6,11 @@
   import type { MarkerGroup } from './markerGroups'
   import { markerInitials } from './markerGroups'
 
-  let { group, compact = false }: { group: MarkerGroup; compact?: boolean } = $props()
+  let {
+    group,
+    compact = false,
+    small = false,
+  }: { group: MarkerGroup; compact?: boolean; small?: boolean } = $props()
   let open = $state(false)
   let dialog: HTMLDialogElement
   const heading = $derived.by(() => {
@@ -29,7 +33,7 @@
     for (const marker of group.markers) {
       const src = portrait(marker)
       if (src && !photos.includes(src)) photos.push(src)
-      if (photos.length === (compact ? 1 : 2)) break
+      if (photos.length === (compact || small ? 1 : 2)) break
     }
     return photos
   })
@@ -77,6 +81,7 @@
 <div
   class="marker-group"
   class:compact
+  class:small
   data-follow-target={group.markers.some((m) => m.isFollowTarget) ? 'true' : undefined}
   data-certainty={group.certainty}
   style={`left:${group.x}%;top:${group.y}%;--marker-color:${group.color};`}
@@ -244,6 +249,24 @@
   .times {
     position: absolute;
     clip-path: inset(50%);
+  }
+  .small .group-badge img {
+    width: 23px;
+    height: 23px;
+  }
+  .small .group-badge.portraits {
+    height: 28px;
+    padding-right: 0.6rem;
+  }
+  .small .group-badge::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+  .small .portraits .total {
+    min-width: 1rem;
+    height: 1rem;
+    font-size: 0.62rem;
   }
   .compact .crowd:not(.portraits) {
     height: 1.55rem;

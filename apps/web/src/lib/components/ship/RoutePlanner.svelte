@@ -3,31 +3,36 @@
   import { shipSession, type Journey } from './shipSession.svelte'
   import { extent, mapJourney, otherRoute, routeOnDeck } from '../map/journey'
   import { onDestroy } from 'svelte'
+  import RouteEndpoint from './RouteEndpoint.svelte'
+  import RouteShare from './RouteShare.svelte'
+  import { sharedEndpoints, sharedStep } from './routeLink'
+  import { missingPassage, duration, isIsolation, describe, type Note } from './routeStatus'
   import RouteGuidance from './RouteGuidance.svelte'
   import ShipIcon from './ShipIcon.svelte'
   import { locale } from '$lib/i18n'
   import { mapState } from '$lib/state/mapState.svelte'
   import { displayName, eventTitle } from '$lib/utils/displayNames'
   import { connectedPlaces, isolateRoom, planTrip, type RouteAtlas } from '$lib/shipRoutes'
-  import type { NenTransit, TravelWindow } from '@black-whale/world-model'
+  import type { TravelWindow } from '@black-whale/world-model'
 
   interface Moment {
     sourceId?: string
     title: string
     chapter: { number: number }
   }
-  type Note = Pick<NenTransit, 'abilityId' | 'chapter' | 'status' | 'kind'> & { name: string }
   let {
     atlas: original,
     events,
     windows,
     notes,
     destination,
+    shared,
   }: {
     atlas: RouteAtlas
     events: Moment[]
     windows: Record<string, TravelWindow>
     notes: Note[]
+    shared: URLSearchParams | null
     destination: string
   } = $props()
   let atlas = $derived(
@@ -35,51 +40,68 @@
       ? isolateRoom(original, 'tier-1-royal-residential-sector-room-1013')
       : original,
   )
-  let from = $state('')
-  let to = $state(untrack(() => destination))
-  let start = $state('')
-  let fr = $derived($locale === 'fr')
-  let places = $derived(
-    atlas.places
-      .map((p, i) => ({
-        key: String(i),
-        label: fr ? p.nameFr : p.name,
-      }))
-      .sort((a, b) => a.label.localeCompare(b.label, $locale, { numeric: true })),
-  )
-  let connected = $derived(connectedPlaces(atlas, from))
   let origins = $derived(events.filter((e) => e.sourceId && windows[e.sourceId]).reverse())
+  const initial = untrack(() =>
+    sharedEndpoints(shared, atlas, new Set(origins.map((e) => e.sourceId!))),
+  )
+  let from = $state(initial?.from ?? '')
+  let to = $state(initial?.to ?? untrack(() => destination))
+  let start = $state(initial?.start ?? '')
+  let fr = $derived($locale === 'fr')
+  let connected = $derived(connectedPlaces(atlas, from))
   let span = $derived(windows[start])
   let trip = $derived(planTrip(atlas, { from, to }, span))
   const session = shipSession()
   let alternate = $derived(otherRoute(atlas, trip?.path ?? []))
-  let useAlt = $state(false)
-  let step = $state(0)
+  let useAlt = $state(!!initial?.alternate && untrack(() => alternate.length > 0))
+  let path = $derived(useAlt ? alternate : (trip?.path ?? []))
+  let step = $state(untrack(() => sharedStep(atlas, path, initial?.step)))
   let editing = $state(false)
   let picking = $state<'from' | 'to' | null>(null)
-  $effect(() => {
-    void trip
+  let journey = $derived(mapJourney(atlas, path, step))
+  let secondary = $derived(
+    alternate.length ? mapJourney(atlas, useAlt ? trip!.path : alternate, 0) : null,
+  )
+  let reconstructed = $derived(journey.reconstructed?.some(Boolean))
+  function switchRoute() {
+    useAlt = !useAlt
+    step = 0
+  }
+  function change(which: 'from' | 'to', index: string) {
+    if (which === 'from') from = index
+    else to = index
+    if (from === to) {
+      if (which === 'from') to = ''
+      else from = ''
+    }
+    reset()
+  }
+  function reset() {
     editing = false
     useAlt = false
     step = 0
     picking = null
     session.pick = null
-  })
-  let path = $derived(useAlt && alternate.length ? alternate : (trip?.path ?? []))
-  let journey = $derived(mapJourney(atlas, path, step))
+  }
   function draw(journey: Journey) {
     const deck = journey.path[journey.step]?.deck
     if (!deck) return
-    const { points } = routeOnDeck(journey, deck)
-    const visible = points.filter((p) => p !== null)
+    const { frame } = routeOnDeck(journey, deck)
+    const other = secondary ? routeOnDeck(secondary, deck).frame : []
+    const visible = [...frame, ...other]
+    session.alternative = secondary
+    session.switchRoute = secondary ? switchRoute : null
     if (mapState.selectedTier !== deck || mapState.selectedLocationId) mapState.selectTier(deck)
     session.route = journey
     if (visible.length) session.focus = { deck, box: extent(visible) }
   }
   $effect(() => {
     const active = journey
+    void secondary
     if (!path.length || picking) {
       session.route = null
+      session.alternative = null
+      session.switchRoute = null
       session.focus = null
       return
     }
@@ -93,52 +115,15 @@
       return
     }
     mapState.selectTier(mapState.selectedTier ?? 'tier-1')
-    session.pick = (index) => {
-      if (which === 'from') from = index
-      else to = index
-      if (from === to) {
-        if (which === 'from') to = ''
-        else from = ''
-      }
-      picking = null
-      session.pick = null
-    }
+    session.pick = (index) => change(which, index)
   }
   function reverse() {
     ;[from, to] = [to, from]
+    reset()
   }
   function focus(index: number) {
     if (index === step) draw(journey)
     else step = index
-  }
-  function duration(seconds: number) {
-    if (seconds === 0) return '0 s'
-    const h = Math.floor(seconds / 3600)
-    const m = Math.floor((seconds % 3600) / 60)
-    const s = seconds % 60
-    return [h && h + ' h', m && m + ' min', s && s + ' s'].filter(Boolean).join(' ')
-  }
-  function isIsolation(note: Note) {
-    return note.abilityId === 'marayam-guardian-isolation' && note.status === 'ACTIVATED'
-  }
-  function describe(note: Note) {
-    if (note.status === 'AVAILABLE')
-      return fr ? 'Capacité connue, utilisation non établie.' : 'Known ability, use unconfirmed.'
-    if (isIsolation(note))
-      return fr
-        ? 'Chambre 1013 isolée. On peut en sortir, mais l’entrée mène à une copie vide.'
-        : 'Room 1013 is isolated. Occupants can leave, but entry leads to an empty copy.'
-    if (note.status === 'ACTIVATED')
-      return fr
-        ? 'Espace de Nen actif. Aucun trajet individuel déduit.'
-        : 'Nen space active. No individual journey inferred.'
-    if (note.kind === 'TELEPORTATION')
-      return fr
-        ? 'Téléportation attestée. Destination indéterminée.'
-        : 'Teleportation attested. Destination unknown.'
-    return fr
-      ? 'Passage par un espace de Nen attesté pour cette scène.'
-      : 'Travel through a Nen space is documented for this scene.'
   }
 </script>
 
@@ -154,14 +139,7 @@
           <ShipIcon name="swap" />{fr ? 'Inverser' : 'Reverse'}
         </button>
         {#if alternate.length}
-          <button
-            class="alternate"
-            aria-pressed={useAlt}
-            onclick={() => {
-              useAlt = !useAlt
-              step = 0
-            }}
-          >
+          <button class="alternate" aria-pressed={useAlt} onclick={switchRoute}>
             {useAlt
               ? fr
                 ? 'Trajet principal'
@@ -171,9 +149,10 @@
                 : 'Other route'}
           </button>
         {/if}
+        <RouteShare {journey} alternate={useAlt} {start} />
       </div>
     {/if}
-    <div hidden={!!journey.path[step] && !picking && !editing}>
+    <div class="route-editor" hidden={!!journey.path[step] && !picking && !editing}>
       <div class="picker">
         <button aria-pressed={picking === 'from'} onclick={() => choose('from')}
           >{fr ? 'Départ sur la carte' : 'Pick start'}</button
@@ -185,45 +164,35 @@
       {#if picking}<p role="status">
           {fr ? 'Choisissez un espace sur le pont.' : 'Select a space on the deck.'}
         </p>{/if}
-      <label
-        >{fr ? 'Départ' : 'From'}
-        <select
-          bind:value={from}
-          onchange={(event) => {
-            if (to === event.currentTarget.value) to = ''
-          }}
-        >
-          <option value="">{fr ? 'Choisir un espace' : 'Choose a space'}</option>
-          {#each places as p (p.key)}<option value={p.key}>{p.label}</option>{/each}
-        </select>
-      </label>
+      {#if shared && !initial && !from && !to}
+        <p role="status">
+          {fr
+            ? 'Ce trajet partagé est indisponible sur votre plan.'
+            : 'This shared route is unavailable on your plan.'}
+        </p>
+      {/if}
+      <RouteEndpoint
+        title={fr ? 'Départ' : 'From'}
+        places={atlas.places}
+        value={from}
+        choose={(key) => change('from', key)}
+      />
       {#if !journey.path[step] || picking}<button
           class="swap"
           aria-label={fr ? 'Inverser le trajet' : 'Reverse route'}
+          disabled={!from && !to}
           onclick={reverse}
         >
           <ShipIcon name="swap" />
         </button>{/if}
-      <label
-        >{fr ? 'Arrivée' : 'To'}
-        <select bind:value={to}>
-          <option value="">{fr ? 'Choisir un espace' : 'Choose a space'}</option>
-          {#if !from}
-            {#each places as p (p.key)}<option value={p.key}>{p.label}</option>{/each}
-          {:else}
-            <optgroup label={fr ? 'Reliés sur ce plan' : 'Connected on this plan'}>
-              {#each places.filter((p) => p.key !== from && connected.has(p.key)) as p (p.key)}<option
-                  value={p.key}>{p.label}</option
-                >{/each}
-            </optgroup>
-            <optgroup label={fr ? 'Connexion inconnue' : 'Unknown connection'}>
-              {#each places.filter((p) => p.key !== from && !connected.has(p.key)) as p (p.key)}<option
-                  value={p.key}>{p.label}</option
-                >{/each}
-            </optgroup>
-          {/if}
-        </select>
-      </label>
+      <RouteEndpoint
+        title={fr ? 'Arrivée' : 'To'}
+        places={atlas.places}
+        value={to}
+        exclude={from}
+        connected={from ? connected : undefined}
+        choose={(key) => change('to', key)}
+      />
       {#if origins.length}
         <label
           >{fr
@@ -251,6 +220,18 @@
         </p>
       {/if}
       {#if trip?.path.length}
+        <p class="route-key">
+          <span class:inferred={reconstructed}
+            >{reconstructed
+              ? fr
+                ? 'Tirets · passages reconstitués'
+                : 'Dashes · reconstructed passages'
+              : fr
+                ? 'Passages documentés'
+                : 'Documented passages'}</span
+          >
+          {#if secondary}<span class="secondary">{fr ? 'Autre tracé' : 'Other path'}</span>{/if}
+        </p>
         <div class="endpoints">
           <strong>{fr ? journey.path[0].nameFr : journey.path[0].name}</strong>
           <strong>{fr ? journey.path.at(-1)!.nameFr : journey.path.at(-1)!.name}</strong>
@@ -266,6 +247,17 @@
                   aria-current={i === step ? 'step' : undefined}
                   onclick={() => focus(i)}>{fr ? place.nameFr : place.name}</button
                 >
+                {#if i}
+                  <small
+                    >{journey.reconstructed?.[i - 1]
+                      ? fr
+                        ? 'Passage reconstitué'
+                        : 'Reconstructed passage'
+                      : fr
+                        ? 'Passage documenté'
+                        : 'Documented passage'}</small
+                  >
+                {/if}
                 {#if trip.required.includes(id)}<small
                     >{fr ? 'Commun à tous les chemins du plan' : 'On all mapped paths'}</small
                   >{/if}
@@ -281,11 +273,7 @@
           </p>
         {/if}
       {:else if trip}
-        <p>
-          {fr
-            ? 'Aucun trajet établi avec ces données. Un autre passage reste possible.'
-            : 'No route established from these records. Other passages may exist.'}
-        </p>
+        <p role="status">{missingPassage(atlas, { from, to }, fr)}</p>
       {/if}
     </div>
   {:else}
@@ -302,7 +290,10 @@
   </p>
   {#each notes as note (note.abilityId)}
     <p class="note">
-      <strong>{displayName(note.name, $locale)} · Ch. {note.chapter}</strong><br />{describe(note)}
+      <strong>{displayName(note.name, $locale)} · Ch. {note.chapter}</strong><br />{describe(
+        note,
+        fr,
+      )}
     </p>
   {/each}
 </div>
@@ -336,7 +327,8 @@
   }
   .route-tools {
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: 0.1rem;
+    flex-wrap: wrap;
     margin: 0.25rem 0;
   }
   .route-tools button {
@@ -398,7 +390,8 @@
     width: 44px;
     background: var(--surface-raised);
     border-radius: 50%;
-    margin: -0.5rem 0 -1.5rem auto;
+    margin: -0.4rem 0 -1.4rem auto;
+    position: relative;
     border: 1px solid var(--line);
     color: var(--accent-gold-bright);
   }
@@ -430,6 +423,27 @@
     text-align: left;
     text-decoration: underline;
     text-underline-offset: 0.2rem;
+  }
+  .route-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.8rem;
+    font-size: 0.74rem;
+    margin: 0.2rem 0 0.6rem;
+  }
+  .route-key span::before {
+    content: '';
+    display: inline-block;
+    width: 1.6rem;
+    border-top: 3px solid #69f1cf;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .route-key .inferred::before {
+    border-top-style: dashed;
+  }
+  .route-key .secondary::before {
+    border-color: #adbed4;
   }
   .note {
     border-left: 2px solid var(--accent-gold);

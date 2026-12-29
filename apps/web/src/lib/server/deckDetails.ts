@@ -1,6 +1,6 @@
-import type { DeckDetails, RouteAtlas } from '$lib/shipRoutes'
+import type { DeckDetails, Landing, RouteAtlas } from '$lib/shipRoutes'
 import { theShip } from '$lib/tour/blueprint'
-import { structureFootprint } from '$lib/tour/geometry'
+import { interiorPoint, pointInPolygon, structureFootprint } from '$lib/tour/geometry'
 import type { TierPlan } from '$lib/tour/blueprint'
 import type { Vec2, Link } from '$lib/tour/types'
 
@@ -14,16 +14,18 @@ type Scope = { rooms: Set<string>; passages: Set<string>; limit?: number }
 
 function fixtures(plan: TierPlan, scope: Scope) {
   let large = '',
-    fine = ''
+    fine = '',
+    fixtures = ''
   for (const item of plan.structures) {
     if (!scope.rooms.has(item.spaceId) || item.aura) continue
     // A room may be known long before its furnishings are shown.
     if (scope.limit !== undefined && !citedBy(item.source, scope.limit)) continue
     const path = 'M' + structureFootprint(item).map(point).join('L') + 'Z'
     if (Math.max(...item.size) >= 3) large += path
-    else fine += path
+    else if (Math.max(...item.size) >= 1.25) fine += path
+    else fixtures += path
   }
-  return { large, fine }
+  return { large, fine, fixtures }
 }
 
 function citedBy(source: string, limit: number) {
@@ -34,16 +36,8 @@ function citedBy(source: string, limit: number) {
   )
 }
 
-function admitted(id: string, scope: Scope) {
-  if (scope.rooms.has(id)) return true
-  const space = theShip().spaces.get(id)
-  // Uncatalogued circulation spaces are schematic, never route vertices.
-  return scope.limit === undefined && space?.locationId === null && space.category === 'corridor'
-}
-
 function connected(a: string, b: string, scope: Scope) {
-  if (scope.limit !== undefined) return scope.passages.has([a, b].sort().join('|'))
-  return admitted(a, scope) && admitted(b, scope)
+  return scope.passages.has([a, b].sort().join('|'))
 }
 
 function detailsFor(plan: TierPlan, scope: Scope): DeckDetails {
@@ -54,18 +48,43 @@ function detailsFor(plan: TierPlan, scope: Scope): DeckDetails {
   return { ...fixtures(plan, scope), doors, stairs: stairways(plan, scope) }
 }
 
-function permanentStairs(link: Link) {
-  return link.kind === 'stair' && !link.retractable && !link.viewOnly
+// A schematic connection can be drawn on opposite sides of its two decks.
+// If the blueprint only gives the departure coordinates, keep the other end
+// within its own room rather than placing an entrance outside the hull.
+export function landingPoint(id: string, at: Vec2) {
+  const polygon = theShip().spaces.get(id)!.footprint
+  return pointInPolygon(at, polygon) ? at : interiorPoint(polygon)
+}
+
+function landing(link: Link, at: Vec2, other: { id: string; at: Vec2 }): Landing {
+  const ship = theShip()
+  const deck = ship.spaces.get(other.id)!.tierId
+  const origin = ship.spaces.get(link.from === other.id ? link.to : link.from)!.tierId
+  return {
+    at,
+    kind: link.kind === 'bulkhead' ? 'bulkhead' : 'stair',
+    inferred: link.provenance === 'inferred' || link.provenance === 'map',
+    target:
+      deck !== origin && ship.decks.some((d) => d.id === deck) ? { deck, at: other.at } : undefined,
+  }
+}
+
+function crossing(link: Link) {
+  return ['stair', 'bulkhead'].includes(link.kind) && !link.retractable && !link.viewOnly
 }
 
 function stairways(plan: TierPlan, scope: Scope) {
-  const stairs: Vec2[] = []
+  const stairs: Landing[] = []
   const ship = theShip()
   for (const link of ship.links) {
-    if (!permanentStairs(link)) continue
+    if (!crossing(link)) continue
     if (!connected(link.from, link.to, scope)) continue
-    if (ship.spaces.get(link.from)?.tierId === plan.tier.id) stairs.push(link.at)
-    if (ship.spaces.get(link.to)?.tierId === plan.tier.id) stairs.push(link.atTo ?? link.at)
+    const to = landingPoint(link.to, link.atTo ?? link.at)
+    const from = landingPoint(link.from, link.at)
+    if (ship.spaces.get(link.from)?.tierId === plan.tier.id)
+      stairs.push(landing(link, from, { id: link.to, at: to }))
+    if (ship.spaces.get(link.to)?.tierId === plan.tier.id)
+      stairs.push(landing(link, to, { id: link.from, at: from }))
   }
   return stairs
 }

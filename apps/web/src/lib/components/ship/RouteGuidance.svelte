@@ -19,6 +19,7 @@
     guide.stops.includes(step) ? guide.stops : [...guide.stops, step].sort((a, b) => a - b),
   )
   let index = $derived(stops.indexOf(step))
+  let estimated = $derived(journey.reconstructed?.slice(step, stops[index + 1]).some(Boolean))
   const icons = {
     start: 'M4 20 12 3 20 20 12 16Z',
     arrive: 'M5 21V4 M5 5Q8 2 13 5T21 5V15Q17 17 13 15T5 15',
@@ -43,7 +44,11 @@
       aria-label={fr ? 'Étape précédente' : 'Previous step'}
       onclick={() => go(stops[index - 1])}><ShipIcon name="arrow" /></button
     >
-    <small>{deckName(journey.path[step].deck, fr)} · {index + 1} / {stops.length}</small>
+    <small
+      >{deckName(journey.path[step].deck, fr)} · {index + 1} / {stops.length}{#if estimated}<em>
+          · {fr ? 'Reconstitué' : 'Reconstructed'}</em
+        >{/if}</small
+    >
     <button
       disabled={index === stops.length - 1}
       aria-label={fr ? 'Étape suivante' : 'Next step'}
@@ -116,6 +121,10 @@
     font-size: 0.77rem;
     color: #b9dcd5;
     font-variant-numeric: tabular-nums;
+  }
+  em {
+    font-style: normal;
+    color: #ffdc95;
   }
   .progress {
     height: 3px;

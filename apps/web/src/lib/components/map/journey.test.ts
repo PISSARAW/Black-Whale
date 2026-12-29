@@ -39,6 +39,32 @@ describe('deck routes', () => {
     expect(view.segments[0].points).toContain('560,300')
     expect(view.segments[1].points).toContain('520,300')
   })
+  it('frames both doorways and follows the centreline between doors on the same wall', () => {
+    const corridor = {
+      ...room('hall', 0),
+      category: 'corridor' as const,
+      shape: {
+        level: 'tier-1',
+        height: 3,
+        footprint: [
+          [-70, 0],
+          [70, 0],
+          [70, 7],
+          [-70, 7],
+        ] as [number, number][],
+      },
+    }
+    const deck: RouteAtlas = {
+      ...atlas,
+      places: [room('a', 0), corridor, room('b', 14)],
+      doors: { 'a|hall': [-35, 7], 'b|hall': [56, 7] },
+    }
+    const view = routeOnDeck(mapJourney(deck, ['0', '1', '2'], 0), 'tier-1')
+    expect(view.points[1]).toEqual({ x: 530, y: 310 })
+    expect(view.frame).toContainEqual({ x: 400, y: 320 })
+    expect(view.frame).toContainEqual({ x: 660, y: 320 })
+    expect(view.segments[0].points).toContain('400,310')
+  })
   it('does not draw a line through an excursion to another deck', () => {
     const alternate = otherRoute(atlas, ['0', '1', '2'])
     expect(alternate).toEqual(['0', '3', '2'])

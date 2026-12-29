@@ -16,6 +16,9 @@
   let deck = $derived(mapState.selectedTier)
   let atlas = $derived(page.data.routeAtlas as RouteAtlas)
   let route = $derived(session.route && deck ? routeOnDeck(session.route, deck) : null)
+  let alternative = $derived(
+    session.alternative && deck ? routeOnDeck(session.alternative, deck) : null,
+  )
   let compact = $derived(unit > 1.3)
   let step = $derived(session.route?.step ?? -1)
   let current = $derived(route?.points[step])
@@ -80,11 +83,39 @@
       {/if}
     {/each}
     {#if route}
+      {#if alternative?.segments.length}
+        <g
+          class="other-route"
+          role="button"
+          tabindex="0"
+          aria-label={$locale === 'fr' ? 'Suivre le tracé secondaire' : 'Follow secondary path'}
+          onclick={(event) => {
+            event.stopPropagation()
+            session.switchRoute?.()
+          }}
+          onkeydown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              session.switchRoute?.()
+            }
+          }}
+        >
+          {#each alternative.segments as segment (segment.i)}
+            <polyline class="hit" points={segment.points} />
+            <polyline class="secondary" class:inferred={segment.inferred} points={segment.points} />
+          {/each}
+        </g>
+      {/if}
       {#each route.segments as segment (segment.i)}
         <polyline class="road" points={segment.points} />
       {/each}
       {#each route.segments as segment (segment.i)}
-        <polyline class="journey" class:passed={segment.i <= step} points={segment.points} />
+        <polyline
+          class="journey"
+          class:inferred={segment.inferred}
+          class:passed={segment.i <= step}
+          points={segment.points}
+        />
       {/each}
       {#each route.points as p, i (i)}
         {#if p && (i === 0 || i === route.points.length - 1)}
@@ -128,7 +159,7 @@
       </g>
     {/each}
     {#if session.pick}
-      {#each shapes as { p, index } (index)}
+      {#each shapes.filter(({ p }) => !p.transit) as { p, index } (index)}
         <polygon
           class="pick-space"
           points={footprint(p)}
@@ -178,6 +209,7 @@
     fill-opacity: 0.32;
   }
   .road {
+    pointer-events: stroke;
     stroke: #052723;
     stroke-width: calc(7px * var(--unit));
   }
@@ -185,9 +217,30 @@
     stroke: #69f1cf;
     stroke-width: calc(3.5px * var(--unit));
   }
+  .other-route {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .secondary {
+    stroke: #adbed4;
+    stroke-width: calc(3px * var(--unit));
+  }
+  .other-route:is(:hover, :focus-visible) .secondary {
+    stroke: #fff3da;
+  }
+  .hit {
+    stroke: transparent;
+    pointer-events: stroke;
+    cursor: pointer;
+    stroke-width: calc(16px * var(--unit));
+  }
+  .journey.inferred,
+  .secondary.inferred {
+    stroke-dasharray: calc(9px * var(--unit)) calc(4px * var(--unit));
+  }
   .journey.passed {
     stroke: #6f989a;
-    stroke-dasharray: calc(4px * var(--unit)) calc(5px * var(--unit));
   }
   .bearing {
     fill: #092924;

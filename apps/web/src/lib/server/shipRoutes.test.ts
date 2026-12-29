@@ -56,3 +56,62 @@ describe('deck details', () => {
     expect(shipAtlas([{ slug: 'tier-2-screening-room' }]).details?.['tier-2'].stairs).toEqual([])
   })
 })
+
+describe('circulation on the filtered deck plan', () => {
+  const screen = 'tier-2-screening-room'
+  const justice = 'tier-2-ministry-of-justice'
+  const catalogue = theShip().blueprint.spaces.flatMap((s) =>
+    s.locationId ? [{ slug: s.locationId }] : [],
+  )
+  const atlas = shipAtlas(catalogue)
+  const id = (space: string) => String(atlas.places.findIndex((p) => p.space === space))
+  it('connects the screening room to Justice via a reconstructed corridor', () => {
+    const trip = planTrip(atlas, { from: id(screen), to: id(justice) })!
+    expect(trip.path.map((k) => atlas.places[Number(k)].space)).toEqual([
+      screen,
+      'tier-2-main-corridor',
+      justice,
+    ])
+    expect(atlas.places[Number(trip.path[1])].transit).toBe(true)
+    for (const place of [screen, justice]) {
+      const key = [place, 'tier-2-main-corridor'].sort().join('|')
+      expect(atlas.reconstructed).toContain(key)
+      expect(atlas.doors?.[key]).toHaveLength(2)
+    }
+  })
+  it('does not disclose anonymous connections with a reading limit, even for a late chapter', () => {
+    const limited = shipAtlas(catalogue, 420)
+    expect(limited.restricted).toBe(true)
+    expect(limited.places.some((p) => p.transit)).toBe(false)
+    expect(JSON.stringify(limited)).not.toContain('tier-2-main-corridor')
+    expect(
+      shipAtlas([{ slug: screen }]).places.every((p) => p.transit || p.location === screen),
+    ).toBe(true)
+  })
+  it('uses the correct end of the armour bulkhead on each deck', () => {
+    const gate = atlas.details!['tier-2'].stairs.find((s) => s.target?.deck === 'tier-3')!
+    expect(gate.at[1]).toBeGreaterThan(60)
+    expect(gate.inferred).toBe(false)
+    expect(gate.target?.at).toEqual([0, -84])
+    expect(atlas.details!['tier-3'].stairs).toContainEqual(
+      expect.objectContaining({
+        at: gate.target!.at,
+        target: { deck: 'tier-2', at: gate.at },
+      }),
+    )
+    expect(atlas.details!['tier-3'].stairs.find((s) => s.target?.deck === 'tier-4')?.inferred).toBe(
+      true,
+    )
+  })
+  it('prefers corridors to cutting through private offices and never crosses retractable gangways', () => {
+    const trip = planTrip(atlas, {
+      from: id('tier-3-central-hospital'),
+      to: id('tier-5-warehouse'),
+    })!
+    expect(trip.path.length).toBeGreaterThan(3)
+    expect(
+      trip.path.slice(1, -1).every((i) => atlas.places[Number(i)].category === 'corridor'),
+    ).toBe(true)
+    expect(planTrip(atlas, { from: id(room), to: id(screen) })!.path).toEqual([])
+  })
+})

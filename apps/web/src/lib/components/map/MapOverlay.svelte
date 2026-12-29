@@ -340,7 +340,11 @@
     {/each}
 
     {#each visibleCharacterGroups as group (group.id)}
-      <CharacterMarkerGroup {group} compact={mapState.currentZoomLevel === 'OVERVIEW'} />
+      <CharacterMarkerGroup
+        {group}
+        compact={mapState.currentZoomLevel === 'OVERVIEW'}
+        small={mapState.currentZoomLevel === 'TIER' && layerWidth * scale < 1350}
+      />
     {/each}
     {#each objectGroups as marker (marker.object.id)}
       <ObjectMarker {...marker} />

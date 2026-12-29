@@ -292,16 +292,124 @@
   }
 }
 @media (max-width: 760px) {
-  .ship-workspace.routing:has(.guidance) {
+  .ship-workspace.routing {
     --tools: 0px;
   }
-  .ship-workspace.routing:has(.guidance) .ship-toolbar .finder {
+  .ship-workspace.routing .ship-toolbar .finder {
     display: none;
   }
-  .ship-workspace.routing:has(.guidance) .ship-expand {
+  .ship-workspace.routing .ship-expand {
     top: var(--top);
     z-index: 45;
     min-height: 40px;
     min-width: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* No change of the canvas viewport when panning or pinching. */
+  .ship-workspace[data-exploring]:not(.panel-open)
+    :is(
+      .finder,
+      .ship-heading,
+      .zoom-controls,
+      .deck-locator,
+      .chart-scale,
+      .levels,
+      .decks,
+      .ship-expand
+    ) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ship-workspace[data-exploring]:not(.panel-open) .ship-actions {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ship-workspace[data-exploring]:not(.panel-open) .ship-canvas,
+  .ship-workspace[data-exploring]:not(.panel-open) .ship-canvas .map-frame {
+    overflow: visible;
+  }
+  .ship-workspace[data-exploring]:not(.panel-open) .ship-canvas {
+    clip-path: inset(calc(0px - var(--tools)) 0 -53px);
+  }
+  /* Keep the zoom keys under the same fingers when reset becomes available. */
+  .ship-workspace .ship-canvas .map-frame .zoom-controls .reset {
+    order: -1;
+  }
+  .ship-workspace .ship-canvas .map-frame:has(.drawing[data-fitted]) .zoom-controls {
+    grid-template-columns: repeat(2, clamp(34px, 10.5cqw, 44px));
+  }
+  .ship-workspace .ship-canvas .map-frame:has(.drawing[data-fitted]) .zoom-controls .reset {
+    display: none;
+  }
+  .ship-workspace:not(.expanded) .ship-canvas .chart-scale strong {
+    display: none;
+  }
+  .ship-workspace:not(.expanded) .ship-canvas .deck-locator {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  .ship-workspace:not(.expanded) .ship-canvas .deck-locator svg:not(.toggle) {
+    width: 56px;
+  }
+  .ship-workspace .ship-canvas .levels,
+  .ship-workspace .ship-canvas .map-frame .zoom-controls {
+    box-shadow: none;
+    background: #11242de6;
+  }
+  .ship-workspace.routing:has(.route-editor:not([hidden])) .ship-panel:not(.raised) {
+    height: min(64%, 28rem);
+  }
+  .ship-workspace.routing:not(.picking):has(.route-editor:not([hidden])) .ship-canvas {
+    height: max(36%, calc(100% - 28rem));
+  }
+  .ship-workspace.routing.picking:has(.route-editor:not([hidden])) .ship-panel:not(.raised) {
+    height: 30%;
+  }
+  .ship-workspace.routing:has(.route-editor:not([hidden]))
+    .ship-panel:focus-within:has(.endpoint input:focus) {
+    height: 100%;
+  }
+  .ship-workspace.routing:has(.route-editor:not([hidden]))
+    .ship-panel:has(.endpoint input:focus)
+    .sheet-handle {
+    visibility: hidden;
+  }
+  .ship-workspace.routing:not(.picking) .ship-canvas .levels {
+    display: none;
+  }
+  .ship-workspace.routing:has(.guidance) .ship-heading {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  .ship-workspace.routing:has(.guidance) .ship-heading:focus-within {
+    clip-path: none;
+    background: var(--control);
+  }
+  .ship-workspace.routing .route-tools {
+    font-size: clamp(0.7rem, 3.3vw, 0.82rem);
+  }
+  .ship-workspace.routing .ship-panel:has(.route-tools input) {
+    min-height: min(65%, 18rem);
+  }
+  .ship-workspace.routing .ship-panel:has(.route-tools [role='status']) {
+    min-height: min(65%, 17rem);
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ship-workspace
+    :is(
+      .finder,
+      .ship-heading,
+      .zoom-controls,
+      .deck-locator,
+      .chart-scale,
+      .levels,
+      .decks,
+      .ship-actions button
+    ) {
+    transition: opacity 160ms ease;
   }
 }

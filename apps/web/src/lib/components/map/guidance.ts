@@ -40,7 +40,7 @@ export function directions(journey: Journey) {
   const decks = new Map<string, ReturnType<typeof routeOnDeck>>()
   const points = journey.path.map((p, i) => {
     if (!decks.has(p.deck)) decks.set(p.deck, routeOnDeck(journey, p.deck))
-    return decks.get(p.deck)!.points[i]
+    return decks.get(p.deck)!.turns[i]
   })
   const actions = journey.path.map((_, i) => maneuver(journey, points, i))
   // Skip intermediate doorways along one straight passage. They remain

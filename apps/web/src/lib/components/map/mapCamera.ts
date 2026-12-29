@@ -19,7 +19,16 @@ function drawingBounds(node: HTMLElement, svg: SVGSVGElement) {
   return svg.getBBox()
 }
 type Options = { key: string; reset?: boolean; whole?: boolean; deck: string | null; box?: Bounds }
-function targetBounds(options: Options, focus: ShipSession['focus']) {
+function isFitted(view: View, fitted: View) {
+  return (
+    Math.abs(view.scale - fitted.scale) < 0.001 &&
+    Math.hypot(view.x - fitted.x, view.y - fitted.y) < 1
+  )
+}
+
+function targetBounds(options: Options, session: ShipSession) {
+  const focus = session.landing ?? session.focus
+  session.landing = null
   if (options.box) return options.box
   if (focus && focus.deck === options.deck && options.key === options.deck) return focus.box
   return null
@@ -42,6 +51,7 @@ export function mapCamera(session: ShipSession) {
     // Mixing the old pan with the new size moves the saved centre off the hull.
     if (viewport.width !== fittedViewport.width || viewport.height !== fittedViewport.height) return
     const { x, y, scale } = pan.getTransform()
+    node.toggleAttribute('data-fitted', isFitted({ x, y, scale }, fitted))
     const factor = scale * ink
     if (!factor) return
     const dx = ((viewport.width / 2 - x) / scale - viewport.width / 2) / ink
@@ -73,7 +83,7 @@ export function mapCamera(session: ShipSession) {
     fitted = fittedMapTransform({ viewport, viewBox, drawing: frame })
     const saved = memory.get(key)
     let target = fitted
-    const box = targetBounds(options, session.focus)
+    const box = targetBounds(options, session)
     if (options.whole) target = fittedMapTransform({ viewport, viewBox, drawing })
     else if (!options.reset && box) target = fittedMapTransform({ viewport, viewBox, drawing: box })
     else if (!options.reset && saved) {
@@ -84,6 +94,10 @@ export function mapCamera(session: ShipSession) {
         y: viewport.height / 2 - (viewport.height / 2 + saved.y * ink) * scale,
       }
     }
+    // Panzoom checks the old scale against the new viewport before it
+    // accepts a zoom. A previous desktop offset can otherwise veto the
+    // new scale and leave the entire route outside a portrait screen.
+    pan.moveTo(0, 0)
     pan.zoomTo(0, 0, target.scale / pan.getTransform().scale)
     pan.moveTo(target.x, target.y)
     measuring = false

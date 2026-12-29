@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { readDataFile } from '$lib/server/data-files'
 import { loadIllustrator, illustrate } from './timelineArt.server'
 import type { Source } from './sceneLinks.server'
-import { atStop, meetingScene, visibleScenes } from './scenePresence'
+import { repeatedViews, atStop, meetingScene, visibleScenes } from './scenePresence'
 import { peopleIn, compareTracks, visibleTracks } from './tracks'
 import { suggestions } from './peopleSuggestions'
 import type { Chapter, Scene } from './navigation'
@@ -19,7 +19,9 @@ function source(id: string) {
 function chapterFor(id: string) {
   const row = source(id)
   const art = photos(row)!
-  const stops = art.groups?.map(({ ids, location }) => ({
+  const stops = art.groups?.map(({ ids, location, action, room }) => ({
+    action,
+    room,
     ids,
     place: location ? { slug: location, name: location } : null,
   }))
@@ -42,6 +44,52 @@ describe('verified scenes from Ship', () => {
     expect(compareTracks(chapters, pair, 'all').lanes.size).toBe(0)
     expect(compareTracks(chapters, visibleTracks('kurapika,queen-oito', people)).shared).toBe(1)
     expect(atStop(chapters[0]!.events[0]!, 'prince-tubeppa')?.slug).toMatch(/1005$/)
+  })
+
+  it('keeps the soldiers in their actual posts even within one report', () => {
+    const report = chapterFor('ch-413-benjamin-s-soldiers-take-their-pre-martial-law-posts')
+    const tracks = visibleTracks('coventoba,yushohi,chiyamasi', peopleIn([report]))
+    const event = report.events[0]!
+    const result = compareTracks([report], tracks)
+    expect(result.counts).toEqual([1, 1, 1])
+    expect(result.together).toBe(0)
+    expect(compareTracks([report], tracks, 'together').lanes.size).toBe(0)
+    expect(result.pairs.filter((p) => p.count).map((p) => p.key)).toEqual(['chiyamasi,yushohi'])
+    expect(atStop(event, 'coventoba')?.slug).toMatch(/room-1003$/)
+    expect(atStop(event, 'chiyamasi')?.slug).toMatch(/corridor-outside-room-1009$/)
+  })
+
+  it('follows Tubeppa into the office without bringing along other suites', () => {
+    const suites = chapterFor('ch-366-the-fourteen-suites-one-by-one')
+    const filter = {
+      key: 'character:prince-tubeppa',
+      label: 'Tubeppa',
+      ids: new Set([suites.events[0]!.id]),
+    }
+    const scene = visibleScenes([suites], [filter], [])[0]!.events[0]!
+    expect(scene.place?.slug).toMatch(/room-1005$/)
+    expect(scene.art?.room).toContain('tubeppa-living-workstation')
+    expect(scene.stops?.[0]?.action).toBe('Butch reports to Tubeppa')
+    expect(scene.art?.participants.map((p) => p.name).sort()).toEqual(['Butch', 'Tubeppa'])
+  })
+
+  it('uses the establishing view once when the same room repeats along a journey', () => {
+    const scenes = [
+      chapterFor(calls),
+      chapterFor('ch-366-the-fourteen-suites-one-by-one'),
+      chapterFor('ch-415-martial-law-reaches-camilla-and-rooms-1003-through-1006'),
+    ]
+    const filter = {
+      key: 'character:prince-tubeppa',
+      label: 'Tubeppa',
+      ids: new Set(scenes.map((c) => c.events[0]!.id)),
+    }
+    const journey = visibleScenes(scenes, [filter], []).map((chapter) => ({
+      chapter,
+      event: chapter.events[0]!,
+    }))
+    expect(journey[0]!.event.art?.room).toContain('1005-living')
+    expect([...repeatedViews(journey)]).toEqual([journey[2]!.event.id])
   })
 
   it('points the selected meeting back to the correct room in Ship', () => {

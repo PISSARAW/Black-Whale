@@ -39,6 +39,7 @@ describe('interior stills for the timeline and cinema reader', () => {
     }
     const art = illustrate(source, [scene], new Map())
     expect(art.location).toBe(locationId)
+    expect(art.space).toBe(locationId + '-' + suffix)
     expect(art.room).toBe(interiorPhoto(locationId + '-' + suffix))
   })
   it('keeps three distinct views inside 1014 for the interrogation, attack and theft', () => {
@@ -79,5 +80,25 @@ it('ships the selected establishing shots and every alternative angle', () => {
       const file = new URL('../../../static/photos/timeline/' + name + '.webp', import.meta.url)
       expect(existsSync(fileURLToPath(file)), name).toBe(true)
     }
+  }
+})
+
+it('keeps the five landmark views tied to their settings', () => {
+  const views = [
+    ['kakin-departure-festival', 'ch-359-ship-departs', 'black-whale-at-sea.jpg'],
+    [suite + '1012-bedroom', 'ch-368-momoze-is-assassinated', 'momoze-bedroom-canopy.webp'],
+    ['tier-1-banquet-hall', 'ch-383-melody-covers-the-twins-escape', 'melodys-concert.jpg'],
+    [suite + '1001', 'ch-413-benjamin-proclaims-martial-law', 'benjamin-living-guards.webp'],
+    [
+      'tier-1-vip-casino',
+      'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino',
+      'casino-gaming-terraces.webp',
+    ],
+  ] as const
+  for (const [place, id, file] of views) {
+    const url = interiorPhoto(place, '', id)
+    expect(url).toContain(file)
+    expect(existsSync(fileURLToPath(new URL('../../../static' + url, import.meta.url)))).toBe(true)
+    expect(interiorPhoto(king, '', id)).toBe(interiorPhoto(king))
   }
 })

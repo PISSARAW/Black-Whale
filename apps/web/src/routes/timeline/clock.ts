@@ -1,3 +1,4 @@
+import { timeWindow, windowLabel } from './timeWindows'
 import type { Locale } from '$lib/i18n'
 import { publicText } from '$lib/i18n/publicText'
 import type { Scene } from './navigation'
@@ -9,6 +10,7 @@ type Mode = 'full' | 'short'
 export function precision(event: Event) {
   if (!event.occurredAtLabel) return 'unknown'
   if (event.occurredAtHours === null) {
+    if (timeWindow(event)) return 'range'
     const days = daysOf(event)
     return days && days[0] !== days[1] ? 'span' : 'day'
   }
@@ -17,12 +19,21 @@ export function precision(event: Event) {
   return event.occurredAtBasis === 'stated' ? 'stated' : 'derived'
 }
 
+function compactClock(mode: Mode, event: Event) {
+  return mode === 'short' && event.occurredAtHours !== null
+}
+
 export function clockLabel(event: Event, locale: Locale, mode: Mode = 'full') {
   const full = publicText(event.occurredAtLabel, locale)
   if (!full) return locale === 'fr' ? 'Non daté' : 'Undated'
+  const window = timeWindow(event)
+  if (window) {
+    const range = windowLabel(window, locale)
+    return mode === 'full' ? full + ' · ' + range : range
+  }
   const estimate = event.occurredAtBasis === 'derived' || full.startsWith('≈')
   const plain = full.replace(/^≈\s*/, '')
-  const compact = mode !== 'full' && event.occurredAtHours !== null
+  const compact = compactClock(mode, event)
   const label = compact ? plain.split('·').at(-1)!.trim() : plain
   const formatted = label.replace(/(\d{1,2})h(\d{2})/g, '$1 h $2').replace(/(\d)-(\d)/, '$1 – $2')
   return (estimate ? '≈ ' : '') + formatted

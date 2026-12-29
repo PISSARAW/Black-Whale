@@ -186,7 +186,7 @@
       text-align: center;
     }
     & .track-head:has(.track-name:nth-child(5)) strong {
-      font-size: clamp(0.65rem, 3.2vw, 0.82rem);
+      font-size: clamp(0.73rem, 3.35vw, 0.86rem);
     }
     & .moment .unscheduled {
       display: none;
@@ -195,7 +195,7 @@
       padding: 0.45rem 0;
     }
     & .period-heading .elapsed {
-      font-size: 0.65rem;
+      font-size: 0.76rem;
     }
   }
 }

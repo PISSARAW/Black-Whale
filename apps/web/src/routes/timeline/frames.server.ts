@@ -91,7 +91,6 @@ export const frames = new Map<string, Angles>([
       'banquet-inaugural-hall',
       {
         'ch-363-camilla-puts-the-drop-out-rule-to-the-king': 'banquet-royal-dais',
-        'ch-383-melody-covers-the-twins-escape': 'banquet-performance-stage',
       },
     ],
   ],
@@ -100,8 +99,6 @@ export const frames = new Map<string, Angles>([
     [
       'casino-gaming-floor',
       {
-        'ch-419-tserriednich-reaches-the-vip-casino-after-route-a-is-retracted':
-          'casino-gaming-terraces',
         'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino': 'casino-gaming-terraces',
       },
     ],
@@ -113,7 +110,18 @@ export const frames = new Map<string, Angles>([
   ['tier-1-princes-burial-chamber-rotunda', ['burial-rotunda-caskets']],
   ['tier-3-central-police-station-atrium', ['police-atrium-double-page']],
 ])
+// Two wider views from the voyage and Cinema collections. Scope each
+// photograph to its setting so correcting a place also changes its image.
 export function timelineFrame(room: string, eventId: string) {
+  if (room === 'kakin-departure-festival' && eventId === 'ch-359-ship-departs')
+    return base + '/voyage/black-whale-at-sea.jpg'
+  if (room === 'tier-1-banquet-hall' && eventId === 'ch-383-melody-covers-the-twins-escape')
+    return base + '/cinema-media/melodys-concert.jpg'
+  if (
+    room === 'tier-1-royal-residential-sector-room-1005-living' &&
+    eventId === 'ch-365-zhang-lei-and-tubeppa-approach-room-1014'
+  )
+    return roomPhoto(room)
   const angles = frames.get(room)
   if (!angles) return roomPhoto(room)
   const [primary, alternates] = angles

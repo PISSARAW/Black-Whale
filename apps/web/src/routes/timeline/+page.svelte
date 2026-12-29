@@ -16,7 +16,7 @@
   import { isInactiveUse } from './sceneLabels'
   import SceneClock from './SceneClock.svelte'
   import SceneDetail from './SceneDetail.svelte'
-  import { visibleScenes } from './scenePresence'
+  import { visibleScenes, repeatedViews } from './scenePresence'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
@@ -104,7 +104,8 @@
   )
   let items = $derived(orderedScenes(chapters, order))
   let firstOfDay = $derived(dayChanges(items))
-  let gaps = $derived(intervals(items, order, $locale))
+  let repeats = $derived(character ? repeatedViews(items) : undefined)
+  let gaps = $derived(intervals(items, character ? 'chronological' : order, $locale))
   let active = $derived(items.find((s) => s.event.id === activeId) ?? items[0])
   let eventCount = $derived(data.chapters.reduce((sum, c) => sum + c.events.length, 0))
   let followLabel = $derived(fr ? 'Suivre un personnage' : 'Follow a character')
@@ -255,6 +256,8 @@
     {#if gaps.has(event.id)}<div class="time-break">{gaps.get(event.id)}</div>{/if}
     <EventCard
       {scene}
+      hideRoom={repeats?.has(event.id)}
+      following={character?.key?.slice('character:'.length)}
       active={event.id === active?.event.id}
       {chronological}
       open={() => open(scene)}
@@ -337,6 +340,7 @@
 
   {#if comparing}
     <TrackView
+      {limit}
       tracks={plot.tracks}
       bind:focus={focusedPerson}
       onfocusperson={() => collapseOther('person')}
@@ -349,10 +353,8 @@
       {navigate}
       {open}
       remove={(id) => compare(tracks.filter((p) => p.id !== id).map((p) => p.id))}
-      reset={() => {
-        sharedQuery = null
-        void changeView([])
-      }}
+      sharedOnly={!!shared}
+      reset={() => (shared ? changeShared('') : void changeView([]))}
     />
   {:else}
     <div class="timeline-layout" class:no-index={chronological || !items.length}>

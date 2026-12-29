@@ -1,5 +1,6 @@
 import type { Scene } from './navigation'
 import { sceneDay } from './navigation'
+import { timeWindow } from './timeWindows'
 import { minuteOfDay, daysOf } from './timeScale'
 import { VOYAGE_DURATION_DAYS } from '$lib/voyageTime'
 import { clockLabel } from './clock'
@@ -14,9 +15,13 @@ export type Mark = {
   estimated: boolean
   landmark: boolean
 }
-function hourOf(e: Event) {
+export function hourOf(e: Event) {
   const minutes = minuteOfDay(e)
-  return minutes === null ? null : Math.floor(minutes / 60)
+  if (minutes !== null) return Math.floor(minutes / 60)
+  const range = timeWindow(e)
+  if (!range) return null
+  const hour = Math.floor(range.start / 60)
+  return range.end <= (hour + 1) * 60 ? hour : null
 }
 export function maxLevel(e: Event): Zoom {
   if (sceneDay(e) === null) return 0
@@ -31,14 +36,20 @@ function segment(scene: Scene, focus: Event, level: Zoom): Span | undefined {
     return { scene, start: days ? days[0] - 1 : -1, end: days ? days[1] : -1 }
   }
   if (sceneDay(event) !== sceneDay(focus)) return
-  if (level === 1 && hourOf(event) === null) return { scene, start: -1, end: -1 }
+
   if (level === 2 && hourOf(event) !== hourOf(focus)) return
   return clockSpan(scene, level)
 }
 function clockSpan(scene: Scene, level: Zoom) {
   const { event } = scene
   const factor = level === 1 ? 60 : 1
-  const minutes = minuteOfDay(event)!
+  const minutes = minuteOfDay(event)
+  if (minutes === null) {
+    const range = timeWindow(event)
+    if (!range) return { scene, start: -1, end: -1 }
+    const offset = level === 1 ? 0 : Math.floor(range.start / 60) * 60
+    return { scene, start: (range.start - offset) / factor, end: (range.end - offset) / factor }
+  }
   const start = level === 1 ? minutes / factor : minutes % 60
   const duration = Math.round(
     ((event.occurredAtLatest ?? event.occurredAtHours!) - event.occurredAtHours!) * 60,
@@ -108,7 +119,9 @@ export function voyageScale(
     start: (i * unit * 100) / total,
     width: (unit * 100) / total,
     count: entries.filter(
-      (e) => Math.floor(e.start / unit) === i && (level !== 0 || e.end - e.start === 1),
+      (e) =>
+        Math.floor(e.start / unit) === i &&
+        (level === 0 ? e.end - e.start === 1 : e.scene.event.occurredAtHours !== null),
     ).length,
     extra: false,
   }))

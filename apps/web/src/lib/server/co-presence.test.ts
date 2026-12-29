@@ -194,3 +194,10 @@ it('separates Wang’s investigation from Luini’s opening at the Cha-R office'
   expect(office('keni-wang')).toEqual([])
   expect(office('feitan-portor').map((e) => e.chapter)).toEqual([392, 393])
 })
+
+it('keeps the original swap but separates the two identities sharing a body afterwards', () => {
+  const events = sharedCanonEvents(chapters, 'prince-halkenburg', 'balsamilco-might')
+  expect(events.filter((row) => row.chapter >= 404).map((row) => row.chapter)).toEqual([404])
+  const returned = sharedCanonEvents(chapters, 'prince-kacho', 'prince-fugetsu')
+  expect(returned.some((row) => row.eventId === 'day8-without-you-return')).toBe(false)
+})

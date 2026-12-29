@@ -43,6 +43,7 @@ export function readingPosition(
   let frame = 0
   let pending = 0
   let last = 0
+  let width = 0
 
   function release() {
     pinned = null
@@ -99,13 +100,32 @@ export function readingPosition(
     const row = sceneRow(id)
     if (row) showAnchor(row)
   }
+  function keepScene() {
+    // Mobile browser chrome changes height during ordinary reading.
+    if (width === window.innerWidth) return
+    width = window.innerWidth
+    // When lines wrap, the old pixel offset can be several chapters away.
+    // Take the selection before the scroll observer measures the new layout.
+    const current = document.querySelector<HTMLElement>('article[data-scene][aria-current="step"]')
+    pinned = current?.closest('li') ?? pinned
+    clearTimeout(pending)
+    settle()
+  }
   function mount(node: HTMLElement) {
+    width = window.innerWidth
     const events = new AbortController()
     const options = { signal: events.signal, passive: true }
     window.addEventListener('wheel', release, options)
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (['PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) release()
+      },
+      options,
+    )
     for (const type of ['touchstart', 'pointerdown', 'keydown'])
       window.addEventListener(type, releaseOnReading, options)
-    window.addEventListener('resize', settle, options)
+    window.addEventListener('resize', keepScene, options)
     window.addEventListener('load', settle, options)
     const resize = new ResizeObserver(settle)
     resize.observe(node)

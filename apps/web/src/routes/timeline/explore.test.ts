@@ -1,3 +1,5 @@
+import { timeWindow, windowsFor } from './timeWindows'
+import { clockLabel, precision } from './clock'
 import { highlights, synchronous } from './railHighlights'
 import { describe, it, expect } from 'vitest'
 import type { Scene } from './navigation'
@@ -31,6 +33,34 @@ const list = [one, period, late, other, unknown].map(make)
 describe('scale of the voyage', () => {
   it('restores the full date when the story jumps back or crosses an uncertain day', () => {
     expect([...dayChanges([late, other, one, period, unknown].map(make))]).toEqual(['8', '1', '10'])
+  })
+  it('retains the day 12 time windows without fabricating a minute or a shared time', () => {
+    const bounded = {
+      ...event('12', 12),
+      occurredAtEarliest: 266.25,
+      occurredAtLatest: 266 + 35 / 60,
+    }
+    const early = { ...event('13', 12), occurredAtEarliest: 252, occurredAtLatest: 260 }
+    const after = { ...event('14', 12), occurredAtEarliest: 266 + 55 / 60, occurredAtLatest: 276 }
+    const rows = [early, bounded, { ...bounded, id: '15' }, after].map(make)
+    const day = voyageScale(rows, make(bounded), { level: 1, locale: 'fr' })
+    expect(day.cells).toHaveLength(24)
+    expect(day.cells.every((c) => c.count === 0)).toBe(true)
+    expect(timeWindow(bounded)).toEqual({ start: 855, end: 875 })
+    expect(day.marks[day.current]!.width).toBeCloseTo((100 * 20) / 1440)
+    expect(windowsFor(day.marks, 'fr').map((w) => [w.label, w.group.length])).toEqual([
+      ['Avant 08:00', 1],
+      ['14:15 – 14:35', 2],
+      ['Après 14:55', 1],
+    ])
+    expect(precision(bounded)).toBe('range')
+    expect(clockLabel(bounded, 'en', 'short')).toBe('14:15 – 14:35')
+    expect(maxLevel(bounded)).toBe(2)
+    expect(maxLevel(early)).toBe(1)
+    expect(synchronous(day.marks).size).toBe(0)
+    expect(timeWindow({ ...early, occurredAtLatest: 276 })).toBeUndefined()
+    const lanes = new Map(rows.map(({ event }, index) => [event.id, [index]]))
+    expect(parallelRows(rows, lanes).map((r) => r.index)).toEqual([1, 2, 2, 3])
   })
   it('marks a day range without placing it on either day', () => {
     expect(daysOf(period)).toEqual([2, 3])

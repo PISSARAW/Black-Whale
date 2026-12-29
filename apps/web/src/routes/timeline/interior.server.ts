@@ -28,12 +28,22 @@ const rooms: [RegExp, string][] = [
   [/\bmonitor room$/i, 'monitor-room'],
 ]
 
-export function interiorPhoto(id?: string, label = '', eventId = '') {
+function interiorSpace(id?: string, label = '') {
   if (!id) return
   const suite = /^tier-1-royal-residential-sector-room-10(?:0[1-9]|1[0-4])$/.test(id)
   const primary = suite ? 'living' : interiors.get(id)
-  if (!primary) return timelineFrame(id, eventId)
+  if (!primary) return id
   if (/\boutside room\b/i.test(label)) return
   const subroom = rooms.find(([pattern]) => pattern.test(label.trim()))?.[1]
-  return timelineFrame(id + '-' + (subroom ?? primary), eventId)
+  return id + '-' + (subroom ?? primary)
+}
+
+export function interiorView(id?: string, label = '', eventId = '') {
+  const space = interiorSpace(id, label)
+  const room = space ? timelineFrame(space, eventId) : undefined
+  return { space: room ? space : undefined, room }
+}
+
+export function interiorPhoto(id?: string, label = '', eventId = '') {
+  return interiorView(id, label, eventId).room
 }

@@ -51,15 +51,66 @@ function buildSharedEvent(scene: CanonScene, index: number): SharedCanonEvent {
   }
 }
 
-function physicalParticipants(scene: CanonScene) {
-  const present = new Set(scene.charactersInvolved ?? [])
-  // After the escape, Kacho's double acts independently of her body.
+const royal = 'tier-1-royal-residential-sector'
+const door = ['yushohi', 'chiyamasi']
+const double = new Set([
+  'day8-without-you-return',
+  'day10-justice-room1010-conference',
+  'day10-fugetsu-witness-suite',
+])
+const sharedBody = new Set([
+  "Halkenburg calls Benjamin from Balsamilco's body",
+  "Halkenburg works his ability from Balsamilco's body out of room 1009",
+  'Balsamilco is found unconscious in room 1009',
+  'Balsamilco and Coventoba are held in a dining room',
+])
+
+function deployment(scene: CanonScene, ids: string[]) {
+  // A sector is not one room. Only the two at the door share a post.
+  const posts = ids
+    .filter((id) => !door.includes(id))
+    .map((id) => ({
+      ...scene,
+      charactersInvolved: [id],
+      location: id === 'coventoba' ? 'Tier 1 - Room 1003' : scene.location,
+      locationId: id === 'coventoba' ? royal + '-room-1003' : scene.locationId,
+    }))
+  return [
+    ...posts,
+    {
+      ...scene,
+      charactersInvolved: ids.filter((id) => door.includes(id)),
+      location: 'Tier 1 - Royal corridor outside Room 1009',
+      locationId: royal + '-corridor-outside-room-1009',
+    },
+  ]
+}
+
+// Apply the same rules to the original catalogue and to Ship's reviewed subsets.
+export function physicalScenes(scene: CanonScene): CanonScene[] {
+  const ids = scene.charactersInvolved ?? []
+  const without = (id: string) => ({ ...scene, charactersInvolved: ids.filter((p) => p !== id) })
   if (
-    scene.eventId &&
-    ['day10-justice-room1010-conference', 'day10-fugetsu-witness-suite'].includes(scene.eventId)
+    double.has(scene.eventId ?? '') ||
+    scene.event === 'Kaiser, Kacho and Melody watch over Fugetsu'
   )
-    present.delete('prince-kacho')
-  return present
+    return [without('prince-kacho')]
+  if (scene.event === "Benjamin's soldiers take their pre-martial-law posts")
+    return deployment(scene, ids)
+  if (scene.event === 'Rice warns Luzurus that martial law is imminent')
+    return [
+      {
+        ...scene,
+        location: 'Tier 1 - Outside Room 1007',
+        locationId: royal,
+        charactersInvolved: ids.filter((p) => p === 'bharate' || p === 'rice'),
+      },
+      without('bharate'),
+    ]
+  // One body, two narrative tracks. The original swap remains an encounter.
+  if (sharedBody.has(scene.event) && ids.includes('prince-halkenburg'))
+    return [without('prince-halkenburg'), { ...scene, charactersInvolved: ['prince-halkenburg'] }]
+  return [scene]
 }
 
 export function sharedCanonEvents(
@@ -68,55 +119,21 @@ export function sharedCanonEvents(
   secondCharacterId: string,
 ): SharedCanonEvent[] {
   if (firstCharacterId === secondCharacterId) return []
-
-  const extractEvent = (scene: CanonScene, index: number): SharedCanonEvent[] => {
-    const present = physicalParticipants(scene)
-    if (!present.has(firstCharacterId) || !present.has(secondCharacterId)) return []
-    // Bharate alerts Rice outside. Only Rice goes in to report to the prince.
-    if (
-      scene.event === 'Rice warns Luzurus that martial law is imminent' &&
-      [firstCharacterId, secondCharacterId].includes('bharate')
-    ) {
-      if (![firstCharacterId, secondCharacterId].includes('rice')) return []
-      return [
-        buildSharedEvent(
-          {
-            ...scene,
-            location: 'Tier 1 - Outside Room 1007',
-            locationId: 'tier-1-royal-residential-sector',
-          },
-          index,
-        ),
-      ]
-    }
-    // This simultaneous deployment spans separate suites. Only the pair
-    // stationed together at the door of 1009 shares a physical post.
-    if (scene.event === "Benjamin's soldiers take their pre-martial-law posts") {
-      const door = new Set(['yushohi', 'chiyamasi'])
-      if (!door.has(firstCharacterId) || !door.has(secondCharacterId)) return []
-      return [
-        buildSharedEvent(
-          {
-            ...scene,
-            location: 'Tier 1 - Royal corridor outside Room 1009',
-            locationId: 'tier-1-royal-residential-sector-corridor-outside-room-1009',
-          },
-          index,
-        ),
-      ]
-    }
-    return [buildSharedEvent(scene, index)]
+  function meeting(scene: CanonScene, index: number) {
+    return physicalScenes(scene)
+      .filter(
+        (s) =>
+          s.charactersInvolved?.includes(firstCharacterId) &&
+          s.charactersInvolved.includes(secondCharacterId),
+      )
+      .map((s) => buildSharedEvent(s, index))
   }
-
   return chapters.flatMap((chapter) =>
-    (chapter.timeline ?? []).flatMap((scene, index) => {
-      const events = extractEvent(scene, index)
-      events.forEach((e) => (e.chapter = chapter.number))
-      return events
-    }),
+    (chapter.timeline ?? []).flatMap((scene, index) =>
+      meeting(scene, index).map((event) => ({ ...event, chapter: chapter.number })),
+    ),
   )
 }
-
 export const wereCoPresent = (
   chapters: readonly ChapterWithScenes[],
   firstCharacterId: string,

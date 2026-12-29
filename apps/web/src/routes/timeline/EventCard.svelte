@@ -2,6 +2,7 @@
   import { locale, link, t } from '$lib/i18n'
   import { page } from '$app/state'
   import { publicText } from '$lib/i18n/publicText'
+  import JourneyNote from './JourneyNote.svelte'
   import type { Snippet } from 'svelte'
   import type { Scene } from './navigation'
   import { readingSearch } from './readingPosition'
@@ -15,6 +16,8 @@
     clock,
     powers,
     chronological,
+    following,
+    hideRoom,
   }: {
     scene: Scene
     active: boolean
@@ -23,9 +26,12 @@
     clock: Snippet
     powers: Snippet
     chronological: boolean
+    following?: string
+    hideRoom?: boolean
   } = $props()
   let event = $derived(scene.event)
-  let summary = $derived(publicText(event.summary, $locale, page.data.localizedContent))
+  let action = $derived(following && event.stops?.length === 1 ? event.stops[0]?.action : undefined)
+  let summary = $derived(publicText(action ?? event.summary, $locale, page.data.localizedContent))
   let excerpt = $derived(summary?.match(/^.{35,165}?[.!?](?=\s|$)/u)?.[0] ?? summary)
   const topics = {
     royal: ['Succession', 'Succession'],
@@ -40,7 +46,8 @@
   let topic: keyof typeof topics = $derived(
     event.isFlashback ? 'past' : (event.art?.category ?? 'story'),
   )
-  let room = $derived(event.art?.scale !== 'minor' && event.art?.room)
+  let room = $derived(!hideRoom && (following || event.art?.scale !== 'minor') && event.art?.room)
+  let landmark = $derived(event.art?.scale === 'landmark')
   let fr = $derived($locale === 'fr')
 </script>
 
@@ -49,7 +56,7 @@
   tabindex="-1"
   aria-current={active ? 'step' : undefined}
   class:illustrated={!!room}
-  class:landmark={event.art?.scale === 'landmark'}
+  class:landmark
   class:major={event.art?.scale === 'major'}
   class:minor={event.art?.scale === 'minor'}
   class:past={event.isFlashback}
@@ -67,15 +74,33 @@
       onclick={open}
       aria-haspopup="dialog"
     >
-      <img src={room} alt="" width="640" height="360" loading="lazy" decoding="async" />
+      <img
+        src={room}
+        alt=""
+        width="640"
+        height="360"
+        loading={event.publicId === 'ch-359-ship-departs' ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      {#if landmark}
+        <span class="caption">
+          {publicText(
+            event.art?.caption ?? event.place?.name ?? $t.common.chapterShort(scene.chapter.number),
+            $locale,
+            page.data.localizedContent,
+          )}
+        </span>
+      {/if}
     </button>
   {/if}
   <div class="summary">
     {#if excerpt}<p>{excerpt}</p>{/if}
     {@render powers()}
-    {#if event.art?.cast.length}
+    {#if following}
+      <JourneyNote {event} {following} {follow} />
+    {:else if event.art?.cast.length}
       <div class="cast">
-        {#each event.art.cast as person (person.src)}
+        {#each event.art.cast.slice(0, 3) as person (person.src)}
           {@const participant = event.art.participants.find((p) => p.name === person.name)}
           {#if participant}
             <button
@@ -155,6 +180,7 @@
     font: inherit;
   }
   .view {
+    position: relative;
     grid-column: 2;
     grid-row: 1/4;
     align-self: start;
@@ -177,7 +203,7 @@
     flex-wrap: wrap;
   }
   .meta {
-    font-size: 0.77rem;
+    font-size: 0.82rem;
     line-height: 1.5;
     color: var(--text-muted);
     padding-right: 1.8rem;
@@ -244,6 +270,16 @@
     object-fit: cover;
     object-position: center 24%;
   }
+  .caption {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    color: #fffbeb;
+    font: 500 0.8rem/1.3 var(--font-sans);
+    padding: 1.75rem 0.85rem 0.65rem;
+    background: linear-gradient(transparent, #061119ed);
+    text-align: left;
+  }
   .landmark {
     padding-block: 1.65rem;
     border-color: #887341;
@@ -307,8 +343,11 @@
     .illustrated:is(.landmark, .major) .permalink {
       right: 32%;
     }
+    .caption {
+      display: none;
+    }
     .landmark .view img {
-      aspect-ratio: 1.42;
+      aspect-ratio: 1.25;
     }
 
     article {
@@ -334,12 +373,12 @@
       top: 0.22rem;
     }
     .meta {
-      font-size: 0.72rem;
-      gap: 0.25rem;
+      font-size: 0.8rem;
+      gap: 0.12rem 0.65rem;
       padding-right: 2rem;
     }
     .meta span:before {
-      margin-right: 0.3rem;
+      content: none;
     }
     h3 {
       font-size: 1.025rem;
@@ -349,7 +388,7 @@
       grid-column: 1/-1;
     }
     p {
-      font-size: 0.875rem;
+      font-size: 0.92rem;
       line-clamp: 3;
       -webkit-line-clamp: 3;
       margin-top: 0.61rem;
@@ -359,7 +398,7 @@
       margin-top: 0.35rem;
     }
     .cast button {
-      font-size: 0.77rem;
+      font-size: 0.82rem;
       gap: 0.3rem;
       min-height: 44px;
     }

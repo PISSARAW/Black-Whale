@@ -58,7 +58,7 @@
           <small>{clockLabel(scene.event, $locale)}</small>
           <h2>{scene.event.title}</h2>
           <p>{scene.event.summary}</p>
-          {#each scene.event.art?.cast ?? [] as person (person.src)}
+          {#each scene.event.art?.cast.slice(0, 3) ?? [] as person (person.src)}
             <img class="portrait" src={person.src} alt={person.name} title={person.name} />
           {/each}
         </div>

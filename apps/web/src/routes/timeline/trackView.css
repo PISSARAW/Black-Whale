@@ -383,7 +383,7 @@
     & .moment .event-time,
     & .moment .event-time.approximate,
     & .moment span {
-      font-size: 0.71rem;
+      font-size: 0.8rem;
     }
     & .rail {
       grid-column: calc(var(--lane) + 1);
@@ -409,7 +409,7 @@
     }
     & .stop-caption {
       gap: 0.1rem 0.5rem;
-      font-size: 0.74rem;
+      font-size: 0.81rem;
     }
     & .common .stop-info {
       background: none;

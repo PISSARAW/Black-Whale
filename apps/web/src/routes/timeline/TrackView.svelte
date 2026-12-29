@@ -7,6 +7,7 @@
   import { periods, type Person, type Comparison, type Order } from './tracks'
   import { readingSearch } from './readingPosition'
   import { mapPath } from './sceneIndex'
+  import MeetingDetail from './MeetingDetail.svelte'
   import JourneyFocus from './JourneyFocus.svelte'
   import { separateNames } from './scenePresence'
   import { journeyStops } from './journeyStops'
@@ -20,6 +21,7 @@
     tracks,
     focus = $bindable(''),
     onfocusperson,
+    limit,
     gaps,
     items,
     comparison,
@@ -30,10 +32,12 @@
     open,
     remove,
     reset,
+    sharedOnly,
   }: {
     tracks: (Person & { color: string | undefined })[]
     focus?: string
     onfocusperson: () => void
+    limit?: number
     gaps: Map<string, string>
     items: Scene[]
     comparison: Comparison
@@ -44,6 +48,7 @@
     open: (scene: Scene) => void
     remove: (id: string) => void
     reset: () => void
+    sharedOnly: boolean
   } = $props()
   let fr = $derived($locale === 'fr')
   let byDay = $derived(order === 'chronological')
@@ -222,13 +227,13 @@
           </h2>
         {/if}
         <div class="band">
-          <div class="lattice" aria-hidden="true">
-            {#each tracks as person, n (person.id)}<i
-                class:highlighted={n === emphasized}
-                style:--lane={n}
-                style:--track-color={person.color}
-              ></i>{/each}
-          </div>
+          {#if items.length > 1}<div class="lattice" aria-hidden="true">
+              {#each tracks as person, n (person.id)}<i
+                  class:highlighted={n === emphasized}
+                  style:--lane={n}
+                  style:--track-color={person.color}
+                ></i>{/each}
+            </div>{/if}
           <ol>
             {#each group.scenes as scene, j (scene.event.id)}
               {@const row = group.rows[j]!}
@@ -349,7 +354,7 @@
                         >
                       </h3>
                     </div>
-                    {#if event.art?.room}
+                    {#if event.art?.room && items.length > 1}
                       <button
                         class="stop-image"
                         tabindex="-1"
@@ -370,6 +375,7 @@
                     {/if}
                   </div>
                 </article>
+                {#if items.length === 1}<MeetingDetail {scene} {open} {limit} />{/if}
               </li>
             {/each}
           </ol>
@@ -377,8 +383,19 @@
       </section>
     {:else}
       <div class="empty-state">
-        <h2>{fr ? 'Aucune scène pour cette sélection' : 'No scenes match this selection'}</h2>
-        <button onclick={reset}>{$t.common.resetSearch}</button>
+        {#if sharedOnly}
+          <h2>
+            {fr
+              ? 'Aucune rencontre confirmée pour cette sélection'
+              : 'No confirmed meeting for this selection'}
+          </h2>
+          <button onclick={reset}
+            >{fr ? 'Voir les parcours séparés' : 'Show separate journeys'}</button
+          >
+        {:else}
+          <h2>{fr ? 'Aucune scène pour cette sélection' : 'No scenes match this selection'}</h2>
+          <button onclick={reset}>{$t.common.resetSearch}</button>
+        {/if}
       </div>
     {/each}
   </div>

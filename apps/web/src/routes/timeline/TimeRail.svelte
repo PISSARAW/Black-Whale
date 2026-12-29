@@ -5,13 +5,15 @@
   import type { Person } from './tracks'
   import {
     closestMark,
+    hourOf,
     markTitle,
     maxLevel,
     voyageScale,
     type Mark,
     type Zoom,
   } from './voyageScale'
-  import { minuteOfDay } from './timeScale'
+  import { timeWindow } from './timeWindows'
+  import WindowStrip from './WindowStrip.svelte'
   import { chapterLabels, chapterScale } from './chapterScale'
   import { railGroups, railLabels } from './railGroups'
   import ShipPointer from './ShipPointer.svelte'
@@ -51,17 +53,27 @@
     chapters ? chapterLabels(scale.cells, width) : railLabels(scale.cells, width, level),
   )
   let here = $derived(scale.marks[scale.current])
-  let groups = $derived(railGroups(scale.marks, width, chapters || crossing ? 1 : level))
-  let frames = $derived(expanded && !crossing ? highlights(scale.marks, width) : [])
+  // A range has a centre for navigation, but that centre is not an observed hour.
+  function bounded(mark: Mark) {
+    return !chapters && level > 0 && !!timeWindow(mark.scene.event)
+  }
+  let points = $derived(scale.marks.filter((m) => !bounded(m)))
+  let groups = $derived(railGroups(points, width, chapters || crossing ? 1 : level))
+  let frames = $derived(expanded && !crossing ? highlights(points, width) : [])
   let simultaneous = $derived(synchronous(scale.marks))
   let latest = $derived(anchors(items).at(-1)?.[0])
   let hover = $state<string>()
   let preview = $derived(hover ? scale.marks.find((m) => m.scene.event.id === hover) : undefined)
   let peers = $derived(preview && simultaneous.get(preview.scene.event.id))
-  let group = $derived(preview && groups.find((g) => g.marks.includes(preview!)))
+  let group = $derived(
+    preview &&
+      (bounded(preview)
+        ? scale.marks.filter((m) => m.position === preview!.position && m.width === preview!.width)
+        : groups.find((g) => g.marks.includes(preview!))?.marks),
+  )
   let peak = $derived(Math.max(1, ...scale.cells.map((c) => c.count)))
   let day = $derived(sceneDay(active.event))
-  let hour = $derived(Math.floor((minuteOfDay(active.event) ?? 0) / 60))
+  let hour = $derived(hourOf(active.event) ?? 0)
   let titles = $derived([
     VOYAGE_DURATION_DAYS + (fr ? ' jours' : ' days'),
     'Voyage',
@@ -247,7 +259,9 @@
           <span
             class="cell"
             class:empty={!cell.count}
-            class:current={here.position >= cell.start && here.position < cell.start + cell.width}
+            class:current={!bounded(here) &&
+              here.position >= cell.start &&
+              here.position < cell.start + cell.width}
             class:other={cell.extra}
             class:waters={crossing && i + 1 === TERRITORIAL_WATERS_DAYS}
             style:left={cell.start + '%'}
@@ -281,8 +295,8 @@
             <path stroke="var(--surface-void)" stroke-width="1.5" d="M14 17H56M18 21H53" />
           </svg>
         {/if}
-        <i class="cursor" class:estimated={here.estimated}></i>
-        {#if preview}<i class="probe"></i>{/if}
+        {#if !bounded(here)}<i class="cursor" class:estimated={here.estimated}></i>{/if}
+        {#if preview && !bounded(preview)}<i class="probe"></i>{/if}
         <input
           type="range"
           min="0"
@@ -304,10 +318,20 @@
           onkeydown={keys}
         />
         {#if preview && group}
-          <RailPreview mark={preview} {peers} group={group.marks} choose={focusMark} {dismiss} />
+          <RailPreview mark={preview} {peers} {group} choose={focusMark} {dismiss} />
         {/if}
       </div>
       <ShipPointer {active} {tracks} />
     </div>
+    {#if expanded && !chapters && level === 1}
+      <WindowStrip
+        marks={scale.marks}
+        current={here}
+        choose={(mark) => {
+          dismiss()
+          choose(mark)
+        }}
+      />
+    {/if}
   </div>
 {/if}

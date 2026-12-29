@@ -170,7 +170,7 @@
       font-size: 0.76rem;
     }
     .expanded .more-tools {
-      font-size: 0.74rem;
+      font-size: 0.79rem;
       gap: 0.6rem;
     }
     .more-tools button {
@@ -191,10 +191,10 @@
       gap: 0.18rem;
     }
     .reading-bar :global(.timeline .event-title) {
-      font-size: 0.73rem;
+      font-size: 0.8rem;
     }
     .reading-bar :global(.timeline .timeline-label) {
-      font-size: 0.61rem;
+      font-size: 0.7rem;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;

@@ -1,4 +1,5 @@
-import { exact } from './timeScale'
+import { exact, minuteOfDay } from './timeScale'
+import { timeWindow } from './timeWindows'
 import type { Scene } from './navigation'
 import { sceneDay } from './navigation'
 import type { Comparison } from './tracks'
@@ -15,10 +16,22 @@ function sameTime(a: Scene['event'], b: Scene['event']) {
   return exact(a) && exact(b) && a.occurredAtHours === b.occurredAtHours
 }
 
+function inside(event: Scene['event'], range: ReturnType<typeof timeWindow>) {
+  const time = minuteOfDay(event)
+  return !range || time === null || (time >= range.start && time < range.end)
+}
+
+function overlap(a: Scene['event'], b: Scene['event']) {
+  if (a.occurredAtHours !== null && b.occurredAtHours !== null) return sameTime(a, b)
+  const left = timeWindow(a)
+  const right = timeWindow(b)
+  if (left && right) return left.start < right.end && right.start < left.end
+  return left ? inside(b, left) : inside(a, right)
+}
+
 function compatible(band: Scene[], scene: Scene) {
   if (!band.length || !slot(scene) || slot(band[0]!) !== slot(scene)) return false
-  if (scene.event.occurredAtHours === null) return true
-  return band.every(({ event }) => event.occurredAtHours === null || sameTime(event, scene.event))
+  return band.every(({ event }) => overlap(event, scene.event))
 }
 
 // Independent scenes may use different columns in the same day band. Keep a clock

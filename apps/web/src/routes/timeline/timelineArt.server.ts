@@ -1,6 +1,7 @@
 import { readDataFile, type CatalogCharacter } from '$lib/server/data-files'
 import { isApproximatePortrait, passengerPhoto } from '$lib/photos'
-import { interiorPhoto } from './interior.server'
+import { interiorView } from './interior.server'
+import { stopAction } from './journeyLabels.server'
 import { treatment } from './treatment.server'
 
 import { sceneLinks, mentioned, type Source, type ChapterScene as Scene } from './sceneLinks.server'
@@ -53,6 +54,13 @@ const settings = new Map([
   ],
 ])
 
+// Photo captions for wider views that cannot be inferred from a map link.
+const captions = new Map([
+  ['ch-359-ship-departs', 'Off the coast of Kakin'],
+  ['ch-368-momoze-is-assassinated', 'Room 1012 (Momoze)'],
+  ['ch-383-melody-covers-the-twins-escape', 'Banquet Hall'],
+])
+
 function offstage(source: Source, people: Map<string, CatalogCharacter>, visible: Set<string>) {
   return mentioned.get(source.id)?.flatMap((id) => {
     const person = people.get(id)
@@ -70,28 +78,30 @@ export function illustrate(source: Source, scenes: Scene[], people: Map<string, 
     const photo = person && participant(person, source)
     return photo ? [photo] : []
   })
-  const cast = participants
-    .flatMap(({ id, name }) => {
-      const src = !isApproximatePortrait(id) && passengerPhoto(id)
-      return src ? [{ name, src }] : []
-    })
-    .slice(0, 3)
+  const cast = participants.flatMap(({ id, name }) => {
+    const src = !isApproximatePortrait(id) && passengerPhoto(id)
+    return src ? [{ name, src }] : []
+  })
+
   const visible = new Set(participants.map((p) => p.id))
   const groups = links
     .map((s) => ({
       ids: s.charactersInvolved?.filter((id) => visible.has(id)) ?? [],
       location: s.locationId,
+      action: stopAction(s),
+      ...interiorView(s.locationId, s.location, source.id),
     }))
     .filter((g) => g.ids.length > 0)
   const location = settings.get(source.id) ?? scene?.locationId
   return {
     ...treatment(source.id),
+    caption: captions.get(source.id),
     cast,
     participants,
     groups: links.length > 1 ? groups : undefined,
     mentions: offstage(source, people, visible),
     location: scene?.locationId,
-    room: interiorPhoto(location, scene?.location, source.id),
+    ...interiorView(location, scene?.location, source.id),
   }
 }
 

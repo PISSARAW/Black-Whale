@@ -32,7 +32,13 @@ function selectStops(event: Event, stops: Stop[]): Event {
     ...event,
     stops,
     place: stops.length === 1 ? stops[0]!.place : null,
-    art: { ...art, participants, cast },
+    art: {
+      ...art,
+      participants,
+      cast,
+      ...(stops.length === 1 &&
+        stops[0]!.place && { room: stops[0]!.room, space: stops[0]!.space }),
+    },
   }
 }
 
@@ -80,4 +86,17 @@ export function separateNames(event: Event, tracks: Person[], occupied: number[]
       .join(' · '),
   )
   return [...new Set(labels.filter(Boolean))].join('  /  ')
+}
+
+// Keep the full set of photographs available in the reader, even when a
+// journey stays in one room for several consecutive cards.
+export function repeatedViews(items: Scene[]) {
+  const repeated = new Set<string>()
+  let previous: string | undefined
+  for (const { event } of items) {
+    const room = event.art?.room
+    if (room && room === previous && event.art?.scale !== 'landmark') repeated.add(event.id)
+    previous = room
+  }
+  return repeated
 }

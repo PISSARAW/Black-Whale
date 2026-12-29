@@ -97,6 +97,9 @@ export const load: PageServerLoad = localizedLoad(
       const { groups, ...art } = details
       const stops = groups?.map((group) => ({
         ids: group.ids,
+        action: group.action,
+        room: group.room,
+        space: group.space,
         place: eventPlace(null, group.location),
       }))
       return { art, stops, place: groups ? null : eventPlace(id, art.location) }

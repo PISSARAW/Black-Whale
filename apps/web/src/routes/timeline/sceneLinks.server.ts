@@ -1,4 +1,4 @@
-import type { CanonScene } from '$lib/server/co-presence'
+import { physicalScenes, type CanonScene } from '$lib/server/co-presence'
 import { linkedScenes } from '$lib/server/positionStages'
 
 export interface Source {
@@ -49,7 +49,11 @@ export const mentioned = new Map<string, string[]>([
   ],
 ])
 
-export function sceneLinks(source: Source, scenes: ChapterScene[]): ChapterScene[] {
+export function sceneLinks(source: Source, scenes: ChapterScene[]) {
+  return resolveScenes(source, scenes).flatMap(physicalScenes)
+}
+
+function resolveScenes(source: Source, scenes: ChapterScene[]): ChapterScene[] {
   const direct = scenes.filter((s) => s.worldEventId === source.id)
   if (direct.length) return direct
   const exact = scenes.find((s) => !s.worldEventId && s.event === source.title)
@@ -59,11 +63,8 @@ export function sceneLinks(source: Source, scenes: ChapterScene[]): ChapterScene
     return free.filter(
       (s) => s.event === 'The Black Whale leaves the port of Kakin for the New Continent',
     )
-  // Only Fugetsu returns. Kacho's likeness is not her body.
   if (source.id === 'ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale')
-    return free
-      .filter((s) => s.eventId === 'day8-without-you-return')
-      .map((s) => ({ ...s, charactersInvolved: ['prince-fugetsu'] }))
+    return free.filter((s) => s.eventId === 'day8-without-you-return')
   const reviewed = linkedScenes({ ...source, sequence: source.sequence ?? 0 }, free).filter(
     (s) => s.certainty !== 'PROBABLE',
   )

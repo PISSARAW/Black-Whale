@@ -171,7 +171,7 @@
     .journey-focus {
       gap: 0.22rem;
       padding: 0.2rem 0.15rem 0.2rem 0.48rem;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
     }
     .details {
       flex-direction: column;
@@ -185,7 +185,7 @@
     .steps button {
       min-width: 36px;
       height: 38px;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
     }
     .steps button:nth-child(2) {
       grid-column: 1/-1;

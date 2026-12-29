@@ -16,6 +16,7 @@
     step,
     ontoggle,
     extra,
+    navigation,
     children,
     label,
     expanded = $bindable(false),
@@ -27,6 +28,7 @@
     step: (index: number) => void
     ontoggle: () => void
     extra?: Snippet
+    navigation?: Snippet
     children?: Snippet
     label?: string
     expanded?: boolean
@@ -77,39 +79,43 @@
       <span class="event-title">{active?.title || $t.ship.currentState}</span>
     </button>
     <div class="event-navigation">
-      <button
-        class="step"
-        aria-label={$t.ship.workspace.previous}
-        disabled={cursor <= 0 || !entries.length}
-        onclick={() => step(cursor - 1)}
-      >
-        ←
-      </button>
-      <span class="event-meta">
-        {$t.ship.chapterBadge} <strong>{active?.chapter.number ?? '—'}</strong>
-        {#if active?.moment}
-          <span> · {stepLabel} {chapterEntries.indexOf(active) + 1}/{chapterEntries.length}</span>
-        {:else}
-          <span> · {$t.ship.eventBadge} {active?.sequence ?? '—'}</span>
-        {/if}
-      </span>
-      <button
-        class="step"
-        aria-label={$t.ship.workspace.next}
-        disabled={cursor >= entries.length - 1 || !entries.length}
-        onclick={() => step(cursor + 1)}
-      >
-        →
-      </button>
-      <button
-        class="play"
-        aria-label={playing ? $t.ship.workspace.pause : $t.ship.workspace.play}
-        aria-pressed={playing}
-        disabled={cursor >= entries.length - 1 || !entries.length}
-        onclick={ontoggle}
-      >
-        {playing ? 'Ⅱ' : '▶'}
-      </button>
+      {#if navigation}
+        {@render navigation()}
+      {:else}
+        <button
+          class="step"
+          aria-label={$t.ship.workspace.previous}
+          disabled={cursor <= 0 || !entries.length}
+          onclick={() => step(cursor - 1)}
+        >
+          ←
+        </button>
+        <span class="event-meta">
+          {$t.ship.chapterBadge} <strong>{active?.chapter.number ?? '—'}</strong>
+          {#if active?.moment}
+            <span> · {stepLabel} {chapterEntries.indexOf(active) + 1}/{chapterEntries.length}</span>
+          {:else}
+            <span> · {$t.ship.eventBadge} {active?.sequence ?? '—'}</span>
+          {/if}
+        </span>
+        <button
+          class="step"
+          aria-label={$t.ship.workspace.next}
+          disabled={cursor >= entries.length - 1 || !entries.length}
+          onclick={() => step(cursor + 1)}
+        >
+          →
+        </button>
+        <button
+          class="play"
+          aria-label={playing ? $t.ship.workspace.pause : $t.ship.workspace.play}
+          aria-pressed={playing}
+          disabled={cursor >= entries.length - 1 || !entries.length}
+          onclick={ontoggle}
+        >
+          {playing ? 'Ⅱ' : '▶'}
+        </button>
+      {/if}
       {@render extra?.()}
     </div>
   </div>

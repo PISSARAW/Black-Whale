@@ -7,15 +7,15 @@
   }
   & .lead {
     text-wrap: pretty;
-    font: 400 1rem/1.6 var(--font-sans);
+    font: 400 0.9rem/1.5 var(--font-sans);
     color: var(--text-secondary);
-    margin: 0.68rem 0 0.85rem;
+    margin: 0 0 1rem;
     max-width: 80ch;
   }
   & .sequence {
     display: grid;
-    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 2.3vw, 2.5rem);
+    grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+    gap: clamp(1.25rem, 1.9vw, 2rem);
     align-items: start;
   }
   & figure {
@@ -44,9 +44,7 @@
     color: var(--accent-gold-bright);
     min-height: 40px;
   }
-  & figcaption .stepper {
-    margin-left: auto;
-  }
+
   & .stages li {
     position: relative;
   }
@@ -100,7 +98,7 @@
     color: var(--text-primary);
   }
   & .locations {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     border-block: 1px solid var(--line-default);
     gap: 0.2rem 1.6rem;
     flex-wrap: wrap;
@@ -216,7 +214,7 @@
 @media (min-width: 791px) and (max-width: 1160px) {
   .journey-desk .story {
     & .sequence {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 1fr);
       gap: 1.2rem;
     }
     & .stages a {
@@ -234,7 +232,7 @@
       gap: 1.1rem;
     }
     & .lead {
-      margin: 0.7rem 0 0.52rem;
+      margin: 0.5rem 0 0.82rem;
     }
     & .locations {
       margin-top: 0.2rem;

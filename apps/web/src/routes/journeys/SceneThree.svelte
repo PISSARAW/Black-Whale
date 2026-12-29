@@ -7,9 +7,10 @@
   import type { preview } from './interior'
   let {
     stage,
+    observer,
     pause,
     yaw = $bindable(0),
-  }: { stage: Stage; pause: () => void; yaw?: number } = $props()
+  }: { stage: Stage; observer?: string; pause: () => void; yaw?: number } = $props()
   let fr = $derived($locale === 'fr')
   let canvas: HTMLCanvasElement
   let engine = $state.raw<ReturnType<typeof preview>>()
@@ -55,13 +56,13 @@
     }
   })
   $effect(() => {
-    const next = stage.lens
+    void stage
     reset()
     failed = false
     try {
-      engine?.focus(next, stage.chart.model)
-      engine?.draw(0, 0)
-    } catch {
+      engine?.focus(stage, observer)
+    } catch (error) {
+      console.warn('Journey preview unavailable', error)
       failed = true
     }
   })
@@ -141,6 +142,9 @@
           ? 'Glisser pour explorer'
           : 'Drag to explore'}
   </div>
+  {#if !cutaway && stage.cast.people.length}
+    <span class="reconstruction">{fr ? 'Placement estimé' : 'Estimated positions'}</span>
+  {/if}
   <div class="angles">
     {#if engine && !failed}<button
         aria-pressed={plan}
@@ -201,6 +205,17 @@
   }
   .turn .concealed {
     visibility: hidden;
+  }
+  .reconstruction {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    pointer-events: none;
+    color: #f8f6ec;
+    font: 500 0.69rem/1.35 var(--font-sans);
+    background: #071015b8;
+    padding: 0.35rem 0.5rem;
+    border-radius: 4px;
   }
   .hint,
   .angles button {

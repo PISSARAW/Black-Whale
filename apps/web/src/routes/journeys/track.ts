@@ -28,3 +28,28 @@ export function closest(stops: Stop[], current: Stop) {
   const local = stops.filter((s) => s.item === current.item)
   return local.find((s) => s.step >= current.step) ?? local.at(-1) ?? stops[0]
 }
+
+export function entryFor(item: Journey, filters: Filters) {
+  const step = item.stages.findIndex((stage) => includesPerson(stage, filters.follow))
+  return journeyUrl(
+    item.href,
+    { ...filters, follow: step < 0 ? undefined : filters.follow },
+    Math.max(0, step),
+  )
+}
+
+export function roster(items: Journey[]) {
+  const people = new Map<string, { id: string; name: string; stops: Stop[] }>()
+  for (const item of items) {
+    item.stages.forEach((stage, step) => {
+      for (const p of stage.people) {
+        const person = people.get(p.id) ?? { id: p.id, name: p.name, stops: [] as Stop[] }
+        person.stops.push({ item, stage, step })
+        people.set(p.id, person)
+      }
+    })
+  }
+  return [...people.values()].sort(
+    (a, b) => b.stops.length - a.stops.length || a.name.localeCompare(b.name),
+  )
+}

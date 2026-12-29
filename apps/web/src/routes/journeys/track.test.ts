@@ -1,3 +1,4 @@
+import { pointInPolygon } from '$lib/tour/geometry'
 import { describe, expect, it } from 'vitest'
 import { readDataFile } from '$lib/server/data-files'
 import { arrivalFromMap } from '$lib/tour/mapReturn'
@@ -72,5 +73,55 @@ describe('guided journeys', () => {
     expect(route.path[1]!.stage.lens.space).toContain('pod-cabin')
     expect(readFilters(new URLSearchParams('view=invalid')).view).toBeUndefined()
     expect(tracks(list, start, 'unknown').active).toBeUndefined()
+  })
+})
+
+describe('guided scene staging', () => {
+  it('distinguishes the class, the boundary and the two public answers', () => {
+    const [seated, rules, answer] = list.find((j) => j.slug === 'nen-lessons')!.stages
+    expect(seated.cast.people).toHaveLength(17)
+    expect(seated.cast.line).toBe(false)
+    expect(rules.cast.line).toBe(true)
+    expect(rules.cast.people.some((p) => p.raised)).toBe(false)
+    expect(
+      answer.cast.people
+        .filter((p) => p.raised)
+        .map((p) => p.characterId)
+        .sort(),
+    ).toEqual(['belerainte', 'furykov'])
+    expect(answer.people.map((p) => p.id).sort()).toEqual(
+      answer.cast.people.map((p) => p.characterId).sort(),
+    )
+    const following = list.find((j) => j.slug === 'silent-majority')!.stages[0]
+    expect(following.lens.at).not.toEqual(answer.lens.at)
+    expect(following.cast.people.find((p) => p.characterId === 'silent-majority')?.witness).toBe(
+      'loberry',
+    )
+    expect(following.note.personal.loberry).not.toEqual(following.note.personal.kurapika)
+  })
+
+  it('does not place people at a withheld destination or in a simultaneous scene elsewhere', () => {
+    const early = readingList('fr', 394)
+    const hidden = early.find((j) => j.slug === 'room-3101')!.stages.slice(1)
+    expect(hidden.every((s) => s.masked && !s.cast.people.length)).toBe(true)
+    const melody = early.find((j) => j.slug === 'melody')!
+    expect(melody.stages[0].cast.people.map((p) => p.characterId)).toEqual(['melody'])
+    expect(melody.stages[1].cast.people.map((p) => p.characterId)).toEqual([
+      'prince-fugetsu',
+      'prince-kacho',
+    ])
+  })
+
+  it('keeps actors inside the floor plan and provides a readable step in both languages', () => {
+    for (const journey of [...list, ...readingList('en')])
+      for (const stage of journey.stages) {
+        expect(stage.note.base.trim().length).toBeGreaterThan(10)
+        for (const actor of stage.cast.people) {
+          expect(
+            pointInPolygon(actor.at, stage.chart.room.shape),
+            stage.title + ' ' + actor.characterId,
+          ).toBe(true)
+        }
+      }
   })
 })

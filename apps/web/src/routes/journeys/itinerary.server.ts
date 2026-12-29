@@ -1,3 +1,4 @@
+import { stagingFor } from './staging.server'
 import type { Vec2 } from '$lib/tour/types'
 import { mangaViewById } from '$lib/tour/mangaViews'
 import { writePosition } from '$lib/tour/mapPosition'
@@ -7,6 +8,18 @@ const names = {
   'queen-oito': 'Oito',
   'prince-woble': 'Woble',
   woody: 'Woody',
+  satobi: 'Satobi',
+  mushaho: 'Mushaho',
+  maor: 'Maor',
+  danjin: 'Danjin',
+  myuhan: 'Myuhan',
+  tenftory: 'Tenftory',
+  yuri: 'Yuri',
+  ladiolus: 'Ladiolus',
+  illardia: 'Illardia',
+  yuhirai: 'Yuhirai',
+  shedule: 'Shedule',
+
   furykov: 'Furykov',
   belerainte: 'Belerainte',
   loberry: 'Loberry',
@@ -44,7 +57,25 @@ const cache = 'tier-2-heilly-secret-hideout-'
 const casino = 'tier-1-vip-casino'
 const troupe = ['nobunaga-hazama', 'phinks-magcub', 'feitan-portor'] as const
 const twins = ['prince-fugetsu', 'prince-kacho'] as const
-const lesson = ['kurapika', 'furykov', 'belerainte', 'loberry', 'barrigen'] as const
+const lesson = [
+  'kurapika',
+  'furykov',
+  'belerainte',
+  'loberry',
+  'barrigen',
+  'satobi',
+  'mushaho',
+  'longhi',
+  'maor',
+  'danjin',
+  'myuhan',
+  'tenftory',
+  'yuri',
+  'ladiolus',
+  'illardia',
+  'yuhirai',
+  'shedule',
+] as const
 
 function look(space: string, at: Vec2, target: Vec2): Lens {
   return { space, at, heading: Math.atan2(at[0] - target[0], at[1] - target[1]), pitch: -0.09 }
@@ -55,7 +86,11 @@ function look(space: string, at: Vec2, target: Vec2): Lens {
 const shots: Record<string, [Shot, Shot, Shot]> = {
   'suite-1014': [
     ['kakin-departure-stage'],
-    ['woble-bathroom-wc', 'kurapika', 'woody'],
+    [
+      { ...look(royal + 'sector-room-1014-bathroom', [6.85, 6.6], [8.46, 8.37]), pitch: -0.5 },
+      'kurapika',
+      'woody',
+    ],
     [
       look('tier-1-princes-front-corridor-starboard', [63.6, 24.2], [54, 22.1]),
       'kurapika',
@@ -64,14 +99,19 @@ const shots: Record<string, [Shot, Shot, Shot]> = {
     ],
   ],
   'nen-lessons': [
-    [look(salon, [7.8, 4.7], [-2, 0]), ...lesson],
-    [look(salon, [-3.4, 4.6], [2, -1]), ...lesson],
-    [look(salon, [-6.3, 1], [4, 2]), ...lesson],
+    [{ ...look(salon, [-8.7, 2.5], [1.1, 2.6]), eye: 3.3, pitch: -0.28 }, ...lesson],
+    [{ ...look(salon, [-4.7, -1.65], [-2, 2.1]), pitch: -0.29 }, ...lesson],
+    [look(salon, [-5.1, 2.1], [0.8, 2.2]), ...lesson],
   ],
   'silent-majority': [
-    [look(salon, [-6.3, 1], [4, 2]), 'loberry', 'kurapika', 'barrigen'],
-    [look(salon, [7.8, 4.7], [-2, 0]), 'barrigen', 'loberry', 'kurapika'],
-    [look(salon, [-3.4, 4.6], [2, -1]), 'loberry', 'kurapika', 'barrigen'],
+    [look(salon, [-2.2, -1.85], [-2.57, 1.23]), 'loberry', 'kurapika', 'barrigen'],
+    [look(salon, [-3.0, 5.28], [-1.4, 4.42]), 'barrigen', 'loberry', 'kurapika'],
+    [
+      { ...look(salon, [-3.75, 4.86], [-1.4, 4.4]), pitch: -0.47 },
+      'loberry',
+      'kurapika',
+      'barrigen',
+    ],
   ],
   camilla: [
     [
@@ -89,7 +129,11 @@ const shots: Record<string, [Shot, Shot, Shot]> = {
   ],
   melody: [
     ['banquet-melody-concert', 'melody', ...twins],
-    ['lifeboat-round-hatch', ...twins, 'keeney'],
+    [
+      { ...look('tier-1-lifeboats-port-pod-cabin', [1.48, 1.72], [0.79, -0.78]), pitch: -0.23 },
+      ...twins,
+      'keeney',
+    ],
     ['magical-worm-heart-door', 'prince-fugetsu'],
   ],
   theta: [
@@ -158,5 +202,8 @@ export function shotFor(
   const people = ids.map((id) => ({ id, name: names[id] }))
   const query = new URLSearchParams({ eventId: scene.id })
   writePosition(query, lens)
-  return { people, lens, masked: scene.masked, walk: '/tour?' + query }
+  const viewId = slug === 'morena' && index === 1 ? 'morena-office-negotiation-game' : input
+  const staging = typeof viewId === 'string' ? mangaViewById(viewId)?.staging : undefined
+  const cast = stagingFor(slug, index, { ids, lens, staging, masked: scene.masked })
+  return { people, lens, cast, masked: scene.masked, walk: '/tour?' + query }
 }

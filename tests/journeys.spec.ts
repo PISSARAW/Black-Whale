@@ -198,3 +198,54 @@ test('keeps the unknown destination off the map until the reveal', async ({
   await expect(viewer.locator('.map-label')).not.toContainText('Dernier repère connu')
   await expect(page.locator('.locations a').last()).toHaveAttribute('href', /space=tier-2-/)
 })
+
+test('starts with a character and keeps all appearances while filtering the directory', async ({
+  page,
+}) => {
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Personnages', exact: true }).click()
+  await page
+    .locator('.directory')
+    .getByRole('link', { name: /Kurapika.*11 scènes/ })
+    .click()
+  await expect(page).toHaveURL(/suite-1014\?step=2&follow=kurapika$/)
+  const bar = page.locator('.journey-player')
+  await expect(bar).toContainText('1 / 11')
+  await page.getByRole('link', { name: 'Parcours suivant' }).click()
+  await expect(page).toHaveURL(/nen-lessons\?follow=kurapika$/)
+  await page.getByRole('button', { name: 'Vues manga' }).click()
+  await expect(bar).toContainText('3 / 11')
+  await bar.locator('.timeline-toggle').click()
+  await expect(bar.locator('option')).toHaveCount(11)
+  await bar.locator('select').selectOption({ index: 5 })
+  await expect(page).toHaveURL(/silent-majority\?format=view&follow=kurapika$/)
+  await expect(bar).toContainText('6 / 11')
+  await expect(page.locator('.observation')).toContainText('Kurapika voit')
+  await page.getByLabel('Suivre un personnage').selectOption('loberry')
+  await expect(page.locator('.observation')).toContainText('Seuls Loberry')
+})
+
+test('expands the viewport and keeps navigation available above the mobile story', async ({
+  page,
+}) => {
+  await page.goto('/fr/journeys/nen-lessons?step=3&view=map&follow=kurapika', {
+    waitUntil: 'networkidle',
+  })
+  const viewer = page.locator('.viewport')
+  const width = await viewer.evaluate((e) => e.clientWidth)
+  await page.getByRole('button', { name: 'Masquer le catalogue' }).click()
+  await expect(page.locator('.directory')).toBeHidden()
+  expect(await viewer.evaluate((e) => e.clientWidth)).toBeGreaterThan(width)
+  await page.getByRole('button', { name: 'Afficher le catalogue' }).click()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(viewer).toBeInViewport()
+  await expect(page.locator('.stages [aria-current]')).toBeInViewport()
+  await expect(page.locator('.stages a:visible')).toHaveCount(1)
+  await page.locator('.sheet-handle').click()
+  await expect(page.locator('.stages a:visible')).toHaveCount(3)
+  await page.locator('.journey-player').getByRole('link', { name: 'Étape suivante' }).click()
+  await expect(page.locator('.stages [aria-current]')).toBeInViewport()
+  await expect(page.locator('.stages a:visible')).toHaveCount(1)
+  await expect(page.locator('.journey-player')).toBeInViewport()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+})

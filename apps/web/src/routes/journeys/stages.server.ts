@@ -1,6 +1,7 @@
 import type { Locale } from '$lib/i18n/config'
 import type { Journey } from '$lib/server/journeyCatalog'
 import { stagePlace, type Stop } from './stagePlaces.server'
+import { viewpoints } from './viewpoints.server'
 import { shotFor } from './itinerary.server'
 
 // One chapter can contain several distinct observations of the same event.
@@ -454,6 +455,7 @@ export function stages(journey: Journey, locale: Locale, limit?: number) {
     const shot = hidden || beat.shot
     const [title, text] = beat[locale]
     return {
+      note: viewpoints(journey.slug, index, locale),
       title,
       text,
       photo: shot.startsWith('/') ? shot : '/photos/timeline/' + shot + '.webp',

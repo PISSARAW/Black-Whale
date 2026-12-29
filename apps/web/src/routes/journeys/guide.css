@@ -5,8 +5,6 @@
   & .follow,
   & .faces,
   & .guide-note,
-  & .trail,
-  & .trail nav,
   & .exit-guide {
     display: flex;
     align-items: center;
@@ -14,7 +12,7 @@
   & .guide-bar {
     justify-content: space-between;
     gap: 0.45rem;
-    margin-bottom: 1.04rem;
+    margin-bottom: 0.72rem;
     border-bottom: 1px solid var(--line-default);
   }
   & .modes {
@@ -84,6 +82,9 @@
     aspect-ratio: 1.75;
   }
   & .stepper .play {
+    border: 0;
+    cursor: pointer;
+    padding: 0;
     color: var(--accent-gold-bright);
     border-radius: 50%;
     background: #e2c36d13;
@@ -92,43 +93,6 @@
   }
   & .stepper .play:hover {
     background: #e2c36d26;
-  }
-  & .trail {
-    gap: 1.1rem;
-    border-top: 1px solid var(--line-default);
-    padding: 0.56rem 0 0;
-    margin-top: 0.62rem;
-    font-size: 0.84rem;
-    color: var(--accent-gold-bright);
-  }
-  & .trail > span {
-    white-space: nowrap;
-  }
-  & .trail nav {
-    overflow-x: auto;
-    gap: 0.3rem;
-    scrollbar-width: thin;
-  }
-  & .trail a {
-    color: var(--text-secondary);
-    display: flex;
-    align-items: center;
-    min-height: 36px;
-    font: 480 0.79rem var(--font-mono);
-    padding: 0 0.55rem;
-    border-bottom: 2px solid transparent;
-  }
-  & .trail a[aria-current] {
-    color: var(--accent-gold-bright);
-    border-color: currentColor;
-    background: #f0d17b0f;
-  }
-  & .trail button {
-    margin-left: auto;
-    display: grid;
-    place-items: center;
-    min-width: 38px;
-    min-height: 38px;
   }
   & .journey-photo {
     background: #0b151a;
@@ -204,9 +168,7 @@
     & .guide-note p {
       font-size: 0.85rem;
     }
-    & .trail {
-      gap: 0.5rem;
-    }
+
     & .journey-photo {
       width: 100vw;
       max-width: none;

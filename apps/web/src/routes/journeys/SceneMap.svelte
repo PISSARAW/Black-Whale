@@ -1,6 +1,7 @@
 <script lang="ts">
   import { locale } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
+  import { move, mix, bearing } from './motion'
   import { camera, marker, pinPositions } from './chart'
   import type { Stage } from './journeyReader'
 
@@ -8,6 +9,7 @@
     stage,
     stages,
     portrait,
+    observer,
     mini = false,
     yaw = 0,
     pause,
@@ -16,6 +18,7 @@
     stage: Stage
     stages: Stage[]
     portrait?: string
+    observer?: string
     mini?: boolean
     yaw?: number
     pause?: () => void
@@ -27,7 +30,38 @@
   let { layer, at } = $derived(marker(stage, deck))
   let pins = $derived(pinPositions(stages, stage, deck))
   let full = $derived(overview || mini || layer.drawing.id.startsWith('interior-'))
-  let frame = $derived(camera(layer, at, full))
+  let destination = $derived({
+    ...camera(layer, at, full),
+    id: layer.drawing.id,
+    px: at[0],
+    py: at[1],
+    angle: stage.lens.heading,
+  })
+  type Position = typeof destination
+  let previous: Position | undefined
+  let moving = $state.raw<Position>()
+  let frame = $derived(moving ?? destination)
+  $effect(() => {
+    const from = previous
+    const to = destination
+    previous = to
+    moving = undefined
+    if (!from || from.id !== to.id) return
+    return move(680, (t) => {
+      moving =
+        t === 1
+          ? undefined
+          : {
+              id: to.id,
+              x: mix(from.x, to.x, t),
+              y: mix(from.y, to.y, t),
+              scale: mix(from.scale, to.scale, t),
+              px: mix(from.px, to.px, t),
+              py: mix(from.py, to.py, t),
+              angle: bearing(from.angle, to.angle, t),
+            }
+    })
+  })
   let zoom = $state(1)
   let width = $state(520),
     height = $state(300)
@@ -38,8 +72,14 @@
   let k = $derived(zoom * frame.scale)
   let tx = $derived(260 - frame.x * k + offset.x),
     ty = $derived(148 - frame.y * k + offset.y)
-  let x = $derived(tx + at[0] * k),
-    y = $derived(ty + at[1] * k)
+  let x = $derived(tx + frame.px * k),
+    y = $derived(ty + frame.py * k)
+  let subject = $derived(
+    !deck && stage.cast.people.find((p) => p.characterId === (observer ?? stage.people[0]?.id)),
+  )
+  let pinX = $derived(subject ? tx + subject.at[0] * k : x)
+  let pinY = $derived(subject ? ty + subject.at[1] * k : y)
+  let portraitY = $derived(pinY > 72 && (pinY < y || pinY > y + 75) ? pinY - 38 : pinY + 38)
   let drawing = $derived(layer.drawing)
   const label = $derived(fr ? 'Plan du lieu' : 'Location map')
   function reset() {
@@ -123,6 +163,26 @@
         <path d={drawing.doors} stroke="#c9ded6" stroke-width={2 / k} fill="none" />
       {/if}
     </g>
+    {#if !deck && !mini}
+      {#if stage.cast.line}
+        <path
+          d={'M' + (tx - 2.52 * k) + ',' + (ty + 0.35 * k) + 'v' + 5 * k}
+          stroke="white"
+          opacity=".8"
+          stroke-width="1.5"
+        />
+      {/if}
+      {#each stage.cast.people.filter((p) => !p.witness) as person (person.characterId)}
+        <circle
+          cx={tx + person.at[0] * k}
+          cy={ty + person.at[1] * k}
+          r={Math.min(4.5, k * 0.24)}
+          fill={person.raised ? '#ffcd63' : '#e5e9d8'}
+          stroke="#122d37"
+          stroke-width="1"
+        />
+      {/each}
+    {/if}
     {#if !deck}
       <path
         transform={'translate(' +
@@ -130,7 +190,7 @@
           ' ' +
           y +
           ') rotate(' +
-          (-(stage.lens.heading + yaw) * 180) / Math.PI +
+          (-(frame.angle + yaw) * 180) / Math.PI +
           ')'}
         d="M0 0 -29 -69 Q0 -83 29 -69Z"
         fill="#ffe49c"
@@ -155,8 +215,8 @@
       stroke-width={mini ? 4 : 1.5}
     />
     {#if !mini && portrait && !stage.masked}
-      <g transform={'translate(' + x + ' ' + (y > 72 ? y - 38 : y + 38) + ')'}>
-        <path d={y > 72 ? 'M-8 17 L0 30 8 17' : 'M-8 -17 L0 -30 8 -17'} fill="#f3cb73" />
+      <g transform={'translate(' + pinX + ' ' + portraitY + ')'}>
+        <path d={portraitY < pinY ? 'M-8 17 L0 30 8 17' : 'M-8 -17 L0 -30 8 -17'} fill="#f3cb73" />
         <circle r="21.5" fill="#091115" stroke="#f3cb73" stroke-width="2" />
         <image
           href={portrait}
@@ -174,7 +234,7 @@
     {#each pins as pin (pin.step)}
       {@const px = tx + pin.x * k}
       {@const py = ty + pin.y * k}
-      {#if Math.hypot(px - x, py - y) > 44 && px > 24 && px < 454 && py > 36 && py < 239}
+      {#if Math.hypot(px - x, py - y) > 32 && (!portrait || Math.hypot(px - pinX, py - portraitY) > 48) && px > 24 && px < 454 && py > 36 && py < 239}
         <button
           class="pin"
           style:left={width / 2 + (px - 260) * ratio + 'px'}
@@ -214,12 +274,18 @@
       <button
         aria-label={fr ? 'Zoom avant' : 'Zoom in'}
         disabled={zoom >= 3}
-        onclick={() => (zoom = Math.min(3, zoom * 1.4))}>+</button
+        onclick={() => {
+          pause?.()
+          zoom = Math.min(3, zoom * 1.4)
+        }}>+</button
       >
       <button
         aria-label={fr ? 'Zoom arrière' : 'Zoom out'}
         disabled={zoom <= 0.42}
-        onclick={() => (zoom = Math.max(0.42, zoom / 1.4))}>−</button
+        onclick={() => {
+          pause?.()
+          zoom = Math.max(0.42, zoom / 1.4)
+        }}>−</button
       >
       <button aria-label={fr ? 'Recentrer la carte' : 'Recenter map'} onclick={reset}
         ><ShipIcon name="place" /></button

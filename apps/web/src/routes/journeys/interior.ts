@@ -6,6 +6,8 @@ import { qualityProfile } from '$lib/tour/quality'
 import { EMPTY_WORLD } from '$lib/tour/cast/worldPieces'
 import { standingSurface } from '$lib/tour/standingSurface'
 import { placeTourCamera } from '$lib/components/tour/TourCameraPlacement'
+import { passengers } from './cast'
+import { move, bearing, mix } from './motion'
 import type { Stage } from './journeyReader'
 
 // Include adjoining rooms in the same cutaway, so doors open onto the interior.
@@ -41,6 +43,8 @@ export function preview(canvas: HTMLCanvasElement, context: WebGL2RenderingConte
   const materials = createDeckMaterials(THREE, qualityProfile({ tier: 'low', coarse: true }))
   const tier = new TierView(THREE, materials)
   const ship = theShip()
+  const cast = passengers(scene, ship)
+  let cancel: (() => void) | undefined
   let built: BuiltTierView | undefined
   let previous = ''
   let pending = 0
@@ -53,7 +57,15 @@ export function preview(canvas: HTMLCanvasElement, context: WebGL2RenderingConte
     tier.dispose(built)
     built = undefined
   }
-  function focus(next: Stage['lens'], model: Stage['chart']['model']) {
+  function focus(stage: Stage, observer?: string) {
+    const {
+      lens: next,
+      chart: { model },
+    } = stage
+    const from = lens
+    const height = eye
+    cancel?.()
+    cancel = undefined
     const space = ship.spaces.get(next.space)!
     const key = model.map((m) => m.space).join('|')
     if (previous !== key || !built) {
@@ -73,10 +85,33 @@ export function preview(canvas: HTMLCanvasElement, context: WebGL2RenderingConte
       scene.add(built.root)
       previous = key
     }
+    cast.show(stage, observer)
+    const target =
+      standingSurface(ship.plans.get(space.tierId)!, next.at, space) + (next.eye ?? 1.62)
     lens = next
-    eye = standingSurface(ship.plans.get(space.tierId)!, next.at, space) + (next.eye ?? 1.62)
+    eye = target
+    if (from && from.space === next.space && from.at !== next.at) {
+      const stop = move(680, (t) => {
+        // Long cuts keep the camera near the new subject to avoid crossing walls.
+        const arc =
+          Math.hypot(from.at[0] - next.at[0], from.at[1] - next.at[1]) < 2.8 ? t : 0.91 + 0.09 * t
+        lens = {
+          ...next,
+          at: [mix(from.at[0], next.at[0], arc), mix(from.at[1], next.at[1], arc)],
+          heading: bearing(from.heading, next.heading, arc),
+          pitch: mix(from.pitch, next.pitch, arc),
+        }
+        eye = mix(height, target, arc)
+        render(0, 0)
+      })
+      cancel = () => {
+        stop()
+        lens = next
+        eye = target
+      }
+    } else render(0, 0)
   }
-  function draw(yaw: number, pitch: number) {
+  function render(yaw: number, pitch: number) {
     if (!lens) return
     placeTourCamera({
       camera,
@@ -108,8 +143,16 @@ export function preview(canvas: HTMLCanvasElement, context: WebGL2RenderingConte
   observer.observe(canvas)
   return {
     focus,
-    draw,
+    draw(yaw: number, pitch: number) {
+      if (yaw || pitch) {
+        cancel?.()
+        cancel = undefined
+      }
+      render(yaw, pitch)
+    },
     dispose() {
+      cancel?.()
+      cast.dispose()
       observer.disconnect()
       cancelAnimationFrame(pending)
       clear()

@@ -2,6 +2,7 @@
   import { base } from '$app/paths'
   import { locale } from '$lib/i18n'
   import type { Mode, Stage } from './journeyReader'
+  import DeckShift from './DeckShift.svelte'
   import SceneMap from './SceneMap.svelte'
   import SceneThree from './SceneThree.svelte'
   import Departure from './Departure.svelte'
@@ -9,6 +10,7 @@
     stage,
     stages,
     portrait,
+    observer,
     mode,
     switchTo,
     jump,
@@ -19,6 +21,7 @@
     stage: Stage
     stages: Stage[]
     portrait?: string
+    observer?: string
     mode: Mode
     switchTo: (m: Mode) => void
     jump: (i: number) => void
@@ -26,13 +29,34 @@
     pause: () => void
     large?: boolean
   } = $props()
+  let frame = $state<HTMLDivElement>()
+  let last: Stage | undefined
+  $effect(() => {
+    const prior = last
+    last = stage
+    if (
+      !prior ||
+      !frame ||
+      prior.lens.space === stage.lens.space ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    frame.animate(
+      [
+        { opacity: 0.42, transform: 'scale(.991)' },
+        { opacity: 1, transform: 'scale(1)' },
+      ],
+      { duration: 420, easing: 'ease-out' },
+    )
+  })
   let fr = $derived($locale === 'fr')
   let yaw = $state(0)
   let departure = $derived(stage.lens.space === 'kakin-departure-festival')
   let zoom = $derived((fr ? 'Agrandir la vue' : 'Enlarge view') + ' · ' + stage.title)
 </script>
 
-<div class="viewport" class:large data-mode={mode}>
+<div class="viewport" bind:this={frame} class:large data-mode={mode}>
+  <DeckShift {stage} />
   {#if mode === 'scene'}
     {#if large}
       <img class="still" src={base + stage.photo} alt={stage.title} />
@@ -51,10 +75,10 @@
     {#if departure}
       <Departure mini={false} {jump} />
     {:else}
-      <SceneMap {stage} {stages} {portrait} {jump} {pause} />
+      <SceneMap {stage} {stages} {observer} {portrait} {jump} {pause} />
     {/if}
   {:else}
-    <SceneThree {stage} {pause} bind:yaw />
+    <SceneThree {stage} {observer} {pause} bind:yaw />
   {/if}
   {#if mode !== 'map'}
     <button
@@ -96,6 +120,7 @@
     background: #0b1b22;
     aspect-ratio: 1.75;
     isolation: isolate;
+    container-type: size;
     width: 100%;
   }
   .viewport.large {

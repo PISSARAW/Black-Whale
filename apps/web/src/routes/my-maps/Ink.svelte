@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { clusterColors, type Group } from './cartography'
   import { contextPress } from './items.svelte'
   import { markerColor, measurement, statuses } from './narrative'
   import { passengerPhoto } from '$lib/photos'
@@ -15,12 +16,18 @@
     pins,
     size,
     vertex,
+    groups,
+    hidden,
+    showGroup,
   }: {
     editor: Editor
     fr: boolean
     routes: Route[]
     pins: Pin[][]
     size: number
+    groups: Group[]
+    hidden: Set<Pin>
+    showGroup: (g: Group) => void
     vertex: (Point & { index: number }) | null
   } = $props()
   let deck = $derived(editor.deck)
@@ -175,16 +182,34 @@
       >
     {/each}
   {/if}
+  {#each groups as group, i (i)}
+    <button
+      class="cluster"
+      class:chosen={group.members.some(
+        (m) =>
+          m.layer === editor.active &&
+          (m.index === editor.selected || editor.items.has({ kind: 'pin', index: m.index })),
+      )}
+      aria-label={group.members.length + (fr ? ' repères proches' : ' nearby pins')}
+      style:background={clusterColors(group, editor.plan.layers, colors)}
+      style:left={group.x / 10 + '%'}
+      style:top={group.y / 6 + '%'}
+      onclick={() => showGroup(group)}
+    >
+      <b class="waypoint">{group.members.length}</b>
+    </button>
+  {/each}
   {#each pins as rows, l (l)}
     {#if editor.visible(l)}
       {#each rows as pin, index (index)}
         {#if pin.deck === deck && editor.allowed(pin)}
           {@const person = editor.catalogue.characters.find((c) => c.id === pin.character)}
-          {@const photo = person && passengerPhoto(person.id)}
+          {@const photo = pin.photo || (person && passengerPhoto(person.id))}
           {@const item = { kind: 'pin' as const, index }}
           {@const name = pin.label || (fr ? 'Repère ' : 'Pin ') + (index + 1)}
           <button
             class="pin"
+            class:grouped={hidden.has(pin)}
             use:contextPress={(pos) => editor.items.menu(item, l, pos)}
             data-index={!editor.viewing && !editor.items.multiple && l === editor.active
               ? index
@@ -215,8 +240,7 @@
               class:east={pin.x > 790}
               >{name}
               {#if person && person.name !== name}<small>{person.name}</small>{/if}
-              {#if pin.status}<small
-                  >{statuses(fr)[pin.status]} · Ch. {pin.chapter ?? editor.plan.chapter}</small
+              {#if pin.status}<small>{statuses(fr)[pin.status]} · Ch. {editor.dateOf(pin)}</small
                 >{/if}
             </strong>
           </button>
@@ -227,6 +251,49 @@
 </div>
 
 <style>
+  .pin.grouped {
+    display: none;
+  }
+  .cluster {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #071c26;
+    box-shadow: 0 2px 6px #0007;
+    touch-action: none;
+    z-index: 2;
+  }
+  @media (pointer: coarse) {
+    .cluster {
+      min-width: 40px;
+      min-height: 40px;
+    }
+  }
+  .cluster b {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    font-weight: 750;
+    background: #112734;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+  }
+  .cluster:is(.chosen, :hover) {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
+  .sketching .cluster,
+  .pin[aria-pressed='true'] .tip {
+    pointer-events: none;
+  }
+  .pin[aria-pressed='true'] .tip {
+    display: none;
+  }
+
   .waypoint img {
     border-radius: 50%;
     object-fit: cover;

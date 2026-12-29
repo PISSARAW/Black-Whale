@@ -1,0 +1,66 @@
+.app-shell:has(.map-studio) {
+  --header-height: 46px;
+}
+.app-shell:has(.map-studio) > .app-header {
+  background: #0c181f;
+}
+.app-shell:has(.map-studio) > .app-header .brand-icon svg {
+  width: 30px;
+  height: 30px;
+}
+@media (min-width: 1021px) {
+  .app-shell:has(.map-studio) {
+    --header-height: 0px;
+    --map-menu: 330px;
+  }
+  .app-shell:has(.map-studio) > .app-header {
+    position: absolute;
+    right: 0;
+    height: 56px;
+    grid-template-columns: auto auto 3.5rem;
+    border-bottom: 1px solid #293f48;
+  }
+  .app-shell:has(.map-studio) > .app-header .brand {
+    display: none;
+  }
+  .map-studio .maps-bar {
+    padding-right: var(--map-menu);
+  }
+  .map-studio .map-actions details > div {
+    right: var(--map-menu);
+  }
+}
+@media (min-width: 1021px) and (max-width: 1280px) {
+  .map-studio .maps-bar .new span,
+  .map-studio .map-actions > button:not(.gold) span {
+    display: none;
+  }
+}
+.map-studio .online-label,
+.map-studio .online-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.map-studio .online-error button {
+  padding: 5px 10px;
+  text-decoration: underline;
+}
+.map-studio .save-state:not(.gold) {
+  color: var(--quiet);
+}
+@media (pointer: coarse) {
+  .map-studio .edit-pin button,
+  .map-studio .edit-pin summary,
+  .map-studio .edit-pin select,
+  .map-studio .tools-row button {
+    min-height: 42px;
+  }
+  .map-studio .edit-pin :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .map-studio .edit-pin .heading button {
+    min-width: 40px;
+  }
+}

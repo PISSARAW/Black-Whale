@@ -7,6 +7,7 @@
   let {
     editor,
     ready,
+    remote,
     locked,
     failed,
     fr,
@@ -22,6 +23,7 @@
   }: {
     editor: Editor
     ready: boolean
+    remote: boolean
     locked: boolean
     failed: boolean
     fr: boolean
@@ -163,6 +165,14 @@
                 >
               </button>
             {/each}
+            {#if remote && !editor.viewing}<button
+                disabled={failed}
+                onclick={() => {
+                  more.open = false
+                  save(true)
+                }}
+                ><ToolIcon name="copy" />{fr ? 'Créer une copie locale' : 'Save local copy'}</button
+              >{/if}
             {#if index >= 0 && !editor.viewing}
               <button
                 disabled={failed}
@@ -207,14 +217,15 @@
           >
         {:else}
           <button
-            class="gold"
+            class:gold={editor.dirty || (index < 0 && !remote)}
+            class="save-state"
             aria-label={fr ? 'Enregistrer' : 'Save'}
             title={fr ? 'Enregistrer' : 'Save'}
-            disabled={failed}
+            disabled={failed && !remote}
             onclick={() => save(false)}
-            ><ToolIcon name={index >= 0 && !editor.dirty ? 'check' : 'save'} /><span
-              >{fr ? 'Enregistrer' : 'Save'}</span
-            ></button
+            ><ToolIcon
+              name={remote ? 'cloud' : index >= 0 && !editor.dirty ? 'check' : 'save'}
+            /><span>{fr ? 'Enregistrer' : 'Save'}</span></button
           >
         {/if}
       </div>

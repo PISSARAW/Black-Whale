@@ -30,16 +30,19 @@ export function markerColor(layer: Layer, p: Pin) {
     return [...p.faction].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % colors.length, 0)
   return p.color
 }
-export function accepts(pin: Pin, f: Filters, chapter = 0) {
+function eventDate(pin: Pin) {
+  return pin.storyChapter ?? pin.chapter ?? 0
+}
+export function accepts(pin: Pin, f: Filters, chapter = eventDate(pin)) {
   return (
     (!f.character || pin.character === f.character) &&
     (!f.faction || pin.faction === f.faction) &&
-    (!f.chapter || (pin.chapter ?? chapter) === f.chapter) &&
+    (!f.chapter || chapter === f.chapter) &&
     (!f.status || pin.status === f.status)
   )
 }
 export function permitted(pin: Pin, catalog: Story) {
-  if ((pin.chapter ?? 0) > catalog.cap) return false
+  if (Math.max(pin.chapter ?? 0, pin.storyChapter ?? 0) > catalog.cap) return false
   if (pin.character && !catalog.characters.some((p) => p.id === pin.character)) return false
   if (pin.event && !catalog.events.some((p) => p.id === pin.event)) return false
   if (pin.faction && !catalog.factions.some((p) => p.id === pin.faction)) return false

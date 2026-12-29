@@ -17,6 +17,7 @@ import {
   type Drawing,
   type Shape,
 } from './atlas'
+import type { Background } from './details'
 import type { Point } from './camera'
 import { Items } from './items.svelte'
 import { accepts, emptyFilters, type Story } from './narrative'
@@ -30,15 +31,29 @@ type Snapshot = { plan: Plan; selected: number; deck: Deck; active: number; draw
 // Focusing and panning are transient. A completed drawing, a drag or a typing
 // session each produce exactly one immutable history entry.
 export class Editor {
-  items = new Items(this)
-  filters = $state(emptyFilters())
-  filtering = $derived(Object.values(this.filters).some(Boolean))
+  plan = $state.raw<Plan>(blank(0))
   catalogue = $state.raw<Story>({ characters: [], factions: [], events: [], cap: 0, first: 0 })
+  items = new Items(this)
+  previewBase = $state<Background>()
+  base = $derived(this.previewBase ?? this.plan.background ?? 'technical')
+  time = $state<number | null>(null)
+  eventDates = $derived(new Map(this.catalogue.events.map((e) => [e.id, e.chapter])))
+  dateOf(pin: Pin) {
+    return (
+      pin.storyChapter ?? this.eventDates.get(pin.event ?? '') ?? pin.chapter ?? this.plan.chapter
+    )
+  }
+  matches(pin: Pin) {
+    return accepts(pin, this.filters, this.dateOf(pin))
+  }
+  filters = $state(emptyFilters())
+  filtering = $derived(this.time !== null || Object.values(this.filters).some(Boolean))
   table = $state(false)
   allowed(pin: Pin) {
-    return accepts(pin, this.filters, this.plan.chapter)
+    return this.matches(pin) && (this.time === null || this.dateOf(pin) <= this.time)
   }
   clearFilters() {
+    this.time = null
     this.filters = emptyFilters()
   }
   setThreshold(chapter: number) {
@@ -53,7 +68,6 @@ export class Editor {
     }))
     this.edit({ chapter, layers })
   }
-  plan = $state.raw<Plan>(blank(0))
   deck = $state<Deck>('tier-1')
   selected = $state(-1)
   active = $state(0)
@@ -85,6 +99,7 @@ export class Editor {
   reset(plan: Plan, deck?: Deck) {
     this.items.clear()
     this.clearFilters()
+    this.previewBase = undefined
     this.table = false
     this.plan = this.saved = plan
     this.active = initialLayer(plan)
@@ -106,6 +121,7 @@ export class Editor {
     if (!automatic) this.field = ''
   }
   view(on: boolean) {
+    this.previewBase = undefined
     this.viewing = on
     this.visibility = {}
     this.tool = on ? 'select' : 'pin'

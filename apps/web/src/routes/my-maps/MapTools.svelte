@@ -8,9 +8,7 @@
   let labels = $derived(statuses(fr))
   let pins = $derived(editor.plan.layers.filter((_, i) => editor.visible(i)).flatMap((l) => l.pins))
   let chapters = $derived(
-    [...new Set(pins.map((p) => p.chapter ?? editor.plan.chapter).filter(Boolean))].sort(
-      (a, b) => a - b,
-    ),
+    [...new Set(pins.map((p) => editor.dateOf(p)).filter(Boolean))].sort((a, b) => a - b),
   )
   function reset() {
     editor.pick(-1)

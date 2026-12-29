@@ -1,13 +1,31 @@
 <script lang="ts">
+  import Publishing from './Publishing.svelte'
+  import type { Remote } from './online'
+  import type { Cloud } from './cloud.svelte'
   import { onMount } from 'svelte'
   import { link } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import ToolIcon from './ToolIcon.svelte'
   import { encode, layerName, type Plan } from './atlas'
   import { withoutNotes } from './places'
-  let { fr, plan, close }: { fr: boolean; plan: Plan; close: () => void } = $props()
+  let {
+    fr,
+    plan,
+    close,
+    cloud,
+    published,
+    deleted,
+  }: {
+    fr: boolean
+    plan: Plan
+    close: () => void
+    cloud: Cloud
+    published: (plan: Plan, info: Remote) => void
+    deleted: () => void
+  } = $props()
   let dialog: HTMLDialogElement
-  let field: HTMLInputElement
+  let field: HTMLInputElement = $state()!
+  let permanent = $state(true)
   let include = $state(true)
   let result = $state('')
   let selected = $state<boolean[]>([])
@@ -19,10 +37,10 @@
   })
   let hasNotes = $derived(subset.layers.some((l) => l.pins.some((p) => p.note.trim())))
   let count = $derived(subset.layers.reduce((n, l) => n + l.pins.length, 0))
+  let shared = $derived(include ? subset : withoutNotes(subset))
+  let encoded = $derived(subset.layers.length ? encode(shared) : '')
   let url = $derived(
-    subset.layers.length
-      ? location.origin + $link('/my-maps') + encode(include ? subset : withoutNotes(subset))
-      : '',
+    encoded && encoded.length <= 2000000 ? location.origin + $link('/my-maps') + encoded : '',
   )
   onMount(() => {
     dialog.showModal()
@@ -44,65 +62,104 @@
 
 <dialog bind:this={dialog} onclose={close} aria-labelledby="share-title">
   <header>
-    <h2 id="share-title">{fr ? 'Partager une copie' : 'Share a copy'}</h2>
+    <h2 id="share-title">{fr ? 'Partager la carte' : 'Share map'}</h2>
     <button aria-label={fr ? 'Fermer' : 'Close'} onclick={() => dialog.close()}
       ><ShipIcon name="close" /></button
     >
   </header>
-  <div class="summary">
-    <ShipIcon name="guide" />
-    <div>
-      <strong>{plan.name || (fr ? 'Carte sans titre' : 'Untitled map')}</strong><small
-        >Ch. {plan.chapter} · {count}
-        {fr ? 'repère' : 'pin'}{count > 1 ? 's' : ''}</small
+  {#if cloud.map}
+    <nav>
+      <button aria-pressed={permanent} onclick={() => (permanent = true)}
+        >{fr ? 'Accès en ligne' : 'Online access'}</button
+      >
+      <button aria-pressed={!permanent} onclick={() => (permanent = false)}
+        >{fr ? 'Copie sélective' : 'Selective copy'}</button
+      >
+    </nav>
+  {/if}
+  {#if cloud.map && permanent}
+    <Publishing {fr} {cloud} plan={shared} {published} {deleted} />
+  {:else}
+    <div class="summary">
+      <ShipIcon name="guide" />
+      <div>
+        <strong>{plan.name || (fr ? 'Carte sans titre' : 'Untitled map')}</strong><small
+          >Ch. {plan.chapter} · {count}
+          {fr ? 'repère' : 'pin'}{count > 1 ? 's' : ''}</small
+        >
+      </div>
+    </div>
+    <p>
+      {fr
+        ? 'Le lien ouvre une copie en lecture seule. Seuls les calques cochés sont inclus.'
+        : 'The link opens a read-only copy. Only checked layers are included.'}
+    </p>
+    <fieldset>
+      <legend>{fr ? 'Calques à partager' : 'Layers to share'}</legend>
+      {#each plan.layers as l, i (i)}
+        <label
+          ><input
+            type="checkbox"
+            checked={selected[i] ?? l.visible}
+            onchange={(e) => {
+              selected[i] = e.currentTarget.checked
+              result = ''
+            }}
+          />
+          {layerName(l, i, fr)}{!l.visible ? (fr ? ' (masqué)' : ' (hidden)') : ''}
+        </label>
+      {/each}
+    </fieldset>
+    {#if hasNotes}
+      <label
+        ><input type="checkbox" bind:checked={include} onchange={() => (result = '')} />{fr
+          ? 'Inclure les notes des repères'
+          : 'Include pin notes'}</label
+      >
+    {/if}
+    <input
+      bind:this={field}
+      class="url"
+      aria-label="URL"
+      value={url}
+      readonly
+      onfocus={(e) => e.currentTarget.select()}
+    />
+    <div class="bottom">
+      <span role="status">{result}</span>
+      <button class="gold" disabled={!url} onclick={copy}
+        ><ToolIcon name="copy" />{fr ? 'Copier le lien' : 'Copy link'}</button
       >
     </div>
-  </div>
-  <p>
-    {fr
-      ? 'Le lien ouvre une copie en lecture seule. Seuls les calques cochés sont inclus.'
-      : 'The link opens a read-only copy. Only checked layers are included.'}
-  </p>
-  <fieldset>
-    <legend>{fr ? 'Calques à partager' : 'Layers to share'}</legend>
-    {#each plan.layers as l, i (i)}
-      <label
-        ><input
-          type="checkbox"
-          checked={selected[i] ?? l.visible}
-          onchange={(e) => {
-            selected[i] = e.currentTarget.checked
-            result = ''
-          }}
-        />
-        {layerName(l, i, fr)}{!l.visible ? (fr ? ' (masqué)' : ' (hidden)') : ''}
-      </label>
-    {/each}
-  </fieldset>
-  {#if hasNotes}
-    <label
-      ><input type="checkbox" bind:checked={include} onchange={() => (result = '')} />{fr
-        ? 'Inclure les notes des repères'
-        : 'Include pin notes'}</label
-    >
+    {#if encoded && !url}<p>
+        {fr
+          ? 'Carte trop volumineuse pour un lien direct. Exporte le fichier JSON.'
+          : 'Map too large for a direct link. Export JSON instead.'}
+      </p>{/if}
+    {#if !cloud.map}<hr />
+      <Publishing {fr} {cloud} plan={shared} {published} {deleted} />{/if}
   {/if}
-  <input
-    bind:this={field}
-    class="url"
-    aria-label="URL"
-    value={url}
-    readonly
-    onfocus={(e) => e.currentTarget.select()}
-  />
-  <div class="bottom">
-    <span role="status">{result}</span>
-    <button class="gold" disabled={!url} onclick={copy}
-      ><ToolIcon name="copy" />{fr ? 'Copier le lien' : 'Copy link'}</button
-    >
-  </div>
 </dialog>
 
 <style>
+  nav {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+  nav button {
+    min-height: 40px;
+  }
+  nav button[aria-pressed='true'] {
+    color: var(--gold);
+    box-shadow: inset 0 -2px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 14px 0;
+  }
+
   fieldset {
     margin-top: 12px;
     border: 1px solid #385360;

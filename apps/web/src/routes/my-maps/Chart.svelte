@@ -8,6 +8,13 @@
   import { decks, deckName, type Deck } from './atlas'
   import DrawingTools from './DrawingTools.svelte'
   import Ink from './Ink.svelte'
+  import Timeline from './Timeline.svelte'
+  import Movement from './Movement.svelte'
+  import Cartography from './Cartography.svelte'
+  import ClusterList from './ClusterList.svelte'
+  import Callout from './Callout.svelte'
+  import { cluster, type Group } from './cartography'
+  import './bases.css'
   import type { Route, planner } from './routing'
   import {
     centre,
@@ -66,6 +73,23 @@
       editor.visible(l) ? rows.filter((p) => p.deck === deck && editor.allowed(p)) : [],
     ),
   )
+  let nearby = $state.raw<Group | null>(null)
+  const layout = $derived(
+    cluster(
+      pins.flatMap((rows, layer) =>
+        editor.visible(layer)
+          ? rows.flatMap((pin, index) =>
+              pin.deck === deck && editor.allowed(pin) ? [{ pin, index, layer }] : [],
+            )
+          : [],
+      ),
+      size,
+    ),
+  )
+  function focusGroup(group: Group) {
+    const scale = Math.min(6, view.scale * 2)
+    view = centre(frame, { ...view, scale }, group)
+  }
   let ink = $derived(
     visible.map((p) => p.x + ',' + p.y).join('|') + editor.plan.layers.map((l) => l.mode).join('|'),
   )
@@ -99,6 +123,7 @@
   })
   $effect(() => {
     void ink
+    void editor.base
     const ratio = size / 1000
     if (!ratio || masked || compact || !deck) return
     const id = requestAnimationFrame(() => {
@@ -194,7 +219,7 @@
       >
     {/each}
   </nav>
-  <div class="chart-body" class:sketch={!!editor.shape}>
+  <div class="chart-body" data-base={editor.base} class:sketch={!!editor.shape}>
     <div class="chart-head" class:reading={editor.viewing}>
       <div>
         <span>{prefix} {deckName(deck)}</span>
@@ -211,6 +236,7 @@
     >
       <div
         class="paper drawing"
+        data-base={editor.base}
         bind:this={paper}
         use:gestures={pointer}
         style:width={size + 'px'}
@@ -219,6 +245,7 @@
       >
         <div
           class="underlay"
+          class:overview={size < 940}
           inert
           data-protected={masked || undefined}
           class:masked={masked || compact}
@@ -250,40 +277,69 @@
           onclick={place}
           onkeydown={key}
         ></button>
-        <Ink {editor} {fr} {pins} {routes} {size} vertex={preview?.vertex ? preview : null} />
+        {#if editor.time !== null}<Movement {editor} />{/if}
+        <Ink
+          groups={layout.groups}
+          hidden={layout.hidden}
+          showGroup={(g) => (nearby = g)}
+          {editor}
+          {fr}
+          {pins}
+          {routes}
+          {size}
+          vertex={preview?.vertex ? preview : null}
+        />
       </div>
+      {#if editor.pin?.deck === deck && !preview && editor.allowed(editor.pin) && !editor.moving}<Callout
+          {editor}
+          {size}
+          {view}
+          {frame}
+          {fr}
+        />{/if}
     </div>
     <div class="chart-foot">
-      <div class="scale">
-        <span
-          ><svg width="32" height="16" viewBox="0 0 32 16" aria-hidden="true"
-            ><path d="M1 8 16 2v12Z" fill="currentColor" /><path
-              d="M1 8 16 2l15 6-15 6ZM1 8h30"
-              fill="none"
-              stroke="currentColor"
-            /></svg
-          >{fr ? 'Proue' : 'Bow'}</span
-        >
-        {#if distance}<b style:width={(distance * size) / 350 + 'px'}>{distance} m</b>{/if}
-      </div>
-      <div class="zoom">
-        <button onclick={() => scale(1 / 1.45)} disabled={view.scale <= 1} aria-label="Zoom −"
-          ><ToolIcon name="minus" /></button
-        >
-        <button
-          class="percentage"
-          onclick={() => (view = home)}
-          title={fr ? 'Voir tout le pont' : 'Fit deck'}>{Math.round(view.scale * 100)}%</button
-        >
-        <button onclick={() => scale(1.45)} disabled={view.scale >= 6} aria-label="Zoom +"
-          ><ToolIcon name="plus" /></button
-        >
-        <button onclick={() => (view = home)} aria-label={fr ? 'Recentrer le pont' : 'Centre deck'}
-          ><ToolIcon name="target" /></button
-        >
-      </div>
+      {#if editor.time === null}<div class="scale">
+          <span
+            ><svg width="32" height="16" viewBox="0 0 32 16" aria-hidden="true"
+              ><path d="M1 8 16 2v12Z" fill="currentColor" /><path
+                d="M1 8 16 2l15 6-15 6ZM1 8h30"
+                fill="none"
+                stroke="currentColor"
+              /></svg
+            >{fr ? 'Proue' : 'Bow'}</span
+          >
+          {#if distance}<b style:width={(distance * size) / 350 + 'px'}>{distance} m</b>{/if}
+        </div>
+        <Cartography {fr} {editor} />{/if}
+      <Timeline {fr} {editor} />
+      {#if editor.time === null}
+        <div class="zoom">
+          <button onclick={() => scale(1 / 1.45)} disabled={view.scale <= 1} aria-label="Zoom −"
+            ><ToolIcon name="minus" /></button
+          >
+          <button
+            class="percentage"
+            onclick={() => (view = home)}
+            title={fr ? 'Voir tout le pont' : 'Fit deck'}>{Math.round(view.scale * 100)}%</button
+          >
+          <button onclick={() => scale(1.45)} disabled={view.scale >= 6} aria-label="Zoom +"
+            ><ToolIcon name="plus" /></button
+          >
+          <button
+            onclick={() => (view = home)}
+            aria-label={fr ? 'Recentrer le pont' : 'Centre deck'}><ToolIcon name="target" /></button
+          >
+        </div>{/if}
     </div>
   </div>
+  {#if nearby}<ClusterList
+      group={nearby}
+      {fr}
+      {editor}
+      close={() => (nearby = null)}
+      zoom={() => nearby && focusGroup(nearby)}
+    />{/if}
   {#if editor.moving}<div class="chart-hint moving">
       <ToolIcon name="move" /><span
         >{fr ? 'Choisis le nouvel emplacement du repère' : 'Choose a new position for pin'}

@@ -1,0 +1,129 @@
+.map-studio [data-base] {
+  --sea: #0a1b24;
+  --hull: #122e39;
+  --rim: #e6e5d1;
+  --room: #305a69;
+  --cell: #264754;
+  --wall: #aec9cd;
+  --corridor: #102932;
+  --uncertain: #192f39;
+  --text: #fffdf1;
+  --halo: #0e2630;
+  --minor: #a8bec3;
+}
+.map-studio [data-base='night'] {
+  --sea: #080e1c;
+  --hull: #101e32;
+  --rim: #9cb7dd;
+  --room: #253d66;
+  --cell: #192b49;
+  --wall: #6785b3;
+  --corridor: #132038;
+  --uncertain: #152034;
+  --text: #e5eeff;
+  --halo: #070c1e;
+  --minor: #93adc9;
+}
+.map-studio [data-base='paper'] {
+  --sea: #ebe2cd;
+  --hull: #fcf7e9;
+  --rim: #463e31;
+  --room: #d9c8a9;
+  --cell: #e6d9c0;
+  --wall: #796b55;
+  --corridor: #f6eedb;
+  --uncertain: #e9dfca;
+  --text: #241d16;
+  --halo: #f6eedb;
+  --minor: #574a38;
+}
+.map-studio [data-base='minimal'] {
+  --sea: #e6edef;
+  --hull: #fff;
+  --rim: #526a79;
+  --room: #d4e4e9;
+  --cell: #edf2f2;
+  --wall: #82969c;
+  --corridor: #fafcfc;
+  --uncertain: #f3f6f7;
+  --text: #132a32;
+  --halo: #fff;
+  --minor: #50676e;
+}
+.map-studio .chart-body[data-base]:not([data-base='technical']) {
+  background: var(--sea);
+  color: var(--text);
+}
+.map-studio [data-base] .underlay svg .hull {
+  fill: var(--hull);
+  stroke: var(--rim);
+}
+.map-studio [data-base] .underlay svg .zone {
+  fill: var(--cell);
+  stroke: var(--wall);
+}
+.map-studio [data-base] .underlay svg .zone.clickable {
+  fill: var(--room);
+}
+.map-studio [data-base] .underlay svg .zone.through {
+  fill: var(--corridor);
+}
+.map-studio [data-base] .underlay svg .zone.inferred {
+  fill: var(--uncertain);
+}
+.map-studio [data-base] .underlay svg text {
+  fill: var(--text);
+  stroke: var(--halo);
+}
+.map-studio [data-base] .underlay svg :is(.source, .note) {
+  fill: var(--minor);
+}
+.map-studio .chart-body:is([data-base='paper'], [data-base='minimal']) .chart-head :is(span, h2),
+.map-studio [data-base] .scale,
+.map-studio [data-base] .scale span {
+  color: var(--text);
+}
+.map-studio [data-base] .landmark {
+  color: var(--text);
+  text-shadow:
+    0 1px 2px var(--halo),
+    0 -1px 2px var(--halo);
+}
+.map-studio [data-base='minimal'] .underlay svg :is(.source, .note) {
+  display: none;
+}
+.map-studio .chart-head .history,
+.map-studio .chart-foot .zoom {
+  color: #ebf3f5;
+}
+.map-studio .chart-foot .scale {
+  margin-right: auto;
+}
+.map-studio .chart-foot .scale b {
+  border-color: currentColor;
+}
+@media (min-width: 781px) {
+  .map-studio .chart-body[data-base='paper'] {
+    background-image:
+      linear-gradient(#876e4820 1px, transparent 1px),
+      linear-gradient(90deg, #876e4820 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+.map-studio [data-base] .underlay.overview svg :is(.source, .note) {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .map-studio .chart-foot .scale span {
+    display: none;
+  }
+}
+@media (max-width: 470px) {
+  .map-studio .chart-foot .scale b {
+    display: none;
+  }
+  .map-studio .chart-foot .scale {
+    margin-right: 0;
+    display: none;
+  }
+}

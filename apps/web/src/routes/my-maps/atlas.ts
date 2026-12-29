@@ -1,3 +1,4 @@
+import { extras, readLayout, type Extras, type Background } from './details'
 export const categories = ['confirmed', 'deduction', 'theory'] as const
 export type Category = (typeof categories)[number]
 import type { Point } from './camera'
@@ -28,19 +29,20 @@ export const colors = [
 export const symbols = ['number', 'person', 'star', 'flag', 'danger', 'eye', 'key'] as const
 export type SymbolName = (typeof symbols)[number]
 export type Position = Point & { deck: Deck }
-export type Pin = Position & {
-  label: string
-  note: string
-  color: number
-  icon: SymbolName
-  space?: string
-  character?: string
-  faction?: string
-  event?: string
-  chapter?: number
-  status?: Category
-  source?: string
-}
+export type Pin = Position &
+  Extras & {
+    label: string
+    note: string
+    color: number
+    icon: SymbolName
+    space?: string
+    character?: string
+    faction?: string
+    event?: string
+    chapter?: number
+    status?: Category
+    source?: string
+  }
 export const shapes = ['line', 'arrow', 'zone'] as const
 export type Shape = (typeof shapes)[number]
 export type Drawing = {
@@ -62,7 +64,14 @@ export type Layer = {
   pins: Pin[]
   drawings: Drawing[]
 }
-export type Plan = { name: string; chapter: number; layers: Layer[]; modified?: number }
+export type Plan = {
+  background?: Background
+  columns?: string[]
+  name: string
+  chapter: number
+  layers: Layer[]
+  modified?: number
+}
 export const storageKey = 'black-whale.my-maps.v1'
 export const maxPins = 40
 export const maxPlans = 30
@@ -144,6 +153,7 @@ function pin(value: Pin): Pin {
     deck,
     ...point(value),
     ...storyFields(value),
+    ...extras(value),
     ...style(value),
     label: field(value.label, 60),
     note: field(value.note, 240),
@@ -200,6 +210,7 @@ export function readPlan(value: Plan & { route?: boolean; pins?: Pin[] }): Plan 
   return {
     name,
     chapter,
+    ...readLayout(value),
     layers: list(value.layers, maxLayers, 1).map(layer),
     ...(modified !== undefined && { modified }),
   }

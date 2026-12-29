@@ -25,6 +25,7 @@
     limit,
     imported,
     stored,
+    remote,
     route,
   }: {
     editor: Editor
@@ -33,6 +34,7 @@
     limit: () => void
     imported: boolean
     stored: boolean
+    remote: import('./online').Remote | null
     route: Route
   } = $props()
   let pins = $derived(editor.layer.pins)
@@ -90,7 +92,20 @@
             onclick={() => (threshold = !threshold)}
             >Ch. {editor.plan.chapter} <ToolIcon name="down" size={12} /></button
           >{/if}
-        {#if imported}<span>{fr ? 'Copie partagée' : 'Shared copy'}</span>
+        {#if remote}<span class="online-label"
+            ><ToolIcon name="cloud" size={14} />{editor.dirty
+              ? fr
+                ? 'En attente'
+                : 'Pending'
+              : remote.writable
+                ? fr
+                  ? 'En ligne'
+                  : 'Online'
+                : fr
+                  ? 'Lecture seule'
+                  : 'Read only'}</span
+          >
+        {:else if imported}<span>{fr ? 'Copie partagée' : 'Shared copy'}</span>
         {:else if editor.viewing}<span>{fr ? 'Lecture seule' : 'Read only'}</span>
         {:else if editor.dirty}<span class="changed">{fr ? 'Non enregistrée' : 'Unsaved'}</span>
         {:else if stored}<span>{fr ? 'Enregistrée' : 'Saved'}</span>

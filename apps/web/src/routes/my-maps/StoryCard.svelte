@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Media from './Media.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import { passengerPhoto } from '$lib/photos'
   import { link } from '$lib/i18n'
@@ -6,13 +7,16 @@
   import { statuses, emblem } from './narrative'
   import type { Editor } from './editor.svelte'
   let { editor, fr }: { editor: Editor; fr: boolean } = $props()
+  let expanded = $state(false)
   let pin = $derived(editor.pin)
   let story = $derived(editor.catalogue)
   let person = $derived(story.characters.find((c) => c.id === pin.character))
   let photo = $derived(person && passengerPhoto(person.id))
   let group = $derived(story.factions.find((g) => g.id === pin.faction))
   let scene = $derived(story.events.find((e) => e.id === pin.event))
-  let min = $derived(Math.max(story.first, person?.chapter ?? 0, scene?.chapter ?? 0))
+  let min = $derived(
+    Math.max(story.first, person?.chapter ?? 0, scene?.chapter ?? 0, pin.storyChapter ?? 0),
+  )
   let chapter = $derived(pin.chapter ?? editor.plan.chapter)
   let labels = $derived(statuses(fr))
   function pickPerson(id: string) {
@@ -28,6 +32,7 @@
     const event = story.events.find((e) => e.id === id)
     editor.update({
       event: event?.id,
+      storyChapter: event?.chapter,
       chapter: event ? Math.max(chapter, event.chapter, person?.chapter ?? 0) : chapter,
     })
   }
@@ -36,26 +41,35 @@
 {#snippet identity()}
   {#if person || group || pin.status}
     <div class="identity">
-      {#if photo}<img src={photo} alt="" width="42" height="42" />{/if}
+      {#if photo}<img src={photo} alt="" width="58" height="58" />{/if}
       <div>
         {#if person}<a href={$link('/characters/' + person.id)}>{person.name}</a>{/if}
         {#if group}<span><MangaIcon name={emblem(group.id)} size={16} /> {group.name}</span>{/if}
-        {#if pin.status}<small>{labels[pin.status]} · Ch. {chapter}</small>{/if}
+        {#if pin.status}<small>{labels[pin.status]} · Ch. {editor.dateOf(pin)}</small>{/if}
+        {#if !editor.viewing && editor.dateOf(pin) !== chapter}<small
+            >{fr ? 'Révélation' : 'Reveal'} · Ch. {chapter}</small
+          >{/if}
       </div>
     </div>
   {/if}
 {/snippet}
+{#if editor.viewing || !expanded}{@render identity()}{/if}
+{#key [editor.active, editor.selected].join('-')}<Media {editor} {fr} />{/key}
 {#if editor.viewing}
-  {@render identity()}
+  {#if editor.dateOf(pin) !== chapter}<small
+      >{fr ? 'Événement' : 'Event'} · Ch. {editor.dateOf(pin)} · {fr ? 'Révélation' : 'Reveal'} · Ch.
+      {chapter}</small
+    >{/if}
   {#if scene}<p>Ch. {scene.chapter} · {scene.name}</p>{/if}
   {#if pin.source}<small>Source · {pin.source}</small>{/if}
 {:else}
-  <details>
+  <details bind:open={expanded}>
     <summary
       >{fr ? 'Fiche narrative' : 'Story details'}
       <small>{person?.name || 'Ch. ' + chapter}</small></summary
     >
-    {@render identity()}
+
+    {#if expanded}{@render identity()}{/if}
     <label
       >{fr ? 'Personnage' : 'Character'}
       <select value={pin.character ?? ''} onchange={(e) => pickPerson(e.currentTarget.value)}>
@@ -85,12 +99,29 @@
           >{/each}
       </select></label
     >
+    <label
+      >{fr ? 'Chapitre de l’événement' : 'Event chapter'}
+      <select
+        value={editor.dateOf(pin)}
+        onchange={(e) => {
+          const storyChapter = Number(e.currentTarget.value)
+          editor.update({ storyChapter, chapter: Math.max(chapter, storyChapter) })
+        }}
+      >
+        {#each Array.from({ length: Math.max(0, story.cap - story.first + 1) }, (_, i) => story.first + i) as n (n)}
+          <option value={n}>{n}</option>
+        {/each}
+      </select>
+    </label>
     <div class="pair">
       <label
         >{fr ? 'Visible dès le ch.' : 'Visible from ch.'}
         <select
           value={chapter}
-          onchange={(e) => editor.update({ chapter: Number(e.currentTarget.value) })}
+          onchange={(e) =>
+            editor.update({
+              chapter: Number(e.currentTarget.value),
+            })}
         >
           {#each Array.from({ length: Math.max(0, story.cap - min + 1) }, (_, i) => min + i) as n (n)}<option
               value={n}>{n}</option
@@ -162,13 +193,19 @@
   }
   .identity {
     padding: 8px 0;
+    line-height: 1.55;
+  }
+  .identity small {
+    display: block;
   }
   .identity img {
-    border-radius: 50%;
+    border-radius: 8px;
     object-fit: cover;
   }
   .identity a {
     color: var(--gold);
+    font-size: 1.05rem;
+    font-weight: 600;
   }
   label {
     display: block;

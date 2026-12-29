@@ -1,4 +1,5 @@
 <script lang="ts">
+  import OnlineLibrary from './OnlineLibrary.svelte'
   import { onMount } from 'svelte'
   import { foldSearch } from '$lib/search/text'
   import {
@@ -31,6 +32,7 @@
     shelf,
     favorite,
     restore,
+    visit,
   }: {
     fr: boolean
     plans: Plan[]
@@ -43,13 +45,15 @@
     story: Story
     shelf: Shelf
     favorite: (slot: number) => void
+    visit: (id: string) => void
     restore: (slot: number, plan: Plan) => void
   } = $props()
   let dialog: HTMLDialogElement
-  let input: HTMLInputElement
+  let input: HTMLInputElement = $state()!
   let text = $state('')
   let error = $state('')
   let revisions = $state(-1)
+  let tab = $state(0)
   let order = $state('recent')
   function star(i: number) {
     return !!shelf.entries[i]?.favorite
@@ -106,121 +110,145 @@
       ><ToolIcon name="close" /></button
     >
   </header>
-  <div class="actions">
-    <input
-      type="search"
-      bind:value={text}
-      placeholder={fr ? 'Rechercher une carte' : 'Search maps'}
-      aria-label={fr ? 'Rechercher une carte' : 'Search maps'}
-    />
-    <input
-      type="file"
-      accept=".json,application/json,.csv,text/csv"
-      hidden
-      bind:this={input}
-      onchange={() => read(input.files?.[0])}
-    />
-    <button onclick={() => input.click()}
-      ><ToolIcon name="import" />{fr ? 'Importer' : 'Import'}</button
-    >
-    <button class="gold" onclick={() => open(-1)}
-      ><ToolIcon name="plus" />{fr ? 'Nouvelle carte' : 'New map'}</button
-    >
-  </div>
-  <div class="sort">
-    <select aria-label={fr ? 'Classer les cartes' : 'Sort maps'} bind:value={order}>
-      <option value="recent">{fr ? 'Modifications récentes' : 'Recently modified'}</option>
-      <option value="name">{fr ? 'Nom de la carte' : 'Map name'}</option>
-      <option value="favorites">{fr ? 'Favoris' : 'Favorites'}</option>
-    </select>
-    <small>{fr ? 'Sur cet appareil' : 'On this device'}</small>
-  </div>
-  <details>
-    <summary>{fr ? 'Format CSV des repères' : 'Pin CSV format'}</summary>
-    <p>
-      {fr ? 'Colonnes requises' : 'Required columns'} · deck, x, y<br />deck,x,y,label,layer<br
-      />2,350,240,Entrée,Patrouille<br />x ∈ [0,1000] · y ∈ [0,600]
-    </p>
-  </details>
-  {#if error}<p class="notice" role="alert">{error}</p>{/if}
-  {#each rows as { plan, slot } (slot)}
-    {@const deck = firstDeck(plan.layers[initialLayer(plan)]) ?? 'tier-1'}
-    {@const name = plan.name || (fr ? 'Carte sans titre ' : 'Untitled map ') + (slot + 1)}
-    {@const versions =
-      plan !== plans[slot]
-        ? []
-        : (shelf.entries[slot]?.versions ?? []).filter(
-            (v) => v.chapter <= cap && project(v, story) === v,
-          )}
-    <div class="record">
-      <button
-        class="entry"
-        aria-label={name}
-        aria-current={slot === index}
-        onclick={() => open(slot)}
+  <nav>
+    {#each fr ? ['Sur cet appareil', 'En ligne', 'Galerie'] : ['This device', 'Online', 'Gallery'] as name, i (i)}
+      <button aria-pressed={tab === i} onclick={() => (tab = i)}>{name}</button>
+    {/each}
+  </nav>
+  {#if tab !== 0}<OnlineLibrary {fr} mine={tab === 1} {visit} />{:else}
+    <div class="actions">
+      <input
+        type="search"
+        bind:value={text}
+        placeholder={fr ? 'Rechercher une carte' : 'Search maps'}
+        aria-label={fr ? 'Rechercher une carte' : 'Search maps'}
+      />
+      <input
+        type="file"
+        accept=".json,application/json,.csv,text/csv"
+        hidden
+        bind:this={input}
+        onchange={() => read(input.files?.[0])}
+      />
+      <button onclick={() => input.click()}
+        ><ToolIcon name="import" />{fr ? 'Importer' : 'Import'}</button
       >
-        <Thumbnail {deck} {plan} {route} />
-        <span
-          ><strong>{name}</strong><small
-            >{fr ? 'Pont' : 'Deck'}
-            {deckName(deck)} · {plan.layers.length}
-            {fr ? 'calque' : 'layer'}{plan.layers.length > 1 ? 's' : ''} · Ch. {plan.chapter}</small
-          >
-          {#if plan.modified}<small>{date.format(plan.modified)}</small>{/if}
-        </span>
-        {#if slot === index}<ToolIcon name="check" />{/if}
-      </button>
-      <button
-        class="star"
-        aria-label={(fr ? 'Favori · ' : 'Favorite · ') + name}
-        aria-pressed={star(slot)}
-        onclick={() => favorite(slot)}><ToolIcon name="star" /></button
-      >
-      <button
-        aria-label={(fr ? 'Historique · ' : 'History · ') + name}
-        disabled={!versions.length}
-        aria-expanded={revisions === slot}
-        onclick={() => (revisions = revisions === slot ? -1 : slot)}
-        ><ToolIcon name="past" /></button
+      <button class="gold" onclick={() => open(-1)}
+        ><ToolIcon name="plus" />{fr ? 'Nouvelle carte' : 'New map'}</button
       >
     </div>
-    {#if revisions === slot}
-      <div class="history-list">
-        {#each versions as version, i (i)}
-          <button onclick={() => restore(slot, version)}>
-            <span
-              >{version.name || name}<small
-                >{version.modified ? date.format(version.modified) : '—'} · {version.layers.reduce(
-                  (n, l) => n + l.pins.length,
-                  0,
-                )}
-                {fr ? 'repère(s)' : 'pin(s)'}</small
-              ></span
+    <div class="sort">
+      <select aria-label={fr ? 'Classer les cartes' : 'Sort maps'} bind:value={order}>
+        <option value="recent">{fr ? 'Modifications récentes' : 'Recently modified'}</option>
+        <option value="name">{fr ? 'Nom de la carte' : 'Map name'}</option>
+        <option value="favorites">{fr ? 'Favoris' : 'Favorites'}</option>
+      </select>
+      <small>{fr ? 'Sur cet appareil' : 'On this device'}</small>
+    </div>
+    <details>
+      <summary>{fr ? 'Format CSV des repères' : 'Pin CSV format'}</summary>
+      <p>
+        {fr ? 'Colonnes requises' : 'Required columns'} · deck, x, y<br />deck,x,y,label,layer<br
+        />2,350,240,Entrée,Patrouille<br />x ∈ [0,1000] · y ∈ [0,600]
+      </p>
+    </details>
+    {#if error}<p class="notice" role="alert">{error}</p>{/if}
+    {#each rows as { plan, slot } (slot)}
+      {@const deck = firstDeck(plan.layers[initialLayer(plan)]) ?? 'tier-1'}
+      {@const name = plan.name || (fr ? 'Carte sans titre ' : 'Untitled map ') + (slot + 1)}
+      {@const versions =
+        plan !== plans[slot]
+          ? []
+          : (shelf.entries[slot]?.versions ?? []).filter(
+              (v) => v.chapter <= cap && project(v, story) === v,
+            )}
+      <div class="record">
+        <button
+          class="entry"
+          aria-label={name}
+          aria-current={slot === index}
+          onclick={() => open(slot)}
+        >
+          <Thumbnail {deck} {plan} {route} />
+          <span
+            ><strong>{name}</strong><small
+              >{fr ? 'Pont' : 'Deck'}
+              {deckName(deck)} · {plan.layers.length}
+              {fr ? 'calque' : 'layer'}{plan.layers.length > 1 ? 's' : ''} · Ch. {plan.chapter}</small
             >
-            {fr ? 'Restaurer' : 'Restore'}
-          </button>
-        {/each}
+            {#if plan.modified}<small>{date.format(plan.modified)}</small>{/if}
+          </span>
+          {#if slot === index}<ToolIcon name="check" />{/if}
+        </button>
+        <button
+          class="star"
+          aria-label={(fr ? 'Favori · ' : 'Favorite · ') + name}
+          aria-pressed={star(slot)}
+          onclick={() => favorite(slot)}><ToolIcon name="star" /></button
+        >
+        <button
+          aria-label={(fr ? 'Historique · ' : 'History · ') + name}
+          disabled={!versions.length}
+          aria-expanded={revisions === slot}
+          onclick={() => (revisions = revisions === slot ? -1 : slot)}
+          ><ToolIcon name="past" /></button
+        >
       </div>
-    {/if}
-  {:else}
-    <p>
-      {text
-        ? fr
-          ? 'Aucun résultat.'
-          : 'No results.'
-        : fr
-          ? 'Aucune carte disponible sur cet appareil.'
-          : 'No maps available on this device.'}
-    </p>
-  {/each}
-  {#if plans.some((p) => p.chapter > cap)}<p>
-      {fr
-        ? 'Le filtre anti-spoiler masque certaines cartes.'
-        : 'Some maps are hidden by your spoiler settings.'}
-    </p>{/if}
+      {#if revisions === slot}
+        <div class="history-list">
+          {#each versions as version, i (i)}
+            <button onclick={() => restore(slot, version)}>
+              <span
+                >{version.name || name}<small
+                  >{version.modified ? date.format(version.modified) : '—'} · {version.layers.reduce(
+                    (n, l) => n + l.pins.length,
+                    0,
+                  )}
+                  {fr ? 'repère(s)' : 'pin(s)'}</small
+                ></span
+              >
+              {fr ? 'Restaurer' : 'Restore'}
+            </button>
+          {/each}
+        </div>
+      {/if}
+    {:else}
+      <p>
+        {text
+          ? fr
+            ? 'Aucun résultat.'
+            : 'No results.'
+          : fr
+            ? 'Aucune carte disponible sur cet appareil.'
+            : 'No maps available on this device.'}
+      </p>
+    {/each}
+    {#if plans.some((p) => p.chapter > cap)}<p>
+        {fr
+          ? 'Le filtre anti-spoiler masque certaines cartes.'
+          : 'Some maps are hidden by your spoiler settings.'}
+      </p>{/if}
+  {/if}
 </dialog>
 
 <style>
+  nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  nav button {
+    padding: 8px 6px;
+    min-height: 40px;
+    color: var(--quiet);
+    font-size: 0.84rem;
+  }
+  nav button[aria-pressed='true'] {
+    color: var(--gold);
+    box-shadow: inset 0 -2px;
+  }
+
   dialog {
     position: fixed;
     inset: 0;

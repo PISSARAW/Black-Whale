@@ -11,6 +11,8 @@
   import TopBar from './TopBar.svelte'
   import ItemMenu from './ItemMenu.svelte'
   import Dataset from './Dataset.svelte'
+  import { Cloud } from './cloud.svelte'
+  import { onlineHash, remoteHash, type Remote } from './online'
   import { project } from './narrative'
   import { align, readShelf, storeShelf, remember, type Shelf } from './shelf'
   import ToolIcon from './ToolIcon.svelte'
@@ -19,6 +21,7 @@
   import { planner } from './routing'
   import type { PageData } from './$types'
   import './maps.css'
+  import './studio.css'
 
   let { data }: { data: PageData } = $props()
   let plans = $state.raw<Plan[]>([])
@@ -83,6 +86,35 @@
   let last = $derived(data.spoilerFilter.chapters?.last ?? 0)
   let cap = $derived(Math.min(data.spoilerFilter.limit ?? last, last))
   const editor = new Editor(() => cap, changed)
+  const cloud = new Cloud(editor, () => fr, openOnline)
+  function openOnline(plan: Plan, info: Remote) {
+    const same = cloud.map?.id === info.id
+    const cloudWasWritable = cloud.map?.writable
+    const oldDeck = editor.deck
+    const { viewing, collapsed, sheet, filters } = editor
+    if (presenting) endPresentation()
+    reset(plan, -1, !info.writable)
+    if (same) {
+      editor.browse(oldDeck)
+      if (viewing && info.writable && cloudWasWritable) editor.view(true)
+      editor.collapsed = collapsed
+      editor.sheet = sheet
+      editor.filters = filters
+    }
+    cloud.map = info
+    projected = info.partial || projected
+    replaceState(location.pathname + onlineHash(info.id, info.key), page.state)
+  }
+  function visit(id: string, key?: string) {
+    if (!discard()) return
+    browsing = sharing = false
+    void cloud.open(id, key)
+  }
+  function published(plan: Plan, info: Remote) {
+    if (!sharing || !discard()) return
+    openOnline(plan, info)
+    sharing = true
+  }
   let locked = $derived(editor.plan.chapter > cap)
   let masked = $derived(!last || cap < last)
   let places = $derived(masked ? [] : data.places)
@@ -111,11 +143,12 @@
   }
   function flush() {
     clearTimeout(pending)
-    if (!editor.dirty || imported || locked || failed) return
+    if (!editor.dirty || imported || locked || (cloud.map && cloud.error)) return
     save(false, true)
   }
   function reset(plan: Plan, slot = -1, preview = false) {
     clearTimeout(pending)
+    cloud.clear()
     session++
     editor.catalogue = data.story
     const safe = plan.chapter > cap ? plan : project(plan, data.story)
@@ -137,7 +170,7 @@
     )
   }
   function unlink() {
-    if (!/^#map[12]=/.test(location.hash)) return
+    if (!/^#(map[12]|atlas)=/.test(location.hash)) return
     replaceState(location.pathname + location.search, page.state)
   }
   function open(slot: number) {
@@ -154,6 +187,8 @@
   }
   function loadLink() {
     const hash = location.hash
+    const remote = remoteHash(hash)
+    if (remote) return visit(remote.id, remote.key)
     if (!/^#map[12]=/.test(hash)) return
     const shared = decode(hash)
     if (!shared) return notify(fr ? 'Lien de carte invalide.' : 'Invalid map link.')
@@ -174,7 +209,11 @@
     else if (!location.hash && recent && recent.chapter <= cap) reset(recent, shelf.last)
     loadLink()
     ready = true
+    const poll = setInterval(() => {
+      if (!presenting) void cloud.refresh()
+    }, 15000)
     return () => {
+      clearInterval(poll)
       clearTimeout(timer)
       clearTimeout(pending)
     }
@@ -214,7 +253,12 @@
   }
   function save(copy: boolean, automatic = false) {
     if (!automatic && editor.draft.length) return unfinished()
-    if (locked || failed) return
+    if (locked) return
+    if (cloud.map && !copy) {
+      void cloud.save()
+      return
+    }
+    if (failed) return
     saveSlot(copy || index < 0 ? plans.length : index, automatic)
   }
   function saveSlot(slot: number, automatic: boolean) {
@@ -222,6 +266,10 @@
       return notify(fr ? 'Limite de 30 cartes atteinte.' : '30 map limit reached.')
 
     if (!persist(slot, editor.plan, automatic)) return
+    if (cloud.map) {
+      cloud.clear()
+      unlink()
+    }
     original = null
     index = slot
     projected = false
@@ -298,6 +346,12 @@
     const story = data.story
     untrack(() => {
       if (!ready || editor.catalogue === story) return
+      if (cloud.map && editor.catalogue.cap !== story.cap) {
+        const { id, key } = cloud.map
+        reset(blank(story.cap))
+        void cloud.open(id, key)
+        return
+      }
       if (story.cap < editor.catalogue.cap) {
         // Undo, redo and filter options may refer to a now-hidden identity.
         editor.past = []
@@ -332,7 +386,8 @@
   {:else}
     <TopBar
       {editor}
-      {ready}
+      ready={ready && !cloud.loading}
+      remote={!!cloud.map}
       {locked}
       {failed}
       {fr}
@@ -343,7 +398,10 @@
         browsing = true
       }}
       create={() => open(-1)}
-      share={() => (sharing = true)}
+      share={() => {
+        flush()
+        sharing = true
+      }}
       {present}
       {save}
       {remove}
@@ -355,7 +413,18 @@
         ? 'Stockage local indisponible. Exporte la carte pour la conserver.'
         : 'Local storage unavailable. Export your map to keep it.'}
     </p>{/if}
-  {#if ready && locked}
+  {#if cloud.error}<div class="notice online-error" role="alert">
+      {cloud.error}
+      {#if cloud.map}<button onclick={() => cloud.map && visit(cloud.map.id, cloud.map.key)}
+          >{fr ? 'Rouvrir la carte' : 'Reopen map'}</button
+        >{/if}
+      {#if cloud.map && !failed}<button onclick={() => save(true)}
+          >{fr ? 'Créer une copie locale' : 'Save local copy'}</button
+        >{/if}
+      <button onclick={() => (cloud.error = '')}>{fr ? 'Fermer' : 'Close'}</button>
+    </div>{/if}
+  {#if cloud.loading}<div class="locked">{fr ? 'Ouverture de la carte…' : 'Opening map…'}</div>
+  {:else if ready && locked}
     <div class="locked">
       <ShipIcon name="eye" />
       <h2>
@@ -382,7 +451,8 @@
           {fr}
           {limit}
           {places}
-          imported={imported && !projected}
+          remote={cloud.map}
+          imported={imported && !projected && !cloud.map}
           route={routes[editor.active]}
           stored={index >= 0}
         />
@@ -391,6 +461,12 @@
     {#if editor.table}<Dataset {editor} {fr} />{/if}
     {#if editor.items.popup}<ItemMenu {editor} {fr} />{/if}
     {#if sharing}<ShareMap
+        {cloud}
+        {published}
+        deleted={() => {
+          unlink()
+          reset(blank(cap))
+        }}
         plan={{
           ...editor.plan,
           layers: editor.plan.layers.map((l, i) => ({
@@ -405,6 +481,7 @@
       />{/if}
   {/if}
   {#if browsing}<Library
+      {visit}
       {fr}
       {plans}
       {shelf}

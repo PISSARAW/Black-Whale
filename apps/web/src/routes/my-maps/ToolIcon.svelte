@@ -1,5 +1,15 @@
 <script lang="ts">
   const icons = {
+    layers: 'M2 8 12 3 22 8 12 13ZM2 12l10 5 10-5M2 16l10 5 10-5',
+    cloud: 'M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5 1A4.5 4.5 0 0 1 18 19Z',
+    globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 7-6 13 0 20 6-7 6-13 0-20Z',
+    photo: 'M3 4h18v16H3ZM3 17l6-6 5 5 3-3 4 4M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+    play: 'M6 3l14 9-14 9Z',
+    pause: 'M7 4v16M17 4v16',
+    next: 'M5 5l10 7-10 7ZM19 5v14',
+    previous: 'M19 5 9 12l10 7ZM5 5v14',
+    clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+
     table: 'M3 4h18v16H3ZM3 10h18M3 15h18M10 10v10',
     filter: 'M3 5h18l-7 8v6l-4 2v-8Z',
     expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',

@@ -793,6 +793,7 @@ model TheoryScan {
 }
 
 model Hunter {
+  maps HunterMap[]
   gamer GamePlayer?
   cinema Json @default("{}")
   cinemaRevision Int @default(0)
@@ -975,4 +976,20 @@ model GameReport {
   kind String
   created DateTime @default(now())
   @@unique([code,item])
+}
+
+model HunterMap {
+  id        String   @id @default(uuid())
+  ownerId   String
+  owner     Hunter   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title     String
+  chapter   Int
+  document  Json
+  listed    Boolean  @default(false)
+  editKey   String?
+  revision  Int      @default(1)
+  updated   DateTime @updatedAt
+
+  @@index([ownerId, updated])
+  @@index([listed, updated])
 }

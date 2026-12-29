@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import { deckName, layerName, categories, type Pin } from './atlas'
   import { statuses } from './narrative'
+  import ColumnManager from './ColumnManager.svelte'
   import ToolIcon from './ToolIcon.svelte'
   import type { Editor } from './editor.svelte'
   let { editor, fr }: { editor: Editor; fr: boolean } = $props()
@@ -11,6 +12,50 @@
   function name(pin: Pin) {
     return story.characters.find((c) => c.id === pin.character)?.name ?? '—'
   }
+  let hidden = $state<string[]>([])
+  let keys = $derived(
+    fr
+      ? ['Personnage', 'Faction', 'Événement', 'Révélation', 'Statut', 'Notes']
+      : ['Character', 'Faction', 'Event', 'Reveal', 'Status', 'Notes'],
+  )
+  let order = $state(-1)
+  let sign = $state(1)
+  let titles = $derived([
+    fr ? 'Pont' : 'Deck',
+    fr ? 'Repère' : 'Pin',
+    ...keys,
+    ...(editor.plan.columns ?? []),
+  ])
+  function show(i: number) {
+    return i < 2 || i >= 8 || !hidden.includes(keys[i - 2])
+  }
+  function faction(pin: Pin) {
+    return story.factions.find((f) => f.id === pin.faction)?.name ?? '—'
+  }
+  function cell(p: Pin) {
+    return (
+      [
+        deckName(p.deck),
+        p.label,
+        name(p),
+        faction(p),
+        editor.dateOf(p),
+        p.chapter ?? editor.plan.chapter,
+        p.status ? labels[p.status] : '',
+        p.note,
+      ][order] ??
+      p.fields?.[titles[order]] ??
+      ''
+    )
+  }
+  let rows = $derived.by(() => {
+    const list = editor.layer.pins
+      .map((pin, i) => ({ pin, i }))
+      .filter((row) => editor.allowed(row.pin))
+    if (order < 0) return list
+    const collator = new Intl.Collator(fr ? 'fr' : 'en', { numeric: true })
+    return list.sort((a, b) => sign * collator.compare(String(cell(a.pin)), String(cell(b.pin))))
+  })
   onMount(() => {
     dialog.showModal()
     return () => dialog.close()
@@ -26,41 +71,50 @@
       ><ToolIcon name="close" /></button
     >
   </header>
+  <ColumnManager {editor} {fr} choices={keys} bind:hidden />
   <div>
     <table>
       <thead
-        ><tr
-          ><th>{fr ? 'Pont' : 'Deck'}</th><th>{fr ? 'Repère' : 'Pin'}</th><th
-            >{fr ? 'Personnage' : 'Character'}</th
-          ><th>Faction</th><th>Ch.</th><th>{fr ? 'Statut' : 'Status'}</th><th>Notes</th></tr
-        ></thead
-      >
-      <tbody>
-        {#each editor.layer.pins as pin, i (i)}
-          {#if editor.allowed(pin)}
-            <tr>
-              <td
+        ><tr>
+          {#each titles as title, i (i)}
+            {#if show(i)}<th
+                aria-sort={order === i ? (sign === 1 ? 'ascending' : 'descending') : 'none'}
                 ><button
                   onclick={() => {
-                    dialog.close()
-                    editor.pick(i)
-                  }}>{deckName(pin.deck)} ↗</button
-                ></td
-              >
-              <td
-                ><input
-                  aria-label={(fr ? 'Repère ' : 'Pin ') + (i + 1)}
-                  maxlength="60"
-                  readonly={editor.viewing}
-                  value={pin.label}
-                  oninput={(e) => editor.changePin(i, { label: e.currentTarget.value }, 'name' + i)}
-                  onblur={editor.endField}
-                /></td
-              >
-              <td>{name(pin)}</td><td
-                >{story.factions.find((f) => f.id === pin.faction)?.name ?? '—'}</td
-              >
-              <td>{pin.chapter ?? editor.plan.chapter}</td>
+                    sign = i === order ? -sign : 1
+                    order = i
+                  }}>{title} {order === i ? (sign === 1 ? '↑' : '↓') : ''}</button
+                ></th
+              >{/if}
+          {/each}
+        </tr></thead
+      >
+      <tbody>
+        {#each rows as { pin, i } (i)}
+          <tr>
+            <td
+              ><button
+                onclick={() => {
+                  dialog.close()
+                  editor.pick(i)
+                }}>{deckName(pin.deck)} ↗</button
+              ></td
+            >
+            <td
+              ><input
+                aria-label={(fr ? 'Repère ' : 'Pin ') + (i + 1)}
+                maxlength="60"
+                readonly={editor.viewing}
+                value={pin.label}
+                oninput={(e) => editor.changePin(i, { label: e.currentTarget.value }, 'name' + i)}
+                onblur={editor.endField}
+              /></td
+            >
+            {#if show(2)}<td>{name(pin)}</td>{/if}
+            {#if show(3)}<td>{faction(pin)}</td>{/if}
+            {#if show(4)}<td>{editor.dateOf(pin)}</td>{/if}
+            {#if show(5)}<td>{pin.chapter ?? editor.plan.chapter}</td>{/if}
+            {#if show(6)}
               <td
                 ><select
                   disabled={editor.viewing}
@@ -75,7 +129,7 @@
                   {#each categories as c (c)}<option value={c}>{labels[c]}</option>{/each}
                 </select></td
               >
-              <td
+            {/if}{#if show(7)}<td
                 ><textarea
                   rows="2"
                   maxlength="240"
@@ -85,8 +139,25 @@
                   oninput={(e) => editor.changePin(i, { note: e.currentTarget.value }, 'note' + i)}
                   onblur={editor.endField}></textarea></td
               >
-            </tr>
-          {/if}
+            {/if}
+            {#each editor.plan.columns ?? [] as col (col)}
+              <td
+                ><input
+                  aria-label={col + ' ' + (i + 1)}
+                  maxlength="240"
+                  readonly={editor.viewing}
+                  value={pin.fields?.[col] ?? ''}
+                  oninput={(e) =>
+                    editor.changePin(
+                      i,
+                      { fields: { ...pin.fields, [col]: e.currentTarget.value } },
+                      'field' + i + ':' + col,
+                    )}
+                  onblur={editor.endField}
+                /></td
+              >
+            {/each}
+          </tr>
         {/each}
       </tbody>
     </table>
@@ -106,11 +177,14 @@
     max-width: 95vw;
     width: 1050px;
   }
+  dialog:has(:global(details[open])) > div {
+    max-height: 43dvh;
+  }
   dialog::backdrop {
     background: #010809aa;
   }
   div {
-    max-height: 67dvh;
+    max-height: 65dvh;
     overflow: auto;
   }
   header {

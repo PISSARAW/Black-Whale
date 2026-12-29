@@ -95,7 +95,9 @@ function prepareDeck(copy: HTMLElement) {
 async function capture(paper: HTMLElement) {
   const copy = paper.cloneNode(true) as HTMLElement
   copy.inert = true
-  copy.querySelectorAll('.surface,.vertex,.tip,.landmark,.hit').forEach((n) => n.remove())
+  copy
+    .querySelectorAll('.surface,.vertex,.tip,.landmark,.hit,.travel circle')
+    .forEach((n) => n.remove())
   copy.querySelectorAll('.pin').forEach((n) => n.removeAttribute('aria-pressed'))
   // Render in the authored coordinate frame. Zoom, panning, the mobile
   // drawer and logical CSS insets must not change the exported crop.
@@ -111,7 +113,7 @@ async function capture(paper: HTMLElement) {
     return await toCanvas(copy, {
       skipFonts: true,
       pixelRatio: 2,
-      backgroundColor: '#0a1b24',
+      backgroundColor: getComputedStyle(copy).getPropertyValue('--sea').trim() || '#0a1b24',
       style: { transform: 'none', position: 'relative' },
     })
   } finally {

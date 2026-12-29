@@ -44,11 +44,12 @@ export function coordinates(box: DOMRect, point: Point) {
   }
 }
 
+export type Handle = { index: number; vertex: boolean }
 type Actions = {
   offset: (delta: Point) => void
   scale: (factor: number, centre: Point) => void
-  preview: (index: number, at: Point | null) => void
-  drop: (index: number, at: Point) => void
+  preview: (handle: Handle | null, at: Point | null) => void
+  drop: (handle: Handle, at: Point) => void
 }
 
 // Keep pointer capture on the original button so an ordinary tap still
@@ -56,7 +57,7 @@ type Actions = {
 export function gestures(node: HTMLElement, actions: Actions) {
   const pointers = new Map<number, Point>()
   let start = { x: 0, y: 0 }
-  let index = -1
+  let handle: Handle | null = null
   let moved = false
   let pinching = false
   function down(e: PointerEvent) {
@@ -68,13 +69,16 @@ export function gestures(node: HTMLElement, actions: Actions) {
     pointers.set(e.pointerId, at)
     if (pointers.size > 1) {
       moved = pinching = true
-      actions.preview(index, null)
-      index = -1
+      actions.preview(null, null)
+      handle = null
       return
     }
     start = at
     moved = pinching = false
-    index = Number(target.dataset.index ?? -1)
+    handle =
+      target.dataset.index === undefined
+        ? null
+        : { index: Number(target.dataset.index), vertex: target.hasAttribute('data-vertex') }
   }
   function pinch(previous: Point, current: Point, id: number) {
     const other = [...pointers].find(([key]) => key !== id)?.[1]
@@ -92,16 +96,19 @@ export function gestures(node: HTMLElement, actions: Actions) {
     pointers.set(e.pointerId, at)
     moved = true
     if (pinching) return pinch(previous, at, e.pointerId)
-    if (index >= 0) actions.preview(index, coordinates(node.getBoundingClientRect(), at))
+    if (handle) actions.preview(handle, coordinates(node.getBoundingClientRect(), at))
     else actions.offset({ x: at.x - previous.x, y: at.y - previous.y })
   }
   function finish(e: PointerEvent) {
     if (!pointers.delete(e.pointerId)) return
-    if (index >= 0 && moved && e.type === 'pointerup') {
-      actions.drop(index, coordinates(node.getBoundingClientRect(), { x: e.clientX, y: e.clientY }))
+    if (handle && moved && e.type === 'pointerup') {
+      actions.drop(
+        handle,
+        coordinates(node.getBoundingClientRect(), { x: e.clientX, y: e.clientY }),
+      )
     }
-    actions.preview(index, null)
-    if (!pointers.size) index = -1
+    actions.preview(null, null)
+    if (!pointers.size) handle = null
   }
   function click(e: MouseEvent) {
     if (moved && e.detail !== 0) {

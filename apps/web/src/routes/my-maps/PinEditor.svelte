@@ -1,14 +1,12 @@
 <script lang="ts">
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
+  import Palette from './Palette.svelte'
   import ToolIcon from './ToolIcon.svelte'
   import { colors, deckName } from './atlas'
   import type { Editor } from './editor.svelte'
   let { fr, editor }: { fr: boolean; editor: Editor } = $props()
   let pin = $derived(editor.pin)
   let number = $derived(editor.selected + 1)
-  let names = $derived(
-    fr ? ['Or', 'Turquoise', 'Corail', 'Violet'] : ['Gold', 'Turquoise', 'Coral', 'Purple'],
-  )
 </script>
 
 <section
@@ -27,7 +25,7 @@
     <button
       aria-label={fr ? 'Descendre' : 'Move down'}
       title={fr ? 'Descendre' : 'Move down'}
-      disabled={number === editor.plan.pins.length}
+      disabled={number === editor.layer.pins.length}
       onclick={() => editor.shift(1)}><ToolIcon name="down" /></button
     >
     <button aria-label={fr ? 'Fermer le repère' : 'Close pin'} onclick={() => editor.pick(-1)}
@@ -50,28 +48,14 @@
     value={pin.note}
     oninput={(e) => editor.update({ note: e.currentTarget.value }, 'note')}
     onblur={editor.endField}></textarea>
-  <div class="row colors">
-    {#each colors as color, i (color)}
-      <button
-        style:--color={color}
-        aria-label={(fr ? 'Couleur ' : 'Color ') + (i + 1)}
-        title={names[i]}
-        aria-pressed={i === pin.color}
-        onclick={() => editor.update({ color: i })}
-      >
-        <span
-          >{#if i === pin.color}<ToolIcon name="check" size={16} />{/if}</span
-        >
-      </button>
-    {/each}
+  <Palette {fr} color={pin.color} icon={pin.icon} change={(patch) => editor.update(patch)} />
+  <div class="row actions">
     <button
       class="remove"
       aria-label={fr ? 'Retirer' : 'Remove'}
       title={fr ? 'Retirer le repère' : 'Remove pin'}
       onclick={() => editor.erase()}><ToolIcon name="delete" /></button
     >
-  </div>
-  <div class="row actions">
     <button aria-pressed={editor.moving} onclick={() => editor.toggleMove()}
       ><ToolIcon name="move" size={16} />{fr ? 'Déplacer' : 'Move'}</button
     >
@@ -96,8 +80,7 @@
     height: 48px;
     gap: 4px;
   }
-  .heading b,
-  .colors span {
+  .heading b {
     display: grid;
     place-items: center;
     width: 25px;
@@ -141,22 +124,11 @@
   .edit-pin :is(input, textarea)::placeholder {
     color: #9db1ba;
   }
-  .colors {
-    margin-left: -6px;
-  }
-  .colors span {
-    background: var(--color);
-  }
-  .colors button[aria-pressed='true'] span {
-    outline: 1px solid #e4f2ee;
-    outline-offset: 3px;
-  }
-  .colors .remove {
-    margin-left: auto;
+  .edit-pin .actions .remove {
     color: #ffaca7;
   }
   .actions {
-    gap: 12px;
+    gap: 3px;
     justify-content: space-between;
     margin-top: 3px;
   }

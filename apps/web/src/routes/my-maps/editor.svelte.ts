@@ -1,25 +1,54 @@
-import { colors, maxPins, swap, type Plan, type Pin, type Deck } from './atlas'
+import {
+  firstDeck,
+  initialLayer,
+  maxDrawings,
+  maxLayers,
+  maxPins,
+  maxVertices,
+  minimum,
+  newLayer,
+  swap,
+  type Plan,
+  type Pin,
+  type Deck,
+  type Layer,
+  type Tool,
+  type Position,
+  type Drawing,
+  type Shape,
+} from './atlas'
+import type { Point } from './camera'
 import type { Match } from './places'
 
 export function blank(chapter: number): Plan {
-  return { name: '', chapter, route: true, pins: [] }
+  return { name: '', chapter, layers: [newLayer()] }
 }
+type Snapshot = { plan: Plan; selected: number; deck: Deck; active: number; drawing: number }
 
-type Snapshot = { plan: Plan; selected: number; deck: Deck }
-type Position = Pick<Pin, 'x' | 'y' | 'deck'>
-
-// The history stores immutable plans. Focusing a marker and moving around the
-// chart do not create edits, but undo returns to the deck that was edited.
+// Focusing and panning are transient. A completed drawing, a drag or a typing
+// session each produce exactly one immutable history entry.
 export class Editor {
   plan = $state.raw<Plan>(blank(0))
   deck = $state<Deck>('tier-1')
   selected = $state(-1)
+  active = $state(0)
+  drawing = $state(-1)
   moving = $state(false)
+  tool = $state<Tool>('pin')
+  draft = $state.raw<Point[]>([])
+  shape = $derived<Shape | null>(this.tool === 'select' || this.tool === 'pin' ? null : this.tool)
+  canFinish = $derived(!!this.shape && this.draft.length >= minimum(this.shape))
   saved = $state.raw(this.plan)
   dirty = $derived(this.saved !== this.plan)
-  pin = $derived(this.plan.pins[this.selected])
+  layer = $derived(this.plan.layers[this.active])
+  pin = $derived(this.layer.pins[this.selected])
+  art = $derived(this.layer.drawings[this.drawing])
   past = $state.raw<Snapshot[]>([])
   future = $state.raw<Snapshot[]>([])
+  viewing = $state(false)
+  visibility = $state.raw<Record<number, boolean>>({})
+  collapsed = $state(false)
+  sheet = $state<'small' | 'medium' | 'large'>('medium')
   private field = ''
   focus = $state.raw<Position | null>(null)
 
@@ -30,33 +59,62 @@ export class Editor {
 
   reset(plan: Plan, deck?: Deck) {
     this.plan = this.saved = plan
-    this.selected = plan.pins.length ? 0 : -1
-    this.deck = deck ?? plan.pins[0]?.deck ?? 'tier-1'
+    this.active = initialLayer(plan)
+    this.selected = this.layer.visible && this.layer.pins.length ? 0 : -1
+    this.drawing = -1
+    this.deck = deck ?? firstDeck(this.layer) ?? 'tier-1'
     this.past = []
     this.future = []
     this.field = ''
     this.focus = null
-    this.moving = false
+    this.moving = this.viewing = this.collapsed = false
+    this.sheet = 'medium'
+    this.visibility = {}
+    this.tool = 'pin'
+    this.draft = []
   }
-
-  markSaved() {
+  markSaved(automatic = false) {
     this.saved = this.plan
-    this.field = ''
+    if (!automatic) this.field = ''
   }
-
+  view(on: boolean) {
+    this.viewing = on
+    this.visibility = {}
+    this.tool = on ? 'select' : 'pin'
+    this.pick(-1)
+    this.draft = []
+    if (!this.layer.visible) this.active = initialLayer(this.plan)
+  }
+  visible(i: number) {
+    return this.visibility[i] ?? this.plan.layers[i].visible
+  }
   private snapshot() {
-    return { plan: this.plan, deck: this.pin?.deck ?? this.deck, selected: this.selected }
+    return {
+      plan: this.plan,
+      deck: this.pin?.deck ?? this.deck,
+      selected: this.selected,
+      active: this.active,
+      drawing: this.drawing,
+    }
   }
   private restore(state: Snapshot) {
     this.plan = state.plan
+    this.active = state.active
     this.deck = state.deck
     this.selected = state.selected
+    this.drawing = state.drawing
     this.focus = this.pin?.deck === this.deck ? { ...this.pin } : null
     this.moving = false
     this.field = ''
+    this.draft = []
     this.changed()
   }
   undo() {
+    if (this.viewing) return
+    if (this.draft.length) {
+      this.draft = this.draft.slice(0, -1)
+      return
+    }
     const last = this.past.at(-1)
     if (!last) return
     this.future = [...this.future, this.snapshot()]
@@ -65,7 +123,7 @@ export class Editor {
   }
   redo() {
     const next = this.future.at(-1)
-    if (!next) return
+    if (!next || this.viewing || this.draft.length) return
     this.past = [...this.past, this.snapshot()]
     this.future = this.future.slice(0, -1)
     this.restore(next)
@@ -74,84 +132,201 @@ export class Editor {
     this.field = ''
   }
   edit(patch: Partial<Plan>, field = '') {
+    if (this.viewing) return
     if (!field || field !== this.field) this.past = [...this.past.slice(-79), this.snapshot()]
     this.field = field
     this.future = []
     this.plan = { ...this.plan, ...patch, chapter: Math.max(this.plan.chapter, this.cap()) }
     this.changed()
   }
+  patchLayer(patch: Partial<Layer>, field = '') {
+    const layers = this.plan.layers.slice()
+    layers[this.active] = { ...this.layer, ...patch }
+    this.edit({ layers }, field)
+  }
+  restyle(patch: Partial<Pick<Layer, 'color' | 'icon'>>) {
+    this.patchLayer({
+      ...patch,
+      pins: this.layer.pins.map((p) => ({ ...p, ...patch })),
+      drawings: this.layer.drawings.map((d) => ({ ...d, color: patch.color ?? d.color })),
+    })
+  }
+  activate(i: number) {
+    if (!this.plan.layers[i]) return
+    this.pick(-1, i)
+    this.draft = []
+  }
+  toggle(i: number) {
+    const visible = !this.visible(i)
+    if (this.viewing) this.visibility = { ...this.visibility, [i]: visible }
+    else this.edit({ layers: this.plan.layers.map((l, n) => (n === i ? { ...l, visible } : l)) })
+    if (visible) this.activate(i)
+    else if (this.active === i)
+      this.activate(
+        Math.max(
+          0,
+          this.plan.layers.findIndex((_, n) => this.visible(n)),
+        ),
+      )
+  }
+  addLayer(copy = false) {
+    if (this.viewing || this.plan.layers.length >= maxLayers) return
+    const next = copy
+      ? {
+          ...this.layer,
+          visible: true,
+          name: this.layer.name ? this.layer.name.slice(0, 56) + ' (2)' : '',
+        }
+      : newLayer(this.plan.layers.length)
+    this.edit({ layers: [...this.plan.layers, next] })
+    this.activate(this.plan.layers.length - 1)
+    this.tool = 'pin'
+  }
+  moveLayer(delta: number) {
+    const layers = swap(this.plan.layers, this.active, delta)
+    if (this.viewing || layers === this.plan.layers) return
+    this.edit({ layers })
+    this.active += delta
+  }
+  deleteLayer() {
+    if (this.viewing || this.plan.layers.length <= 1) return
+    this.edit({ layers: this.plan.layers.filter((_, n) => n !== this.active) })
+    this.activate(initialLayer(this.plan))
+  }
   update(patch: Partial<Pin>, field = '') {
     if (!this.pin) return
-    const pins = this.plan.pins.slice()
+    const pins = this.layer.pins.slice()
     pins[this.selected] = { ...this.pin, ...patch }
-    this.edit({ pins }, field)
+    this.patchLayer({ pins }, field)
   }
-  pick(index: number) {
+  reveal() {
+    this.collapsed = false
+    if (this.sheet === 'small') this.sheet = 'medium'
+  }
+  pick(index: number, layer = this.active) {
     this.field = ''
     this.moving = false
+    this.drawing = -1
+    this.active = layer
     this.selected = index
     if (!this.pin) {
       this.focus = null
       return
     }
+    this.draft = []
+    if (this.shape) this.tool = 'select'
     this.deck = this.pin.deck
     this.focus = { ...this.pin }
+    this.reveal()
   }
   toggleMove() {
     if (this.moving) this.pick(this.selected)
     else this.moving = !!this.pin
   }
   browse(deck: Deck) {
-    if (deck === this.deck) return
+    if (deck === this.deck || this.draft.length) return
     this.deck = deck
     if (!this.moving) this.selected = -1
+    this.drawing = -1
     this.focus = null
     this.field = ''
   }
-  add(at: Position, label = '') {
-    const pins = this.plan.pins
-    if (pins.length >= maxPins) return false
-    const pin = { ...at, label: label.slice(0, 60), note: '', color: pins.length % colors.length }
-    this.edit({ pins: [...pins, pin] })
-    this.selected = pins.length
+  add(at: Position, label = '', space?: string) {
+    const { pins, color, icon } = this.layer
+    if (this.viewing || pins.length >= maxPins) return false
+    const pin = { ...at, label: label.slice(0, 60), note: '', color, icon, ...(space && { space }) }
+    this.patchLayer({ pins: [...pins, pin], visible: true })
+    this.pick(pins.length)
     this.focus = null
-    this.deck = at.deck
-    this.moving = false
     return true
   }
-  place(at: Position) {
+  place(at: Position & { space?: string }) {
+    if (this.viewing || (!this.moving && this.tool === 'select')) {
+      this.pick(-1)
+      return true
+    }
+    if (this.shape) return this.vertex(at)
     if (!this.moving || !this.pin) return this.add(at)
-    this.update(at)
+    this.update({ ...at, space: at.space })
     this.focus = null
     this.moving = false
     return true
   }
   locate(match: Match) {
     if (match.index >= 0) {
-      this.pick(match.index)
+      this.pick(match.index, match.layer)
       return true
     }
-    const { x, y, deck, label } = match
-    if (!this.add({ x, y, deck }, label)) return false
+    const { x, y, deck, label, space } = match
+    if (!this.add({ x, y, deck }, label, space)) return false
     this.focus = { x, y, deck }
     return true
   }
-  drag(index: number, at: Position) {
-    if (!this.plan.pins[index]) return
-    this.selected = index
-    this.update(at)
+  drag(index: number, at: Position & { space?: string }) {
+    if (this.viewing || !this.layer.pins[index]) return
+    this.pick(index)
+    this.update({ ...at, space: at.space })
     this.focus = null
-    this.moving = false
   }
   shift(delta: number) {
-    const pins = swap(this.plan.pins, this.selected, delta)
-    if (pins === this.plan.pins) return
-    this.edit({ pins })
+    const pins = swap(this.layer.pins, this.selected, delta)
+    if (pins === this.layer.pins) return
+    this.patchLayer({ pins })
     this.pick(this.selected + delta)
   }
   erase() {
     if (!this.pin) return
-    this.edit({ pins: this.plan.pins.filter((_, i) => i !== this.selected) })
+    this.patchLayer({ pins: this.layer.pins.filter((_, i) => i !== this.selected) })
     this.pick(-1)
+  }
+  use(tool: Tool) {
+    if (this.viewing) return
+    this.pick(-1)
+    this.draft = []
+    this.tool = tool
+  }
+  vertex({ x, y, deck }: Position) {
+    if (!this.draft.length) this.deck = deck
+    if (this.deck !== deck) return false
+    if (this.layer.drawings.length >= maxDrawings || this.draft.length >= maxVertices) return false
+    const last = this.draft.at(-1)
+    if (last?.x !== x || last?.y !== y) this.draft = [...this.draft, { x, y }]
+    return true
+  }
+  finish() {
+    if (!this.canFinish || !this.shape || this.viewing) return
+    const drawing = {
+      kind: this.shape,
+      deck: this.deck,
+      points: this.draft,
+      color: this.layer.color,
+      label: '',
+    }
+    this.patchLayer({ drawings: [...this.layer.drawings, drawing], visible: true })
+    this.use('select')
+    this.selectDrawing(this.layer.drawings.length - 1)
+  }
+  selectDrawing(i: number, layer = this.active) {
+    this.activate(layer)
+    this.drawing = i
+    this.deck = this.art.deck
+    this.focus = { ...this.art.points[0], deck: this.deck }
+    this.reveal()
+  }
+  updateDrawing(patch: Partial<Drawing>, field = '') {
+    const drawings = this.layer.drawings.slice()
+    drawings[this.drawing] = { ...this.art, ...patch }
+    this.patchLayer({ drawings }, field)
+  }
+  moveVertex(index: number, point: Point) {
+    if (this.viewing || !this.art?.points[index]) return
+    const points = this.art.points.slice()
+    points[index] = point
+    this.updateDrawing({ points })
+    this.focus = null
+  }
+  removeDrawing() {
+    this.patchLayer({ drawings: this.layer.drawings.filter((_, i) => i !== this.drawing) })
+    this.drawing = -1
   }
 }

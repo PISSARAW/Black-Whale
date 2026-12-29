@@ -1,6 +1,7 @@
 .map-studio .chart {
   display: grid;
   min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-width: 0;
   background: #0a1a22;
@@ -55,6 +56,7 @@
   display: grid;
   min-width: 0;
   min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   background-color: #0a1b24;
   background-image:
@@ -370,4 +372,47 @@
     0 0 3px #00131b,
     1px 1px 2px #00131b,
     -1px -1px 2px #00131b;
+}
+.map-studio .chart-body {
+  position: relative;
+}
+.map-studio .sketch .chart-foot {
+  visibility: hidden;
+}
+.map-studio .surface.selecting {
+  cursor: grab;
+}
+.map-studio .decks button {
+  height: 44px;
+}
+.map-studio .chart-head {
+  padding: 12px 16px 0;
+}
+.map-studio .chart-head > div:first-child {
+  min-width: 0;
+}
+.map-studio .chart-head h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+@media (max-width: 960px) {
+  .map-studio .chart-head:not(.reading) > div:first-child {
+    display: none;
+  }
+  .map-studio .chart-head:not(.reading) {
+    justify-content: center;
+  }
+}
+@media (max-width: 780px) {
+  .map-studio .chart-head {
+    padding: 8px 6px 0;
+  }
+  .map-studio .chart-head.reading {
+    padding: 12px 14px 0;
+  }
+  .map-studio .decks button {
+    height: 39px;
+  }
 }

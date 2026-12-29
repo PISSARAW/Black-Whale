@@ -2,11 +2,16 @@ import { foldSearch } from '$lib/search/text'
 import { deckName, type Pin, type Deck, type Plan } from './atlas'
 
 export type Place = Pick<Pin, 'x' | 'y' | 'deck'> & {
+  space?: string
   name: string
   nameFr: string
   short?: [string, string]
 }
-export type Match = Pick<Pin, 'x' | 'y' | 'deck' | 'label'> & { index: number }
+export type Match = Pick<Pin, 'x' | 'y' | 'deck' | 'label'> & {
+  index: number
+  space?: string
+  layer?: number
+}
 
 export function results(
   places: Place[],
@@ -42,7 +47,13 @@ export function shortcuts(places: Place[], deck: Deck, fr: boolean) {
 }
 
 export function withoutNotes(plan: Plan): Plan {
-  return { ...plan, pins: plan.pins.map((p) => ({ ...p, note: '' })) }
+  return {
+    ...plan,
+    layers: plan.layers.map((layer) => ({
+      ...layer,
+      pins: layer.pins.map((p) => ({ ...p, note: '' })),
+    })),
+  }
 }
 
 // Each deck uses the 350 m wide blueprint frame. No scale is assigned to transfers.

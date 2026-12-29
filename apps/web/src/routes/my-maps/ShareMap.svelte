@@ -10,7 +10,8 @@
   let field: HTMLInputElement
   let include = $state(true)
   let result = $state('')
-  let hasNotes = $derived(plan.pins.some((p) => p.note.trim()))
+  let hasNotes = $derived(plan.layers.some((l) => l.pins.some((p) => p.note.trim())))
+  let count = $derived(plan.layers.reduce((n, l) => n + l.pins.length, 0))
   let url = $derived(
     location.origin + $link('/my-maps') + encode(include ? plan : withoutNotes(plan)),
   )
@@ -43,15 +44,15 @@
     <ShipIcon name="guide" />
     <div>
       <strong>{plan.name || (fr ? 'Carte sans titre' : 'Untitled map')}</strong><small
-        >Ch. {plan.chapter} · {plan.pins.length}
-        {fr ? 'repère' : 'pin'}{plan.pins.length > 1 ? 's' : ''}</small
+        >Ch. {plan.chapter} · {count}
+        {fr ? 'repère' : 'pin'}{count > 1 ? 's' : ''}</small
       >
     </div>
   </div>
   <p>
     {fr
-      ? 'Toute personne disposant du lien pourra lire cette version de la carte. Les modifications futures resteront sur ton appareil.'
-      : 'Anyone with this link can read this version of your map. Future changes will stay on this device.'}
+      ? 'Toute personne disposant du lien pourra lire cette version de la carte. Tous les calques, même masqués, sont inclus. Les modifications futures resteront sur ton appareil.'
+      : 'Anyone with this link can read this version of your map. All layers, including hidden ones, are included. Future changes will stay on this device.'}
   </p>
   {#if hasNotes}
     <label

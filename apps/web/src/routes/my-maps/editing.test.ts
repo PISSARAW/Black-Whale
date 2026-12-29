@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Editor, blank } from './editor.svelte'
-import { decode, encode, maxPins, type Plan } from './atlas'
+import { newLayer, decode, encode, maxPins, type Plan } from './atlas'
 import { routeStats, results, withoutNotes } from './places'
 import { placeCatalogue } from './places.server'
 import { compactLabels } from './labels'
@@ -10,7 +10,14 @@ const here = { deck: 'tier-1' as const, x: 100, y: 120 }
 const there = { deck: 'tier-2' as const, x: 120, y: 220 }
 const example: Plan = {
   ...blank(410),
-  pins: [{ ...here, label: 'Rendez-vous', note: 'Note confidentielle', color: 1 }],
+  layers: [
+    {
+      ...newLayer(),
+      pins: [
+        { ...here, label: 'Rendez-vous', note: 'Note confidentielle', color: 1, icon: 'number' },
+      ],
+    },
+  ],
 }
 const make = () =>
   new Editor(
@@ -38,7 +45,7 @@ describe('editing a personal map', () => {
     expect(editor.pin.label).toBe('Salle')
     editor.update({ color: 2 })
     expect(editor.future).toEqual([])
-    expect(example.pins[0].color).toBe(1)
+    expect(example.layers[0].pins[0].color).toBe(1)
   })
   it('moves a pin across decks and restores its previous position without duplicating it', () => {
     const editor = make()
@@ -46,7 +53,7 @@ describe('editing a personal map', () => {
     editor.moving = true
     editor.browse(there.deck)
     editor.place(there)
-    expect(editor.plan.pins).toHaveLength(1)
+    expect(editor.layer.pins).toHaveLength(1)
     expect(editor.pin).toMatchObject(there)
     editor.undo()
     expect(editor.pin).toMatchObject(here)
@@ -60,17 +67,17 @@ describe('editing a personal map', () => {
     expect(editor.place(there)).toBe(false)
     editor.reset(blank(359))
     editor.undo()
-    expect(editor.plan.pins).toEqual([])
+    expect(editor.layer.pins).toEqual([])
     expect(editor.dirty).toBe(false)
   })
   it('omits private notes without modifying the saved map', () => {
     const safe = decode(encode(withoutNotes(example)))!
-    expect(safe.pins[0].note).toBe('')
-    expect(safe.pins[0].label).toBe('Rendez-vous')
-    expect(example.pins[0].note).toBe('Note confidentielle')
+    expect(safe.layers[0].pins[0].note).toBe('')
+    expect(safe.layers[0].pins[0].label).toBe('Rendez-vous')
+    expect(example.layers[0].pins[0].note).toBe('Note confidentielle')
   })
   it('measures adjacent pins in metres and counts transfers separately', () => {
-    const p = example.pins[0]
+    const p = example.layers[0].pins[0]
     expect(routeStats([p, { ...p, x: p.x + 60, y: p.y + 80 }, { ...p, ...there }, p])).toEqual({
       metres: 35,
       transfers: 2,
@@ -85,9 +92,9 @@ describe('finding places', () => {
     const editor = make()
     editor.locate(justice)
     expect(editor.deck).toBe('tier-2')
-    const [own] = results(places, editor.plan.pins, { text: 'justice', fr: true, deck: 'tier-1' })
+    const [own] = results(places, editor.layer.pins, { text: 'justice', fr: true, deck: 'tier-1' })
     editor.locate(own)
-    expect(editor.plan.pins).toHaveLength(1)
+    expect(editor.layer.pins).toHaveLength(1)
     expect(results(places, [], { text: 'screening', fr: true, deck: 'tier-1' })[0].label).toBe(
       'Salle de projection',
     )
@@ -96,7 +103,9 @@ describe('finding places', () => {
   it('does not ship location names to readers using a cap or missing chapter data', async () => {
     expect(await placeCatalogue({ limit: 359, chapters: { last: 420 } })).toEqual([])
     expect(await placeCatalogue({ limit: null, chapters: null })).toEqual([])
-    expect(results([], example.pins, { text: 'rendez', fr: true, deck: 'tier-2' })[0].index).toBe(0)
+    expect(
+      results([], example.layers[0].pins, { text: 'rendez', fr: true, deck: 'tier-2' })[0].index,
+    ).toBe(0)
   })
   it('reserves the pin footprint when placing mobile labels', () => {
     const place = {

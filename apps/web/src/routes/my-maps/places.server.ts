@@ -52,6 +52,7 @@ export async function placeCatalogue(filter: {
     if (x < 0 || x > 1000 || y < 0 || y > 600) return []
     return [
       {
+        space: s.id,
         short: captions[s.id],
         deck: s.tierId,
         x: Math.round(x),

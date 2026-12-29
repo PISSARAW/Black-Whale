@@ -5,7 +5,7 @@ main.map-studio {
   --sidebar: clamp(314px, 25.5vw, 388px);
   display: flex;
   flex-direction: column;
-  min-height: 560px;
+  min-height: 400px;
   height: calc(100dvh - var(--header-height));
   background: #0a1a22;
   color: #f0f3ed;
@@ -58,7 +58,7 @@ main.map-studio {
   grid-column: 2;
   grid-row: 1;
 }
-.map-studio :is(.maps-bar, .maps-brand, .map-actions, .saved) {
+.map-studio :is(.maps-bar, .maps-brand, .map-actions) {
   display: flex;
   align-items: center;
 }
@@ -69,7 +69,7 @@ main.map-studio {
   border-bottom: 1px solid var(--rule);
   position: relative;
   z-index: 8;
-  min-height: 66px;
+  min-height: 56px;
   flex-shrink: 0;
 }
 .map-studio .maps-brand {
@@ -128,7 +128,7 @@ main.map-studio {
   width: 100%;
   justify-content: flex-start;
 }
-.map-studio .map-actions details button + button {
+.map-studio .map-actions details button.remove {
   color: #ffaaa7;
 }
 .map-studio summary::-webkit-details-marker {
@@ -142,31 +142,6 @@ main.map-studio {
 }
 .map-studio button.gold:hover:not(:disabled) {
   background: #ffe5a7;
-}
-.map-studio .saved {
-  min-width: 0;
-  overflow: auto;
-  padding-inline: 10px;
-  border-left: 1px solid var(--rule);
-  gap: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: #52666e transparent;
-}
-.map-studio .saved button {
-  color: var(--quiet);
-  min-width: min-content;
-}
-.map-studio .saved button svg {
-  width: 16px;
-}
-.map-studio .saved button span {
-  max-width: 145px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.map-studio .saved button[aria-pressed='true'] {
-  color: #e2f5ef;
-  background: #213943;
 }
 .map-studio .locked {
   display: grid;
@@ -197,43 +172,85 @@ main.map-studio {
   box-shadow: 0 2px 24px #0006;
   pointer-events: none;
 }
-@media (min-width: 781px) and (max-width: 1090px) {
+.app-shell:has(.map-studio) > .app-footer {
+  display: none;
+}
+.map-studio .maps-bar .fold {
+  margin-left: auto;
+  color: var(--quiet);
+  padding: 0 15px;
+}
+.map-studio .maps-bar .library {
+  color: #d7e8eb;
+}
+.map-studio .maps-bar .new {
+  padding: 0 6px;
+}
+.map-studio .maps-bar {
+  gap: 8px;
+}
+.map-studio .map-actions details {
+  position: static;
+}
+.map-studio .map-actions details > div {
+  right: 18px;
+}
+@media (min-width: 781px) {
+  .map-studio .workspace.folded {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .map-studio .folded .itinerary {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .map-studio .maps-bar .new span,
+  .map-studio .map-actions > button:not(.gold) span {
+    display: none;
+  }
   .map-studio .maps-bar {
-    gap: 8px;
+    gap: 4px;
     padding-right: 10px;
   }
-  .map-studio .map-actions button:not(.gold) span,
-  .map-studio .new span {
-    display: none;
+  .map-studio .map-actions {
+    gap: 4px;
   }
 }
 @media (max-width: 780px) {
   main.map-studio {
-    height: auto;
-    min-height: calc(100svh - var(--header-height));
+    min-height: 400px;
   }
   .map-studio .workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: clamp(340px, 46svh, 490px) auto;
-    align-content: start;
-    scroll-margin-top: var(--header-height);
+    grid-template-rows: minmax(0, 1fr) min(39dvh, 352px);
+    min-height: 0;
+  }
+  .map-studio .workspace.editing {
+    grid-template-rows: minmax(0, 1fr) min(46dvh, 416px);
+  }
+  .map-studio .workspace[data-sheet='small'] {
+    grid-template-rows: minmax(0, 1fr) 78px;
+  }
+  .map-studio .workspace[data-sheet='large'] {
+    grid-template-rows: minmax(0, 1fr) min(65dvh, calc(100% - 170px));
   }
   .map-studio .chart {
     grid-column: 1;
     grid-row: 1;
   }
-  .map-studio .maps-bar {
-    padding: 4px 8px 4px 4px;
-    gap: 0;
-    min-height: 54px;
-    flex-wrap: wrap;
+  .map-studio .maps-brand .fold,
+  .map-studio .maps-bar .new,
+  .map-studio .maps-bar .library span,
+  .map-studio .map-actions > button span {
+    display: none;
   }
   .map-studio .maps-brand {
     width: auto;
+    min-width: 0;
     border: 0;
     gap: 6px;
-    padding: 0;
     flex: 1;
+    padding: 0;
   }
   .map-studio .maps-brand h1 {
     font-size: 0.98rem;
@@ -242,53 +259,42 @@ main.map-studio {
     width: 34px;
   }
   .map-studio .maps-brand > svg {
-    width: 24px;
+    width: 23px;
+  }
+  .map-studio .maps-bar {
+    padding: 3px 8px 3px 4px;
+    gap: 0;
+    min-height: 50px;
   }
   .map-studio .map-actions {
-    gap: 3px;
+    gap: 2px;
     margin: 0;
   }
-  .map-studio .maps-bar :is(.map-actions > button, .new) span {
-    display: none;
-  }
-  .map-studio .maps-bar :is(.map-actions > button, .new, summary) {
+  .map-studio .maps-bar :is(.map-actions > button, .library, summary) {
     padding: 0;
     width: 40px;
-    height: 41px;
+    height: 40px;
   }
-  .map-studio .saved {
-    order: 6;
-    flex-basis: 100%;
-    margin-top: 4px;
-    padding: 3px 4px;
-    border: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .map-studio .saved button {
-    min-height: 38px;
-    padding-inline: 8px;
+  .map-studio .map-actions details > div {
+    right: 8px;
   }
 }
-@media (max-width: 385px) {
+@media (max-width: 375px) {
   .map-studio .maps-brand > svg {
     display: none;
   }
-  .map-studio .maps-brand {
-    gap: 3px;
-  }
   .map-studio .maps-brand h1 {
-    font-size: 0.88rem;
+    font-size: 0.87rem;
   }
-  .map-studio .maps-bar :is(.map-actions > button, .new, summary) {
+  .map-studio .maps-brand {
+    gap: 2px;
+  }
+  .map-studio .maps-bar :is(.map-actions > button, .library, summary) {
     width: 37px;
   }
 }
-
-@media (max-width: 780px) {
-  .map-studio .workspace.editing {
-    grid-template-rows: clamp(310px, 41svh, 440px) auto;
-  }
-  .map-studio .workspace.editing .chart-hint:not(.moving) {
-    display: none;
+@media (max-height: 600px) and (max-width: 780px) {
+  .map-studio .workspace:not([data-sheet='small']) {
+    grid-template-rows: minmax(0, 1fr) min(42dvh, calc(100% - 165px));
   }
 }

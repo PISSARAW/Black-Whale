@@ -1,5 +1,6 @@
 import { it, expect } from 'vitest'
 import {
+  newLayer,
   decode,
   encode,
   library,
@@ -10,10 +11,21 @@ import {
   type Pin,
   type Plan,
 } from './atlas'
-const pin: Pin = { x: 401, y: 135, color: 0, label: 'Entrée', note: '第1階 鯨', deck: 'tier-1' }
-const plan: Plan = { name: 'L’enquête', chapter: 410, route: true, pins: [pin] }
+const pin: Pin = {
+  x: 401,
+  y: 135,
+  color: 0,
+  icon: 'number',
+  label: 'Entrée',
+  note: '第1階 鯨',
+  deck: 'tier-1',
+}
+const plan: Plan = { name: 'L’enquête', chapter: 410, layers: [{ ...newLayer(), pins: [pin] }] }
 it('round trips every deck with Unicode notes and a URL-safe fragment', () => {
-  const full = { ...plan, pins: decks.map((deck) => ({ ...pin, deck })) }
+  const full = {
+    ...plan,
+    layers: [{ ...newLayer(), pins: decks.map((deck) => ({ ...pin, deck })) }],
+  }
   expect(decode(encode(full))).toEqual(full)
   expect(new Set(decks.map(deckName)).size).toBe(11)
 })
@@ -37,12 +49,18 @@ it('rejects invalid coordinates, arbitrary asset keys and excessive notes', () =
     { deck: '__proto__' },
     { note: 'z'.repeat(241) },
   ]) {
-    expect(() => library(JSON.stringify([{ ...plan, pins: [{ ...pin, ...bad }] }]))).toThrow()
+    expect(() =>
+      library(
+        JSON.stringify([{ ...plan, layers: [{ ...newLayer(), pins: [{ ...pin, ...bad }] }] }]),
+      ),
+    ).toThrow()
   }
 })
 it('bounds library and pin count and validates chapter', () => {
   expect(() => library(JSON.stringify(Array(31).fill(plan)))).toThrow()
-  expect(() => encode({ ...plan, pins: Array(41).fill(pin) })).toThrow()
+  expect(() =>
+    encode({ ...plan, layers: [{ ...newLayer(), pins: Array(41).fill(pin) }] }),
+  ).toThrow()
   expect(() => encode({ ...plan, chapter: NaN })).toThrow()
   expect(library(null)).toEqual([])
 })

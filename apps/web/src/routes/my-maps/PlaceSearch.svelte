@@ -14,7 +14,13 @@
   let open = $state(false)
   let active = $state(0)
   let input: HTMLInputElement
-  let rows = $derived(results(places, editor.plan.pins, { text, fr, deck: editor.deck }))
+  let rows = $derived.by(() => {
+    const query = { text, fr, deck: editor.deck }
+    const pins = editor.plan.layers.flatMap((layer, i) =>
+      editor.visible(i) ? results([], layer.pins, query).map((row) => ({ ...row, layer: i })) : [],
+    )
+    return [...pins, ...results(places, [], query)].slice(0, 8)
+  })
   let showing = $derived(open && !!text.trim())
   let hint = $derived(
     places.length
@@ -124,8 +130,9 @@
   .field {
     display: flex;
     align-items: center;
-    color: #45616a;
-    background: #f7f3e7;
+    color: #b6cdd5;
+    background: #142b35;
+    border: 1px solid #39525d;
     padding: 0 4px 0 12px;
     border-radius: 8px;
     gap: 8px;
@@ -140,12 +147,12 @@
     height: 44px;
     background: none;
     border: 0;
-    color: #101e22;
+    color: #ecf4f2;
     outline: none;
     padding: 0;
   }
   .field input::placeholder {
-    color: #465e64;
+    color: #b6c8cf;
   }
   .field button {
     width: 36px;

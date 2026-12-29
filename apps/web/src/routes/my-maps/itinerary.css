@@ -5,12 +5,20 @@
   min-width: 0;
   min-height: 0;
   border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+.map-studio .panel-scroll {
+  min-height: 0;
   overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding-bottom: env(safe-area-inset-bottom);
   scrollbar-width: thin;
   scrollbar-color: #45606a transparent;
 }
 .map-studio .document {
-  padding: 21px 18px 17px;
+  padding: 16px 18px 13px;
 }
 .map-studio .map-name {
   display: flex;
@@ -75,68 +83,6 @@
   font-weight: 500;
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
-}
-.map-studio .itinerary-head label {
-  font-size: 0.8rem;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  cursor: pointer;
-}
-.map-studio .itinerary-head input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.map-studio .itinerary-head label span {
-  width: 31px;
-  height: 18px;
-  border-radius: 20px;
-  background: #48606b;
-  padding: 3px;
-}
-.map-studio .itinerary-head label span::after {
-  display: block;
-  content: '';
-  border-radius: 50%;
-  height: 12px;
-  width: 12px;
-  background: #f3f5ef;
-}
-.map-studio .itinerary-head input:checked + span {
-  background: #7adcca;
-}
-.map-studio .itinerary-head input:checked + span::after {
-  background: #0d2f2c;
-  transform: translateX(13px);
-}
-.map-studio .itinerary-head input:focus-visible + span {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-.map-studio .empty {
-  text-align: center;
-  padding: clamp(12px, 4.7vh, 52px) 25px clamp(22px, 5vh, 52px);
-}
-.map-studio .empty svg {
-  margin: 0 auto 15px;
-}
-.map-studio .empty h3 {
-  font-size: 1.03rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.map-studio .empty p {
-  color: var(--quiet);
-  font-size: 0.86rem;
-  line-height: 1.65;
-  max-width: 245px;
-  margin: 6px auto 0;
 }
 .map-studio .quick {
   padding: 18px;
@@ -224,7 +170,7 @@
   margin-top: 3px;
   font-weight: 400;
 }
-.map-studio .stops svg {
+.map-studio .stops button > svg {
   color: #9bb7be;
   width: 16px;
 }
@@ -254,7 +200,7 @@
     grid-column: auto;
     border: 0;
     border-top: 1px solid var(--rule);
-    overflow: visible;
+    overflow: hidden;
   }
   .map-studio .document {
     padding: 12px;
@@ -283,15 +229,64 @@
     min-height: 44px;
     padding-inline: 12px;
   }
-  .map-studio .empty {
-    padding: 17px 18px 24px;
-  }
-  .map-studio .empty svg {
-    width: 108px;
-    height: 42px;
-    margin-bottom: 9px;
-  }
   .map-studio .quick {
     padding: 14px;
+  }
+}
+.map-studio .document h2 {
+  flex: 1;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.map-studio .info {
+  padding: 12px 18px;
+  background: #142b35;
+  border-left: 3px solid var(--gold);
+  overflow-wrap: anywhere;
+}
+.map-studio .info > button {
+  float: right;
+  width: 36px;
+  height: 32px;
+}
+.map-studio .info h3 {
+  font-size: 1rem;
+}
+.map-studio .info p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+.map-studio .info input {
+  font-size: 1rem;
+  color: #fff;
+  background: #091b23;
+  border: 1px solid #385360;
+  border-radius: 6px;
+  padding: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+.map-studio .info > div:last-child {
+  display: flex;
+  justify-content: space-between;
+}
+.map-studio .info > div:last-child button {
+  min-height: 36px;
+  color: var(--gold);
+  gap: 8px;
+}
+.map-studio .quick button span {
+  overflow-wrap: anywhere;
+}
+.map-studio .quick b svg {
+  color: inherit !important;
+}
+@media (max-width: 780px) {
+  .map-studio .itinerary .document {
+    padding: 5px 12px 10px;
+  }
+  .map-studio .itinerary .status {
+    max-width: 38%;
+    text-align: right;
   }
 }

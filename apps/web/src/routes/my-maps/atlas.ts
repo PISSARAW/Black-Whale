@@ -1,3 +1,5 @@
+import type { Point } from './camera'
+
 export const decks = [
   'tier-1',
   'tier-1-b',
@@ -12,18 +14,78 @@ export const decks = [
   'tier-5-b',
 ] as const
 export type Deck = (typeof decks)[number]
-export const colors = ['#ffd064', '#77e4db', '#ff8186', '#c4a4ff'] as const
-export type Pin = { deck: Deck; x: number; y: number; label: string; note: string; color: number }
-export type Plan = { name: string; chapter: number; pins: Pin[]; route: boolean }
+export const colors = [
+  '#ffd064',
+  '#77e4db',
+  '#ff8186',
+  '#c4a4ff',
+  '#85baff',
+  '#a8df83',
+  '#ffa668',
+] as const
+export const symbols = ['number', 'person', 'star', 'flag', 'danger', 'eye', 'key'] as const
+export type SymbolName = (typeof symbols)[number]
+export type Position = Point & { deck: Deck }
+export type Pin = Position & {
+  label: string
+  note: string
+  color: number
+  icon: SymbolName
+  space?: string
+}
+export const shapes = ['line', 'arrow', 'zone'] as const
+export type Shape = (typeof shapes)[number]
+export type Drawing = { kind: Shape; deck: Deck; points: Point[]; label: string; color: number }
+export type Tool = 'select' | 'pin' | Shape
+export type Layer = {
+  name: string
+  visible: boolean
+  color: number
+  icon: SymbolName
+  mode: 'direct' | 'ship' | 'manual'
+  pins: Pin[]
+  drawings: Drawing[]
+}
+export type Plan = { name: string; chapter: number; layers: Layer[]; modified?: number }
 export const storageKey = 'black-whale.my-maps.v1'
 export const maxPins = 40
 export const maxPlans = 30
+export const maxLayers = 10
+export const maxDrawings = 20
+export const maxVertices = 64
+export const maxFileSize = 2_000_000
+export function newLayer(index = 0): Layer {
+  return {
+    name: '',
+    visible: true,
+    color: index % colors.length,
+    icon: 'number',
+    mode: 'direct',
+    pins: [],
+    drawings: [],
+  }
+}
 export function isDeck(value: unknown): value is Deck {
   return decks.some((d) => d === value)
 }
 export function deckName(deck: Deck) {
   const suffix = deck.slice(5).replace('-', '').toUpperCase()
   return suffix.length === 1 && deck !== 'tier-2' ? suffix + 'A' : suffix
+}
+export function layerName(layer: Layer, index: number, fr: boolean) {
+  return layer.name.trim() || (fr ? 'Calque ' : 'Layer ') + (index + 1)
+}
+export function firstDeck(layer: Layer) {
+  return layer.pins[0]?.deck ?? layer.drawings[0]?.deck
+}
+export function initialLayer(plan: Plan) {
+  const index = plan.layers.findIndex((l) => l.visible && firstDeck(l))
+  return index < 0
+    ? Math.max(
+        0,
+        plan.layers.findIndex((l) => l.visible),
+      )
+    : index
 }
 function bounded(value: unknown, max: number): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max
@@ -32,44 +94,98 @@ function field(value: unknown, max: number) {
   if (typeof value !== 'string' || value.length > max) throw Error('field')
   return value.trim()
 }
-function pin(value: Pin): Pin {
-  const { deck, x, y, color } = value
-  if (!isDeck(deck) || !bounded(x, 1000) || !bounded(y, 600) || !bounded(color, colors.length - 1))
-    throw Error('point')
-  return { deck, x, y, color, label: field(value.label, 60), note: field(value.note, 240) }
+function list<T>(values: T[], max: number, min = 0) {
+  if (!Array.isArray(values) || values.length < min || values.length > max) throw Error('list')
+  return values
 }
-function plan(value: Plan): Plan {
-  const { chapter, route, pins } = value
-  if (
-    !bounded(chapter, 99999) ||
-    typeof route !== 'boolean' ||
-    !Array.isArray(pins) ||
-    pins.length > maxPins
-  )
-    throw Error('plan')
-  return { name: field(value.name, 64), chapter, route, pins: pins.map(pin) }
+function point({ x, y }: Point) {
+  if (!bounded(x, 1000) || !bounded(y, 600)) throw Error('point')
+  return { x, y }
+}
+function style({ color, icon }: Pick<Pin, 'color' | 'icon'>) {
+  if (!bounded(color, colors.length - 1) || !symbols.includes(icon)) throw Error('style')
+  return { color, icon }
+}
+function pin(value: Pin): Pin {
+  const { deck, space } = value
+  if (!isDeck(deck)) throw Error('deck')
+  return {
+    deck,
+    ...point(value),
+    ...style(value),
+    label: field(value.label, 60),
+    note: field(value.note, 240),
+    ...(space !== undefined && { space: field(space, 160) }),
+  }
+}
+export function minimum(kind: Shape) {
+  return kind === 'zone' ? 3 : 2
+}
+function drawing(value: Drawing): Drawing {
+  const { kind, deck, color } = value
+  if (!shapes.includes(kind) || !isDeck(deck) || !bounded(color, colors.length - 1))
+    throw Error('drawing')
+  return {
+    kind,
+    deck,
+    color,
+    label: field(value.label, 60),
+    points: list(value.points, maxVertices, minimum(kind)).map(point),
+  }
+}
+function layer(value: Layer): Layer {
+  const { visible, mode } = value
+  if (typeof visible !== 'boolean' || !['direct', 'ship', 'manual'].includes(mode))
+    throw Error('layer')
+  return {
+    name: field(value.name, 60),
+    visible,
+    mode,
+    ...style(value),
+    pins: list(value.pins, maxPins).map(pin),
+    drawings: list(value.drawings, maxDrawings).map(drawing),
+  }
+}
+
+// A v1 document was a single numbered itinerary. Migrate at the boundary, so
+// old links, files and local libraries use the same editor and validation.
+export function readPlan(value: Plan & { route?: boolean; pins?: Pin[] }): Plan {
+  const { chapter, modified } = value
+  if (!bounded(chapter, 99999)) throw Error('chapter')
+  const name = field(value.name, 64)
+  if (value.layers === undefined) {
+    if (typeof value.route !== 'boolean' || !value.pins) throw Error('plan')
+    const pins = list(value.pins, maxPins).map((p) => pin({ ...p, icon: 'number' }))
+    return {
+      name,
+      chapter,
+      layers: [{ ...newLayer(), mode: value.route ? 'direct' : 'manual', pins }],
+    }
+  }
+  if (modified !== undefined && !bounded(modified, 8640000000000000)) throw Error('date')
+  return {
+    name,
+    chapter,
+    layers: list(value.layers, maxLayers, 1).map(layer),
+    ...(modified !== undefined && { modified }),
+  }
 }
 export function library(raw: string | null): Plan[] {
-  const list = JSON.parse(raw ?? '[]')
-  if (!Array.isArray(list) || list.length > maxPlans) throw Error('library')
-  return list.map(plan)
+  return list<Plan>(JSON.parse(raw ?? '[]'), maxPlans).map(readPlan)
 }
 export function encode(value: Plan) {
-  const bytes = new TextEncoder().encode(JSON.stringify(plan(value)))
-  return (
-    '#map1=' +
-    btoa(String.fromCharCode(...bytes))
-      .replaceAll('+', '-')
-      .replaceAll('/', '_')
-      .replace(/=+$/, '')
-  )
+  const bytes = new TextEncoder().encode(JSON.stringify(readPlan(value)))
+  let binary = ''
+  for (let i = 0; i < bytes.length; i += 8192)
+    binary += String.fromCharCode(...bytes.subarray(i, i + 8192))
+  return '#map2=' + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
 }
 export function decode(hash: string): Plan | null {
-  if (hash.length > 100000 || !/^#map1=[A-Za-z0-9_-]+$/.test(hash)) return null
+  if (hash.length > maxFileSize || !/^#map[12]=[A-Za-z0-9_-]+$/.test(hash)) return null
   try {
     const raw = atob(hash.slice(6).replaceAll('-', '+').replaceAll('_', '/'))
     const bytes = Uint8Array.from(raw, (c) => c.charCodeAt(0))
-    return plan(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)))
+    return readPlan(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)))
   } catch {
     return null
   }
@@ -80,11 +196,11 @@ export function segments(pins: Pin[], deck: Deck) {
     return p.deck === deck && next?.deck === deck ? [{ p, next, i }] : []
   })
 }
-export function swap(pins: Pin[], index: number, delta: number) {
+export function swap<T>(items: T[], index: number, delta: number) {
   const next = index + delta
-  if (!pins[index] || !pins[next]) return pins
-  const copy = pins.slice()
-  copy[index] = pins[next]
-  copy[next] = pins[index]
+  if (!items[index] || !items[next]) return items
+  const copy = items.slice()
+  copy[index] = items[next]
+  copy[next] = items[index]
   return copy
 }

@@ -1,7 +1,7 @@
 import { readDataFile } from './data-files'
 import { readIdentityRevealChapter, readCharacterCatalogue } from './character-visibility'
 import { relations } from './warRelations'
-import { royalHouseholds, royalNote } from './royalRegister'
+import { royalApartments, royalHouseholds, royalNote } from './royalRegister'
 import { foldSearch } from '$lib/search/text'
 import type { Locale } from '$lib/i18n/config'
 
@@ -58,6 +58,7 @@ export async function council(chapter: number, locale: Locale = 'en') {
   const princes = people.filter((person) => person.id.startsWith('prince-'))
   const known = new Map(princes.map((p) => [p.id, p.canonicalName]))
   known.set('justice-bureau', justiceName(locale))
+  const apartment = await royalApartments(chapter)
   const queens = royalHouseholds(people)
   const visible = relations(locale).filter(
     (edge) => edge.chapter <= chapter && known.has(edge.from) && known.has(edge.to),
@@ -71,6 +72,7 @@ export async function council(chapter: number, locale: Locale = 'en') {
         name: p.canonicalName,
         rank,
         first: chapterNumber(p.firstAppearanceChapterId),
+        room: apartment(rank),
         queen: queens.get(rank) ?? null,
         note: royalNote(p.id, chapter, locale),
         status: politicalStatus(p, chapter),

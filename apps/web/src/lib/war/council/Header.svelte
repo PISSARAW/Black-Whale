@@ -10,7 +10,21 @@
     max,
     since,
     view,
-  }: { fr: boolean; chapter: number; max: number; since: number; view: View } = $props()
+    hasRooms,
+    ready,
+    query = $bindable(),
+    onsearch,
+  }: {
+    fr: boolean
+    chapter: number
+    max: number
+    since: number
+    view: View
+    hasRooms: boolean
+    ready: boolean
+    query: string
+    onsearch: () => void
+  } = $props()
   let menu: HTMLDetailsElement
   const minimum = $derived(Math.min(340, chapter))
   const chapters = $derived(Array.from({ length: max - minimum + 1 }, (_, i) => max - i))
@@ -31,46 +45,96 @@
     menu.open = false
     menu.querySelector('summary')?.focus()
   }
+
+  const views = [
+    ['plan', 'plan', 'Plan', 'Plan'],
+    ['succession', 'portraits', 'Succession', 'Succession'],
+    ['queens', 'tree', 'Par reine', 'By queen'],
+    ['ties', 'seal', 'Liens politiques', 'Political ties'],
+  ] as const
+  function destination(key: View) {
+    return $link(
+      warPages.council.path + '?chapter=' + chapter + (key === 'plan' ? '' : '&group=' + key),
+    )
+  }
+  const hint = $derived(
+    hasRooms
+      ? fr
+        ? 'Prince, reine ou chambre'
+        : 'Prince, queen or room'
+      : fr
+        ? 'Nom ou rang'
+        : 'Name or rank',
+  )
+  function searchKey(event: KeyboardEvent) {
+    if (event.key === 'Escape') query = ''
+    if (event.key === 'Enter' && query.trim()) onsearch()
+  }
 </script>
 
 <svelte:window onclick={dismiss} onfocusin={dismiss} onkeydown={escapeMenu} />
-{#snippet navigation()}
-  <nav aria-label={fr ? 'Guerre de succession' : 'Succession War'}>
-    {#each links as item (item.href)}
-      <a href={item.href}>{item.title}</a>
+<header class="mast">
+  <h1 class="sr-only">{warPages.council.title[fr ? 'fr' : 'en']}</h1>
+  <details bind:this={menu}>
+    <summary class="wordmark"
+      ><Emblem name="crown" size={29} />{fr ? 'Conseil royal' : 'Royal council'}<Emblem
+        name="down"
+        size={16}
+      /></summary
+    >
+    <nav aria-label={fr ? 'Guerre de succession' : 'Succession War'}>
+      {#each links as item (item.href)}
+        <a href={item.href} onclick={() => (menu.open = false)}>{item.title}</a>
+      {/each}
+    </nav>
+  </details>
+  <label class="search-field">
+    <Emblem name="search" size={23} />
+    <input
+      type="search"
+      maxlength="80"
+      disabled={!ready}
+      bind:value={query}
+      aria-label={hint}
+      placeholder={hint}
+      onkeydown={searchKey}
+    />
+  </label>
+  <nav class="council-views" aria-label={fr ? 'Présentation du conseil' : 'Council views'}>
+    {#each views as [key, icon, french, english] (key)}
+      {#if hasRooms || key !== 'plan'}
+        {@const label = fr ? french : english}
+        <a
+          href={destination(key)}
+          aria-current={view === key ? 'page' : undefined}
+          aria-label={label}
+          data-sveltekit-noscroll
+          onclick={() => (query = '')}
+        >
+          <Emblem name={icon} size={20} />
+          {#if key === 'ties'}<span class="short">{fr ? 'Politique' : 'Ties'}</span><span
+              class="long">{label}</span
+            >{:else}<span>{label}</span>{/if}
+        </a>
+      {/if}
     {/each}
   </nav>
-{/snippet}
-<header>
-  <div class="council-strip">
-    <a class="wordmark" href={$link(warPages.council.path + '?chapter=' + chapter)}>
-      <Emblem name="crown" size={29} />{fr ? 'Conseil royal' : 'Royal council'}
-    </a>
-    <div class="wide-nav">{@render navigation()}</div>
-    <details bind:this={menu}>
-      <summary>{fr ? 'Autres vues' : 'More views'} <Emblem name="down" size={17} /></summary>
-      {@render navigation()}
-    </details>
-  </div>
-  <div class="council-title">
-    <h1>{warPages.council.title[fr ? 'fr' : 'en']}</h1>
-    <form method="GET" action={$link(warPages.council.path)}>
-      {#if view !== 'succession'}<input type="hidden" name="group" value={view} />{/if}
-      <label class="chapter-picker">
-        <Emblem name="book" size={23} />
-        {fr ? 'Chapitre' : 'Chapter'}
-        {chapter}
-        <Emblem name="down" size={16} />
-        <select
-          name="chapter"
-          aria-label={fr ? 'Dernier chapitre lu' : 'Last chapter read'}
-          value={chapter}
-          onchange={(e) => e.currentTarget.form?.requestSubmit()}
-        >
-          {#each chapters as number (number)}<option value={number}>{number}</option>{/each}
-        </select>
-      </label>
-      <noscript><button type="submit">{fr ? 'Afficher' : 'Show'}</button></noscript>
-    </form>
-  </div>
+  <form method="GET" action={$link(warPages.council.path)}>
+    {#if view !== 'plan'}<input type="hidden" name="group" value={view} />{/if}
+    <label class="chapter-picker">
+      <Emblem name="book" size={23} />
+      <span>{fr ? 'Chapitre' : 'Chapter'}</span>
+      {chapter}
+      <Emblem name="down" size={16} />
+      <select
+        name="chapter"
+        aria-label={fr ? 'Dernier chapitre lu' : 'Last chapter read'}
+        value={chapter}
+        onchange={(e) => e.currentTarget.form?.requestSubmit()}
+      >
+        {#each chapters as number (number)}<option value={number}>{number}</option>{/each}
+      </select>
+    </label>
+    <noscript><button type="submit">{fr ? 'Afficher' : 'Show'}</button></noscript>
+  </form>
 </header>

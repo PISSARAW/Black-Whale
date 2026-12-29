@@ -1,6 +1,17 @@
 import { expect, it } from 'vitest'
 import { council } from '$lib/server/warPeople'
-import { byQueen, matches, politicalLinks, rankTitle, shortName } from './model'
+import { readDataFile } from '$lib/server/data-files'
+import { readableEvent } from '$lib/server/eventReveals'
+import { readShipUrlState } from '../../../routes/ship/shipUrlState'
+import {
+  byQueen,
+  connections,
+  councilView,
+  matches,
+  politicalLinks,
+  rankTitle,
+  shortName,
+} from './model'
 
 it('partitions the 14 princes by their official household, preserving the order of succession', async () => {
   const princes = await council(420, 'fr')
@@ -53,4 +64,43 @@ it('keeps a single copy of each political tie and supports institutions outside 
   expect(politicalLinks(roster, '4')[0].from?.rank).toBe(1)
   expect(politicalLinks(roster, 'justice')[0]).toMatchObject({ from: undefined, to: { rank: 11 } })
   expect(politicalLinks(await council(379), 'justice')).toEqual([])
+})
+
+it('opens the plan only when the apartments can be shown and keeps explicit register views', async () => {
+  const early = await council(362)
+  expect(early.every((p) => !p.room)).toBe(true)
+  expect(councilView('plan', false)).toBe('succession')
+  expect(councilView(null, true)).toBe('plan')
+  expect(councilView('succession', true)).toBe('succession')
+  expect(councilView('queens', true)).toBe('queens')
+  expect(councilView('ties', false)).toBe('ties')
+  const princes = await council(363)
+  expect(princes.filter((p) => matches(p, '1004')).map((p) => p.rank)).toEqual([4])
+  expect(princes.filter((p) => matches(p, 'Duazul')).map((p) => p.rank)).toEqual([2, 5, 7, 9])
+  expect(connections(princes[1], princes, false).map((p) => p.rank)).toEqual([5, 7, 9])
+  expect(connections(princes[0], princes, true).map((p) => p.rank)).toEqual([4])
+  expect(connections(princes[9], princes, true)).toEqual([])
+})
+
+it('links the assigned apartments to real Ship locations at an accessible point in the voyage', async () => {
+  const locations = (
+    await readDataFile<{ id: string; parentLocationId: string | null }[]>(
+      'locations/locations.json',
+    )
+  ).map((l) => ({ ...l, slug: l.id }))
+  for (const chapter of [363, 368, 383, 392, 393, 420]) {
+    const princes = await council(chapter)
+    for (const prince of princes) {
+      const room = prince.room!
+      const url = new URL(room.href, 'https://example.test')
+      expect(room.number).toBe(1000 + prince.rank)
+      expect(readShipUrlState(url, locations)).toMatchObject({
+        tier: 'tier-1',
+        location: 'tier-1-royal-residential-sector-room-' + room.number,
+      })
+      const event = url.searchParams.get('eventId')!
+      expect(readableEvent(event, chapter)).toBe(true)
+      expect(Number(event.split('-')[1])).toBeLessThanOrEqual(chapter)
+    }
+  }
 })

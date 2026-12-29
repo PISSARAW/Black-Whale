@@ -5,7 +5,7 @@ export type Prince = Awaited<ReturnType<typeof council>>[number]
 export type Queen = NonNullable<Prince['queen']>
 export type Royal = Prince | Queen
 export type Tie = Prince['ties'][number]
-export type View = 'succession' | 'queens' | 'ties'
+export type View = 'plan' | 'succession' | 'queens' | 'ties'
 
 export function shortName(person: Royal) {
   return person.name.replace(/ Hui Guo Rou$/, '')
@@ -42,8 +42,10 @@ export function byQueen(princes: Prince[]) {
 
 export function matches(person: Royal, query: string) {
   const key = foldSearch(query)
-  if (/^\d+$/.test(key)) return person.rank === Number(key)
-  return foldSearch(person.name).includes(key)
+  if (/^\d+$/.test(key))
+    return person.rank === Number(key) || ('room' in person && person.room?.number === Number(key))
+  if (foldSearch(person.name).includes(key)) return true
+  return 'queen' in person && !!person.queen && foldSearch(person.queen.name).includes(key)
 }
 
 export function politicalLinks(princes: Prince[], query: string) {
@@ -62,4 +64,18 @@ export function politicalLinks(princes: Prince[], query: string) {
       }),
     )
     .sort((a, b) => a.tie.chapter - b.tie.chapter)
+}
+
+export function councilView(group: string | null, hasRooms: boolean): View {
+  if (group === 'queens' || group === 'ties' || group === 'succession') return group
+  return hasRooms ? 'plan' : 'succession'
+}
+
+export function connections(person: Royal, princes: Prince[], politics: boolean) {
+  if (politics && 'ties' in person) {
+    const ids = new Set(person.ties.flatMap(({ from, to }) => [from, to]))
+    return princes.filter((p) => p.id !== person.id && ids.has(p.id))
+  }
+  const queen = 'queen' in person ? person.queen : person
+  return princes.filter((p) => queen && p.queen?.id === queen.id && p.id !== person.id)
 }

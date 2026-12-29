@@ -1,3 +1,5 @@
+import { readDataFile } from './data-files'
+import { readableEvent } from './eventReveals'
 import type { Locale } from '$lib/i18n/config'
 
 // Registered households, in order of marriage. This is the official family tree,
@@ -102,4 +104,23 @@ export function royalNote(id: string, chapter: number, locale: Locale) {
   const entry = records[id]
   if (!entry || entry[0] > chapter) return null
   return { chapter: entry[0], text: entry[locale === 'fr' ? 1 : 2] }
+}
+
+type ShipEvent = { id: string; chapter: number; sequence: number; occursOnBlackWhale?: boolean }
+
+// Room numbers describe assigned apartments, independently of the occupants' movements.
+export async function royalApartments(chapter: number) {
+  if (chapter < 363) return () => null
+  const events = await readDataFile<ShipEvent[]>('events/events.json')
+  const anchor = events
+    .filter(
+      (e) => e.chapter <= chapter && e.occursOnBlackWhale !== false && readableEvent(e.id, chapter),
+    )
+    .sort((a, b) => b.chapter - a.chapter || b.sequence - a.sequence)[0]
+  return (rank: number) => {
+    if (!anchor) return null
+    const number = 1000 + rank
+    const location = 'tier-1-royal-residential-sector-room-' + number
+    return { number, href: '/ship?tier=tier-1&location=' + location + '&eventId=' + anchor.id }
+  }
 }

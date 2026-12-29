@@ -1,0 +1,231 @@
+.royal-council .mast {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 48px);
+  padding: 0 24px;
+  min-height: var(--mast-height);
+  position: relative;
+  z-index: 3;
+  background: #08151d;
+  border-bottom: 1px solid #253844;
+  & .wordmark,
+  & .search-field,
+  & .council-views,
+  & .chapter-picker,
+  & .council-views a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  & .wordmark {
+    font-size: 18px;
+    min-height: 44px;
+    font-weight: 720;
+    letter-spacing: -0.04em;
+    list-style: none;
+  }
+  & .wordmark::-webkit-details-marker {
+    display: none;
+  }
+  & details {
+    position: relative;
+  }
+  & details nav {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 15.5rem;
+    max-width: 90vw;
+    background: var(--sea);
+    padding: 6px;
+    border: 1px solid var(--rule);
+    box-shadow: 0 8px 26px #0005;
+    border-radius: 6px;
+  }
+  & details nav a {
+    display: block;
+    padding: 12px;
+  }
+  & details nav a:hover {
+    background: #19353e;
+    color: var(--gold);
+  }
+  & .search-field {
+    margin-right: auto;
+    min-width: 0;
+    padding: 0 13px;
+    width: min(30%, 355px);
+    height: 40px;
+    background: #f8f2e7;
+    border-radius: 8px;
+    color: #243b42;
+    color-scheme: light;
+  }
+  & .search-field input {
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    font-size: 14px;
+    min-width: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  & input::placeholder {
+    color: #465958;
+    opacity: 1;
+  }
+  & .chapter-picker {
+    font-size: 14px;
+    gap: 6px;
+    position: relative;
+    min-height: 44px;
+  }
+  & .chapter-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  & .council-views {
+    align-self: stretch;
+    gap: clamp(16px, 2vw, 38px);
+  }
+  & .council-views a {
+    height: 100%;
+    min-height: 42px;
+    font-size: 14px;
+    font-weight: 570;
+    color: var(--muted);
+  }
+  & .council-views a:hover,
+  & .chapter-picker:hover,
+  & .wordmark:hover,
+  & a[aria-current] {
+    color: var(--gold);
+  }
+  & .council-views a[aria-current] {
+    box-shadow: inset 0 -2px var(--gold);
+  }
+}
+@media (max-width: 1120px) {
+  .royal-council .mast {
+    padding: 0 16px;
+    gap: 16px;
+    & .council-views {
+      gap: 14px;
+    }
+    & .council-views a {
+      font-size: 13px;
+      gap: 5px;
+    }
+    & .chapter-picker span {
+      display: none;
+    }
+    & .wordmark {
+      font-size: 16px;
+    }
+    & .search-field {
+      padding: 0 10px;
+    }
+    & .search-field input {
+      font-size: 13px;
+    }
+  }
+}
+@media (max-width: 970px) {
+  .royal-council {
+    --mast-height: 105px;
+  }
+  .royal-council .mast {
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding: 8px 16px 0;
+    & .council-views {
+      order: 4;
+      justify-content: center;
+      flex-basis: 100%;
+      gap: 35px;
+    }
+    & .chapter-picker span {
+      display: inline;
+    }
+    & .search-field {
+      flex: 1;
+    }
+  }
+}
+@media (max-width: 670px) {
+  .royal-council .mast {
+    padding: 1px 12px 0;
+    justify-content: space-between;
+    gap: 0;
+    & .wordmark {
+      gap: 6px;
+    }
+    & .wordmark svg:first-child {
+      width: 24px;
+    }
+    & .search-field {
+      flex: 0 0 100%;
+      order: 3;
+    }
+    & .search-field input {
+      font-size: 16px;
+    }
+    & .chapter-picker {
+      font-size: 12px;
+      gap: 4px;
+    }
+    & .council-views {
+      justify-content: space-between;
+      gap: 8px;
+    }
+    & .council-views a {
+      font-size: 12px;
+      gap: 5px;
+    }
+    & .council-views svg {
+      width: 18px;
+    }
+  }
+}
+@media (max-width: 365px) {
+  .royal-council .mast {
+    & .wordmark {
+      font-size: 15px;
+    }
+    & .chapter-picker span {
+      display: none;
+    }
+    & .council-views a {
+      font-size: 11.5px;
+      gap: 3px;
+    }
+    & .council-views svg {
+      width: 16px;
+    }
+  }
+}
+
+.royal-council .council-views .short {
+  display: none;
+}
+@media (max-width: 1120px) {
+  .royal-council .council-views .long {
+    display: none;
+  }
+  .royal-council .council-views .short {
+    display: inline;
+  }
+}
+@media (max-width: 360px) {
+  .royal-council .mast .council-views {
+    gap: 4px;
+  }
+}

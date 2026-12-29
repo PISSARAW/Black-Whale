@@ -28,6 +28,7 @@
   import { resolveRegionLocationSlug } from '$lib/map/mapAssetRegistry'
   import SheetHandle from '$lib/components/ship/SheetHandle.svelte'
   import ShipActions from './ShipActions.svelte'
+  import SceneTools from './SceneTools.svelte'
   import TrailLog from './TrailLog.svelte'
   import ShipSearch from './ShipSearch.svelte'
   import { readKeys, storeKeys, shipEntries } from './shipSearch'
@@ -35,6 +36,8 @@
   import './cartography.css'
   import { readShipUrlState, writeShipUrlState } from './shipUrlState'
 
+  import { createSession } from '$lib/components/ship/shipSession.svelte'
+  const session = createSession()
   let { data }: { data: PageData } = $props()
   function currentView() {
     return {
@@ -119,7 +122,9 @@
   })
 
   let filterCount = $derived(
-    Number(positions !== null) +
+    Number(session.layer !== 'off') +
+      Number(!!data.comparison) +
+      Number(positions !== null) +
       Number(mapState.filters.entityType !== 'all') +
       mapState.filters.factions.length +
       Number(mapState.filters.beyondLineage !== 'all'),
@@ -154,6 +159,10 @@
     await tick()
     panelHeading?.focus()
   }
+
+  $effect(() => {
+    if (session.pick) raised = false
+  })
 
   function closePanel() {
     panel = null
@@ -252,15 +261,17 @@
 
 <div class="ship-page">
   <header class="ship-heading">
-    <div>
-      <h1>Black Whale <em>01</em></h1>
-    </div>
     <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
-      {#if mapState.selectedTier}
-        <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
-          Black Whale
-        </button><span aria-hidden="true">/</span>
-      {/if}
+      <h1 aria-label="Black Whale 01">
+        {#if mapState.selectedTier}
+          <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
+            Black Whale
+          </button>
+        {:else}
+          Black Whale <em>01</em>
+        {/if}
+      </h1>
+      <span aria-hidden="true">/</span>
       {#if mapState.currentZoomLevel === 'LOCAL'}
         <button onclick={() => mapState.selectLocation(null)}>
           {profiles[mapState.selectedTier || 'overview'].title}
@@ -286,6 +297,8 @@
     class="ship-workspace"
     class:expanded
     class:panel-open={panel !== null}
+    class:routing={panel === 'route'}
+    class:picking={!!session.pick}
     aria-label={$t.ship.mapRegion}
   >
     <div class="ship-toolbar">
@@ -305,6 +318,9 @@
       <div class="ship-canvas">
         <MapContainer {positions} {locationName} />
         <ShipNavigation />
+        {#if mapState.selectedPerspectiveKind === 'reader'}
+          <SceneTools {data} show={false} close={closePanel} />
+        {/if}
         {#if mapState.explainPanelOpen && mapState.explainTarget}
           <EntityDetails
             target={mapState.explainTarget}
@@ -321,8 +337,8 @@
             onroute={destination ? (event) => togglePanel('route', event) : undefined}
           />
         {/if}
-        {#if data.trail && !mapState.selectedLocationId && !mapState.explainPanelOpen}
-          <TrailLog trail={data.trail} locations={data.locations} />
+        {#if !panel && data.trail && !mapState.selectedLocationId && !mapState.explainPanelOpen}
+          {#key data.trail}<TrailLog trail={data.trail} locations={data.locations} />{/key}
         {/if}
         <UnknownPositions {positions} />
       </div>
@@ -335,6 +351,9 @@
           </header>
           <div class="ship-panel-content">
             {#if panel === 'filters'}
+              {#if mapState.selectedPerspectiveKind === 'reader'}
+                <SceneTools {data} show={true} close={closePanel} />
+              {/if}
               {#if reader && data.characterStates?.length}<StatePanel
                   rows={data.characterStates}
                 />{/if}
@@ -350,7 +369,6 @@
               {#key [data.routeAtlas, data.selectedEventId]}
                 <RoutePlanner
                   {destination}
-                  onfocusplace={closePanel}
                   atlas={data.routeAtlas}
                   events={data.events}
                   windows={data.routeWindows}

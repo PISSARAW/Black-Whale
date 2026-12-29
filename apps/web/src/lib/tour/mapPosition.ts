@@ -1,0 +1,22 @@
+import { strictlyInside } from './geometry-math'
+import type { Vec2, Polygon } from './types'
+
+export type MapPosition = { space: string; at: Vec2; heading: number }
+export function readPosition(
+  url: URL,
+  space: { id: string; footprint: Polygon } | null,
+): MapPosition | null {
+  if (!space || space.id !== url.searchParams.get('space')) return null
+  const raw = url.searchParams.get('at')?.split(',')
+  if (!raw || raw.length !== 2 || raw.some((n) => !n.trim())) return null
+  const at: Vec2 = [Number(raw[0]), Number(raw[1])]
+  const heading = Number(url.searchParams.get('heading') ?? 0)
+  if (![...at, heading].every(Number.isFinite) || !strictlyInside(at, space.footprint)) return null
+  return { space: space.id, at, heading }
+}
+
+export function writePosition(params: URLSearchParams, point: MapPosition) {
+  params.set('space', point.space)
+  params.set('at', point.at.join(','))
+  params.set('heading', String(point.heading))
+}

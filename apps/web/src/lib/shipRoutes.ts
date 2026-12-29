@@ -15,6 +15,7 @@ export type RoutePlace = {
   deck: string
 }
 export interface RouteAtlas {
+  doors?: Record<string, readonly number[]>
   places: RoutePlace[]
   edges: [number, number, string, boolean?][]
 }
@@ -47,7 +48,7 @@ export function connectedPlaces(atlas: RouteAtlas, origin: string) {
 export function isolateRoom(atlas: RouteAtlas, location: string): RouteAtlas {
   const inside = (i: number) => atlas.places[i].location === location
   return {
-    places: atlas.places,
+    ...atlas,
     edges: atlas.edges.map(([a, b, kind]) => {
       if (inside(a) === inside(b)) return [a, b, kind]
       return inside(a) ? [a, b, kind, false] : [b, a, kind, false]

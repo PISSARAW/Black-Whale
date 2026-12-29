@@ -273,3 +273,38 @@ describe('map citations', () => {
     else expect(setHeaders).not.toHaveBeenCalled()
   })
 })
+
+describe('scene comparison and encounter evidence', () => {
+  function compare(reference: string) {
+    return loadShipPage({
+      url: new URL('https://example.test/ship?eventId=event-2&compare=' + reference),
+      cookies: {},
+      parent: async () => catalog(),
+    } as never)
+  }
+  it('filters both snapshots before naming movements', async () => {
+    const { comparison } = await compare('event-1')
+    expect(comparison?.changes).toEqual([
+      {
+        entityId: 'visible-body',
+        name: 'The Black Whale',
+        kind: 'moved',
+        fromLocationId: 'room-a',
+        toLocationId: 'room-b',
+      },
+    ])
+  })
+  it.each(['hidden', 'event-2'])('ignores a hidden or identical reference %s', async (id) => {
+    expect((await compare(id)).comparison).toBeNull()
+    expect(mocks.getWorldState).not.toHaveBeenCalledWith({ eventId: 'hidden' })
+  })
+  it('treats the end of a presence as exclusive and distinguishes simultaneous observations', async () => {
+    const { overlap } = await import('./shipCrossings.server')
+    const a = { start: 1, end: 3, place: 'a', confirmed: true }
+    expect(overlap(a, { ...a, start: 3, end: 5 })).toBeNull()
+    expect(overlap(a, { ...a, place: 'b' })).toBeNull()
+    expect(overlap(a, { ...a, start: 2 })).toEqual({ index: 2, joint: false })
+    expect(overlap(a, { ...a, confirmed: false })).toEqual({ index: 1, joint: false })
+    expect(overlap(a, a)).toEqual({ index: 1, joint: true })
+  })
+})

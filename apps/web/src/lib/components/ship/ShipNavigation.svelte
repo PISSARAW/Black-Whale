@@ -75,7 +75,7 @@
     gap: 0.15rem;
     padding: 0.24rem;
     border: 1px solid var(--line);
-    border-radius: 1.55rem;
+    border-radius: 0.65rem;
     background: var(--surface-panel);
     box-shadow: 0 6px 24px #0004;
   }
@@ -95,7 +95,7 @@
     font: 500 0.84rem var(--font-mono);
     background: none;
     border: 0;
-    border-radius: 1.5rem;
+    border-radius: 0.42rem;
     color: var(--text-secondary);
     cursor: pointer;
   }

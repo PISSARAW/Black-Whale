@@ -26,6 +26,8 @@
   import { locale } from '$lib/i18n'
   import type { TrackedObjectSnapshot } from '$lib/importantObjects'
   import { groupMarkersForZoom, nearbyGroups } from './markerGroups'
+  import { shipSession } from '../ship/shipSession.svelte'
+  const session = shipSession()
   import TrailLines from './TrailLines.svelte'
   import EventDeltaOverlay from './EventDeltaOverlay.svelte'
   import type { ShipEventDelta } from '../../../routes/ship/shipDelta'
@@ -319,23 +321,31 @@
     : `${visibleCharacters.length} visible characters, ${visibleObjects.length} visible objects`}
 >
   {#if $page.data.trail}<TrailLines locations={world.locations} />{/if}
-  {#if mapState.showEventChanges || mapState.playingTimeline}
+  {#if $page.data.comparison}
+    <EventDeltaOverlay
+      delta={$page.data.comparison.changes}
+      {world}
+      currentEventTitle={currentEvent?.title || null}
+    />
+  {:else if mapState.showEventChanges || mapState.playingTimeline}
     <EventDeltaOverlay
       delta={nextEventDelta}
       {world}
       currentEventTitle={currentEvent?.title || null}
     />
   {/if}
-  {#each futureCharacters as char (char.id)}
-    <CharacterMarker character={char} future={true} />
-  {/each}
+  {#if session.replay === null}
+    {#each futureCharacters as char (char.id)}
+      <CharacterMarker character={char} future={true} />
+    {/each}
 
-  {#each visibleCharacterGroups as group (group.id)}
-    <CharacterMarkerGroup {group} compact={mapState.currentZoomLevel === 'OVERVIEW'} />
-  {/each}
-  {#each objectGroups as marker (marker.object.id)}
-    <ObjectMarker {...marker} />
-  {/each}
+    {#each visibleCharacterGroups as group (group.id)}
+      <CharacterMarkerGroup {group} compact={mapState.currentZoomLevel === 'OVERVIEW'} />
+    {/each}
+    {#each objectGroups as marker (marker.object.id)}
+      <ObjectMarker {...marker} />
+    {/each}
+  {/if}
 </div>
 
 <style>

@@ -1,3 +1,4 @@
+import { publicText } from '$lib/i18n/publicText'
 import {
   projectPresenceMarker,
   resolveTierSlug,
@@ -30,19 +31,49 @@ export function openPlace(deck: string, slug: string) {
   if (slug !== deck) mapState.selectLocation(regionForLocation(slug))
 }
 
-function places({ data, copy }: SearchSource): ShipEntry[] {
+function translated(source: SearchSource, label: string) {
+  return publicText(label, source.locale, source.data.localizedContent)
+}
+
+function placePin(
+  place: PageData['locations'][number] | undefined,
+  locations: Map<string, PageData['locations'][number]>,
+) {
+  const deck = resolveTierSlug(place, locations)
+  return place && deck ? { deck, slug: place.slug } : undefined
+}
+
+function places(source: SearchSource): ShipEntry[] {
+  const { data, copy } = source
   const locations = new Map(data.locations.map((place) => [place.id, place]))
   const profiles = copy.ship.tiers as Record<string, { title: string }>
   return data.locations.flatMap((place) => {
     const deck = resolveTierSlug(place, locations)
     if (!deck || !profiles[deck] || place.type === 'UNKNOWN') return []
+    const label = translated(source, place.name)
+    const detail = profiles[deck].title
+    const alias = data.routeAtlas.places.find(
+      (p) => p.location === place.slug && p.space === place.slug,
+    )
     return [
       {
         key: 'place:' + place.slug,
         kind: 'place' as const,
-        label: place.name,
-        detail: profiles[deck].title,
-        terms: foldSearch(place.name + ' ' + place.slug),
+        label,
+        detail,
+        pin: { deck, slug: place.slug },
+        aliases: [place.name, alias?.name ?? '', alias?.nameFr ?? ''],
+        terms: foldSearch(
+          [
+            label,
+            place.name,
+            place.slug,
+            alias?.name,
+            alias?.nameFr,
+            detail,
+            translated(source, detail),
+          ].join(' '),
+        ),
         open: () => openPlace(deck, place.slug),
       },
     ]
@@ -73,16 +104,21 @@ function people(source: SearchSource): ShipEntry[] {
   const unknown = copy.ship.objectTracking.unknownPosition
   const bodies = new Map(data.worldState.bodies.map((body) => [body.originalCharacterId, body.id]))
   const present = new Map((positions ?? data.worldState.presences).map((p) => [p.entityId, p]))
-  const locations = new Map(data.locations.map((place) => [place.id, place.name]))
+  const locations = new Map(data.locations.map((place) => [place.id, place]))
   return data.worldState.characters.map((character) => {
     const label = displayName(character.canonicalName, locale)
     const presence = present.get(bodies.get(character.id) ?? '')
+    const place = locations.get(presence?.locationId ?? '')
+    const detail = place ? translated(source, place.name) : unknown
     return {
       key: 'character:' + character.id,
       kind: 'character',
       label,
-      detail: locations.get(presence?.locationId ?? '') ?? unknown,
-      terms: foldSearch(label + ' ' + character.canonicalName),
+      detail,
+      pin: placePin(place, locations),
+      terms: foldSearch(
+        [label, character.canonicalName, translated(source, label), detail].join(' '),
+      ),
       open() {
         const marker = locateCharacter(source, presence as MapPresence | undefined)
         if (marker?.tierId && marker.locationId) openPlace(marker.tierId, marker.locationId)
@@ -111,11 +147,13 @@ function people(source: SearchSource): ShipEntry[] {
 
 export function shipEntries(source: SearchSource): ShipEntry[] {
   const { ship, data, locale, copy } = source
+  const locations = new Map(data.locations.map((place) => [place.id, place]))
   const objects = ship.importantObjects.map((object) => ({
     key: 'object:' + object.id,
     kind: 'object' as const,
     label: object.canonicalName,
-    terms: foldSearch(object.canonicalName),
+    pin: placePin(locations.get(object.location?.id ?? ''), locations),
+    terms: foldSearch([object.canonicalName, translated(source, object.canonicalName)].join(' ')),
     detail: object.location?.name ?? copy.ship.objectTracking.unknownPosition,
     open() {
       mapState.showEntities = true
@@ -132,7 +170,7 @@ export function shipEntries(source: SearchSource): ShipEntry[] {
       kind: 'event' as const,
       label,
       detail,
-      terms: foldSearch(label + ' ' + detail),
+      terms: foldSearch([label, translated(source, label), event.title, detail].join(' ')),
       open: () => void ship.selectEventIndex(index),
     }
   })

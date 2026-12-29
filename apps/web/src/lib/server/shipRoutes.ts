@@ -5,10 +5,11 @@ import type { RouteAtlas } from '$lib/shipRoutes'
 /** Only expose geometry for rooms admitted by the same topology as the planner. */
 export function shipAtlas(locations: readonly { slug: string }[], limit?: number): RouteAtlas {
   const ship = theShip()
+  const doorways = [...ship.plans.values()].flatMap((plan) => plan.doorways)
   const topology = buildTopology(ship.blueprint, {
     allowedLocationIds: new Set(locations.map((l) => l.slug)),
     revealedThroughChapter: limit,
-    doorways: [...ship.plans.values()].flatMap((plan) => plan.doorways),
+    doorways,
   })
   const atlas: RouteAtlas = { places: [], edges: [] }
   const indices = new Map<string, number>()
@@ -35,6 +36,14 @@ export function shipAtlas(locations: readonly { slug: string }[], limit?: number
       indices.get(edge.to)!,
       type[1] === 'link' ? type[2] : type[1],
     ])
+  }
+  const openings = new Map(doorways.map((d) => [[d.a, d.b].sort().join('|'), d] as const))
+  for (const { from, to } of topology.passages) {
+    const key = [from, to].sort().join('|')
+    const door = openings.get(key)
+    if (!door || !ship.decks.some((deck) => deck.id === door.tierId)) continue
+    atlas.doors ??= {}
+    atlas.doors[key] = door.start.map((n, i) => (n + door.end[i]) / 2)
   }
   return atlas
 }

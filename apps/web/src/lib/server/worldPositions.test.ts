@@ -138,6 +138,12 @@ it('limits route windows to the reader timeline and reports only witnessed Nen t
   }
   const result = await readerReconstruction(cast, scene)
   expect(Object.keys(result.routeWindows)).toEqual([selected.sourceId])
+  expect(result.nenEvents).toEqual([])
+  const allowedEvents = new Set([scene.selected.sourceId])
+  expect((await readerReconstruction(cast, { ...scene, allowedEvents })).nenEvents).toEqual([
+    scene.selected.sourceId,
+  ])
+  expect((await readerReconstruction(world, { ...scene, allowedEvents })).nenEvents).toEqual([])
   expect(result.nenNotes).toMatchObject([
     { name: 'Luini', status: 'TRAVERSED', kind: 'TELEPORTATION' },
   ])

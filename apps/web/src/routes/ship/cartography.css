@@ -278,3 +278,59 @@ body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.pan
 .ship-canvas :is(.drawing, .presence-layer, .marker-group, .object-marker) {
   transition-property: none !important;
 }
+
+.ship-canvas .drawing:not(.overview) > svg:first-child .zone {
+  stroke-width: calc(1.1px * var(--stroke, 1));
+}
+.ship-canvas .drawing > svg:first-child .hull {
+  stroke-width: calc(2px * var(--stroke, 1));
+}
+.ship-canvas .drawing:has(.result-pin, .area) .presence-layer {
+  opacity: 0.18;
+}
+.ship-canvas .drawing:has(.journey) > svg:first-child .zone {
+  fill: #16242b;
+  stroke: #9eb4ba;
+}
+.ship-canvas .drawing:has(.journey) > svg:first-child .through {
+  fill: #202e35;
+}
+.ship-canvas .drawing:not(.overview) > svg:first-child .label {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.ship-canvas .drawing:not(.overview) > svg:first-child .zone:not(.inferred) {
+  fill: #19252c;
+  stroke: #c5d3d5;
+}
+.ship-canvas .drawing:not(.overview) > svg:first-child .zone.through {
+  fill: #10191e;
+}
+.ship-canvas
+  .drawing:not(.overview)
+  > svg:first-child
+  [role='button']:is(:hover, :focus-visible)
+  .zone {
+  fill: #584925;
+  stroke: #f6cb74;
+}
+.ship-canvas .drawing:not(.overview) > svg:first-child .hull {
+  fill: #0c1419;
+}
+.ship-canvas .drawing .object-marker {
+  filter: none;
+}
+@container (max-width:760px) {
+  .routing .ship-canvas .map-frame:has(.drawing:not(.overview)) {
+    padding-block: 3.2rem 3.2rem;
+  }
+  .routing:not(.picking) .ship-canvas:has(.journey) .levels {
+    display: none;
+  }
+  .routing .ship-canvas .map-frame:has(.journey) {
+    padding-top: 0.25rem;
+  }
+  .ship-canvas .drawing:not(.overview) > svg:first-child .zone {
+    stroke-width: calc(0.8px * var(--stroke, 1));
+  }
+}

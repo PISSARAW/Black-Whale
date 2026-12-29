@@ -107,3 +107,15 @@ it('retains the certainty selection when temporarily hiding markers', () => {
   expect(readShipUrlState(hidden, locations)).toEqual(state)
   expect(hidden.searchParams.get('moment')).toBe('phase:373.2-0')
 })
+
+it('preserves the walk point across changes of filters, and clears it when leaving the room', () => {
+  const link = new URL(
+    'https://example.test/ship?tier=tier-3&location=t3-cinema&at=11,28&space=cinema&heading=2',
+  )
+  const view = readShipUrlState(link, locations)
+  expect(writeShipUrlState(link, { ...view, showEntities: false }).searchParams.get('at')).toBe(
+    '11,28',
+  )
+  const out = writeShipUrlState(link, { ...view, location: null })
+  for (const key of ['at', 'space', 'heading']) expect(out.searchParams.has(key)).toBe(false)
+})

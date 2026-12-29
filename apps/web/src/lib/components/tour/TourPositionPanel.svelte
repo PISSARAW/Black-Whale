@@ -9,6 +9,8 @@
     positionWords,
   } from '$lib/tour/cast/positionMode'
   let { cast }: { cast: CastPayload } = $props()
+  import { mapReturn } from '$lib/tour/mapReturn'
+  const returnToMap = mapReturn()
   const words = $derived(positionWords[$arabicWalk ? 'ar' : $spanishWalk ? 'es' : $locale])
   const mode = $derived(positionMode($page.url))
   const statuses = ['CONFIRMED', 'PROBABLE', 'POSSIBLE'] as const
@@ -44,7 +46,9 @@
     {/if}
     {#if cast.eventId}<a
         class="map"
-        href={$link('/ship?eventId=' + encodeURIComponent(cast.eventId))}>{words.map} ↗</a
+        href={$link(
+          returnToMap?.(cast.eventId) ?? '/ship?eventId=' + encodeURIComponent(cast.eventId),
+        )}>{words.map} ↗</a
       >{/if}
   </section>
 {/if}

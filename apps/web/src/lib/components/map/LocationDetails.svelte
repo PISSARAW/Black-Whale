@@ -1,6 +1,7 @@
 <script lang="ts">
   import { positionCopy } from './projection/worldFilter'
   import type { MapPresence as ProjectedPosition } from './markerProjection'
+  import WalkPoint from './WalkPoint.svelte'
   import RoomPreview from './RoomPreview.svelte'
   import type { RoutePlace } from '$lib/shipRoutes'
   import LocationActions from './LocationActions.svelte'
@@ -177,6 +178,7 @@
       <a href={walkHref} class="walk" data-hatsu-pass>
         {$t.mapUi.walkThere} →
       </a>
+      {#key [rooms, $page.data.selectedEventId]}<WalkPoint {rooms} />{/key}
     {/if}
 
     <section>

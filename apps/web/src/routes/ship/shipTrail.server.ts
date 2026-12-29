@@ -1,3 +1,4 @@
+import { shipCrossings } from './shipCrossings.server'
 import { prisma } from '$lib/server/db'
 import type { ShipCatalogData } from './shipData'
 import type { SpoilerFilteredWorld } from '$lib/server/spoilerWorld'
@@ -21,7 +22,7 @@ export async function shipTrail(catalog: ShipCatalogData, selection: Selection) 
       entityId: body.id,
       fromEventId: { in: events.map((event) => event.id) },
     },
-    select: { locationId: true, fromEventId: true, certainty: true },
+    select: { untilEventId: true, locationId: true, fromEventId: true, certainty: true },
   })
   const allowed = new Set(catalog.locations.map((place) => place.id))
   const byEvent = new Map(rows.map((row) => [row.fromEventId, row]))
@@ -31,5 +32,10 @@ export async function shipTrail(catalog: ShipCatalogData, selection: Selection) 
     const location = row.locationId && allowed.has(row.locationId) ? row.locationId : null
     return [{ location, event: event.id, chapter: event.chapter.number, certainty: row.certainty }]
   })
-  return { body: body.id, name: owner.canonicalName, stops }
+  const crossings = await shipCrossings(
+    { catalog, through: selection.index, world: selection.world },
+    body.id,
+    rows,
+  )
+  return { body: body.id, name: owner.canonicalName, stops, crossings }
 }

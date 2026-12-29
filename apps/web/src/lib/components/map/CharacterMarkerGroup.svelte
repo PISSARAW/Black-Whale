@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
   import { characterDetails } from './markerDetails'
   import { mapState } from '$lib/state/mapState.svelte'
   import { t } from '$lib/i18n'
@@ -15,6 +16,12 @@
       ? first?.locationLabel || $t.perspectiveUi.unspecifiedLocation
       : $t.mapUi.presenceList
   })
+  function portrait(marker: MarkerGroup['markers'][number]) {
+    const slug = marker.profileSlug
+    if (!slug || slug !== marker.characterSlug || isApproximatePortrait(slug)) return
+    return passengerPhoto(slug)
+  }
+  let photo = $derived(group.markers.length === 1 ? portrait(group.markers[0]) : undefined)
   let touchHandled = false
   let touchReset: ReturnType<typeof setTimeout> | undefined
   let label = $derived(
@@ -77,7 +84,12 @@
     onpointerup={(event) => runTouchAction(event, activate)}
     onclick={() => runClickAction(activate)}
   >
-    {label}
+    {#if photo}<img
+        src={photo}
+        alt={group.markers[0].perceivedIdentity}
+        width="30"
+        height="30"
+      />{:else}{label}{/if}
   </button>
   <dialog
     class="group-dialog"
@@ -94,6 +106,7 @@
           </button>
         </header>
         {#each group.markers as marker (marker.id)}
+          {@const image = portrait(marker)}
           <button
             type="button"
             class="person"
@@ -101,7 +114,15 @@
             onpointerup={(event) => runTouchAction(event, () => show(marker))}
             onclick={() => runClickAction(() => show(marker))}
           >
-            <span>{markerInitials(marker.perceivedIdentity)}</span>
+            <span
+              >{#if image}<img
+                  src={image}
+                  alt=""
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                />{:else}{markerInitials(marker.perceivedIdentity)}{/if}</span
+            >
             <span>
               <strong>{marker.perceivedIdentity}</strong><small>
                 {[marker.locationLabel, marker.temporalLabel].filter(Boolean).join(' · ')}
@@ -115,6 +136,18 @@
 </div>
 
 <style>
+  img {
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    width: 30px;
+    height: 30px;
+  }
+  .group-badge:has(img) {
+    height: auto;
+    padding: 1px;
+  }
+
   .marker-group {
     position: absolute;
     z-index: 8;

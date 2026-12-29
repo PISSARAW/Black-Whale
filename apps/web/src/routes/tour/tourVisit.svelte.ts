@@ -1,3 +1,4 @@
+import { arrivalFromMap, provideMapReturn } from '$lib/tour/mapReturn'
 import { portugueseName } from '$lib/i18n/tour/portugueseNames'
 import { spanishName } from '$lib/i18n/tour/spanishNames'
 import { liftStart } from '$lib/tour/passage.svelte'
@@ -74,6 +75,7 @@ export function createTourVisit(input: VisitInput) {
   let activeMangaView = $state<MangaView | null>(untrack(() => requestedMangaView))
   const initialTierId = untrack(() => initialTierForRequest(ship, input.url))
   const navigation = new TourNavigationState(ship, initialTierId)
+  provideMapReturn(ship, navigation)
   const tourMode = $derived(tourWorldMode(input.url.searchParams.get('world')))
   const routeActive = $derived(
     (input.cast.spoilerLimit ?? Infinity) >= 420 &&
@@ -147,6 +149,7 @@ export function createTourVisit(input: VisitInput) {
       deck: requestedDeck,
       view: requestedMangaView,
       arrival:
+        arrivalFromMap(input.url, requestedSpace, ship) ??
         liftStart(input.url) ??
         (isDiningVisitStart(input.url)
           ? { at: DINING_VISIT_START, heading: DINING_VISIT_HEADING }

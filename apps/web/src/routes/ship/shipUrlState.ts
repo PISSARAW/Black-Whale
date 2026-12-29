@@ -108,8 +108,18 @@ function writePositionFilter(next: URL, state: ShipUrlState) {
   }
 }
 
+function clearStaleWalkPoint(next: URL, state: ShipUrlState) {
+  if (
+    state.location !== next.searchParams.get('location') ||
+    state.tier !== next.searchParams.get('tier')
+  ) {
+    for (const key of ['space', 'at', 'heading']) next.searchParams.delete(key)
+  }
+}
+
 export function writeShipUrlState(url: URL, state: ShipUrlState): URL {
   const next = new URL(url)
+  clearStaleWalkPoint(next, state)
   for (const key of [
     'tier',
     'location',

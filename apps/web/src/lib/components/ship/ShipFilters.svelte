@@ -1,4 +1,28 @@
 <script lang="ts">
+  import { shipSession } from './shipSession.svelte'
+  import { goto } from '$app/navigation'
+  import { page } from '$app/state'
+  const session = shipSession()
+  function reset() {
+    mapState.resetFilters()
+    session.layer = 'off'
+    session.focus = null
+    if (page.url.searchParams.has('compare')) {
+      const url = new URL(page.url)
+      url.searchParams.delete('compare')
+      for (const key of [
+        'positions',
+        'markers',
+        'entity',
+        'certainty',
+        'faction',
+        'lineage',
+        'unknown',
+      ])
+        url.searchParams.delete(key)
+      void goto(url, { noScroll: true })
+    }
+  }
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import type { MangaIconName } from '$lib/components/icons/mangaIcons'
   import {
@@ -79,7 +103,7 @@
   {/if}
 {/if}
 
-<button class="reset" onclick={() => mapState.resetFilters()}>{$t.ship.workspace.reset}</button>
+<button class="reset" onclick={reset}>{$t.ship.workspace.reset}</button>
 
 <style>
   .filter-group {

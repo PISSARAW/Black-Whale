@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { regionForLocation } from '$lib/map/mapAssetRegistry'
+  import { shipSession, type Journey } from './shipSession.svelte'
+  import { extent, mapJourney, otherRoute, routeOnDeck } from '../map/journey'
+  import { onDestroy } from 'svelte'
   import ShipIcon from './ShipIcon.svelte'
   import { locale } from '$lib/i18n'
   import { mapState } from '$lib/state/mapState.svelte'
@@ -20,14 +22,12 @@
     windows,
     notes,
     destination,
-    onfocusplace,
   }: {
     atlas: RouteAtlas
     events: Moment[]
     windows: Record<string, TravelWindow>
     notes: Note[]
     destination: string
-    onfocusplace: () => void
   } = $props()
   let atlas = $derived(
     notes.some(isIsolation)
@@ -50,13 +50,60 @@
   let origins = $derived(events.filter((e) => e.sourceId && windows[e.sourceId]).reverse())
   let span = $derived(windows[start])
   let trip = $derived(planTrip(atlas, { from, to }, span))
-  function focus(index: string) {
-    const place = atlas.places[Number(index)]
-    if (!place?.deck) return
-    mapState.selectTier(place.deck)
-    mapState.selectLocation(regionForLocation(place.location))
-    onfocusplace()
-    mapState.closeExplainPanel()
+  const session = shipSession()
+  let alternate = $derived(otherRoute(atlas, trip?.path ?? []))
+  let useAlt = $state(false)
+  let step = $state(0)
+  let picking = $state<'from' | 'to' | null>(null)
+  $effect(() => {
+    void trip
+    useAlt = false
+    step = 0
+    picking = null
+    session.pick = null
+  })
+  let path = $derived(useAlt && alternate.length ? alternate : (trip?.path ?? []))
+  let current = $derived(atlas.places[Number(path[step])])
+  function draw(journey: Journey) {
+    const deck = journey.path[journey.step]?.deck
+    if (!deck) return
+    const { points } = routeOnDeck(journey, deck)
+    const visible = points.filter((p) => p !== null)
+    if (mapState.selectedTier !== deck || mapState.selectedLocationId) mapState.selectTier(deck)
+    session.route = journey
+    if (visible.length) session.focus = { deck, box: extent(visible) }
+  }
+  $effect(() => {
+    const journey = mapJourney(atlas, path, step)
+    if (!path.length || picking) {
+      session.route = null
+      session.focus = null
+      return
+    }
+    untrack(() => draw(journey))
+  })
+  onDestroy(() => session.clearRoute())
+  function choose(which: 'from' | 'to') {
+    picking = picking === which ? null : which
+    if (!picking) {
+      session.pick = null
+      return
+    }
+    mapState.selectTier(mapState.selectedTier ?? 'tier-1')
+    session.pick = (index) => {
+      if (which === 'from') from = index
+      else to = index
+      if (from === to) {
+        if (which === 'from') to = ''
+        else from = ''
+      }
+      picking = null
+      session.pick = null
+    }
+  }
+  function focus(index: number) {
+    step = index
+    if (path.length) draw(mapJourney(atlas, path, index))
   }
   function duration(seconds: number) {
     if (seconds === 0) return '0 s'
@@ -91,6 +138,53 @@
 
 <div class="directions">
   {#if atlas.edges.length}
+    <div class="picker">
+      <button aria-pressed={picking === 'from'} onclick={() => choose('from')}
+        >{fr ? 'Départ sur la carte' : 'Pick start'}</button
+      >
+      <button aria-pressed={picking === 'to'} onclick={() => choose('to')}
+        >{fr ? 'Arrivée sur la carte' : 'Pick end'}</button
+      >
+    </div>
+    {#if picking}<p role="status">
+        {fr ? 'Choisissez un espace sur le pont.' : 'Select a space on the deck.'}
+      </p>{/if}
+    {#if path.length && current && !picking}
+      <div class="guidance">
+        <button
+          disabled={!step}
+          aria-label={fr ? 'Étape précédente' : 'Previous step'}
+          onclick={() => focus(step - 1)}>←</button
+        >
+        <div aria-live="polite">
+          <small
+            >{step + 1} / {path.length} · {current.deck
+              .replace('tier-', fr ? 'Pont ' : 'Deck ')
+              .toUpperCase()}</small
+          >
+          <strong>{fr ? current.nameFr : current.name}</strong>
+        </div>
+        <button
+          disabled={step === path.length - 1}
+          aria-label={fr ? 'Étape suivante' : 'Next step'}
+          onclick={() => focus(step + 1)}>→</button
+        >
+      </div>
+      {#if alternate.length}
+        <button
+          class="alternate"
+          aria-pressed={useAlt}
+          onclick={() => {
+            useAlt = !useAlt
+            step = 0
+          }}
+        >
+          {useAlt ? (fr ? 'Trajet principal' : 'Main route') : fr ? 'Autre trajet' : 'Other route'} ·
+          {useAlt ? trip?.path.length : alternate.length}
+          {fr ? 'étapes' : 'steps'}
+        </button>
+      {/if}
+    {/if}
     <label
       >{fr ? 'Départ' : 'From'}
       <select
@@ -160,11 +254,13 @@
       {#if trip?.path.length}
         <strong>{fr ? 'Un trajet sur le plan' : 'One route on the plan'}</strong>
         <ol>
-          {#each trip.path as id (id)}
+          {#each path as id, i (id)}
             {@const place = atlas.places[Number(id)]}
             <li>
-              <button type="button" onclick={() => focus(id)}
-                >{fr ? place.nameFr : place.name}</button
+              <button
+                type="button"
+                aria-current={i === step ? 'step' : undefined}
+                onclick={() => focus(i)}>{fr ? place.nameFr : place.name}</button
               >
               {#if trip.required.includes(id)}<small
                   >{fr ? 'Commun à tous les chemins du plan' : 'On all mapped paths'}</small
@@ -207,6 +303,49 @@
 </div>
 
 <style>
+  .picker,
+  .guidance {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+  }
+  .directions .picker button,
+  .directions .guidance button {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    border: 0;
+    border-radius: 0.4rem;
+    background: var(--surface-raised);
+  }
+  .directions .picker button[aria-pressed='true'],
+  .directions [aria-current='step'] {
+    color: var(--text-primary);
+    background: #28747352;
+  }
+  .guidance {
+    background: #143533;
+    border-radius: 0.45rem;
+    padding: 0.4rem;
+    color: #dbfff3;
+  }
+  .guidance div {
+    flex: 5;
+    text-align: center;
+  }
+  .guidance small {
+    margin-bottom: 0.2rem;
+    color: #9be2d7;
+  }
+  .directions button:disabled {
+    opacity: 0.4;
+  }
+  .alternate {
+    margin-bottom: 0.4rem;
+  }
+
   .directions {
     margin-bottom: 1.15rem;
 

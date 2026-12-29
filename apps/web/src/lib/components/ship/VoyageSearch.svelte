@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick, onMount } from 'svelte'
+  import { tick, onMount, untrack } from 'svelte'
   import { locale, t } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { findEntries, readKeys, storeKeys, type EntryKind, type ShipEntry } from './voyageSearch'
@@ -11,6 +11,8 @@
     kinds,
     historyKey,
     onfilter,
+    onpreview,
+    inArea,
   }: {
     entries: ShipEntry[]
     saved?: string[]
@@ -18,6 +20,8 @@
     placeholder: string
     kinds: EntryKind[]
     historyKey: string
+    onpreview?: (list: ShipEntry[], active: string) => void
+    inArea?: (entry: ShipEntry) => boolean
     onfilter?: (value: string) => void
   } = $props()
   let fr = $derived($locale === 'fr')
@@ -53,7 +57,8 @@
   onMount(() => {
     recent = readKeys(historyKey)
   })
-  let history = $derived(!query.trim() && !kind && !onlySaved)
+  let nearby = $state(false)
+  let history = $derived(!nearby && !query.trim() && !kind && !onlySaved)
   let matches = $derived.by(() => {
     if (!open) return []
     if (history) {
@@ -61,11 +66,16 @@
       return recent.flatMap((key) => byId.get(key) ?? [])
     }
     const source = onlySaved ? entries.filter((entry) => saved?.includes(entry.key)) : entries
-    return findEntries(source, query, kind)
+    return findEntries(nearby && inArea ? source.filter(inArea) : source, query, kind)
   })
   let limit = $state(30)
   let results = $derived(matches.slice(0, limit))
 
+  $effect(() => {
+    const list = history ? [] : results
+    const key = list[selected]?.key ?? ''
+    untrack(() => onpreview?.(list, key))
+  })
   function reset() {
     selected = 0
     limit = 30
@@ -76,6 +86,7 @@
     open = false
     kind = undefined
     onlySaved = false
+    nearby = false
     query = ''
     selected = 0
   }
@@ -135,7 +146,7 @@
 
 <svelte:window onpointerdown={outside} onfocusin={outside} />
 <svelte:document onkeydown={escape} />
-<div class="finder" bind:this={root} role="search">
+<div class="finder" class:cartographic={!!onpreview} bind:this={root} role="search">
   <div class="field">
     <ShipIcon name="search" />
     <input
@@ -170,6 +181,16 @@
         {#each kinds as type (type)}
           <button aria-pressed={kind === type} onclick={() => filter(type)}>{labels[type]}</button>
         {/each}
+        {#if inArea}
+          <button
+            aria-pressed={nearby}
+            onclick={() => {
+              nearby = !nearby
+              reset()
+              input.focus()
+            }}>{fr ? 'Sur la carte' : 'On this map'}</button
+          >
+        {/if}
         {#if saved}<button aria-pressed={onlySaved} onclick={() => filter()}
             ><ShipIcon name="save" />{fr ? 'Enregistrés' : 'Saved'}</button
           >{/if}
@@ -192,6 +213,7 @@
             role="option"
             aria-selected={selected === index}
             tabindex="-1"
+            onpointermove={() => (selected = index)}
             onclick={() => choose(entry)}
           >
             <ShipIcon name={entry.kind === 'ability' ? 'layers' : entry.kind} />
@@ -230,14 +252,14 @@
   .results {
     background: var(--surface-panel);
     border: 1px solid var(--line-strong);
-    box-shadow: 0 6px 24px #0004;
+    box-shadow: 0 4px 12px #0002;
   }
   .field {
     display: flex;
     align-items: center;
     padding-inline: 1rem 0.25rem;
     gap: 0.7rem;
-    border-radius: 2rem;
+    border-radius: 0.7rem;
     color: var(--accent-gold-bright);
   }
   .field:focus-within {
@@ -302,7 +324,7 @@
   .types button {
     font-size: 0.73rem;
     border: 1px solid var(--line);
-    border-radius: 2rem;
+    border-radius: 0.7rem;
     padding: 0.35rem 0.65rem;
     min-height: 34px;
   }
@@ -357,6 +379,24 @@
     width: 100%;
   }
   @media (max-width: 700px) {
+    .cartographic .results {
+      max-height: min(28dvh, 15rem);
+      width: 100%;
+      border-radius: 0.65rem;
+    }
+    .cartographic .types {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 0.45rem;
+    }
+    .cartographic .types button {
+      flex: none;
+      border-radius: 0.45rem;
+      padding: 0.35rem 0.55rem;
+    }
+    .cartographic [role='option'] {
+      padding: 0.55rem 0.8rem;
+    }
     .finder {
       width: 100%;
     }

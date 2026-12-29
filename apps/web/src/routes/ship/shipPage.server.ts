@@ -1,3 +1,4 @@
+import { compareScenes } from './shipCompare.server'
 import { shipTrail } from './shipTrail.server'
 import { readerReconstruction } from '$lib/server/worldPositions'
 import { redirect } from '@sveltejs/kit'
@@ -271,6 +272,14 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
 
   return {
     localizedContent: catalog.localizedContent,
+    comparison:
+      perspectiveId === 'reader'
+        ? await compareScenes(catalog, url.searchParams.get('compare'), {
+            present,
+            allowed,
+            selected: metadata.id,
+          })
+        : null,
     trail: await shipTrail(catalog, {
       world: present,
       index: selection.index,
@@ -306,6 +315,7 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
           worldPositions: [],
           routeWindows: {},
           nenNotes: [],
+          nenEvents: [],
         }),
     worldState: currentPayload(present, characters),
     nextEventDelta: buildShipEventDelta(present, nextEvent),

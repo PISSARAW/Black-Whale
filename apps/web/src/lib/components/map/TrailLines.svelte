@@ -1,14 +1,17 @@
 <script lang="ts">
+  import { SvelteMap } from 'svelte/reactivity'
   import { page } from '$app/stores'
   import { mapState } from '$lib/state/mapState.svelte'
   import { anchorFor, resolveTierSlug, tierOverviewY } from './markerProjection'
   import type { PageData } from '../../../routes/ship/$types'
   import type { Location } from '@black-whale/domain'
 
+  import { shipSession } from '../ship/shipSession.svelte'
+  const session = shipSession()
   let { locations }: { locations: Location[] } = $props()
   let trail = $derived($page.data.trail as PageData['trail'])
   let byId = $derived(new Map(locations.map((place) => [place.id, place])))
-  let points = $derived(
+  let allPoints = $derived(
     trail?.stops.map((stop) => {
       const place = byId.get(stop.location ?? '')
       const deck = resolveTierSlug(place, byId)
@@ -19,6 +22,20 @@
       return anchor ? { x: anchor.x / 10, y: anchor.y / 6 } : null
     }) ?? [],
   )
+  let points = $derived(
+    session.replay === null ? allPoints : allPoints.slice(0, session.replay + 1),
+  )
+  let badges = $derived.by(() => {
+    const badges = new SvelteMap<string, { x: number; y: number; ids: number[] }>()
+    points.forEach((point, i) => {
+      if (!point) return
+      const key = point.x + '-' + point.y
+      const badge = badges.get(key) ?? { ...point, ids: [] as number[] }
+      badge.ids.push(i + 1)
+      badges.set(key, badge)
+    })
+    return [...badges.values()]
+  })
 </script>
 
 {#if trail && mapState.currentZoomLevel !== 'LOCAL'}
@@ -31,10 +48,12 @@
         {/if}
       {/each}
     </svg>
-    {#each points as point, i (i)}
-      {#if point}
-        <span style:left={point.x + '%'} style:top={point.y + '%'}>{i + 1}</span>
-      {/if}
+    {#each badges as point (point.x + '-' + point.y)}
+      <span
+        class:playing={session.replay !== null && point.ids.includes(session.replay + 1)}
+        style:left={point.x + '%'}
+        style:top={point.y + '%'}>{point.ids.join('·')}</span
+      >
     {/each}
   </div>
 {/if}
@@ -58,7 +77,12 @@
     stroke-dasharray: 4 4;
     filter: drop-shadow(0 1px 2px black);
   }
+  span.playing {
+    background: #74efd8;
+    outline: 3px solid #fff9db;
+  }
   span {
+    padding: 0 0.25rem;
     position: absolute;
     display: grid;
     place-items: center;

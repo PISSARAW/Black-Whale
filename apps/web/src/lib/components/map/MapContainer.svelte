@@ -10,7 +10,12 @@
   import { mapState } from '$lib/state/mapState.svelte'
   import { getMapAsset, resolveMapAssetKey } from '$lib/map/mapAssetRegistry'
   import MapOverlay from './MapOverlay.svelte'
-  import { fittedMapTransform } from './mapViewport'
+  import { mapCamera } from './mapCamera'
+  import { extent } from './journey'
+  import { shipSession, type Point } from '../ship/shipSession.svelte'
+  import MapInk from './MapInk.svelte'
+  const session = shipSession()
+  const camera = mapCamera(session)
   import { activeHatsu } from '$lib/nen/hatsuState'
 
   let containerEl: HTMLElement | undefined = $state()
@@ -25,6 +30,7 @@
 
   function syncZoom() {
     if (!pz) return
+    if (containerEl) camera.record(containerEl, pz)
     scale = pz.getTransform().scale
     zoomPercent = Math.round((scale / fittedScale) * 100)
   }
@@ -39,24 +45,21 @@
     window.setTimeout(syncZoom, 180)
   }
 
-  function resetView() {
+  function restore(reset = false, point?: Point) {
     if (!pz || !containerEl) return
-    const svg = containerEl.querySelector<SVGSVGElement>(':scope > svg')
-    const transform = svg
-      ? fittedMapTransform({
-          viewport: { width: containerEl.clientWidth, height: containerEl.clientHeight },
-          viewBox: svg.viewBox.baseVal,
-          drawing:
-            (containerEl.clientWidth <= 760 && containerEl.classList.contains('overview')
-              ? svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox()
-              : undefined) ?? svg.getBBox(),
-        })
-      : { x: 0, y: 0, scale: 1 }
-    fittedScale = transform.scale
-    // The public zoom operation also cancels an in-flight smooth zoom.
-    pz.zoomTo(0, 0, transform.scale / pz.getTransform().scale)
-    pz.moveTo(transform.x, transform.y)
-    zoomPercent = 100
+    const deck = mapState.selectedTier
+    const key = mapState.selectedLocationId ?? deck ?? 'overview'
+    fittedScale = camera.fit(containerEl, pz, {
+      key,
+      reset,
+      deck,
+      box: point ? extent([point]) : undefined,
+    })
+    syncZoom()
+  }
+
+  function resetView() {
+    restore(true)
   }
 
   function handleMapKeydown(event: KeyboardEvent) {
@@ -90,7 +93,7 @@
   $effect(() => {
     if (containerEl) {
       const instance = panzoom(containerEl, {
-        maxZoom: 5,
+        maxZoom: 9,
         minZoom: 0.5,
         bounds: true,
         boundsPadding: 0.1,
@@ -98,10 +101,11 @@
       pz = instance
       instance.on('zoom', syncZoom)
       instance.on('transform', syncZoom)
-      const observer = new ResizeObserver(() => resetView())
+      const observer = new ResizeObserver(() => restore())
       observer.observe(containerEl)
 
       return () => {
+        camera.stop()
         instance.dispose()
         observer.disconnect()
         if (pz === instance) pz = undefined
@@ -116,8 +120,9 @@
     void mapState.selectedTier
     void mapState.selectedLocationId
     void mapState.currentZoomLevel
+    void session.focus
     if (pz) {
-      void tick().then(resetView)
+      void tick().then(() => restore())
     }
   })
 
@@ -136,7 +141,6 @@
     const instance = pz
 
     if (trackedTargetKind === 'reader' && perspectiveKind === 'reader') {
-      void tick().then(resetView)
       return
     }
 
@@ -184,11 +188,18 @@
     <div
       bind:this={containerEl}
       class="drawing relative w-full h-full transform-origin-top-left"
+      style:--stroke={1 / scale}
       class:overview={mapState.currentZoomLevel === 'OVERVIEW'}
       class:detail={zoomPercent >= 150}
     >
       <MapAsset />
-      {#if mapState.showEntities}<MapOverlay {positions} {scale} />{/if}
+      {#if mapState.showEntities && !session.pick && !session.route}<MapOverlay
+          {positions}
+          {scale}
+        />{/if}
+      <div class="map-annotations">
+        <MapInk {scale} zoom={(point) => restore(false, point)} />
+      </div>
     </div>
   {:else if isLocalZoom}
     <section class="cartographic-gap" aria-live="polite">
@@ -258,6 +269,11 @@
 </div>
 
 <style>
+  .map-annotations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
   .map-frame {
     position: relative;
     width: 100%;

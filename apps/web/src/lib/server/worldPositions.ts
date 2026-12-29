@@ -111,6 +111,7 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
       worldPositions: [],
       routeWindows: {},
       nenNotes: [],
+      nenEvents: [],
     }
   const data = await positionData(events, view.maxChapter)
   const { transits } = data
@@ -143,6 +144,18 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
       ),
     ),
     nenNotes,
+    nenEvents: [
+      ...new Set(
+        transits
+          .filter(
+            (t) =>
+              t.status !== 'AVAILABLE' &&
+              visible.has(t.characterId) &&
+              view.allowedEvents?.has(t.eventId),
+          )
+          .map((t) => t.eventId),
+      ),
+    ],
   }
 }
 

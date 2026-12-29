@@ -78,7 +78,9 @@
           {#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}
         </select>
       </label>
-      <button disabled={start == null || end == null} on:click={reverse}>{tr('Reverse','Inverser')}</button>
+      <button disabled={start == null || end == null || start === end} on:click={reverse}>
+        {tr('Reverse','Inverser')}
+      </button>
       <label>{tr('To','Arrivée')}
         <select bind:value={end}>{#each stops as stop}<option value={stop.id}>{stop.label}</option>{/each}</select>
       </label>

@@ -43,7 +43,7 @@
     type StoredItem,
   } from './hatsuInteractions.js'
   import { loadProphecySheets } from './prophecySheets.js'
-  import { nenSurface, usesSiteEffects } from './surface'
+  import { type NenSurface, usesSiteEffects } from './surface'
   import { requiresCharacterTarget } from './siteHatsuTargets'
 
   const BONOLENOV_KINDS = new Set(['rhythm', 'impact', 'mimicry'])
@@ -161,8 +161,7 @@
   const inheritedCharacters = new Set<string>()
   $: tribunalCards = hatsuStatusFor($locale).tokens.tribunalCards
 
-  let surface: ReturnType<typeof nenSurface>
-  $: surface = nenSurface($page.url.pathname)
+  export let surface: NenSurface
   $: siteOwnsCast =
     !$practiceOpen && !$hatsuGate && $activeHatsu && usesSiteEffects(surface, $activeHatsu)
   $: profile = $activeHatsu && siteOwnsCast ? localizeHatsu($activeHatsu, $locale) : null

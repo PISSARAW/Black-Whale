@@ -154,7 +154,9 @@ test('the NEN dock never receives a timeline step click with an active Hatsu', a
   await page.evaluate(() => {
     window.dispatchEvent(new CustomEvent('black-whale:activate-hatsu', { detail: 'bungee-gum' }))
   })
-  await expect(page.getByRole('button', { name: 'Changer de Hatsu', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'NEN · Changer de Hatsu', exact: true }),
+  ).toBeVisible()
 
   const hit = await next.evaluate((button) => {
     const box = button.getBoundingClientRect()
@@ -301,15 +303,28 @@ test('keyboard, playback and adjacent changes drive the timeline', async ({ page
   await expect(stoppedAtEnd).toBeDisabled()
 })
 
-test('the ship still hands off to the 3D tour', async ({ page, isMobile }) => {
-  if (isMobile) {
-    await page.getByRole('button', { name: 'Ouvrir le menu de navigation', exact: true }).click()
-  }
-  const navigation = page.getByRole('navigation', {
-    name: isMobile ? 'Sections principales' : 'Navigation principale',
-    exact: true,
-  })
-  await navigation.getByRole('link', { name: 'Tour', exact: true }).click()
+test('the expanded map keeps a single accessible Nen button and restores the header on exit', async ({
+  page,
+}) => {
+  const header = page.locator('.app-header')
+  const nen = page.locator('.nen-toggle')
+  await expect(header.locator('.nen-toggle')).toBeVisible()
+  await page.getByRole('button', { name: 'Agrandir la carte' }).click()
+  await expect(header).toBeHidden()
+  await expect(nen).toHaveCount(1)
+  await nen.click()
+  await expect(page.locator('dialog.hatsu-picker')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(nen).toBeFocused()
+  await page.getByRole('button', { name: 'Quitter la vue agrandie' }).click()
+  await expect(header.locator('.nen-toggle')).toBeVisible()
+  await expect(nen).toHaveCount(1)
+})
+
+test('the ship still hands off to the 3D tour', async ({ page }) => {
+  await page.getByRole('button', { name: 'Ouvrir le menu de navigation', exact: true }).click()
+  const navigation = page.getByRole('navigation', { name: 'Applications', exact: true })
+  await navigation.getByRole('link', { name: 'Visite', exact: true }).click()
   await expect(page).toHaveURL(/\/fr\/tour$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })

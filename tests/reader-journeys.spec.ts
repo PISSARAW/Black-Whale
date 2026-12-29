@@ -151,7 +151,7 @@ for (const [language, copy] of Object.entries(languages)) {
         .poll(() => page.evaluate(() => sessionStorage.getItem('black-whale:hatsu')))
         .toBeNull()
       await expect(page.locator('.interlude')).toHaveCount(0)
-      const launcher = page.locator('.hatsu-dock button.launcher')
+      const launcher = page.locator('.app-header .nen-toggle')
       await expect(launcher).toBeVisible()
       await launcher.click()
       const picker = page.locator('.hatsu-dock .ability-list')

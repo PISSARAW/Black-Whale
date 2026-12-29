@@ -1,3 +1,8 @@
+import { writable } from 'svelte/store'
+
+// The header hands its Nen button to the dock only while a scene covers it.
+export const immersiveMode = writable(false)
+
 /**
  * Full screen, as the walk means it.
  *
@@ -65,7 +70,9 @@ export class Fullscreen {
    */
   watch() {
     const root = document.documentElement
-    root.classList.toggle(IMMERSIVE, this.immersive)
+    const active = this.immersive
+    root.classList.toggle(IMMERSIVE, active)
+    if (active) immersiveMode.set(true)
 
     const sync = () => {
       if (this.native && !document.fullscreenElement) {
@@ -77,6 +84,7 @@ export class Fullscreen {
 
     return () => {
       root.classList.remove(IMMERSIVE)
+      if (active) immersiveMode.set(false)
       document.removeEventListener('fullscreenchange', sync)
     }
   }

@@ -215,9 +215,6 @@
     font: 0.55rem var(--font-mono);
     letter-spacing: 0.13em;
   }
-  :global(.app-shell:has(.clash-game) .hatsu-dock) {
-    display: none;
-  }
   @media (max-width: 700px) {
     .clash-topbar {
       min-height: 74px;

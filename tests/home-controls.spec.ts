@@ -163,9 +163,45 @@ test('training starts from a Nen preview and can switch and release the active a
   await expect(page.locator('.active-card')).toHaveCount(0)
 })
 
+test('Clash keeps the shared Nen selector available before combat', async ({ page }) => {
+  await page.locator('.menu-toggle').click()
+  await page.locator('.apps a[href="/fr/fighting"]').click()
+  await expect(page).toHaveURL('/fr/fighting')
+  const nen = page.locator('.app-header .nen-toggle')
+  await nen.click()
+  const picker = page.locator('dialog.hatsu-picker')
+  await picker.getByRole('textbox').fill('bungee')
+  await picker.getByRole('button', { name: /Bungee Gum/ }).click()
+  await picker.locator('.detail-actions .primary').click()
+  await expect(page.locator('.active-copy')).toContainText('Bungee Gum')
+  await expect(page.locator('.active-card')).toBeVisible()
+})
+
 test('the same apps, spoiler control and Nen favorites follow navigation to the archive and map', async ({
   page,
 }) => {
+  const header = page.locator('.app-header')
+  const headerLayout = () =>
+    header.evaluate((bar) => {
+      const { left, top } = bar.getBoundingClientRect()
+      return [...bar.querySelectorAll('a, strong, summary, button, svg')]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => {
+          const rect = el.getBoundingClientRect()
+          const style = getComputedStyle(el)
+          return [
+            el.tagName,
+            el.textContent?.trim(),
+            style.font,
+            rect.left - left,
+            rect.top - top,
+            rect.width,
+            rect.height,
+          ]
+        })
+    })
+  await page.evaluate(() => document.fonts.ready)
+  const homeHeader = await headerLayout()
   const nen = page.locator('.nen-toggle')
   const picker = page.locator('dialog.hatsu-picker')
   const menu = page.locator('#site-navigation-dialog')
@@ -190,7 +226,9 @@ test('the same apps, spoiler control and Nen favorites follow navigation to the 
     await menu.locator(`a[href="${path}"]`).click()
     await expect(page).toHaveURL((url) => url.pathname === path)
     await expect(nen).toHaveCount(1)
-    await expect(nen).toBeInViewport()
+    await expect(header.locator('.nen-toggle')).toBeInViewport()
+    await expect(header.locator('.brand-icon svg')).toBeVisible()
+    await expect.poll(headerLayout).toEqual(homeHeader)
     const filter = page.locator('.app-header .spoiler-filter')
     await filter.locator('summary').click()
     await expect(filter.locator('[name=chapter]')).toBeInViewport()

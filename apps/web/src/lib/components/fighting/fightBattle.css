@@ -21,6 +21,7 @@ html.clash-immersive #main-content {
   display: none;
 }
 .app-shell:has(.clash-game--playing) > .app-header,
+.app-shell:has(.clash-game--playing) > .hatsu-dock,
 .app-shell:has(.clash-game--playing) > .app-footer {
   display: none;
 }

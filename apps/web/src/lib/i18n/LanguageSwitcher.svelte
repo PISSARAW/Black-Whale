@@ -1,6 +1,14 @@
 <script lang="ts">
   import { page } from '$app/stores'
-  import { portugueseWalk, spanishWalk, arabicWalk, locale, routePath, t } from '$lib/i18n'
+  import {
+    portugueseWalk,
+    spanishWalk,
+    arabicWalk,
+    theoryEdition,
+    locale,
+    routePath,
+    t,
+  } from '$lib/i18n'
   import { LOCALES, LOCALE_LABELS, localizePath } from '$lib/i18n/config'
 
   let { compact = false }: { compact?: boolean } = $props()
@@ -13,6 +21,9 @@
   // stamped by the server hook, so a soft navigation would leave the document
   // declaring the language the visitor just left.
   // Meteor City synchronizes html.lang itself so its WebGL scene can stay mounted.
+  const standardLocale = $derived(
+    !$theoryEdition && !$arabicWalk && !$spanishWalk && !$portugueseWalk ? $locale : undefined,
+  )
   const keepScene = $derived($routePath === '/tour/meteor-city')
   let targets = $derived(
     LOCALES.map((candidate) => ({
@@ -37,10 +48,8 @@
       href={target.href}
       hreflang={target.code}
       lang={target.code}
-      class:active={!$arabicWalk && !$spanishWalk && !$portugueseWalk && $locale === target.code}
-      aria-current={!$arabicWalk && !$spanishWalk && !$portugueseWalk && $locale === target.code
-        ? 'true'
-        : undefined}
+      class:active={standardLocale === target.code}
+      aria-current={standardLocale === target.code ? 'true' : undefined}
       data-sveltekit-reload={keepScene ? 'off' : 'true'}
       data-sveltekit-noscroll={keepScene}
     >

@@ -16,7 +16,7 @@
   const suffix = $derived(chapter ? '?chapter=' + encodeURIComponent(chapter) : '')
 </script>
 
-<header class="theory-nav">
+<footer class="theory-nav">
   <a href={prefix + '/black-whale'}
     >{zh ? '黑鯨號' : ko ? '블랙웨일호' : ar ? 'الحوت الأسود' : 'Black Whale'}</a
   >
@@ -90,11 +90,10 @@
     <a href={$routePath + $page.url.search} hreflang="en">English</a> ·
     <a href={'/fr' + $routePath + $page.url.search} hreflang="fr">Français</a>
   </nav>
-</header>
+</footer>
 
 <style>
-  .theory-nav:lang(ko),
-  .theory-nav:lang(ko) + :global(main) {
+  .theory-nav:lang(ko) {
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -103,7 +102,7 @@
     flex-wrap: wrap;
     gap: 1.2rem;
     padding: 1rem var(--page-gutter);
-    border-bottom: 1px solid var(--line-default);
+    border-top: 1px solid var(--line-default);
     color: var(--accent-gold-bright);
   }
   .theory-nav nav {

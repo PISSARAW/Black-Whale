@@ -74,12 +74,10 @@ for (const narrow of [false, true]) {
         }),
       )
 
-      const launcher = narrow
-        ? await openNavigation(page)
-        : page.getByRole('button', { name: 'Open quick navigation' })
+      await openNavigation(page)
       const palette = page.getByRole('dialog', { name: paletteName })
       if (narrow) await page.keyboard.press('Control+k')
-      else await openDialog(launcher, palette)
+      else await page.getByRole('button', { name: 'Quick find' }).click()
       const query = palette.getByRole('combobox', { name: queryName })
       await expect(query).toBeFocused()
       await query.fill('keyboard fixture')

@@ -10,7 +10,7 @@ async function checkTouchLayout(page: Page) {
   const panel = await box('[data-nen-focus]')
   expect(panel.x).toBeGreaterThanOrEqual(stick.x + stick.width)
   const actions = await box('.fighting-controls')
-  const picker = await box('.hatsu-dock .launcher')
+  const picker = await box('.app-header .nen-toggle')
   expect(picker.y + picker.height).toBeLessThan(actions.y)
   const audio = await box('.sound-controls')
   const lesson = await box('.arena-lesson')
@@ -54,7 +54,7 @@ test('the shared Nen search takes keyboard input without firing arena commands',
   page,
 }) => {
   await page.goto('/fr/arena')
-  const launcher = page.locator('.hatsu-dock .launcher')
+  const launcher = page.locator('.app-header .nen-toggle')
   const picker = page.locator('dialog.hatsu-picker')
   await expect(async () => {
     if (!(await picker.isVisible())) await launcher.click()

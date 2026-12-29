@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { immersiveMode } from '$lib/tour/fullscreen.svelte'
   import { trackView } from '$lib/search/currentView'
   import { page } from '$app/state'
   import { afterNavigate, pushState, replaceState } from '$app/navigation'
@@ -124,9 +125,11 @@
 
   $effect(() => {
     if (!expanded) return
+    immersiveMode.set(true)
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
+      immersiveMode.set(false)
       document.body.style.overflow = previous
     }
   })

@@ -155,7 +155,11 @@ test.describe("Morena's negotiation critical path", () => {
     await expect(bungee).toBeDisabled()
     await page.getByRole('button', { name: 'Close', exact: true }).click()
 
-    await page.getByRole('link', { name: 'Explore', exact: true }).first().click()
+    await page.getByRole('button', { name: 'Open navigation menu' }).click()
+    await page
+      .getByRole('navigation', { name: 'Applications' })
+      .getByRole('link', { name: 'Map', exact: true })
+      .click()
     await expect(page).toHaveURL(/\/ship$/)
 
     await page.getByRole('button', { name: 'Change Hatsu' }).click()
@@ -184,7 +188,11 @@ test.describe("Morena's negotiation critical path", () => {
       )
       .toBeGreaterThan(0)
 
-    await page.getByRole('link', { name: 'Explore', exact: true }).first().click()
+    await page.getByRole('button', { name: 'Open navigation menu' }).click()
+    await page
+      .getByRole('navigation', { name: 'Applications' })
+      .getByRole('link', { name: 'Map', exact: true })
+      .click()
     await expect(page).toHaveURL(/\/ship$/)
     await page.waitForTimeout(100)
     const spent = await page.evaluate(() =>

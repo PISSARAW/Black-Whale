@@ -793,6 +793,8 @@ model TheoryScan {
 }
 
 model Hunter {
+  communityPosts CommunityPost[]
+  communityReactions CommunityReaction[]
   maps HunterMap[]
   gamer GamePlayer?
   cinema Json @default("{}")
@@ -1000,4 +1002,33 @@ model HunterMap {
 
   @@index([ownerId, updated])
   @@index([listed, updated])
+}
+
+model CommunityPost {
+  id        String   @id @default(uuid())
+  hunterId  String
+  hunter    Hunter   @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+  room      String
+  chapter   Int
+  body      String
+  createdAt DateTime @default(now())
+  startsAt  DateTime?
+  parentId  String?
+  parent    CommunityPost?  @relation("Replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   CommunityPost[] @relation("Replies")
+  reactions CommunityReaction[]
+
+  @@index([room, createdAt])
+  @@index([parentId, createdAt])
+  @@index([startsAt])
+}
+
+model CommunityReaction {
+  postId   String
+  post     CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  hunterId String
+  hunter   Hunter @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+  kind     String
+
+  @@id([postId, hunterId, kind])
 }

@@ -1,48 +1,82 @@
 <script lang="ts">
-  import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
+  import { untrack } from 'svelte'
+  import { SvelteURL } from 'svelte/reactivity'
+  import { page } from '$app/state'
+  import { invalidateAll, replaceState } from '$app/navigation'
+  import { deserialize } from '$app/forms'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
   import { publisherSchema } from '$lib/seo/schema'
-  import { youtube, tiktok, xProfile } from '$lib/seo/social'
-
-  const channels = [
-    {
-      profile: youtube,
-      icon: 'play',
-      fr: 'Retrouve les films de fans, les bandes-annonces et les démonstrations de Nen.',
-      en: 'Watch fan films, trailers and Nen demonstrations.',
-      links: [
-        { path: '/cinema', fr: 'Cinéma', en: 'Cinema' },
-        { path: '/shorts', fr: 'Shorts', en: 'Shorts' },
-      ],
-    },
-    {
-      profile: tiktok,
-      icon: 'phone',
-      fr: 'Découvre les extraits verticaux sur la page TikTok du projet.',
-      en: 'Browse vertical clips on the project’s TikTok page.',
-      links: [{ path: '/tiktok', fr: 'Vidéos TikTok', en: 'TikTok videos' }],
-    },
-    {
-      profile: xProfile,
-      icon: 'feather',
-      fr: 'Compare les hypothèses des lecteurs et retrouve leurs échanges dans les fiches de théories.',
-      en: 'Compare fan theories and read discussions on individual theory pages.',
-      links: [
-        { path: '/theories', fr: 'Théories', en: 'Theories' },
-        { path: '/theories/community', fr: 'Créateurs et votes', en: 'Creators and votes' },
-      ],
-    },
-  ] as const
-
+  import { SOCIAL_PROFILES } from '$lib/seo/social'
+  import type { PageData } from './$types'
+  import { isRoom, type Room } from './rooms'
+  import World from './World.svelte'
+  import Panel from './Panel.svelte'
+  let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const title = $derived(fr ? 'Communauté' : 'Community')
   const description = $derived(
     fr
-      ? 'Retrouve Explore Black Whale sur YouTube, TikTok et X. Regarde les films Hunter × Hunter et participe aux discussions sur la guerre de succession.'
-      : 'Find Explore Black Whale on YouTube, TikTok and X. Watch Hunter × Hunter fan films and join discussions about the Succession War.',
+      ? 'Parcours le salon 3D du Black Whale, échange avec les lecteurs et retrouve les films, créateurs et théories de fans.'
+      : 'Walk the Black Whale’s 3D lounge, meet readers and discover films, creators and fan theories.',
   )
+  const start = untrack(() => page.url.searchParams.get('salon'))
+  let room = $state<Room>(isRoom(start) ? start : 'home')
+  let world: World
+  let panel = $state<Panel>()
+  let pending = $state(false)
+  let issue = $state('')
+  function enter(id: Room) {
+    if (room === id) return panel?.reset()
+    room = id
+    const url = new SvelteURL(window.location.href)
+    if (id === 'home') url.searchParams.delete('salon')
+    else url.searchParams.set('salon', id)
+    replaceState(url, page.state)
+  }
+  async function write(op: string, fields: Record<string, string>) {
+    if (pending) return false
+    pending = true
+    issue = ''
+    try {
+      const body = new FormData()
+      body.set('op', op)
+      for (const [name, value] of Object.entries(fields)) body.set(name, value)
+      const result = await fetch(page.url, {
+        method: 'POST',
+        headers: { accept: 'application/json', 'x-sveltekit-action': 'true' },
+        body,
+      })
+      const response = deserialize(await result.text())
+      if (response.type !== 'success') {
+        issue = notice(response.status ?? 500)
+        return false
+      }
+      await invalidateAll()
+      return true
+    } catch {
+      issue = notice(503)
+      return false
+    } finally {
+      pending = false
+    }
+  }
+  function notice(status: number) {
+    if (status === 401) return fr ? 'Reconnecte ton profil Hunter.' : 'Sign in again.'
+    if (status === 400)
+      return fr
+        ? 'Vérifie ton message et la date du rendez-vous.'
+        : 'Check your message and event date.'
+    if (status === 409)
+      return fr
+        ? 'Ta limite de lecture a changé. Recharge la page.'
+        : 'Your chapter limit changed. Refresh the page.'
+    if (status === 429) return fr ? 'Réessaie dans une minute.' : 'Try again in a minute.'
+    return fr
+      ? 'Action indisponible. Réessaie dans un instant.'
+      : 'Action unavailable. Please try again.'
+  }
 </script>
 
 <Seo
@@ -58,7 +92,7 @@
     publisher: publisherSchema(),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: channels.map(({ profile }, i) => ({
+      itemListElement: SOCIAL_PROFILES.map((profile, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: profile.network + ' ' + profile.handle,
@@ -67,121 +101,67 @@
     },
   }}
 />
-
-<article>
-  <header>
-    <strong>Explore Black Whale</strong>
-    <h1>{title}</h1>
-    <p>
-      {fr
-        ? 'Les liens marqués ↗ ouvrent les réseaux sociaux. Ta limite de lecture ne s’y applique pas.'
-        : 'Links marked ↗ open social platforms where your chapter limit does not apply.'}
-    </p>
-  </header>
-  {#each channels as channel (channel.profile.network)}
-    <section>
-      <h2><MangaIcon name={channel.icon} />{channel.profile.network}</h2>
-      <div>
-        <p>{channel[$locale]}</p>
-        <div class="links">
-          {#each channel.links as item (item.path)}
-            <a href={$link(item.path)}>{item[$locale]} →</a>
-          {/each}
-        </div>
-      </div>
-      <a
-        class="profile"
-        href={channel.profile.url}
-        rel="me external"
-        aria-label={channel.profile.network + ' ' + channel.profile.handle}
-        >{channel.profile.handle} ↗</a
-      >
-    </section>
-  {/each}
-  <footer>
-    <h2>{fr ? 'Suivre les nouveautés par RSS' : 'Follow updates via RSS'}</h2>
-    <div class="links">
-      <a data-sveltekit-reload href={$link('/cinema.rss')}>{fr ? 'Flux Cinéma' : 'Cinema feed'} →</a
-      >
-      <a data-sveltekit-reload href={$link('/theories/feed.xml')}
-        >{fr ? 'Flux des théories' : 'Theory feed'} →</a
-      >
-    </div>
-  </footer>
-</article>
+<div class="community" data-room={room}>
+  <World alias={data.alias} {room} {enter} bind:this={world} />
+  <div class="pane" aria-busy={pending}>
+    {#if issue}<div role="alert" class="notice">
+        <button onclick={() => (issue = '')}>{issue} ×</button>
+      </div>{/if}
+    {#key room}<Panel
+        bind:this={panel}
+        {data}
+        {room}
+        travel={(id) => world.travel(id)}
+        {write}
+      />{/key}
+  </div>
+</div>
 
 <style>
-  article {
-    max-width: 65rem;
-    margin: auto;
-    padding: clamp(2rem, 7vw, 5rem) var(--page-gutter) 6rem;
-  }
-  header {
-    padding-bottom: 2rem;
-  }
-  strong {
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    color: var(--accent-gold);
-  }
-  h1 {
-    font: clamp(2rem, 7vw, 4.75rem)/1.1 var(--font-display);
-    margin: 0.3em 0;
-  }
-  h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font: 1.55rem/1.3 var(--font-display);
-    margin: 0;
-  }
-  section,
-  footer {
-    padding: 1.75rem 0;
-    border-top: 1px solid var(--line-default);
-  }
-  section {
+  .community {
     display: grid;
-    grid-template-columns: 11rem 1fr auto;
-    align-items: start;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) clamp(375px, 32vw, 520px);
+    grid-template-rows: 100%;
+    height: calc(100dvh - var(--header-height));
+    min-height: 570px;
+    background: #101d2c;
   }
-  p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 0;
-    max-width: 65ch;
+  .pane {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 100%;
+    min-height: 0;
+    position: relative;
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.25rem;
-    margin-top: 0.4rem;
+  .community :global(button) {
+    cursor: pointer;
   }
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--accent-gold-bright);
-    text-underline-offset: 0.25em;
+  .community :global(button:disabled) {
+    opacity: 0.58;
+    cursor: default;
   }
-  .profile {
-    padding: 0 1rem;
-    border: 1px solid var(--line-default);
-    border-radius: 2rem;
-    justify-self: start;
-    text-decoration: none;
+  .community :global(:focus-visible) {
+    outline: 2px solid #dfaa49;
+    outline-offset: -2px;
   }
-  .profile:hover,
-  .profile:focus-visible {
-    border-color: currentColor;
-    text-decoration: underline;
+  .notice {
+    position: absolute;
+    top: 3px;
+    left: 2%;
+    width: 96%;
+    padding: 13px;
+    z-index: 3;
+    background: #702b2b;
+    color: white;
+    border-radius: 7px;
+    font-size: 13px;
   }
-  @media (max-width: 760px) {
-    section {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
+  @media (max-width: 950px) {
+    .community,
+    .pane {
+      display: block;
+      height: auto;
+      min-height: 0;
     }
   }
 </style>

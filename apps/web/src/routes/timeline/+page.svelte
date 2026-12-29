@@ -5,7 +5,7 @@
   import { filterQuery, readFilters, isCharacter } from './readingFilters'
   import { timelineContext } from '$lib/reading/timelineLinks'
   import { mobileReading } from './mobileReading'
-  import { intervals } from './timeScale'
+  import { dayChanges, intervals } from './timeScale'
   import './reading.css'
   import { page } from '$app/state'
   import '../ship/ship.css'
@@ -15,7 +15,8 @@
   import { link, locale, t } from '$lib/i18n'
   import { isInactiveUse } from './sceneLabels'
   import SceneClock from './SceneClock.svelte'
-  import { clockLabel, clockNote } from './clock'
+  import SceneDetail from './SceneDetail.svelte'
+  import { visibleScenes } from './scenePresence'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
@@ -33,7 +34,6 @@
   } from './tracks'
   import { parallelCopy } from '$lib/reading/parallelCopy'
   import { parallelTimelinePath } from '$lib/reading/storylines'
-  import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import EventCard from './EventCard.svelte'
   import ReadingBar from './ReadingBar.svelte'
   import TimelinePanel from './TimelinePanel.svelte'
@@ -44,6 +44,21 @@
   let { data }: { data: PageData } = $props()
   type Event = Scene['event']
   type Panel = 'follow' | 'compare' | 'parallel' | Scene
+  let expanded = $state(false)
+  let focusedPerson = $state('')
+  function collapseOther(panel: 'rail' | 'person') {
+    if (!matchMedia('(max-width: 760px)').matches) return
+    if (panel === 'rail') focusedPerson = ''
+    else expanded = false
+  }
+  onMount(() => {
+    const phone = matchMedia('(max-width: 760px)')
+    const fit = () => {
+      if (expanded) collapseOther('rail')
+    }
+    phone.addEventListener('change', fit)
+    return () => phone.removeEventListener('change', fit)
+  })
   let panel = $state<Panel | null>(null)
   let activeId = $state('')
   let search = $derived(readingSearch())
@@ -75,15 +90,20 @@
   let shared = $derived(sharedKey(sharedQuery, tracks))
   let comparing = $derived(tracks.length > 1)
   let order = $derived(comparing ? trackOrder : feedOrder)
-  let available = $derived(
-    matchingChapters(data.chapters, (id) => filters.every((f) => f.ids.has(id))),
-  )
+  let available = $derived(visibleScenes(data.chapters, filters, tracks))
   let comparison = $derived(compareTracks(available, tracks, shared))
   let plot = $derived(plotTracks(tracks, comparison, shared))
   let chapters = $derived(
-    comparing ? matchingChapters(available, (id) => comparison.lanes.has(id)) : available,
+    comparing
+      ? matchingChapters(
+          available,
+          (id) => comparison.lanes.has(id),
+          shared ? { encounters: comparison.encounters, tracks } : undefined,
+        )
+      : available,
   )
   let items = $derived(orderedScenes(chapters, order))
+  let firstOfDay = $derived(dayChanges(items))
   let gaps = $derived(intervals(items, order, $locale))
   let active = $derived(items.find((s) => s.event.id === activeId) ?? items[0])
   let eventCount = $derived(data.chapters.reduce((sum, c) => sum + c.events.length, 0))
@@ -132,6 +152,7 @@
     void changeView([...keep, next], id)
   }
   function setTrackIds(ids: string[]) {
+    focusedPerson = ''
     const previous = tracks.map((p) => p.id)
     if (!ids.every((id) => previous.includes(id)) || ids.length !== previous.length)
       sharedQuery = null
@@ -246,7 +267,7 @@
               : $t.timeline.flashbackOccurrence(event.ordinal)}</span
           >{/if}
         {#if event.occurredAtLabel || !event.isFlashback}
-          <SceneClock {scene} {open} full={chronological} />
+          <SceneClock {scene} {open} full={chronological || firstOfDay.has(event.id)} />
         {/if}
       {/snippet}
       {#snippet powers()}{@render hatsuUses(event.abilityUses)}{/snippet}
@@ -294,6 +315,8 @@
       {sources}
       {comparing}
       shared={comparison.shared}
+      together={comparison.together}
+      partySize={tracks.length}
       sharedOnly={shared}
       pairs={comparison.pairs}
       onorder={changeOrder}
@@ -315,6 +338,8 @@
   {#if comparing}
     <TrackView
       tracks={plot.tracks}
+      bind:focus={focusedPerson}
+      onfocusperson={() => collapseOther('person')}
       {gaps}
       {items}
       comparison={plot.comparison}
@@ -404,13 +429,15 @@
   <div class="timeline-end">
     <a href={$link(parallelTimelinePath(data.storyline?.chapter))}>{parallel.title}</a>
     <span
-      >{data.chapters.length}
-      {$t.timeline.chapters} · {eventCount}
-      {$t.common.events(eventCount)}</span
+      >{chapters.length}
+      {fr ? 'chapitre' : 'chapter'}{chapters.length === 1 ? '' : 's'} · {items.length}
+      {$t.common.events(items.length)}</span
     >
   </div>
   {#if active}<ReadingBar
       bind:this={player}
+      bind:expanded
+      onexpand={() => collapseOther('rail')}
       tracks={comparing ? tracks : people.filter((p) => character?.key === 'character:' + p.id)}
       {items}
       {active}
@@ -433,6 +460,8 @@
       {#if panel === 'follow' || panel === 'compare'}
         <PeoplePicker
           {people}
+          {active}
+          chapters={data.chapters}
           initial={comparing
             ? tracks
             : people.filter((p) => character?.key === 'character:' + p.id)}
@@ -447,45 +476,10 @@
         >
         <ParallelPanel rows={data.parallel} {items} jump={(id) => changeView(filters, id)} />
       {:else}
-        {@const scene = panel}
-        {@const event = scene.event}
-        <div class="scene-detail">
-          <div class="detail-time">
-            {$t.common.chapterShort(scene.chapter.number)} · {$t.timeline.sequenceShort(
-              event.sequence,
-            )}
-          </div>
-          <div class="date-evidence">
-            <p class="detail-time">{clockLabel(event, $locale)}</p>
-            <p>{clockNote(event, $locale)}</p>
-            <small>
-              {event.occurredAtSource === 'community'
-                ? $t.timeline.communitySourced
-                : fr
-                  ? 'Référence'
-                  : 'Reference'} ·
-              {#if event.publicId}
-                <a data-hatsu-pass href={$link('/events/' + event.publicId)}
-                  >{$t.timeline.chapterLabel(scene.chapter.number)} ↗</a
-                >
-              {:else}{$t.timeline.chapterLabel(scene.chapter.number)}{/if}
-            </small>
-          </div>
-          {#if event.art?.room}<img src={event.art.room} alt="" width="640" height="360" />{/if}
-          {#if event.place}<p>{event.place.name}</p>{/if}
-          <p>{event.summary}</p>
-          {#if event.art?.participants.length}
-            <div class="scene-cast">
-              {#each event.art.participants as person (person.id)}
-                <button onclick={() => follow(person.id)}
-                  ><ShipIcon name="character" />{person.name}</button
-                >
-              {/each}
-            </div>
-          {/if}
-          {@render hatsuUses(event.abilityUses)}
-          {@render sources(scene)}
-        </div>
+        <SceneDetail scene={panel} {follow}>
+          {@render hatsuUses(panel.event.abilityUses)}
+          {@render sources(panel)}
+        </SceneDetail>
       {/if}
     </TimelinePanel>
   {/if}

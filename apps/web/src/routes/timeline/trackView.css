@@ -204,7 +204,8 @@
     outline: 1px solid var(--track-color);
     outline-offset: 3px;
   }
-  & .common::before {
+  & .common::before,
+  & .meeting-line {
     content: '';
     grid-row: 1;
     grid-column: calc(var(--start) + 2) / calc(var(--end) + 2);
@@ -395,7 +396,8 @@
       height: 8px;
       box-shadow: 0 0 0 2px var(--paper);
     }
-    & .common::before {
+    & .common::before,
+    & .meeting-line {
       grid-column: calc(var(--start) + 1) / calc(var(--end) + 1);
       transform: translateX(calc(var(--lane-width) / 2));
       margin-top: 1.32rem;

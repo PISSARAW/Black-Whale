@@ -7,11 +7,13 @@
   let {
     mark,
     group,
+    peers,
     choose,
     dismiss,
   }: {
     mark: Mark
     group: Mark[]
+    peers?: Mark[]
     choose: (mark: Mark) => void
     dismiss: () => void
   } = $props()
@@ -31,6 +33,15 @@
   <div class="info">
     <small>{clockLabel(event, $locale)} · Ch. {mark.scene.chapter.number}</small>
     <strong>{event.title}</strong>
+    {#if peers}
+      <button
+        class="same-time"
+        onclick={() => choose(peers![(peers!.indexOf(mark) + 1) % peers!.length]!)}
+      >
+        {fr ? 'Même heure' : 'Same time'} · {peers.length}
+        {fr ? 'scènes' : 'scenes'} →
+      </button>
+    {/if}
     {#if group.length > 1}
       <div class="group">
         <button
@@ -69,6 +80,9 @@
     align-items: center;
     gap: 0.7rem;
     box-shadow: 0 6px 24px #0006;
+  }
+  :global(.rail-shell.expanded) .rail-hint {
+    bottom: calc(100% + 40px);
   }
   img {
     flex: none;
@@ -111,6 +125,13 @@
   }
   button:enabled:hover {
     color: var(--accent-gold-bright);
+  }
+  .same-time {
+    display: block;
+    color: var(--accent-gold-bright);
+    font-size: 0.75rem;
+    text-align: left;
+    width: auto;
   }
   .dismiss {
     align-self: flex-start;

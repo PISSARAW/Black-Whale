@@ -1,6 +1,7 @@
+import { highlights, synchronous } from './railHighlights'
 import { describe, it, expect } from 'vitest'
 import type { Scene } from './navigation'
-import { daysOf, elapsed, intervals, minuteOfDay } from './timeScale'
+import { dayChanges, daysOf, elapsed, intervals, minuteOfDay } from './timeScale'
 import { closestMark, maxLevel, voyageScale } from './voyageScale'
 import { compareTracks, peopleIn, orderedScenes, plotTracks } from './tracks'
 import { adjacentPeriod, nearestScene, sharedKey, viewQuery } from './viewState'
@@ -28,6 +29,9 @@ const approximate = { ...other, occurredAtBasis: 'derived', occurredAtLabel: '�
 const period = { ...event('4', 2), occurredAtLabel: 'Day 2 – Day 3' }
 const list = [one, period, late, other, unknown].map(make)
 describe('scale of the voyage', () => {
+  it('restores the full date when the story jumps back or crosses an uncertain day', () => {
+    expect([...dayChanges([late, other, one, period, unknown].map(make))]).toEqual(['8', '1', '10'])
+  })
   it('marks a day range without placing it on either day', () => {
     expect(daysOf(period)).toEqual([2, 3])
     expect(daysOf({ ...period, occurredAtLabel: 'Jour 2 – Jour 3' })).toEqual([2, 3])
@@ -112,5 +116,41 @@ describe('comparison navigation', () => {
       parallelRows([make({ ...late, id: '2' }), make({ ...approximate, id: '3' })], lanes)[1]
         ?.compact,
     ).toBe(false)
+  })
+})
+
+describe('illustrated timeline', () => {
+  it('only links simultaneous scenes with an explicitly stated instant', () => {
+    const peer = { ...one, id: 'peer' }
+    const estimate = { ...one, id: 'estimated', occurredAtBasis: 'derived' }
+    const range = { ...one, id: 'range', occurredAtLatest: 1 }
+    const { marks } = voyageScale([one, peer, estimate, range, unknown].map(make), make(one), {
+      level: 0,
+      locale: 'fr',
+    })
+    expect([...synchronous(marks).keys()]).toEqual(['1', 'peer'])
+  })
+
+  it('keeps illustrated landmarks legible at the edges of a phone screen', () => {
+    const frame = (position: number, scale: string, room: string) => ({
+      scene: make({ ...one, art: { ...one.art!, scale, room } } as Scene['event']),
+      width: 0,
+      position,
+      estimated: false,
+      landmark: true,
+    })
+    const frames = highlights(
+      [
+        frame(0, 'major', 'near'),
+        frame(4, 'landmark', 'start'),
+        frame(46, 'major', 'start'),
+        frame(100, 'major', 'end'),
+      ],
+      320,
+    )
+    expect(frames.map((f) => [f.src, f.center])).toEqual([
+      ['start', 26],
+      ['end', 294],
+    ])
   })
 })

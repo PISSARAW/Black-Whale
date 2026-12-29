@@ -1,3 +1,4 @@
+import { meetingScene, occupiedGroups } from './scenePresence'
 import type { Chapter, Scene } from './navigation'
 import { sceneDay } from './navigation'
 import type { Locale } from '$lib/i18n'
@@ -33,9 +34,22 @@ export function visibleTracks(value: string | null, people: Person[]) {
   return selected.length > 1 ? selected : []
 }
 
-export function matchingChapters(chapters: Chapter[], keep: (id: string) => boolean) {
+export function matchingChapters(
+  chapters: Chapter[],
+  keep: (id: string) => boolean,
+  meetings?: { encounters: Comparison['encounters']; tracks: Person[] },
+) {
   return chapters
-    .map((chapter) => ({ ...chapter, events: chapter.events.filter((event) => keep(event.id)) }))
+    .map((chapter) => ({
+      ...chapter,
+      events: chapter.events
+        .filter((event) => keep(event.id))
+        .map((event) =>
+          meetings
+            ? meetingScene(event, meetings.encounters.get(event.id), meetings.tracks)
+            : event,
+        ),
+    }))
     .filter((c) => c.events.length)
 }
 
@@ -50,11 +64,6 @@ export function orderedScenes(chapters: Chapter[], order: Order) {
   )
 }
 
-function occupiedColumns(event: Scene['event'], people: Person[]) {
-  const cast = new Set(event.art?.participants.map((person) => person.id))
-  return people.flatMap(({ id }, column) => (cast.has(id) ? [column] : []))
-}
-
 function pairOptions(people: Person[]) {
   return people.flatMap((first, i) =>
     people.slice(i + 1).map((second, j) => ({
@@ -67,26 +76,36 @@ function pairOptions(people: Person[]) {
   )
 }
 
+function visibleGroups(groups: number[][], key: string, people: Person[]) {
+  if (!key) return groups
+  if (key === 'all') return groups.filter((g) => g.length > 1)
+  if (key === 'together') return groups.filter((g) => g.length === people.length)
+  return groups.filter((g) => key.split(',').every((id) => g.some((n) => people[n]?.id === id)))
+}
+
 export function compareTracks(chapters: Chapter[], people: Person[], sharedKey = '') {
   const lanes = new Map<string, number[]>()
+  const encounters = new Map<string, number[][]>()
   const counts = people.map(() => 0)
   const pairs = pairOptions(people)
-  let shared = 0
-  if (!people.length) return { lanes, counts, shared, pairs }
+  const result = { lanes, counts, encounters, shared: 0, together: 0, pairs }
+  if (!people.length) return result
   for (const event of chapters.flatMap((c) => c.events)) {
-    const columns = occupiedColumns(event, people)
+    const groups = occupiedGroups(event, people)
+    for (const pair of pairs) {
+      if (groups.some((g) => g.includes(pair.first) && g.includes(pair.second))) pair.count++
+    }
+    if (groups.some((g) => g.length === people.length)) result.together++
+    const visible = visibleGroups(groups, sharedKey, people)
+    const columns = [...new Set(visible.flat())].sort((a, b) => a - b)
     if (!columns.length) continue
-    const matches = pairs.filter(
-      (pair) => columns.includes(pair.first) && columns.includes(pair.second),
-    )
-    for (const pair of matches) pair.count++
-    if (sharedKey && !matches.some((pair) => sharedKey === 'all' || pair.key === sharedKey))
-      continue
     lanes.set(event.id, columns)
-    for (const column of columns) counts[column] = counts[column]! + 1
-    if (columns.length > 1) shared++
+    for (const column of columns) counts[column]!++
+    const meetings = visible.filter((g) => g.length > 1)
+    if (meetings.length) encounters.set(event.id, meetings)
   }
-  return { lanes, counts, shared, pairs }
+  result.shared = encounters.size
+  return result
 }
 export type Comparison = ReturnType<typeof compareTracks>
 
@@ -95,7 +114,7 @@ const colors = ['#ddbc68', '#6fc9bc', '#94b6ed', '#df99a2']
 // A focused duo can leave empty columns. Project just the occupied lanes for the
 // chart, preserving the selection, its colors and third participants in a scene.
 export function plotTracks(people: Person[], comparison: Comparison, shared: string) {
-  const focus = shared && shared !== 'all' && comparison.lanes.size
+  const focus = shared && shared.includes(',') && comparison.lanes.size
   const indices = people.map((_, i) => i).filter((i) => !focus || comparison.counts[i])
   const tracks = indices.map((i) => ({ ...people[i]!, color: colors[i] }))
   if (indices.length === people.length) return { tracks, comparison }
@@ -105,8 +124,15 @@ export function plotTracks(people: Person[], comparison: Comparison, shared: str
       id,
       columns.map((n) => indices.indexOf(n)),
     )
+  const encounters = new Map<string, number[][]>()
+  for (const [id, groups] of comparison.encounters) {
+    encounters.set(
+      id,
+      groups.map((group) => group.map((n) => indices.indexOf(n))),
+    )
+  }
   const counts = indices.map((i) => comparison.counts[i]!)
-  return { tracks, comparison: { ...comparison, counts, lanes } }
+  return { tracks, comparison: { ...comparison, counts, lanes, encounters } }
 }
 
 export type Period = { key: string; title: string; scenes: Scene[] }

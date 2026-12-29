@@ -6,7 +6,7 @@ import { visibleTracks } from './tracks'
 // Only accept pairs of disclosed characters, including on links shared across spoiler caps.
 export function sharedKey(value: string | null, tracks: Person[]) {
   if (!value || tracks.length < 2) return ''
-  if (value === 'all') return value
+  if (value === 'all' || value === 'together') return value
   const pair = visibleTracks(value, tracks)
   return pair.length === 2
     ? pair

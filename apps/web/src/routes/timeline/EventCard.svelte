@@ -49,6 +49,9 @@
   tabindex="-1"
   aria-current={active ? 'step' : undefined}
   class:illustrated={!!room}
+  class:landmark={event.art?.scale === 'landmark'}
+  class:major={event.art?.scale === 'major'}
+  class:minor={event.art?.scale === 'minor'}
   class:past={event.isFlashback}
 >
   <div class="meta">
@@ -137,7 +140,8 @@
     border-top-style: dashed;
   }
   .illustrated {
-    grid-template-columns: minmax(0, 1fr) clamp(9rem, 22%, 13rem);
+    --still: clamp(9rem, 22%, 13rem);
+    grid-template-columns: minmax(0, 1fr) var(--still);
     column-gap: 2rem;
     grid-template-rows: auto auto 1fr;
   }
@@ -207,7 +211,7 @@
     text-decoration: none;
   }
   .illustrated .permalink {
-    right: calc(clamp(9rem, 22%, 13rem) + 1rem);
+    right: calc(var(--still) + 1rem);
   }
   .summary {
     grid-column: 1;
@@ -240,7 +244,73 @@
     object-fit: cover;
     object-position: center 24%;
   }
+  .landmark {
+    padding-block: 1.65rem;
+    border-color: #887341;
+    --still: clamp(14rem, 33%, 21rem);
+  }
+  .landmark::before {
+    border-radius: 1px;
+    transform: rotate(45deg);
+    background: var(--accent-gold);
+    top: 1.9rem;
+  }
+  .landmark h3 {
+    font: 500 clamp(1.42rem, 1.9vw, 1.85rem)/1.2 var(--font-display);
+  }
+  .landmark .meta,
+  .major .meta {
+    color: var(--accent-gold-bright);
+  }
+  .landmark p {
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+  }
+  .major {
+    --still: clamp(11rem, 26%, 16rem);
+  }
+  .major h3 {
+    font-size: 1.32rem;
+  }
+  .minor {
+    padding-block: 0.85rem;
+  }
+  .minor h3 {
+    font-size: 1.07rem;
+  }
+  .minor::before {
+    top: 1.19rem;
+  }
+  .minor p {
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+  }
   @media (max-width: 760px) {
+    .landmark {
+      padding-block: 1.1rem;
+    }
+    .landmark::before {
+      top: 1.35rem;
+    }
+    .landmark h3 {
+      font-size: 1.32rem;
+    }
+    .major h3 {
+      font-size: 1.1rem;
+    }
+    .minor h3 {
+      font-size: 0.98rem;
+    }
+    .illustrated:is(.landmark, .major) {
+      grid-template-columns: minmax(0, 1fr) 32%;
+    }
+    .illustrated:is(.landmark, .major) .permalink {
+      right: 32%;
+    }
+    .landmark .view img {
+      aspect-ratio: 1.42;
+    }
+
     article {
       padding: 0.95rem 0 1rem;
     }

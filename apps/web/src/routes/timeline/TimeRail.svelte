@@ -17,6 +17,9 @@
   import ShipPointer from './ShipPointer.svelte'
   import RailPreview from './RailPreview.svelte'
   import './timeRail.css'
+  import './railMotion.css'
+  import RailStills from './RailStills.svelte'
+  import { highlights, synchronous } from './railHighlights'
 
   let {
     items,
@@ -49,9 +52,12 @@
   )
   let here = $derived(scale.marks[scale.current])
   let groups = $derived(railGroups(scale.marks, width, chapters || crossing ? 1 : level))
+  let frames = $derived(expanded && !crossing ? highlights(scale.marks, width) : [])
+  let simultaneous = $derived(synchronous(scale.marks))
   let latest = $derived(anchors(items).at(-1)?.[0])
   let hover = $state<string>()
   let preview = $derived(hover ? scale.marks.find((m) => m.scene.event.id === hover) : undefined)
+  let peers = $derived(preview && simultaneous.get(preview.scene.event.id))
   let group = $derived(preview && groups.find((g) => g.marks.includes(preview!)))
   let peak = $derived(Math.max(1, ...scale.cells.map((c) => c.count)))
   let day = $derived(sceneDay(active.event))
@@ -97,6 +103,10 @@
   function choose(mark?: Mark) {
     if (mark && mark.scene.event.id !== active.event.id) step(mark.scene.event.id)
   }
+  function inspect(mark: Mark) {
+    locked = false
+    hover = mark.scene.event.id
+  }
   function focusMark(mark: Mark) {
     locked = true
     hover = mark.scene.event.id
@@ -132,6 +142,11 @@
     if (hover && drag === undefined && !root?.contains(e.target as Node)) dismiss()
   }
   function keys(e: KeyboardEvent) {
+    if (e.key === '+' || e.key === '-' || e.key === '=') {
+      e.preventDefault()
+      resize(index + (e.key === '-' ? -1 : 1))
+      return
+    }
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
       if (locked) dismiss()
@@ -219,11 +234,15 @@
       <div
         class="ruler"
         class:clock={level > 0}
+        class:illustrated={frames.length > 0}
         class:crossing
         bind:clientWidth={width}
         style:--now={here.position + '%'}
         style:--preview={preview && preview.position + '%'}
       >
+        {#if frames.length}
+          <RailStills {frames} choose={focusMark} {inspect} />
+        {/if}
         {#each scale.cells as cell, i (cell.label)}
           <span
             class="cell"
@@ -245,6 +264,7 @@
             class="tick"
             class:estimated={cluster.estimated}
             class:key={cluster.landmark}
+            class:simultaneous={cluster.marks.some((m) => simultaneous.has(m.scene.event.id))}
             class:cluster={cluster.marks.length > 1}
             style:left={cluster.position + '%'}
           >
@@ -272,6 +292,8 @@
           aria-label={fr ? 'Frise du voyage' : 'Voyage timeline'}
           aria-valuetext={markTitle(here, $locale)}
           oninput={(e) => choose(closestMark(scale.marks, e.currentTarget.valueAsNumber))}
+          aria-keyshortcuts="+ - Home End ArrowRight ArrowLeft"
+          ondblclick={() => resize(index + 1)}
           onpointermove={move}
           onpointerdown={start}
           onpointercancel={() => {
@@ -282,7 +304,7 @@
           onkeydown={keys}
         />
         {#if preview && group}
-          <RailPreview mark={preview} group={group.marks} choose={focusMark} {dismiss} />
+          <RailPreview mark={preview} {peers} group={group.marks} choose={focusMark} {dismiss} />
         {/if}
       </div>
       <ShipPointer {active} {tracks} />

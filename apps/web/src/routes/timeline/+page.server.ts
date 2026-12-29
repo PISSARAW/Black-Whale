@@ -91,6 +91,16 @@ export const load: PageServerLoad = localizedLoad(
       const place = byId.get(id ?? '') ?? bySlug.get(slug ?? '')
       return place ? { slug: place.slug, name: place.name } : null
     }
+    function describeScene(source: CuratedEventRow | undefined, id: string | null) {
+      const details = illustrate(source)
+      if (!details) return { art: null, stops: undefined, place: eventPlace(id) }
+      const { groups, ...art } = details
+      const stops = groups?.map((group) => ({
+        ids: group.ids,
+        place: eventPlace(null, group.location),
+      }))
+      return { art, stops, place: groups ? null : eventPlace(id, art.location) }
+    }
     const abilityNames = new Map(abilities.map((ability) => [ability.id, ability.name]))
     const curatedById = new Map(curatedEvents.map((event) => [event.id, event]))
     const curatedByTitle = new Map(curatedEvents.map((event) => [event.title, event]))
@@ -114,11 +124,9 @@ export const load: PageServerLoad = localizedLoad(
           const source = event.sourceId
             ? curatedById.get(event.sourceId)
             : curatedByTitle.get(event.title)
-          const art = illustrate(source)
           return {
             ...event,
-            art,
-            place: eventPlace(event.locationId, art?.location),
+            ...describeScene(source, event.locationId),
             publicId: event.sourceId ?? source?.id ?? null,
             modifiedAt: source?.modifiedAt ?? '2026-11-13',
             abilityUses: visibleUses.filter(

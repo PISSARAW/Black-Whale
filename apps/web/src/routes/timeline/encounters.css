@@ -1,0 +1,94 @@
+.timeline-page .journeys {
+  & .track-name {
+    position: relative;
+  }
+  & .track-name.present .highlight {
+    color: var(--track-color);
+  }
+  & .track-name .next-stop {
+    position: absolute;
+    left: 6.25rem;
+    bottom: -0.42rem;
+    min-height: 32px;
+    font: 500 0.72rem/1.2 var(--font-sans);
+    color: var(--track-color);
+    white-space: nowrap;
+  }
+  & .track-name:has(.next-stop) .highlight {
+    min-width: 0;
+  }
+  & .track-name:has(.next-stop) {
+    gap: 0.4rem;
+  }
+  & article .rail.here {
+    border-left-color: color-mix(in srgb, var(--track-color) 60%, var(--paper));
+  }
+  & .common:not(.split)::before,
+  & .meeting-line {
+    background: var(--accent-gold);
+    opacity: 0.9;
+  }
+  & .rail.meeting i {
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 3px var(--track-color);
+  }
+  & .reunion .rail.here i {
+    border-radius: 22%;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  & .reunion-label,
+  & .separate {
+    color: var(--accent-gold-bright);
+    font-size: 0.75rem;
+  }
+  & .split::before {
+    display: none;
+  }
+  & article.split .stop .stop-people {
+    display: inline;
+  }
+  & .mobile-relation {
+    display: none;
+  }
+  & .track-head .remove {
+    width: 25px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1260px) {
+  .timeline-page .journeys .track-name {
+    & .next-stop {
+      position: absolute;
+      bottom: -0.5rem;
+      left: 2.6rem;
+      font-size: 0.7rem;
+    }
+    &:has(.next-stop) .identity {
+      padding-bottom: 1.1rem;
+    }
+    &:has(.next-stop) small {
+      display: none;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .timeline-page .journeys {
+    & .track-name .next-stop {
+      display: none;
+    }
+    & .track-name.present .highlight > span:first-child {
+      box-shadow:
+        0 0 0 2px var(--paper),
+        0 0 0 3px var(--track-color);
+    }
+    & .mobile-relation {
+      display: block;
+      margin-top: 0.16rem;
+      color: var(--text-muted);
+      font-size: 0.67rem;
+    }
+    & .track-head .remove {
+      width: 30px;
+    }
+  }
+}

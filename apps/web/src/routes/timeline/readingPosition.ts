@@ -26,6 +26,12 @@ function align(row: HTMLElement) {
     row.matches('.journeys li:first-child') && row.closest('.band')?.previousElementSibling
   const target = heading || row
   target.scrollIntoView({ block: 'start', behavior: 'instant' })
+  // Keep the controls at the foot of the workspace when selecting late events.
+  const workspace = row.closest('.timeline-page')
+  if (workspace) {
+    const overflow = window.innerHeight - workspace.getBoundingClientRect().bottom
+    if (overflow > 0) window.scrollBy({ top: -overflow, behavior: 'instant' })
+  }
 }
 
 export function readingPosition(
@@ -41,6 +47,14 @@ export function readingPosition(
   function release() {
     pinned = null
     cancelAnimationFrame(frame)
+  }
+  function releaseOnReading(event: Event) {
+    // Operating a sticky control can resize the feed. Keep its explicit selection
+    // until the reader actually scrolls or touches the list.
+    const element = event.target
+    if (element instanceof Element && element.closest('.reading-bar, .track-head, .timeline-tools'))
+      return
+    release()
   }
   function followScroll(id: string) {
     if (pinned?.isConnected) return
@@ -88,8 +102,9 @@ export function readingPosition(
   function mount(node: HTMLElement) {
     const events = new AbortController()
     const options = { signal: events.signal, passive: true }
-    for (const type of ['touchstart', 'wheel', 'pointerdown', 'keydown'])
-      window.addEventListener(type, release, options)
+    window.addEventListener('wheel', release, options)
+    for (const type of ['touchstart', 'pointerdown', 'keydown'])
+      window.addEventListener(type, releaseOnReading, options)
     window.addEventListener('resize', settle, options)
     window.addEventListener('load', settle, options)
     const resize = new ResizeObserver(settle)

@@ -3,7 +3,7 @@
   border-block: 1px solid #2a404b;
   color: #b9c9cc;
   background: #0b1a21;
-  --rise: 11px;
+  --rise: 15px;
   & .time-rail,
   & .zoom,
   & .rail-levels,
@@ -115,7 +115,8 @@
     left: 1px;
     right: 1px;
     height: calc(var(--density) * var(--rise) + 2px);
-    background: #284651;
+    opacity: calc(0.5 + 0.5 * var(--density));
+    background: linear-gradient(0deg, #205062, #407280);
     border-radius: 1px 1px 0 0;
   }
   & .cell.empty i {
@@ -146,7 +147,7 @@
     height: 14px;
   }
   & .cell.current i {
-    background: #595137;
+    background: linear-gradient(0deg, #63552f, #a68b47);
   }
   & .cell.other i,
   & .range {

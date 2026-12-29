@@ -1,15 +1,16 @@
 .timeline-page .time-break {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 0;
-  color: var(--text-secondary);
+  gap: 0.92rem;
+  margin: 0.32rem 0;
+  padding: 0.8rem 0;
+  color: var(--accent-gold-bright);
   font: 0.73rem var(--font-mono);
 }
 .timeline-page .time-break::after {
   content: '';
   flex: 1;
-  border-top: 1px dashed var(--line);
+  border-top: 1px dashed #76633c;
 }
 .timeline-page .period-heading {
   scroll-margin-top: var(--snap);
@@ -33,5 +34,31 @@
     transition:
       top 0.17s ease,
       opacity 0.14s ease;
+  }
+}
+
+/* The player already includes the scene picker, day scale and cinema control. */
+@media (max-width: 760px) and (min-height: 561px) {
+  .timeline-page:has(.reading-bar.expanded) {
+    & .timeline-tools .ship-actions > :not(.ship-expand) {
+      display: none;
+    }
+    & .ship-toolbar .ship-actions {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    & .ship-actions .ship-expand {
+      pointer-events: auto;
+    }
+    & .track-head {
+      min-height: 3.75rem;
+    }
+    & .track-head .period-nav {
+      display: none;
+    }
+    & .timeline-tools .ship-toolbar {
+      padding-bottom: 0.35rem;
+    }
   }
 }

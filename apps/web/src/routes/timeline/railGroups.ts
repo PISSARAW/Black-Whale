@@ -6,10 +6,15 @@ function alongside(first: Mark, mark: Mark, level: Zoom) {
   return level !== 0 || sceneDay(mark.scene.event) === sceneDay(first.scene.event)
 }
 
+// A compact day cell barely fits one two-digit count and a cursor.
+function groupSpacing(pixels: number, level: Zoom) {
+  return level === 0 && pixels >= 160 && pixels < 440 ? 36 : 23
+}
+
 export function railGroups(marks: Mark[], width: number, level: Zoom) {
   const groups: Mark[][] = []
   const pixels = width || 840
-  const gap = pixels < 440 ? 19 : 23
+  const gap = groupSpacing(pixels, level)
   for (const mark of marks) {
     const group = groups.at(-1)
     const first = group?.[0]

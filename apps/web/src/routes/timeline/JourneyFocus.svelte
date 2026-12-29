@@ -23,11 +23,7 @@
   let fr = $derived($locale === 'fr')
   let companions = $derived(
     tracks
-      .filter(
-        (track) =>
-          track.id !== person.id &&
-          stops.meeting?.event.art?.participants.some((p) => p.id === track.id),
-      )
+      .filter((track, i) => track.id !== person.id && stops.companions?.includes(i))
       .map((p) => p.name)
       .join(' · '),
   )

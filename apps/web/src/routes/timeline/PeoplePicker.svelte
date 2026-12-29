@@ -4,10 +4,14 @@
   import { foldSearch } from '$lib/search/text'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { maxTracks, type Person } from './tracks'
+  import { suggestions } from './peopleSuggestions'
+  import type { Chapter, Scene } from './navigation'
   import Portrait from './Portrait.svelte'
 
   let {
     people,
+    active,
+    chapters,
     initial,
     multiple,
     follow,
@@ -15,6 +19,8 @@
     switchMode,
   }: {
     people: Person[]
+    active?: Scene
+    chapters: Chapter[]
     initial: Person[]
     multiple: boolean
     follow: (id: string) => void
@@ -26,6 +32,16 @@
   let fr = $derived($locale === 'fr')
   let searchLabel = $derived(fr ? 'Rechercher un personnage' : 'Find a character')
   let matches = $derived(people.filter((p) => foldSearch(p.name).includes(foldSearch(query))))
+  let ranked = $derived(suggestions(people, chapters, active))
+  let sections = $derived(
+    query
+      ? [{ title: '', list: matches }]
+      : [
+          { title: fr ? 'Dans cet événement' : 'In this event', list: ranked.scene },
+          { title: fr ? 'Parcours liés' : 'Related journeys', list: ranked.related },
+          { title: fr ? 'Autres personnages' : 'Other characters', list: ranked.rest },
+        ],
+  )
   function shift(position: number, step: number) {
     const list = [...draft]
     const [person] = list.splice(position, 1)
@@ -85,32 +101,38 @@
     {#if !multiple && !query}
       <button onclick={() => follow('')}>{fr ? 'Tous les personnages' : 'All characters'}</button>
     {/if}
-    {#each matches as p (p.id)}
-      {@const selected = draft.includes(p)}
-      <button
-        aria-pressed={selected}
-        disabled={multiple && !selected && draft.length >= maxTracks}
-        onclick={() => toggle(p)}
-      >
-        <Portrait person={p} />
-        <span class="person-name">{p.name}</span>
-        <small>{p.count} {fr ? 'scène' : 'scene'}{p.count > 1 ? 's' : ''}</small>
-        {#if multiple}
-          <span class="check" aria-hidden="true">
-            {#if selected}<svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"><path d="m3 8 3 3 7-7" /></svg
-              >{/if}
-          </span>
-        {/if}
-      </button>
-    {:else}
-      <p>{fr ? 'Aucun personnage trouvé.' : 'No characters found.'}</p>
+    {#each sections as section (section.title)}
+      {#if section.title && section.list.length}
+        <h3>{section.title}</h3>
+      {/if}
+      {#each section.list as p (p.id)}
+        {@const selected = draft.includes(p)}
+        <button
+          aria-pressed={selected}
+          disabled={multiple && !selected && draft.length >= maxTracks}
+          onclick={() => toggle(p)}
+        >
+          <Portrait person={p} />
+          <span class="person-name">{p.name}</span>
+          <small>{p.count} {fr ? 'scène' : 'scene'}{p.count > 1 ? 's' : ''}</small>
+          {#if multiple}
+            <span class="check" aria-hidden="true">
+              {#if selected}<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"><path d="m3 8 3 3 7-7" /></svg
+                >{/if}
+            </span>
+          {/if}
+        </button>
+      {/each}
     {/each}
+    {#if !matches.length}
+      <p>{fr ? 'Aucun personnage trouvé.' : 'No characters found.'}</p>
+    {/if}
   </div>
   {#if multiple}
     <footer>
@@ -184,6 +206,12 @@
     scrollbar-width: thin;
     align-content: start;
     flex: 1;
+  }
+  .people-list h3 {
+    margin: 0;
+    padding: 1rem 0.42rem 0.25rem;
+    color: var(--accent-gold-bright);
+    font: 500 0.81rem/1.35 var(--font-sans);
   }
   .people-list button {
     width: 100%;

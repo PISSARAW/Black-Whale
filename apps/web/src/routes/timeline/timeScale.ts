@@ -18,7 +18,7 @@ export function minuteOfDay(e: Event) {
   if (e.occurredAtHours === null || sceneDay(e) === null) return null
   return Math.round((e.occurredAtHours + 12) * 60) % 1440
 }
-function exact(e: Event) {
+export function exact(e: Event) {
   if (e.occurredAtBasis !== 'stated' || e.occurredAtHours === null) return false
   return e.occurredAtEarliest === e.occurredAtLatest
 }
@@ -69,4 +69,17 @@ export function intervals(items: Scene[], order: Order, locale: Locale) {
     if (label) gaps.set(event.id, label)
   })
   return gaps
+}
+
+// In story order the narrative can run backwards. Reintroduce the date on
+// the clock at each change without implying that time elapsed between panels.
+export function dayChanges(items: Scene[]) {
+  const starts = new Set<string>()
+  let last: number | null = null
+  for (const { event } of items) {
+    const day = sceneDay(event)
+    if (day !== null && day !== last) starts.add(event.id)
+    last = day
+  }
+  return starts
 }

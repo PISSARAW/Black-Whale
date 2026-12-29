@@ -8,14 +8,18 @@
   import { readingSearch } from './readingPosition'
   import { mapPath } from './sceneIndex'
   import JourneyFocus from './JourneyFocus.svelte'
+  import { separateNames } from './scenePresence'
   import { journeyStops } from './journeyStops'
   import Portrait from './Portrait.svelte'
   import './trackView.css'
   import './parallelRows.css'
-  import { parallelRows, neighboringShared, upcoming } from './parallelRows'
+  import './encounters.css'
+  import { parallelRows, neighboringShared } from './parallelRows'
 
   let {
     tracks,
+    focus = $bindable(''),
+    onfocusperson,
     gaps,
     items,
     comparison,
@@ -28,6 +32,8 @@
     reset,
   }: {
     tracks: (Person & { color: string | undefined })[]
+    focus?: string
+    onfocusperson: () => void
     gaps: Map<string, string>
     items: Scene[]
     comparison: Comparison
@@ -47,25 +53,28 @@
       rows: parallelRows(group.scenes, comparison.lanes),
     })),
   )
-  let later = $derived(groups[0] ? upcoming(items, comparison, groups[0].rows) : [])
+  let present = $derived(comparison.lanes.get(active?.event.id ?? '') ?? [])
   function nextLabel(scene: Scene) {
     const day = sceneDay(scene.event)
-    const laterDay = byDay && day && day !== sceneDay(items[0]!.event)
+    const laterDay = byDay && day && day !== (active && sceneDay(active.event))
     return laterDay ? $t.voyage.day(day) : $t.common.chapterShort(scene.chapter.number)
   }
   let headHeight = $state(0)
   let stops = $derived(
     journeyStops(
       items,
-      comparison.lanes,
+      { ...comparison, tracks },
       items.findIndex((s) => s.event.id === active?.event.id),
     ),
   )
   let hovered = $state('')
-  let focus = $state('')
+  function inspect(id: string) {
+    if (focus !== id) onfocusperson()
+    focus = focus === id ? '' : id
+  }
   let focused = $derived(tracks.findIndex((p) => p.id === focus))
   let emphasized = $derived(tracks.findIndex((p) => p.id === (hovered || focus)))
-  let nearby = $derived(neighboringShared(items, active, comparison.lanes))
+  let nearby = $derived(neighboringShared(items, active, comparison))
   function hover(e: PointerEvent, id: string) {
     if (e.pointerType === 'mouse') hovered = id
   }
@@ -143,7 +152,12 @@
         >
       </div>
       {#each tracks as person, i (person.id)}
-        <div class="track-name" style:--track-color={person.color}>
+        {@const progress = stops(i)}
+        <div
+          class="track-name"
+          class:present={present.includes(i)}
+          style:--track-color={person.color}
+        >
           <button
             class="highlight"
             aria-pressed={focus === person.id}
@@ -151,14 +165,30 @@
             aria-expanded={focus === person.id}
             onpointerenter={(e) => hover(e, person.id)}
             onpointerleave={() => (hovered = '')}
-            onclick={() => (focus = focus === person.id ? '' : person.id)}
+            onclick={() => inspect(person.id)}
           >
             <Portrait {person} />
             <span class="identity">
               <strong>{person.name}</strong>
-              <small>{stops(i).number} / {count(comparison.counts[i] ?? 0)}</small>
+              <small
+                >{progress.number} / {progress.next && !present.includes(i)
+                  ? comparison.counts[i]
+                  : count(comparison.counts[i] ?? 0)}</small
+              >
             </span>
           </button>
+          {#if !present.includes(i) && progress.next}
+            {@const next = progress.next}
+            <button
+              class="next-stop"
+              title={next.event.title}
+              aria-label={(fr ? 'Prochaine scène de ' : 'Next scene for ') +
+                person.name +
+                ' · ' +
+                nextLabel(next)}
+              onclick={() => navigate(next.event.id)}>{nextLabel(next)} ↓</button
+            >
+          {/if}
           <button
             class="remove"
             onclick={() => remove(person.id)}
@@ -199,21 +229,6 @@
                 style:--track-color={person.color}
               ></i>{/each}
           </div>
-          {#if !i && tracks.length > 2 && later.length}
-            <div class="upcoming">
-              {#each later as stop (stop.lane)}
-                <button
-                  style:--lane={stop.lane}
-                  onclick={() => navigate(stop.scene.event.id)}
-                  aria-label={(fr ? 'Prochaine scène de ' : 'Next scene for ') +
-                    tracks[stop.lane]?.name +
-                    ' · ' +
-                    nextLabel(stop.scene)}
-                  title={stop.scene.event.title}>{nextLabel(stop.scene)} ↓</button
-                >
-              {/each}
-            </div>
-          {/if}
           <ol>
             {#each group.scenes as scene, j (scene.event.id)}
               {@const row = group.rows[j]!}
@@ -221,7 +236,11 @@
               {@const occupied = comparison.lanes.get(event.id) ?? []}
               {@const first = occupied[0] ?? 0}
               {@const last = occupied.at(-1) ?? first}
-              {@const common = occupied.length > 1}
+              {@const encounters = comparison.encounters.get(event.id) ?? []}
+              {@const common = encounters.length > 0}
+              {@const split =
+                occupied.length > 1 && !encounters.some((g) => g.length === occupied.length)}
+              {@const reunion = tracks.length > 2 && !split && occupied.length === tracks.length}
               {@const names = occupied.map((n) => tracks[n]?.name).join(' · ')}
               <li
                 class:packed={row.compact}
@@ -254,6 +273,8 @@
                   data-scene={event.id}
                   aria-current={event.id === active?.event.id ? 'step' : undefined}
                   class:common
+                  class:split
+                  class:reunion
                   style:--start={first}
                   style:--end={last}
                 >
@@ -264,10 +285,21 @@
                         ↶{/if}</span
                     >
                   </div>
+                  {#if split}
+                    {#each encounters as group, line (line)}
+                      <span
+                        class="meeting-line"
+                        aria-hidden="true"
+                        style:--start={group[0]}
+                        style:--end={group.at(-1)}
+                      ></span>
+                    {/each}
+                  {/if}
                   {#each tracks as person, n (person.id)}
                     <div
                       class="rail"
                       class:here={occupied.includes(n)}
+                      class:meeting={encounters.some((group) => group.includes(n))}
                       class:emphasis={emphasized === n}
                       aria-hidden="true"
                       style:--lane={n}
@@ -279,7 +311,17 @@
                   <div class="stop">
                     <div class="stop-info">
                       <div class="stop-caption">
-                        <span class="stop-people">{names}</span>
+                        {#if split}
+                          <span class="separate"
+                            >{fr ? 'Scènes distinctes' : 'Separate scenes'}</span
+                          >
+                          <span class="stop-people">{separateNames(event, tracks, occupied)}</span>
+                        {:else}
+                          {#if reunion}<span class="reunion-label"
+                              >{fr ? 'Tous ensemble' : 'All together'}</span
+                            >{/if}
+                          <span class="stop-people">{names}</span>
+                        {/if}
                         {#if event.place}
                           <a
                             data-hatsu-pass
@@ -290,6 +332,17 @@
                           </a>
                         {/if}
                       </div>
+                      {#if row.compact && row.first}
+                        <small class="mobile-relation"
+                          >{row.timed
+                            ? fr
+                              ? 'Même heure'
+                              : 'Same time'
+                            : fr
+                              ? 'Scènes distinctes'
+                              : 'Separate scenes'}</small
+                        >
+                      {/if}
                       <h3>
                         <button aria-haspopup="dialog" onclick={() => open(scene)}
                           >{event.title}</button

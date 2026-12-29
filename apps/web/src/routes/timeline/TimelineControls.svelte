@@ -22,6 +22,8 @@
     sources,
     comparing,
     shared,
+    together,
+    partySize,
     sharedOnly,
     pairs,
     onorder,
@@ -46,6 +48,8 @@
     sources: Snippet<[Scene]>
     comparing: boolean
     shared: number
+    together: number
+    partySize: number
     sharedOnly: string
     pairs: import('./tracks').Comparison['pairs']
     onorder: (order: Order) => void
@@ -240,11 +244,14 @@
       <label class="pair-choice">
         <ShipIcon name="layers" />
         <select
-          aria-label={fr ? 'Choisir un duo' : 'Choose a pair'}
+          aria-label={fr ? 'Personnages présents ensemble' : 'Characters together'}
           value={sharedOnly}
           onchange={(e) => onshared(e.currentTarget.value)}
         >
-          <option value="all">{fr ? 'Tous les duos' : 'All pairs'}</option>
+          <option value="all">{fr ? 'Au moins deux' : 'Any two or more'}</option>
+          <option value="together" disabled={!together}>
+            {fr ? 'Tous les ' + partySize + ' ensemble' : 'All ' + partySize + ' together'} ({together})
+          </option>
           {#each pairs as pair (pair.key)}
             <option value={pair.key} disabled={!pair.count}>{pair.label} ({pair.count})</option>
           {/each}

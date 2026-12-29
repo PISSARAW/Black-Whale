@@ -13,7 +13,11 @@
     active,
     jump,
     openDetails,
+    expanded = $bindable(false),
+    onexpand,
   }: {
+    expanded?: boolean
+    onexpand: () => void
     tracks: Person[]
     items: Scene[]
     active: Scene
@@ -21,7 +25,9 @@
     openDetails: (scene: Scene) => void
   } = $props()
   let reader: SceneReader
-  let expanded = $state(false)
+  $effect(() => {
+    if (expanded) onexpand()
+  })
   let playing = $state(false)
   let cursor = $derived(items.findIndex((s) => s.event.id === active.event.id))
   let entries = $derived(
@@ -84,7 +90,7 @@
   }}
 />
 <SceneReader bind:this={reader} {items} {jump} />
-<div class="reading-bar">
+<div class="reading-bar" class:expanded>
   <TimeRail
     {expanded}
     {items}
@@ -143,6 +149,34 @@
     color: var(--accent-gold-bright);
     border: 0;
     cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .expanded :global(.timeline-events) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 0.35rem 0.7rem;
+      gap: 0.65rem;
+    }
+    .expanded :global(.timeline-events label) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    .expanded :global(.timeline-events select) {
+      min-width: 0;
+      font-size: 0.76rem;
+    }
+    .expanded .more-tools {
+      font-size: 0.74rem;
+      gap: 0.6rem;
+    }
+    .more-tools button {
+      font: inherit;
+      padding: 0;
+    }
   }
   @media (max-width: 600px) {
     .reading-bar :global(.timeline .timeline-bar) {

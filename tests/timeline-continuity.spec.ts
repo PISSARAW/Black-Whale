@@ -110,3 +110,64 @@ test('one zoomable scale covers the whole crossing and previews grouped scenes',
   await expect(page.locator('.zoom span')).toHaveText('12 h')
   await expect(page.locator('.range')).toHaveCount(1)
 })
+
+test('the current cast comes first and their actual meeting survives reload', async ({ page }) => {
+  const scene = '#event-ch-417-benjamin-infects-tubeppa-and-tyson-with-tsk-17'
+  await open(page, '/fr/timeline' + scene)
+  await page.locator('.compare-action').click()
+  const names = page.locator('.people-list .person-name')
+  for (const [i, name] of ['Benjamin', 'Tubeppa', 'Tyson'].entries()) {
+    await expect(names.nth(i)).toHaveText(name)
+    await names.nth(i).click()
+  }
+  await page.locator('.apply').click()
+  await page.locator('.shared-toggle').click()
+  await page.locator('.pair-choice select').selectOption('together')
+  await expect(page.locator('article[data-scene]')).toHaveCount(1)
+  await expect(page.locator(scene + ' .reunion .here')).toHaveCount(3)
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(page.locator('.pair-choice select')).toHaveValue('together')
+  await expect(page.locator(scene + ' .reunion')).toHaveAttribute('aria-current', 'step')
+})
+
+test('a call from another room is not a shared stop', async ({ page }) => {
+  const id = '#event-ch-365-zhang-lei-and-tubeppa-approach-room-1014'
+  await open(page, '/fr/timeline?compare=prince-tubeppa,prince-benjamin' + id)
+  const scene = page.locator(id + ' article')
+  await expect(scene).toHaveClass(/split/)
+  await expect(scene.locator('.here')).toHaveCount(2)
+  await expect(scene.locator('.meeting')).toHaveCount(0)
+  await page.locator('.shared-toggle').click()
+  await expect(scene).toHaveCount(0)
+  await expect(page.locator(active + ' h3')).toContainText('Benjamin infecte')
+})
+
+test('the rail and character controls share space on a phone', async ({ page, isMobile }) => {
+  await open(page, four)
+  const portrait = page.locator('.highlight').first()
+  await portrait.click()
+  await expect(page.locator('.journey-focus')).toBeVisible()
+  await page.locator('.timeline-toggle').click()
+  const frames = page.locator('.rail-still')
+  await expect(frames.first()).toBeVisible()
+  if (isMobile) {
+    await expect(page.locator('.journey-focus')).toHaveCount(0)
+    const gap = await page
+      .locator('.track-head')
+      .evaluate(
+        (node) =>
+          document.querySelector('.reading-bar')!.getBoundingClientRect().top -
+          node.getBoundingClientRect().bottom,
+      )
+    expect(gap).toBeGreaterThan(340)
+    await portrait.click()
+    await expect(page.locator('.reading-bar')).not.toHaveClass(/expanded/)
+    await expect(page.locator('.journey-focus')).toBeVisible()
+  } else {
+    await expect(page.locator('.journey-focus')).toBeVisible()
+    const frame = frames.last()
+    const target = await frame.getAttribute('aria-label')
+    await frame.click()
+    await expect(page.locator('.ruler input')).toHaveAttribute('aria-valuetext', target!)
+  }
+})

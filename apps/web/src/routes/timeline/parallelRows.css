@@ -42,7 +42,6 @@
   & .band {
     position: relative;
   }
-  & .upcoming,
   & .concurrency,
   & .lattice {
     display: none;
@@ -82,24 +81,6 @@
 }
 @media (min-width: 761px) {
   .timeline-page .journeys {
-    & .upcoming {
-      display: grid;
-      grid-template-columns: var(--columns);
-      position: absolute;
-      inset: 0 0 auto;
-      z-index: 2;
-      pointer-events: none;
-    }
-    & .upcoming button {
-      grid-column: calc(var(--lane) + 2);
-      grid-row: 1;
-      pointer-events: auto;
-      justify-self: start;
-      margin: 0.25rem 0 0 2.45rem;
-      font: 0.75rem var(--font-mono);
-      color: var(--text-secondary);
-      height: 44px;
-    }
     & .lattice,
     & ol {
       display: grid;

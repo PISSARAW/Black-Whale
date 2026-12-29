@@ -3,36 +3,17 @@ import { isApproximatePortrait, passengerPhoto } from '$lib/photos'
 import { interiorPhoto } from './interior.server'
 import { treatment } from './treatment.server'
 
-interface Scene {
-  event: string
-  worldEventId?: string
-  charactersInvolved?: string[]
-  locationId?: string
-  location?: string
-}
-interface Source {
-  id: string
-  chapter: number
-  title: string
-  summary: string
-}
+import { sceneLinks, mentioned, type Source, type ChapterScene as Scene } from './sceneLinks.server'
 
 function participant(person: CatalogCharacter, source: Source) {
   const first = Number(person.firstAppearanceChapterId?.replace('ch-', ''))
   const reveal = Number(person.identityRevealedInChapterId?.replace('ch-', '') ?? first)
   if (!(first <= source.chapter && reveal <= source.chapter)) return
-  const name = person.canonicalName.split(' ')[0]
+  const name = person.id === 'prince-zhanglei' ? 'Zhang Lei' : person.canonicalName.split(' ')[0]
   // Only print the short name already disclosed in the visible scene.
   const words = new Set((source.title + ' ' + source.summary).split(/[^\p{L}-]+/u))
-  if (!name || !words.has(name)) return
+  if (!name || !name.split(' ').every((word) => words.has(word))) return
   return { name, id: person.id }
-}
-
-function sceneFor(scenes: Scene[], source: Source) {
-  return (
-    scenes.find((s) => s.worldEventId === source.id) ??
-    scenes.find((s) => !s.worldEventId && s.event === source.title)
-  )
 }
 
 // Establishing shots for identified settings without a dedicated room link.
@@ -72,9 +53,19 @@ const settings = new Map([
   ],
 ])
 
+function offstage(source: Source, people: Map<string, CatalogCharacter>, visible: Set<string>) {
+  return mentioned.get(source.id)?.flatMap((id) => {
+    const person = people.get(id)
+    const name = person && !visible.has(id) && participant(person, source)?.name
+    return name ? [name] : []
+  })
+}
+
 export function illustrate(source: Source, scenes: Scene[], people: Map<string, CatalogCharacter>) {
-  const scene = sceneFor(scenes, source)
-  const participants = [...new Set(scene?.charactersInvolved)].flatMap((id) => {
+  const links = sceneLinks(source, scenes)
+  const scene = links.length === 1 ? links[0] : undefined
+  const ids = links.flatMap((s) => s.charactersInvolved ?? [])
+  const participants = [...new Set(ids)].flatMap((id) => {
     const person = people.get(id)
     const photo = person && participant(person, source)
     return photo ? [photo] : []
@@ -85,11 +76,20 @@ export function illustrate(source: Source, scenes: Scene[], people: Map<string, 
       return src ? [{ name, src }] : []
     })
     .slice(0, 3)
+  const visible = new Set(participants.map((p) => p.id))
+  const groups = links
+    .map((s) => ({
+      ids: s.charactersInvolved?.filter((id) => visible.has(id)) ?? [],
+      location: s.locationId,
+    }))
+    .filter((g) => g.ids.length > 0)
   const location = settings.get(source.id) ?? scene?.locationId
   return {
     ...treatment(source.id),
     cast,
     participants,
+    groups: links.length > 1 ? groups : undefined,
+    mentions: offstage(source, people, visible),
     location: scene?.locationId,
     room: interiorPhoto(location, scene?.location, source.id),
   }

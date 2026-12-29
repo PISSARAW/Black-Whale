@@ -1,3 +1,4 @@
+import { scenePlaces } from './scenePresence'
 import { timelineContext } from '$lib/reading/timelineLinks'
 import type { Locale } from '$lib/i18n'
 import { publicText } from '$lib/i18n/publicText'
@@ -72,9 +73,9 @@ export function sceneIndex(
       add('character', [person.id, person.name], event.id)
       text.push(words(person.name), person.id)
     }
-    if (event.place) {
-      add('place', [event.place.slug, event.place.name], event.id)
-      text.push(words(event.place.name), event.place.slug)
+    for (const place of scenePlaces(event)) {
+      add('place', [place.slug, place.name], event.id)
+      text.push(words(place.name), place.slug)
     }
     for (const use of event.abilityUses) {
       add('ability', [use.abilityId, use.abilityName], event.id)

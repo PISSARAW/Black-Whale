@@ -1,0 +1,78 @@
+.timeline-page .rail-shell {
+  & .tick.simultaneous {
+    background: var(--accent-cyan, #6fc9bc);
+    box-shadow:
+      -3px 0 #0b1a21,
+      -5px 0 #6fc9bc;
+  }
+  &.expanded .ruler.illustrated {
+    height: 114px;
+  }
+  & .illustrated input {
+    top: 40px;
+    height: calc(100% - 40px);
+  }
+  & .illustrated .probe {
+    height: 50px;
+  }
+  & .cell:not(.empty) small {
+    color: var(--text-secondary);
+  }
+  & .cell.current small,
+  & .cell.waters small {
+    color: var(--accent-gold-bright);
+    font-weight: 600;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-page .rail-shell {
+    & .cell,
+    & .tick {
+      transition:
+        left 0.18s ease-out,
+        width 0.18s ease-out;
+    }
+    & .cell i {
+      transition: height 0.16s ease-out;
+    }
+    & .ruler:not(:has(input:active)) .cursor {
+      transition: left 0.16s ease-out;
+    }
+    & .rail-still {
+      animation: rail-reveal 0.18s ease-out;
+    }
+  }
+  @keyframes rail-reveal {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .timeline-page .rail-shell.expanded {
+    & .ruler.illustrated {
+      height: 104px;
+    }
+    & .ruler {
+      height: 65px;
+    }
+    & .cluster b {
+      top: -13px;
+    }
+    & .tick.cluster {
+      height: 18px;
+    }
+    & .zoom button {
+      min-width: 40px;
+    }
+    & .zoom,
+    & .ship-pointer {
+      min-height: 36px;
+    }
+  }
+}

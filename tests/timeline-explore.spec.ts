@@ -31,7 +31,10 @@ test('a late deep link stays visible and filtering prefers the same day', async 
   await expect(page.locator('.shared-toggle')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.mode select')).toHaveValue('story')
   await expect(current).toHaveAttribute('data-scene', scene!)
-  await expect(page.locator('article[data-scene]')).toHaveCount(7)
+  await expect(page.locator('article[data-scene]')).toHaveCount(10)
+  await expect(
+    page.locator('#event-ch-365-zhang-lei-and-tubeppa-approach-room-1014 .stop a'),
+  ).toHaveAttribute('href', /location=.*1003/)
 })
 
 test('focus, reorder tracks and save one duo among four characters', async ({ page }) => {

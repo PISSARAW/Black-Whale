@@ -1,0 +1,176 @@
+.royal-council {
+  & .house-intro {
+    color: var(--quiet);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0 0 1.6rem;
+  }
+  & .house-list > li {
+    display: grid;
+    grid-template-columns: minmax(13rem, 23%) 1fr;
+    column-gap: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+    padding: 1.6rem 0;
+    border-top: var(--hairline);
+  }
+  & .house-list > li > .person-link .portrait-frame {
+    width: 4.2rem;
+  }
+  & .house-list > li > .person-link strong {
+    font-size: 1.21rem;
+  }
+  & .branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem clamp(1.4rem, 3vw, 3rem);
+  }
+  & .branches:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 0.8rem);
+    width: clamp(1rem, 3vw, 3.25rem);
+    height: 1px;
+    background: var(--line-strong);
+  }
+  & .politics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap) calc(2 * var(--gap));
+  }
+  & .politics > li {
+    border-bottom: var(--hairline);
+    padding: 0.5rem 0 var(--gap);
+  }
+  & .paired {
+    display: grid;
+    grid-template-columns: 1fr minmax(7rem, 1.25fr) 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  & .paired .person-link {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  & .paired .portrait-frame {
+    width: clamp(4rem, 6vw, 5.75rem);
+  }
+  & .paired .portrait-action {
+    display: none;
+  }
+  & .relation-name {
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  & .relation-name:before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--line-strong);
+    margin-bottom: 0.75rem;
+  }
+  & .politics p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--quiet);
+    margin: 1rem 0 0;
+  }
+  & .politics p a {
+    color: var(--gold);
+    white-space: nowrap;
+    margin-right: 0.45rem;
+  }
+  & .politics p a:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 1070px) {
+  .royal-council .branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 890px) {
+  .royal-council {
+    & .politics {
+      grid-template-columns: 1fr;
+    }
+    & .house-list > li {
+      grid-template-columns: minmax(12rem, 32%) auto;
+    }
+    & .branches {
+      grid-template-columns: 1fr;
+    }
+    & .branches .person-link {
+      max-width: 17rem;
+    }
+    & .paired {
+      margin: auto;
+      max-width: 32rem;
+    }
+  }
+}
+@media (max-width: 590px) {
+  .royal-council {
+    & .house-list > li {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1.25rem 0;
+    }
+    & .house-list > li > .person-link .portrait-frame {
+      width: 3.5rem;
+    }
+    & .branches {
+      gap: 0.25rem;
+      padding-left: 2.9rem;
+    }
+    & .branches:before {
+      display: none;
+    }
+    & .branches li {
+      position: relative;
+    }
+    & .branches li:before,
+    & .branches li:after {
+      content: '';
+      position: absolute;
+      left: -1.16rem;
+      top: -0.25rem;
+      bottom: 0;
+      border-left: 1px solid var(--line-strong);
+    }
+    & .branches li:after {
+      top: 50%;
+      width: 0.83rem;
+      border: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    & .branches li:last-child:before {
+      bottom: 50%;
+    }
+    & .branches li:first-child:before {
+      top: -0.8rem;
+    }
+    & .branches .person-link {
+      max-width: none;
+      padding: 0.25rem 0;
+    }
+    & .branches .portrait-frame {
+      width: 2.7rem;
+    }
+    & .paired {
+      grid-template-columns: 1fr minmax(0, 0.92fr) 1fr;
+      gap: 0.25rem;
+    }
+    & .paired .person-name strong {
+      font-size: clamp(0.8rem, 3.7vw, 1rem);
+    }
+    & .relation-name {
+      font-size: 0.78rem;
+    }
+  }
+}

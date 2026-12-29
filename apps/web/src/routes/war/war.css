@@ -117,8 +117,7 @@
 }
 .war-desk .lanes,
 .war-desk .edge,
-.war-desk .move,
-.war-desk .royal {
+.war-desk .move {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -143,16 +142,6 @@
 .war-desk .move {
   grid-template-columns: 6rem 1fr 1fr;
 }
-.war-desk .royal {
-  grid-template-columns: 4rem 1fr 1fr;
-  align-items: baseline;
-}
-.war-desk .royal strong {
-  color: var(--accent-gold-bright);
-  font:
-    2rem Georgia,
-    serif;
-}
 .war-desk summary {
   cursor: pointer;
   line-height: 1.65;
@@ -162,13 +151,11 @@
   .war-desk .lanes {
     grid-template-columns: 1fr;
   }
-  .war-desk .move,
-  .war-desk .royal {
+  .war-desk .move {
     grid-template-columns: auto 1fr;
     gap: 0.5rem 1rem;
   }
-  .war-desk .move div,
-  .war-desk .royal div {
+  .war-desk .move div {
     grid-column: 2;
   }
   .war-desk .edge {

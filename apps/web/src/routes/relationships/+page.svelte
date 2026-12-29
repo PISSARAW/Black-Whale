@@ -67,15 +67,27 @@
 
   function change(values: Record<string, string | undefined>, replace = false) {
     const url = new SvelteURL(currentUrl)
-    if ('view' in values || 'local' in values) url.hash = ''
+    resetContext(url, values)
     for (const [key, value] of Object.entries(values)) {
       if (value) url.searchParams.set(key, value)
       else url.searchParams.delete(key)
     }
     if (url.href === currentUrl.href) return
+    if (values.chapter) {
+      void goto(url, { noScroll: true })
+      return
+    }
     const state = { ...$page.state, factionSearch: url.search }
     if (replace) replaceState(url, state)
     else pushState(url, state)
+  }
+  function resetContext(url: SvelteURL, values: Record<string, string | undefined>) {
+    if ('view' in values || 'local' in values) url.hash = ''
+    if ('view' in values || 'chapter' in values || 'register' in values)
+      url.searchParams.delete('baseline')
+    if ('view' in values || 'chapter' in values) {
+      for (const key of ['via', 'omit', 'shared', 'neg', 'since']) url.searchParams.delete(key)
+    }
   }
   function investigate(id: string) {
     change({ view: 'atlas', focus: id, to: undefined, scope: undefined, against: undefined })
@@ -100,6 +112,7 @@
     detailToggle = true
     change({
       faction: id,
+      register: undefined,
       against: undefined,
       person,
       tie,
@@ -128,9 +141,10 @@
     const url = new SvelteURL(currentUrl)
     if (value === data.max) url.searchParams.delete('chapter')
     else url.searchParams.set('chapter', String(value))
-    url.searchParams.delete('person')
+    if (!tree) url.searchParams.delete('person')
     url.searchParams.delete('tie')
-    for (const key of ['focus', 'to', 'scope', 'against']) url.searchParams.delete(key)
+    for (const key of ['focus', 'to', 'scope', 'against', 'via', 'omit', 'shared', 'neg', 'since'])
+      url.searchParams.delete(key)
     url.hash = ''
     if (mobile) detailToggle = false
     await goto(url, { noScroll: true, keepFocus: true })
@@ -287,7 +301,13 @@
         {data}
         {select}
         {against}
-        compare={(id) => change({ against: id })}
+        period={{
+          start: Number(params.get('baseline')),
+          change: (baseline) => change({ baseline }),
+        }}
+        register={params.get('register') ?? ''}
+        changeRegister={(register) => change({ register, against: undefined })}
+        compare={(id) => change({ against: id, register: undefined })}
         factions={data.factions}
         {ties}
         {tree}

@@ -4,7 +4,8 @@ export function connector(from: Item, to: Item, line: Line) {
   const x = (from.x + to.x) / 2
   const y = (from.y + to.y) / 2
   if (!line.tie) {
-    if (to.person?.deputy) return { d: `M${from.x} ${from.y} L${to.x} ${to.y}`, x, y }
+    if (to.person?.deputy && from.x === to.x && Math.abs(from.y - to.y) < 170)
+      return { d: `M${from.x} ${from.y} L${to.x} ${to.y}`, x, y }
     const fork = from.y + 78
     const trunk = to.x - 104
     return { d: `M${from.x} ${from.y} V${fork} H${trunk} V${to.y} H${to.x}`, x, y }

@@ -1,6 +1,7 @@
 import { Camera } from '../camera.svelte'
-import { bounds, freehand, piece, type Piece } from './document'
+import { bounds, freehand, piece, type Piece, type Frame } from './document'
 import type { Point } from '../model'
+import { connect, snap } from './connectors'
 import { place } from './placement'
 import type { Editor } from './editor.svelte'
 type Op = 'move' | 'resize' | 'select' | 'draw' | 'pan'
@@ -21,6 +22,8 @@ export class Gestures {
   svg?: SVGSVGElement
   busy = $state.raw<Piece[]>()
   region = $state.raw<ReturnType<typeof box>>()
+  presenting = $state(false)
+  following = $state<number>()
   private drag?: Drag
   constructor(edit: Editor) {
     this.edit = edit
@@ -28,6 +31,18 @@ export class Gestures {
   }
   get center() {
     return { x: -this.camera.pan.x / this.camera.zoom, y: -this.camera.pan.y / this.camera.zoom }
+  }
+  viewport(): Frame | undefined {
+    if (!this.svg) return
+    const { width, height } = this.svg.getBoundingClientRect()
+    return { ...this.center, w: width / this.camera.zoom, h: height / this.camera.zoom }
+  }
+  look(b: Frame) {
+    if (!this.svg) return
+    const { width, height } = this.svg.getBoundingClientRect()
+    const z = Math.max(0.04, Math.min(4, width / b.w, height / b.h))
+    this.camera.zoom = z
+    this.camera.pan = { x: -b.x * z, y: -b.y * z }
   }
   fit() {
     if (!this.svg || !this.edit.items.length) {
@@ -67,7 +82,7 @@ export class Gestures {
   }
   private operation(e: PointerEvent, target: string): Op {
     const { edit } = this
-    if (edit.readOnly) return 'pan'
+    if (edit.readOnly || this.presenting) return 'pan'
     if ((e.target as Element).closest('[data-resize]')) return 'resize'
     if (edit.tool !== 'move' && edit.tool !== 'select') return 'draw'
     if (!target) return edit.tool === 'select' ? 'select' : 'pan'
@@ -77,6 +92,7 @@ export class Gestures {
   }
   down(e: PointerEvent) {
     if (e.button !== 0 || this.drag) return
+    this.following = undefined
     const at = this.position(e)
     const target = (e.target as Element).closest('[data-object]')?.getAttribute('data-object') ?? ''
     const op = this.operation(e, target)
@@ -102,6 +118,7 @@ export class Gestures {
     return piece(tool === 'box' ? 'box' : 'ellipse', b, { ...b, color })
   }
   move(e: PointerEvent) {
+    if (this.edit.shared && !this.edit.readOnly) this.edit.live.track(this.position(e))
     const d = this.drag
     if (!d) return this.camera.move(e)
     if (e.pointerId !== d.id) return
@@ -117,11 +134,13 @@ export class Gestures {
     const dx = p.x - d.at.x,
       dy = p.y - d.at.y
     if (!this.busy && Math.hypot(dx, dy) * this.camera.zoom < 3) return
-    this.busy = d.start.map((i) => {
-      if (i.locked || !this.edit.selected.includes(i.id)) return i
-      if (d.op === 'resize') return { ...i, w: Math.max(32, i.w + dx), h: Math.max(30, i.h + dy) }
-      return { ...i, x: i.x + dx, y: i.y + dy }
-    })
+    this.busy = connect(
+      d.start.map((i) => {
+        if (i.locked || !this.edit.selected.includes(i.id)) return i
+        if (d.op === 'resize') return { ...i, w: Math.max(32, i.w + dx), h: Math.max(30, i.h + dy) }
+        return { ...i, x: i.x + dx, y: i.y + dy }
+      }),
+    )
   }
   private finish(d: Drag) {
     const r = this.region
@@ -137,7 +156,7 @@ export class Gestures {
     if (d.op === 'draw') {
       const i = this.busy?.at(-1)
       if (i && Math.hypot(i.w, i.h) > 6) {
-        this.edit.add([i])
+        this.edit.add([i.kind === 'arrow' ? snap(i, d.start) : i])
         return
       }
       const kind = this.edit.tool
@@ -153,5 +172,6 @@ export class Gestures {
     this.region = undefined
     this.drag = undefined
     this.edit.dragging = false
+    this.edit.flushChanges()
   }
 }

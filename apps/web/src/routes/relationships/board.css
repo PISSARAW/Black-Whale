@@ -198,7 +198,7 @@
 }
 .factions-app .board .picker.tree {
   max-width: calc(100% - 178px);
-  display: block;
+  display: flex;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

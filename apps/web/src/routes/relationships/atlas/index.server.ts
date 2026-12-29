@@ -1,3 +1,6 @@
+import { enrich, unawareActor } from './evidence.server'
+import { accountsAt } from './review'
+import { relation, assignment } from './relations'
 import { readDataFile, type CatalogCharacter } from '$lib/server/data-files'
 import { loadAbilityVisibility } from '$lib/server/ability-visibility'
 import type { AbilityDetailRecord } from '$lib/server/ability-detail-safety'
@@ -11,7 +14,7 @@ import { connections } from '../../characters/connections.server'
 import type { Archive } from '../model'
 import type { Atlas, RecordNode, Edge } from './graph'
 
-type Context = {
+export type Context = {
   data: Archive
   locale: Locale
   fr: boolean
@@ -32,6 +35,19 @@ function addPeople(c: Context, people: CatalogCharacter[]) {
       href: '/characters/' + p.id + '?chapter=' + c.data.chapter,
     })
   }
+  addGroups(c)
+  if (c.data.chapter === c.data.latest) {
+    for (const link of connections(c.locale, people))
+      c.edges.push({
+        a: 'p:' + link.from,
+        b: 'p:' + link.to,
+        label: link.note,
+        relation: relation(link.forward),
+        status: 'index',
+      })
+  }
+}
+function addGroups(c: Context) {
   for (const f of c.data.factions) {
     const id = 'f:' + f.id
     const aliases = [f.name.replace(/^Famille | Family$/g, ''), f.id.replace('mafia-', '')]
@@ -40,13 +56,15 @@ function addPeople(c: Context, people: CatalogCharacter[]) {
     for (const p of f.members) {
       const person = c.nodes.get('p:' + p.id)
       if (!person) continue
-      person.group = f.id
-      c.edges.push({ a: id, b: person.id, label: p.role, status: 'post' })
+      if (!p.assigned) person.group = f.id
+      c.edges.push({
+        a: id,
+        b: person.id,
+        label: p.role,
+        status: p.assigned && p.id === 'borksen' ? 'disputed' : 'post',
+        chapter: p.assigned ? (p.since ?? undefined) : undefined,
+      })
     }
-  }
-  if (c.data.chapter === c.data.latest) {
-    for (const link of connections(c.locale, people))
-      c.edges.push({ a: 'p:' + link.from, b: 'p:' + link.to, label: link.note, status: 'index' })
   }
 }
 function addDeclarations(c: Context) {
@@ -56,6 +74,7 @@ function addDeclarations(c: Context) {
       a: 'f:' + row.from,
       b: 'f:' + row.to,
       label: row.evidence,
+      relation: row.type,
       chapter: row.chapter,
       status: secret
         ? 'secret'
@@ -69,6 +88,7 @@ function addDeclarations(c: Context) {
       a: 'p:' + p.id,
       b: p.target,
       label: p.text,
+      relation: assignment(p.id, p.target),
       status: p.status,
       chapter: p.chapter,
     })
@@ -116,12 +136,36 @@ function addUses(c: Context, uses: { abilityId: string; userId: string; chapter:
       })
   }
 }
+function readerFact(c: Context, fact: Awaited<ReturnType<typeof visibleReadingKnowledge>>[number]) {
+  const actor = unawareActor(c, fact.fact)
+  if (actor) {
+    const key = 'k:' + fact.id
+    c.nodes.set(key, {
+      id: key,
+      kind: 'fact',
+      name: fact.fact,
+      chapter: fact.chapter,
+      href: fact.source.href,
+    })
+    c.edges.push({
+      a: actor.id,
+      b: key,
+      label: fact.storyLabel,
+      chapter: fact.chapter,
+      status: 'unaware',
+      href: fact.source.href,
+    })
+  }
+}
 async function addKnowledge(c: Context) {
   const facts = await Promise.all(
     parallelLanes.map((s) => visibleReadingKnowledge(s, c.data.chapter, c.locale)),
   )
   for (const fact of facts.flat()) {
-    if (!fact.actor || fact.state === 'reader') continue
+    if (!fact.actor || fact.state === 'reader') {
+      readerFact(c, fact)
+      continue
+    }
     const id = 'k:' + (fact.factId ?? fact.id)
     const actor = (c.nodes.has('p:' + fact.actor.id) ? 'p:' : 'f:') + fact.actor.id
     if (!c.nodes.has(actor)) continue
@@ -136,7 +180,7 @@ async function addKnowledge(c: Context) {
     c.edges.push({
       a: actor,
       b: id,
-      label: fact.storyLabel,
+      label: fact.factId ? fact.fact : fact.storyLabel,
       chapter: fact.chapter,
       status: fact.state,
       href: fact.source.href,
@@ -238,6 +282,8 @@ export async function buildAtlas(data: Archive, locale: Locale): Promise<Atlas> 
   addPeople(c, people)
   addDeclarations(c)
   await Promise.all([addNen(c), addKnowledge(c), addScenes(c)])
+  await enrich(c)
+  c.edges.push(...accountsAt(data.chapter, c.fr))
   const edges = c.edges.filter((e) => c.nodes.has(e.a) && c.nodes.has(e.b))
   return { nodes: [...c.nodes.values()], edges }
 }

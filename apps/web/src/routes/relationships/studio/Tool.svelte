@@ -1,5 +1,6 @@
 <script lang="ts">
   const paths = {
+    play: 'M3 4h18v14H3zM10 8l5 3-5 3zM8 21h8M12 18v3',
     move: 'M5 3 20 13 13 14 9 21Z',
     select: 'M3 8V3h5m8 0h5v5M3 16v5h5m13-5v5h-5M9 3h2m2 0h1M9 21h2m2 0h1M3 11v2m18 0v-2',
     text: 'M4 8V4h16v4M12 4v16M8 20h8',

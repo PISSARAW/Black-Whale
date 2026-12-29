@@ -8,6 +8,8 @@
   import { tools, evidence, piece, type Tool as Mode, type Piece, type Snapshot } from './document'
   import { messages, toolsText } from './labels'
   import Drawing from './Drawing.svelte'
+  import Scenes from './Scenes.svelte'
+  import Overlays from './Overlays.svelte'
   import Presence from './Presence.svelte'
   import Selection from './Selection.svelte'
   import Sharing from './Sharing.svelte'
@@ -63,8 +65,10 @@
   let exportBusy = $state(false)
   onMount(() => {
     void e.start(pins).then(consumed)
+    let step = 0
     const poll = setInterval(() => {
-      if (!document.hidden) void e.sync()
+      if (!document.hidden && (!e.live.connected || e.status !== 'ready' || ++step % 8 === 0))
+        void e.sync()
     }, 1500)
     return () => {
       clearInterval(poll)
@@ -109,7 +113,7 @@
       e.create(text)
     }
     if (popup === 'rename') e.commit(e.items, text)
-    if (popup === 'edit') e.commit(e.items.map((i) => (i.id === selected?.id ? { ...i, text } : i)))
+    if (popup === 'edit' && selected) e.write(selected, text)
     if (popup === 'delete') void e.remove()
     if (popup === 'text' || popup === 'note') {
       g.add(
@@ -201,7 +205,7 @@
 </script>
 
 <svelte:window onkeydown={keys} />
-<section class="studio" aria-label={fr ? 'Tableaux' : 'Boards'}>
+<section class="studio" class:presenting={g.presenting} aria-label={fr ? 'Tableaux' : 'Boards'}>
   {#if !e.doc}
     <div class="studio-wait" role="status">
       {message}{#if e.status === 'denied'}<button
@@ -217,8 +221,9 @@
         ><Icon name="board" /><strong>{e.doc.name}</strong><Icon name="down" size={14} /></button
       >
       <span class="sync" class:danger role="status">{message}</span>
-      {#if e.peers.length}<Presence peers={e.peers} {fr} />{/if}
+      {#if e.peers.length}<Presence peers={e.peers} {g} {fr} />{/if}
       <div class="studio-actions">
+        {#key e.active?.id}<Scenes {g} {fr} close={() => (menu = undefined)} />{/key}
         {#if !e.readOnly}
           <button
             class="tool"
@@ -279,6 +284,7 @@
             </p>{:else}{fr ? 'Tableau vide' : 'Empty board'}{/if}
         </div>
       {/if}
+      <Overlays {g} {fr} />
       <Selection edit={e} {fr} {inspect} />
       <div class="studio-strip magnify">
         <button

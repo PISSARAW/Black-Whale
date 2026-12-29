@@ -34,6 +34,18 @@
       ...connector(byId.get(line.from)!, byId.get(line.to)!, line),
     })),
   )
+  const otherLinks = $derived.by(() => {
+    if (!tree || !person) return []
+    const margin = Math.min(...diagram.items.map((i) => i.x)) - 127
+    return diagram.items.flatMap((item) =>
+      (item.person?.parents.slice(1) ?? []).flatMap((id) => {
+        if (person !== id && item.person?.id !== person) return []
+        const parent = diagram.items.find((i) => i.person?.id === id)
+        if (!parent) return []
+        return [`M${parent.x} ${parent.y} H${margin} V${item.y + 12} H${item.x}`]
+      }),
+    )
+  })
   let hovered = $state('')
   const highlight = $derived(paths.some((line) => line.tie?.id === hovered) ? hovered : selected)
   const labels = $derived({ ...$t.factions.relationTypes, recruitment: w.recruitment })
@@ -67,6 +79,13 @@
       opacity={highlight && highlight !== line.tie?.id ? 0.22 : line.secondary ? 0.7 : 0.9}
     />
   {/each}
+  {#each otherLinks as d (d)}<path
+      {d}
+      stroke="#6958a7"
+      fill="none"
+      stroke-dasharray="5 4"
+      stroke-width="2"
+    />{/each}
 </svg>
 {#each paths as line (line.to + '@' + line.from)}
   {@const tie = line.tie}
@@ -100,6 +119,7 @@
     <button
       class="org"
       class:primary={item.focus}
+      class:assigned={item.person?.assigned}
       class:chosen={person && person === item.person?.id}
       style:left={item.x + 'px'}
       style:top={item.y + 'px'}
@@ -305,6 +325,11 @@
     line-height: 1.2;
     font-size: calc(11.5px * var(--read));
     margin-top: 3px;
+  }
+  .org.assigned {
+    border-style: dashed;
+    border-color: #9673ad;
+    background: #fdfaff;
   }
   .org.primary {
     width: 224px;

@@ -5,6 +5,8 @@
   let { item: i }: { item: Piece } = $props()
   const ink = $derived(inks[i.color])
   const categories = {
+    q: 'question',
+    o: 'object',
     p: 'person',
     f: 'group',
     n: 'ability',

@@ -23,9 +23,21 @@
   $effect(() => {
     if (!width || !height || !boardId) return
     g.svg = svg
-    untrack(() => g.fit())
+    if (!g.presenting) untrack(() => g.fit())
+  })
+  $effect(() => {
+    if (!width || !height || !e.shared) return
+    const frame = g.viewport()
+    if (frame) g.edit.live.frame(frame)
+  })
+  $effect(() => {
+    if (!g.following) return
+    const peer = e.peers.find((p) => p.slot === g.following)
+    if (peer?.frame) untrack(() => g.look(peer.frame!))
+    if (!peer) g.following = undefined
   })
   function open(event: MouseEvent) {
+    if (g.presenting) return
     const id = (event.target as Element).closest('[data-object]')?.getAttribute('data-object')
     const item = e.items.find((p) => p.id === id)
     if (item) inspect(item)
@@ -46,9 +58,13 @@
   class:inking={e.tool !== 'move' && !e.readOnly}
   onpointerdown={(ev) => g.down(ev)}
   onpointermove={(ev) => g.move(ev)}
+  onpointerleave={() => e.live.track()}
   onpointerup={(ev) => g.up(ev)}
   onpointercancel={(ev) => g.up(ev)}
-  onwheel={(ev) => camera.wheel(ev)}
+  onwheel={(ev) => {
+    g.following = undefined
+    camera.wheel(ev)
+  }}
   ondblclick={open}
   onkeydown={(ev) => camera.key(ev)}
 >

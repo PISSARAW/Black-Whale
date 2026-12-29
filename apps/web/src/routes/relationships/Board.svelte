@@ -17,8 +17,9 @@
     type Kind,
   } from './model'
   import Icon from './Icon.svelte'
+  import Panel from './chronology/Panel.svelte'
   import Comparison from './Comparison.svelte'
-  import type { Archive, Select } from './model'
+  import type { Archive, Select, Period } from './model'
   import Diagram from './Diagram.svelte'
 
   let {
@@ -37,6 +38,9 @@
     data,
     select,
     compare,
+    period,
+    register,
+    changeRegister,
     against,
   }: {
     active: Faction
@@ -52,6 +56,9 @@
     changeFilter: (f: Kind | 'all') => void
     data: Archive
     select: Select
+    period: Period
+    register: string
+    changeRegister: (value: string) => void
     compare: (id?: string) => void
     against?: Faction
     openTree: () => void
@@ -60,6 +67,13 @@
   const labels = $derived({ ...$t.factions.relationTypes, recruitment: w.recruitment })
   let width = $state(0),
     height = $state(0)
+  const fr = $derived($locale === 'fr')
+  const modes = $derived([
+    { id: '', label: fr ? 'Hiérarchie' : 'Hierarchy' },
+    { id: 'influence', label: fr ? 'Influences' : 'Influences' },
+    { id: 'history', label: fr ? 'Évolution' : 'Changes' },
+  ])
+  const mode = $derived(tree ? (modes.find((m) => m.id === register) ?? modes[0]) : modes[0])
   const narrow = $derived(width > 0 && width < 530)
   let folded = $state<string[]>([])
   const full = $derived(
@@ -68,6 +82,14 @@
   const original = $derived(tree ? collapse(full, folded) : full)
   function toggle(id: string) {
     folded = folded.includes(id) ? folded.filter((i) => i !== id) : [...folded, id]
+  }
+  function reveal(item: Item) {
+    // Pan only as far as necessary, keeping the rest of the chain in view.
+    const delta = (pos: number, limit: number) => Math.max(-limit, Math.min(limit, pos)) - pos
+    const { zoom, pan } = camera
+    const x = delta(item.x * zoom + pan.x, Math.max(0, width / 2 - 111 * zoom - 6))
+    const y = delta(item.y * zoom + pan.y, Math.max(0, height / 2 - 46 * zoom - 48))
+    if (x || y) camera.pan = { x: pan.x + x, y: pan.y + y }
   }
   $effect(() => {
     const focused = person
@@ -79,10 +101,7 @@
       void tick().then(() => {
         const item = diagram.items.find((i) => i.id === node.id)
         if (!item || !width) return
-        const x = item.x * camera.zoom + camera.pan.x,
-          y = item.y * camera.zoom + camera.pan.y
-        if (Math.abs(x) > width / 2 - 110 || Math.abs(y) > height / 2 - 110)
-          camera.pan = { x: -item.x * camera.zoom, y: -item.y * camera.zoom }
+        reveal(item)
       })
     })
   })
@@ -181,6 +200,7 @@
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
   <div
     class="paper"
+    inert={!!mode.id || !!against}
     role="application"
     aria-label={w.guide}
     tabindex="0"
@@ -242,8 +262,20 @@
       </select>
     </label>
   {:else}
+    {#if mode.id && !against}<Panel {period} {data} {active} {select} mode={mode.id} />{/if}
     <Comparison {data} {active} {against} {select} pick={compare} />
-    <div class="picker bar tree">{active.name} · {active.members.length}</div>
+    {#if !against}
+      <label class="picker bar tree">
+        <Icon name="tree" size={16} /><span>{mode.label}</span><Icon name="down" size={14} />
+        <select
+          aria-label={fr ? 'Vue de l’organigramme' : 'Organisation view'}
+          value={mode.id}
+          onchange={(ev) => changeRegister(ev.currentTarget.value)}
+        >
+          {#each modes as item (item.id)}<option value={item.id}>{item.label}</option>{/each}
+        </select>
+      </label>
+    {/if}
   {/if}
   {#if !tree && !diagram.lines.length}
     <div class="unlinked">
@@ -256,37 +288,39 @@
     </div>
   {/if}
   {#if storageWarning}<p role="status" class="warning">{w.storageWarning}</p>{/if}
-  <div class="zoom bar">
-    <button
-      class="tool"
-      title={w.zoomOut}
-      aria-label={w.zoomOut}
-      onclick={() => camera.scale(1 / 1.2)}><Icon name="minus" /></button
-    >
-    <button class="value" aria-label={w.fit} title={w.fit} onclick={() => fit(false)}
-      >{Math.round(camera.zoom * 100)} %</button
-    >
-    <button class="tool" title={w.zoomIn} aria-label={w.zoomIn} onclick={() => camera.scale(1.2)}
-      ><Icon name="plus" /></button
-    >
-    <i></i>
-    <button class="tool" title={w.fitAll} aria-label={w.fitAll} onclick={() => fit()}
-      ><Icon name="fit" /></button
-    >
-  </div>
-  <div class="tools bar">
-    {#if tree && folded.length}<button class="unfold" onclick={() => (folded = [])}
-        >{$locale === 'fr' ? 'Tout déplier' : 'Expand all'}</button
-      >{/if}
-    {#if Object.keys(sheet.offsets).length}
-      <button class="tool" title={w.reset} aria-label={w.reset} onclick={reset}
-        ><Icon name="reset" /></button
+  {#if !mode.id && !against}
+    <div class="zoom bar">
+      <button
+        class="tool"
+        title={w.zoomOut}
+        aria-label={w.zoomOut}
+        onclick={() => camera.scale(1 / 1.2)}><Icon name="minus" /></button
       >
-    {/if}
-    <button class="tool" title={w.addNote} aria-label={w.addNote} onclick={() => edit()}
-      ><Icon name="note" size={19} /></button
-    >
-  </div>
+      <button class="value" aria-label={w.fit} title={w.fit} onclick={() => fit(false)}
+        >{Math.round(camera.zoom * 100)} %</button
+      >
+      <button class="tool" title={w.zoomIn} aria-label={w.zoomIn} onclick={() => camera.scale(1.2)}
+        ><Icon name="plus" /></button
+      >
+      <i></i>
+      <button class="tool" title={w.fitAll} aria-label={w.fitAll} onclick={() => fit()}
+        ><Icon name="fit" /></button
+      >
+    </div>
+    <div class="tools bar">
+      {#if tree && folded.length}<button class="unfold" onclick={() => (folded = [])}
+          >{$locale === 'fr' ? 'Tout déplier' : 'Expand all'}</button
+        >{/if}
+      {#if Object.keys(sheet.offsets).length}
+        <button class="tool" title={w.reset} aria-label={w.reset} onclick={reset}
+          ><Icon name="reset" /></button
+        >
+      {/if}
+      <button class="tool" title={w.addNote} aria-label={w.addNote} onclick={() => edit()}
+        ><Icon name="note" size={19} /></button
+      >
+    </div>
+  {/if}
 </section>
 <dialog class="sheet-popup" bind:this={editor} aria-label={w.note}>
   <form

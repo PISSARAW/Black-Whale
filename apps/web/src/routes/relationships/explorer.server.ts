@@ -4,6 +4,7 @@ import { publicText } from '$lib/i18n/publicText'
 import type { Locale } from '$lib/i18n/config'
 import { connections } from '../characters/connections.server'
 import { household } from './princes.server'
+import { roster, additionalPosts } from './roster.server'
 import { postings } from './assignments'
 import { observations } from './history.server'
 
@@ -183,7 +184,7 @@ export async function explorer(opts: { locale: Locale; cap?: number; chapter?: n
     .map((p) => postingAt(p, chapter))
     .filter((p) => !view.restricted || readFirstAppearanceChapter(p) !== null)
     .filter((p) => isVisibleAtSpoilerLimit(p, chapter) && (assignments[p.id] ?? 0) <= chapter)
-  const factions = catalog.flatMap((f) => {
+  const groupsAtChapter = catalog.flatMap((f) => {
     const info = identity(f, view)
     if (info.since > chapter) return []
     const people = visible.filter((p) => p.factionId === f.id)
@@ -199,6 +200,7 @@ export async function explorer(opts: { locale: Locale; cap?: number; chapter?: n
       )
     return [{ ...info, id: f.id, leader, members }]
   })
+  const factions = roster(groupsAtChapter, view)
   const ids = new Set(factions.map((f) => f.id))
   const relations = observations(opts.locale).filter(
     (r) => r.chapter <= chapter && ids.has(r.from) && ids.has(r.to),
@@ -210,7 +212,9 @@ export async function explorer(opts: { locale: Locale; cap?: number; chapter?: n
         visible.filter((p) => ids.has(p.factionId ?? '')),
       )
   return {
-    postings: postings(opts.locale, chapter),
+    postings: [...postings(opts.locale, chapter), ...additionalPosts(opts.locale, chapter)].sort(
+      (a, b) => b.chapter - a.chapter,
+    ),
     factions,
     relations,
     contacts,

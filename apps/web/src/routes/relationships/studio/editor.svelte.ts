@@ -7,11 +7,15 @@ import {
   uid,
   validDocument,
   type Drawing,
+  type Scene,
   type Peer,
   type Piece,
   type Snapshot,
   type Tool,
 } from './document'
+import { attach, connect, copies, anchorable } from './connectors'
+import { Live } from './live'
+import { mergeText, sameDrawing } from './reconcile'
 import type { RecordNode } from '../atlas/graph'
 import type { Point } from '../model'
 import { library, send, incoming, type Reply } from './storage'
@@ -42,6 +46,8 @@ export class Editor {
   busy = $state(false)
   dragging = false
   peers = $state.raw<Peer[]>([])
+  live = new Live(this)
+  private announced = 0
   private client = ''
   private pending = false
   private epoch = 0
@@ -104,17 +110,20 @@ export class Editor {
   }
   stop() {
     this.disposed = true
+    this.live.stop()
   }
   open(item: Snapshot) {
     this.epoch++
     this.peers = []
     this.client = uid()
     this.active = item
+    this.announced = 0
+    this.live.start(item.access)
     this.tool = 'move'
     this.selected = []
     this.past = []
     this.future = []
-    this.pending = !!item.access && JSON.stringify(item.doc) !== JSON.stringify(item.base)
+    this.pending = !!item.access && !sameDrawing(item.doc, item.base)
     this.status = this.localFailed ? 'local' : 'ready'
     void this.sync()
   }
@@ -128,7 +137,7 @@ export class Editor {
   duplicate() {
     if (!this.doc) return
     const next = blank(this.doc.name.slice(0, 85) + ' (2)', this.doc.chapter)
-    next.doc.items = clone(this.items)
+    next.doc = { ...clone(this.doc), name: next.doc.name }
     this.open(next)
     this.persist()
   }
@@ -154,13 +163,13 @@ export class Editor {
     this.active = { ...this.active, updated: Date.now(), doc }
     this.selected = this.selected.filter((id) => doc.items.some((i) => i.id === id))
     this.pending = this.shared
-    this.status = this.pending ? 'saving' : this.localFailed ? 'local' : 'ready'
+    this.resetStatus()
     this.persist()
     if (this.pending) void this.sync()
   }
-  commit(items: Piece[], name = this.doc?.name) {
+  commit(items: Piece[], name = this.doc?.name, scenes = this.doc?.scenes) {
     if (this.readOnly || !this.doc || !name) return false
-    const doc = { ...this.doc, items, name }
+    const doc = { ...this.doc, items: connect(items), name, scenes }
     if (!validDocument(doc)) {
       this.status = 'full'
       return false
@@ -169,6 +178,38 @@ export class Editor {
     this.future = []
     this.replace(doc)
     return true
+  }
+  scenes(list: Scene[]) {
+    return this.commit(
+      this.items,
+      this.doc?.name,
+      list.map((s, order) => ({ ...s, order })),
+    )
+  }
+  join() {
+    const pair = this.selected.map((id) => this.items.find((i) => i.id === id)!).filter(anchorable)
+    if (pair.length !== 2) return
+    this.add([attach(piece('arrow', { x: 0, y: 0 }, { color: this.color }), pair[0], pair[1])])
+  }
+  write(original: Piece, text: string) {
+    const current = this.items.find((i) => i.id === original.id)
+    const combined = current ? mergeText(original.text, text, current.text) : null
+    if (combined === null || combined.length > 2000) {
+      this.add([
+        {
+          ...original,
+          id: uid(),
+          text,
+          conflict: true,
+          group: undefined,
+          x: original.x + original.w + 18,
+        },
+      ])
+      return
+    }
+    this.commit(
+      this.items.map((i) => (i === current ? { ...i, text: combined, conflict: undefined } : i)),
+    )
   }
   undo(redo = false) {
     if (!this.doc || this.readOnly) return
@@ -229,12 +270,10 @@ export class Editor {
   }
   copy() {
     const group = this.picked.length > 1 ? uid() : undefined
-    this.add(
-      this.picked.map((i) => ({ ...i, id: uid(), x: i.x + 26, y: i.y + 26, locked: false, group })),
-    )
+    this.add(copies(this.picked, group))
   }
   private fail(e: unknown) {
-    this.peers = []
+    if (!this.live.connected) this.peers = []
     const code = e instanceof Error ? e.message : ''
     if (code === '507') this.status = 'capacity'
     else if (code === '413') this.status = 'large'
@@ -250,6 +289,8 @@ export class Editor {
       rev: r.rev,
     }
     if (revoke) this.peers = []
+    this.announced = 0
+    this.live.start(r.access)
     this.pending = !revoke && this.doc !== item.doc
     this.status = 'ready'
     this.persist()
@@ -273,7 +314,7 @@ export class Editor {
   private receive(doc: Drawing, rev: number, base: Drawing) {
     if (!this.active || !this.doc) return
     const next = merge(base, this.doc, doc)
-    this.pending = JSON.stringify(next) !== JSON.stringify(doc)
+    this.pending = !sameDrawing(next, doc)
     this.active = { ...this.active, base: doc, doc: next, rev }
     this.selected = this.selected.filter((id) => next.items.some((i) => i.id === id))
     this.past = this.past.map((p) => merge(base, p, doc))
@@ -281,12 +322,15 @@ export class Editor {
     this.persist()
   }
   private accept(reply: Reply, item: Snapshot, push: boolean) {
-    this.peers = reply.peers ?? []
+    if (!this.live.connected) this.peers = reply.peers ?? []
     if (reply.doc && push && !reply.conflict && this.active) {
       this.active = { ...this.active, rev: reply.rev, base: item.doc }
       this.pending = this.active.doc !== item.doc
       this.persist()
     } else if (reply.doc) this.receive(reply.doc, reply.rev, item.base ?? item.doc)
+    this.resetStatus()
+  }
+  private resetStatus() {
     this.status = this.pending ? 'saving' : this.localFailed ? 'local' : 'ready'
   }
   private unavailable() {
@@ -294,6 +338,15 @@ export class Editor {
   }
   private stale(epoch: number) {
     return epoch !== this.epoch || this.dragging || this.disposed
+  }
+  wake(rev: number) {
+    this.announced = Math.max(rev, this.announced)
+    if (this.announced > (this.active?.rev ?? 0)) void this.sync()
+  }
+  flushChanges() {
+    if (!this.active?.access || this.unavailable()) return
+    if (this.status !== 'ready' && this.status !== 'saving') return
+    if (this.announced > (this.active.rev ?? 0) || this.status === 'saving') void this.sync()
   }
   private session() {
     return { client: this.client, selection: this.readOnly ? undefined : this.selected[0] }
@@ -317,6 +370,7 @@ export class Editor {
       if (epoch === this.epoch) this.fail(e)
     } finally {
       this.busy = false
+      this.flushChanges()
     }
   }
 }

@@ -1,5 +1,9 @@
+import { plan, lookupQuestion, excluded, type QueryPlan } from './queries'
+import { specific } from './relations'
+import type { Claim } from './review'
 import { foldSearch, searchWords } from '$lib/search/text'
-export type Category = 'person' | 'group' | 'place' | 'scene' | 'ability' | 'fact'
+export type Category =
+  'object' | 'question' | 'person' | 'group' | 'place' | 'scene' | 'ability' | 'fact'
 export type RecordNode = {
   id: string
   name: string
@@ -7,12 +11,23 @@ export type RecordNode = {
   chapter?: number
   href?: string
   via?: string
+  answer?: string
   aliases?: string[]
   group?: string
 }
 export type Status =
-  'post' | 'secret' | 'disputed' | 'correction' | 'observed' | 'reported' | 'inferred' | 'index'
+  | 'unaware'
+  | 'post'
+  | 'secret'
+  | 'disputed'
+  | 'correction'
+  | 'observed'
+  | 'reported'
+  | 'inferred'
+  | 'index'
 export type Edge = {
+  claim?: Claim
+  relation?: string
   a: string
   b: string
   label: string
@@ -21,10 +36,25 @@ export type Edge = {
   href?: string
 }
 export type Atlas = { nodes: RecordNode[]; edges: Edge[] }
-export type Hop = { node: RecordNode; edge: Edge }
-export type Filter = 'all' | Category | 'hidden' | 'official' | 'uncertain' | 'leader' | 'confirmed'
+export type Hop = { node: RecordNode; edge: Edge; also?: Edge }
+export type Filter =
+  | 'review'
+  | 'unaware'
+  | 'guard'
+  | 'ally'
+  | 'enemy'
+  | 'betrayal'
+  | 'all'
+  | Category
+  | 'hidden'
+  | 'official'
+  | 'uncertain'
+  | 'leader'
+  | 'confirmed'
 export const uncertain = (s: Status) => ['disputed', 'inferred', 'reported'].includes(s)
 export function matches(hop: Hop, filter: Filter) {
+  const precise = specific(hop, filter)
+  if (precise !== undefined) return precise
   const status = hop.edge.status
   if (filter === 'official') return status === 'post'
   if (filter === 'hidden') return ['secret', 'disputed', 'correction'].includes(status)
@@ -64,14 +94,18 @@ export function indexGraph(data: Atlas) {
 }
 export type Graph = ReturnType<typeof indexGraph>
 // Traversing an event means shared evidence, not a personal alliance.
-export function route(graph: Graph, start: string, options: { end: string; strict: boolean }) {
+export function route(
+  graph: Graph,
+  start: string,
+  options: { end: string; strict: boolean; from?: number; until?: number; omit?: string },
+) {
   const seen = new Set([start])
   const queue = [{ id: start, path: [] as Hop[] }]
   for (const row of queue) {
     if (row.id === options.end) return row.path
     for (const hop of graph.links.get(row.id) ?? []) {
       if (seen.has(hop.node.id)) continue
-      if (options.strict && !matches(hop, 'confirmed')) continue
+      if (excluded(hop, options)) continue
       seen.add(hop.node.id)
       queue.push({ id: hop.node.id, path: [...row.path, hop] })
     }
@@ -95,6 +129,16 @@ export function findNodes(graph: Graph, query: string, kind?: Category) {
     .map((e) => e.node)
 }
 const intents: [RegExp, Filter][] = [
+  [
+    /\b(ignor\w*|ne (sait|conna[it]+|savent|savait) (?:elle |il |ils |elles )?pas|n a pas appris|(?:does not|doesn t|didn t|did not) (?:\w+ ){0,4}know|not know|unaware)\b/,
+    'unaware',
+  ],
+  [/\b(contradictions?|rectifi\w*|dementis?|corrections?|revisions?|incoherences?)\b/, 'review'],
+  [/\b(trahi\w*|traitre\w*|betray\w*)\b/, 'betrayal'],
+  [/\b(alliee?s?|alliances?|ally|allies)\b/, 'ally'],
+  [/\b(ennemi\w*|adversaire\w*|conflits?|opponents?|enemy|enemies)\b/, 'enemy'],
+  [/\b(gardes?|protegee?s?|protects|protected|guards?)\b/, 'guard'],
+  [/\b(objets?|objects?|reliques?|relics?)\b/, 'object'],
   [/\b(chef|dirige|leader|heads|leads|patron)\b/, 'leader'],
   [/\b(sait|savent|appris|connait|ignorent|knows|know|knew|learned|temoignages?)\b/, 'fact'],
   [/\b(nen|capacites?|techniques?|pouvoirs?|uses|utilise|ability|abilities|powers?)\b/, 'ability'],
@@ -108,7 +152,7 @@ const intents: [RegExp, Filter][] = [
 function mentions(graph: Graph, key: string) {
   const found: { start: number; end: number; node: RecordNode }[] = []
   for (const { node, terms } of graph.index) {
-    if (['scene', 'fact'].includes(node.kind)) continue
+    if (['scene', 'fact', 'question'].includes(node.kind)) continue
     const names = [...terms]
     const first = terms[0].replace(/^prince /, '').split(' ')[0]
     if (node.kind === 'person' && first.length >= 4) names.push(first)
@@ -130,22 +174,22 @@ function household(node: RecordNode, filter: Filter) {
   return (
     node.kind === 'person' &&
     node.group &&
-    ['leader', 'person'].includes(filter) &&
+    ['leader', 'person', 'guard'].includes(filter) &&
     node.id.slice(2) === node.group
   )
 }
-export function interpret(graph: Graph, query: string) {
+export function interpret(graph: Graph, query: string): QueryPlan {
   const key = foldSearch(query)
+  const exact = lookupQuestion(graph, key)
+  if (exact) return { focus: exact.id, filter: 'all' }
   const filter = intent(key)
-  const [first, second] = mentions(graph, key)
-  const fallback = findNodes(graph, query)[0]
-  const node = first ?? fallback
-  const focus = node?.id
-  if (!node) return { focus: undefined, end: undefined, filter }
-  const end = second?.id
-  if (end) return { focus, end, filter: 'all' as Filter }
-  if (node.kind === 'ability' && filter === 'ability')
-    return { focus, end, filter: 'person' as Filter }
-  if (household(node, filter)) return { focus: 'f:' + node.group, end, filter }
-  return { focus, end, filter }
+  const names = mentions(graph, key)
+  const node = names[0] ?? findNodes(graph, query)[0]
+  if (!node) return { filter }
+  const q = plan(key, names.length ? names : [node], filter)
+  if (q.end) return q
+  if (node.kind === 'ability' && filter === 'ability') q.filter = 'person'
+  if (household(node, filter)) q.focus = 'f:' + node.group
+  if (filter === 'unaware') q.negative = false
+  return q
 }

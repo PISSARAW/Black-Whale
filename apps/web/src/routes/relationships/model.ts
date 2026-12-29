@@ -17,6 +17,7 @@ export type Item = Point & {
 }
 export type Line = { from: string; to: string; tie?: Tie; secondary?: boolean }
 export type Diagram = { items: Item[]; lines: Line[] }
+export type Period = { start: number; change: (value: string) => void }
 export type Select = (id: string, person?: string, tie?: string) => void
 export const kinds = [
   'cooperation',
@@ -64,7 +65,10 @@ export function results(factions: Faction[], query: string) {
           .map((person) => ({ person, faction })),
       )
     : []
-  return { groups, people }
+  return {
+    groups,
+    people: people.sort((a, b) => Number(a.person.assigned) - Number(b.person.assigned)),
+  }
 }
 
 // A fixed reading order for the triangular mafia conflict keeps the three
@@ -149,32 +153,7 @@ export function network(
   return { items, lines }
 }
 
-export function organisation(faction: Faction, narrow: boolean): Diagram {
-  const root = faction.members.find((p) => p.id === faction.leader)
-  const deputy = faction.members.find((p) => p.deputy)
-  const members = faction.members.filter((p) => p !== root && p !== deputy)
-  const columns = Math.min(members.length, narrow ? 2 : 3)
-  const start = -Math.ceil(members.length / Math.max(columns, 1)) * 53
-  const branch = deputy ? 124 : 0
-  const items: Item[] = [
-    { id: 'root', faction, person: root, focus: true, x: 0, y: start - branch },
-  ]
-  if (deputy) items.push({ id: deputy.id, person: deputy, faction, x: 0, y: start })
-  members.forEach((person, i) => {
-    const col = i % columns
-    const row = Math.floor(i / columns)
-    items.push({
-      id: person.id,
-      person,
-      faction,
-      x: (col - (columns - 1) / 2) * 218,
-      y: start + 156 + row * 108,
-    })
-  })
-  const lines = members.map((p) => ({ from: deputy?.id ?? 'root', to: p.id }))
-  if (deputy) lines.push({ from: 'root', to: deputy.id })
-  return { items, lines }
-}
+export { organisation } from './hierarchy'
 
 export function collapse(chart: Diagram, hidden: string[]): Diagram {
   if (!hidden.length) return chart

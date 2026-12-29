@@ -10,6 +10,8 @@
   )
   const photo = $derived(node.kind === 'person' ? passengerPhoto(node.id.slice(2)) : undefined)
   const icons = {
+    question: 'search',
+    object: 'board',
     scene: 'book',
     place: 'pin',
     ability: 'nen',

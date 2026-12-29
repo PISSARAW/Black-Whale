@@ -77,7 +77,7 @@
     {/each}
     {#if found.people.length}
       <h2>{w.subjects}</h2>
-      {#each found.people as { person, faction } (person.id)}
+      {#each found.people as { person, faction } (faction.id + ':' + person.id)}
         <button class="entry" onclick={() => select(faction.id, person.id)}>
           <Crest {faction} {person} size={32} />
           <strong>{person.name}<small>{faction.name}</small></strong>

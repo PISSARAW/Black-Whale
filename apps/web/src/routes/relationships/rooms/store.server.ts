@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync, unlinkSync, rmSync 
 import { join, resolve } from 'node:path'
 import { homedir } from 'node:os'
 import { error } from '@sveltejs/kit'
+import { notify } from './live.server'
 import { presence, forget } from './presence.server'
 import { validDocument, type Drawing, type Role } from '../studio/document'
 export type RequestData = {
@@ -34,7 +35,7 @@ function save(file: string, value: Room) {
 function check(doc: Drawing | undefined, cap: number) {
   if (!doc || !validDocument(doc) || doc.chapter < 0) error(400, 'Invalid board')
   if (doc.chapter > cap) error(403, 'Reading limit')
-  return { name: doc.name, items: doc.items, chapter: doc.chapter }
+  return { name: doc.name, chapter: doc.chapter, items: doc.items, scenes: doc.scenes }
 }
 function open(file: string, req: RequestData) {
   let saved: Room
@@ -71,6 +72,7 @@ export function exchange(req: RequestData, cap: number) {
     if (role !== 'owner') error(403, 'Owner required')
     unlinkSync(file)
     forget(req.room!)
+    notify(req.room!)
     return { rev: saved.rev, doc: saved.doc }
   }
   if (req.action === 'pull')
@@ -89,5 +91,6 @@ function commit(req: RequestData, cap: number, { file, saved }: { file: string; 
   if (doc.chapter !== saved.doc.chapter) error(400, 'Chapter mismatch')
   const rev = saved.rev + 1
   save(file, { ...saved, doc, rev })
+  notify(req.room!, rev)
   return { rev, doc }
 }

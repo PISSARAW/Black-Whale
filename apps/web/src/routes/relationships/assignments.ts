@@ -1,5 +1,5 @@
 import type { Locale } from '$lib/i18n/config'
-import type { Faction, Person } from './model'
+export { reporting } from './hierarchy'
 
 // A posting and an allegiance are different facts. Date each change at disclosure.
 type RecordRow = [
@@ -183,20 +183,4 @@ export function postings(locale: Locale, limit: number) {
       text: locale === 'fr' ? fr : en,
     }))
     .reverse()
-}
-
-function supervisor(p?: Person, head?: Person, deputy?: Person) {
-  return p === deputy ? head : (deputy ?? head)
-}
-export function reporting(faction: Faction, person?: Person) {
-  const head = faction.members.find((p) => p.id === faction.leader)
-  const deputy = faction.members.find((p) => p.deputy)
-  const crew = faction.members.filter((p) => p !== head && p !== deputy)
-  const leader = person === head
-  const manager = leader ? undefined : supervisor(person, head, deputy)
-  const leadsTeam = leader || person === deputy
-  const direct = leader && deputy ? [deputy] : leadsTeam ? crew : []
-  const indirect = direct[0] === deputy && direct.length ? crew : []
-  const peers = leadsTeam ? [] : crew.filter((p) => p !== person)
-  return { head, deputy, manager, direct, indirect, peers }
 }

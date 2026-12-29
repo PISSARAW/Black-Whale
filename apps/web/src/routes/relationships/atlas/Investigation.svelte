@@ -2,6 +2,16 @@
   import { locale, link } from '$lib/i18n'
   import { onMount } from 'svelte'
   import type { Archive } from '../model'
+  import {
+    readPlan,
+    writePlan,
+    journey,
+    resultRows,
+    candidatesFor,
+    type QueryPlan,
+  } from './queries'
+  import { revisions } from './review'
+  import Conditions from './Conditions.svelte'
   import Icon from '../Icon.svelte'
   import Badge from './Badge.svelte'
   import { labels } from './labels'
@@ -9,7 +19,6 @@
     indexGraph,
     interpret,
     findNodes,
-    route,
     matches,
     type Graph,
     type Filter,
@@ -36,8 +45,30 @@
   } = $props()
   const fr = $derived($locale === 'fr')
   const w = $derived(labels[$locale])
-  const types: Category[] = ['person', 'group', 'ability', 'place', 'scene', 'fact']
-  const filters: Filter[] = ['all', ...types, 'official', 'hidden', 'uncertain', 'leader']
+  const types: Category[] = [
+    'person',
+    'group',
+    'ability',
+    'place',
+    'scene',
+    'fact',
+    'question',
+    'object',
+  ]
+  const filters: Filter[] = [
+    'all',
+    ...types,
+    'official',
+    'hidden',
+    'uncertain',
+    'leader',
+    'unaware',
+    'review',
+    'ally',
+    'enemy',
+    'guard',
+    'betrayal',
+  ]
   let graph = $state.raw<Graph>()
   let failed = $state(false)
   let query = $state(''),
@@ -48,11 +79,10 @@
   let drawer = $state(false)
   let rail = $state<HTMLElement>()
   let results = $state<HTMLElement>()
-  const focus = $derived(
-    graph?.nodes.get(params.get('focus') ?? fallback) ?? graph?.nodes.get(fallback),
-  )
+  const focus = $derived(graph?.nodes.get(params.get('focus') ?? fallback))
   const end = $derived(graph?.nodes.get(params.get('to') ?? ''))
   const filter = $derived(filters.find((f) => f === params.get('scope')) ?? 'all')
+  const plan = $derived(readPlan(params, filter))
   const matchesQuery = $derived.by(() => {
     if (!graph) return []
     const hits = findNodes(graph, query, kind)
@@ -61,11 +91,16 @@
     return graph.index.flatMap(({ node }) => (ids.has(node.id) ? [node] : []))
   })
   const answer = $derived(graph && query.trim() ? interpret(graph, query) : undefined)
-  const related = $derived(graph && focus ? (graph.links.get(focus.id) ?? []) : [])
-  const path = $derived(
-    graph && focus && end ? route(graph, focus.id, { end: end.id, strict }) : undefined,
-  )
-  const rows = $derived(end ? (path ?? []) : related.filter((r) => matches(r, filter)))
+  const related = $derived(graph && focus ? candidatesFor(graph, focus.id, plan) : [])
+  const counts = $derived(revisions(related).flat().length)
+  const shared = $derived(plan.shared && !!end)
+  const direct = $derived(!!end && !shared && filter !== 'all')
+  const path = $derived(graph && focus && end && !shared ? journey(graph, plan, strict) : undefined)
+  const rows: Hop[] = $derived.by(() => {
+    if (!graph || plan.negative || (!end && plan.end)) return []
+    if (end && !shared) return path ?? []
+    return resultRows(graph, { ...plan, focus: focus?.id })
+  })
   const candidates = $derived(
     graph && linking
       ? findNodes(graph, target)
@@ -75,7 +110,11 @@
   )
   const idFor = $derived(focus?.kind === 'group' ? focus.id.slice(2) : focus?.group)
   function show(id: string, to?: string, scope: Filter = 'all') {
-    change({ focus: id, to, scope: scope === 'all' ? undefined : scope })
+    submit({ focus: id, end: to, filter: scope })
+  }
+  function submit(q: QueryPlan) {
+    const chapter = q.until && q.until < data.chapter ? String(q.until) : undefined
+    change({ ...writePlan(q), ...(chapter ? { chapter } : {}) })
     linking = false
     drawer = false
     target = ''
@@ -83,7 +122,7 @@
   }
   function ask() {
     if (!answer?.focus) return
-    show(answer.focus, answer.end, answer.filter)
+    submit(answer)
     rail?.querySelector('input')?.blur()
   }
   function source(row: Hop) {
@@ -95,7 +134,11 @@
   }
   function pinTrail() {
     if (!focus) return
-    pin([focus, ...(path ?? []).map(linkedRecord)])
+    if (shared && end && rows.length) {
+      pin([focus, linkedRecord(rows[0]), end])
+      return
+    }
+    pin([focus, ...(direct ? rows.slice(0, 1) : (path ?? [])).map(linkedRecord)])
   }
   async function load(signal?: AbortSignal) {
     failed = false
@@ -121,6 +164,14 @@
     <button class="load-index" onclick={() => load()}
       >{fr ? 'Réessayer de charger les archives' : 'Retry loading the archive'}</button
     >
+  {:else if graph && !focus}
+    <div class="load-index">
+      <button onclick={() => show(fallback)}
+        >{fr
+          ? 'Fiche indisponible à ce chapitre. Revenir au répertoire'
+          : 'Unavailable at this chapter. Return to directory'}</button
+      >
+    </div>
   {:else if !graph || !focus}
     <div class="load-index" role="status">
       {fr ? 'Ouverture des archives…' : 'Opening archive…'}
@@ -154,6 +205,20 @@
             ><Icon name="right" /></button
           ></label
         >
+        {#if !query && !kind && data.chapter >= 380}
+          <details class="examples">
+            <summary>{fr ? 'Exemples de recherches' : 'Example searches'}</summary>
+            {#each fr ? ['Qui dirige la Brigade fantôme ?', 'Quelles scènes réunissent Kurapika et Bill ?', 'Où est Kurapika depuis le chapitre 380 ?'] : ['Who leads the Phantom Troupe?', 'Which scenes do Kurapika and Bill have in common?', 'Where is Kurapika since chapter 380?'] as example (example)}
+              <button
+                type="button"
+                onclick={() => {
+                  query = example
+                  ask()
+                }}>{example}</button
+              >
+            {/each}
+          </details>
+        {/if}
         <select aria-label={fr ? 'Catégorie' : 'Category'} bind:value={kind}>
           <option value={undefined}>{fr ? 'Toutes les catégories' : 'All categories'}</option>
           {#each types as type (type)}<option value={type}>{w[type]}</option>{/each}
@@ -205,7 +270,7 @@
               ? 'Trouver un lien'
               : 'Find a path'}</button
         >
-        <button class="trace add" onclick={pinTrail}
+        <button class="trace add" disabled={!!end && !rows.length} onclick={pinTrail}
           ><Icon name="board" />{fr ? 'Au tableau' : 'To board'}</button
         >
       </header>
@@ -259,12 +324,17 @@
             </div>
           </div>
         </div>
+        {#if focus.answer}<p class="archive-answer">{focus.answer}</p>{/if}
+        <Conditions {graph} {plan} chapter={data.chapter} clear={() => show(focus!.id)} />
         {#if end}
           <div class="path-summary">
             <span
-              >{fr ? 'Vers' : 'To'} <strong>{end.name}</strong> · {path?.length ?? 0}
-              {fr ? 'liens' : 'links'}</span
-            ><label><input type="checkbox" bind:checked={strict} />{w.confirmed}</label>
+              >{direct ? w[filter] + ' ·' : shared ? (fr ? 'Avec' : 'With') : fr ? 'Vers' : 'To'}
+              <strong>{end.name}</strong>
+              · {rows.length}
+              {shared ? (fr ? 'points communs' : 'in common') : fr ? 'liens' : 'links'}</span
+            >{#if !shared}<label><input type="checkbox" bind:checked={strict} />{w.confirmed}</label
+              >{/if}
           </div>
           <p class="caveat">
             {fr
@@ -274,7 +344,7 @@
         {:else}
           <div class="tabs">
             {#each filters as f (f)}
-              {@const count = related.filter((r) => matches(r, f)).length}
+              {@const count = f === 'review' ? counts : related.filter((r) => matches(r, f)).length}
               {#if count || f === filter || f === 'all'}<button
                   aria-pressed={filter === f}
                   onclick={() => show(focus!.id, undefined, f)}
@@ -283,8 +353,8 @@
             {/each}
           </div>
         {/if}
-        <div class="connections" class:chain={!!end}>
-          {#each rows as row, i (row)}
+        <div class="connections" class:chain={!!end && !shared && !direct}>
+          {#each rows as row, i (i + '/' + row.node.id)}
             {@const href = source(row)}
             <article>
               <button class="go" onclick={() => show(row.node.id)}>
@@ -296,9 +366,20 @@
               </button>
               <div class="evidence">
                 <p>{row.edge.label}</p>
+                {#if row.also && end}
+                  <small>{focus.name} · {end.name}</small>
+                  {#if row.also.chapter && row.also.chapter !== row.edge.chapter}
+                    <a href={$link(row.also.href ?? '/chapters/' + row.also.chapter)}
+                      >Ch. {row.also.chapter} ↗</a
+                    >
+                  {/if}
+                {/if}
                 <small class={row.edge.status}>{w[row.edge.status]}</small>
                 {#if href}<a href={$link(href)}>Ch. {row.edge.chapter} ↗</a
                   >{:else if row.edge.chapter}<small>Ch. {row.edge.chapter}</small>{/if}
+                {#if shared && end}<button onclick={() => pin([focus!, linkedRecord(row), end!])}
+                    >{fr ? 'Épingler le point commun' : 'Pin shared evidence'}</button
+                  >{/if}
                 {#if !end}<button onclick={() => pin([focus!, linkedRecord(row)])}
                     >{fr ? 'Épingler ce lien' : 'Pin link'}</button
                   >{/if}
@@ -306,12 +387,12 @@
             </article>
           {:else}
             <p class="zero">
-              {end
+              {end && !direct
                 ? fr
                   ? 'Aucun chemin avec ces critères.'
                   : 'No path with these filters.'
                 : fr
-                  ? 'Aucun lien documenté à ce chapitre.'
+                  ? 'Aucun lien documenté pour ces critères.'
                   : 'No documented link at this chapter.'}
             </p>
             {#if filter === 'fact'}<p class="caveat">

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Editor } from './editor.svelte'
   import { inks, type Piece } from './document'
+  import { anchorable } from './connectors'
   import Tool from './Tool.svelte'
   let {
     edit: e,
@@ -46,6 +47,16 @@
         ></button>
       {/each}
       <i></i>
+      {#if e.picked.length === 2 && e.picked.every(anchorable)}
+        <button class="edit-word" onclick={() => e.join()}>{fr ? 'Relier' : 'Connect'}</button>
+      {/if}
+      {#if one?.startId || one?.endId}
+        <button
+          class="edit-word"
+          onclick={() => e.update((i) => ({ ...i, startId: undefined, endId: undefined }))}
+          >{fr ? 'Détacher' : 'Detach'}</button
+        >
+      {/if}
       {#if e.picked.length > 1}
         <button
           class="tool"

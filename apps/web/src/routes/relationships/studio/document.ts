@@ -1,3 +1,6 @@
+import { attach } from './connectors'
+import { validScenes } from './scenes'
+export { merge } from './reconcile'
 import type { Point } from '../model'
 import type { RecordNode } from '../atlas/graph'
 export const tools = ['move', 'select', 'note', 'text', 'pen', 'box', 'ellipse', 'arrow'] as const
@@ -17,10 +20,15 @@ export type Piece = Point & {
   media?: string
   ref?: string
   caption?: string
+  startId?: string
+  endId?: string
+  conflict?: boolean
 }
-export type Drawing = { name: string; chapter: number; items: Piece[] }
+export type Frame = Point & { w: number; h: number }
+export type Scene = Frame & { id: string; title: string; order: number }
+export type Drawing = { scenes?: Scene[]; name: string; chapter: number; items: Piece[] }
 export type Role = 'owner' | 'editor' | 'viewer'
-export type Peer = { slot: number; role: Role; selection?: string }
+export type Peer = { cursor?: Point; frame?: Frame; slot: number; role: Role; selection?: string }
 export type Access = { room: string; key: string; role: Role; editor?: string; viewer?: string }
 export type Snapshot = {
   id: string
@@ -46,13 +54,18 @@ export function piece(kind: Piece['kind'], point: Point, options: Partial<Piece>
     ...options,
   }
 }
-const colors = { person: 1, group: 4, fact: 5, scene: 0, place: 2, ability: 3 }
+const colors = {
+  question: 2,
+  object: 4,
+  person: 1,
+  group: 4,
+  fact: 5,
+  scene: 0,
+  place: 2,
+  ability: 3,
+}
 function between(previous: Piece, next: Piece) {
-  const sign = Math.sign(next.x - previous.x)
-  if (!sign)
-    return piece('arrow', { x: next.x + next.w / 2, y: next.y - 54 }, { w: 0, h: 46, color: 0 })
-  const x = sign > 0 ? next.x - 56 : next.x + next.w + 56
-  return piece('arrow', { x, y: next.y + next.h / 2 }, { w: sign * 48, h: 0, color: 0 })
+  return attach(piece('arrow', { x: previous.x, y: previous.y }, { color: 0 }), previous, next)
 }
 export function evidence(nodes: RecordNode[], center: Point, columns = 1) {
   const cols = Math.max(1, Math.min(columns, nodes.length))
@@ -151,7 +164,7 @@ function validText(i: Piece) {
   return typeof i.text === 'string' && i.text.length <= 2000
 }
 function validRef(ref?: string) {
-  return ref === undefined || (typeof ref === 'string' && /^([pfenlk]):[\w.-]+$/.test(ref))
+  return ref === undefined || (typeof ref === 'string' && /^([pfenlkqo]):[\w.-]+$/.test(ref))
 }
 function shape(i: Piece) {
   if (!point(i) || !coordinate(i.w) || !coordinate(i.h) || !kinds.has(i.kind)) return false
@@ -166,35 +179,22 @@ function validStroke(i: Piece) {
     i.points.every(point)
   )
 }
+function validEnds(i: Piece) {
+  if (i.conflict !== undefined && typeof i.conflict !== 'boolean') return false
+  return [i.startId, i.endId].every(
+    (v) =>
+      v === undefined ||
+      (i.kind === 'arrow' && typeof v === 'string' && /^[-a-zA-Z0-9]{1,60}$/.test(v)),
+  )
+}
 function validPiece(i: Piece) {
   if (!shape(i) || typeof i.id !== 'string' || !/^[-a-zA-Z0-9]{1,60}$/.test(i.id)) return false
-  return validStyle(i) && validMedia(i) && validStroke(i)
+  return validEnds(i) && validStyle(i) && validMedia(i) && validStroke(i)
 }
 export function validDocument(d: Drawing) {
   if (!d || typeof d.name !== 'string' || d.name.length > 96 || !Number.isSafeInteger(d.chapter))
     return false
+  if (!validScenes(d.scenes)) return false
   if (!Array.isArray(d.items) || d.items.length > 600 || !d.items.every(validPiece)) return false
   return new Set(d.items.map((i) => i.id)).size === d.items.length
-}
-// Merge only locally changed objects; an unrelated edit from another reader survives a rebase.
-export function merge(base: Drawing, local: Drawing, remote: Drawing): Drawing {
-  const before = new Map(base.items.map((i) => [i.id, i]))
-  const mine = new Map(local.items.map((i) => [i.id, i]))
-  const next = new Map(remote.items.map((i) => [i.id, i]))
-  for (const id of before.keys()) if (!mine.has(id)) next.delete(id)
-  for (const i of mine.values())
-    if (JSON.stringify(before.get(i.id)) !== JSON.stringify(i)) next.set(i.id, i)
-  const order = (d: Drawing) =>
-    d.items
-      .filter((i) => before.has(i.id) && mine.has(i.id))
-      .map((i) => i.id)
-      .join(',')
-  const changed = order(base) !== order(local)
-  const ids = changed ? new Set([...mine.keys(), ...next.keys()]) : new Set(next.keys())
-  const items = [...ids].flatMap((id) => (next.has(id) ? [next.get(id)!] : []))
-  return {
-    name: base.name === local.name ? remote.name : local.name,
-    chapter: remote.chapter,
-    items,
-  }
 }

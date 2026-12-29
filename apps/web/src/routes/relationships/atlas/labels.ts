@@ -1,5 +1,13 @@
 export const labels = {
   fr: {
+    question: 'Questions',
+    object: 'Objets',
+    unaware: 'Ignorance attestée',
+    ally: 'Alliances',
+    enemy: 'Adversaires',
+    guard: 'Protection',
+    betrayal: 'Trahisons',
+    review: 'Versions à comparer',
     person: 'Personnages',
     group: 'Factions',
     ability: 'Nen',
@@ -22,6 +30,14 @@ export const labels = {
     index: 'Répertoire',
   },
   en: {
+    question: 'Questions',
+    object: 'Objects',
+    unaware: 'Known gaps',
+    ally: 'Alliances',
+    enemy: 'Opponents',
+    guard: 'Protection',
+    betrayal: 'Betrayals',
+    review: 'Compare accounts',
     person: 'Characters',
     group: 'Factions',
     ability: 'Nen',

@@ -3015,7 +3015,7 @@ export const en = {
   tourSources: {
     seoTitle: 'Sources — Where every room of the Black Whale comes from',
     seoDescription:
-      'The evidence behind the reconstructed Black Whale, room by room: which chapter or plan each of the 314 spaces rests on, which corridors the reconstruction invented, and which walls were sealed on purpose.',
+      'Explore the Black Whale in 3D. Trace rooms and objects back to manga chapters, panels and plans, and see which details were inferred during reconstruction.',
     breadcrumb: 'Sources',
     title: 'Where every room comes from',
     intro:

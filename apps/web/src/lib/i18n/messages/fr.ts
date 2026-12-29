@@ -2833,7 +2833,7 @@ export const fr: Messages = {
   tourSources: {
     seoTitle: 'Sources — D’où vient chaque pièce du Black Whale',
     seoDescription:
-      'Les preuves derrière le Black Whale reconstruit, pièce par pièce : le chapitre ou le plan sur lequel repose chacun des 314 espaces, les couloirs que la reconstruction a inventés, et les cloisons murées à dessein.',
+      'Explorez le Black Whale en 3D. Retrouvez les chapitres, les planches et les plans qui documentent chaque pièce et chaque objet, ainsi que les choix de reconstruction.',
     breadcrumb: 'Sources',
     title: 'D’où vient chaque pièce',
     intro:

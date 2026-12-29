@@ -15,7 +15,7 @@ export function voyageDay(hours: number | null) {
 export function sceneDay(event: Pick<Scene['event'], 'occurredAtHours' | 'occurredAtLabel'>) {
   const day = voyageDay(event.occurredAtHours)
   if (day !== null) return day
-  const label = event.occurredAtLabel?.match(/^(?:day|jour)\s+(\d+)$/i)
+  const label = event.occurredAtLabel?.match(/^(?:≈\s*)?(?:day|jour)\s+(\d+)(?:\s*·\s*\p{L}+)?$/iu)
   const value = Number(label?.[1])
   return value >= 1 && value <= VOYAGE_DURATION_DAYS ? value : null
 }
@@ -36,19 +36,6 @@ export function anchors(items: Scene[]) {
     if (day !== null && !days.has(day)) days.set(day, item)
   }
   return [...days].sort(([a], [b]) => a - b)
-}
-
-export function peopleIn(chapters: Chapter[]) {
-  const people = new Map<string, { name: string; count: number }>()
-  for (const chapter of chapters) {
-    for (const event of chapter.events) {
-      for (const person of event.art?.participants ?? []) {
-        const count = (people.get(person.id)?.count ?? 0) + 1
-        people.set(person.id, { name: person.name, count })
-      }
-    }
-  }
-  return [...people].sort(([, a], [, b]) => a.name.localeCompare(b.name))
 }
 
 // The card at the reading line changes even when a summary changes height.

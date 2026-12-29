@@ -62,8 +62,8 @@
     padding: 0 0.9rem;
     min-height: 44px;
     background: #262319;
-    border: 1px solid #a8884a96;
-    border-radius: 2rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
     font-size: 0.8rem;
     color: var(--accent-gold-bright);
     white-space: nowrap;
@@ -285,10 +285,6 @@
     display: inline-block;
     margin-bottom: 1rem;
   }
-  & .people-list {
-    display: grid;
-  }
-  & .people-list button,
   & .scene-cast button {
     display: flex;
     align-items: center;
@@ -299,19 +295,8 @@
     color: var(--text-primary);
     cursor: pointer;
   }
-  & .people-list button {
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-    padding: 0.5rem;
-  }
-  & .people-list button[aria-pressed='true'],
-  & .people-list button:hover,
   & .scene-cast button:hover {
     color: var(--accent-gold-bright);
-  }
-  & .people-list span {
-    font: 400 0.78rem var(--font-mono);
-    color: var(--text-muted);
   }
   & .scene-detail img {
     width: 100%;

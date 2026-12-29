@@ -1,0 +1,250 @@
+<script lang="ts">
+  import type { Snippet } from 'svelte'
+  import { t, locale } from '$lib/i18n'
+  import TimelineIntro from '$lib/reading/TimelineIntro.svelte'
+  import VoyageSearch from '$lib/components/ship/VoyageSearch.svelte'
+  import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
+  import type { PageData } from './$types'
+  import type { SceneFilter, sceneIndex } from './sceneIndex'
+  import { anchors, sceneDay, type Scene, type Chapter } from './navigation'
+  import type { Order } from './tracks'
+
+  let {
+    storyline,
+    items,
+    chapters,
+    active,
+    order,
+    index,
+    filters,
+    limit,
+    eventCount,
+    sources,
+    comparing,
+    shared,
+    sharedOnly,
+    onorder,
+    onpanel,
+    oncinema,
+    onchapter,
+    onjump,
+    onfilter,
+    onclear,
+    onshared,
+    onexit,
+  }: {
+    storyline: PageData['storyline']
+    items: Scene[]
+    chapters: Chapter[]
+    active?: Scene
+    order: Order
+    index: ReturnType<typeof sceneIndex>
+    filters: SceneFilter[]
+    limit?: number
+    eventCount: number
+    sources: Snippet<[Scene]>
+    comparing: boolean
+    shared: number
+    sharedOnly: boolean
+    onorder: (order: Order) => void
+    onpanel: (panel: 'parallel' | 'follow' | 'compare') => void
+    oncinema: () => void
+    onchapter: (chapter: number) => void
+    onjump: (id: string) => void
+    onfilter: (filter: SceneFilter) => void
+    onclear: (filter: SceneFilter) => void
+    onshared: () => void
+    onexit: () => void
+  } = $props()
+  let search: VoyageSearch
+  let days = $derived(anchors(items))
+  let day = $derived(active ? sceneDay(active.event) : null)
+  let fr = $derived($locale === 'fr')
+  let cinemaLabel = $derived(fr ? 'Lecture cinéma' : 'Cinema reader')
+  let sharing = $derived(
+    fr
+      ? 'Scènes avec au moins deux personnages suivis'
+      : 'Scenes featuring at least two selected characters',
+  )
+  let mode = $derived.by(() => {
+    if (comparing)
+      return order === 'story' ? (fr ? 'Chapitres' : 'Chapters') : fr ? 'Par jour' : 'By day'
+    return order === 'story' ? $t.timeline.storyOrder : fr ? 'Chronologique' : 'Chronological'
+  })
+  function keys(event: KeyboardEvent) {
+    if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.metaKey) return
+    if (document.querySelector('dialog[open]')) return
+    if (
+      event.target instanceof HTMLElement &&
+      event.target.closest('input,textarea,select,[contenteditable=true]')
+    )
+      return
+    event.preventDefault()
+    search.focus()
+  }
+</script>
+
+<svelte:window onkeydown={keys} />
+<header class="ship-heading" class:storyline={!!storyline}>
+  <TimelineIntro {storyline} />
+  {#if active}
+    <div class="ship-breadcrumb">
+      <select
+        aria-label={fr ? 'Aller au jour' : 'Jump to day'}
+        value={day ?? ''}
+        onchange={(e) => {
+          const target = days.find(([n]) => n === Number(e.currentTarget.value))
+          if (target) onjump(target[1].event.id)
+        }}
+      >
+        <option value="" disabled>{fr ? 'Jour ?' : 'Day ?'}</option>
+        {#each days as [n] (n)}<option value={n}>{$t.voyage.day(n)}</option>{/each}
+      </select>
+      <span aria-hidden="true">/</span>
+      <select
+        aria-label={$t.timeline.quickChapterAccess}
+        value={active.chapter.number}
+        onchange={(e) => onchapter(Number(e.currentTarget.value))}
+      >
+        {#each chapters as chapter (chapter.id)}
+          <option value={chapter.number}>{$t.timeline.chapterLabel(chapter.number)}</option>
+        {/each}
+      </select>
+    </div>
+    <div class="desktop-links">{@render sources(active)}</div>
+  {/if}
+</header>
+
+<div class="ship-toolbar">
+  <VoyageSearch
+    bind:this={search}
+    entries={index.entries}
+    kinds={['event', 'character', 'place', 'ability']}
+    placeholder={fr ? 'Rechercher dans la chronologie' : 'Search the timeline'}
+    historyKey="timeline.recent"
+    onfilter={(value) => onfilter(index.search(value))}
+  />
+  <div class="ship-actions" class:comparing>
+    <label class="mode">
+      <ShipIcon name="swap" /><span>{mode}</span>
+      <select
+        aria-label={$t.timeline.orderLabel}
+        value={order}
+        onchange={(e) => onorder(e.currentTarget.value === 'story' ? 'story' : 'chronological')}
+      >
+        <option value="story"
+          >{comparing ? (fr ? 'Par chapitre' : 'By chapter') : $t.timeline.storyOrder}</option
+        >
+        <option value="chronological"
+          >{comparing ? (fr ? 'Par jour' : 'By day') : $t.timeline.chronological}</option
+        >
+      </select>
+    </label>
+    {#if comparing}
+      <button onclick={() => onpanel('compare')} aria-haspopup="dialog">
+        <ShipIcon name="character" />{fr ? 'Modifier' : 'Edit'}
+      </button>
+      <button
+        class="shared-toggle"
+        title={sharing}
+        aria-pressed={sharedOnly}
+        class:active={sharedOnly}
+        disabled={!shared && !sharedOnly}
+        onclick={onshared}
+      >
+        <ShipIcon name="layers" />{fr ? 'En commun' : 'Shared'} · {shared}
+      </button>
+      <button
+        class="leave"
+        onclick={onexit}
+        aria-label={fr ? 'Revenir au fil' : 'Back to timeline'}
+      >
+        <ShipIcon name="close" /><span>{fr ? 'Revenir au fil' : 'Back to timeline'}</span>
+      </button>
+    {:else}
+      <button onclick={() => onpanel('parallel')} aria-haspopup="dialog">
+        <ShipIcon name="layers" />{fr ? 'Intrigues' : 'Storylines'}
+      </button>
+      <button
+        onclick={() => onpanel('follow')}
+        class:active={filters.some((f) => f.key?.startsWith('character:'))}
+        aria-haspopup="dialog"
+        title={fr ? 'Suivre un personnage' : 'Follow a character'}
+      >
+        <ShipIcon name="character" />{fr ? 'Suivre' : 'Follow'}
+      </button>
+      <button
+        class="compare-action"
+        onclick={() => onpanel('compare')}
+        aria-haspopup="dialog"
+        title={fr ? 'Comparer les parcours' : 'Compare journeys'}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 2v3m0 5v8M15 2v8m0 5v3" /><circle cx="5" cy="7.5" r="2.5" /><circle
+            cx="15"
+            cy="12.5"
+            r="2.5"
+          />
+        </svg>
+        {fr ? 'Comparer' : 'Compare'}
+      </button>
+    {/if}
+    <button
+      class="ship-expand"
+      disabled={!active}
+      aria-label={cinemaLabel}
+      title={cinemaLabel}
+      onclick={oncinema}
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true"
+        ><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" /></svg
+      >
+    </button>
+  </div>
+</div>
+
+{#if filters.length || limit !== undefined}
+  <div class="selection" role="status">
+    {#each filters as filter (filter)}
+      <button
+        onclick={() => onclear(filter)}
+        aria-label={$t.common.resetSearch + ' · ' + filter.label}
+      >
+        <span>{filter.label}</span><ShipIcon name="close" />
+      </button>
+    {/each}
+    {#if filters.length}<span>{$t.common.results(items.length, eventCount)}</span>{/if}
+    {#if limit !== undefined}<span>{$t.timeline.spoilerLimited(limit)}</span>{/if}
+  </div>
+{/if}
+
+<style>
+  .ship-actions button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .ship-actions .leave :global(svg) {
+    display: block;
+  }
+  @media (max-width: 1100px) {
+    .leave span {
+      display: none;
+    }
+  }
+  @media (max-width: 515px) {
+    .ship-actions :global(svg:not(.leave svg, .ship-expand svg)) {
+      display: none;
+    }
+    .ship-actions button:not(.ship-expand),
+    .ship-actions .mode {
+      padding-inline: 0.38rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .ship-actions button:not(.ship-expand),
+    .ship-actions .mode {
+      padding-inline: 0.21rem;
+      font-size: 0.69rem;
+    }
+  }
+</style>

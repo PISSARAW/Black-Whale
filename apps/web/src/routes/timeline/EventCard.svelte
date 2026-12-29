@@ -1,277 +1,235 @@
 <script lang="ts">
-  import EarthLink from '$lib/earth/bridge/EarthLink.svelte'
-  import { locale, link } from '$lib/i18n'
+  import { locale, link, t } from '$lib/i18n'
+  import { page } from '$app/state'
+  import { publicText } from '$lib/i18n/publicText'
   import type { Snippet } from 'svelte'
-  import type { PageData } from './$types'
+  import type { Scene } from './navigation'
+  import { mapPath } from './sceneIndex'
 
-  type Entry = PageData['chapters'][number]['events'][number]
   let {
-    event,
-    index,
-    action,
+    scene,
+    active,
+    open,
+    follow,
     clock,
     powers,
+    chronological,
   }: {
-    event: Entry
-    index: string | number
-    action: string
+    scene: Scene
+    active: boolean
+    open: () => void
+    follow: (id: string) => void
     clock: Snippet
     powers: Snippet
+    chronological: boolean
   } = $props()
-
+  let event = $derived(scene.event)
+  let summary = $derived(publicText(event.summary, $locale, page.data.localizedContent))
+  let excerpt = $derived(summary?.match(/^.{35,165}?[.!?](?=\s|$)/u)?.[0] ?? summary)
   const topics = {
-    royal: ['♛', 'Succession', 'Succession'],
-    loss: ['†', 'Perte', 'Loss'],
-    combat: ['⚔', 'Conflit', 'Conflict'],
-    travel: ['➤', 'Voyage', 'Journey'],
-    pact: ['∞', 'Négociation', 'Negotiation'],
-    nen: ['✧', 'Nen', 'Nen'],
-    story: ['◇', 'Récit', 'Story'],
-    past: ['↶', 'Retour en arrière', 'Flashback'],
+    royal: ['Succession', 'Succession'],
+    loss: ['Perte', 'Loss'],
+    combat: ['Conflit', 'Conflict'],
+    travel: ['Voyage', 'Journey'],
+    pact: ['Négociation', 'Negotiation'],
+    nen: ['Nen', 'Nen'],
+    story: ['Récit', 'Story'],
+    past: ['Retour en arrière', 'Flashback'],
   }
   let topic: keyof typeof topics = $derived(
     event.isFlashback ? 'past' : (event.art?.category ?? 'story'),
   )
-  let scale = $derived(event.art?.scale ?? 'regular')
-  let room = $derived(scale !== 'minor' && event.art?.room)
-  let expanded = $state(false)
-  let long = $derived(event.summary.length > 200 || scale === 'minor')
+  let room = $derived(event.art?.scale !== 'minor' && event.art?.room)
   let fr = $derived($locale === 'fr')
-  let uid = $props.id()
 </script>
 
-<article data-scene={event.id} tabindex="-1" class="{topic} {scale}" class:illustrated={!!room}>
+<article
+  data-scene={event.id}
+  tabindex="-1"
+  aria-current={active ? 'step' : undefined}
+  class:illustrated={!!room}
+  class:past={event.isFlashback}
+>
+  <div class="meta">
+    {@render clock()}
+    <span>{topics[topic][fr ? 0 : 1]}</span>
+    {#if chronological}<span>{$t.common.chapterShort(scene.chapter.number)}</span>{/if}
+  </div>
+  <h3><button onclick={open} aria-haspopup="dialog">{event.title}</button></h3>
   {#if room}
-    <figure>
+    <button
+      class="view"
+      aria-label={(fr ? 'Détails de la scène' : 'Scene details') + ' · ' + event.title}
+      onclick={open}
+      aria-haspopup="dialog"
+    >
       <img src={room} alt="" width="640" height="360" loading="lazy" decoding="async" />
-      <figcaption>{fr ? 'Vue 3D' : '3D view'}</figcaption>
-    </figure>
+    </button>
   {/if}
-  <div class="copy">
-    <div class="meta">
-      <span class="topic">
-        <b aria-hidden="true">{topics[topic][0]}</b>
-        {topics[topic][fr ? 1 : 2]}
-      </span>
-      {@render clock()}
-      <span class="number">{index}</span>
-    </div>
-    <h3>
-      <a
-        data-hatsu-pass
-        href={event.publicId
-          ? $link(`/events/${event.publicId}`)
-          : $link(`/ship?eventId=${event.id}`)}
-      >
-        {event.title}
-        <span class="action">{action} →</span>
-      </a>
-    </h3>
-    <p id={uid} hidden={scale === 'minor' && !expanded} class:short={long && !expanded}>
-      {event.summary}
-    </p>
-    {#if long}
-      <button
-        type="button"
-        aria-controls={uid}
-        aria-expanded={expanded}
-        onclick={() => (expanded = !expanded)}
-      >
-        {expanded ? (fr ? 'Réduire' : 'Show less') : fr ? 'Lire le résumé' : 'Read summary'}
-      </button>
-    {/if}
-    <EarthLink source={event.publicId} parameter="scene" />
+  <div class="summary">
+    {#if excerpt}<p>{excerpt}</p>{/if}
     {@render powers()}
     {#if event.art?.cast.length}
       <div class="cast">
         {#each event.art.cast as person (person.src)}
-          <span>
-            <img
-              src={person.src}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="32"
-              height="32"
-            />{person.name}
-          </span>
+          {@const participant = event.art.participants.find((p) => p.name === person.name)}
+          {#if participant}
+            <button
+              onclick={() => follow(participant.id)}
+              aria-label={(fr ? 'Suivre ' : 'Follow ') + person.name}
+            >
+              <img
+                src={person.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="28"
+                height="28"
+              />{person.name}
+            </button>
+          {/if}
         {/each}
       </div>
     {/if}
   </div>
+  <a
+    class="permalink"
+    data-hatsu-pass
+    href={event.publicId ? $link('/events/' + event.publicId) : $link(mapPath(event))}
+    aria-label={(fr ? 'Ouvrir la fiche' : 'Open event') + ' · ' + event.title}>↗</a
+  >
 </article>
 
 <style>
   article {
-    --tone: #b6c4ce;
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 1.2rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--reading-offset);
     color: var(--text-primary);
-    border-top: 1px solid var(--line-default);
-    scroll-margin-top: calc(var(--header-height) + 7.5rem);
-    overflow: hidden;
-    transition: border-color 0.2s ease;
+    overflow-wrap: anywhere;
   }
-  .royal {
-    --tone: #e6c572;
+  article:before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--rail-gap) - 5px);
+    top: 1.54rem;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #080e12;
+    background: #48575e;
+    border-radius: 50%;
   }
-  .travel {
-    --tone: #8bc6f9;
+  article[aria-current]:before {
+    background: var(--accent-gold-bright);
+    box-shadow: 0 0 0 1px var(--accent-gold);
   }
-  .loss {
-    --tone: #fa9992;
-  }
-  .combat {
-    --tone: #ffb379;
-  }
-  .pact {
-    --tone: #81d9ae;
-  }
-  .nen {
-    --tone: #c6adff;
+  article[aria-current] {
+    border-color: var(--line-strong);
   }
   .past {
     border-top-style: dashed;
-    filter: grayscale(1);
   }
-  .illustrated:not(.landmark) {
-    column-gap: 1.2rem;
-    grid-template-columns: minmax(125px, 22%) minmax(0, 1fr);
+  .illustrated {
+    grid-template-columns: minmax(0, 1fr) clamp(9rem, 22%, 13rem);
+    column-gap: 2rem;
+    grid-template-rows: auto auto 1fr;
   }
-  figure {
-    position: relative;
-    margin: 0;
-    align-self: center;
+  button {
+    border: none;
+    background: none;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+  }
+  .view {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: start;
+    overflow: hidden;
+    border-radius: 0.28rem;
+  }
+  .view img {
+    display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16/9;
-    background: #10191e;
-  }
-  figure img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
-    filter: saturate(0.88);
-  }
-  figcaption {
-    position: absolute;
-    left: 0.65rem;
-    bottom: 0.65rem;
-    color: #eee;
-    padding: 0.2rem 0.4rem;
-    background: #080c10da;
-    font-size: 0.73rem;
-  }
-  .landmark figure {
-    aspect-ratio: 2.7;
-    min-height: 9rem;
-  }
-  .landmark h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.35rem, 2vw, 1.75rem);
-  }
-  .major h3 {
-    font-size: 1.35rem;
-  }
-  .major,
-  .landmark {
-    border-top-color: var(--line-strong);
-  }
-  .minor .copy {
-    padding-block: 0.7rem;
-  }
-  .copy {
-    min-width: 0;
-    padding: 1.2rem 0;
-    overflow-wrap: anywhere;
   }
   .meta,
   .cast,
-  .cast span {
+  .cast button {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 0.55rem;
+    flex-wrap: wrap;
   }
-  .topic,
-  .number,
-  .action {
-    font: 600 0.75rem/1.35 var(--font-mono);
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
+  .meta {
+    font-size: 0.77rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    padding-right: 1.8rem;
   }
-  .topic b {
-    color: var(--tone);
-    font-size: 1rem;
-  }
-  .number {
-    margin-left: auto;
-    color: #a4b4ba;
+  .meta span:before {
+    content: '·';
+    margin-right: 0.5rem;
   }
   h3 {
-    margin: 0.55rem 0 0;
-    font: 600 1.14rem/1.3 var(--font-sans);
-    letter-spacing: -0.015em;
+    margin: 0.3rem 0 0;
+    letter-spacing: -0.02em;
+    font: 600 1.21rem/1.3 var(--font-sans);
   }
-  a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    color: inherit;
+  h3 button {
+    letter-spacing: inherit;
+  }
+  button:hover,
+  .permalink:hover {
+    color: var(--accent-gold-bright);
+  }
+  .permalink {
+    position: absolute;
+    top: 0.43rem;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    color: var(--text-muted);
+    font: 1rem var(--font-sans);
     text-decoration: none;
   }
-  h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .illustrated .permalink {
+    right: calc(clamp(9rem, 22%, 13rem) + 1rem);
   }
-  .action {
-    flex: none;
-    color: #e2c47d;
-  }
-  article:focus-within,
-  article:hover {
-    border-color: var(--accent-gold);
-  }
-  a:focus-visible {
-    outline: 2px solid var(--tone);
-    outline-offset: 3px;
+  .summary {
+    grid-column: 1;
+    min-width: 0;
   }
   p {
     color: var(--text-secondary);
-    font-size: 0.96rem;
-    line-height: 1.6;
-    margin: 0.45rem 0 0;
-    max-width: 74ch;
-    white-space: pre-line;
-  }
-  p.short:not([hidden]) {
+    font-size: 0.9375rem;
+    line-height: 1.56;
+    margin: 0.44rem 0 0;
+    max-width: 76ch;
     display: -webkit-box;
     line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  button {
-    position: relative;
-    background: transparent;
-    padding: 0.5rem 0;
-    color: #e6c572;
-    border: 0;
-    font: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
   .cast {
-    margin-top: 0.8rem;
-    column-gap: 1rem;
+    margin: 0.55rem 0 -0.36rem;
+    gap: 0.2rem 1rem;
+  }
+  .cast button {
+    min-height: 40px;
+    font-size: 0.83rem;
     color: #d3ddde;
-    font-size: 0.84rem;
   }
   .cast img {
     border-radius: 50%;
@@ -280,50 +238,61 @@
     object-position: center 24%;
   }
   @media (max-width: 760px) {
-    .illustrated:not(.landmark) {
-      grid-template-columns: minmax(0, 1fr);
+    article {
+      padding: 0.95rem 0 1rem;
     }
-
-    a {
-      flex-direction: column;
-      gap: 0.35rem;
+    article:before {
+      top: 1.25rem;
     }
-    .number {
-      display: none;
+    .illustrated {
+      grid-template-columns: minmax(0, 1fr) 26%;
+      column-gap: 0.7rem;
+      grid-template-rows: auto auto auto;
     }
-    button {
+    .view {
+      grid-row: 1/3;
+    }
+    .view img {
+      aspect-ratio: 1.42;
+      min-height: 3.5rem;
+    }
+    .illustrated .permalink {
+      right: 26%;
+      top: 0.22rem;
+    }
+    .meta {
+      font-size: 0.72rem;
+      gap: 0.25rem;
+      padding-right: 2rem;
+    }
+    .meta span:before {
+      margin-right: 0.3rem;
+    }
+    h3 {
+      font-size: 1.025rem;
+      margin-top: 0.18rem;
+    }
+    .summary {
+      grid-column: 1/-1;
+    }
+    p {
+      font-size: 0.875rem;
+      line-clamp: 3;
+      -webkit-line-clamp: 3;
+      margin-top: 0.61rem;
+    }
+    .cast {
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+    .cast button {
+      font-size: 0.77rem;
+      gap: 0.3rem;
       min-height: 44px;
     }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      figure {
-        animation: develop linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 75%;
-      }
-      @keyframes develop {
-        from {
-          opacity: 0.65;
-          transform: translateY(0.35rem);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-    }
-    article:focus-within figure img,
-    article:hover figure img {
-      filter: saturate(0.95);
-    }
-    figure img {
-      transition: filter 0.3s ease;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    article {
-      transition: none;
+    .cast img {
+      width: 23px;
+      height: 23px;
     }
   }
 </style>

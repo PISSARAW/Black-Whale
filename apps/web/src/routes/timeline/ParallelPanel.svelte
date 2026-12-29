@@ -12,18 +12,15 @@
   let copy = $derived(parallelCopy[$locale])
   let visible = $derived(new Map(items.map((item) => [item.event.publicId, item.event.id])))
   let lanes = $derived([...new Set(rows.flatMap((row) => row.groups.map((group) => group.id)))])
-  let panel = $state<HTMLDetailsElement>()
   function go(id: string) {
     const target = visible.get(id)
-    if (!target || !panel) return
-    panel.open = false
+    if (!target) return
     jump(target)
   }
 </script>
 
 {#if rows.some( (row) => row.groups.some( (group) => group.events.some( (event) => visible.has(event.id) ) ) )}
-  <details bind:this={panel}>
-    <summary>{copy.title}</summary>
+  <div class="parallels">
     <p>
       {copy.aligned} · {$locale === 'fr'
         ? 'Les scènes ne sont pas forcément simultanées.'
@@ -60,24 +57,22 @@
         </section>
       {/if}
     {/each}
-  </details>
+  </div>
+{:else}
+  <p>{$t.timeline.emptyTitle}</p>
 {/if}
 
 <style>
-  details {
+  .parallels {
     max-width: 1180px;
     margin: 0 auto;
     color: var(--text-secondary);
   }
-  summary,
   button {
     min-height: 44px;
     padding: 0.65rem 0;
     color: var(--accent-gold-bright);
     cursor: pointer;
-  }
-  summary {
-    font-size: 0.92rem;
   }
   section {
     border-top: 1px solid var(--line-default);

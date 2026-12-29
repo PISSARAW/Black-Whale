@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mapPath } from './sceneIndex'
   import { t, locale, link } from '$lib/i18n'
   import type { Scene } from './navigation'
 
@@ -79,7 +80,7 @@
       >
         {fr ? 'Reprendre ici' : 'Continue here'}
       </button>
-      <a href={$link('/ship?eventId=' + scene.event.id)}>{fr ? 'Carte' : 'Map'} ↗</a>
+      <a href={$link(mapPath(scene.event))}>{fr ? 'Carte' : 'Map'} ↗</a>
     </nav>
   {/if}
 </dialog>

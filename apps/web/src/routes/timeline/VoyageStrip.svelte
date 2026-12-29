@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { mapPath } from './sceneIndex'
   import { t, locale, link } from '$lib/i18n'
   import { TERRITORIAL_WATERS_DAYS, VOYAGE_DURATION_DAYS } from '$lib/voyageTime'
-  import { anchors, deckAt, roomAt, voyageDay, type Scene } from './navigation'
+  import { anchors, deckAt, roomAt, sceneDay, type Scene } from './navigation'
 
   let {
     items,
@@ -15,9 +16,9 @@
     latest: number | undefined
   } = $props()
   let fr = $derived($locale === 'fr')
-  let day = $derived(voyageDay(active.event.occurredAtHours))
+  let day = $derived(sceneDay(active.event))
   let dates = $derived(anchors(items))
-  let location = $derived(active.event.art?.location ?? active.event.locationId)
+  let location = $derived(active.event.place?.slug)
   let deck = $derived(deckAt(location))
   let room = $derived(roomAt(location))
   const percent = (value: number) => ((value - 1) / (VOYAGE_DURATION_DAYS - 1)) * 100 + '%'
@@ -61,7 +62,7 @@
       </span>
     {/if}
   </div>
-  <a href={$link('/ship?eventId=' + active.event.id)} title={active.event.title}>
+  <a href={$link(mapPath(active.event))} title={active.event.title}>
     <svg class="section" viewBox="0 0 100 48" aria-hidden="true">
       {#each [1, 2, 3, 4, 5] as n (n)}
         <path

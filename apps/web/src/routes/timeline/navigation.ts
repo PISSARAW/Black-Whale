@@ -11,6 +11,15 @@ export function voyageDay(hours: number | null) {
   return day <= VOYAGE_DURATION_DAYS ? day : null
 }
 
+// Several scenes are dated to a day without a time of day. Preserve that precision.
+export function sceneDay(event: Pick<Scene['event'], 'occurredAtHours' | 'occurredAtLabel'>) {
+  const day = voyageDay(event.occurredAtHours)
+  if (day !== null) return day
+  const label = event.occurredAtLabel?.match(/^(?:day|jour)\s+(\d+)$/i)
+  const value = Number(label?.[1])
+  return value >= 1 && value <= VOYAGE_DURATION_DAYS ? value : null
+}
+
 export function deckAt(location?: string | null) {
   const match = location?.match(/^tier-([1-5])(?:-|$)/)
   return match ? Number(match[1]) : null
@@ -23,7 +32,7 @@ export function roomAt(location?: string | null) {
 export function anchors(items: Scene[]) {
   const days = new Map<number, Scene>()
   for (const item of items) {
-    const day = voyageDay(item.event.occurredAtHours)
+    const day = sceneDay(item.event)
     if (day !== null && !days.has(day)) days.set(day, item)
   }
   return [...days].sort(([a], [b]) => a - b)
@@ -49,7 +58,8 @@ export function followCards(node: HTMLElement, change: (id: string) => void) {
   let frame = 0
   function measure() {
     frame = 0
-    const line = Math.min(innerHeight * 0.45, 290)
+    const top = cards[0] ? parseFloat(getComputedStyle(cards[0]).scrollMarginTop) : 0
+    const line = top + 60
     let low = 0
     let high = cards.length
     while (low < high) {
@@ -57,7 +67,9 @@ export function followCards(node: HTMLElement, change: (id: string) => void) {
       if (cards[mid]!.getBoundingClientRect().top <= line) low = mid + 1
       else high = mid
     }
-    const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+    const end =
+      window.scrollY > 0 &&
+      window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     const card = cards[end ? cards.length - 1 : Math.max(0, low - 1)]
     change(card?.dataset.scene ?? '')
   }

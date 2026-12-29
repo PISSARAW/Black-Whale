@@ -58,7 +58,7 @@ export const load: PageServerLoad = localizedLoad(
     }
 
     // Fetch all chapters with their events, filtered by spoiler limit
-    const [chapters, uses, abilities, curatedEvents, illustrate] = await Promise.all([
+    const [chapters, uses, abilities, curatedEvents, illustrate, places] = await Promise.all([
       prisma.chapter.findMany({
         where: {
           ...(maxChapter !== undefined ? { number: { lte: maxChapter } } : {}),
@@ -76,8 +76,21 @@ export const load: PageServerLoad = localizedLoad(
       readDataFile<AbilityRow[]>('abilities/abilities.json'),
       readDataFile<CuratedEventRow[]>('events/events.json'),
       loadIllustrator(),
+      prisma.location.findMany({
+        where:
+          maxChapter === undefined
+            ? {}
+            : { firstVisibleEvent: { chapter: { number: { lte: maxChapter } } } },
+        select: { id: true, slug: true, name: true },
+      }),
     ])
 
+    const byId = new Map(places.map((place) => [place.id, place]))
+    const bySlug = new Map(places.map((place) => [place.slug, place]))
+    function eventPlace(id?: string | null, slug?: string) {
+      const place = byId.get(id ?? '') ?? bySlug.get(slug ?? '')
+      return place ? { slug: place.slug, name: place.name } : null
+    }
     const abilityNames = new Map(abilities.map((ability) => [ability.id, ability.name]))
     const curatedById = new Map(curatedEvents.map((event) => [event.id, event]))
     const curatedByTitle = new Map(curatedEvents.map((event) => [event.title, event]))
@@ -101,9 +114,11 @@ export const load: PageServerLoad = localizedLoad(
           const source = event.sourceId
             ? curatedById.get(event.sourceId)
             : curatedByTitle.get(event.title)
+          const art = illustrate(source)
           return {
             ...event,
-            art: illustrate(source),
+            art,
+            place: eventPlace(event.locationId, art?.location),
             publicId: event.sourceId ?? source?.id ?? null,
             modifiedAt: source?.modifiedAt ?? '2026-11-13',
             abilityUses: visibleUses.filter(

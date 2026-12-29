@@ -22,6 +22,7 @@ interface Space {
   nameFr?: string
 }
 export interface WindowFilters {
+  mapLimit?: number | null
   chapter: number
   since: number
   locale: Locale
@@ -107,7 +108,7 @@ export async function movements(filters: WindowFilters, plan?: Map<string, Space
   const people = await visiblePeople(filters.chapter)
   const spaces = plan ?? (await shipSpaces())
   const rows = people.flatMap((person) =>
-    (person.mapTrajectory ?? []).flatMap((stop) => {
+    (person.mapTrajectory ?? []).flatMap((stop, order) => {
       const chapter = chapterNumber(stop.fromChapterId)
       if (chapter < filters.since || chapter > filters.chapter) return []
       const name = person.canonicalName
@@ -120,6 +121,9 @@ export async function movements(filters: WindowFilters, plan?: Map<string, Space
           chapter,
           place,
           door,
+          order,
+          location: stop.location,
+          lastKnown: stop.certainty === 'LAST_KNOWN',
           probable: stop.certainty === 'PROBABLE',
           space: spaces.has(stop.location) ? stop.location : null,
         },

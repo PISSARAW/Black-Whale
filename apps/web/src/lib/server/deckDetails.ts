@@ -12,14 +12,19 @@ function point([x, y]: Vec2) {
 
 type Scope = { rooms: Set<string>; passages: Set<string>; limit?: number }
 
+export function visibleFixtures(plan: TierPlan, scope: Pick<Scope, 'rooms' | 'limit'>) {
+  return plan.structures.filter((item) => {
+    if (!scope.rooms.has(item.spaceId) || item.aura) return false
+    // A room may be known long before its furnishings are shown.
+    return scope.limit === undefined || citedBy(item.source, scope.limit)
+  })
+}
+
 function fixtures(plan: TierPlan, scope: Scope) {
   let large = '',
     fine = '',
     fixtures = ''
-  for (const item of plan.structures) {
-    if (!scope.rooms.has(item.spaceId) || item.aura) continue
-    // A room may be known long before its furnishings are shown.
-    if (scope.limit !== undefined && !citedBy(item.source, scope.limit)) continue
+  for (const item of visibleFixtures(plan, scope)) {
     const path = 'M' + structureFootprint(item).map(point).join('L') + 'Z'
     if (Math.max(...item.size) >= 3) large += path
     else if (Math.max(...item.size) >= 1.25) fine += path

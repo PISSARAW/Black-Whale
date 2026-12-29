@@ -6,7 +6,7 @@ import { foldSearch } from '$lib/search/text'
 import { readDataFile } from './data-files'
 import { relations } from './warRelations'
 import { dossiers } from './warDossiers'
-import { justiceName, visiblePeople, council, movements, type WindowFilters } from './warPeople'
+import { justiceName, visiblePeople, council, type WindowFilters } from './warPeople'
 import type { WarTab } from '$lib/war/tabs'
 
 async function reading(filters: WindowFilters) {
@@ -90,8 +90,10 @@ export async function warView(view: WarTab, filters: WindowFilters) {
       return { view, graph: await network(filters) }
     case 'knowledge':
       return { view, knowledge: await knowledge(filters) }
-    case 'positions':
-      return { view, positions: await movements(filters) }
+    case 'positions': {
+      const { movementAtlas } = await import('./movementAtlas')
+      return { view, positions: await movementAtlas(filters) }
+    }
     case 'cases':
       return {
         view,

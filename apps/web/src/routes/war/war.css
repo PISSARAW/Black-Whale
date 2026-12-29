@@ -116,8 +116,7 @@
   text-decoration: underline;
 }
 .war-desk .lanes,
-.war-desk .edge,
-.war-desk .move {
+.war-desk .edge {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -139,9 +138,6 @@
 .war-desk .edge a:nth-child(2):hover {
   text-decoration: underline;
 }
-.war-desk .move {
-  grid-template-columns: 6rem 1fr 1fr;
-}
 .war-desk summary {
   cursor: pointer;
   line-height: 1.65;
@@ -150,13 +146,6 @@
 @media (max-width: 720px) {
   .war-desk .lanes {
     grid-template-columns: 1fr;
-  }
-  .war-desk .move {
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem 1rem;
-  }
-  .war-desk .move div {
-    grid-column: 2;
   }
   .war-desk .edge {
     font-size: 0.85rem;

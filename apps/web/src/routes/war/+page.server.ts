@@ -15,7 +15,8 @@ export const load: PageServerLoad = localizedLoad(
     const selected =
       path === '/war' ? warViews.find((v) => v === params.get('view')) : warTabForPath(path)
     const view = selected ?? 'recap'
-    const { max } = await readingWindow('parallel', null, readSpoilerLimit(cookies))
+    const limit = readSpoilerLimit(cookies)
+    const { max } = await readingWindow('parallel', null, limit)
     const chapter = Math.min(max, parseSpoilerChapter(params.get('chapter')) ?? max)
     const since = Math.min(chapter, parseSpoilerChapter(params.get('since')) ?? 340)
     const text = (key: string) => params.get(key)?.trim().slice(0, 120) ?? ''
@@ -27,6 +28,7 @@ export const load: PageServerLoad = localizedLoad(
       query,
       room: text('room'),
       actor: text('actor'),
+      mapLimit: limit === undefined && chapter === max ? null : chapter,
     })
     return { max, chapter, since, query, panel }
   },

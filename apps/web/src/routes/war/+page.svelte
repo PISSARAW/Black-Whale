@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Movements from '$lib/war/movements/Movements.svelte'
   import RoyalCouncil from '$lib/war/council/RoyalCouncil.svelte'
   import Desk from '$lib/war/desk/Desk.svelte'
   import Seo from '$lib/components/Seo.svelte'
@@ -50,7 +51,19 @@
         : undefined,
   })}
 />
-{#if panel.view === 'council'}
+{#snippet navigation()}
+  <nav aria-label={fr ? 'Analyses' : 'Analysis'}>
+    {#each warViews as tab (tab)}
+      <a href={jump(tab)} aria-current={tab === panel.view ? 'page' : undefined}>{title(tab)}</a>
+    {/each}
+    <a href={$link('/scenarios?chapter=' + data.chapter)}>{fr ? 'Scénarios' : 'Scenarios'}</a>
+  </nav>
+{/snippet}
+{#if panel.view === 'positions'}
+  {#key data}
+    <Movements atlas={panel.positions} range={data} {fr}>{@render navigation()}</Movements>
+  {/key}
+{:else if panel.view === 'council'}
   {#key data.chapter}
     <RoyalCouncil
       princes={panel.princes}
@@ -67,13 +80,7 @@
     <header>
       <small>Black Whale 01 / {fr ? 'Guerre de succession' : 'Succession War'}</small>
       <h1>{heading}</h1>
-      <nav aria-label={fr ? 'Analyses' : 'Analysis'}>
-        {#each warViews as tab (tab)}
-          <a href={jump(tab)} aria-current={tab === panel.view ? 'page' : undefined}>{title(tab)}</a
-          >
-        {/each}
-        <a href={$link('/scenarios?chapter=' + data.chapter)}>{fr ? 'Scénarios' : 'Scenarios'}</a>
-      </nav>
+      {@render navigation()}
     </header>
     {#key data}
       <form action={$link(documentPage.path)} method="GET">
@@ -95,29 +102,17 @@
             value={data.chapter}
           /></label
         >
-        {#if panel.view === 'positions' || panel.view === 'knowledge'}
+        {#if panel.view === 'knowledge'}
           <label
             >{fr ? 'Recherche' : 'Search'}<input
               name="q"
               value={data.query}
               maxlength="120"
-              placeholder={panel.view === 'positions'
-                ? 'Kurapika 1014'
-                : fr
-                  ? 'Nom ou fait'
-                  : 'Name or fact'}
+              placeholder={fr ? 'Nom ou fait' : 'Name or fact'}
             /></label
           >
         {/if}
-        {#if panel.view === 'positions'}
-          <label
-            >{fr ? 'Lieu' : 'Place'}<select name="room" value={panel.positions.room}
-              ><option value="">{fr ? 'Tous les lieux' : 'All places'}</option>
-              {#each panel.positions.rooms as room (room)}<option value={room}>{room}</option
-                >{/each}</select
-            ></label
-          >
-        {:else if panel.view === 'knowledge'}
+        {#if panel.view === 'knowledge'}
           <label
             >{fr ? 'Point de vue' : 'Viewpoint'}<select name="actor" value={panel.knowledge.actor}
               ><option value="">{fr ? 'Lecteur' : 'Reader'}</option>
@@ -190,27 +185,6 @@
             </details>
           {/if}
           <a href={jump('network', edge.to)}>{edge.to}</a>
-        </article>
-      {:else}<p>{empty}</p>{/each}
-    {:else if panel.view === 'positions'}
-      <p>
-        {panel.positions.hits.length} · {fr
-          ? 'Étapes de déplacement documentées. Le chapitre indique la première observation de chaque étape.'
-          : 'Recorded movements. Chapters mark the first observation of each stop.'}
-      </p>
-      {#each panel.positions.hits as hit, i (i)}
-        <article class="move">
-          <small>Ch. {hit.chapter}</small>
-          <a href={$link('/characters/' + hit.id)}>{hit.name}</a>
-          <div>
-            {#if hit.space}<a href={$link('/tour?space=' + encodeURIComponent(hit.space))}
-                >{hit.place} ↗</a
-              >{:else}{hit.place}{/if}
-            {#if hit.door}
-              · {fr ? 'devant' : 'outside'} {hit.door}{/if}
-            {#if hit.probable}
-              · {fr ? 'probable' : 'probable'}{/if}
-          </div>
         </article>
       {:else}<p>{empty}</p>{/each}
     {:else if panel.view === 'knowledge'}

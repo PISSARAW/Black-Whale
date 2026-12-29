@@ -4,18 +4,17 @@ import { VISITOR_RADIUS } from './navigation'
 import type { Space, Vec2, WallSegment } from './types'
 
 export const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1])
-const STEP = 0.5
 const OFFSETS = [-1, 0, 1]
   .flatMap((x) => [-1, 0, 1].map((z) => [x, z] as const))
   .filter(([x, z]) => x || z)
 
-function nearWall(at: Vec2, wall: WallSegment) {
+function nearWall(at: Vec2, wall: WallSegment, radius: number) {
   const dx = wall.end[0] - wall.start[0],
     dz = wall.end[1] - wall.start[1]
   const x = at[0] - wall.start[0],
     z = at[1] - wall.start[1]
   const t = Math.max(0, Math.min(1, (x * dx + z * dz) / (dx * dx + dz * dz || 1)))
-  return (x - t * dx) ** 2 + (z - t * dz) ** 2 < (VISITOR_RADIUS - 0.001) ** 2
+  return (x - t * dx) ** 2 + (z - t * dz) ** 2 < (radius - 0.001) ** 2
 }
 
 export function floorFree(plan: TierPlan, at: Vec2) {
@@ -56,10 +55,10 @@ function indexFor(plan: TierPlan) {
   indexes.set(plan, grid)
   return grid
 }
-type Grid = ReturnType<typeof indexFor>
+type Grid = { index: ReturnType<typeof indexFor>; radius: number; step: number }
 function blocked(grid: Grid, at: Vec2) {
-  const walls = grid.get(cell(Math.floor(at[0]), Math.floor(at[1])))
-  return walls?.some((w) => nearWall(at, w)) ?? false
+  const walls = grid.index.get(cell(Math.floor(at[0]), Math.floor(at[1])))
+  return walls?.some((w) => nearWall(at, w, grid.radius)) ?? false
 }
 function clear(grid: Grid, from: Vec2, to: Vec2) {
   const count = Math.ceil(distance(from, to) / 0.18)
@@ -108,14 +107,14 @@ function search(grid: Grid, rooms: Space[], trip: { from: Vec2; to: Vec2 }) {
   const queue: Node[] = [{ at: from, x: 0, z: 0, cost: 0, score: 0 }]
   const costs = new Map([[0, 0]])
   const closed = new Set<number>()
-  const origin = from.map((n) => Math.round(n / STEP) * STEP)
+  const origin = from.map((n) => Math.round(n / grid.step) * grid.step)
   function visit(node: Node, offset: Vec2) {
     const x = node.x + offset[0],
       z = node.z + offset[1],
       key = cell(x, z)
-    const cost = node.cost + Math.hypot(...offset) * STEP
+    const cost = node.cost + Math.hypot(...offset) * grid.step
     if (closed.has(key) || (costs.get(key) ?? Infinity) <= cost + 1e-6) return
-    const at: Vec2 = [origin[0] + x * STEP, origin[1] + z * STEP]
+    const at: Vec2 = [origin[0] + x * grid.step, origin[1] + z * grid.step]
     if (!clear(grid, node.at, at) || !rooms.some((r) => pointInPolygon(at, r.footprint))) return
     costs.set(key, cost)
     enqueue(queue, { at, x, z, cost, score: cost + distance(at, to) * 1.12, previous: node })
@@ -132,14 +131,34 @@ function search(grid: Grid, rooms: Space[], trip: { from: Vec2; to: Vec2 }) {
   return []
 }
 
-export function floorRoute(plan: TierPlan, from: Vec2, to: Vec2): Vec2[] {
+function waypoints(plan: TierPlan, grid: Grid, trip: { from: Vec2; to: Vec2 }): Vec2[] {
+  const { from, to } = trip
   const length = distance(from, to)
   if (!Number.isFinite(length) || length < 0.1 || !floorFree(plan, to)) return []
-  const grid = indexFor(plan)
   if (blocked(grid, to)) return []
   if (clear(grid, from, to)) return [to]
   const source = spaceAt(plan, from)
   const target = spaceAt(plan, to)
   if (!source || !target) return []
   return search(grid, source === target ? [source] : [source, target], { from, to })
+}
+
+export function floorRoute(plan: TierPlan, from: Vec2, to: Vec2) {
+  return waypoints(plan, { index: indexFor(plan), radius: VISITOR_RADIUS, step: 0.5 }, { from, to })
+}
+
+// A walking figure only needs shoulder clearance, unlike Tour's free camera.
+// A finer grid reaches the narrow aisles between the banquet tables.
+export function passengerFloorRoute(plan: TierPlan, from: Vec2, to: Vec2): Vec2[] {
+  const grid = { index: indexFor(plan), radius: 0.28, step: 1 / 3 }
+  const path = waypoints(plan, grid, { from, to })
+  if (path.length < 2) return path
+  const corners: Vec2[] = []
+  let last = from
+  for (let i = 1; i < path.length; i++) {
+    if (clear(grid, last, path[i])) continue
+    last = path[i - 1]
+    corners.push(last)
+  }
+  return [...corners, to]
 }

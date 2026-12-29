@@ -82,8 +82,6 @@
 
   import {
     SPRINT_SPEED,
-    STICK_RADIUS,
-    STICK_RIM,
     WALK_SPEED,
     walkStep,
     linkUnderfoot,
@@ -244,6 +242,8 @@
   import { flockOrbit } from './flockOrbit'
   import { visitWalk } from '$lib/tour/visitWalk.svelte'
   import { sceneGestures } from './sceneGestures'
+  import { finishVisitDeck } from '$lib/tour/visitLighting'
+  import TourWalkStick from './TourWalkStick.svelte'
   import { tourStick } from './tourStick.svelte'
 
   const walk = visitWalk()
@@ -442,9 +442,7 @@
   let gangwayOccupied = $state(false)
 
   const joystick = tourStick((value) => drive?.onStick(drive.filterStick(value)))
-  const { gripStick, dragStick, dropStick } = joystick
   const stick = $derived(joystick.stick)
-  const push = $derived(joystick.push)
 
   onMount(() => {
     // A coarse pointer anywhere means there is a touchscreen, even on a hybrid
@@ -637,6 +635,7 @@
        * of them.
        */
       const paint = createDeckMaterials(THREE, quality)
+      if (walk) finishVisitDeck(paint)
       const beam = new InspectionBeam([paint.surface, paint.skylit])
       const { surface: material, skylit: skylitMaterial, pool: skyPool } = paint
       const {
@@ -961,11 +960,12 @@
         const from = spaceAt(ship.plans.get(origin)!, pointer)?.id ?? ''
         const start = pointer
         const inVision = laplace?.phase === 'vision'
-        const arrive = () => {
+        const land = () => {
           if (ride) passage.arrive()
           goTo(to, arrival)
           stairs.arrived(from, to)
         }
+        const arrive = () => (walk ? walk.go(land, $reducedMotion) : land())
         const valid = () =>
           (!ride || passage.pending(ride)) &&
           (laplace?.phase === 'vision') === inVision &&
@@ -1428,6 +1428,7 @@
       const LASH_BACK = 0.45
 
       const buildApparition = apparitionBuilder(THREE, materials, {
+        visitor: Boolean(walk),
         get ship() {
           return ship
         },
@@ -3889,6 +3890,7 @@
             },
             wanted,
           )
+        if (walk) yaw = walk.turn(yaw, delta, $reducedMotion || $comfort.jumpOnly)
         const stride =
           walking && !seated ? (drive?.stride ?? walkStep)(velocity, wanted, delta) : null
         velocity = stride?.velocity ?? [0, 0]
@@ -4044,8 +4046,9 @@
           (authoredEyeHeight ?? eyesOf(world.body, seated ? seated.eye : EYE_HEIGHT)) +
           (authoredEyeHeight === null ? bob.rise + breath + swingRise : 0) +
           eyeHeightOffset
+        const baseFov = viewValue($comfort.fov, drive?.fov, $reducedMotion)
         cameraFov.update({
-          base: viewValue($comfort.fov, drive?.fov, $reducedMotion),
+          base: walk ? walk.lens.field(baseFov, delta, $reducedMotion) : baseFov,
           sprint,
           enabled,
           delta,
@@ -4920,7 +4923,12 @@
         passage.reset()
         walkingCamera.reset()
         cameraFov.update({ base: $comfort.fov, sprint: 0, enabled: false, delta: 0 })
-        goTo(spaceId, arrival)
+        if (walk)
+          walk.go(
+            () => goTo(spaceId, arrival),
+            $reducedMotion || untrack(() => currentSpace)?.id === spaceId,
+          )
+        else goTo(spaceId, arrival)
       }
       // Sitting down is a jump with a direction. `goTo` puts the visitor where
       // a room's door would leave them, facing the middle of it; a chair says
@@ -5139,24 +5147,8 @@
        what the keys already do, routed through the same functions. -->
   {#if touch && ready && !unavailable && gangwayPresentation !== 'cutaway'}
     <!-- Jump-only mode has nothing for the stick to do, so it is not offered. -->
-    {#if !$comfort.jumpOnly}
-      <div
-        bind:this={joystick.base}
-        role="application"
-        aria-label={touchLabels.move}
-        ontouchstart={gripStick}
-        ontouchmove={dragStick}
-        ontouchend={dropStick}
-        ontouchcancel={dropStick}
-        class="absolute bottom-4 left-4 h-28 w-28 touch-none rounded-full border bg-[#050505]/40 transition-colors"
-        style:border-color={push > STICK_RIM ? 'rgb(255 215 0 / 0.9)' : 'rgb(255 215 0 / 0.35)'}
-      >
-        <span
-          class="pointer-events-none absolute block h-11 w-11 rounded-full border border-[#FFD700]/70 bg-[#FFD700]/25"
-          style:left={`calc(50% + ${(stick?.[0] ?? 0) * STICK_RADIUS - 22}px)`}
-          style:top={`calc(50% + ${-(stick?.[1] ?? 0) * STICK_RADIUS - 22}px)`}
-        ></span>
-      </div>
+    {#if !$comfort.jumpOnly && (!walk || walk.prefs.open)}
+      <TourWalkStick {joystick} label={touchLabels.move} />
     {/if}
 
     <TourTouchActions

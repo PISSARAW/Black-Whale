@@ -1,10 +1,15 @@
 import { getContext, setContext } from 'svelte'
-import type { PerspectiveCamera, Raycaster, Vector2 } from 'three'
+import type { PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three'
 import { floorOf, spaceAt, type TierPlan } from './blueprint'
 import type { Vec2 } from './types'
 import type { BuiltTierView } from './TierView'
 import type { WalkExit } from './walkExits'
 import { distance, floorRoute } from './floorRoute'
+import { VisitPreferences } from './visitPreferences.svelte'
+import { pathLength } from './visitDirections'
+import { VisitCinema } from './visitCinema.svelte'
+import { VisitLens } from './visitLens.svelte'
+import { angleGap } from './reporting'
 import { TAP_SLOP } from './sceneOptics'
 import { pointInPolygon, structureFootprint } from './geometry'
 
@@ -12,9 +17,10 @@ export interface ViewPose {
   at: Vec2
   heading: number
   pitch: number
+  zoom?: number
   space: string
 }
-interface Frame {
+export interface WalkFrame {
   camera: PerspectiveCamera
   picker: Raycaster
   visible: BuiltTierView | null
@@ -34,7 +40,11 @@ interface Stride {
   moving: boolean
   enabled: boolean
 }
-function floorHit(frame: Frame, aim: Vector2): Vec2 | null {
+export function floorHit(frame: WalkFrame, aim: Vector2): Vec2 | null {
+  const point = floorSurface(frame, aim)
+  return point ? [point.x, point.z] : null
+}
+export function floorSurface(frame: WalkFrame, aim: Vector2): Vector3 | null {
   const { picker, camera, visible, plan } = frame
   if (!visible) return null
   picker.setFromCamera(aim, camera)
@@ -45,7 +55,7 @@ function floorHit(frame: Frame, aim: Vector2): Vec2 | null {
   const space = spaceAt(plan, at)
   if (!space) return null
   const rise = hit.point.y - floorOf(space, plan.tier)
-  if (Math.abs(rise) < 0.06) return at
+  if (Math.abs(rise) < 0.06) return hit.point
   return plan.structures.some(
     (s) =>
       s.kind === 'platform' &&
@@ -53,14 +63,15 @@ function floorHit(frame: Frame, aim: Vector2): Vec2 | null {
       Math.abs(s.base + s.height - rise) < 0.06 &&
       pointInPolygon(at, structureFootprint(s)),
   )
-    ? at
+    ? hit.point
     : null
 }
 
 export class VisitWalk {
-  private frame: Frame | null = null
+  private frame: WalkFrame | null = null
   private press: Vec2 | null = null
   private path: Vec2[] = []
+  private tailLength = 0
   private lastGap = Infinity
   private stuck = 0
   private crossing: string | null = null
@@ -69,10 +80,23 @@ export class VisitWalk {
   blocked = $state(false)
   plan = $state.raw<TierPlan | null>(null)
   entry = $state.raw<Vec2 | null>(null)
-  showArrows = $state(true)
+  readonly prefs = new VisitPreferences()
+  readonly lens = new VisitLens()
+  readonly cinema = new VisitCinema()
+  remaining = $state(0)
+  private following = false
+  activeExit = $state.raw<WalkExit | null>(null)
+  cursor: Vector2 | null = null
+  paint: ((frame: WalkFrame) => void) | null = null
+  get showArrows() {
+    return this.prefs.guides
+  }
+  set showArrows(value: boolean) {
+    this.prefs.arrows = value
+  }
   constructor(readonly openPlan: () => void) {}
 
-  update(frame: Frame) {
+  update(frame: WalkFrame) {
     if (
       this.frame?.room !== frame.room ||
       this.plan !== frame.plan ||
@@ -81,11 +105,35 @@ export class VisitWalk {
       this.entry = frame.at
     this.frame = frame
     if (this.plan !== frame.plan) this.plan = frame.plan
+    this.paint?.(frame)
   }
 
   pose(): ViewPose | null {
     const f = this.frame
-    return f?.room ? { space: f.room, at: f.at, heading: f.heading, pitch: f.pitch } : null
+    return f?.room
+      ? { space: f.room, at: f.at, heading: f.heading, pitch: f.pitch, zoom: this.lens.zoom }
+      : null
+  }
+
+  turn(heading: number, delta: number, calm: boolean) {
+    if (this.prefs.mode === 'cinema' && !this.lens.dimming)
+      return this.cinema.pan(heading, delta, calm)
+    if (!this.following || calm || !this.frame || !this.path.length) return heading
+    const [x, z] = this.frame.at
+    const target = this.path[Math.min(this.path.length - 1, 2)]
+    const desired = Math.atan2(x - target[0], z - target[1])
+    return heading + angleGap(desired, heading) * -Math.expm1(-delta * 5)
+  }
+
+  manualLook() {
+    this.cinema.pause()
+    this.following = false
+    this.cursor = null
+  }
+
+  go(arrive: () => void, calm: boolean) {
+    this.cancel()
+    this.lens.travel(arrive, calm || !this.frame?.room)
   }
 
   recenter() {
@@ -114,17 +162,27 @@ export class VisitWalk {
     if (exit.crossing && this.frame?.available === exit.room.id) {
       this.cancel()
       this.frame.cross()
-    } else this.start(exit.at, exit.crossing ? exit.room.id : null)
+    } else {
+      this.start(exit.at, exit.crossing ? exit.room.id : null)
+      if (this.destination) this.activeExit = exit
+    }
   }
   private start(at: Vec2, crossing: string | null = null) {
     this.cancel()
     if (!this.frame) return
     this.path = floorRoute(this.frame.plan, this.frame.at, at)
     if (!this.path.length) return this.reject()
+    this.following = this.prefs.mode === 'street'
     this.crossing = crossing
+    this.tailLength = pathLength(this.path[0], this.path)
+    this.measure(distance(this.frame.at, this.path[0]))
     this.destination = at
   }
   cancel() {
+    this.following = false
+    this.activeExit = null
+    this.remaining = 0
+    this.cursor = null
     this.path = []
     this.destination = null
     this.press = null
@@ -141,12 +199,19 @@ export class VisitWalk {
   }
   release() {
     this.cancel()
+    this.lens.dispose()
+    this.cinema.pause()
+    this.paint = null
     this.frame = null
     this.plan = null
     this.entry = null
   }
+  private measure(gap: number) {
+    this.remaining = Math.max(1, Math.round(gap + this.tailLength))
+  }
   private target(at: Vec2) {
     while (this.path.length > 1 && distance(at, this.path[0]) < 0.24) {
+      this.tailLength -= distance(this.path[0], this.path[1])
       this.path.shift()
       this.lastGap = Infinity
     }
@@ -160,6 +225,7 @@ export class VisitWalk {
     if (this.stuck > 0.85) this.reject()
   }
   steer(input: Stride, wanted: Vec2): Vec2 {
+    if (input.moving) this.cinema.pause()
     if (!this.destination) return wanted
     if (!input.enabled || input.moving) {
       this.cancel()
@@ -173,6 +239,7 @@ export class VisitWalk {
     const { at, pace, delta } = input
     const next = this.target(at)
     const gap = distance(at, next)
+    this.measure(gap)
     if (gap < 0.08) {
       this.cancel()
       return [0, 0]

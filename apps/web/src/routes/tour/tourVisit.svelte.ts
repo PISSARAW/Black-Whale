@@ -78,6 +78,10 @@ export function createTourVisit(input: VisitInput) {
   const navigation = new TourNavigationState(ship, initialTierId)
   provideMapReturn(ship, navigation)
   const walk = provideVisitWalk(() => (chrome.planOpen = true))
+  $effect(() => {
+    const zoom = input.url.searchParams.get('zoom')
+    untrack(() => walk.lens.restoreZoom(zoom))
+  })
   onDestroy(() => walk.release())
   $effect(() => {
     if (chrome.planOpen || chrome.findOpen || chrome.panelOpen || chrome.reveal) walk.cancel()

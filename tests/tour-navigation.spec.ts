@@ -1,3 +1,4 @@
+import { revealTourControls } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
 
 const navigation = (page: Page) => page.getByRole('navigation', { name: 'Navigation de la visite' })
@@ -11,7 +12,7 @@ async function visit(page: Page) {
     timeout: 30_000,
   })
   await expect(
-    page.locator('#tour-stage-container').getByText('Salle du banquet', { exact: true }).first(),
+    page.locator('#tour-stage-container .location').getByText('Salle du banquet', { exact: true }),
   ).toBeVisible({ timeout: 30_000 })
 }
 
@@ -33,6 +34,7 @@ test('the scene stays wide and options are available on demand', async ({ page }
     page.viewportSize()!.width,
   )
 
+  await revealTourControls(page)
   const options = navigation(page).getByRole('button', { name: /Options$/ })
   await options.click()
   const drawer = page.getByRole('dialog', { name: 'Options', exact: true })
@@ -52,7 +54,8 @@ test('the scene stays wide and options are available on demand', async ({ page }
   )
   await page.keyboard.press('Escape')
   await expect(drawer).toBeHidden()
-  await expect(options).toBeFocused()
+  const menu = navigation(page).locator('.more')
+  await expect((await menu.isVisible()) ? menu : options).toBeFocused()
 })
 
 test('plans preview every level without moving the visitor', async ({ page }, testInfo) => {
@@ -93,7 +96,9 @@ test('the large plan zooms, resets and travels to a filtered room', async ({ pag
   await expect(dialog).toBeHidden()
   await expect(navigation(page).getByRole('combobox')).toHaveValue('tier-2')
   await expect(
-    page.locator('#tour-stage-container').getByText('Salle de projection', { exact: true }).first(),
+    page
+      .locator('#tour-stage-container .location')
+      .getByText('Salle de projection', { exact: true }),
   ).toBeVisible({ timeout: 30_000 })
 })
 
@@ -125,6 +130,7 @@ test('plans and options work while the scene is immersive', async ({ page }) => 
   await expect(page.locator('.tour-workspace')).toHaveClass(/immersive/)
   const dialog = await plan(page)
   await dialog.getByRole('button', { name: /Fermer/ }).click()
+  await revealTourControls(page)
   await navigation(page)
     .getByRole('button', { name: /Options$/ })
     .click()

@@ -1,6 +1,7 @@
 import type { Ship } from '$lib/tour/blueprint'
 import { floorOf } from '$lib/tour/blueprint'
 import { type Apparition } from '$lib/tour/apparitions'
+import { lightPassengers } from '$lib/tour/visitLighting'
 import type { HumanPose } from '$lib/tour/humanAnimation'
 import type { HumanFigure } from '$lib/tour/humanFigure'
 import * as humanCarry from '$lib/tour/humanSceneCarry'
@@ -103,6 +104,7 @@ export function apparitionBuilder(
   THREE: typeof import('three'),
   materials: ReturnType<typeof apparitionMaterials>,
   state: {
+    visitor?: boolean
     ship: Ship
     portals: Pick<PortalRenderer, 'material'>
     sight: ReturnType<typeof auraSightOf>
@@ -137,6 +139,7 @@ export function apparitionBuilder(
       if (basic) {
         turns = basic.turns
         humanLod = basic.humanLod
+        if (state.visitor && humanLod) lightPassengers(humanLod.near)
         humanAnimate = basic.humanAnimate
       }
       turns = buildObjectApparition(seen, { THREE, glow, root, skin, cardFace }) ?? turns

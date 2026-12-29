@@ -26,7 +26,7 @@ function controls(aiming = false) {
     castOnDown: () => false,
     lockedShot: () => false,
   })
-  return { ...handlers, tap, cast, look, lock }
+  return { ...handlers, tap, cast, look, lock, walk }
 }
 
 const mouse = (x: number) =>
@@ -46,6 +46,25 @@ describe('choosing a destination without interfering with other controls', () =>
     expect(input.look).toHaveBeenCalledWith(18, 0)
     expect(input.tap).toHaveBeenCalledTimes(1)
     expect(input.lock).not.toHaveBeenCalled()
+  })
+  it('zooms with two fingers without moving, turning, or casting on release', () => {
+    const input = controls(true)
+    const gesture = (...xs: number[]) => {
+      const touches = xs.map((clientX, identifier) => ({ identifier, clientX, clientY: 100 }))
+      return { touches, changedTouches: touches } as unknown as TouchEvent
+    }
+    input.touchStart(gesture(50))
+    input.touchStart(gesture(50, 150))
+    input.touchMove(gesture(10, 210))
+    input.touchEnd(gesture(10))
+    input.touchEnd(gesture())
+    expect(input.walk.lens.zoom).toBe(2)
+    expect(input.tap).not.toHaveBeenCalled()
+    expect(input.look).not.toHaveBeenCalled()
+    expect(input.cast).not.toHaveBeenCalled()
+    input.touchStart(touch(25))
+    input.touchEnd(touch(25))
+    expect(input.cast).toHaveBeenCalledOnce()
   })
   it('uses a touch once, even when the device also sends a mouse click', () => {
     const input = controls()

@@ -18,6 +18,9 @@
   let closedVents = $state<string[]>([])
   let inspectLight = $state(false)
   let studio = $state.raw<PhotoStudio | null>(null)
+  import TourSplitMap from './TourSplitMap.svelte'
+  import TourCinema from './TourCinema.svelte'
+  import TourMuseum from './TourMuseum.svelte'
   import TourWayfinding from './TourWayfinding.svelte'
   import TourSoundControls from './TourSoundControls.svelte'
   import { visitWalk } from '$lib/tour/visitWalk.svelte'
@@ -115,6 +118,10 @@
     route = null,
   }: Props = $props()
   const { reserve, field, ...sceneProps } = $derived(scene)
+  const open = $derived(!walk || walk.prefs.open)
+  const cinematic = $derived(walk?.prefs.mode === 'cinema')
+  const museum = $derived(walk?.prefs.mode === 'museum')
+  const split = $derived(Boolean(walk?.prefs.split && walk.plan && !unavailable))
   let routeLockdown = $state(false)
   let gangways = $state<GangwayPresentation>('open')
 
@@ -135,155 +142,182 @@
   }
 </script>
 
-<section id="tour-stage-container" class="tour-stage" class:immersive>
-  <TourScene
-    bind:unavailable
-    bind:tierId={navigation.tierId}
-    bind:currentSpace={navigation.currentSpace}
-    bind:availableLink={navigation.availableLink}
-    bind:jumpTo={navigation.jumpTo}
-    bind:jumpAt={navigation.jumpAt}
-    bind:jumpHeading={navigation.jumpHeading}
-    bind:jumpPitch={navigation.jumpPitch}
-    bind:jumpEyeHeight={navigation.jumpEyeHeight}
-    bind:jumpCameraDistance={navigation.jumpCameraDistance}
-    bind:jumpVisibleSpaceIds={navigation.jumpVisibleSpaceIds}
-    bind:engaged={navigation.engaged}
-    bind:touch={navigation.touch}
-    bind:position={navigation.position}
-    bind:heading={navigation.heading}
-    bind:lookPitch={navigation.lookPitch}
-    bind:aimedAt={navigation.aimedAt}
-    bind:aimedSolidAt={navigation.aimedSolidAt}
-    bind:aimedDetailAt={navigation.aimedDetailAt}
-    {closedVents}
-    {inspectLight}
-    bind:studio
-    bind:takeScreenshot
-    bind:fireGrimmel
-    {gyoMode}
-    {...sceneProps}
-    auraReserve={reserve}
-    receiveEchoes={field?.receiveEchoes}
-    retractableGangwayOpen={!route || !routeLockdown}
-    gangwayLockdown={Boolean(route && routeLockdown)}
-    guidedRoute={Boolean(route)}
-    bind:gangwayPresentation={gangways}
-  />
-  {#if gangways === 'cutaway'}
-    <p class="lockdown-status" role="status">
-      {route?.french
-        ? 'Confinement · Rétraction des trois passerelles'
-        : 'Lockdown · Retracting the three gangways'}
-    </p>
-  {:else if !unavailable}
-    {#if reserve !== undefined}<TourAuraReserve {reserve} french={scene.french ?? false} />{/if}
-    {#if field?.enabled && !scene.reveal && scene.showNenControls !== false}<TourNenField
-        {field}
-        heading={navigation.heading}
-        radius={scene.nen?.en?.radius ?? 0}
-        gyo={gyoMode}
-      />{/if}
-    {#if walk && navigation.currentSpace && !evidence && !examine.open && !address.talk && !dialogue.conversation}
-      <TourWayfinding
-        {walk}
-        {navigation}
-        ship={scene.ship}
-        {route}
-        quiet={Boolean(scene.aiming || overlay.autopilot || scene.reveal || $comfort.jumpOnly)}
-      />
-    {/if}
-    {#snippet stageTools()}
-      <TourSoundControls labels={scene.soundLabels} />
-      {#if studio && overlay.tourist?.available && !route}
-        {#if !scene.reveal}
-          {#if navigation.currentSpace}
-            <button type="button" class="inspection" onclick={() => (evidence = true)}
-              >{scene.french ? 'Atlas des sources' : 'Source atlas'}</button
-            >
-          {/if}
-          {@const cabin = navigation.currentSpace?.id ?? ''}
-          {#if hasCabinVent(cabin)}
-            {@const shut = closedVents.includes(cabin)}
+<div class="stage-layout" class:split>
+  <section
+    id="tour-stage-container"
+    class="tour-stage"
+    class:immersive
+    class:dimming={walk?.lens.dimming}
+  >
+    <TourScene
+      bind:unavailable
+      bind:tierId={navigation.tierId}
+      bind:currentSpace={navigation.currentSpace}
+      bind:availableLink={navigation.availableLink}
+      bind:jumpTo={navigation.jumpTo}
+      bind:jumpAt={navigation.jumpAt}
+      bind:jumpHeading={navigation.jumpHeading}
+      bind:jumpPitch={navigation.jumpPitch}
+      bind:jumpEyeHeight={navigation.jumpEyeHeight}
+      bind:jumpCameraDistance={navigation.jumpCameraDistance}
+      bind:jumpVisibleSpaceIds={navigation.jumpVisibleSpaceIds}
+      bind:engaged={navigation.engaged}
+      bind:touch={navigation.touch}
+      bind:position={navigation.position}
+      bind:heading={navigation.heading}
+      bind:lookPitch={navigation.lookPitch}
+      bind:aimedAt={navigation.aimedAt}
+      bind:aimedSolidAt={navigation.aimedSolidAt}
+      bind:aimedDetailAt={navigation.aimedDetailAt}
+      {closedVents}
+      {inspectLight}
+      bind:studio
+      bind:takeScreenshot
+      bind:fireGrimmel
+      {...sceneProps}
+      gyoMode={open && gyoMode}
+      aiming={open && scene.aiming}
+      showNenControls={open && scene.showNenControls !== false}
+      keyboardNen={open && scene.keyboardNen !== false}
+      auraReserve={reserve}
+      receiveEchoes={field?.receiveEchoes}
+      retractableGangwayOpen={!route || !routeLockdown}
+      gangwayLockdown={Boolean(route && routeLockdown)}
+      guidedRoute={Boolean(route)}
+      bind:gangwayPresentation={gangways}
+    />
+    {#if gangways === 'cutaway'}
+      <p class="lockdown-status" role="status">
+        {route?.french
+          ? 'Confinement · Rétraction des trois passerelles'
+          : 'Lockdown · Retracting the three gangways'}
+      </p>
+    {:else if !unavailable}
+      {#if open && reserve !== undefined}<TourAuraReserve
+          {reserve}
+          french={scene.french ?? false}
+        />{/if}
+      {#if open && field?.enabled && !scene.reveal && scene.showNenControls !== false}<TourNenField
+          {field}
+          heading={navigation.heading}
+          radius={scene.nen?.en?.radius ?? 0}
+          gyo={gyoMode}
+        />{/if}
+      {#if walk && navigation.currentSpace && !evidence && !examine.open && !address.talk && !dialogue.conversation}
+        <TourWayfinding
+          {walk}
+          {navigation}
+          ship={scene.ship}
+          {route}
+          quiet={Boolean(
+            (open && scene.aiming) || overlay.autopilot || scene.reveal || $comfort.jumpOnly,
+          )}
+        />
+        {#if museum && !walk.destination && !scene.reveal && !overlay.autopilot && !route}
+          <TourMuseum ship={scene.ship} {navigation} {limit} notice={() => (evidence = true)} />
+        {:else if cinematic && !walk.destination && !scene.reveal && !overlay.autopilot}
+          <TourCinema {walk} ship={scene.ship} {navigation} {limit} guided={Boolean(route)} />
+        {/if}
+      {/if}
+      {#snippet stageTools()}
+        <TourSoundControls labels={scene.soundLabels} />
+        {#if studio && overlay.tourist?.available && !route}
+          {#if !scene.reveal}
+            {#if navigation.currentSpace}
+              <button type="button" class="inspection" onclick={() => (evidence = true)}
+                >{scene.french ? 'Atlas des sources' : 'Source atlas'}</button
+              >
+            {/if}
+            {@const cabin = navigation.currentSpace?.id ?? ''}
+            {#if hasCabinVent(cabin)}
+              {@const shut = closedVents.includes(cabin)}
+              <button
+                type="button"
+                class="inspection"
+                aria-pressed={shut}
+                onclick={() =>
+                  (closedVents = shut
+                    ? closedVents.filter((id) => id !== cabin)
+                    : [...closedVents, cabin])}
+              >
+                {scene.french
+                  ? shut
+                    ? 'Ouvrir l’aération'
+                    : 'Fermer l’aération'
+                  : shut
+                    ? 'Open vent'
+                    : 'Close vent'}
+              </button>
+            {/if}
             <button
               type="button"
               class="inspection"
-              aria-pressed={shut}
-              onclick={() =>
-                (closedVents = shut
-                  ? closedVents.filter((id) => id !== cabin)
-                  : [...closedVents, cabin])}
+              aria-pressed={inspectLight}
+              onclick={() => (inspectLight = !inspectLight)}
+              >{scene.french ? 'Lampe d’inspection' : 'Inspection light'} · {inspectLight
+                ? 'ON'
+                : 'OFF'}</button
             >
-              {scene.french
-                ? shut
-                  ? 'Ouvrir l’aération'
-                  : 'Fermer l’aération'
-                : shut
-                  ? 'Open vent'
-                  : 'Close vent'}
-            </button>
           {/if}
-          <button
-            type="button"
-            class="inspection"
-            aria-pressed={inspectLight}
-            onclick={() => (inspectLight = !inspectLight)}
-            >{scene.french ? 'Lampe d’inspection' : 'Inspection light'} · {inspectLight
-              ? 'ON'
-              : 'OFF'}</button
-          >
+          <TourPhotoStudio {studio} french={scene.french ?? false} />
         {/if}
-        <TourPhotoStudio {studio} french={scene.french ?? false} />
+        {@render concertPanel?.()}
+      {/snippet}
+      {#if evidence && navigation.currentSpace}
+        {@const plan = scene.ship.plans.get(navigation.currentSpace.tierId)}
+        {#if plan}
+          {#key navigation.currentSpace.id}
+            <TourEvidence
+              space={navigation.currentSpace}
+              {plan}
+              cap={limit}
+              french={scene.french ?? false}
+              capture={takeScreenshot}
+              close={() => (evidence = false)}
+            />
+          {/key}
+        {/if}
       {/if}
-      {@render concertPanel?.()}
-    {/snippet}
-    {#if evidence && navigation.currentSpace}
-      {@const plan = scene.ship.plans.get(navigation.currentSpace.tierId)}
-      {#if plan}
-        {#key navigation.currentSpace.id}
-          <TourEvidence
-            space={navigation.currentSpace}
-            {plan}
-            cap={limit}
-            french={scene.french ?? false}
-            capture={takeScreenshot}
-            close={() => (evidence = false)}
-          />
-        {/key}
-      {/if}
+      <TourSceneOverlay
+        {...overlay}
+        gyo={open ? overlay.gyo : null}
+        aim={open ? overlay.aim : null}
+        controls={open ? overlay.controls : []}
+        examine={cinematic || museum || walk?.prefs.minimal ? null : overlay.examine}
+        tools={stageTools}
+        statusHint={museum
+          ? ''
+          : navigation.engaged || (open && scene.aiming) || $comfort.jumpOnly
+            ? overlay.statusHint
+            : navigation.touch
+              ? $walkWords.touch
+              : $walkWords.hint}
+      />
+      <TourExamineCard {...examine} />
+      <TourDialogueCard {...dialogue} />
+      <TourAddressCard {...address} />
     {/if}
-    <TourSceneOverlay
-      {...overlay}
-      tools={stageTools}
-      statusHint={navigation.engaged || scene.aiming || $comfort.jumpOnly
-        ? overlay.statusHint
-        : navigation.touch
-          ? $walkWords.touch
-          : $walkWords.hint}
-    />
-    <TourExamineCard {...examine} />
-    <TourDialogueCard {...dialogue} />
-    <TourAddressCard {...address} />
-  {/if}
-  {#if route && !unavailable}
-    <TourRouteGuide
-      {...route}
-      heading={navigation.heading}
-      pitch={navigation.lookPitch}
-      {gangways}
-      onVisitStep={visitRouteStep}
-      onLockdownChange={(active) => (routeLockdown = active)}
-    />
-  {/if}
-  <!--
+    {#if route && !unavailable}
+      <TourRouteGuide
+        {...route}
+        heading={navigation.heading}
+        pitch={navigation.lookPitch}
+        {gangways}
+        onVisitStep={visitRouteStep}
+        onLockdownChange={(active) => (routeLockdown = active)}
+      />
+    {/if}
+    <!--
     The cost of the frame the other four are drawn over. Unconditional, and it
     costs nothing to mount: without `?frames` nothing measures and this renders
     empty. It belongs to the stage rather than to `TourSceneOverlay` because it
     is not part of the walk's HUD — it takes no prop from the tour and answers
     to a query string rather than to anything the visit knows about.
   -->
-  <TourFrameBudget />
-</section>
+    <TourFrameBudget />
+  </section>
+  {#if split && walk}<TourSplitMap {walk} {navigation} {immersive} />{/if}
+</div>
 
 {#if mapReturn && !unavailable && !immersive}
   <a class="map-return" data-hatsu-pass href={$link(mapReturn)}>
@@ -319,6 +353,37 @@
     color: var(--accent-gold-bright);
   }
 
+  .stage-layout {
+    display: grid;
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .stage-layout.split {
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 32%, 460px);
+  }
+  @media (max-width: 760px) and (orientation: portrait) {
+    .stage-layout.split {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) min(34%, 340px);
+    }
+  }
+  .tour-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #090e11;
+    opacity: 0;
+    transition: opacity 0.24s;
+    z-index: 5;
+  }
+  .tour-stage.dimming::after {
+    opacity: 0.94;
+    transition-duration: 0.15s;
+  }
   .tour-stage {
     position: relative;
     min-width: 0;

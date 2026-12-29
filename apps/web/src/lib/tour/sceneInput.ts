@@ -1,5 +1,6 @@
 /** DOM event boundary for the first-person scene. */
 export interface SceneInputHandlers {
+  wheel?: (event: WheelEvent) => void
   mouseDown: (event: MouseEvent) => void
   mouseMove: (event: MouseEvent) => void
   blur?: () => void
@@ -37,6 +38,7 @@ export function listenToSceneInput(
     canvas.focus({ preventScroll: true })
     handlers.touchStart(event)
   }
+  if (handlers.wheel) canvas.addEventListener('wheel', handlers.wheel, { passive: false })
   canvas.addEventListener('mousedown', mouseDown)
   canvas.addEventListener('touchstart', touchStart, { passive: true })
   canvas.addEventListener('touchmove', handlers.touchMove, { passive: true })
@@ -50,6 +52,7 @@ export function listenToSceneInput(
   document.addEventListener('pointerlockchange', handlers.pointerLockChange)
 
   return () => {
+    if (handlers.wheel) canvas.removeEventListener('wheel', handlers.wheel)
     canvas.removeEventListener('mousedown', mouseDown)
     canvas.removeEventListener('touchstart', touchStart)
     canvas.removeEventListener('touchmove', handlers.touchMove)

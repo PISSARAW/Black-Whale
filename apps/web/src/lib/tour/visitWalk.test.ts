@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { theShip, spawnPoint, type TierPlan } from './blueprint'
-import { exitDirections, roomExits, reachableExits } from './walkExits'
+import { roomExits } from './walkExits'
+import { walkChoices, primaryDirection } from './visitDirections'
 import { floorRoute } from './floorRoute'
 import { readPosition } from './mapPosition'
 import { viewpointUrl } from './pageNavigation'
@@ -43,16 +44,16 @@ describe('walking by destination', () => {
     expect(floorRoute(testPlan(5), at, [-1, 0])).toEqual([])
   })
   it('offers real doors from the banquet hall and changes the bearing when turning', () => {
-    const exits = reachableExits(level, start, roomExits(ship, level, ballroom.id))
-    expect(exits.map((e) => e.room.id)).not.toContain('tier-1-princes-quarters-gate')
-    const arrows = exitDirections(exits, start, 0)
-    expect(arrows.length).toBeGreaterThan(0)
-    for (const { exit } of arrows) {
+    const exits = walkChoices(level, start, roomExits(ship, level, ballroom.id))
+    expect(exits.map((e) => e.exit.room.id)).not.toContain('tier-1-princes-quarters-gate')
+    expect(primaryDirection(exits, 0)).toHaveLength(1)
+    for (const { exit } of exits) {
       expect(pointInPolygon(exit.at, exit.room.footprint)).toBe(true)
       expect(floorRoute(level, start, exit.at).length, exit.room.id).toBeGreaterThan(0)
     }
-    const reverse = exitDirections(exits, start, Math.PI)[0]
-    expect(reverse.left + arrows[0].left).toBeCloseTo(100)
+    const front = primaryDirection([exits[0]], 0)[0]
+    const reverse = primaryDirection([exits[0]], Math.PI)[0]
+    expect(Math.abs(reverse.angle - front.angle)).toBeCloseTo(Math.PI)
   })
   it('lets manual controls take precedence', () => {
     const walk = new VisitWalk(() => {})
@@ -63,7 +64,7 @@ describe('walking by destination', () => {
     expect(walk.destination).toBeNull()
   })
   it('moves through the real collision model to the nearest exit', () => {
-    const exit = exitDirections(roomExits(ship, level, ballroom.id), start, 0)[0].exit
+    const exit = walkChoices(level, start, roomExits(ship, level, ballroom.id))[0].exit
     const walker = new SurfaceWalker()
     let at = start
     for (const next of floorRoute(level, start, exit.at)) {

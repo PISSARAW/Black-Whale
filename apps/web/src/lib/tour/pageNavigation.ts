@@ -70,11 +70,14 @@ export function viewpointUrl(options: {
 }): URL {
   const url = new URL(options.current)
   const params = url.searchParams
-  for (const key of ['deck', 'space', 'at', 'heading', 'pitch', 'sequence']) params.delete(key)
+  for (const key of ['deck', 'space', 'at', 'heading', 'pitch', 'zoom', 'sequence'])
+    params.delete(key)
   if (!options.authored) params.delete('mangaView')
   if (options.eventId) params.set('eventId', options.eventId)
   if (options.pose) {
     writePosition(params, options.pose)
+    const zoom = options.pose.zoom
+    if (zoom && zoom > 1 && zoom <= 3.5) params.set('zoom', String(Number(zoom.toFixed(4))))
   } else params.set(options.spaceId ? 'space' : 'deck', options.spaceId ?? options.tierId)
   return url
 }

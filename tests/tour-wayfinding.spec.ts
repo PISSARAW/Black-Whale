@@ -1,3 +1,4 @@
+import { revealTourControls } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
@@ -14,6 +15,7 @@ async function observe(page: Page) {
 
 const read = (page: Page) => page.evaluate(() => window.tourCameraCapture.current!)
 const share = async (page: Page) => {
+  await revealTourControls(page)
   await page
     .locator('.tour-toolbar')
     .getByRole('button', { name: 'Copier ce point de vue' })
@@ -73,6 +75,7 @@ test('walk, orient, share and change chapters in the same room', async ({ page, 
   await expect(page.locator('.directions')).toHaveCount(0)
   await arrows.check()
   await page.locator('.scene-tools > summary').click()
+  await revealTourControls(page)
   await page.locator('.tour-toolbar summary').click()
   const chapters = page.getByRole('combobox', { name: 'Chapitre', exact: true })
   const previous = await chapters.inputValue()

@@ -25,7 +25,7 @@
 </script>
 
 <!-- Clear of the page's own read-out, which sits in the bottom corner. -->
-<div class="absolute bottom-14 right-4 flex flex-col items-end gap-2">
+<div class="tour-touch-actions absolute bottom-14 right-4 flex flex-col items-end gap-2">
   {#if touchUseLabel}
     <button
       type="button"

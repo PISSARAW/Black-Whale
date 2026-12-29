@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { t, locale, portugueseWalk, spanishWalk, arabicWalk } from '$lib/i18n'
-  import { portugueseName } from '$lib/i18n/tour/portugueseNames'
-  import { spanishName } from '$lib/i18n/tour/spanishNames'
-  import { arabicName } from '$lib/i18n/tour/names'
+  import { t } from '$lib/i18n'
+  import { visitName, visitWords } from '$lib/tour/visitWords'
+  import { primaryDirection, walkChoices } from '$lib/tour/visitDirections'
+  import type { Vec2 } from '$lib/tour/types'
+  import TourGroundGuides from './TourGroundGuides.svelte'
   import { tourWords } from '$lib/tour/workspaceWords'
   import { walkWords } from '$lib/tour/walkWords'
-  import { exitDirections, roomExits, reachableExits } from '$lib/tour/walkExits'
+  import { roomExits } from '$lib/tour/walkExits'
   import type { VisitWalk } from '$lib/tour/visitWalk.svelte'
   import type { TourNavigationState } from '$lib/tour/pageNavigationState.svelte'
   import type { Space } from '$lib/tour/types'
@@ -41,17 +42,29 @@
       points: space.footprint.map((p) => p.join(',')).join(' '),
     })),
   )
-  const exits = $derived(
-    room && walk.entry ? reachableExits(plan, walk.entry, roomExits(ship, plan, room.id)) : [],
-  )
-  const arrows = $derived(exitDirections(exits, position, heading))
+  const exits = $derived(room ? roomExits(ship, plan, room.id) : [])
+  let stopped = $state.raw<{ entry: Vec2; at: Vec2 } | null>(null)
+  // Replan once after the visitor stops, never for each frame or camera turn.
+  $effect(() => {
+    const entry = walk.entry,
+      at = position
+    if (walk.destination || !entry) {
+      stopped = null
+      return
+    }
+    if (at[0] === entry[0] && at[1] === entry[1]) {
+      stopped = null
+      return
+    }
+    const timer = setTimeout(() => (stopped = { entry, at }), 180)
+    return () => clearTimeout(timer)
+  })
+  const origin = $derived(stopped?.entry === walk.entry ? stopped?.at : walk.entry)
+  const choices = $derived(origin && !walk.destination ? walkChoices(plan, origin, exits) : [])
+  const arrows = $derived(primaryDirection(choices, heading))
 
-  function label(space: Space) {
-    if ($portugueseWalk) return portugueseName(space.name)
-    if ($spanishWalk) return spanishName(space.name)
-    if ($arabicWalk) return arabicName(space.name)
-    return $locale === 'fr' ? space.nameFr : space.name
-  }
+  let nearby: HTMLDialogElement
+  const label = $derived($visitName)
   function visit(space: Space) {
     walk.cancel()
     navigation.goToSpace(space)
@@ -75,7 +88,7 @@
 <svelte:document onkeydown={interrupt} onpointerdown={stopOnOverlay} />
 
 <div class="locator" class:small class:touch={navigation.touch} class:guided={!!route}>
-  {#if !small}
+  {#if !small && !walk.prefs.split}
     <div class="map">
       <svg viewBox={box} aria-label={$walkWords.map} role="group">
         {#each rooms as { space, points } (space.id)}
@@ -128,6 +141,12 @@
         </g>
       </svg>
       <button
+        class="share-map"
+        aria-label={$visitWords.split}
+        title={$visitWords.split}
+        onclick={() => (walk.prefs.split = true)}><WalkIcon name="split" /></button
+      >
+      <button
         class="expand"
         aria-label={$walkWords.map + ' · ' + $tourWords.plans}
         title={$tourWords.plans}
@@ -151,35 +170,73 @@
         </g>
       </svg>
     </button>
+    {#if !quiet && choices.length}
+      <button
+        class="nearby"
+        aria-label={$visitWords.nearby}
+        title={$visitWords.nearby}
+        onclick={() => nearby.showModal()}><WalkIcon name="street" /></button
+      >
+    {/if}
+    {#if !walk.prefs.split}
+      <button
+        aria-expanded={!small}
+        aria-label={small ? $walkWords.show : $walkWords.hide}
+        title={small ? $walkWords.show : $walkWords.hide}
+        onclick={() => (small = !small)}><WalkIcon name={small ? 'plan' : 'minus'} /></button
+      >
+    {/if}
     <button
-      aria-expanded={!small}
-      aria-label={small ? $walkWords.show : $walkWords.hide}
-      title={small ? $walkWords.show : $walkWords.hide}
-      onclick={() => (small = !small)}><WalkIcon name={small ? 'plan' : 'minus'} /></button
+      class="mobile-arrows"
+      aria-label={walk.showArrows ? $visitWords.hide : $visitWords.show}
+      aria-pressed={walk.showArrows}
+      onclick={() => (walk.showArrows = !walk.showArrows)}
     >
+      <WalkIcon name={walk.showArrows ? 'arrows' : 'hidden'} />
+    </button>
   </div>
 </div>
-
-{#if !quiet && walk.showArrows && !walk.destination && !navigation.engaged}
-  <div role="group" aria-label={$walkWords.exits} class="directions">
-    {#each arrows as item (item.exit)}
-      {@const name = $t.tour.goTo(label(item.exit.room))}
-      <button
-        class="exit"
-        style:left={item.left + '%'}
-        style:top={item.top + '%'}
-        title={name}
-        aria-label={name}
-        onclick={() => walk.exit(item.exit)}
+<dialog
+  bind:this={nearby}
+  class="nearby-dialog"
+  data-hatsu-pass
+  aria-label={$visitWords.nearby}
+  onkeydown={(e) => e.stopPropagation()}
+  onclick={(e) => {
+    if (e.target === nearby) nearby.close()
+  }}
+>
+  <section>
+    <header>
+      <strong>{$visitWords.nearby}</strong><button
+        aria-label={$tourWords.close}
+        onclick={() => nearby.close()}><WalkIcon name="close" /></button
       >
-        <span style:transform={'rotate(' + item.angle + 'rad)'}><WalkIcon name="arrow" /></span>
-        <b>{label(item.exit.room)}</b>
+    </header>
+    {#each choices as item (item.exit)}
+      <button
+        class="place"
+        onclick={() => {
+          nearby.close()
+          walk.exit(item.exit)
+        }}
+      >
+        <span>{label(item.exit.room)}</span> <small>{Math.round(item.range)} m</small>
       </button>
     {/each}
-  </div>
+  </section>
+</dialog>
+{#if !quiet && !walk.destination && !navigation.engaged}
+  <TourGroundGuides {walk} {arrows} />
 {/if}
 {#if walk.destination}
-  <button class="stop" onclick={() => walk.cancel()}><span></span>{$walkWords.stop}</button>
+  <button class="stop" aria-label={$walkWords.stop} onclick={() => walk.cancel()}
+    ><span></span>
+    {#if walk.activeExit && walk.prefs.labels}<b
+        >{label(walk.activeExit.room)} · {walk.remaining} m</b
+      >{/if}
+    {$walkWords.stop}</button
+  >
 {:else if walk.blocked}
   <output class="stop">{$walkWords.blocked}</output>
 {/if}
@@ -265,55 +322,65 @@
     background: #101518de;
     border-radius: 13px 0 0;
   }
-  .directions {
+  .share-map {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
+    top: 0;
+    left: 0;
+    background: #101518de;
+    border-radius: 0 0 13px;
   }
-  .exit {
-    position: absolute;
-    pointer-events: auto;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-  }
-  .exit span {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #1418178c;
-    color: #fffbe8;
-    border: 1px solid #fff7;
-    box-shadow: 0 2px 6px #0003;
-  }
-  .exit span :global(svg) {
-    width: 29px;
-    height: 29px;
-    stroke-width: 2.6;
-  }
-  .exit b {
-    position: absolute;
-    bottom: 100%;
-    white-space: nowrap;
+  .rail .mobile-arrows {
     display: none;
-    background: #101518ef;
-    padding: 6px 10px;
-    border-radius: 9px;
-    color: #ffe7a4;
-    font-size: 12px;
-    max-width: 180px;
+  }
+  .mobile-arrows[aria-pressed='true'] {
+    color: #ffda80;
+  }
+  .nearby-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(380px, calc(100vw - 24px));
+    max-height: 80dvh;
+    background: #101518;
+    color: #faf6ec;
+    border: 1px solid #ffffff2a;
+    border-radius: 18px;
+    overscroll-behavior: contain;
+  }
+  .nearby-dialog::backdrop {
+    background: #05080b99;
+  }
+  section {
+    padding: 10px 16px 16px;
+  }
+  header,
+  .place {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .place {
+    width: 100%;
+    border-top: 1px solid #ffffff1a;
+    text-align: start;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  .place small {
+    color: #efcc7e;
+    white-space: nowrap;
+  }
+  .stop b {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: #fadc89;
   }
-  .exit:is(:hover, :focus-visible) span {
-    background: #ffdf8d;
-    color: #181608;
-  }
-  .exit:is(:hover, :focus-visible) b {
-    display: block;
+  .stop {
+    max-width: calc(100% - 24px);
+    z-index: 15;
   }
   .stop {
     position: absolute;
@@ -368,14 +435,13 @@
       right: 12px;
       top: calc(var(--tool-top, 12px) + 52px);
     }
-    .directions {
-      inset: 9% 0 10%;
-    }
-    .exit b {
-      display: none !important;
-    }
     .stop {
       bottom: 23%;
+    }
+  }
+  @media (max-width: 660px), (max-height: 500px) {
+    .rail .mobile-arrows {
+      display: grid;
     }
   }
   @media (max-height: 520px) {
@@ -395,9 +461,7 @@
     .locator .rail {
       flex-direction: row;
     }
-    .directions {
-      inset: 8% 14% 11%;
-    }
+
     .stop {
       bottom: 15%;
     }

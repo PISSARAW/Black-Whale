@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { visitWords } from '$lib/tour/visitWords'
+  import VisitModePicker from './VisitModePicker.svelte'
+  import { visitWalk } from '$lib/tour/visitWalk.svelte'
+  const walk = visitWalk()
   import { t } from '$lib/i18n'
   import type { Snippet } from 'svelte'
   import { tourWords } from '$lib/tour/workspaceWords'
@@ -22,19 +26,42 @@
   }
 
   let props: Props = $props()
+  let more = $state(false)
+  let extras: HTMLDivElement
+  let toggle: HTMLButtonElement
+  function outside(e: PointerEvent) {
+    if (!more || !(e.target instanceof Node)) return
+    if (!extras.contains(e.target) && !toggle.contains(e.target)) more = false
+  }
+  function escape(e: KeyboardEvent) {
+    if (!more || e.key !== 'Escape' || extras.querySelector('details[open]')) return
+    e.preventDefault()
+    more = false
+    toggle.focus()
+  }
+  function optionsPanel(e: MouseEvent) {
+    if (more) toggle.focus()
+    props.onOptions?.(e)
+    more = false
+  }
+
   const full = $derived(props.immersive ? $t.tour.fullscreen.exit : $t.tour.fullscreen.enter)
   const options = $derived((props.hasTechnique ? 'Nen · ' : '') + $tourWords.options)
 </script>
 
+<svelte:document onpointerdowncapture={outside} onkeydowncapture={escape} />
 <nav class="tour-toolbar" aria-label={$tourWords.navigation}>
   <div class="cluster">
-    <select
-      aria-label={$t.tour.decks}
-      value={props.decks.find((d) => d.active)?.id ?? ''}
-      onchange={(e) => props.onSelectDeck(e.currentTarget.value)}
-    >
-      {#each props.decks as deck (deck.id)}<option value={deck.id}>{deck.label}</option>{/each}
-    </select>
+    <div class="deck">
+      <WalkIcon name="deck" />
+      <select
+        aria-label={$t.tour.decks}
+        value={props.decks.find((d) => d.active)?.id ?? ''}
+        onchange={(e) => props.onSelectDeck(e.currentTarget.value)}
+      >
+        {#each props.decks as deck (deck.id)}<option value={deck.id}>{deck.label}</option>{/each}
+      </select>
+    </div>
     <button
       class="plan-button"
       aria-label={$tourWords.plans}
@@ -47,24 +74,40 @@
       <WalkIcon name="find" /><span>{$t.tour.find.open}</span>
     </button>
   </div>
+  {#if walk}<VisitModePicker {walk} />{/if}
   <div class="cluster">
-    {@render props.children?.()}
     <button
-      aria-label={$t.tour.viewpoint.copy}
-      title={$t.tour.viewpoint.copy}
-      onclick={props.onCopy}
+      class="more"
+      bind:this={toggle}
+      aria-expanded={more}
+      aria-label={$visitWords.more}
+      title={$visitWords.more}
+      onclick={() => (more = !more)}><WalkIcon name="more" /></button
     >
-      <WalkIcon name={props.copied === 'done' ? 'check' : 'share'} /><span>{$walkWords.share}</span>
-    </button>
-    <button
-      aria-label={options}
-      title={options}
-      class:active={props.hasTechnique}
-      onclick={props.onOptions}
-      aria-haspopup="dialog"
-    >
-      <WalkIcon name="options" /><span>{options}</span>
-    </button>
+    <div class="secondary" class:expanded={more} bind:this={extras}>
+      {@render props.children?.()}
+      <button
+        aria-label={$t.tour.viewpoint.copy}
+        title={$t.tour.viewpoint.copy}
+        onclick={() => {
+          props.onCopy()
+          more = false
+        }}
+      >
+        <WalkIcon name={props.copied === 'done' ? 'check' : 'share'} /><span
+          >{$walkWords.share}</span
+        >
+      </button>
+      <button
+        aria-label={options}
+        title={options}
+        class:active={props.hasTechnique}
+        onclick={optionsPanel}
+        aria-haspopup="dialog"
+      >
+        <WalkIcon name="options" /><span>{options}</span>
+      </button>
+    </div>
     <button
       class="fullscreen-button"
       aria-pressed={props.immersive}
@@ -166,7 +209,47 @@
     box-shadow: 0 4px 15px #0005;
     text-align: center;
   }
-  @media (max-width: 980px) {
+  .deck {
+    display: flex;
+    position: relative;
+    min-width: 0;
+  }
+  .deck :global(svg) {
+    display: none;
+  }
+  .more {
+    display: none;
+  }
+  .more[aria-expanded='true'] {
+    color: #ffdc91;
+    background: #ffdc911e;
+  }
+  .secondary {
+    display: contents;
+  }
+  @media (max-width: 760px), (max-height: 520px) {
+    .more {
+      display: flex;
+    }
+    .secondary {
+      display: none;
+    }
+    .secondary.expanded {
+      display: flex;
+      align-items: center;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      gap: 4px;
+      padding: 5px;
+      background: #0d1419fc;
+      box-shadow: 0 6px 24px #0006;
+      border: 1px solid #fff3;
+      border-radius: 15px;
+      z-index: 6;
+    }
+  }
+  @media (max-width: 1110px) {
     button span {
       display: none;
     }
@@ -190,7 +273,7 @@
     }
     select {
       padding-inline: 5px 15px;
-      max-width: calc(100vw - 304px);
+      max-width: min(112px, calc(100vw - 325px));
       font-size: 12px;
     }
   }
@@ -206,10 +289,33 @@
       inset-inline: 4px;
     }
     select {
-      max-width: calc(100vw - 280px);
+      max-width: min(96px, calc(100vw - 295px));
       padding: 0 2px;
       appearance: none;
       text-align: center;
+    }
+  }
+  @media (max-width: 440px) {
+    .deck {
+      width: 44px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      color: #f5d178;
+    }
+    .deck :global(svg) {
+      display: block;
+      position: absolute;
+      pointer-events: none;
+    }
+    select {
+      width: 44px;
+      max-width: 44px;
+      opacity: 0;
+    }
+    .deck:focus-within {
+      outline: 2px solid #ffd871;
+      border-radius: 11px;
     }
   }
 </style>

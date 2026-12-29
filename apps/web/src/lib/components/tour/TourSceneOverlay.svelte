@@ -131,7 +131,7 @@
 {/if}
 
 <div
-  class="pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+  class="tour-reticle pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
   style:background={reticleColor ?? 'rgb(255 255 240 / 0.6)'}
   style:box-shadow={reticleColor ? `0 0 10px ${reticleColor}` : 'none'}
 ></div>
@@ -189,7 +189,7 @@
   <button
     type="button"
     onclick={examine.onOpen}
-    class="pointer-events-auto absolute bottom-24 right-3 flex min-h-11 min-w-11 items-center justify-center rounded border border-[#FFD700]/40 bg-[#050505]/80 px-2 py-1 text-[11px] text-[#FFD700]/80 transition-colors hover:border-[#FFD700]/70 hover:text-[#FFD700]"
+    class="tour-examine pointer-events-auto absolute bottom-24 right-3 flex min-h-11 min-w-11 items-center justify-center rounded border border-[#FFD700]/40 bg-[#050505]/80 px-2 py-1 text-[11px] text-[#FFD700]/80 transition-colors hover:border-[#FFD700]/70 hover:text-[#FFD700]"
   >
     {#if examine.key}<kbd class="mr-1.5 font-mono text-[10px]">{examine.key}</kbd
       >{/if}{examine.label}
@@ -230,13 +230,13 @@
   </details>
 {/if}
 
-<p
-  class="walk-hint pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-[#050505]/80 px-3 py-1 text-xs text-[#FFFFF0]/90"
->
-  {statusHint}
-</p>
+{#if statusHint}<p
+    class="walk-hint pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded bg-[#050505]/80 px-3 py-1 text-xs text-[#FFFFF0]/90"
+  >
+    {statusHint}
+  </p>{/if}
 {#if linkPrompt}<p
-    class="pointer-events-none absolute bottom-12 left-1/2 -translate-x-1/2 rounded border border-[#FFD700]/50 bg-[#050505]/90 px-3 py-1 text-xs text-[#FFD700]"
+    class="crossing-hint pointer-events-none absolute bottom-12 left-1/2 -translate-x-1/2 rounded border border-[#FFD700]/50 bg-[#050505]/90 px-3 py-1 text-xs text-[#FFD700]"
   >
     {linkPrompt}
   </p>{/if}
@@ -286,6 +286,14 @@
       max-width: 220px;
       padding: 6px 9px;
       font-size: 11px;
+    }
+  }
+  @media (max-width: 360px) {
+    .location {
+      max-width: calc(100% - 172px);
+    }
+    .location span {
+      display: none;
     }
   }
   @media (max-width: 359px), (max-height: 500px) {

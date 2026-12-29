@@ -235,7 +235,8 @@
   @media (max-width: 600px) {
     section {
       position: fixed;
-      inset: calc(62px + env(safe-area-inset-top)) 10px auto auto;
+      inset: calc(123px + env(safe-area-inset-top)) 10px auto auto;
+      max-height: calc(100dvh - 136px);
       width: calc(100vw - 20px);
     }
   }

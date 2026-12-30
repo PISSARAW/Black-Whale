@@ -102,6 +102,9 @@ function scene(e: Entry, src: Source | undefined, fr: boolean) {
   }
 }
 export async function soundtrack(chapter: number, locale: Locale) {
+  return (await collectScenes(chapter, locale)).score
+}
+export async function collectScenes(chapter: number, locale: Locale) {
   const fr = locale === 'fr'
   const [panel, sources] = await Promise.all([
     warView('recap', { chapter, since: 340, locale, room: '', actor: '', query: '' }),
@@ -129,5 +132,5 @@ export async function soundtrack(chapter: number, locale: Locale) {
       events: f.evidence.map((e) => e.id).filter((id) => allowed.has(id)),
     }))
     .filter((f) => f.events.length)
-  return { scenes, topics, rows, edges, cases }
+  return { score: { scenes, topics, rows, edges, cases }, panel }
 }

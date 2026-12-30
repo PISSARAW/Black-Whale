@@ -3,7 +3,8 @@
   import type { Desk } from './desk.svelte'
   import type { Shot } from './score'
   import Icon from '$lib/components/ship/ShipIcon.svelte'
-  let { entry, desk }: { entry: Shot; desk: Desk } = $props()
+  let { entry, desk }: { entry: Shot; desk: Pick<Desk, 'fr' | 'playing' | 'inspect' | 'preview'> } =
+    $props()
   let canvas = $state<HTMLCanvasElement>()
   let renderer = $state.raw<ReturnType<typeof camera>>()
   let ready = $state(false),

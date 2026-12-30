@@ -1,0 +1,225 @@
+body:has(.recap[data-ready]) .app-header {
+  background: #08131b;
+  border-bottom: none;
+}
+body:has(.recap[data-ready]) .brand {
+  justify-self: start;
+}
+.recap {
+  --gold: #ecd08f;
+  --paper: #f7f2e7;
+  --muted: #a7bac5;
+  --sea: #08131b;
+  --line: #283b46;
+  --pale: #233b49;
+  --blue: #bbd5e0;
+  --gap: clamp(26px, 4.55vw, 110px);
+  background: var(--sea);
+  color: #f7f5ef;
+  font: 500 0.92rem/1.5 var(--font-sans);
+  min-height: calc(100dvh - var(--header-height));
+  & * {
+    box-sizing: border-box;
+  }
+  & :is(h1, h2, h3, p) {
+    margin: 0;
+  }
+  & :is(button, input, select, a) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  & a {
+    text-decoration: none;
+  }
+  & button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.52rem;
+    text-align: inherit;
+  }
+  & button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  & :is(button:not(:disabled), a):hover {
+    color: var(--gold);
+  }
+  & :is(button, a, select, input):focus-visible,
+  & label:focus-within {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  & select {
+    cursor: pointer;
+  }
+  & select option {
+    background: #122831;
+    color: #fff;
+  }
+  & svg {
+    flex: none;
+  }
+  & .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  & .theatre {
+    position: relative;
+  }
+  &.expanded .theatre {
+    position: fixed;
+    inset: 0;
+    z-index: 91;
+    background: var(--sea);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  &.expanded .feature {
+    flex: 1;
+  }
+  & .tools {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 1.8vw, 40px);
+    padding: 0 1.4rem;
+    position: relative;
+    z-index: 15;
+    flex: none;
+    background: var(--sea);
+  }
+  & .tools > button {
+    position: relative;
+    font-size: 0.86rem;
+    color: #dce6e9;
+    white-space: nowrap;
+    height: 43px;
+    min-width: 28px;
+  }
+  & .tools .main-tool {
+    color: var(--gold);
+    gap: 0.45rem;
+  }
+  & .main-tool:after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: calc(50% - 12px);
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+  }
+  & .tools .letters {
+    font:
+      500 1.36rem/1 Georgia,
+      serif;
+  }
+  & .tools .launch {
+    display: none;
+  }
+  & .tools form {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+    color: #12242e;
+    display: flex;
+    align-items: stretch;
+    background: var(--paper);
+    height: 45px;
+    border-radius: 12px;
+  }
+  & .tools form > button {
+    flex: none;
+    width: 46px;
+  }
+  & .tools form:focus-within {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+  & .tools input {
+    background: none;
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: none;
+    padding: 0 0.45rem 0 0;
+  }
+  & .tools input::placeholder {
+    color: #48595d;
+  }
+  & .tools form button:hover {
+    color: #865e18;
+  }
+  & .answers {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 70dvh;
+    overflow: auto;
+    background: var(--paper);
+    border-radius: 8px;
+    box-shadow: 0 15px 40px #0007;
+    padding: 0.4rem;
+  }
+  & .answers button {
+    display: flex;
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-weight: 650;
+  }
+  & .answers button.pointed,
+  & .answers button:hover {
+    background: #e8e1d3;
+  }
+  & .answers img {
+    width: 75px;
+    border-radius: 4px;
+    aspect-ratio: 1.75;
+    object-fit: cover;
+  }
+  & .answers small {
+    font: 0.72rem var(--font-mono);
+    display: block;
+    color: #546465;
+  }
+  & .answers p {
+    padding: 1rem;
+  }
+  & .confirm {
+    background: var(--paper);
+    color: #14202b;
+    padding: 7px 14px;
+    border-radius: 6px;
+    min-height: 36px;
+    font-weight: 650;
+  }
+  & .confirm:not(:disabled):hover {
+    background: var(--gold);
+    color: var(--sea);
+  }
+}
+@media (min-width: 1101px) {
+  .recap:not(.expanded) .tools {
+    position: fixed;
+    inset: 0 20.25rem auto 12.5rem;
+    height: var(--header-height);
+    padding: 0;
+    z-index: 81;
+  }
+}

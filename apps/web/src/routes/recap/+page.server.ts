@@ -1,30 +1,39 @@
 import { parsePathname } from '$lib/i18n/config'
-import {
-  MORENA_STORY,
-  parallelTimelinePath,
-  parseStoryline,
-  readingKnowledgePath,
-  storylineLinks,
-} from '$lib/reading/storylines'
-import { loadReading, readingChapterOptions, readingWindow } from '$lib/server/reading'
+import { MORENA_STORY, parseStoryline } from '$lib/reading/storylines'
+import { readingWindow } from '$lib/server/reading'
 import { parseSpoilerChapter, readSpoilerLimit } from '$lib/server/spoiler'
+import { recapEdition } from './edition.server'
 import type { PageServerLoad } from './$types'
 
-export const load: PageServerLoad = async ({ url, cookies }) => {
+function beginning(n: number | undefined, chapter: number) {
+  return n !== undefined && n >= 339 && n < chapter ? n : null
+}
+function selection({ url, cookies }: Parameters<PageServerLoad>[0]) {
+  const story = url.searchParams.get('story')
+  const input = url.searchParams.get('chapter')
+  const resume = !input && !story
+  const [saved, thread] = resume ? (cookies.get('bwRecap') ?? '').split('.') : []
+  const prior = parseSpoilerChapter(saved)
+  const selected = story ?? thread ?? (input ? MORENA_STORY : '')
+  return { story, input, selected, resume, prior }
+}
+export const load: PageServerLoad = async (event) => {
+  const { url, cookies } = event
   const { locale } = parsePathname(url.pathname)
-  const active = parseStoryline(url.searchParams.get('story')) ?? MORENA_STORY
-  const requested = url.searchParams.get('chapter')
-  const { chapter, max } = await readingWindow(active, requested, readSpoilerLimit(cookies))
-
-  const selectedChapter = parseSpoilerChapter(requested) === undefined ? undefined : chapter
+  const { story, input, selected, resume, prior } = selection(event)
+  const limit = readSpoilerLimit(cookies)
+  const { chapter, max } = await readingWindow(
+    parseStoryline(story) ?? MORENA_STORY,
+    input ?? prior?.toString() ?? null,
+    limit,
+  )
+  const since = parseSpoilerChapter(url.searchParams.get('since'))
   return {
-    parallelHref: parallelTimelinePath(selectedChapter),
-    knowledgeHref: readingKnowledgePath(selectedChapter),
-    active,
-    chapter,
+    ...(await recapEdition(chapter, locale, selected)),
     max,
-    ...readingChapterOptions(active, max),
-    stories: storylineLinks(locale, selectedChapter),
-    recap: await loadReading(active, chapter, locale),
+    since: beginning(since, chapter),
+    resume: resume && prior === chapter,
+    explicit: !resume,
+    options: Array.from({ length: Math.max(0, max - 339) }, (_, i) => 340 + i),
   }
 }

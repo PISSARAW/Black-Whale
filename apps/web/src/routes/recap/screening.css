@@ -1,0 +1,336 @@
+.recap {
+  & .feature {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    height: clamp(460px, 57dvh, 780px);
+    min-height: 430px;
+    overflow: hidden;
+    touch-action: pan-y;
+    background: linear-gradient(180deg, #0e202e, #0b1c28 50%, var(--sea));
+  }
+  & .dim,
+  & .backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  & .backdrop {
+    left: 39%;
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+    overflow: hidden;
+  }
+  & .backdrop :is(.still, video, canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 49%;
+  }
+  & .backdrop canvas {
+    opacity: 0;
+  }
+  & .backdrop canvas.painted {
+    opacity: 1;
+  }
+  & .sea .backdrop {
+    left: 18%;
+    mask-image: linear-gradient(90deg, transparent, #000 37%);
+  }
+  & .sea .backdrop :is(.still, video) {
+    object-position: 50% 49%;
+    width: 100%;
+    left: 0;
+  }
+  & .sea.intro .backdrop {
+    left: 24%;
+  }
+  & .dim {
+    background:
+      linear-gradient(90deg, #091823 0%, #091823e8 21%, #09182300 62%),
+      linear-gradient(180deg, #0615226b, transparent 30%, transparent 60%, #08131b 100%);
+  }
+  & .intro .dim {
+    background:
+      linear-gradient(90deg, #0a1925 0%, #0a1a26db 21%, #09182300 64%),
+      linear-gradient(180deg, #08162344, transparent 25%, transparent 57%, #08131b 100%);
+  }
+  & .feature:after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 20%;
+    background: linear-gradient(transparent, var(--sea));
+    pointer-events: none;
+  }
+  & .limitbar {
+    position: absolute;
+    top: 1.05rem;
+    left: var(--gap);
+    z-index: 4;
+    font-size: 0.83rem;
+    color: #dce6e9;
+  }
+  & .limitbar form,
+  & .limitbar label,
+  & .scrub label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  & .limitbar b {
+    display: none;
+  }
+  & .limitbar label,
+  & .scrub label {
+    position: relative;
+    min-height: 37px;
+    cursor: pointer;
+  }
+  & .limitbar label svg:first-child {
+    width: 16px;
+    color: var(--gold);
+  }
+  & .limitbar label:hover {
+    color: var(--gold);
+  }
+  & :is(.limitbar, .scrub) select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+  }
+  & .script {
+    width: 40%;
+    margin: 0 0 0 var(--gap);
+    max-width: 710px;
+    position: relative;
+    z-index: 3;
+  }
+  & .script h1 {
+    font: 400 clamp(2.1rem, 3.35vw, 4.1rem)/1.17 var(--font-display);
+    letter-spacing: -0.045em;
+    color: var(--paper);
+    text-wrap: balance;
+  }
+  & .script h1.smaller {
+    font-size: clamp(1.7rem, 2.4vw, 3rem);
+  }
+  & .script h1 button {
+    display: block;
+    text-align: left;
+  }
+  & .script .mast {
+    width: 100%;
+    letter-spacing: 0;
+  }
+  & .mast > span:first-child {
+    display: block;
+    font: 600 clamp(0.77rem, 1.04vw, 1.05rem)/1.3 var(--font-sans);
+    letter-spacing: 0.23em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1rem 0.24rem;
+  }
+  & .mast > div:before {
+    display: none;
+  }
+  & .mast svg {
+    width: 100%;
+  }
+  & .script p {
+    font-size: clamp(0.97rem, 1.17vw, 1.3rem);
+    line-height: 1.68;
+    color: #e3e9ee;
+    max-width: 32em;
+    text-wrap: pretty;
+    margin: 1.2rem 0 1.6rem;
+  }
+  & .locator {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    margin-bottom: 1.15rem;
+    font: 500 0.8rem/1.5 var(--font-mono);
+    color: var(--gold);
+  }
+  & .locator button {
+    gap: 4px;
+  }
+  & .locator span {
+    padding-left: 0.85rem;
+    border-left: 1px solid #d5bc8b73;
+    line-height: 1.15;
+  }
+  & .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.91rem;
+    font-weight: 650;
+  }
+  & .actions button {
+    height: 46px;
+    border-radius: 7px;
+    padding: 0 1.2rem;
+    white-space: nowrap;
+  }
+  & .actions small {
+    color: inherit;
+    opacity: 0.72;
+    font: 500 0.77rem var(--font-mono);
+    border-left: 1px solid #8e929781;
+    padding-left: 0.6rem;
+    margin-left: 0.15rem;
+  }
+  & .actions .watch {
+    background: var(--paper);
+    color: #0a1b29;
+  }
+  & .actions .watch:hover {
+    color: #07141b;
+    background: var(--gold);
+  }
+  & .actions :is(.long, .listen) {
+    background: #152937cc;
+    border: 1px solid #b6ced747;
+    color: #f5f1e7;
+  }
+  & .actions :is(.long, .listen):hover,
+  & .actions .listen[aria-pressed='true'] {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  & .actions .listen {
+    padding: 0;
+    width: 46px;
+    border-radius: 50%;
+    flex: none;
+  }
+  & .script > small {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--quiet);
+  }
+  & .orbit {
+    display: flex;
+    pointer-events: auto;
+    position: absolute;
+    top: 1.15rem;
+    right: var(--gap);
+    z-index: 3;
+    background: #06131dd9;
+    border-radius: 6px;
+    color: var(--paper);
+    font-size: 0.83rem;
+  }
+  & .orbit button {
+    padding: 0 0.85rem;
+    height: 40px;
+  }
+  & .orbit span {
+    display: none;
+  }
+  & .inspect .backdrop {
+    left: 0;
+    mask-image: none;
+    pointer-events: auto;
+  }
+  & .inspect :is(.still, .dim, .script, .limitbar, .scrub),
+  & .feature.inspect::after {
+    display: none;
+  }
+  & .inspect canvas {
+    touch-action: none;
+    cursor: grab;
+  }
+  & .inspect canvas:active {
+    cursor: grabbing;
+  }
+  & .scrub {
+    position: absolute;
+    bottom: 1.2rem;
+    left: var(--gap);
+    right: var(--gap);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 4;
+    color: #e8e9e9;
+    font: 500 0.78rem var(--font-mono);
+  }
+  & .scrub button {
+    min-height: 38px;
+    min-width: 30px;
+  }
+  & .progress {
+    position: relative;
+    flex: 1;
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  & .progress:has(button:nth-child(33)) {
+    gap: 0;
+    min-width: 0;
+  }
+  & .progress:has(button:nth-child(33)) input {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  & .progress button {
+    min-width: 0;
+    flex: 1;
+    background: linear-gradient(#cfd4d75c, #cfd4d75c) center/100% 3px no-repeat;
+    justify-content: flex-start;
+  }
+  & .progress button:hover {
+    background-size: 100% 5px;
+  }
+  & .progress i {
+    height: 3px;
+    width: 0;
+    background: var(--gold);
+  }
+  & .progress button.past i {
+    width: 100%;
+  }
+  & .progress input {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  & .progress:focus-within {
+    outline: 1px solid var(--gold);
+  }
+  & .scrub label {
+    padding: 0 0.45rem;
+    color: var(--gold);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recap .still {
+    animation: recap-scene 0.28s ease-out;
+  }
+  .recap .painted {
+    transition: opacity 0.28s ease;
+  }
+  .recap .progress i {
+    transition: width 0.1s linear;
+  }
+}
+@keyframes recap-scene {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}

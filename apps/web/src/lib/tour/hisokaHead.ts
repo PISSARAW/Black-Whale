@@ -297,17 +297,6 @@ function addFaceFeatures(build: HumanHeadBuild, head: Group, shadedSkin: Mesh['m
       mergeHumanDetails([
         new THREE.PlaneGeometry(0.009, 0.0016).rotateZ(-0.3).translate(-0.01, -0.059, 0.183),
         new THREE.PlaneGeometry(0.008, 0.0015).rotateZ(0.37).translate(0.01, -0.059, 0.182),
-        new THREE.TubeGeometry(
-          new THREE.CatmullRomCurve3([
-            new THREE.Vector3(-0.019, -0.12, 0.164),
-            new THREE.Vector3(-0.008, -0.124, 0.166),
-            new THREE.Vector3(0.007, -0.123, 0.166),
-            new THREE.Vector3(0.018, -0.119, 0.165),
-          ]),
-          14,
-          0.0012,
-          6,
-        ),
       ]),
     ),
     glow(0x997365, 1),

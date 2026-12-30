@@ -3,6 +3,7 @@ import type { HumanHeadBuild } from './humanHead'
 import type { HumanClothesBuild } from './humanClothes'
 import type { HumanLimbs, HumanLimbsBuild } from './humanLimbs'
 import { mangaBodyShape, mangaPanel } from './mangaBody'
+import { kurapikaPanel } from './kurapikaGeometry'
 import { mergeHumanDetails } from './humanDetailGeometry'
 
 export function addVincentShavenFaceAndEarpiece(build: HumanHeadBuild, head: Group): void {
@@ -33,17 +34,24 @@ export function addVincentShavenFaceAndEarpiece(build: HumanHeadBuild, head: Gro
   head.add(earpiece)
 
   const oldNose = head.getObjectByName('face-relief')
-  const oldMouth = head.getObjectByName('face-mouth')
+  const mouth = head.getObjectByName('face-mouth') as Mesh
   if (oldNose) oldNose.visible = false
-  if (oldMouth) oldMouth.visible = false
+  // Keep the grin on the moving joint, separate from the nose and cheek strokes.
+  mouth.geometry = geometry(THREE, 'manga:vincent-grin', () =>
+    kurapikaPanel(THREE, [
+      [-0.069, 0.009, -0.003],
+      [0, 0.002, 0],
+      [0.069, 0.009, -0.003],
+      [0, -0.002, 0],
+    ]),
+  )
+  mouth.position.set(0, -0.149, 0.174)
   const features = new THREE.Mesh(
     geometry(THREE, 'manga:vincent-long-nose-and-grin', () => {
       const parts: BufferGeometry[] = [
         new THREE.PlaneGeometry(0.004, 0.105).rotateZ(-0.08).translate(-0.018, -0.006, 0),
         new THREE.PlaneGeometry(0.004, 0.105).rotateZ(0.08).translate(0.018, -0.006, 0),
         new THREE.PlaneGeometry(0.043, 0.004).translate(0, -0.059, 0),
-        new THREE.PlaneGeometry(0.071, 0.004).rotateZ(-0.13).translate(-0.034, -0.126, 0),
-        new THREE.PlaneGeometry(0.071, 0.004).rotateZ(0.13).translate(0.034, -0.126, 0),
       ]
       for (const side of [-1, 1])
         parts.push(

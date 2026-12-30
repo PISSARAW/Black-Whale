@@ -91,11 +91,11 @@ export function addSalesaleRobe(build: HumanClothesBuild) {
     name: 'salesale-open-neckline',
     material: build.materials.skin!,
     points: [
-      [-0.07, 1.52],
+      [-0.07, 1.507],
       [-0.047, 1.43],
       [0, 1.35],
       [0.052, 1.445],
-      [0.07, 1.52],
+      [0.07, 1.507],
     ],
     lift: 0.019,
   })

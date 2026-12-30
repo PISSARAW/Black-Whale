@@ -134,7 +134,7 @@ export function addLuzurusFace(build: HumanHeadBuild, head: Group) {
   }
   const mouth = head.getObjectByName('face-mouth') as Mesh
   mouth.material = materials.ink
-  mouth.position.y = -0.116
+  mouth.position.set(0, -0.116, 0.174)
   pointedNose(build, head)
   addStubble(build, head)
 }

@@ -140,6 +140,7 @@ export function buildHumanTrunk(build: HumanTrunkBuild): HumanTrunk {
     geometry(THREE, 'neck', () => new THREE.CylinderGeometry(0.058, 0.074, 0.2, 7)),
     skin,
   )
+  neck.name = 'human-neck'
   neck.position.y = 1.51 * frame.neck
   figure.add(neck)
 

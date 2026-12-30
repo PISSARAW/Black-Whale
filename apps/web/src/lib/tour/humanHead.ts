@@ -86,6 +86,7 @@ export function buildHumanHead(build: HumanHeadBuild): Group {
     melody ? 0.94 : profile.face === 'round' ? 1.02 : 1.12,
     melody ? 1.02 : 0.94,
   )
+  skull.name = 'human-face'
   head.add(skull)
 
   for (const side of [-1, 1]) {

@@ -1,3 +1,4 @@
+import { projectFaceInk } from './mangaFaceInk'
 import type { BufferGeometry, Group } from 'three'
 import type { HumanHeadBuild } from './humanHead'
 import type { HumanClothesBuild } from './humanClothes'
@@ -12,17 +13,17 @@ export function addVergeiAngularFaceAndHair(build: HumanHeadBuild, head: Group):
       const parts: BufferGeometry[] = []
       for (const side of [-1, 1]) {
         parts.push(
-          new THREE.PlaneGeometry(0.004, 0.082)
+          new THREE.PlaneGeometry(0.004, 0.082, 1, 8)
             .rotateZ(side * 0.61)
             .translate(side * 0.105, -0.047, 0.178),
         )
         parts.push(
-          new THREE.PlaneGeometry(0.004, 0.054)
+          new THREE.PlaneGeometry(0.004, 0.054, 1, 8)
             .rotateZ(side * -0.28)
             .translate(side * 0.069, -0.096, 0.183),
         )
       }
-      return mergeHumanDetails(parts)
+      return projectFaceInk(build, head, mergeHumanDetails(parts))
     }),
     glow(0x655046, 0.82),
   )

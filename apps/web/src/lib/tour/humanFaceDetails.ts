@@ -42,10 +42,7 @@ export function addFaceDetails(build: HumanHeadBuild, head: Group): void {
   if (seen.human?.role === 'morena' || seen.human?.role === 'silent-majority') return
   const relief = new THREE.Mesh(
     geometry(THREE, 'face:relief', () =>
-      mergeHumanDetails([
-        new THREE.SphereGeometry(0.016, 8, 6).scale(0.6, 2.7, 0.7).translate(0, 0.003, 0.176),
-        new THREE.SphereGeometry(0.028, 8, 6).scale(0.95, 0.32, 0.24).translate(0, -0.107, 0.165),
-      ]),
+      new THREE.SphereGeometry(0.016, 8, 6).scale(0.6, 2.7, 0.7).translate(0, 0.003, 0.176),
     ),
     materials.skin,
   )

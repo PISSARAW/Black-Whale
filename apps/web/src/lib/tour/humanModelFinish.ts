@@ -2,6 +2,8 @@ import type { BufferGeometry, Group, Mesh } from 'three'
 import type { HumanFigure, HumanFigureBuild } from './humanFigure'
 import type { HumanProfile } from './humanProfiles'
 import { mangaLikeness, type MangaEyes } from './mangaLikeness'
+import { fitHumanJaw } from './humanJawFit'
+import { prepareExpressionMouth } from './expressions/mouthGeometry'
 import { mergeHumanDetails } from './humanDetailGeometry'
 
 type Three = HumanFigureBuild['THREE']
@@ -37,17 +39,28 @@ function geometry(THREE: Three, key: string, make: () => BufferGeometry): Buffer
 /** Shared close-up finish, attached to the existing head and eye joints. */
 export function finishHumanModel(options: FinishOptions): void {
   const { model, profile } = options
-  // These two heads already have separately authored contours and eyes.
-  if (!profile.likeness || ['kurapika', 'morena-prudo'].includes(profile.likeness)) return
   const eye = model.root.getObjectByName('face-eye-left')
   if (!eye?.parent) return
+  const head = eye.parent as Group
+  fitHumanJaw(options.THREE, head)
+  prepareSpeakingMouth(options, head)
+  // These two heads already have separately authored contours and eyes.
+  if (!profile.likeness || ['kurapika', 'morena-prudo'].includes(profile.likeness)) return
   // Keep the existing rig node names for authored animations and older callers.
   if (eye.getObjectByName('clash-eyelid-contours')) return
-  const head = eye.parent as Group
   finishEyes(options)
   // Bandages and the high skull collar are physical occluders, not skin.
   if (!['bonolenov-ndongo', 'feitan-portor', 'hisoka'].includes(profile.likeness))
     finishFace(options, head)
+}
+
+function prepareSpeakingMouth({ THREE, profile }: FinishOptions, head: Group) {
+  const mouth = head.getObjectByName('face-mouth') as Mesh | undefined
+  if (!mouth?.visible || mouth.userData.expressionTeeth) return
+  // Masks and Melody's native tooth group retain their own expression policy.
+  if (['feitan-portor', 'bonolenov-ndongo', 'illumi', 'melody'].includes(profile.likeness ?? ''))
+    return
+  prepareExpressionMouth({ THREE, head, mouth })
 }
 
 function finishEyes({ THREE, glow, model, profile }: FinishOptions): void {
@@ -146,16 +159,7 @@ function finishFace(options: FinishOptions, head: Group): void {
             .translate(side * 0.009 * look.nose, -0.059, 0.179),
         )
       }
-      // Benjamin's articulated lips already draw the lower edge.
-      if (profile.likeness === 'prince-benjamin') return mergeHumanDetails(parts)
-      const mouthRadius = look.jaw + (look.cheek * 0.88 - look.jaw) * 0.4
-      parts.push(
-        new THREE.PlaneGeometry(look.mouth * 0.56, 0.0015).translate(
-          0,
-          -0.12,
-          Math.min(0.171, mouthRadius * 1.32) + 0.003,
-        ),
-      )
+      // The lower edge belongs to the animated mouth, never to the static face.
       return mergeHumanDetails(parts)
     }),
     glow(skinShade, 1),

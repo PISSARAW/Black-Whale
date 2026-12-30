@@ -1,3 +1,4 @@
+import { projectFaceInk } from './mangaFaceInk'
 import type { Group, Mesh } from 'three'
 import type { HumanHeadBuild } from './humanHead'
 import { mergeHumanDetails } from './humanDetailGeometry'
@@ -94,18 +95,7 @@ export function addBenjaminDetails(build: HumanHeadBuild, head: Group) {
             .translate(side * 0.12, -0.09, 0.174),
         )
       }
-      const folds = mergeHumanDetails(parts)
-      const points = folds.getAttribute('position')
-      const surface = new THREE.Mesh(skin.geometry, skin.material)
-      const ray = new THREE.Raycaster()
-      ray.ray.direction.set(0, 0, -1)
-      for (let i = 0; i < points.count; i++) {
-        ray.ray.origin.set(points.getX(i), points.getY(i), 1)
-        const hit = ray.intersectObject(surface)[0]
-        if (hit) points.setZ(i, hit.point.z + 0.002)
-      }
-      folds.computeVertexNormals()
-      return folds
+      return projectFaceInk(build, head, mergeHumanDetails(parts))
     }),
     glow(0x79604c, 0.65),
   )

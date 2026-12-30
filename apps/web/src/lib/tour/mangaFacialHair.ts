@@ -11,7 +11,7 @@ function beard(THREE: Three, options: { full: boolean; long: boolean }) {
     ? {
         step: 0.021,
         width: 0.021,
-        top: -0.12,
+        top: -0.141,
         next: -0.18,
         middle: options.long ? -0.55 : -0.24,
         end: options.long ? -0.85 : -0.32,
@@ -20,7 +20,7 @@ function beard(THREE: Three, options: { full: boolean; long: boolean }) {
   const parts: BufferGeometry[] = []
   if (options.full)
     parts.push(
-      new THREE.SphereGeometry(1, 12, 8).scale(0.075, 0.06, 0.015).translate(0, -0.145, 0.19),
+      new THREE.SphereGeometry(1, 12, 8).scale(0.075, 0.046, 0.015).translate(0, -0.18, 0.19),
     )
   for (let i = -6; i <= 6; i++) {
     const x = i * shape.step

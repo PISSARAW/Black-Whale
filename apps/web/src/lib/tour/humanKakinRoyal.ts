@@ -82,7 +82,7 @@ export function buildKakinCrown(hang: KakinHang): void {
     key: 'sig:kakin-double-chin',
     make: () => new THREE.SphereGeometry(0.13, 8, 5),
     material: paint.skin,
-    at: [0, -0.1, 0.08],
+    at: [0, -0.162, 0.072],
     scale: [1.12, 0.45, 0.95],
     name: 'kakin-double-chin',
   })
@@ -134,8 +134,8 @@ export function buildKakinRobe(hang: KakinHang): void {
     key: 'attire:kakin-pectoral-collar',
     make: () => new THREE.TorusGeometry(0.21, 0.018, 4, 16, Math.PI),
     material: paint.accent,
-    at: [0, 1.39, 0.1],
-    turn: [0.4, 0, 0],
+    at: [0, 1.365, 0.145],
+    turn: [0.98, 0, 0],
   })
 
   // Ceinture d'apparat et boucle circulaire médaillon

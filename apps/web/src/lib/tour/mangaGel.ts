@@ -82,8 +82,14 @@ export function addGelFace(build: HumanHeadBuild, head: Group) {
   const lips = new THREE.Mesh(
     geometry(THREE, 'manga:gel-lipstick', () =>
       mergeHumanDetails([
-        new THREE.SphereGeometry(1, 16, 10).scale(0.031, 0.009, 0.007).translate(0, -0.104, 0.169),
-        new THREE.SphereGeometry(1, 16, 10).scale(0.027, 0.011, 0.007).translate(0, -0.12, 0.169),
+        new THREE.SphereGeometry(1, 16, 10)
+          .scale(0.031, 0.009, 0.007)
+          .rotateX(0.9)
+          .translate(0, -0.106, 0.121),
+        new THREE.SphereGeometry(1, 16, 10)
+          .scale(0.027, 0.011, 0.007)
+          .rotateX(0.9)
+          .translate(0, -0.116, 0.107),
       ]),
     ),
     glow(0x8c4d67, 1),

@@ -130,8 +130,8 @@ export function addMangaWaistcoat(build: HumanClothesBuild) {
     panel(
       'hisoka-open-neck',
       [
-        [-0.045, 1.522],
-        [0.047, 1.522],
+        [-0.045, 1.509],
+        [0.047, 1.509],
         [0.04, 1.459],
         [0, 1.376],
         [-0.03, 1.46],

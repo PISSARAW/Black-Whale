@@ -1,3 +1,4 @@
+import { projectFaceInk } from './mangaFaceInk'
 import type { BufferGeometry, Group } from 'three'
 import type { HumanHeadBuild } from './humanHead'
 import { mergeHumanDetails } from './humanDetailGeometry'
@@ -40,17 +41,17 @@ export function addSaquelleFace(build: HumanHeadBuild, head: Group): void {
       const parts: BufferGeometry[] = []
       for (const side of [-1, 1]) {
         parts.push(
-          new THREE.PlaneGeometry(0.004, 0.075)
+          new THREE.PlaneGeometry(0.004, 0.075, 1, 8)
             .rotateZ(side * 0.72)
             .translate(side * 0.105, -0.035, 0.181),
         )
         parts.push(
-          new THREE.PlaneGeometry(0.004, 0.045)
+          new THREE.PlaneGeometry(0.004, 0.045, 1, 8)
             .rotateZ(side * -0.3)
             .translate(side * 0.073, -0.082, 0.184),
         )
       }
-      return mergeHumanDetails(parts)
+      return projectFaceInk(build, head, mergeHumanDetails(parts))
     }),
     glow(0x72564b, 0.78),
   )
@@ -72,7 +73,8 @@ export function addSaquelleFace(build: HumanHeadBuild, head: Group): void {
     glow(0x815851, 0.96),
   )
   lips.name = 'saquelle-thick-lips'
-  lips.position.set(0, -0.104, 0.184)
+  lips.position.set(0, -0.104, 0.141)
+  lips.rotation.x = 0.53
   head.add(lips)
 
   const stubble = new THREE.Mesh(
@@ -85,7 +87,7 @@ export function addSaquelleFace(build: HumanHeadBuild, head: Group): void {
               .rotateZ(strand * 0.12)
               .translate(strand * 0.015, -0.13 - row * 0.017, 0.178 - row * 0.004),
           )
-      return mergeHumanDetails(parts)
+      return projectFaceInk(build, head, mergeHumanDetails(parts))
     }),
     glow(0x635348, 0.8),
   )

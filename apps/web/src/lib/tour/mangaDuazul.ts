@@ -32,6 +32,7 @@ export function addDuazulGentleFaceAndWaves(build: HumanHeadBuild, head: Group):
         false,
       ),
   )
+  mouth.userData.expressionCurve = true
   mouth.position.set(0, -0.1, 0.172)
 
   for (const side of [-1, 1]) {

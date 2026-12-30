@@ -164,7 +164,7 @@
 <style>
   .hero {
     position: relative;
-    isolation: isolate;
+    z-index: 1;
     display: flex;
     min-height: max(34rem, calc(100svh - var(--header-height)));
     align-items: center;

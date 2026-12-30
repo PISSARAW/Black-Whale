@@ -7,7 +7,7 @@
     view,
     children,
   }: {
-    view: 'clash' | 'fighter' | 'knowledge' | 'investigation' | 'hunt-editor' | 'earth'
+    view: 'clash' | 'fighter' | 'knowledge' | 'investigation' | 'hunt-editor' | 'earth' | 'cinema'
     children: Snippet
   } = $props()
   let scrollY = $state(0)

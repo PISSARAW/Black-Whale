@@ -1,12 +1,19 @@
-import { arabicTourLink } from '$lib/reading/arabicTour'
+import {
+  archiveFooter,
+  archiveHeader,
+  documentStyles,
+  languageLink,
+  marks,
+  tourLink,
+} from '$lib/archive/document.server'
 import { mapEditions, type MapEdition } from '$lib/server/mapEditions'
 import { mapAlternates } from '$lib/reading/mapLanguages'
-import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
+import { absoluteUrl } from '$lib/seo/config'
 import { escapeXml as esc } from '$lib/seo/xml'
 import { relations } from '$lib/server/warRelations'
 import { guideLanguages } from '$lib/reading/guideLanguages'
 import names from '../../../../../../data/reading/voyage-names.json'
-import styles from './map.css?raw'
+import styles from './map.css?inline'
 
 const regions = ['banquet-hall', 't2-justice', 't3-hospital', 't4-xiyu', 't5-warehouses']
 const kinds = { conflict: 0, alliance: 1, cooperation: 2, control: 3, patronage: 3 }
@@ -91,40 +98,62 @@ function both(path: string) {
   const link = esc(path)
   return `<span dir="ltr"><a hreflang="en" href="${link}">EN</a> · <a hreflang="fr" href="/fr${link}">FR</a></span>`
 }
-function diagram({ decks, edges, edition: { copy } }: MapPage) {
-  const floors = decks
+const rooms = [
+  'tier-1-banquet-hall',
+  'tier-2-ministry-of-justice',
+  'tier-3-central-hospital',
+  'tier-4-xi-yu-family-office',
+  'tier-5-warehouse',
+]
+function floors({ decks, edition: { copy } }: MapPage) {
+  if (!decks.length) return ''
+  const entries = decks
     .map(
       ({ tier, path, label, place }) =>
-        `<details id="tier-${tier}"><summary>${esc(label)} · ${esc(place)}</summary>${both(path)}</details>`,
+        `<details id="tier-${tier}"><summary>
+      <img alt="" width="90" height="58" src="/photos/rooms/${rooms[tier - 1]}.webp">
+      <span><small>${esc(label)}</small><strong>${esc(place)}</strong></span>
+    </summary><div>${marks.map} ${both(path)}</div></details>`,
     )
     .join('')
+  return `<section class="decks" aria-label="${esc(copy.title)}">${entries}</section>`
+}
+
+function chart({ edges, edition: { copy } }: MapPage) {
   const rows = edges
     .map(
       ({ from, to, kind, chapter, href }) =>
         `<li><bdi>${esc(from)}</bdi><span>${esc(kind)}</span><bdi>${esc(to)}</bdi><a href="${href}">${esc(copy.chapter)} <bdi>${chapter}</bdi></a></li>`,
     )
     .join('')
-  return `<section class="decks">${floors}</section><h2>${esc(copy.graph)}</h2><ol>${rows}</ol><p>${both('/relationships')}</p>`
+  return `<section class="chart" id="relationships">
+    <div><h2>${esc(copy.graph)}</h2>${both('/relationships')}</div><ol>${rows}</ol>
+    </section>`
 }
+
 export function mapHtml(map: MapPage) {
   const {
     edition: { copy, path, code, tag },
     guide,
   } = map
-  const menu = mapEditions
-    .map(
-      (item) =>
-        `<a dir="auto" lang="${item.tag}" hreflang="${item.tag}" href="${item.path}" ${code === item.code ? 'aria-current="page"' : ''}>${esc(item.copy.label)}</a>`,
-    )
+  const tools = `<a href="${path}.txt">TXT ↓</a>`
+  const languages = mapEditions
+    .map((item) => languageLink({ ...item, label: item.copy.label }, code))
     .join('')
+  const back = guide
+    ? `<a class="document-link" href="${guide}">${marks.route} ${esc(copy.label)} · Black Whale 01</a>`
+    : ''
   return `<!doctype html><html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${metadata(map)}<style>${styles}</style></head>
- <body><header><a href="${code === 'fr' ? '/fr' : '/'}">${SITE_NAME}</a><a href="${path}.txt">TXT</a></header>
- <nav>${menu}</nav><main><h1>${esc(copy.title)}</h1><p>${esc(copy.description)}</p>
- ${code === 'pt-br' ? '<p><a href="/pt-br/black-whale/tour">Visita virtual ao Black Whale em 3D</a></p>' : code === 'es' ? '<p><a href="/es/black-whale/tour">Visita virtual al Black Whale en 3D</a></p>' : code === 'ar' ? arabicTourLink : ''}
- ${diagram(map)}
- <p>${guide ? `<a href="${guide}">${esc(copy.label)} · Black Whale 01</a> · ` : ''}${both('/ship')}</p></main>
- <footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · <a href="https://github.com/PISSARAW/Black-Whale">Ginks</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer></body></html>`
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${metadata(map)}${documentStyles(styles)}</head>
+ <body class="archive-reader" data-archive-view="deck-map">${archiveHeader({ code, label: copy.label, languages, tools })}
+ <div class="archive-inner"><main>
+ <section class="document-hero"><div>
+ <small class="ar-tag" dir="ltr">Black Whale 01 / ${esc(copy.tier)}${map.decks.length ? ` × ${map.decks.length}` : ''}</small>
+ <h1>${esc(copy.title)}</h1><p>${esc(copy.description)}</p>
+ <div class="map-tools"><a href="#relationships" class="ar-primary">${esc(copy.graph)} ↓</a>
+ <div>${marks.map} ${both('/ship')}</div></div>
+ ${back}${tourLink(code)}</div>${floors(map)}</section>
+ ${chart(map)}</main>${archiveFooter()}</div></body></html>`
 }
 export function mapText({ edition: { copy, path }, decks, edges }: MapPage) {
   return [

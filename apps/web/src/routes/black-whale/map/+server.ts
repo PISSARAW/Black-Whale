@@ -17,7 +17,7 @@ export const GET: RequestHandler = ({ url, cookies }) => {
     'cache-control': limit === undefined ? 'public, max-age=3600' : 'private, no-store',
     vary: 'Cookie',
     'content-security-policy':
-      "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+      "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
   })
   if (plain || limit !== undefined) headers.set('x-robots-tag', 'noindex')
   return new Response(plain ? mapText(map) : mapHtml(map), { headers })

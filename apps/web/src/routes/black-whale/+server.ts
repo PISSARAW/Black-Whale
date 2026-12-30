@@ -16,7 +16,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
     'content-language': edition.tag,
     'cache-control': limit === undefined ? 'public, max-age=3600' : 'private, no-store',
     'content-security-policy':
-      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     vary: 'Cookie',
   })
   if (plain || limit !== undefined) headers.set('x-robots-tag', 'noindex')

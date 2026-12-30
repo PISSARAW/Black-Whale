@@ -13,7 +13,8 @@ import editions from './editions.json'
 import fieldwork from './fieldwork.json'
 import fieldSources from './fieldSources.json'
 import references from './references.json'
-import css from './study.css?raw'
+import { archiveHeader, documentStyles, languageLink } from '$lib/archive/document.server'
+import css from './study.css?inline'
 import original from './original.html?raw'
 
 const languages = theoryLanguages(earthTheoryPath)
@@ -60,6 +61,10 @@ function bibliography(title: string, entries: { name: string; url: string }[]) {
   )
 }
 
+function originalPath(suffix: string) {
+  return '/fr' + earthTheoryPath + (suffix ? suffix + '&amp;' : '?') + 'original=fr'
+}
+
 export function studyPage(code: string, suffix: string, chapter: number) {
   const language = languages.find((item) => item.code === code)
   if (!language) error(404)
@@ -82,11 +87,29 @@ export function studyPage(code: string, suffix: string, chapter: number) {
   const alternates = languages
     .map((item) => `<link rel="alternate" hreflang="${item.tag}" href="${absoluteUrl(item.path)}">`)
     .join('')
-  const navigation = languages
-    .map(
-      (item) =>
-        `<a lang="${item.tag}" hreflang="${item.tag}" href="${item.path + suffix}" ${item.code === code ? 'aria-current="page"' : ''}>${esc(copy(item.code).name)}</a>`,
-    )
+  const bar = archiveHeader({
+    code,
+    label: c.name,
+    tools: `<a href="${root}/theories${suffix}">← ${esc(c.theories)}</a>`,
+    languages: languages
+      .map((item) =>
+        languageLink({ ...item, path: item.path + suffix, label: copy(item.code).name }, code),
+      )
+      .join(''),
+  })
+  const sections = [
+    c.shoreTitle,
+    c.humanTitle,
+    c.lakeTitle,
+    c.arrivalTitle,
+    c.planetTitle,
+    c.skyTitle,
+    f.horizonTitle,
+    f.seasons,
+    f.verdict,
+  ]
+  const contents = sections
+    .map((name, i) => `<a href="#study-${i + 1}"><bdi>0${i + 1}</bdi> ${esc(name)}</a>`)
     .join('')
   const format = new Intl.NumberFormat(tag, { maximumFractionDigits: 0 })
   const base = humanKm.width
@@ -112,27 +135,34 @@ export function studyPage(code: string, suffix: string, chapter: number) {
 <link rel="alternate" hreflang="x-default" href="${absoluteUrl(earthTheoryPath)}">
 <meta property="og:type" content="article"><meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(c.intro)}"><meta property="og:url" content="${canonical}">
-<style>${css}</style><script defer src="/earth-theory.js"></script></head>
-<body><header><nav><a href="${root}/theories${suffix}">← ${esc(c.theories)}</a><a href="${root}/earth${suffix}">Hunter Earth ↗</a></nav>
-<nav dir="ltr" class="langs">${navigation}</nav></header>
-<main><article><small>Hunter Earth　/　${esc(c.hypothesis)}</small><h1>${esc(c.title)}</h1>
+${documentStyles(css)}<script defer src="/earth-theory.js"></script></head>
+<body class="archive-reader" data-archive-view="planet-study">${bar}
+<main class="archive-inner"><article>
+<header class="document-hero">
+<div><small class="ar-tag">Hunter Earth / ${esc(c.hypothesis)}</small><h1>${esc(c.title)}</h1>
 <p class="by">Bruney · Explore Black Whale · <time datetime="2026-12-28">2026-12-28</time> · ${esc(c.chapter)} 359${chapter >= 398 ? ' · 361 · 398' : chapter >= 361 ? ' · 361' : ''}</p>
 <p class="intro">${esc(c.intro)}</p>
-<figure><svg viewBox="0 0 640 376" role="img" aria-label="${esc(c.diagram)}">
-<rect x="20" y="18" width="600" height="340" rx="12" stroke="#90c8c0" stroke-dasharray="6 4" fill="#18474e"/>
+<a class="ar-primary document-link" href="${root}/earth${suffix}">Hunter Earth ↗</a></div>
+<img src="/earth/globe-preview.webp" alt="" width="580" height="580"></header>
+<div class="study"><nav aria-label="${esc(c.title)}">${contents}<a href="#sources">${esc(c.sources)}</a></nav>
+<div class="paper"><figure><svg viewBox="0 0 640 376" role="img" aria-label="${esc(c.diagram)}">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7abcf0" stroke-opacity=".2"/></pattern>
+<radialGradient id="ocean"><stop stop-color="#1b547d"/><stop offset="1" stop-color="#10283f"/></radialGradient></defs>
+<rect x="20" y="18" width="600" height="340" rx="12" stroke="#82bee9" stroke-dasharray="6 4" fill="url(#ocean)"/>
+<rect x="20" y="18" width="600" height="340" rx="12" fill="url(#grid)"/>
 <circle cx="320" cy="188" r="52.83" fill="#101d26" stroke="#7ee5c9" stroke-dasharray="5 3"/>
 <rect x="305.38" y="178.07" width="29.24" height="19.85" fill="#94ebd0"/>
 <circle cx="347" cy="185.3" r="5" fill="#ffd076"/>
 <path d="M347 185L410 223H465M48 297v10h100v-10" stroke="#ffd076" fill="none" stroke-width="2"/>
 <g fill="#fff" font-size="21" direction="ltr"><text x="48" y="58">600 000 × 340 000 km</text><text x="48" y="338">100 000 km</text><text x="553" y="58">N ↑</text><text x="470" y="230">●</text></g></svg>
-<figcaption>${esc(c.diagram)} · ${esc(c.lake)}　<span>■ ${esc(c.world)}</span>　◯ ${esc(c.limit)}　<b>● ${esc(c.landing)}</b></figcaption></figure>
+<figcaption>${esc(c.diagram)} · ${esc(c.lake)} <span>■ ${esc(c.world)}</span> ◯ ${esc(c.limit)} <b>● ${esc(c.landing)}</b></figcaption></figure>
 ${heading(1, c.shoreTitle)}<p>${esc(c.shore)}</p>
 ${table([
   ['338 → 342', '−15°', '≈ +6°'],
   ['148 → 342', '−34°', '≈ −7°'],
   [c.tree, '338', 'N + 11° →'],
 ])}
-<p>341 · 342 · 344　/　Ai · Brion · Hellbell · Pap · Zobae</p>
+<p>341 · 342 · 344 / Ai · Brion · Hellbell · Pap · Zobae</p>
 ${heading(2, c.humanTitle)}<p>${esc(c.human)}</p>
 ${table([
   ['Greed Island', '60 km × 710 / 79', '≈ 539 km'],
@@ -163,7 +193,7 @@ ${table([
 <p>${esc(c.scale)}</p>
 <section class="calc"><label for="width">${esc(c.world)} · ${esc(c.width)} (km)</label>
 <input id="width" type="range" min="24000" max="32000" step="1" value="${base}">
-${output}<button type="button" id="reset">${esc(c.reset)}</button></section>
+${output}<button type="button" id="reset" class="ar-primary">${esc(c.reset)}</button></section>
 ${heading(4, c.arrivalTitle)}<p>${esc(c.arrival)}</p>
 ${table([
   ['349 · 359', '→ E', '↑ N'],
@@ -192,7 +222,7 @@ ${table([
   ['Zevil · 16', '65 / 845 px'],
   ['NGL · 84', '460 / 1 920 px'],
   [c.tree + ' · 338', '○'],
-  ['1999-01-14 / 1999-01-31', '🌑 1999-01-17 · 🌕 1999-01-31'],
+  ['1999-01-14 / 1999-01-31', '● 1999-01-17 · ○ 1999-01-31'],
   [c.whale + ' · 37', '(970,565) (1015,566) (1045,570)'],
 ])}
 ${table([
@@ -240,8 +270,8 @@ ${table([
   ],
 ])}
 <p>${esc(c.conclusion)}</p>
-<h2>${esc(c.sources)}</h2>
-<p><a href="${root}/earth${suffix}">Hunter Earth ↗</a> · <a lang="${tag}" href="/fr${earthTheoryPath}${suffix || '?'}${suffix ? '&amp;' : ''}original=fr">${esc(c.original)}</a></p>
+<h2><span id="sources">10</span> ${esc(c.sources)}</h2>
+<p><a href="${root}/earth${suffix}">Hunter Earth ↗</a> · <a lang="${tag}" href="${originalPath(suffix)}">${esc(c.original)}</a></p>
 ${links(c.works, [1, 2, 3, 4, 5, 6, 20, 21, 22])}
 ${links(c.other, [0, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19])}
 ${links(
@@ -254,7 +284,7 @@ ${bibliography(
 )}
 ${links(c.images, references.map((_, i) => i).slice(36))}
 <p>${esc(c.names)} · anna-movies · hunter.noihjp · Springfield · RENOTE · Scribd · H-x-H Unlimited · Ameblo</p>
-</article></main></body></html>`
+</div></div></article></main></body></html>`
 }
 
 export const GET: RequestHandler = async ({ url, cookies }) => {

@@ -1,3 +1,4 @@
+import { readingCopy } from './readingCopy.server'
 import { observations } from './witnesses.server'
 import type { Locale } from '$lib/i18n/config'
 
@@ -348,6 +349,7 @@ export function viewpoints(slug: string, index: number, locale: Locale) {
   const [base, options]: Insight = insights[slug][index] ?? [later[key]]
   const lang = locale === 'fr' ? 0 : 1
   return {
+    ...readingCopy(key, locale),
     base: base[lang],
     personal: {
       ...observations(key, locale),

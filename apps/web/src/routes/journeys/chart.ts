@@ -1,3 +1,4 @@
+import { previewTitle } from './narrative'
 import type { Stage } from './journeyReader'
 import type { Polygon, Vec2 } from '$lib/tour/types'
 
@@ -30,12 +31,13 @@ export function marker(scene: Stage, deck: boolean) {
 export function pinPositions(scenes: Stage[], current: Stage, deck: boolean) {
   const here = marker(current, deck)
   const rest: [number, number][] = []
+  const index = scenes.indexOf(current)
   return scenes.flatMap((s, step) => {
     const point = marker(s, deck)
-    if (s === current || point.layer.drawing.id !== here.layer.drawing.id) return []
+    if (s === current || s.masked || point.layer.drawing.id !== here.layer.drawing.id) return []
     const [x, y] = point.at
     if (rest.some(([ox, oy]) => ox === x && oy === y)) return []
     rest.push([x, y])
-    return [{ x, y, step, title: s.title }]
+    return [{ x, y, step, title: step > index ? previewTitle(s) : s.title }]
   })
 }

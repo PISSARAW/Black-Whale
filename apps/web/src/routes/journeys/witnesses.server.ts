@@ -1,3 +1,4 @@
+import { perspectives } from './perspectives.server'
 import type { Locale } from '$lib/i18n/config'
 type Pair = [string, string]
 type Notes = Record<string, Pair>
@@ -209,14 +210,14 @@ const witnesses: Record<string, Notes> = {
   },
   'melody.3': {
     'prince-fugetsu': [
-      'Fugetsu voit le visage de sa sœur. Le corps de Kacho est resté dans la capsule.',
-      'Fugetsu sees her sister’s face. Kacho’s body remains in the pod.',
+      'Fugetsu reconnaît le visage de sa sœur. Elle n’a pas vu ce qui s’est passé dans la capsule.',
+      'Fugetsu recognises her sister’s face. She did not see what happened inside the pod.',
     ],
   },
   'theta.1': {
     theta: [
-      'Theta voit le prince tomber. La suite va contredire ce qu’elle vient de voir.',
-      'Theta sees the prince fall. What follows contradicts what she saw.',
+      'Pour Theta, le prince est déjà à terre lorsque la flûte retentit.',
+      'As far as Theta can see, the prince is already down when the flute sounds.',
     ],
     'prince-tserriednich': [
       'Le prince garde les yeux fermés pendant l’exercice de Zetsu.',
@@ -300,6 +301,9 @@ const witnesses: Record<string, Notes> = {
 }
 export function observations(key: string, locale: Locale) {
   return Object.fromEntries(
-    Object.entries(witnesses[key] ?? {}).map(([id, pair]) => [id, pair[locale === 'fr' ? 0 : 1]]),
+    Object.entries({ ...perspectives[key], ...witnesses[key] }).map(([id, pair]) => [
+      id,
+      pair[locale === 'fr' ? 0 : 1],
+    ]),
   )
 }

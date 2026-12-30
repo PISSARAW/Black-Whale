@@ -2,6 +2,8 @@
   import { base } from '$app/paths'
   import { locale } from '$lib/i18n'
   import { scenePhoto, type Mode, type Stage } from './journeyReader'
+  import type { Track } from './track'
+  import { offscreen } from './mapPeople'
   import DeckShift from './DeckShift.svelte'
   import SceneMap from './SceneMap.svelte'
   import SceneThree from './SceneThree.svelte'
@@ -9,10 +11,8 @@
   let {
     stage,
     stages,
-    portrait,
-    observer,
+    track,
     follow,
-    history,
     mode,
     switchTo,
     jump,
@@ -22,9 +22,7 @@
   }: {
     stage: Stage
     stages: Stage[]
-    portrait?: string
-    observer?: string
-    history: Stage[]
+    track: Track
     follow: (id: string) => void
     mode: Mode
     switchTo: (m: Mode) => void
@@ -54,6 +52,9 @@
     )
   })
   let fr = $derived($locale === 'fr')
+  let observer = $derived(track.active?.id)
+  let history = $derived(track.path.slice(0, track.position + 1).map((s) => s.stage))
+  let missing = $derived(observer && offscreen(history, observer, fr))
   let yaw = $state(0)
   let departure = $derived(stage.lens.space === 'kakin-departure-festival')
   let still = $derived(scenePhoto(stage, observer))
@@ -80,12 +81,23 @@
     {#if departure}
       <Departure mini={false} {jump} />
     {:else}
-      <SceneMap {stage} {stages} {observer} {follow} {history} {portrait} {jump} {pause} />
+      <SceneMap
+        {stage}
+        {stages}
+        {observer}
+        {follow}
+        {history}
+        choices={track.choices}
+        {jump}
+        {pause}
+      />
     {/if}
   {:else}
     <SceneThree {stage} {observer} {pause} bind:yaw />
   {/if}
-  {#if mode === 'scene' && !departure && !stage.masked}
+  {#if missing}
+    <span class="absence">{track.active?.name} · {missing}</span>
+  {:else if mode === 'scene' && !departure && !stage.masked}
     <span class="reconstruction">{fr ? 'Reconstitution' : 'Reconstruction'}</span>
   {/if}
   {#if mode !== 'map'}
@@ -121,6 +133,29 @@
 </div>
 
 <style>
+  .absence {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 70px);
+    padding: 0.4rem 0.6rem;
+    color: #ffe3a3;
+    background: #07151af0;
+    border-radius: 4px;
+    pointer-events: none;
+    font: 520 0.8rem/1.35 var(--font-sans);
+  }
+  [data-mode='3d'] .absence {
+    max-width: calc(100% - 176px);
+  }
+  [data-mode='map'] .absence {
+    top: auto;
+    bottom: 10px;
+  }
+  .viewport[data-mode='map']:has(.absence) :global(.map-label),
+  .viewport[data-mode='3d']:has(.absence) :global(.reconstruction) {
+    display: none;
+  }
   .reconstruction {
     position: absolute;
     top: 10px;
@@ -199,6 +234,10 @@
     }
   }
   @media (max-width: 940px) {
+    .viewport:not(.large)[data-mode='map'] {
+      aspect-ratio: auto;
+      height: clamp(245px, 36dvh, 390px);
+    }
     .viewport:not(.large) {
       aspect-ratio: 1.8;
     }

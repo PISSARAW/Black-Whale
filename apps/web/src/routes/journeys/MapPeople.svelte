@@ -2,30 +2,32 @@
   import { locale } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { passengerPhoto } from '$lib/photos'
-  import { part } from './mapPeople'
+  import { part, visibleCast } from './mapPeople'
+  import { project, type Projection } from './mapFrame'
+  import type { Track } from './track'
   import type { Stage } from './journeyReader'
 
   let {
     stage,
     observer,
     geometry,
+    choices,
     follow,
     pause,
     active = $bindable(''),
   }: {
     stage: Stage
     observer?: string
-    geometry: { width: number; height: number; ratio: number; k: number; tx: number; ty: number }
+    geometry: Projection
+    choices: Track['choices']
     follow?: (id: string) => void
     pause?: () => void
     active?: string
   } = $props()
   let fr = $derived($locale === 'fr')
-  let actors = $derived(
-    stage.cast.people.filter((p) => !p.witness || !observer || observer === p.witness),
-  )
+  let actors = $derived(visibleCast(stage, observer))
   let selected = $derived(actors.find((p) => p.characterId === active))
-  let canFollow = $derived(stage.people.some((p) => p.id === active))
+  let target = $derived(choices.find((p) => p.id === active)?.target.stage)
   let photo = $derived(active && passengerPhoto(active))
   let trigger: HTMLButtonElement | undefined
   function select(e: MouseEvent, id: string) {
@@ -42,18 +44,11 @@
     e.preventDefault()
     close()
   }
-  function offset(at: readonly number[]) {
-    const { width, height, ratio, k, tx, ty } = geometry
-    return {
-      x: width / 2 + (tx + at[0] * k - 260) * ratio,
-      y: height / 2 + (ty + at[1] * k - 150) * ratio,
-    }
-  }
 </script>
 
 <svelte:window onkeydown={escape} />
 {#each actors as actor (actor.characterId)}
-  {@const pos = offset(actor.at)}
+  {@const pos = project(geometry, actor.at)}
   {@const id = actor.characterId}
   {#if pos.x > 0 && pos.x < geometry.width && pos.y > 0 && pos.y < geometry.height}
     <button
@@ -62,7 +57,7 @@
       class:documented={actor.source === 'panel'}
       style:left={pos.x + 'px'}
       style:top={pos.y + 'px'}
-      style:--size={Math.min(32, Math.max(14, geometry.k * geometry.ratio * 1.12)) + 'px'}
+      style:--size={Math.min(36, Math.max(24, geometry.k * 1.08)) + 'px'}
       title={actor.name}
       aria-label={(fr ? 'Identifier ' : 'Identify ') + actor.name}
       aria-pressed={active === id}
@@ -91,7 +86,7 @@
       >
     </div>
     <p>{part(selected, stage, fr)}</p>
-    {#if canFollow && follow}
+    {#if target && follow}
       <button
         class="pick"
         onclick={() => {
@@ -100,11 +95,13 @@
         }}
       >
         <ShipIcon name="character" />
-        {active === observer
-          ? fr
-            ? 'Arrêter le suivi'
-            : 'Stop following'
-          : (fr ? 'Suivre ' : 'Follow ') + selected.name}
+        {#if target !== stage}
+          {fr ? 'Rejoindre' : 'Join'} {selected.name} · Ch. {target.chapter}
+        {:else if active === observer}
+          {fr ? 'Arrêter le suivi' : 'Stop following'}
+        {:else}
+          {fr ? 'Suivre' : 'Follow'} {selected.name}
+        {/if}
       </button>
     {/if}
   </section>
@@ -124,7 +121,7 @@
   .person-pin::before {
     content: '';
     border-radius: 50%;
-    width: clamp(6px, 0.75cqw, 10px);
+    width: clamp(10px, 1.5cqw, 14px);
     aspect-ratio: 1;
     background: #edeada;
     border: 1px solid #142932;

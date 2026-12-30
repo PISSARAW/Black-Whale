@@ -4,8 +4,7 @@
     color: var(--accent-gold-bright);
     margin-block: 0.4rem;
   }
-  &.playing .story .lead,
-  &.playing .story-tools .stepper {
+  &.playing .story .lead {
     display: none;
   }
   &.playing .story #journey-title {
@@ -109,5 +108,42 @@
     & .stages li a:not([aria-current]):hover strong {
       color: var(--text-primary);
     }
+  }
+}
+
+.journey-desk {
+  & .story .stages li:has(.revisit) a {
+    padding-bottom: 0;
+  }
+  & .revisit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent-gold-bright);
+    font: 520 0.85rem/1.35 var(--font-sans);
+    min-height: 38px;
+    text-align: left;
+  }
+  & .stages .revisit {
+    margin: 0 0 0.6rem 1.65rem;
+  }
+  & .revisit:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  & .revisit svg {
+    width: 16px;
+  }
+  & .guide-note > div {
+    max-height: 33dvh;
+    overflow: auto;
+  }
+  & .story .stages li:has(~ li [aria-current]) a::before {
+    border-color: var(--accent-gold);
+    background-color: var(--accent-gold);
+  }
+  & .story .stages li:has([aria-current]) ~ li strong {
+    color: var(--text-secondary);
+    font-weight: 450;
   }
 }

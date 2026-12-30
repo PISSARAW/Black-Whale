@@ -5,8 +5,8 @@ const links: Record<string, [string, string]> = {
     'After the guards are found, Kurapika brings the delegations together in the same suite.',
   ],
   '369-370': [
-    'Le cours continue. Loberry est la seule élève à voir la poupée.',
-    'The lesson continues. Loberry is the only student who can see the doll.',
+    'La leçon vient de commencer dans le salon de Woble.',
+    'The lesson has just begun in Woble’s lounge.',
   ],
   '370-371': [
     'Après l’attaque, les élèves restés dans le salon reprennent leur formation.',

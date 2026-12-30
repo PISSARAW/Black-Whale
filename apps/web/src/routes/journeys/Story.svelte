@@ -3,9 +3,11 @@
   import { page } from '$app/state'
   import { link, locale } from '$lib/i18n'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
-  import { passengerPhoto } from '$lib/photos'
+  import type { Snippet } from 'svelte'
+  import FollowMenu from './FollowMenu.svelte'
+  import { comparison, narrative, previewTitle } from './narrative'
   import { resources, type Filters, type Journey, type Mode } from './journeyReader'
-  import { closest, linkTo, tracks, type Stop } from './track'
+  import { linkTo, tracks, type Stop } from './track'
   import SceneWindow from './SceneWindow.svelte'
   import './story.css'
   import './guide.css'
@@ -21,6 +23,7 @@
     filters,
     detail,
     journeys,
+    related,
     playing = $bindable(false),
   }: {
     playing?: boolean
@@ -29,17 +32,23 @@
     filters: Filters
     detail: boolean
     journeys: Journey[]
+    related: Snippet
   } = $props()
   let fr = $derived($locale === 'fr')
   let stage = $derived(item.stages[step]!)
   let current = $derived({ item, stage, step })
   let track = $derived(tracks(journeys, current, filters.follow))
-  let history = $derived(track.path.slice(0, track.position + 1).map((s) => s.stage))
   let mode = $derived(filters.view ?? 'scene')
   let groups = $derived(resources(item, fr, stage))
   let focus = $derived(track.active ?? stage.people[0])
-  let note = $derived(track.active ? (stage.note.personal[track.active.id] ?? stage.note.base) : '')
-  let portrait = $derived(focus && passengerPhoto(focus.id))
+  let personal = $derived(track.active && stage.note.personal[track.active.id])
+  let note = $derived(
+    track.active
+      ? (personal ?? (fr ? 'Observation commune · ' : 'Shared observation · ') + stage.note.base)
+      : '',
+  )
+  let compare = $derived(comparison(stage, track.active?.id))
+  let text = $derived(narrative(stage, track.active?.id))
   let labels = $derived(
     fr ? { scene: 'Scène', map: 'Carte', '3d': '3D' } : { scene: 'Scene', map: 'Map', '3d': '3D' },
   )
@@ -51,7 +60,7 @@
   let entries = $derived(
     track.path.map((s, i) => ({
       id: s.item.slug + '-' + s.step,
-      title: s.stage.title,
+      title: i > track.position ? previewTitle(s.stage) : s.stage.title,
       chapter: { number: s.stage.chapter },
       sequence: i + 1,
     })),
@@ -98,7 +107,7 @@
   function follow(id: string) {
     pause()
     const choice = track.choices.find((p) => p.id === id)
-    const stop = choice ? closest(choice.stops, current) : current
+    const stop = choice?.target ?? current
     void navigate(stop, { ...filters, follow: choice?.id })
   }
   function expand() {
@@ -135,7 +144,7 @@
     if (!next) return pause()
     const timer = setTimeout(
       () => void navigate(next, filters, true),
-      Math.max(6500, (stage.text.length + note.length + (transition?.length ?? 0)) * 63),
+      Math.max(6500, (text.length + note.length + (transition?.length ?? 0)) * 63),
     )
     return () => clearTimeout(timer)
   })
@@ -154,69 +163,11 @@
     <div class="scene-sticky">
       <div class="guide-bar">
         {@render views()}
-        {#if track.choices.length}
-          <div class="person-menu">
-            <label class="follow" class:following={!!track.active}>
-              <span class="faces">
-                {#each track.active ? [track.active] : track.choices.slice(0, 3) as person (person.id)}
-                  {@const src = passengerPhoto(person.id)}
-                  {#if src}<img alt="" {src} width="26" height="26" />{:else}<span
-                      >{person.name[0]}</span
-                    >{/if}
-                {/each}
-              </span>
-              <span>{track.active?.name ?? (fr ? 'Suivre' : 'Follow')}</span>
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"
-                ><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" /></svg
-              >
-              <select
-                aria-label={fr ? 'Suivre un personnage' : 'Follow a character'}
-                value={track.active?.id ?? ''}
-                onchange={(e) => follow(e.currentTarget.value)}
-              >
-                <option value=""
-                  >{fr ? 'Toutes les étapes du parcours' : 'All journey steps'}</option
-                >
-                {#each track.choices as person (person.id)}
-                  <option value={person.id}
-                    >{person.name} · {person.stops.length}
-                    {fr
-                      ? person.stops.length === 1
-                        ? 'scène'
-                        : 'scènes'
-                      : person.stops.length === 1
-                        ? 'scene'
-                        : 'scenes'}</option
-                  >
-                {/each}
-              </select>
-            </label>
-            {#if track.active}
-              <button
-                class="unfollow"
-                onclick={() => follow('')}
-                aria-label={fr ? 'Arrêter le suivi' : 'Stop following'}
-                ><ShipIcon name="close" /></button
-              >
-            {/if}
-          </div>
-        {/if}
+        <FollowMenu {stage} {track} {follow} {pause} />
       </div>
       <figure>
         {#if !expanded}
-          <SceneWindow
-            {stage}
-            stages={item.stages}
-            {portrait}
-            observer={track.active?.id}
-            {follow}
-            {history}
-            {mode}
-            {switchTo}
-            {jump}
-            {expand}
-            {pause}
-          />
+          {@render viewer(false)}
         {:else}<div class="reserve"></div>{/if}
         <figcaption>
           <a
@@ -267,16 +218,17 @@
               data-sveltekit-replacestate={detail}
             >
               <strong
-                >{beat.chapter !== item.chapter
-                  ? 'Ch. ' + beat.chapter + ' · '
-                  : ''}{beat.title}</strong
+                >{beat.chapter !== item.chapter ? 'Ch. ' + beat.chapter + ' · ' : ''}{i > step
+                  ? previewTitle(beat)
+                  : beat.title}</strong
               >
               {#if i === step && transition}<span class="bridge">{transition}</span>{/if}
-              {#if i === step || (!playing && item.stages.length <= 4)}<span>{beat.text}</span>{/if}
+              {#if i === step}<span>{text}</span>{/if}
               {#if i === step && note}
                 <span class="observation"><ShipIcon name="eye" />{note}</span>
               {/if}
             </a>
+            {#if i === step && !expanded}{@render revisit()}{/if}
           </li>
         {/each}
       </ol>
@@ -299,6 +251,7 @@
         <a href={$link(item.paths.question)}>{fr ? 'Voir les sources' : 'View sources'} ↗</a>
       </details>
     {/if}
+    {@render related()}
     <div class="resources">
       {#each groups as group (group.title)}
         <section>
@@ -401,7 +354,7 @@
         pause()
         void navigate(s)
       }}
-      title={s.stage.title}><ShipIcon name="arrow" /></a
+      title={previous ? s.stage.title : previewTitle(s.stage)}><ShipIcon name="arrow" /></a
     >
   {:else}
     <button class:previous disabled aria-label={label}><ShipIcon name="arrow" /></button>
@@ -415,28 +368,40 @@
         ><ShipIcon name="close" /></button
       >
     </div>
-    <SceneWindow
-      large
-      {stage}
-      stages={item.stages}
-      {portrait}
-      observer={track.active?.id}
-      {follow}
-      {history}
-      {mode}
-      {switchTo}
-      {jump}
-      {expand}
-      {pause}
-    />
+    {@render viewer(true)}
     <div class="guide-note">
       <div aria-live="polite">
         <strong>{focus ? focus.name + ' · ' : ''}{stage.title}</strong>
         {#if transition}<p class="bridge">{transition}</p>{/if}
-        <p>{stage.text}</p>
+        <p>{text}</p>
         {#if note}<p class="observation">{note}</p>{/if}
+        {@render revisit()}
       </div>
       {@render controls()}
     </div>
   {/if}
 </dialog>
+
+{#snippet viewer(large: boolean)}
+  <SceneWindow
+    {large}
+    {stage}
+    stages={item.stages}
+    {track}
+    {follow}
+    {mode}
+    {switchTo}
+    {jump}
+    {expand}
+    {pause}
+  />
+{/snippet}
+
+{#snippet revisit()}
+  {#if compare && !playing}
+    <button class="revisit" onclick={() => follow(compare.id)}>
+      <ShipIcon name="swap" />{fr ? 'Revoir avec' : 'Replay with'}
+      {compare.name}
+    </button>
+  {/if}
+{/snippet}

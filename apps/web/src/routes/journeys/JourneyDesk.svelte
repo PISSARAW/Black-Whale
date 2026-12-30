@@ -317,15 +317,20 @@
                 >{followed?.name ?? item.person}</a
               >
             </div>
-            {#if position >= 0 && chapters.length > 1}
-              <nav class="stepper" aria-label={fr ? 'Changer de parcours' : 'Change journey'}>
-                {@render adjacent(chapters[position - 1], true)}
-                <span>{fr ? 'Parcours' : 'Journey'} {position + 1}/{chapters.length}</span>
-                {@render adjacent(chapters[position + 1], false)}
-              </nav>
-            {/if}
           </div>
-          <Story bind:playing {item} {step} {filters} {journeys} detail={!!target} />
+          <Story bind:playing {item} {step} {filters} {journeys} detail={!!target}>
+            {#snippet related()}
+              {#if position >= 0 && chapters.length > 1}
+                <nav
+                  class="other-journeys"
+                  aria-label={fr ? 'Changer de parcours' : 'Change journey'}
+                >
+                  {@render adjacent(chapters[position - 1], true)}
+                  {@render adjacent(chapters[position + 1], false)}
+                </nav>
+              {/if}
+            {/snippet}
+          </Story>
         </div>
       {:else}
         <div class="blank">
@@ -370,13 +375,48 @@
       ? 'Parcours suivant'
       : 'Next journey'}
   {#if to}
-    <a
-      class:previous
-      href={$link(entryFor(to, filters))}
-      aria-label={label}
-      title={label + ' · ' + to.title}><ShipIcon name="arrow" /></a
-    >
-  {:else}
-    <button class:previous disabled aria-label={label}><ShipIcon name="arrow" /></button>
+    {@const destination =
+      to.stages.find((s) => s.people.some((p) => p.id === followed?.id)) ?? to.stages[0]}
+    <a class:previous href={$link(entryFor(to, filters))}>
+      <ShipIcon name="arrow" />
+      <span><small>{label} · Ch. {destination.chapter}</small>{to.title}</span>
+    </a>
   {/if}
 {/snippet}
+
+<style>
+  .other-journeys {
+    display: flex;
+    gap: 1.5rem;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--line-default);
+  }
+  .other-journeys a {
+    flex: 0 1 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font: 500 0.91rem/1.45 var(--font-sans);
+  }
+  .other-journeys small {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+  }
+  .other-journeys a:not(.previous) {
+    flex-direction: row-reverse;
+    text-align: right;
+    margin-left: auto;
+  }
+  .other-journeys :global(svg) {
+    color: var(--accent-gold-bright);
+    width: 17px;
+  }
+  @media (max-width: 620px) {
+    .other-journeys {
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+  }
+</style>

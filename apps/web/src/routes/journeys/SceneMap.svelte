@@ -4,13 +4,16 @@
   import { move, mix, bearing } from './motion'
   import { camera, marker, pinPositions } from './chart'
   import MapPeople from './MapPeople.svelte'
-  import { trail } from './mapPeople'
+  import { trail, visibleCast } from './mapPeople'
+  import type { Track } from './track'
+  import { passengerPhoto } from '$lib/photos'
+  import { fitScene, markerLabel, project, spacedPins } from './mapFrame'
   import type { Stage } from './journeyReader'
 
   let {
     stage,
     stages,
-    portrait,
+    choices = [],
     observer,
     follow,
     history = [],
@@ -21,7 +24,7 @@
   }: {
     stage: Stage
     stages: Stage[]
-    portrait?: string
+    choices?: Track['choices']
     observer?: string
     history?: Stage[]
     follow?: (id: string) => void
@@ -34,10 +37,22 @@
   let overview = $state(false)
   let deck = $derived(overview && !!stage.chart.deck)
   let { layer, at } = $derived(marker(stage, deck))
-  let pins = $derived(pinPositions(stages, stage, deck))
-  let full = $derived(overview || mini || layer.drawing.id.startsWith('interior-'))
+  let width = $state(520),
+    height = $state(300)
+  let area = $derived(mini ? { width: 520, height: 300 } : { width, height })
+  let actors = $derived(visibleCast(stage, observer))
+  let pins = $derived(observer || mini || stage.masked ? [] : pinPositions(stages, stage, deck))
+  let route = $derived(observer && !mini && !deck ? trail(history, observer, false) : [])
+  let showHistory = $state(false)
+  let extra = $derived(showHistory ? [...route, ...pins] : [])
   let destination = $derived({
-    ...camera(layer, at, full),
+    ...(mini
+      ? camera(layer, at, true)
+      : fitScene(
+          stage,
+          actors.map((a) => a.at),
+          { ...area, overview, extra },
+        )),
     id: layer.drawing.id,
     px: at[0],
     py: at[1],
@@ -52,7 +67,8 @@
     const to = destination
     previous = to
     moving = undefined
-    if (!from || from.id !== to.id) return
+    if (!from || mini || from.id !== to.id) return
+    if (Object.entries(from).every(([key, value]) => to[key as keyof Position] === value)) return
     return move(680, (t) => {
       moving =
         t === 1
@@ -69,25 +85,31 @@
     })
   })
   let selected = $state('')
-  let route = $derived(observer && !mini ? trail(history, observer, deck) : [])
   let zoom = $state(1)
-  let width = $state(520),
-    height = $state(300)
-  let ratio = $derived(Math.max(0.01, Math.min(width / 520, height / 300)))
   let offset = $state({ x: 0, y: 0 })
-  let drag: { x: number; y: number; k: number; start: typeof offset } | null = null
+  let drag: { x: number; y: number; start: typeof offset } | null = null
   const uid = $props.id()
   let k = $derived(zoom * frame.scale)
-  let tx = $derived(260 - frame.x * k + offset.x),
-    ty = $derived(148 - frame.y * k + offset.y)
+  let tx = $derived(area.width / 2 - frame.x * k + offset.x),
+    ty = $derived(area.height / 2 - frame.y * k + offset.y)
+  let geometry = $derived({ ...area, k, tx, ty })
   let x = $derived(tx + frame.px * k),
     y = $derived(ty + frame.py * k)
-  let subject = $derived(
-    !deck && stage.cast.people.find((p) => p.characterId === (observer ?? stage.people[0]?.id)),
+  let focus = $derived(observer ?? stage.people[0]?.id)
+  let subject = $derived(!deck && !mini && actors.find((a) => a.characterId === focus))
+  let portrait = $derived(subject && passengerPhoto(subject.characterId))
+  let pin = $derived(subject && project(geometry, subject.at))
+  let occupied = $derived([{ x, y }, ...actors.map((a) => project(geometry, a.at))])
+  let badge = $derived(pin && markerLabel(pin, occupied, area))
+  let buttons = $derived(
+    showHistory
+      ? spacedPins(
+          pins.map((p) => ({ ...p, ...project(geometry, [p.x, p.y]) })),
+          badge ? [...occupied, badge] : occupied,
+          area,
+        )
+      : [],
   )
-  let pinX = $derived(subject ? tx + subject.at[0] * k : x)
-  let pinY = $derived(subject ? ty + subject.at[1] * k : y)
-  let portraitY = $derived(pinY > 72 && (pinY < y || pinY > y + 75) ? pinY - 38 : pinY + 38)
   let drawing = $derived(layer.drawing)
   const label = $derived(fr ? 'Plan du lieu' : 'Location map')
   function reset() {
@@ -98,14 +120,22 @@
   $effect(() => {
     void stage
     void overview
+    void observer
+    showHistory = false
+  })
+  $effect(() => {
+    void stage
+    void overview
+    void observer
+    void showHistory
     reset()
   })
   function pan(e: PointerEvent) {
     if (!drag) return
     const limit = (v: number, edge: number) => Math.max(-edge, Math.min(edge, v))
     offset = {
-      x: limit(drag.start.x + (e.clientX - drag.x) * drag.k, zoom * 240),
-      y: limit(drag.start.y + (e.clientY - drag.y) * drag.k, zoom * 135),
+      x: limit(drag.start.x + e.clientX - drag.x, zoom * width),
+      y: limit(drag.start.y + e.clientY - drag.y, zoom * height),
     }
   }
 </script>
@@ -113,7 +143,7 @@
 <div class="sea" class:mini bind:clientWidth={width} bind:clientHeight={height}>
   <svg
     class="plan"
-    viewBox="0 0 520 300"
+    viewBox={'0 0 ' + area.width + ' ' + area.height}
     preserveAspectRatio="xMidYMid meet"
     role="img"
     aria-label={label + ' · ' + layer.label}
@@ -121,11 +151,9 @@
       if (mini) return
       pause?.()
       selected = ''
-      const rect = e.currentTarget.getBoundingClientRect()
       drag = {
         x: e.clientX,
         y: e.clientY,
-        k: Math.max(520 / rect.width, 300 / rect.height),
         start: offset,
       }
       e.currentTarget.setPointerCapture(e.pointerId)
@@ -139,7 +167,7 @@
       </pattern>
       <clipPath id={uid + 'portrait'}><circle r="19" /></clipPath>
     </defs>
-    <rect width="520" height="300" fill={'url(#' + uid + 'grid)'} />
+    <rect width="100%" height="100%" fill={'url(#' + uid + 'grid)'} />
     <g transform={'translate(' + tx + ' ' + ty + ') scale(' + k + ')'} stroke-linejoin="round">
       <polygon
         points={drawing.hull.join(' ')}
@@ -183,7 +211,7 @@
         />
       {/if}
     {/if}
-    {#if route.length > 1}
+    {#if showHistory && route.length > 1}
       <polyline
         points={route.map((p) => tx + p.x * k + ',' + (ty + p.y * k)).join(' ')}
         stroke="#f4cf77"
@@ -226,9 +254,22 @@
       stroke="#19282d"
       stroke-width={mini ? 4 : 1.5}
     />
-    {#if !mini && portrait && !stage.masked}
-      <g transform={'translate(' + pinX + ' ' + portraitY + ')'}>
-        <path d={portraitY < pinY ? 'M-8 17 L0 30 8 17' : 'M-8 -17 L0 -30 8 -17'} fill="#f3cb73" />
+    {#each buttons as button (button.step)}
+      {#if button.x !== button.anchor.x || button.y !== button.anchor.y}
+        <line
+          x1={button.anchor.x}
+          y1={button.anchor.y}
+          x2={button.x}
+          y2={button.y}
+          stroke="#c6dddd"
+          stroke-width="1.25"
+        />
+        <circle cx={button.anchor.x} cy={button.anchor.y} r="3" fill="#c6dddd" />
+      {/if}
+    {/each}
+    {#if portrait && pin && badge}
+      <line x1={pin.x} y1={pin.y} x2={badge.x} y2={badge.y} stroke="#f3cb73" stroke-width="2" />
+      <g transform={'translate(' + badge.x + ' ' + badge.y + ')'}>
         <circle r="21.5" fill="#091115" stroke="#f3cb73" stroke-width="2" />
         <image
           href={portrait}
@@ -243,41 +284,27 @@
     {/if}
   </svg>
   {#if !mini}
-    {#each pins as pin (pin.step)}
-      {@const px = tx + pin.x * k}
-      {@const py = ty + pin.y * k}
-      {#if Math.hypot(px - x, py - y) > 32 && (!portrait || Math.hypot(px - pinX, py - portraitY) > 48) && px > 24 && px < 454 && py > 36 && py < 239}
-        <button
-          class="pin"
-          style:left={width / 2 + (px - 260) * ratio + 'px'}
-          style:top={height / 2 + (py - 150) * ratio + 'px'}
-          aria-label={pin.title}
-          title={pin.title}
-          onclick={() => jump?.(pin.step)}>{pin.step + 1}</button
-        >
-      {/if}
+    {#each buttons as button (button.step)}
+      <button
+        class="pin"
+        style:left={button.x + 'px'}
+        style:top={button.y + 'px'}
+        aria-label={button.title}
+        title={button.title}
+        onclick={() => jump?.(button.step)}>{button.step + 1}</button
+      >
     {/each}
     {#if !deck && !stage.masked}
-      <MapPeople
-        {stage}
-        {observer}
-        {pause}
-        {follow}
-        geometry={{ width, height, ratio, k, tx, ty }}
-        bind:active={selected}
-      />
+      <MapPeople {stage} {observer} {pause} {follow} {geometry} {choices} bind:active={selected} />
     {/if}
     <div class="map-label">
-      {stage.masked
-        ? fr
-          ? 'Dernier repère connu · Chambre 3101'
-          : 'Last known location · Room 3101'
-        : layer.label}
-      {#if route.length > 1}<small
-          >{fr ? ' · Positions successives' : ' · Previous positions'}</small
-        >{/if}
+      {#if stage.masked}
+        {fr ? 'Dernier repère connu · Chambre 3101' : 'Last known location · Room 3101'}
+      {:else}
+        {#if !deck}<ShipIcon name="eye" />{/if}{layer.label}
+      {/if}
     </div>
-    {#if stage.chart.deck || !drawing.id.startsWith('interior-')}
+    <div class="layers">
       <button
         class="level"
         aria-pressed={overview}
@@ -294,7 +321,29 @@
             ? 'Vue d’ensemble'
             : 'Overview'}
       </button>
-    {/if}
+      {#if pins.length || route.length > 1}
+        {@const layerName = observer
+          ? fr
+            ? 'Positions précédentes'
+            : 'Previous positions'
+          : fr
+            ? 'Étapes du parcours'
+            : 'Journey steps'}
+        <button
+          class="level"
+          aria-pressed={showHistory}
+          aria-label={layerName}
+          title={layerName}
+          onclick={() => {
+            pause?.()
+            showHistory = !showHistory
+          }}
+        >
+          <ShipIcon name="route" />
+          {observer ? (fr ? 'Trajet' : 'Trail') : fr ? 'Étapes' : 'Steps'}
+        </button>
+      {/if}
+    </div>
     <div class="map-zoom">
       <button
         aria-label={fr ? 'Zoom avant' : 'Zoom in'}
@@ -359,8 +408,8 @@
   .sea .pin {
     transform: translate(-50%, -50%);
     border: 1px solid #afc8c8;
-    width: 27px;
-    height: 27px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
   }
   .sea .level,
@@ -371,10 +420,38 @@
     justify-content: center;
     gap: 0.45rem;
   }
-  .sea .level {
+  .layers,
+  .map-zoom,
+  .map-label {
+    z-index: 2;
+  }
+  .layers {
+    display: flex;
+    gap: 6px;
+    position: absolute;
     top: 10px;
     left: 10px;
-    padding: 0 0.72rem;
+    max-width: calc(100% - 68px);
+  }
+  .sea .level {
+    position: static;
+    padding: 0 0.62rem;
+    white-space: nowrap;
+  }
+  .sea .level[aria-pressed='true'] {
+    background: #19333c;
+    color: #ffda84;
+    box-shadow: inset 0 0 0 1px #e6c46e80;
+  }
+  @container (max-width: 325px) {
+    .sea .level {
+      padding: 0 0.4rem;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+    }
+    .level :global(svg) {
+      width: 16px;
+    }
   }
   .map-zoom {
     top: 10px;
@@ -388,6 +465,9 @@
     border-top: 1px solid #c9e6f02e;
   }
   .map-label {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
     bottom: 10px;
     left: 10px;
     max-width: calc(100% - 72px);

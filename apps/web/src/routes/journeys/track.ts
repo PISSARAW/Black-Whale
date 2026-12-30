@@ -11,14 +11,16 @@ export function tracks(items: Journey[], current: Stop, follow?: string) {
   const all = items.includes(current.item) ? items : [current.item]
   const scenes = all.flatMap((item) => item.stages.map((stage, step) => ({ item, stage, step })))
   scenes.sort((a, b) => a.stage.chapter - b.stage.chapter)
-  const choices = [...options.values()].map((person) => ({
-    ...person,
-    stops: scenes.filter((s) => includesPerson(s.stage, person.id)),
-  }))
-  const active = choices.find((p) => p.id === follow && includesPerson(current.stage, follow))
+  const choices = [...options.values()].map((person) => {
+    const stops = scenes.filter((s) => includesPerson(s.stage, person.id))
+    return { ...person, stops, target: closest(stops, current) }
+  })
+  const active = choices.find((p) => p.id === follow && p.target.stage === current.stage)
   const path = active?.stops ?? scenes.filter((s) => s.item === current.item)
   return { choices, active, path, position: path.findIndex((s) => s.stage === current.stage) }
 }
+
+export type Track = ReturnType<typeof tracks>
 
 export function linkTo(stop: Stop, filters: Filters) {
   const follow = includesPerson(stop.stage, filters.follow) ? filters.follow : undefined

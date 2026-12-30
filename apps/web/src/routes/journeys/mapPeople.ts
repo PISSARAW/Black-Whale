@@ -30,7 +30,7 @@ export function trail(history: Stage[], id: string, deck: boolean) {
 type Actor = Stage['cast']['people'][number]
 export function part(actor: Actor, stage: Stage, fr: boolean) {
   if (actor.raised) return fr ? 'A levé la main' : 'Raised a hand'
-  if (actor.pointing) return fr ? 'Désigne la poupée' : 'Points to the doll'
+  if (actor.pointing) return fr ? 'Montre un point de la salle' : 'Points across the room'
   if (actor.characterId === 'without-you') return fr ? 'Apparence de Kacho' : 'Takes Kacho’s form'
   return role(actor, stage, fr)
 }
@@ -40,4 +40,29 @@ function role(actor: Actor, stage: Stage, fr: boolean) {
   if (stage.cast.people.length > 10)
     return fr ? 'Délégation au cours de Nen' : 'Nen class delegation'
   return stage.note.personal[actor.characterId] ?? stage.note.base
+}
+
+export function visibleCast(stage: Stage, observer?: string) {
+  if (stage.masked) return []
+  return stage.cast.people.filter((p) => !p.witness || !observer || p.witness === observer)
+}
+
+// A missing actor may be elsewhere in the same scene. Never borrow the lens
+// position or project a room's local coordinates onto its parent deck.
+export function offscreen(history: Stage[], id: string, fr: boolean) {
+  const scene = history.at(-1)
+  if (!scene || scene.masked || visibleCast(scene, id).some((p) => p.characterId === id)) return
+  const location = scene.note.offstage[id]
+  if (location) return (fr ? 'Hors champ · ' : 'Off screen · ') + location
+  const last = lastPosition(history, id)
+  if (last) return (fr ? 'Dernier repère connu · ' : 'Last known location · ') + last
+  return fr ? 'Position non précisée' : 'Position unknown'
+}
+
+function lastPosition(history: Stage[], id: string) {
+  for (let i = history.length - 2; i >= 0; i--) {
+    const earlier = history[i]
+    if (earlier.masked) break
+    if (visibleCast(earlier, id).some((p) => p.characterId === id)) return earlier.chart.room.label
+  }
 }

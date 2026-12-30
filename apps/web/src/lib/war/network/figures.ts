@@ -34,7 +34,8 @@ function stance(id: string, rig: AnimatedHuman) {
 
 // Freeze the tour rig in its own authored pose. Each playing piece needs one
 // draw call, however many hand, costume and facial details the original has.
-function figure(id: string) {
+type Direction = (rig: AnimatedHuman) => void
+function figure(id: string, direct?: Direction) {
   const pose =
     id === 'prince-woble' || id === 'oito-nephew-fake-woble'
       ? 'held'
@@ -60,14 +61,17 @@ function figure(id: string) {
   model.animate(0, pose)
   const rig = humanAnimationRig(model.turns)
   if (pose === 'held') model.turns.rotation.set(-1.06, -0.08, 1.24)
-  else if (rig && pose === 'idle') stance(id, rig)
+  else if (rig && pose === 'idle') {
+    stance(id, rig)
+    direct?.(rig)
+  }
   model.root.updateMatrixWorld(true)
   return model.lod.near
 }
 type Part = { mesh: T.Mesh; paint: T.Color }
-function parts(id: string) {
+function parts(id: string, direct?: Direction) {
   const items: Part[] = []
-  figure(id).traverseVisible((obj) => {
+  figure(id, direct).traverseVisible((obj) => {
     if (!(obj instanceof T.Mesh)) return
     const mat = obj.material
     if (!mat.color || mat.side === T.BackSide || mat.opacity < 0.65 || !mat.visible) return
@@ -105,8 +109,8 @@ function writePart(
   offset.index += length
   offset.vertex += position.count
 }
-export function statuette(id: string) {
-  const items = parts(id)
+export function statuette(id: string, direct?: Direction) {
+  const items = parts(id, direct)
   const n = items.reduce((sum, p) => sum + p.mesh.geometry.attributes.position.count, 0)
   const k = items.reduce(
     (sum, { mesh: { geometry: g } }) => sum + (g.index?.count ?? g.attributes.position.count),

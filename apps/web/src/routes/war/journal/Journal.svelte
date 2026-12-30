@@ -1,161 +1,80 @@
 <script lang="ts">
   import { base } from '$app/paths'
   import { page } from '$app/state'
-  import { afterNavigate } from '$app/navigation'
-  import { onMount, tick, type Snippet } from 'svelte'
-  import { SvelteURLSearchParams } from 'svelte/reactivity'
-  import { link, locale } from '$lib/i18n'
+  import { link } from '$lib/i18n'
+  import { untrack, onMount, type Snippet } from 'svelte'
   import { parallelTimelinePath, recapPath } from '$lib/reading/storylines'
-  import { journalEntries, matches, type Panel, type Entry } from './entries'
-  import type { PageData } from '../$types'
-  import Masthead from './Masthead.svelte'
+  import type { Range } from '$lib/war/knowledge/types'
+  import { Log } from './book.svelte'
+  import {
+    sections,
+    issueLead,
+    matches,
+    journalUrl,
+    editionUrl,
+    type Entry,
+    type Section,
+    type Panel,
+  } from './entries'
   import Icon from '../../theories/workspace/Icon.svelte'
+  import Masthead from './Masthead.svelte'
   import References from './References.svelte'
-  import '../../theories/workspace/workspace.css'
+  import Toolbar from './Toolbar.svelte'
+  import Picture from './Picture.svelte'
+  import Details from './Details.svelte'
+  import Personal from './Personal.svelte'
+  import Board from './Board.svelte'
   import './journal.css'
-
-  type Section = 'summary' | 'timeline' | 'saved' | 'crossings'
+  import './paper.css'
+  import './reading.css'
+  import './mobile.css'
   let {
     panel,
     range,
     fr,
     children,
-  }: {
-    panel: Panel
-    range: Pick<PageData, 'since' | 'chapter' | 'max' | 'query'>
-    fr: boolean
-    children: Snippet
-  } = $props()
-
-  const entries = $derived(journalEntries(panel, $locale))
+  }: { panel: Panel; range: Range; fr: boolean; children: Snippet } = $props()
+  const book = untrack(() => new Log(panel, range, fr))
+  const entries = book.entries
+  const lang = $derived(fr ? 0 : 1)
   const section = $derived.by((): Section => {
     const value = page.url.searchParams.get('section')
-    return value === 'timeline' || value === 'saved' || value === 'crossings' ? value : 'summary'
+    return value && Object.hasOwn(sections, value) ? (value as Section) : 'summary'
   })
-  const article = $derived(
-    entries.find((entry) => entry.href === '/events/' + page.url.searchParams.get('entry')),
+  const article = $derived(entries.find((e) => e.id === page.url.searchParams.get('entry')))
+  const lead = $derived(issueLead(entries, range.chapter))
+  const other = $derived(entries.filter((e) => e.issue === range.chapter && e !== lead).reverse())
+  const strands = entries.filter((e, i) => entries.findIndex((t) => t.key === e.key) === i)
+  const columns = $derived(
+    strands.filter((e) => e.story && e.key !== lead?.key && e.issue < range.chapter),
   )
-  const related = $derived(
-    entries.filter((entry) => entry.story === article?.story && entry.href !== article.href),
-  )
+  const results = $derived(matches(entries, range.query, fr))
+  const focus = $derived(article ?? lead)
+  const linked = $derived(focus ? entries.filter((e) => e.key === focus.key && e !== focus) : [])
+  const previous = $derived(linked.find((e) => e.number < (focus?.number ?? 0)))
   const crossings = $derived(
     panel.crossings.filter(
       (pair) => !article || pair.from.href === article.href || pair.to.href === article.href,
     ),
   )
-  const titles = $derived({
-    summary: fr ? 'Journal de bord' : 'Ship’s log',
-    timeline: fr ? 'Chronologie' : 'Timeline',
-    saved: fr ? 'Favoris' : 'Bookmarks',
-    crossings: fr ? 'Croisements' : 'Intersections',
-  })
-  const searchLabel = $derived(fr ? 'Rechercher dans le journal' : 'Search the log')
-  const resultsLabel = $derived(fr ? 'Résultats' : 'Results')
-  const title = $derived(range.query ? resultsLabel : titles[section])
-  let saved = $state<string[]>([])
-  let earth = $state(false)
-  let night = $state(false)
-  let folded = $state(false)
-  let hidden = $state(false)
-  let temporary = $state(false)
-  const sceneLabel = $derived(earth ? 'La Traversée' : 'Hunter Earth')
-  const themeLabel = $derived(
-    night ? (fr ? 'Mode jour' : 'Light mode') : fr ? 'Mode nuit' : 'Dark mode',
-  )
-  const eyeLabel = $derived(
-    hidden
-      ? fr
-        ? 'Afficher les panneaux'
-        : 'Show panels'
-      : fr
-        ? 'Masquer les panneaux'
-        : 'Hide panels',
-  )
-
-  const key = 'black-whale.journal.v1'
-  let ready = $state(false)
-  onMount(() => {
-    ready = true
-    try {
-      const prefs = JSON.parse(localStorage.getItem(key) ?? '{}')
-      if (Array.isArray(prefs.saved))
-        saved = prefs.saved.filter((id: unknown) => typeof id === 'string')
-      earth = prefs.earth === true
-      night = prefs.night === true
-      folded = prefs.folded === true
-    } catch {
-      temporary = true
-    }
-  })
-  function persist() {
-    try {
-      localStorage.setItem(key, JSON.stringify({ saved, earth, night, folded }))
-      temporary = false
-    } catch {
-      temporary = true
-    }
+  const title = $derived(range.query ? (fr ? 'Résultats' : 'Results') : sections[section][lang])
+  const back = $derived(article ? journalUrl(range, section, { query: range.query }) : undefined)
+  const framed = $derived(!!article || (section === 'summary' && !range.query))
+  let all = $state(false)
+  const go = (tab: Section, e?: Entry, q = '') =>
+    $link(journalUrl(range, tab, { item: e, query: q }))
+  const url = (e: Entry) => go(section, e, range.query)
+  function escape(e: KeyboardEvent) {
+    if (e.defaultPrevented || e.key !== 'Escape') return
+    if (book.hidden) book.hidden = false
+    else book.immersive = false
   }
-  function bookmark(href: string) {
-    saved = saved.includes(href) ? saved.filter((link) => link !== href) : [...saved, href]
-    persist()
-  }
-  function url(view: Section, item?: Entry, query = '') {
-    const params = new SvelteURLSearchParams({
-      since: String(range.since),
-      chapter: String(range.chapter),
-    })
-    if (view !== 'summary') params.set('section', view)
-    if (item) params.set('entry', item.href.slice('/events/'.length))
-    if (query) params.set('q', query)
-    return $link('/war?' + params)
-  }
-  const stories = $derived.by(() => {
-    if (range.query) return matches(entries, range.query)
-    if (section === 'saved') return entries.filter((entry) => saved.includes(entry.href))
-    if (section === 'timeline') return entries
-    return entries.filter(
-      (item, index) => entries.findIndex((entry) => entry.story === item.story) === index,
-    )
-  })
-  const focus = $derived(article ?? (section === 'crossings' ? undefined : stories[0]))
-  const previous = $derived(
-    focus && entries.find((item) => item.story === focus.story && item.number < focus.number),
-  )
-  let term = $derived(range.query)
-  let search = $state<HTMLInputElement>()
-  let opener = $state<HTMLButtonElement>()
-  let searching = $state(false)
-  let showing = $state(false)
-  const suggestions = $derived(showing && term.trim() ? matches(entries, term).slice(0, 5) : [])
-  async function mobileSearch(open: boolean) {
-    searching = open
-    if (!open) showing = false
-    await tick()
-    if (open) search?.focus()
-    else opener?.focus()
-  }
-  function escape(event: KeyboardEvent) {
-    if (event.key !== 'Escape') return
-    if (searching) void mobileSearch(false)
-    else if (showing) search?.blur()
-    else hidden = false
-    showing = false
-  }
-  function outside(event: Event) {
-    if (event.target instanceof Element && !event.target.closest('[data-journal-popup]'))
-      showing = false
-  }
-  afterNavigate(() => {
-    searching = false
-    showing = false
-    hidden = false
-  })
+  onMount(() => book.load(article))
 </script>
 
-<svelte:window onkeydown={escape} onpointerdown={outside} onfocusin={outside} />
-
-{#snippet mark(entry: Entry)}
-  {@const active = saved.includes(entry.href)}
+<svelte:window onkeydown={escape} />
+{#snippet mark(e: Entry)}
+  {@const active = book.saved.includes(e.href)}
   {@const label = active
     ? fr
       ? 'Retirer des favoris'
@@ -164,289 +83,302 @@
       ? 'Ajouter aux favoris'
       : 'Bookmark'}
   <button
-    class="pin bw-small"
+    class="pin"
     aria-pressed={active}
     title={label}
-    aria-label={label + ' · ' + entry.journal.heading}
-    onclick={() => bookmark(entry.href)}
+    aria-label={label + ' · ' + e.journal.heading}
+    onclick={() => book.bookmark(e)}
   >
-    <Icon name="bookmark" filled={active} size={16} />
+    <Icon name="bookmark" filled={active} size={19} />
   </button>
 {/snippet}
-
-{#snippet metadata(entry: Entry, group = false, pair = false)}
+{#snippet metadata(e: Entry)}
   <div class="kicker">
-    <strong>{group ? (fr ? 'Ponts inférieurs' : 'Lower tiers') : entry.journal.topic}</strong>
-    <span aria-hidden="true">·</span>
-    {#if pair && entry.journal.first < entry.number}
-      {fr ? 'Chapitres' : 'Chapters'} {entry.journal.first} {fr ? 'et' : 'and'} {entry.number}
-    {:else}
-      {fr ? 'Chapitre' : 'Chapter'} {entry.number}
-    {/if}
+    <strong>{e.journal.topic}</strong><span>·</span>
+    {#if e.journal.first < e.number}
+      {fr ? 'Chapitres' : 'Chapters'} {e.journal.first} {fr ? 'et' : 'and'} {e.number}
+    {:else}{fr ? 'Chapitre' : 'Chapter'} {e.number}{/if}
+    {@render mark(e)}
   </div>
 {/snippet}
-
-{#snippet moment(item: Entry)}
-  <a class="moment" href={url(section, item, range.query)}>
-    <span>Ch. {item.number}</span>
-    <span><strong>{item.journal.heading}</strong><small>{item.thread}</small></span>
-    <Icon name="right" size={16} />
-  </a>
+{#snippet row(e: Entry)}
+  <div class="line-item">
+    <a class="moment" href={url(e)}>
+      <span>Ch. {e.number}</span>
+      <span
+        ><strong>{e.journal.heading}</strong><small
+          >{e.thread}{#if e.where}
+            · {e.where}{/if}</small
+        ></span
+      >
+      <Icon name="right" size={16} />
+    </a>
+    {@render mark(e)}
+  </div>
 {/snippet}
-
 {#snippet intersections()}
   {#each crossings as pair (pair.key)}
     <div class="crossing">
       <small>Ch. {pair.chapter}</small>
-      <a href={$link(pair.from.href)}>{pair.from.title}</a>
-      <span aria-hidden="true"> ↔ </span>
-      <a href={$link(pair.to.href)}>{pair.to.title}</a>
+      {#each [pair.from, pair.to] as end, i (end.id)}
+        {@const e = entries.find((x) => x.href === end.href)}
+        {#if i}<span aria-hidden="true">↔</span>{/if}
+        <a href={e ? url(e) : $link(end.href)}>{end.title}</a>
+      {/each}
     </div>
-  {:else}
-    <p>{fr ? 'Aucun croisement pour ces chapitres.' : 'No intersections in these chapters.'}</p>
-  {/each}
+  {:else}<p>
+      {fr ? 'Aucun croisement pour ces chapitres.' : 'No intersections in these chapters.'}
+    </p>{/each}
 {/snippet}
-
-{#snippet eye(compact = false)}
-  <button
-    class="bw-eye"
-    class:bw-pill={!compact || hidden}
-    aria-label={eyeLabel}
-    title={eyeLabel}
-    onclick={() => {
-      hidden = !hidden
-      showing = false
-    }}><Icon name={hidden ? 'show' : 'hide'} size={20} /></button
-  >
-{/snippet}
-
-<div
-  class="bw-workspace journal"
-  class:night
-  class:earth
-  class:scenic={hidden}
-  data-ready={ready}
-  data-hatsu-pass
->
-  <div class="bw-landscape" aria-hidden="true">
-    <img
-      src={base + (earth ? '/earth/globe-preview.webp' : '/voyage/la-traversee-affiche.webp')}
-      alt=""
-    />
-  </div>
-  <div class="bw-width">
-    <div class="bw-tools" class:searching>
-      <div class="bw-pill mobile-actions">
-        <button
-          class="search-open"
-          bind:this={opener}
-          aria-label={searchLabel}
-          onclick={() => mobileSearch(true)}><Icon name="search" /></button
-        >
-        {@render eye(true)}
-      </div>
-      <form
-        class="bw-pill bw-search"
-        method="GET"
-        action={$link('/war')}
-        role="search"
-        data-journal-popup
+{#snippet references()}
+  {#if !book.folded}
+    <References
+      {fr}
+      chapter={range.chapter}
+      {focus}
+      {previous}
+      previousUrl={previous && url(previous)}
+      collapse={() => book.toggle('folded')}
+    >
+      <a href={go('crossings')}>{sections.crossings[lang]}</a>
+      <a href={$link(parallelTimelinePath(range.chapter))}
+        >{fr ? 'Chronologie parallèle' : 'Parallel timeline'}</a
       >
-        <button
-          type="button"
-          class="search-close"
-          aria-label={fr ? 'Fermer' : 'Close'}
-          onclick={() => mobileSearch(false)}><Icon name="back" /></button
-        >
-        <input type="hidden" name="since" value={range.since} />
-        <input type="hidden" name="chapter" value={range.chapter} />
-        <input
-          type="search"
-          name="q"
-          bind:this={search}
-          bind:value={term}
-          maxlength="120"
-          autocomplete="off"
-          placeholder={searchLabel}
-          aria-label={searchLabel}
-          onfocus={() => (showing = true)}
-          oninput={() => (showing = true)}
-        />
-        <button aria-label={fr ? 'Rechercher' : 'Search'}><Icon name="search" size={20} /></button>
-        {#if showing && term.trim()}
-          <div class="bw-suggestions">
-            {#each suggestions as item (item.href)}
-              <a href={url('summary', item, term.trim())}
-                ><span>{item.journal.heading}<small>Ch. {item.number} · {item.thread}</small></span
-                ></a
+      {@render children()}
+    </References>
+  {/if}
+{/snippet}
+{#snippet front(e: Entry)}
+  {@const more = other.length
+    ? other
+    : entries.filter((item) => item.issue < e.issue && !columns.includes(item)).slice(0, 2)}
+  <div class="spread">
+    <article class="story lead">
+      <Picture entry={e} {fr} />
+      {@render metadata(e)}
+      <h2><a href={url(e)}>{e.journal.heading}</a></h2>
+      <p>{e.journal.summary}</p>
+      <a href={url(e)} class="read">{fr ? 'Lire l’article' : 'Read the story'} <span>→</span></a>
+    </article>
+    <div class="side">
+      {#if more.length}
+        <h2 class="rubric">
+          {other.length
+            ? fr
+              ? 'Dans ce numéro'
+              : 'In this issue'
+            : fr
+              ? 'Dans les éditions précédentes'
+              : 'Earlier editions'}
+        </h2>
+        {#each more as item, i (item.id)}
+          <article class="dispatch">
+            {#if i === 0 && item.image !== e.image}
+              <a href={url(item)} tabindex="-1" aria-hidden="true"
+                ><img src={item.image} alt="" /></a
               >
-            {:else}
-              <div class="bw-empty-search">
-                {fr ? 'Aucun résultat dans cette période.' : 'No results in this period.'}
-              </div>
-            {/each}
-          </div>
-        {/if}
-      </form>
-      <nav class="bw-pill bw-tabs" aria-label={fr ? 'Présentation des événements' : 'Event views'}>
-        <a
-          href={url('summary')}
-          aria-current={section === 'summary' && !range.query ? 'page' : undefined}
-          ><Icon name="newspaper" />{fr ? 'Résumé' : 'Summary'}</a
-        >
-        <a href={url('timeline')} aria-current={section === 'timeline' ? 'page' : undefined}
-          ><Icon name="history" />{titles.timeline}</a
-        >
-      </nav>
-      <div class="bw-pill bw-options">
-        <button
-          title={sceneLabel}
-          aria-label={sceneLabel}
-          onclick={() => {
-            earth = !earth
-            persist()
-          }}><Icon name={earth ? 'ship' : 'globe'} /></button
-        >
-        <button
-          title={themeLabel}
-          aria-label={themeLabel}
-          onclick={() => {
-            night = !night
-            persist()
-          }}><Icon name={night ? 'sun' : 'moon'} /></button
-        >
-      </div>
-    </div>
-    {#if !hidden}
-      <div class="sheets">
-        <section class="bw-panel paper" aria-label={fr ? 'Guerre de succession' : 'Succession War'}>
-          <Masthead
-            {fr}
-            {range}
-            {title}
-            {section}
-            {folded}
-            back={article ? url(section, undefined, range.query) : undefined}
-            bookmarks={url(section === 'saved' ? 'summary' : 'saved')}
-            reveal={() => {
-              folded = false
-              persist()
-            }}
-          />
-          {#if temporary}<p class="notice">
-              {fr
-                ? 'Le stockage local est indisponible. Les favoris restent temporaires.'
-                : 'Local storage unavailable. Bookmarks are temporary.'}
-            </p>{/if}
-          {#if article}
-            <article class="story lead detail">
-              {@render metadata(article, false, true)}
-              {@render mark(article)}
-              <h1>{article.journal.heading}</h1>
-              {#if previous && previous.number === article.journal.first}
-                <p>{previous.recap}</p>
-              {/if}
-              <p>{article.recap}</p>
-              <div class="sources">
-                <a href={$link(article.href)}>{fr ? 'Événement source' : 'Source event'} ↗</a>
-                <a href={$link(recapPath(article.story, range.chapter))}>{article.storyTitle} ↗</a>
-              </div>
-            </article>
-            {#if crossings.length}<h2 class="subhead">{titles.crossings}</h2>
-              {@render intersections()}{/if}
-            {#if related.length}
-              <h2 class="subhead">{fr ? 'Dans la même intrigue' : 'In this storyline'}</h2>
-              {#each related as item (item.href)}{@render moment(item)}{/each}
             {/if}
-          {:else if section === 'crossings'}
-            {@render intersections()}
-          {:else if !stories.length}
-            <div class="bw-blank">
-              {#if range.query}
-                <p>
-                  {fr
-                    ? 'Aucun résultat pour cette recherche dans les chapitres sélectionnés.'
-                    : 'No matches in the selected chapters.'}
-                </p>
-              {:else if section === 'saved'}
-                <p>{fr ? 'Aucun favori pour ces chapitres.' : 'No bookmarks in these chapters.'}</p>
-              {:else}
-                <p>
-                  {fr
-                    ? 'Aucun événement pour cette sélection de chapitres.'
-                    : 'No events in these chapters.'}
-                </p>
-              {/if}
-              {#if section === 'saved' || range.query}
-                <a class="bw-soft" href={url('summary')}
-                  >{fr ? 'Parcourir le journal' : 'Browse the log'}</a
-                >
-              {:else if range.max !== range.chapter || range.since > 340}
-                <a class="bw-soft" href={$link('/war')}
-                  >{fr ? 'Voir tous les chapitres disponibles' : 'Show all available chapters'}</a
-                >
-              {/if}
+            <div>
+              {#if !other.length}<small>Ch. {item.number}</small>{/if}
+              <h3><a href={url(item)}>{item.journal.heading}</a></h3>
+              {#if i !== 0 || !item.photo}<p>{item.journal.summary}</p>{/if}
             </div>
-          {:else if section === 'timeline' || range.query}
-            {#each stories as item (item.href)}{@render moment(item)}{/each}
-          {:else}
-            {#each stories as item, index (item.href)}
-              {@const lead = index === 0 && section === 'summary'}
-              {@const brief =
-                !!item.journal.brief &&
-                index > 1 &&
-                stories[index - 1].number === item.number &&
-                stories[index - 1].story === 'morena-borksen'}
-              {@const group =
-                index > 0 &&
-                item.story === 'morena-borksen' &&
-                stories[index + 1]?.number === item.number &&
-                !!stories[index + 1]?.journal.brief}
-              <article class="story" class:lead class:brief>
-                {#if !brief}{@render metadata(item, group, lead)}{/if}
-                <h2>
-                  <a href={url(section, item)} aria-label={item.journal.heading}>
-                    {#if brief}<strong>{item.journal.topic}</strong> — {item.journal
-                        .brief}{:else}{item.journal.heading}{/if}
-                  </a>
-                </h2>
-                {#if !brief}<p>{item.journal.summary}</p>{/if}
-                {@render mark(item)}
-              </article>
-            {/each}
-          {/if}
-          {#if section === 'timeline' || section === 'crossings'}
-            <div class="sources">
-              <a href={$link(parallelTimelinePath(range.chapter))}
-                >{fr ? 'Ouvrir la chronologie parallèle' : 'Open parallel timeline'} →</a
-              >
+          </article>
+        {/each}
+      {/if}
+      {@render references()}
+    </div>
+  </div>
+  {#if columns.length}
+    <section class="follow-up">
+      <h2 class="rubric">{fr ? 'Les intrigues à suivre' : 'Stories to follow'}</h2>
+      <div class="columns">
+        {#each columns as item (item.id)}
+          <article class="story" class:brief={!!item.journal.brief}>
+            <img src={item.image} alt="" loading="lazy" />
+            <div>
+              {@render metadata(item)}
+              <h2><a href={url(item)}>{item.journal.heading}</a></h2>
+              {#if item.journal.brief}<div class="summary">{item.journal.brief}</div>{:else}<p>
+                  {item.journal.summary}
+                </p>{/if}
             </div>
-          {/if}
-        </section>
-
-        {#if !folded}
-          <References
-            {fr}
-            chapter={range.chapter}
-            {focus}
-            {previous}
-            previousUrl={previous && url(section, previous, range.query)}
-            collapse={() => {
-              folded = true
-              persist()
-            }}
+          </article>
+        {/each}
+      </div>
+    </section>
+  {/if}
+{/snippet}
+{#snippet detail(e: Entry)}
+  <div class="story-nav">
+    <a href={$link(back ?? '/war')}><Icon name="back" size={16} />{title}</a>
+    <button aria-pressed={book.immersive} onclick={() => (book.immersive = !book.immersive)}
+      ><Icon name="book" />{book.immersive
+        ? fr
+          ? 'Quitter la lecture'
+          : 'Exit reader'
+        : fr
+          ? 'Lecture immersive'
+          : 'Reader view'}</button
+    >
+  </div>
+  <div class="spread" class:alone={book.immersive}>
+    <div>
+      <article class="story detail">
+        {@render metadata(e)}
+        <h1>{e.journal.heading}</h1>
+        <Picture entry={e} {fr} />
+        {#if previous && previous.number === e.journal.first}<p>{previous.recap}</p>{/if}
+        <p>{e.recap}</p>
+        <div class="sources">
+          <a href={$link(e.href)}
+            >{e.chapterOnly
+              ? fr
+                ? 'Chapitre source'
+                : 'Source chapter'
+              : fr
+                ? 'Événement source'
+                : 'Source event'} ↗</a
           >
-            <a href={url('crossings')}>{titles.crossings}</a>
-            <a href={$link(parallelTimelinePath(range.chapter))}
-              >{fr ? 'Chronologie parallèle' : 'Parallel timeline'}</a
-            >
-            {@render children()}
-          </References>
+          {#if !e.chapterOnly}<a href={$link('/chapters/' + e.number + '?chapter=' + range.chapter)}
+              >Ch. {e.number} ↗</a
+            >{/if}
+          {#if e.story}<a href={$link(recapPath(e.story, range.chapter))}>{e.storyTitle} ↗</a>{/if}
+        </div>
+      </article>
+      <Details {book} entry={e} />
+    </div>
+    {#if !book.immersive}
+      <div class="side">
+        {@render references()}
+        {#if crossings.length}<h2 class="rubric">{sections.crossings[lang]}</h2>
+          {@render intersections()}{/if}
+        {#if linked.length}
+          <h2 class="rubric">{fr ? 'Dans la même intrigue' : 'In this storyline'}</h2>
+          {#each linked as item (item.id)}{@render row(item)}{/each}
         {/if}
       </div>
     {/if}
-    <div class="bw-actions">
-      {@render eye()}
-    </div>
   </div>
+{/snippet}
+
+<div
+  class="journal"
+  class:night={book.night}
+  class:scenic={book.hidden}
+  class:reading={book.immersive}
+  data-ready={book.ready}
+  data-hatsu-pass
+>
+  <div class="bw-landscape" class:earth={book.earth} aria-hidden="true">
+    <img
+      src={base + (book.earth ? '/earth/globe-preview.webp' : '/voyage/la-traversee-affiche.webp')}
+      alt=""
+    />
+  </div>
+  <Toolbar {book} {section} />
+  {#if !book.hidden}
+    <div class="paper">
+      {#if !book.immersive}<Masthead {book} {section} {back} />{/if}
+      {#if book.temporary}<p role="status">
+          {fr
+            ? 'Stockage local indisponible. Les changements sont temporaires.'
+            : 'Local storage unavailable. Changes are temporary.'}
+        </p>{/if}
+      {#if !framed}<h2 class="page-title">{title}</h2>{/if}
+      {#if article}
+        {@render detail(article)}
+      {:else if range.query}
+        <div class="story-nav">
+          <span>« {range.query} » · {results.length}</span><a href={go('summary')}
+            >{fr ? 'Effacer' : 'Clear'} <Icon name="close" /></a
+          >
+        </div>
+        {#each results as item (item.id)}{@render row(item)}
+        {:else}<p>
+            {fr ? 'Aucun résultat dans cette période.' : 'No results in this period.'}
+          </p>{/each}
+      {:else if section === 'summary'}
+        {#if lead}{@render front(lead)}
+        {:else}
+          <div class="empty">
+            <p>
+              {fr
+                ? 'Aucune édition disponible dans cette période.'
+                : 'No edition available in this period.'}
+            </p>
+          </div>
+        {/if}
+      {:else if section === 'mine' || section === 'saved'}
+        <Personal {book} {section} {row} {mark} />
+      {:else if section === 'board'}
+        <Board {book} {row} />
+      {:else if section === 'archive'}
+        <div class="archives">
+          {#each panel.edition.issues.slice().reverse() as issue (issue.number)}
+            {@const item = issueLead(entries, issue.number)}
+            <a
+              href={$link(editionUrl(range, issue.number))}
+              aria-current={issue.number === range.chapter ? 'page' : undefined}
+            >
+              <small>Ch. {issue.number}</small><strong>{issue.title}</strong>
+              {#if item}<span>{item.journal.heading}</span>{/if}
+            </a>
+          {:else}<p>{fr ? 'Aucune édition disponible.' : 'No editions available.'}</p>{/each}
+        </div>
+      {:else if section === 'threads'}
+        {#each strands as group (group.key)}
+          {@const groupRows = entries.filter((e) => e.key === group.key)}
+          <details class="dossier">
+            <summary
+              ><img src={group.image} alt="" /><span
+                ><strong>{group.thread}</strong><small>{group.journal.heading}</small></span
+              ><b>{groupRows.length}</b><Icon name="down" /></summary
+            >
+            <button
+              class="follow"
+              aria-pressed={book.follows.includes(group.key)}
+              onclick={() => book.follow(group.key)}
+              >{book.follows.includes(group.key)
+                ? fr
+                  ? 'Ne plus suivre'
+                  : 'Unfollow'
+                : fr
+                  ? 'Suivre cette intrigue'
+                  : 'Follow storyline'}</button
+            >
+            {#each groupRows as item (item.id)}{@render row(item)}{/each}
+          </details>
+        {:else}<p>
+            {fr ? 'Aucune intrigue dans cette période.' : 'No storylines in this period.'}
+          </p>{/each}
+      {:else}
+        {#if section === 'crossings'}{@render intersections()}
+        {:else}
+          <div class="story-nav">
+            <button aria-pressed={!all} onclick={() => (all = false)}
+              >{fr ? 'Intrigues annotées' : 'Annotated storylines'}</button
+            >
+            <button aria-pressed={all} onclick={() => (all = true)}
+              >{fr ? 'Tous les événements' : 'All events'}</button
+            >
+          </div>
+          {#each entries.filter((e) => all || e.story) as item (item.id)}{@render row(item)}
+          {:else}<p>
+              {fr ? 'Aucune entrée pour cette sélection.' : 'No entries for this selection.'}
+            </p>{/each}
+        {/if}
+        <a class="read" href={$link(parallelTimelinePath(range.chapter))}
+          >{fr ? 'Ouvrir la chronologie parallèle' : 'Open parallel timeline'} →</a
+        >
+      {/if}
+      {#if !book.immersive}
+        <footer>
+          <span>Black Whale</span><a href={go('archive')}
+            >{fr ? 'Toutes les éditions' : 'All issues'} <Icon name="library" size={16} /></a
+          >
+        </footer>
+      {/if}
+    </div>
+  {/if}
 </div>

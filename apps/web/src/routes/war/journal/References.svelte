@@ -27,6 +27,7 @@
 
   const menuLabel = $derived(fr ? 'Autres repères' : 'More references')
   let open = $state(false)
+  let below = $state(false)
   let more = $state<HTMLButtonElement>()
   let menu = $state<HTMLDivElement>()
   function outside(event: Event) {
@@ -44,27 +45,35 @@
 </script>
 
 <svelte:window onkeydown={escape} onpointerdown={outside} onfocusin={outside} />
-<aside class="bw-panel references" aria-label={fr ? 'Repères de l’intrigue' : 'Story references'}>
+<aside class="references" aria-label={fr ? 'Repères de l’intrigue' : 'Story references'}>
   <div class="panehead">
     <h2>{fr ? 'Repères' : 'References'}</h2>
     {#if focus}
-      <a class="thread" href={$link(recapPath(focus.story, chapter))}>{focus.thread}</a>
+      <a
+        class="thread"
+        href={$link(
+          focus.story ? recapPath(focus.story, chapter) : '/war?section=threads&chapter=' + chapter,
+        )}>{focus.thread}</a
+      >
     {/if}
     <div class="reference-menu" bind:this={menu}>
       <button
-        class="bw-small"
+        class="ref-icon"
         aria-label={menuLabel}
         title={menuLabel}
         aria-expanded={open}
         bind:this={more}
-        onclick={() => (open = !open)}><Icon name="more" size={21} /></button
+        onclick={() => {
+          below = (more?.getBoundingClientRect().top ?? 0) < window.innerHeight * 0.56
+          open = !open
+        }}><Icon name="more" size={21} /></button
       >
       {#if open}
-        <div class="popover guides">{@render children()}</div>
+        <div class="popover guides" class:below>{@render children()}</div>
       {/if}
     </div>
     <button
-      class="bw-small"
+      class="ref-icon"
       aria-label={fr ? 'Masquer les repères' : 'Hide references'}
       onclick={collapse}><Icon name="collapseRight" size={17} /></button
     >
@@ -80,8 +89,8 @@
         {#if info.role}<small>{info.role}</small>{/if}
       </div>
     </div>
-    {#if info.place}
-      <div class="where"><Icon name="pin" size={16} />{info.place}</div>
+    {#if focus.where}
+      <div class="where"><Icon name="pin" size={16} />{focus.where}</div>
     {/if}
     {#if previous && previousUrl}
       <a class="previous" href={previousUrl}>

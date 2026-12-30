@@ -150,3 +150,97 @@ test('loads the Council from the journal, directly and through its legacy URL', 
   await page.goBack()
   await expect(journal.locator('.lead')).toContainText('Kurapika')
 })
+
+test('uses the current issue and opens its archive without exposing later revelations', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await page.goto('/fr/war?chapter=420')
+  const journal = page.locator('.journal[data-ready=true]')
+  await expect(journal.locator('.lead h2')).toContainText('Hisoka')
+  await journal.getByRole('link', { name: 'Édition précédente' }).click()
+  await expect(journal.locator('.period')).toContainText('419')
+  await journal.getByRole('link', { name: 'Archives', exact: true }).click()
+  await expect(journal.locator('.archives a')).toHaveCount(80)
+  await journal.locator('.archives a').filter({ hasText: '393' }).first().click()
+  await expect(journal.locator('.lead')).toContainText('Luini')
+  await context.addCookies([{ name: 'userSpoilerLimit', value: '404', url: baseURL! }])
+  await page.goto('/fr/war?chapter=420&section=archive')
+  await expect(journal.locator('.period')).toContainText('404')
+  await expect(journal.locator('.archives a')).toHaveCount(65)
+  expect(await page.content()).not.toMatch(
+    /lynch-exposes-the-false-hisoka|bonolenov-kills-lynch|tserriednich-encounters-hisoka/,
+  )
+})
+
+test('persists follows, reading progress and bookmark folders within the active chapter cap', async ({
+  page,
+}) => {
+  await page.goto('/fr/war?chapter=420')
+  const journal = page.locator('.journal[data-ready=true]')
+  await journal.locator('.lead h2 a').click()
+  await journal.locator('.detail .pin').click()
+  await journal.getByRole('button', { name: 'Lecture immersive' }).click()
+  await expect(journal.locator('.side')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await journal.getByRole('button', { name: 'Suivre Hisoka', exact: true }).click()
+  await journal.getByRole('link', { name: 'Mon journal' }).click()
+  await expect(journal).toContainText('Reprendre ma lecture')
+  await expect(journal.locator('.topics button')).toContainText('Hisoka')
+  await journal.getByRole('link', { name: 'Favoris', exact: true }).click()
+  await journal.getByLabel('Nom du dossier').fill('Lecture')
+  await journal.getByRole('button', { name: 'Classer', exact: true }).click()
+  await page.reload()
+  await expect(journal.getByLabel('Nom du dossier')).toHaveValue('Lecture')
+  await page.goto('/fr/war?chapter=380&section=mine')
+  await expect(journal).not.toContainText('Reprendre ma lecture')
+  await expect(journal).not.toContainText('le quatrième prince tombe sur Hisoka')
+})
+
+test('shows an interactive reconstruction and a chapter-aware Hunter Earth route on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/fr/war?chapter=420')
+  const journal = page.locator('.journal[data-ready=true]')
+  if (await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+    await journal.getByRole('button', { name: 'Explorer en 3D' }).click()
+    await journal.getByRole('button', { name: 'Tourner', exact: true }).click()
+    await journal.getByRole('button', { name: 'Recentrer', exact: true }).click()
+    await expect(journal.locator('.press-image')).toHaveClass(/orbit/)
+  }
+  await journal.getByRole('link', { name: 'À bord', exact: true }).click()
+  const route = journal.locator('.chart polyline')
+  const before = await route.getAttribute('points')
+  await journal.getByRole('button', { name: 'Trajet court' }).click()
+  await expect(route).not.toHaveAttribute('points', before!)
+  await journal.getByRole('button', { name: 'Pont 1', exact: true }).click()
+  await journal.getByLabel('Lieu', { exact: true }).selectOption('tier-1-vip-casino')
+  await expect(journal.locator('.board-row').first().locator('a').last()).toHaveAttribute(
+    'href',
+    /\/ship\?eventId=ch-420-/,
+  )
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+})
+
+test('works without WebGL and links the three accounts for the room 1014 disclosure', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value: function (this: HTMLCanvasElement, type: string, options: unknown) {
+        if (type.startsWith('webgl')) return null
+        return Reflect.apply(get, this, [type, options])
+      },
+    })
+  })
+  await page.goto('/fr/war?chapter=412&entry=ch-412-oito-reveals-that-the-baby-is-not-woble')
+  const journal = page.locator('.journal[data-ready=true]')
+  await expect(journal.locator('.account')).toHaveCount(3)
+  await expect(journal.locator('.plate img')).toBeVisible()
+  await journal.locator('.account a').filter({ hasText: 'Bill' }).click()
+  await expect(page.locator('.kw-feature h1')).toHaveText('Bill')
+  await expect(page.locator('.kw-item')).toHaveAttribute('data-entry', /^ch-412-/)
+})

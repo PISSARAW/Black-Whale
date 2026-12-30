@@ -1,3 +1,4 @@
+import { readableEvent } from './eventReveals'
 import { journalEntry } from './warJournal'
 import { hideoutClues } from './hideout'
 import { knowledge } from './warKnowledge'
@@ -13,7 +14,9 @@ async function reading(filters: WindowFilters) {
   const readings = await Promise.all(parallelLanes.map((id) => loadReading(id, chapter, locale)))
   return readings.flatMap((story, i) => {
     if (!story) return []
-    const chapters = story.chapters.filter((step) => step.number >= since)
+    const chapters = story.chapters.filter(
+      (step) => step.number >= since && readableEvent(step.href.slice(8), chapter),
+    )
     if (!chapters.length) return []
     return [{ id: parallelLanes[i], title: story.title, chapters }]
   })
@@ -38,9 +41,14 @@ export async function warView(view: WarTab, filters: WindowFilters) {
     case 'council':
       return { view, princes: await council(chapter, locale) }
     case 'recap': {
-      const rows = await loadParallelTimeline(chapter, locale)
+      const { publish } = await import('../../routes/war/journal/edition.server')
+      const [rows, edition] = await Promise.all([
+        loadParallelTimeline(chapter, locale),
+        publish(filters),
+      ])
       return {
         view,
+        edition,
         stories: (await reading(filters)).map((story) => ({
           ...story,
           chapters: story.chapters.map((step) => ({
@@ -48,7 +56,12 @@ export async function warView(view: WarTab, filters: WindowFilters) {
             journal: journalEntry(step, story.id, filters),
           })),
         })),
-        crossings: rows.filter((r) => r.chapter >= since).flatMap((r) => r.crossings),
+        crossings: rows
+          .filter((r) => r.chapter >= since)
+          .flatMap((r) => r.crossings)
+          .filter(
+            (pair) => readableEvent(pair.from.id, chapter) && readableEvent(pair.to.id, chapter),
+          ),
       }
     }
   }

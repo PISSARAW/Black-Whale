@@ -10,6 +10,7 @@
   import Library from './Library.svelte'
   import TopBar from './TopBar.svelte'
   import ItemMenu from './ItemMenu.svelte'
+  import MergeDialog from './MergeDialog.svelte'
   import Dataset from './Dataset.svelte'
   import { Cloud } from './cloud.svelte'
   import { onlineHash, remoteHash, type Remote } from './online'
@@ -90,12 +91,11 @@
   function openOnline(plan: Plan, info: Remote) {
     const same = cloud.map?.id === info.id
     const cloudWasWritable = cloud.map?.writable
-    const oldDeck = editor.deck
-    const { viewing, collapsed, sheet, filters } = editor
+    const { viewing, collapsed, sheet, filters, deck } = editor
     if (presenting) endPresentation()
     reset(plan, -1, !info.writable)
     if (same) {
-      editor.browse(oldDeck)
+      editor.browse(deck)
       if (viewing && info.writable && cloudWasWritable) editor.view(true)
       editor.collapsed = collapsed
       editor.sheet = sheet
@@ -131,10 +131,10 @@
     if (editor.shape)
       notify(
         fr
-          ? 'Limite de 20 dessins par calque ou 64 sommets par dessin.'
-          : 'Limit of 20 drawings per layer or 64 vertices per drawing.',
+          ? 'Limite de 80 dessins par calque ou 64 sommets par dessin.'
+          : 'Limit of 80 drawings per layer or 64 vertices per drawing.',
       )
-    else notify(fr ? 'Maximum de 40 repères par calque.' : '40 pin limit per layer.')
+    else notify(fr ? 'Maximum de 250 repères par calque.' : '250 pin limit per layer.')
   }
   function changed() {
     message = ''
@@ -445,7 +445,7 @@
         data-sheet={editor.sheet}
         class:editing={!!editor.pin || !!editor.art}
       >
-        <Chart {editor} {fr} {masked} {limit} {places} {routes} room={navigation.room} />
+        <Chart {editor} {fr} {masked} {limit} {places} {routes} {navigation} />
         <Itinerary
           {editor}
           {fr}
@@ -458,6 +458,7 @@
         />
       </div>
     {/key}
+    {#if editor.merge}<MergeDialog {editor} {plans} {fr} />{/if}
     {#if editor.table}<Dataset {editor} {fr} />{/if}
     {#if editor.items.popup}<ItemMenu {editor} {fr} />{/if}
     {#if sharing}<ShareMap

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Access from './Access.svelte'
   import { link } from '$lib/i18n'
   import type { Cloud } from './cloud.svelte'
   import type { Plan } from './atlas'
@@ -27,7 +28,7 @@
       action === 'delete' &&
       !confirm(
         fr
-          ? 'Supprimer la carte en ligne et désactiver tous ses liens ?'
+          ? 'Placer la carte dans la corbeille et désactiver ses liens ?'
           : 'Delete the online map and disable its links?',
       )
     )
@@ -92,47 +93,54 @@
   >
 {/snippet}
 {#if map}
-  <p>
-    {fr
-      ? 'Ce lien affiche la dernière version de tous les calques en ligne, y compris les calques masqués.'
-      : 'This link shows the latest version of all online layers, including hidden ones.'}
-  </p>
+  {#if map.restricted}<p>
+      {fr
+        ? 'Accès réservé au propriétaire et aux invités.'
+        : 'Only the owner and invited accounts can open this map.'}
+    </p>
+  {:else}<p>
+      {fr
+        ? 'Ce lien affiche la dernière version de tous les calques en ligne, y compris les calques masqués.'
+        : 'This link shows the latest version of all online layers, including hidden ones.'}
+    </p>
+  {/if}
   {@render address(fr ? 'Lien de lecture' : 'View link', base + onlineHash(map.id))}
+  {#if map.writable || map.owner}<Access {cloud} {fr} />{/if}
   {#if map.owner}
-    <button
-      disabled={busy || cloud.saving || (map.partial && !map.editKey)}
-      onclick={() => manage('invite', !map.editKey)}
-      ><ToolIcon name="edit" />{map.editKey
-        ? fr
-          ? 'Révoquer le lien de modification'
-          : 'Revoke edit link'
-        : fr
-          ? 'Autoriser la modification par lien'
-          : 'Allow editing via link'}</button
-    >
-    {#if map.editKey}
-      <p>
-        {fr
-          ? 'Tout Hunter connecté disposant de ce lien peut modifier la carte.'
-          : 'Any signed-in Hunter with this link can edit this map.'}
-      </p>
-      {@render address(
-        fr ? 'Lien de modification' : 'Edit link',
-        base + onlineHash(map.id, map.editKey),
-      )}
-    {/if}
-    <button
-      disabled={busy || cloud.saving || (map.partial && !map.listed)}
-      onclick={() => manage('listMap', !map.listed)}
-      ><ToolIcon name="globe" />{map.listed
-        ? fr
-          ? 'Retirer de la galerie'
-          : 'Remove from gallery'
-        : fr
-          ? 'Publier dans la galerie'
-          : 'Publish to gallery'}</button
-    >
-    <button class="danger" disabled={busy || cloud.saving} onclick={() => manage('delete')}
+    {#if !map.restricted}<button
+        disabled={busy || cloud.saving || (map.partial && !map.editKey)}
+        onclick={() => manage('invite', !map.editKey)}
+        ><ToolIcon name="edit" />{map.editKey
+          ? fr
+            ? 'Révoquer le lien de modification'
+            : 'Revoke edit link'
+          : fr
+            ? 'Autoriser la modification par lien'
+            : 'Allow editing via link'}</button
+      >
+      {#if map.editKey}
+        <p>
+          {fr
+            ? 'Tout Hunter connecté disposant de ce lien peut modifier la carte.'
+            : 'Any signed-in Hunter with this link can edit this map.'}
+        </p>
+        {@render address(
+          fr ? 'Lien de modification' : 'Edit link',
+          base + onlineHash(map.id, map.editKey),
+        )}
+      {/if}
+      <button
+        disabled={busy || cloud.saving || (map.partial && !map.listed)}
+        onclick={() => manage('listMap', !map.listed)}
+        ><ToolIcon name="globe" />{map.listed
+          ? fr
+            ? 'Retirer de la galerie'
+            : 'Remove from gallery'
+          : fr
+            ? 'Publier dans la galerie'
+            : 'Publish to gallery'}</button
+      >
+    {/if}<button class="danger" disabled={busy || cloud.saving} onclick={() => manage('delete')}
       ><ToolIcon name="delete" />{fr ? 'Supprimer la carte en ligne' : 'Delete online map'}</button
     >
   {:else if !map.connected && map.key}

@@ -87,7 +87,7 @@
       />
       <circle cx="25" cy="10" r="3" fill="#112830" />
     </svg>
-    <h1>Hunter My Maps</h1>
+    <h1 aria-label="Hunter My Maps"><span>Hunter </span>My Maps</h1>
     {#if ready && !locked}
       <button
         class="fold"
@@ -143,6 +143,16 @@
                 ? 'Présenter en plein écran'
                 : 'Present fullscreen'}</button
             >
+            {#if !editor.viewing}<button
+                disabled={!!editor.draft.length}
+                onclick={() => {
+                  more.open = false
+                  editor.merge = true
+                }}
+                ><ToolIcon name="import" />{fr ? 'Fusionner des données' : 'Merge data'}<small
+                  >CSV · JSON</small
+                ></button
+              >{/if}
             {#each ['png', 'pdf', 'csv', 'json'] as format (format)}
               <button
                 aria-label={(fr ? 'Exporter en ' : 'Export ') + format.toUpperCase()}

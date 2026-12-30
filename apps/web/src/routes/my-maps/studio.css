@@ -1,27 +1,6 @@
-.app-shell:has(.map-studio) {
-  --header-height: 46px;
-}
-.app-shell:has(.map-studio) > .app-header {
-  background: #0c181f;
-}
-.app-shell:has(.map-studio) > .app-header .brand-icon svg {
-  width: 30px;
-  height: 30px;
-}
 @media (min-width: 1021px) {
   .app-shell:has(.map-studio) {
-    --header-height: 0px;
     --map-menu: 330px;
-  }
-  .app-shell:has(.map-studio) > .app-header {
-    position: absolute;
-    right: 0;
-    height: 56px;
-    grid-template-columns: auto auto 3.5rem;
-    border-bottom: 1px solid #293f48;
-  }
-  .app-shell:has(.map-studio) > .app-header .brand {
-    display: none;
   }
   .map-studio .maps-bar {
     padding-right: var(--map-menu);
@@ -62,5 +41,267 @@
   }
   .map-studio .edit-pin .heading button {
     min-width: 40px;
+  }
+}
+/* The deck index and document controls share a single toolbar with the site menu. */
+.app-shell:has(.map-studio) {
+  --header-height: 0px;
+}
+.app-shell:has(.map-studio) > .app-header {
+  position: absolute;
+  background: #0c181f;
+  right: 0;
+  height: 50px;
+  grid-template-columns: auto auto 3rem;
+  border-bottom: 1px solid #293f48;
+}
+.app-shell:has(.map-studio) > .app-header .brand {
+  display: none;
+}
+.app-shell:has(.map-studio) > .app-header .menu-toggle {
+  min-width: 0;
+}
+main.map-studio {
+  --rule: #283e475e;
+  --quiet: #abbfc6;
+}
+.map-studio .maps-bar {
+  min-height: 50px;
+  border-bottom: 1px solid #293f48;
+}
+.map-studio .maps-brand {
+  border: 0;
+}
+.map-studio .maps-brand h1 {
+  font-size: 1.04rem;
+  letter-spacing: -0.03em;
+}
+.map-studio .maps-bar .save-state:not(.gold) span {
+  display: none;
+}
+.map-studio .maps-bar .gold {
+  min-height: 36px;
+  border-radius: 5px;
+}
+.map-studio .decks {
+  background: #0b1b23;
+}
+.map-studio .decks button {
+  height: 40px;
+  font-weight: 550;
+}
+.map-studio .decks button[aria-pressed='true'] {
+  background: none;
+  box-shadow: inset 0 -2px;
+}
+.map-studio .panel-scroll .quick button,
+.map-studio .panel-scroll .stops button {
+  border-bottom: 0;
+}
+.map-studio .panel-scroll .quick {
+  padding-top: 12px;
+}
+.map-studio .map-name input {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.map-studio .pin span {
+  box-shadow: 0 1px 2px #00101775;
+}
+.map-studio .chart-head .history,
+.map-studio .chart-foot .zoom,
+.map-studio .chart-foot .map-key summary {
+  border-color: #62849244;
+  border-radius: 6px;
+  box-shadow: none;
+}
+.map-studio .chart-body[data-base='technical'] {
+  background-color: #0b1f29;
+  background-image:
+    linear-gradient(#75b9cf0a 1px, transparent 1px),
+    linear-gradient(90deg, #75b9cf0a 1px, transparent 1px),
+    linear-gradient(#75b9cf0d 1px, transparent 1px),
+    linear-gradient(90deg, #75b9cf0d 1px, transparent 1px);
+  background-size:
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    160px 160px;
+  background-position: center;
+}
+.map-studio .registration {
+  position: absolute;
+  inset: 68px 18px 67px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  pointer-events: none;
+  color: #91c9ce80;
+  font:
+    500 10px/1.1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.map-studio .registration :is(i, span) {
+  width: 11px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 1px 0 0 1px;
+}
+.map-studio .registration span {
+  width: auto;
+  white-space: nowrap;
+  justify-self: start;
+  padding: 4px 0 0 7px;
+  border-top-width: 0;
+}
+.map-studio .registration i:nth-child(2) {
+  transform: rotate(90deg);
+}
+.map-studio .registration i:nth-child(3) {
+  transform: rotate(-90deg);
+}
+.map-studio .registration i:last-child {
+  transform: rotate(180deg);
+}
+.map-studio .reviewing .registration {
+  bottom: 102px;
+  top: 50px;
+}
+.map-studio
+  .chart-body:is([data-base='paper'], [data-base='minimal'])
+  :is(.investigate, .timeline) {
+  color: var(--text);
+  background: transparent;
+}
+.map-studio .reviewing .chart-foot {
+  padding: 0;
+}
+.map-studio .reviewing .review {
+  background: #0c202a;
+  padding-bottom: 5px;
+}
+.map-studio .chart-foot .investigate:hover,
+.map-studio .chart-foot .timeline:hover {
+  background: #90c7dc14;
+}
+@media (max-width: 1020px) {
+  .app-shell:has(.map-studio) {
+    --map-menu: 160px;
+  }
+  .app-shell:has(.map-studio) > .app-header {
+    grid-template-columns: auto auto 42px;
+  }
+  .app-shell:has(.map-studio) > .app-header .header-meta :is(.spoiler-filter summary, .nen-toggle) {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    min-width: 0;
+    gap: 0;
+    padding: 0;
+    width: 40px;
+    font-size: 0;
+  }
+  .app-shell:has(.map-studio) > .app-header .spoiler-filter .filter-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .map-studio .maps-bar {
+    padding-right: var(--map-menu);
+  }
+  .map-studio .maps-bar .new span,
+  .map-studio .map-actions > button:not(.gold) span {
+    display: none;
+  }
+  .map-studio .registration {
+    inset-inline: 11px;
+  }
+}
+@media (max-width: 780px) {
+  .app-shell:has(.map-studio) {
+    --map-menu: 126px;
+  }
+  .app-shell:has(.map-studio):has(.app-header > div > a[href$='/alerts']) {
+    --map-menu: 155px;
+  }
+  .map-studio .maps-brand {
+    gap: 4px;
+  }
+  .map-studio .maps-brand h1 {
+    font-size: 0.92rem;
+  }
+  .map-studio .maps-brand a {
+    width: 33px;
+  }
+  .map-studio .maps-bar {
+    padding-left: 0;
+  }
+  .map-studio .maps-bar :is(.map-actions > button, .library, summary) {
+    width: 38px;
+  }
+  .map-studio .maps-bar .map-actions {
+    gap: 0;
+  }
+  .map-studio .chart-foot {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .map-studio .workspace:not(.editing)[data-sheet='medium']:has(.reviewing) {
+    grid-template-rows: minmax(0, 1fr) min(25dvh, 230px);
+  }
+  .map-studio .reviewing .registration {
+    display: none;
+  }
+  .map-studio .registration {
+    inset: 62px 12px 57px;
+  }
+  .map-studio .chart-head.reading {
+    padding-top: 8px;
+  }
+  .map-studio .decks button {
+    min-width: 32px;
+    height: 38px;
+  }
+}
+@media (max-width: 495px) {
+  .map-studio .maps-brand > svg {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .map-studio .maps-brand h1 span {
+    display: none;
+  }
+}
+@media (max-width: 383px) {
+  .map-studio .maps-brand h1 {
+    display: none;
+  }
+  .map-studio .maps-brand > svg {
+    display: block;
+    width: 21px;
+  }
+}
+@media (max-width: 340px) {
+  .map-studio .maps-brand > svg,
+  .map-studio .chart-foot .percentage {
+    display: none;
+  }
+  .map-studio .maps-bar :is(.map-actions > button, .library, summary) {
+    width: 34px;
+  }
+}
+@media (max-width: 425px) {
+  .app-shell:has(.app-header > div > a[href$='/alerts']) .map-studio .maps-brand h1 {
+    display: none;
+  }
+}
+@media (max-height: 620px) {
+  .map-studio .registration {
+    display: none;
   }
 }

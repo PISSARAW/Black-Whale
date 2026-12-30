@@ -1,6 +1,25 @@
 export const backgrounds = ['technical', 'night', 'paper', 'minimal'] as const
 export type Background = (typeof backgrounds)[number]
+type Observation = {
+  step: number
+  scene: number
+  certainty: 'CONFIRMED' | 'PROBABLE' | 'LAST_KNOWN'
+}
+function observation({ step, scene, certainty }: Observation) {
+  if (
+    !Number.isInteger(step) ||
+    step < 0 ||
+    step > 999 ||
+    !Number.isInteger(scene) ||
+    scene < 0 ||
+    scene > 99 ||
+    !['CONFIRMED', 'PROBABLE', 'LAST_KNOWN'].includes(certainty)
+  )
+    throw Error('observation')
+  return { step, scene, certainty }
+}
 export type Extras = {
+  ship?: Observation
   storyChapter?: number
   photo?: string
   url?: string
@@ -45,13 +64,14 @@ export function readFields(value: Record<string, string>) {
     }),
   )
 }
+function storyDate(value: number) {
+  if (!Number.isInteger(value) || value < 1 || value > 99999) throw Error('date')
+  return value
+}
 export function extras(pin: Extras) {
   const result: Extras = {}
-  if (pin.storyChapter !== undefined) {
-    if (!Number.isInteger(pin.storyChapter) || pin.storyChapter < 1 || pin.storyChapter > 99999)
-      throw Error('date')
-    result.storyChapter = pin.storyChapter
-  }
+  if (pin.ship !== undefined) result.ship = observation(pin.ship)
+  if (pin.storyChapter !== undefined) result.storyChapter = storyDate(pin.storyChapter)
   if (pin.url !== undefined) {
     if (typeof pin.url !== 'string' || !safeLink(pin.url)) throw Error('url')
     result.url = safeLink(pin.url)

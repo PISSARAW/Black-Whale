@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest'
 import {
   newLayer,
+  maxPins,
   decode,
   encode,
   library,
@@ -59,7 +60,7 @@ it('rejects invalid coordinates, arbitrary asset keys and excessive notes', () =
 it('bounds library and pin count and validates chapter', () => {
   expect(() => library(JSON.stringify(Array(31).fill(plan)))).toThrow()
   expect(() =>
-    encode({ ...plan, layers: [{ ...newLayer(), pins: Array(41).fill(pin) }] }),
+    encode({ ...plan, layers: [{ ...newLayer(), pins: Array(maxPins + 1).fill(pin) }] }),
   ).toThrow()
   expect(() => encode({ ...plan, chapter: NaN })).toThrow()
   expect(library(null)).toEqual([])

@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import { deckName, layerName, categories, type Pin } from './atlas'
   import { statuses } from './narrative'
+  import FieldCell from './FieldCell.svelte'
   import ColumnManager from './ColumnManager.svelte'
   import ToolIcon from './ToolIcon.svelte'
   import type { Editor } from './editor.svelte'
@@ -53,6 +54,8 @@
       .map((pin, i) => ({ pin, i }))
       .filter((row) => editor.allowed(row.pin))
     if (order < 0) return list
+    if (editor.plan.formats?.[titles[order]]?.kind === 'number')
+      return list.sort((a, b) => sign * (Number(cell(a.pin)) - Number(cell(b.pin))))
     const collator = new Intl.Collator(fr ? 'fr' : 'en', { numeric: true })
     return list.sort((a, b) => sign * collator.compare(String(cell(a.pin)), String(cell(b.pin))))
   })
@@ -141,21 +144,7 @@
               >
             {/if}
             {#each editor.plan.columns ?? [] as col (col)}
-              <td
-                ><input
-                  aria-label={col + ' ' + (i + 1)}
-                  maxlength="240"
-                  readonly={editor.viewing}
-                  value={pin.fields?.[col] ?? ''}
-                  oninput={(e) =>
-                    editor.changePin(
-                      i,
-                      { fields: { ...pin.fields, [col]: e.currentTarget.value } },
-                      'field' + i + ':' + col,
-                    )}
-                  onblur={editor.endField}
-                /></td
-              >
+              <td><FieldCell {editor} {col} {pin} {i} /></td>
             {/each}
           </tr>
         {/each}

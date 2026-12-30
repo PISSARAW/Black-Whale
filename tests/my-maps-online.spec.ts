@@ -132,3 +132,75 @@ test('publishing a selection keeps the original local map independent', async ({
   await btn('Supprimer la carte en ligne').click()
   await expect(main.locator('.online-label')).toHaveCount(0)
 })
+
+test('private invitations, changes of role, version recovery and trash are owner-controlled', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const origin = new URL(baseURL!).origin
+  expect(['127.0.0.1', 'localhost']).toContain(new URL(origin).hostname)
+  const other = await browser.newContext()
+  const owner = page.request,
+    guest = other.request
+  const post = (client: APIRequestContext, data: object, path = '/my-maps/online') =>
+    client.post(origin + path, { data, headers: { origin } })
+  for (const [client, alias] of [
+    [owner, 'Auteur'],
+    [guest, 'Éclaireur'],
+  ] as const) {
+    expect((await post(client, { action: 'create', alias }, '/hunter/session')).ok()).toBe(true)
+  }
+  const request = async (client: APIRequestContext, data: object) => {
+    const response = await post(client, data)
+    expect(response.status()).toBe(200)
+    return response.json()
+  }
+  const recipient = (await request(guest, { action: 'list' })).myId
+  const plan = { name: 'Quart de nuit', chapter: 359, pins: [], route: false }
+  const created = await request(owner, { action: 'create', plan })
+  const id = created.id
+  let revision = created.revision
+  const update = async (client: APIRequestContext, patch: object) => {
+    const result = await request(client, { id, revision, ...patch })
+    revision = result.revision
+  }
+  const open = { action: 'open', id }
+  const grant = { action: 'grant', recipient }
+  await update(owner, { action: 'restrict', enabled: true })
+  expect((await post(guest, open)).status()).toBe(404)
+  expect((await post(owner, { action: 'invite', enabled: true, id, revision })).status()).toBe(403)
+  await update(owner, { ...grant, role: 'view' })
+  expect((await request(guest, open)).writable).toBe(false)
+  expect((await request(guest, { action: 'list' })).shared).toContainEqual(
+    expect.objectContaining({ id }),
+  )
+  expect((await post(guest, { action: 'save', plan, id, revision })).status()).toBe(403)
+  expect((await request(owner, open)).present).toContain('Éclaireur')
+  await update(owner, { ...grant, role: 'edit' })
+  const version = revision
+  expect((await request(guest, open)).writable).toBe(true)
+  await update(guest, { action: 'save', plan: { ...plan, name: 'Quart du matin' } })
+  expect((await request(owner, { action: 'history', id }))[0]).toMatchObject({
+    revision: version,
+    author: 'Auteur',
+  })
+  expect((await post(guest, { action: 'restore', id, revision, version })).status()).toBe(403)
+  await update(owner, { action: 'restore', version })
+  expect((await request(guest, open)).plan.name).toBe(plan.name)
+  expect((await request(owner, { action: 'history', id }))[0].author).toBe('Éclaireur')
+  await update(owner, { ...grant, role: 'remove' })
+  expect((await post(guest, open)).status()).toBe(404)
+  await update(owner, { action: 'delete' })
+  expect((await request(owner, { action: 'list' })).trash).toContainEqual(
+    expect.objectContaining({ id }),
+  )
+  expect((await post(guest, { action: 'recover', id, revision })).status()).toBe(404)
+  await update(owner, { action: 'recover' })
+  expect((await request(owner, open)).restricted).toBe(true)
+  expect((await post(guest, open)).status()).toBe(404)
+  await update(owner, { action: 'delete' })
+  await request(owner, { action: 'purge', id, revision })
+  expect((await post(owner, { action: 'recover', id, revision })).status()).toBe(404)
+  await other.close()
+})

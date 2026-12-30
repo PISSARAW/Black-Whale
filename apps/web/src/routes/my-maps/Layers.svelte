@@ -1,6 +1,7 @@
 <script lang="ts">
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import ToolIcon from './ToolIcon.svelte'
+  import ColorRule from './ColorRule.svelte'
   import Palette from './Palette.svelte'
   import { colors, layerName, maxLayers, firstDeck } from './atlas'
   import type { Editor } from './editor.svelte'
@@ -119,6 +120,7 @@
             value={layer.style ?? ''}
             onchange={(e) =>
               editor.patchLayer({
+                rule: undefined,
                 style: (e.currentTarget.value as 'status' | 'faction') || undefined,
               })}
           >
@@ -127,6 +129,7 @@
             <option value="faction">{fr ? 'Par faction' : 'By faction'}</option>
           </select>
         </label>
+        <ColorRule {editor} {fr} />
         <Palette
           {fr}
           color={layer.color}

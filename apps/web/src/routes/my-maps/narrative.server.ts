@@ -45,5 +45,5 @@ export async function storyCatalogue(
     name: publicText(e.title, locale, dict),
   }))
   const factions = allowed.map((g) => ({ id: g.id, name: publicText(g.name, locale, dict) }))
-  return { characters, factions, events, cap, first }
+  return { characters, factions, events, cap, first, fullAtlas: cap === last }
 }

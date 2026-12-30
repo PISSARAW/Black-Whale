@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { cluster, legend } from './cartography'
-import { sequence, movements } from './chronology'
+import { sequence } from './chronology'
+import { replay } from './playback'
 import { changeColumn } from './columns'
 import { safeLink, extras, maxPhoto } from './details'
 import { fromCSV, toCSV } from './csv'
@@ -90,10 +91,16 @@ describe('chronology and sharing', () => {
     const e = editor()
     const { events, dates } = sequence(e)
     expect(dates).toEqual([361, 365])
-    expect(movements(events, 365)).toEqual([{ from: pin, to: plan.layers[0].pins[1] }])
-    expect(movements([{ ...events[0], pin: { ...pin, deck: 'tier-1' } }, events[1]], 365)).toEqual(
-      [],
+    const range = { time: 365, compare: null }
+    const same = replay(events, range, () => null)
+    expect(same.lead).toMatchObject({ from: pin, to: plan.layers[0].pins[1] })
+    expect(same.lead?.paths).toHaveLength(1)
+    const separate = replay(
+      [{ ...events[0], pin: { ...pin, deck: 'tier-1' } }, events[1]],
+      range,
+      () => null,
     )
+    expect(separate.lead?.paths).toEqual([])
     e.visibility = { 0: false }
     expect(sequence(e).events).toEqual([])
   })

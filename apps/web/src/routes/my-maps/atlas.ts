@@ -1,3 +1,4 @@
+import { validateData, type Formats, type Rule } from './properties'
 import { extras, readLayout, type Extras, type Background } from './details'
 export const categories = ['confirmed', 'deduction', 'theory'] as const
 export type Category = (typeof categories)[number]
@@ -55,16 +56,19 @@ export type Drawing = {
 }
 export type Tool = 'select' | 'pin' | Shape
 export type Layer = {
+  tracking?: string
   name: string
   visible: boolean
   color: number
   icon: SymbolName
+  rule?: Rule
   style?: 'status' | 'faction'
   mode: 'direct' | 'ship' | 'manual'
   pins: Pin[]
   drawings: Drawing[]
 }
 export type Plan = {
+  formats?: Formats
   background?: Background
   columns?: string[]
   name: string
@@ -73,10 +77,10 @@ export type Plan = {
   modified?: number
 }
 export const storageKey = 'black-whale.my-maps.v1'
-export const maxPins = 40
+export const maxPins = 250
 export const maxPlans = 30
 export const maxLayers = 10
-export const maxDrawings = 20
+export const maxDrawings = 80
 export const maxVertices = 64
 export const maxFileSize = 2_000_000
 export function newLayer(index = 0): Layer {
@@ -182,6 +186,7 @@ function layer(value: Layer): Layer {
     throw Error('layer')
   return {
     name: field(value.name, 60),
+    ...(value.tracking !== undefined && { tracking: field(value.tracking, 180) }),
     visible,
     mode,
     ...style(value),
@@ -207,13 +212,17 @@ export function readPlan(value: Plan & { route?: boolean; pins?: Pin[] }): Plan 
     }
   }
   if (modified !== undefined && !bounded(modified, 8640000000000000)) throw Error('date')
-  return {
-    name,
-    chapter,
-    ...readLayout(value),
-    layers: list(value.layers, maxLayers, 1).map(layer),
-    ...(modified !== undefined && { modified }),
-  }
+  return validateData(
+    {
+      name,
+      chapter,
+      ...readLayout(value),
+      layers: list(value.layers, maxLayers, 1).map(layer),
+      ...(modified !== undefined && { modified }),
+    },
+    value,
+    colors.length,
+  )
 }
 export function library(raw: string | null): Plan[] {
   return list<Plan>(JSON.parse(raw ?? '[]'), maxPlans).map(readPlan)

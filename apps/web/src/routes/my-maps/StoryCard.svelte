@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { evidence } from './investigation'
   import Media from './Media.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import { passengerPhoto } from '$lib/photos'
@@ -15,7 +16,13 @@
   let group = $derived(story.factions.find((g) => g.id === pin.faction))
   let scene = $derived(story.events.find((e) => e.id === pin.event))
   let min = $derived(
-    Math.max(story.first, person?.chapter ?? 0, scene?.chapter ?? 0, pin.storyChapter ?? 0),
+    Math.max(
+      story.first,
+      pin.ship ? story.cap : 0,
+      person?.chapter ?? 0,
+      scene?.chapter ?? 0,
+      pin.storyChapter ?? 0,
+    ),
   )
   let chapter = $derived(pin.chapter ?? editor.plan.chapter)
   let labels = $derived(statuses(fr))
@@ -45,7 +52,7 @@
       <div>
         {#if person}<a href={$link('/characters/' + person.id)}>{person.name}</a>{/if}
         {#if group}<span><MangaIcon name={emblem(group.id)} size={16} /> {group.name}</span>{/if}
-        {#if pin.status}<small>{labels[pin.status]} · Ch. {editor.dateOf(pin)}</small>{/if}
+        {#if pin.status}<small>{evidence(pin, fr)} · Ch. {editor.dateOf(pin)}</small>{/if}
         {#if !editor.viewing && editor.dateOf(pin) !== chapter}<small
             >{fr ? 'Révélation' : 'Reveal'} · Ch. {chapter}</small
           >{/if}

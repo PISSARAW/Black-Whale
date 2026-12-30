@@ -11,6 +11,12 @@ export function changeColumn(plan: Plan, index: number, value: string | null): P
   else columns.splice(index, 1)
   if (columns.length > maxColumns) throw Error('limit')
   if (!old || next === old) return { columns }
+  return { columns, ...renameData(plan, old, next) }
+}
+function renameData(plan: Plan, old: string, next: string | null) {
+  const formats = { ...plan.formats }
+  if (next && formats[old]) formats[next] = formats[old]
+  delete formats[old]
   function rename(pin: Pin) {
     if (!pin.fields || !Object.hasOwn(pin.fields, old)) return pin
     const fields = { ...pin.fields }
@@ -19,7 +25,15 @@ export function changeColumn(plan: Plan, index: number, value: string | null): P
     return { ...pin, fields }
   }
   return {
-    columns,
-    layers: plan.layers.map((layer) => ({ ...layer, pins: layer.pins.map(rename) })),
+    formats,
+    layers: plan.layers.map((layer) => {
+      const rule =
+        layer.rule?.column === old
+          ? next
+            ? { ...layer.rule, column: next }
+            : undefined
+          : layer.rule
+      return { ...layer, rule, pins: layer.pins.map(rename) }
+    }),
   }
 }

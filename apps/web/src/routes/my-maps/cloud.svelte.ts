@@ -1,6 +1,6 @@
 import { online, fetchMap, problem, type Remote } from './online'
 import type { Plan } from './atlas'
-import type { Editor } from './editor.svelte'
+import { blank, type Editor } from './editor.svelte'
 
 function changed(before: Remote, info: Remote) {
   return (
@@ -16,6 +16,9 @@ export class Cloud {
   saving = $state(false)
   loading = $state(false)
   error = $state('')
+  get unsaved() {
+    return this.editor.dirty
+  }
   private sequence = 0
   constructor(
     private editor: Editor,
@@ -89,11 +92,21 @@ export class Cloud {
     if (!before || !this.idle() || this.error) return
     try {
       const { plan, info } = await fetchMap(before.id, before.key)
-      if (this.map !== before || !this.idle()) return
+      if (!this.stillOpen(before)) return
       if (changed(before, info)) this.load(plan, info)
+      else this.map = info
     } catch (e) {
-      if (this.map === before) this.error = problem(e, this.fr())
+      if (!this.stillOpen(before)) return
+      if (e === 404) {
+        this.editor.reset(blank(this.editor.catalogue.cap))
+        this.editor.view(true)
+        this.map = null
+      }
+      this.error = problem(e, this.fr())
     }
+  }
+  private stillOpen(before: Remote) {
+    return this.map === before && this.idle()
   }
   private idle() {
     return (

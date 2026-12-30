@@ -1,7 +1,8 @@
 <script lang="ts">
   import { clusterColors, type Group } from './cartography'
   import { contextPress } from './items.svelte'
-  import { markerColor, measurement, statuses } from './narrative'
+  import { evidence } from './investigation'
+  import { markerColor, measurement } from './narrative'
   import { passengerPhoto } from '$lib/photos'
   import ToolIcon from './ToolIcon.svelte'
   import { colors, segments, type Pin } from './atlas'
@@ -196,7 +197,7 @@
       style:top={group.y / 6 + '%'}
       onclick={() => showGroup(group)}
     >
-      <b class="waypoint">{group.members.length}</b>
+      <b class="waypoint">×{group.members.length}</b>
     </button>
   {/each}
   {#each pins as rows, l (l)}
@@ -240,8 +241,7 @@
               class:east={pin.x > 790}
               >{name}
               {#if person && person.name !== name}<small>{person.name}</small>{/if}
-              {#if pin.status}<small>{statuses(fr)[pin.status]} · Ch. {editor.dateOf(pin)}</small
-                >{/if}
+              {#if pin.status}<small>{evidence(pin, fr)} · Ch. {editor.dateOf(pin)}</small>{/if}
             </strong>
           </button>
         {/if}
@@ -257,11 +257,14 @@
   .cluster {
     position: absolute;
     transform: translate(-50%, -50%);
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
+    min-width: 39px;
+    height: 33px;
+    padding: 3px;
+    border-radius: 9px;
     border: 2px solid #071c26;
-    box-shadow: 0 2px 6px #0007;
+    box-shadow:
+      3px -3px #8da7ae,
+      4px -4px 0 1px #0a1d24;
     touch-action: none;
     z-index: 2;
   }
@@ -272,9 +275,10 @@
     }
   }
   .cluster b {
-    width: 23px;
-    height: 23px;
-    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    padding-inline: 3px;
+    border-radius: 5px;
     font-weight: 750;
     background: #112734;
     color: #fff;

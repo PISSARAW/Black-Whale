@@ -8,6 +8,9 @@
   import { decks, deckName, type Deck } from './atlas'
   import DrawingTools from './DrawingTools.svelte'
   import Ink from './Ink.svelte'
+  import { sequence } from './chronology'
+  import { replay } from './playback'
+  import Investigation from './Investigation.svelte'
   import Timeline from './Timeline.svelte'
   import Movement from './Movement.svelte'
   import Cartography from './Cartography.svelte'
@@ -39,7 +42,7 @@
     places,
     limit,
     routes,
-    room,
+    navigation,
   }: {
     editor: Editor
     fr: boolean
@@ -47,8 +50,18 @@
     places: Place[]
     limit: () => void
     routes: Route[]
-    room: ReturnType<typeof planner>['room']
+    navigation: ReturnType<typeof planner>
   } = $props()
+  const room = $derived(navigation.room)
+  const scene = $derived(
+    editor.time === null
+      ? null
+      : replay(
+          sequence(editor).events,
+          { time: editor.time, compare: editor.compare },
+          navigation.leg,
+        ),
+  )
   let deck = $derived(editor.deck)
   let Asset = $derived(MAP_ASSETS[deck])
   let width = $state(0),
@@ -166,6 +179,10 @@
     addAt(point)
   }
   function addAt(point: Point & { deck: Deck }) {
+    if (editor.time !== null) {
+      editor.pick(-1)
+      return
+    }
     const match =
       editor.layer.mode === 'ship' && editor.tool === 'pin' && !editor.moving ? room(point) : null
     if (match) {
@@ -219,13 +236,23 @@
       >
     {/each}
   </nav>
-  <div class="chart-body" data-base={editor.base} class:sketch={!!editor.shape}>
-    <div class="chart-head" class:reading={editor.viewing}>
+  <div
+    class="chart-body"
+    class:reviewing={editor.time !== null}
+    data-base={editor.base}
+    class:sketch={!!editor.shape}
+  >
+    {#if editor.base === 'technical'}
+      <div class="registration" aria-hidden="true">
+        <span>BW / {deckName(deck)}</span><i></i><i></i><i></i>
+      </div>
+    {/if}
+    <div class="chart-head" class:reading={editor.viewing || editor.time !== null}>
       <div>
         <span>{prefix} {deckName(deck)}</span>
         {#if !masked}<h2>{title}</h2>{/if}
       </div>
-      {#if !editor.viewing}<DrawingTools {editor} {fr} {masked} />{/if}
+      {#if !editor.viewing && editor.time === null}<DrawingTools {editor} {fr} {masked} />{/if}
     </div>
     <div
       class="viewport"
@@ -262,12 +289,12 @@
         {/each}
         <button
           class="surface"
-          class:selecting={editor.tool === 'select' && !editor.moving}
+          class:selecting={editor.time !== null || (editor.tool === 'select' && !editor.moving)}
           aria-label={editor.shape
             ? fr
               ? 'Ajouter un sommet'
               : 'Add vertex'
-            : editor.tool === 'select' && !editor.moving
+            : editor.time !== null || (editor.tool === 'select' && !editor.moving)
               ? fr
                 ? 'Parcourir le plan'
                 : 'Browse map'
@@ -277,7 +304,7 @@
           onclick={place}
           onkeydown={key}
         ></button>
-        {#if editor.time !== null}<Movement {editor} />{/if}
+        {#if scene}<Movement {editor} replay={scene} />{/if}
         <Ink
           groups={layout.groups}
           hidden={layout.hidden}
@@ -312,7 +339,8 @@
           {#if distance}<b style:width={(distance * size) / 350 + 'px'}>{distance} m</b>{/if}
         </div>
         <Cartography {fr} {editor} />{/if}
-      <Timeline {fr} {editor} />
+      {#if !editor.viewing && editor.time === null}<Investigation {fr} {editor} />{/if}
+      <Timeline {fr} {editor} replay={scene} />
       {#if editor.time === null}
         <div class="zoom">
           <button onclick={() => scale(1 / 1.45)} disabled={view.scale <= 1} aria-label="Zoom −"

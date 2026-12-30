@@ -1,0 +1,51 @@
+.map-studio .map-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100vw - 24px));
+  max-height: 88dvh;
+  overflow: auto;
+  background: #10242e;
+  border: 1px solid #395361;
+  border-radius: 10px;
+  padding: 18px;
+  color: #eff4f5;
+  box-shadow: 0 12px 54px #0005;
+  font-size: 0.88rem;
+}
+.map-studio .map-dialog::backdrop {
+  background: #010a1199;
+}
+.map-studio .map-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.map-studio .map-dialog h2 {
+  font-size: 1.13rem;
+}
+.map-studio .map-dialog button {
+  min-height: 40px;
+  padding-inline: 12px;
+  gap: 7px;
+}
+.map-studio .map-dialog :is(p, label) {
+  display: block;
+  font-size: 0.84rem;
+  margin-block: 12px;
+  color: #b9cdd2;
+}
+.map-studio .map-dialog :is(input, select) {
+  margin-top: 5px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #3c5965;
+  background: #0c1a21;
+  color: white;
+  font: inherit;
+  border-radius: 5px;
+}
+.map-studio .map-dialog [role='alert'] {
+  color: #ffb1ad;
+}

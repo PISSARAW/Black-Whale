@@ -1,3 +1,5 @@
+import { moment, follows } from './investigation'
+import { ruleKey, type Rule } from './properties'
 import {
   firstDeck,
   initialLayer,
@@ -37,23 +39,55 @@ export class Editor {
   previewBase = $state<Background>()
   base = $derived(this.previewBase ?? this.plan.background ?? 'technical')
   time = $state<number | null>(null)
+  playing = $state(false)
+  follow = $state('')
+  compare = $state<number | null>(null)
+  stopReview() {
+    this.playing = false
+    this.follow = ''
+    this.compare = null
+    this.time = null
+  }
   eventDates = $derived(new Map(this.catalogue.events.map((e) => [e.id, e.chapter])))
   dateOf(pin: Pin) {
     return (
       pin.storyChapter ?? this.eventDates.get(pin.event ?? '') ?? pin.chapter ?? this.plan.chapter
     )
   }
+  merge = $state(false)
+  condition = $state.raw<{ rule: Rule; key: string } | null>(null)
   matches(pin: Pin) {
+    if (!follows(pin, this.follow)) return false
+    if (this.condition && ruleKey(this.condition.rule, pin) !== this.condition.key) return false
     return accepts(pin, this.filters, this.dateOf(pin))
   }
   filters = $state(emptyFilters())
-  filtering = $derived(this.time !== null || Object.values(this.filters).some(Boolean))
+  filtering = $derived(
+    !!this.condition || this.time !== null || Object.values(this.filters).some(Boolean),
+  )
   table = $state(false)
+  private livePositions = $derived.by(() => {
+    if (this.time === null) return null
+    const latest = new Map<string, Pin>()
+    this.plan.layers.forEach((l, i) => {
+      if (!this.visible(i)) return
+      for (const pin of l.pins) {
+        if (!pin.ship || !pin.character || !this.matches(pin)) continue
+        const time = moment(pin, this.dateOf(pin))
+        const previous = latest.get(pin.character)
+        if (time <= this.time! && (!previous || moment(previous, this.dateOf(previous)) < time))
+          latest.set(pin.character, pin)
+      }
+    })
+    return new Set(latest.values())
+  })
   allowed(pin: Pin) {
-    return this.matches(pin) && (this.time === null || this.dateOf(pin) <= this.time)
+    if (this.livePositions && pin.ship) return this.livePositions.has(pin)
+    return this.matches(pin) && (this.time === null || moment(pin, this.dateOf(pin)) <= this.time)
   }
   clearFilters() {
-    this.time = null
+    this.condition = null
+    this.stopReview()
     this.filters = emptyFilters()
   }
   setThreshold(chapter: number) {
@@ -100,7 +134,7 @@ export class Editor {
     this.items.clear()
     this.clearFilters()
     this.previewBase = undefined
-    this.table = false
+    this.table = this.merge = false
     this.plan = this.saved = plan
     this.active = initialLayer(plan)
     this.selected = this.layer.visible && this.layer.pins.length ? 0 : -1
@@ -192,6 +226,7 @@ export class Editor {
     this.changed()
   }
   patchLayer(patch: Partial<Layer>, field = '') {
+    if (this.condition && Object.hasOwn(patch, 'rule')) this.condition = null
     const layers = this.plan.layers.slice()
     layers[this.active] = { ...this.layer, ...patch }
     this.edit({ layers }, field)
@@ -226,6 +261,7 @@ export class Editor {
     const next = copy
       ? {
           ...this.layer,
+          tracking: undefined,
           visible: true,
           name: this.layer.name ? this.layer.name.slice(0, 56) + ' (2)' : '',
         }
@@ -248,7 +284,20 @@ export class Editor {
   changePin(index: number, patch: Partial<Pin>, field = '') {
     const pins = this.layer.pins.slice()
     if (!pins[index]) return
-    pins[index] = { ...pins[index], ...patch }
+    const locationChanged = [
+      'x',
+      'y',
+      'deck',
+      'space',
+      'character',
+      'storyChapter',
+      'status',
+      'source',
+      'event',
+      'faction',
+    ].some((k) => Object.hasOwn(patch, k))
+    const detach = pins[index].ship && locationChanged ? { ship: undefined, source: undefined } : {}
+    pins[index] = { ...pins[index], ...detach, ...patch }
     this.patchLayer({ pins }, field)
   }
   update(patch: Partial<Pin>, field = '') {
@@ -330,7 +379,7 @@ export class Editor {
     return true
   }
   drag(index: number, at: Position & { space?: string }) {
-    if (this.viewing || !this.layer.pins[index]) return
+    if (this.viewing || this.time !== null || !this.layer.pins[index]) return
     this.pick(index)
     this.update({ ...at, space: at.space })
     this.focus = null

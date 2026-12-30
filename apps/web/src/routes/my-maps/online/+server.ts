@@ -8,21 +8,22 @@ import { readSpoilerLimit } from '$lib/server/spoiler'
 import { parsePathname } from '$lib/i18n/config'
 import { readPlan, maxPlans, type Plan } from '../atlas'
 import { project, type Story } from '../narrative'
+import { catalogue, summary } from './catalogue.server'
+import {
+  rights,
+  members,
+  changeGrant,
+  history,
+  restore,
+  record,
+  active,
+} from './collaboration.server'
 import { storyCatalogue } from '../narrative.server'
 
 type Input = Record<string, unknown>
 type Access = { hunter: string | null; story: Story }
 const headers = { 'cache-control': 'private, no-store', vary: 'Cookie' }
 const send = (value: unknown) => json(value, { headers })
-const summary = {
-  id: true,
-  title: true,
-  chapter: true,
-  revision: true,
-  updated: true,
-  listed: true,
-} as const
-
 async function identify(event: RequestEvent) {
   const token = event.cookies.get('hunterSession')
   if (!token) return null
@@ -44,26 +45,6 @@ async function input(event: RequestEvent): Promise<Input> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) error(400)
   return value
 }
-async function list(hunter: string | null, cap: number) {
-  const chapter = { lte: cap }
-  const [mine, gallery] = await Promise.all([
-    hunter
-      ? prisma.hunterMap.findMany({
-          where: { ownerId: hunter, chapter },
-          orderBy: { updated: 'desc' },
-          select: summary,
-          take: maxPlans,
-        })
-      : [],
-    prisma.hunterMap.findMany({
-      where: { listed: true, chapter },
-      orderBy: { updated: 'desc' },
-      select: { ...summary, owner: { select: { alias: true } } },
-      take: 60,
-    }),
-  ])
-  return send({ connected: !!hunter, mine, gallery })
-}
 function content(value: unknown, story: Story) {
   let plan: Plan
   try {
@@ -80,7 +61,14 @@ async function create(body: Input, { hunter, story }: Access) {
   const row = await prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT "id" FROM "Hunter" WHERE "id" = ${hunter} FOR UPDATE`
     if ((await tx.hunterMap.count({ where: { ownerId: hunter } })) >= maxPlans) error(409)
-    return tx.hunterMap.create({ data: { ownerId: hunter, ...data }, select: summary })
+    const author = await tx.hunter.findUniqueOrThrow({
+      where: { id: hunter },
+      select: { alias: true },
+    })
+    return tx.hunterMap.create({
+      data: { ownerId: hunter, lastAuthor: author.alias, ...data },
+      select: summary,
+    })
   })
   return send({
     id: row.id,
@@ -96,37 +84,63 @@ async function find(body: Input, access: Access) {
   if (typeof body.id !== 'string' || !/^[a-f0-9-]{36}$/.test(body.id)) error(404)
   const row = await prisma.hunterMap.findUnique({ where: { id: body.id } })
   if (!row || row.chapter > access.story.cap) error(404)
-  const owner = access.hunter === row.ownerId
-  const editor = !!access.hunter && !!row.editKey && row.editKey === body.key
-  return { row, owner, editor }
+  if (
+    row.archived &&
+    (!['recover', 'purge'].includes(String(body.action)) || row.ownerId !== access.hunter)
+  )
+    error(404)
+  return { row, ...(await rights(row, access.hunter, body.key)) }
 }
 async function existing(body: Input, access: Access) {
-  const { row, owner, editor } = await find(body, access)
+  const { row, owner, editor, member } = await find(body, access)
   const plan = readPlan(row.document as unknown as Plan)
   const safe = project(plan, access.story)
   const partial = safe !== plan
   if (body.action === 'open') {
+    const present = member && access.hunter ? await active(row.id, access.hunter) : []
     return send({
       ...describe(row, owner),
       plan: safe,
       partial,
+      present,
       writable: !partial && (owner || editor),
       connected: !!access.hunter,
     })
   }
   if (!owner && !editor) error(403)
+  if (body.action === 'history') return send(await history(row, access.story))
+  return modify(row, body, { ...access, owner, partial })
+}
+type Writer = Access & { owner: boolean; partial: boolean }
+async function modify(row: HunterMap, body: Input, access: Writer) {
+  if (access.owner && body.action === 'members') return send(await members(row))
   if (body.revision !== row.revision) error(409)
   if (body.action === 'save') {
-    if (partial) error(403)
-    return update(row, content(body.plan, access.story))
+    if (access.partial) error(403)
+    return send(await record(row, content(body.plan, access.story), access.hunter!))
   }
-  if (!owner) error(403)
-  return manage(row, body, partial)
+  if (!access.owner) error(403)
+  return administer(row, body, access)
+}
+function reducesAccess(body: Input) {
+  if (body.action === 'grant') return body.role === 'remove'
+  if (body.action === 'restrict') return body.enabled === true
+  return (
+    body.action === 'delete' ||
+    (body.enabled === false && ['invite', 'listMap'].includes(String(body.action)))
+  )
+}
+async function administer(row: HunterMap, body: Input, access: Writer) {
+  if (access.partial && !reducesAccess(body)) error(403)
+  if (body.action === 'grant') return send(await changeGrant(row, body))
+  if (body.action === 'restore') return send(await restore(row, body, access.story))
+  return manage(row, body)
 }
 function describe(row: HunterMap, owner: boolean) {
   return {
     id: row.id,
     owner,
+    restricted: row.restricted,
     revision: row.revision,
     listed: row.listed,
     ...(owner && { editKey: row.editKey }),
@@ -143,16 +157,24 @@ async function update(row: HunterMap, patch: Prisma.HunterMapUpdateManyMutationI
     ...(Object.hasOwn(patch, 'editKey') && { editKey: patch.editKey }),
   })
 }
-async function manage(row: HunterMap, body: Input, partial: boolean) {
-  if (body.action === 'delete') {
-    const removed = await prisma.hunterMap.deleteMany({
-      where: { id: row.id, revision: row.revision, ownerId: row.ownerId },
+async function manage(row: HunterMap, body: Input) {
+  if (body.action === 'delete')
+    return update(row, { archived: new Date(), listed: false, editKey: null, restricted: true })
+  if (body.action === 'purge' && row.archived) {
+    const deleted = await prisma.hunterMap.deleteMany({
+      where: { id: row.id, ownerId: row.ownerId, revision: row.revision, archived: { not: null } },
     })
-    if (!removed.count) error(409)
-    return send({ removed: true })
+    if (!deleted.count) error(409)
+    return send({ deleted: true })
   }
+  if (body.action === 'recover' && row.archived) return update(row, { archived: null })
+  return links(row, body)
+}
+function links(row: HunterMap, body: Input) {
   if (typeof body.enabled !== 'boolean') error(400)
-  if (partial && body.enabled) error(403)
+  if (body.action === 'restrict')
+    return update(row, { restricted: body.enabled, listed: false, editKey: null })
+  if (row.restricted && body.enabled) error(403)
   if (body.action === 'listMap') return update(row, { listed: body.enabled })
   if (body.action === 'invite')
     return update(row, { editKey: body.enabled ? randomBytes(32).toString('base64url') : null })
@@ -166,7 +188,8 @@ export async function POST(event: RequestEvent) {
   const [hunter, chapters] = await Promise.all([identify(event), readChapterBounds()])
   if (!chapters) error(503)
   const limit = readSpoilerLimit(event.cookies) ?? chapters.last
-  if (body.action === 'list') return list(hunter, Math.min(limit, chapters.last))
+  if (body.action === 'list')
+    return send(await catalogue(hunter, Math.min(limit, chapters.last), body))
   const story = await storyCatalogue({ limit, chapters }, parsePathname(event.url.pathname).locale)
   if (body.action === 'create') return create(body, { hunter, story })
   return existing(body, { hunter, story })

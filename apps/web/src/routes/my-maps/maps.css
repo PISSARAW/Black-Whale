@@ -222,11 +222,11 @@ main.map-studio {
   }
   .map-studio .workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) min(39dvh, 352px);
+    grid-template-rows: minmax(0, 1fr) min(31dvh, 308px);
     min-height: 0;
   }
   .map-studio .workspace.editing {
-    grid-template-rows: minmax(0, 1fr) min(46dvh, 416px);
+    grid-template-rows: minmax(0, 1fr) min(43dvh, 408px);
   }
   .map-studio .workspace[data-sheet='small'] {
     grid-template-rows: minmax(0, 1fr) 78px;

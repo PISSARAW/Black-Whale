@@ -1,3 +1,4 @@
+import { ruleKey, type Rule } from './properties'
 import { markerColor, statuses } from './narrative'
 import { layerName, type Pin, type Layer } from './atlas'
 import type { Editor } from './editor.svelte'
@@ -64,4 +65,23 @@ export function pinCaption(mark: Mark, editor: Editor, fr: boolean) {
     mark.pin.label ||
     layerName(editor.plan.layers[mark.layer], mark.layer, fr) + ' · ' + (mark.index + 1)
   )
+}
+
+export function conditionalLegend(layer: Layer, rule: Rule, fr: boolean) {
+  const values = new Map<string, { key: string; label: string; color: number; count: number }>()
+  for (const p of layer.pins) {
+    const key = ruleKey(rule, p)
+    const label =
+      rule.op === 'group'
+        ? key || '—'
+        : key === 'yes'
+          ? { is: '= ', above: '≥ ', below: '≤ ' }[rule.op] + rule.value
+          : fr
+            ? 'Autres'
+            : 'Other'
+    const value = values.get(key) ?? { key, label, color: markerColor(layer, p), count: 0 }
+    value.count++
+    values.set(key, value)
+  }
+  return [...values.values()]
 }

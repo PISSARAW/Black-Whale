@@ -1,7 +1,11 @@
+import { conditionalColor } from './properties'
 import { colors, categories, type Drawing, type Layer, type Pin, type Plan } from './atlas'
 import type { MangaIconName } from '$lib/components/icons/mangaIcons'
 
+import type { Track } from './investigation'
 export type Story = {
+  tracks?: Track[]
+  fullAtlas?: boolean
   characters: { id: string; name: string; chapter: number }[]
   factions: { id: string; name: string }[]
   events: { id: string; name: string; chapter: number }[]
@@ -25,6 +29,7 @@ export function emblem(id: string): MangaIconName {
   return 'factions'
 }
 export function markerColor(layer: Layer, p: Pin) {
+  if (layer.rule) return conditionalColor(layer, p, colors.length) ?? p.color
   if (layer.style === 'status' && p.status) return [1, 0, 3][categories.indexOf(p.status)]
   if (layer.style === 'faction' && p.faction)
     return [...p.faction].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % colors.length, 0)
@@ -41,12 +46,17 @@ export function accepts(pin: Pin, f: Filters, chapter = eventDate(pin)) {
     (!f.status || pin.status === f.status)
   )
 }
+function known(entries: { id: string }[], id?: string) {
+  return !id || entries.some((entry) => entry.id === id)
+}
 export function permitted(pin: Pin, catalog: Story) {
+  if (pin.ship && catalog.fullAtlas === false) return false
   if (Math.max(pin.chapter ?? 0, pin.storyChapter ?? 0) > catalog.cap) return false
-  if (pin.character && !catalog.characters.some((p) => p.id === pin.character)) return false
-  if (pin.event && !catalog.events.some((p) => p.id === pin.event)) return false
-  if (pin.faction && !catalog.factions.some((p) => p.id === pin.faction)) return false
-  return true
+  return (
+    known(catalog.characters, pin.character) &&
+    known(catalog.events, pin.event) &&
+    known(catalog.factions, pin.faction)
+  )
 }
 // Remove restricted entries before any rendering, search, preview, export or
 // re-sharing. A missing waypoint must never create an invented shortcut.
@@ -56,10 +66,13 @@ export function project(plan: Plan, catalog: Story): Plan {
   const layers = plan.layers.map((layer) => {
     const pins = layer.pins.filter((p) => permitted(p, catalog))
     const drawings = layer.drawings.filter((a) => (a.chapter ?? 0) <= catalog.cap)
-    if (pins.length === layer.pins.length && drawings.length === layer.drawings.length) return layer
+    const conceal = !!layer.tracking && catalog.fullAtlas === false
+    if (!conceal && pins.length === layer.pins.length && drawings.length === layer.drawings.length)
+      return layer
     changed = true
     return {
       ...layer,
+      ...(conceal && { tracking: undefined, name: '' }),
       pins,
       drawings,
       mode: pins.length === layer.pins.length ? layer.mode : ('manual' as const),

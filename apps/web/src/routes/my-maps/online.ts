@@ -2,18 +2,29 @@ import { readPlan, type Plan } from './atlas'
 export type Listing = {
   id: string
   title: string
+  restricted?: boolean
   listed: boolean
   chapter: number
   revision: number
   updated: string
   owner?: { alias: string }
 }
-export type Lists = { connected: boolean; mine: Listing[]; gallery: Listing[] }
+export type Lists = {
+  connected: boolean
+  myId?: string
+  shared: Listing[]
+  trash: Listing[]
+  more: boolean
+  mine: Listing[]
+  gallery: Listing[]
+}
 export type Remote = {
   id: string
+  present?: string[]
   owner: boolean
   revision: number
   writable: boolean
+  restricted?: boolean
   listed: boolean
   editKey?: string | null
   partial: boolean
@@ -46,6 +57,10 @@ export function problem(err: unknown, fr: boolean) {
     413: [
       'Carte trop volumineuse pour le partage en ligne (480 ko).',
       'Map too large for online sharing (480 KB).',
+    ],
+    422: [
+      'Pseudo inconnu ou ambigu. Utilise l’identifiant affiché dans Mes cartes › En ligne.',
+      'Unknown or ambiguous alias. Use the ID in My maps › Online.',
     ],
     429: [
       'Trop de requêtes. Réessaie dans une minute.',

@@ -2,7 +2,7 @@
   import ToolIcon from './ToolIcon.svelte'
   import { colors, layerName } from './atlas'
   import { backgrounds, type Background } from './details'
-  import { legend } from './cartography'
+  import { conditionalLegend, legend } from './cartography'
   import type { Editor } from './editor.svelte'
   let { editor, fr }: { editor: Editor; fr: boolean } = $props()
   let panel: HTMLDetailsElement = $state()!
@@ -74,6 +74,23 @@
         <ToolIcon name={editor.visible(i) ? 'eye' : 'hidden'} size={16} />
       </button>
       {#if editor.visible(i)}
+        {#if layer.rule}
+          {#each conditionalLegend(layer, layer.rule, fr) as row (row.key)}
+            {@const active =
+              editor.condition?.rule === layer.rule && editor.condition.key === row.key}
+            <button
+              class="key-row sub"
+              aria-pressed={active}
+              onclick={() => {
+                editor.pick(-1)
+                editor.condition = active ? null : { rule: layer.rule!, key: row.key }
+              }}
+              ><i style:background={colors[row.color]}></i><b>{row.label}</b><small
+                >{row.count}</small
+              ></button
+            >
+          {/each}
+        {/if}
         {#each legend(layer, editor, fr) as row (row.key)}
           <button
             class="key-row sub"

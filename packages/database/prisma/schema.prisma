@@ -796,6 +796,8 @@ model Hunter {
   communityPosts CommunityPost[]
   communityReactions CommunityReaction[]
   maps HunterMap[]
+  mapGrants HunterMapGrant[]
+  mapVisits HunterMapVisit[]
   gamer GamePlayer?
   cinema Json @default("{}")
   cinemaRevision Int @default(0)
@@ -995,6 +997,12 @@ model HunterMap {
   title     String
   chapter   Int
   document  Json
+  restricted Boolean @default(false)
+  archived DateTime?
+  lastAuthor String?
+  grants HunterMapGrant[]
+  snapshots HunterMapSnapshot[]
+  visits HunterMapVisit[]
   listed    Boolean  @default(false)
   editKey   String?
   revision  Int      @default(1)
@@ -1031,4 +1039,37 @@ model CommunityReaction {
   kind     String
 
   @@id([postId, hunterId, kind])
+}
+
+model HunterMapGrant {
+  mapId String
+  hunterId String
+  editor Boolean @default(false)
+  map HunterMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  hunter Hunter @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+
+  @@id([mapId, hunterId])
+  @@index([hunterId])
+}
+
+model HunterMapVisit {
+  mapId String
+  hunterId String
+  seen DateTime @updatedAt
+  map HunterMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  hunter Hunter @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+
+  @@id([mapId, hunterId])
+}
+
+model HunterMapSnapshot {
+  mapId String
+  revision Int
+  created DateTime
+  author String?
+  chapter Int
+  document Json
+  map HunterMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+
+  @@id([mapId, revision])
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ColumnFormat from './ColumnFormat.svelte'
   import { changeColumn } from './columns'
   import { maxColumns } from './details'
   import type { Editor } from './editor.svelte'
@@ -23,6 +24,7 @@
     )
       return
     try {
+      editor.condition = null
       editor.edit(changeColumn(editor.plan, index, value))
       title = error = ''
     } catch {
@@ -62,6 +64,7 @@
             value={col}
             onchange={(e) => apply(i, e.currentTarget.value)}
           />
+          <ColumnFormat {editor} {fr} {col} />
           <button
             aria-label={(fr ? 'Déplacer à gauche · ' : 'Move left · ') + col}
             disabled={!i}

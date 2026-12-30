@@ -26,11 +26,16 @@ function describe(atlas: RouteAtlas, path: string[], fr: boolean) {
   const metrics = routeMetrics(journey)
   const decks = [...new Set(journey.path.map((p) => p.deck).filter(isDeck))]
   const segments = decks.flatMap((deck) =>
-    routeOnDeck(journey, deck).segments.map((s) => ({
-      deck,
-      points: s.points,
-      inferred: !!s.inferred,
-    })),
+    routeOnDeck(journey, deck)
+      .segments.filter(
+        ({ i }) =>
+          journey.path[i - 1].shape?.level === deck && journey.path[i].shape?.level === deck,
+      )
+      .map((s) => ({
+        deck,
+        points: s.points,
+        inferred: !!s.inferred,
+      })),
   )
   const name = (p: RouteAtlas['places'][number]) => (fr ? p.nameFr : p.name)
   return {
@@ -93,5 +98,5 @@ export function planner(atlas: RouteAtlas | null, places: Place[], fr: boolean) 
       )
     })
   }
-  return { route, room }
+  return { route, room, leg }
 }

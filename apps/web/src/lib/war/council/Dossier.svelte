@@ -9,11 +9,15 @@
     person,
     princes,
     visit,
+    open,
+    toggleSheet,
     suffix,
     fr,
   }: {
     person: Royal
     princes: Prince[]
+    open: boolean
+    toggleSheet: () => void
     visit: (member: Royal) => void
     suffix: string
     fr: boolean
@@ -34,11 +38,18 @@
 {/snippet}
 <div class="dossier">
   <div class="hero">
-    {#if image}<div class="face"><img src={image} alt="" width="300" height="360" /></div>{/if}
+    {#if image}<div class="face" class:camilla={person.id === 'prince-camilla'}>
+        <img src={image} alt="" width="300" height="360" />
+      </div>{/if}
     <div class="identity" aria-live="polite">
       <small class="ordinal">{rankTitle(person, fr)}</small>
       <h2 tabindex="-1" id="royal-heading">{shortName(person)}</h2>
       {#if prince?.room}
+        <span class="summary"
+          >{fr ? 'Chambre' : 'Room'}
+          {prince.room.number}{#if queen}
+            {' · ' + shortName(queen)}{/if}</span
+        >
         <a class="number" href={$link(prince.room.href)}>
           {fr ? 'Appartement' : 'Apartment'}
           {prince.room.number} <span>Ship <Emblem name="outside" size={15} /></span>
@@ -48,6 +59,21 @@
         >{fr ? 'Fiche complète' : 'Full profile'} <Emblem name="outside" size={15} /></a
       >
     </div>
+    <button
+      type="button"
+      class="expand"
+      aria-expanded={open}
+      aria-label={open
+        ? fr
+          ? 'Réduire la fiche'
+          : 'Collapse profile'
+        : fr
+          ? 'Voir la fiche'
+          : 'View profile'}
+      onclick={toggleSheet}
+    >
+      <Emblem name="down" size={23} />
+    </button>
   </div>
   {#if queen}
     <section class="entry family-links">

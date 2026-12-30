@@ -16,7 +16,7 @@ test('the council keeps the reader’s place while following the royal family an
   await search.fill('10')
   await expect(cards).toHaveCount(1)
   await cards.first().click()
-  const profile = page.locator('.royal-profile')
+  const profile = page.locator('.ledger')
   const name = profile.locator('h2')
   await expect(name).toContainText('Kacho')
   await expect(profile).toContainText('Décès confirmé')
@@ -28,7 +28,7 @@ test('the council keeps the reader’s place while following the royal family an
   await profile.locator('.profile-bar button').first().click()
   await expect(name).toContainText('Fugetsu')
   await page.keyboard.press('Escape')
-  await expect(profile).not.toBeVisible()
+  await expect(name).toHaveText('Fugetsu')
   await expect(search).toHaveValue('10')
 })
 
@@ -45,6 +45,7 @@ test('the mobile register keeps the selected view and spoiler cap across chapter
   const chapter = page.locator('.chapter-picker select')
   await expect(chapter).toHaveValue('383')
   await expect(chapter.locator('option').first()).toHaveText('383')
+  await page.getByRole('link', { name: 'Registre', exact: true }).click()
   await page.getByRole('link', { name: 'Par reine', exact: true }).click()
   await expect(page.locator('.house-list > li')).toHaveCount(8)
   await expect(page.locator('.branches .person-link')).toHaveCount(14)
@@ -123,12 +124,71 @@ test('royal council keeps the two columns and opens a compact profile on small s
   await expect(sheet.locator('.political-detail')).toContainText('Alliance protectrice')
   await sheet.locator('.siblings button').click()
   await expect(sheet.locator('h2')).toHaveText('Fugetsu')
-  await sheet.locator('.dismiss').click()
-  await expect(sheet.locator('.expand')).not.toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(sheet.locator('.expand')).toHaveAttribute('aria-expanded', 'false')
   await expect(rooms.nth(10)).toHaveAttribute('aria-pressed', 'true')
+  await page.setViewportSize({ width: 375, height: 667 })
+  const note = await page.locator('.map-note').boundingBox()
+  expect(note!.y + note!.height).toBeLessThanOrEqual((await sheet.boundingBox())!.y)
+  await expect(rooms.last()).toBeInViewport({ ratio: 1 })
   await page.setViewportSize({ width: 320, height: 740 })
   await page.locator('.family').last().click()
   await expect(page.locator('.routes.vertical')).toBeVisible()
   await expect(page.locator('.cabin:not(.down)')).toHaveCount(2)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(
+    'royal council preserves Camilla and her household through the register at ' +
+      viewport.width +
+      'px',
+    async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto(register + '?chapter=383')
+      await expect(page.locator('.royal-council[data-ready=true]')).toBeVisible()
+      const camilla = page.getByRole('button', { name: 'Camilla, appartement 1002' })
+      await camilla.click()
+      await page.getByRole('button', { name: 'Maison', exact: true }).click()
+      await expect(page.locator('.map-note')).toContainText('Maison de Duazul')
+      const heading = page.locator('.ledger h2')
+      await page.getByRole('link', { name: 'Registre', exact: true }).click()
+      await expect(page.locator('.sections [aria-current]')).toHaveText('Par reine')
+      await expect(page.locator('.house-list .current .queen')).toHaveText('Duazul')
+      await expect(page.locator('.branches [aria-current]')).toHaveText('Camilla')
+      await expect(heading).toHaveText('Camilla')
+      await page.getByRole('link', { name: 'Plan', exact: true }).click()
+      await expect(camilla).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('.cabin:not(.down)')).toHaveCount(4)
+      await expect(page.locator('.routes:visible path')).toHaveCount(3)
+      await expect(heading).toHaveText('Camilla')
+      await page.locator('.view-switch').click()
+      await page.locator('.house-list li').filter({ hasText: 'Seiko' }).locator('.jump').click()
+      await expect(page.locator('.map-note')).toContainText('Maison de Seiko')
+      await expect(page.locator('.cabin:not(.down)')).toHaveCount(2)
+      await expect(heading).toHaveText('Kacho')
+    },
+  )
+}
+
+test('royal council opens evidence for an institution without drawing a false alliance', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(register + '?chapter=383&group=ties')
+  await expect(page.locator('.royal-council[data-ready=true]')).toBeVisible()
+  await page
+    .locator('.politics li')
+    .filter({ hasText: 'Bureau de la justice' })
+    .locator('.jump')
+    .click()
+  await expect(page.locator('.ledger h2')).toHaveText('Fugetsu')
+  await expect(page.locator('.ledger .expand')).toHaveAttribute('aria-expanded', 'true')
+  await expect(
+    page.locator('.political-detail').filter({ hasText: 'Bureau de la justice' }),
+  ).toBeVisible()
+  await expect(page.locator('.routes')).toHaveCount(0)
 })

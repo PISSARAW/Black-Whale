@@ -14,6 +14,8 @@
     ready,
     query = $bindable(),
     onsearch,
+    href,
+    changeView,
   }: {
     fr: boolean
     chapter: number
@@ -24,6 +26,8 @@
     ready: boolean
     query: string
     onsearch: () => void
+    href: string
+    changeView: () => void
   } = $props()
   let menu: HTMLDetailsElement
   const minimum = $derived(Math.min(340, chapter))
@@ -46,17 +50,6 @@
     menu.querySelector('summary')?.focus()
   }
 
-  const views = [
-    ['plan', 'plan', 'Plan', 'Plan'],
-    ['succession', 'portraits', 'Succession', 'Succession'],
-    ['queens', 'tree', 'Par reine', 'By queen'],
-    ['ties', 'seal', 'Liens politiques', 'Political ties'],
-  ] as const
-  function destination(key: View) {
-    return $link(
-      warPages.council.path + '?chapter=' + chapter + (key === 'plan' ? '' : '&group=' + key),
-    )
-  }
   const hint = $derived(
     hasRooms
       ? fr
@@ -100,30 +93,16 @@
       onkeydown={searchKey}
     />
   </label>
-  <nav class="council-views" aria-label={fr ? 'Présentation du conseil' : 'Council views'}>
-    {#each views as [key, icon, french, english] (key)}
-      {#if hasRooms || key !== 'plan'}
-        {@const label = fr ? french : english}
-        <a
-          href={destination(key)}
-          aria-current={view === key ? 'page' : undefined}
-          aria-label={label}
-          data-sveltekit-noscroll
-          onclick={() => (query = '')}
-        >
-          <Emblem name={icon} size={20} />
-          {#if key === 'ties'}<span class="short">{fr ? 'Politique' : 'Ties'}</span><span
-              class="long">{label}</span
-            >{:else}<span>{label}</span>{/if}
-        </a>
-      {/if}
-    {/each}
-  </nav>
+  {#if hasRooms}
+    <a class="view-switch" {href} onclick={changeView}>
+      {#if view === 'plan'}<Emblem name="book" size={23} />{fr ? 'Registre' : 'Register'}
+      {:else}<Emblem name="plan" size={23} />Plan{/if}
+    </a>
+  {/if}
   <form method="GET" action={$link(warPages.council.path)}>
     {#if view !== 'plan'}<input type="hidden" name="group" value={view} />{/if}
     <label class="chapter-picker">
-      <Emblem name="book" size={23} />
-      <span>{fr ? 'Chapitre' : 'Chapter'}</span>
+      <span>Ch.</span>
       {chapter}
       <Emblem name="down" size={16} />
       <select

@@ -5,6 +5,7 @@ export type Prince = Awaited<ReturnType<typeof council>>[number]
 export type Queen = NonNullable<Prince['queen']>
 export type Royal = Prince | Queen
 export type Tie = Prince['ties'][number]
+export type Layer = 'family' | 'politics'
 export type View = 'plan' | 'succession' | 'queens' | 'ties'
 
 export function shortName(person: Royal) {

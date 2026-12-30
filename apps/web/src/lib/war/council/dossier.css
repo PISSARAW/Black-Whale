@@ -1,12 +1,9 @@
 .royal-council {
-  & .ledger,
-  & .royal-profile {
+  & .ledger {
     min-width: 0;
     background: #0b171e;
     color: var(--snow);
     overscroll-behavior: contain;
-  }
-  & .ledger {
     border-left: 1px solid #30434a;
     overflow: auto;
     scrollbar-color: #45616d transparent;
@@ -34,10 +31,6 @@
   }
   & .profile-bar button:hover {
     color: var(--gold);
-  }
-  & .ledger .profile-bar:not(.history),
-  & .ledger :is(.expand, .dismiss) {
-    display: none;
   }
   & .dossier {
     display: flex;
@@ -174,237 +167,129 @@
     margin: 0;
   }
 }
-body:has(.royal-profile[open]) {
-  overflow: hidden;
-}
-.royal-council .royal-profile {
-  border: 0;
-  border-left: 1px solid var(--rule);
-  padding: 0;
-  width: min(390px, 100%);
-  max-width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0 0 0 auto;
-  &::backdrop {
-    background: #02050680;
+
+.royal-council .ledger {
+  & .summary,
+  & .expand {
+    display: none;
   }
-  & .profile-bar button:last-child {
-    width: 44px;
-    justify-content: center;
+  & .face.camilla img {
+    transform: scale(1.18);
+    transform-origin: 50% 28%;
   }
 }
 @media (max-width: 890px) {
-  .royal-council {
-    & .ledger {
-      border: 0;
-      border-top: 1px solid #bca361;
-      overflow: visible;
-    }
-    & .ledger.docked {
-      position: sticky;
-      bottom: 0;
-      z-index: 4;
-      align-self: end;
-      box-shadow: 0 -8px 20px #0003;
-      max-height: 57dvh;
-      overflow: auto;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-    & .ledger.docked .profile-bar,
-    & .ledger.docked :is(.expand, .dismiss) {
-      display: flex;
-    }
-    & .ledger .profile-bar {
-      padding: 0 10px;
-      justify-content: flex-end;
-    }
-    & .ledger .back {
-      margin-right: auto;
-    }
-    & .ledger .expand {
-      color: var(--gold);
-      padding: 0 8px;
-    }
-    & .ledger .dismiss {
-      width: 44px;
-      justify-content: center;
-    }
-    & .ledger.peek .expand svg {
-      transform: rotate(180deg);
-    }
+  .royal-council .ledger {
+    border: 0;
+    border-top: 1px solid #bca361;
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    align-self: end;
+    box-shadow: 0 -8px 20px #0003;
+    max-height: 57dvh;
+    padding-bottom: env(safe-area-inset-bottom);
     & .dossier {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      padding: 16px;
+      padding: 14px 16px;
     }
-    & .dossier .hero {
+    & .hero {
       flex-direction: row;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      position: relative;
     }
     & .face {
-      height: 104px;
-      width: 95px;
+      width: 78px;
+      height: 78px;
       flex: none;
     }
-    & .entry {
-      border: 0;
-      padding-top: 1px;
+    & .identity h2 {
+      font-size: 26px;
+      margin: 2px 0;
     }
-    & .record {
-      grid-column: 1/-1;
-      padding-top: 11px;
+    & .identity {
+      min-width: 0;
     }
-    & .peek .record {
+    & .expand {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      color: var(--gold);
+      margin-left: auto;
+      align-self: start;
+    }
+    &.peek .expand {
+      align-self: center;
+    }
+    &.peek .expand:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    &.peek .expand svg {
+      transform: rotate(180deg);
+    }
+    &.peek .summary {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    &.peek :is(.entry, .record, .number, .full-profile, .profile-bar) {
       display: none;
     }
-    & .record p {
-      font-size: 14px;
+    & .record {
+      padding-top: 12px;
     }
     & :is(.siblings, .record) button {
       min-height: 44px;
     }
-    & .royal-profile {
-      margin: auto 0 0;
-      width: 100%;
-      height: auto;
-      max-height: 85dvh;
-      border: 0;
-      border-top: 1px solid var(--gold);
+    & .number,
+    & .full-profile {
+      min-height: 32px;
+      margin: 0;
     }
   }
 }
 @media (max-width: 670px) {
-  .royal-council {
-    & .dossier {
-      padding: 14px;
-      gap: 12px;
-      align-items: start;
-    }
-    & .dossier .hero {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
+  .royal-council .ledger {
     & .face {
-      height: 68px;
-      width: 65px;
+      width: 58px;
+      height: 61px;
+    }
+    & .dossier {
+      padding: 11px 12px;
+    }
+    & .hero {
+      gap: 11px;
     }
     & .identity h2 {
-      font-size: 24px;
+      font-size: 23px;
     }
-    & .full-profile,
-    & .number,
-    & .number span,
-    & .queen-line small {
+    & .identity .ordinal,
+    &.peek .summary {
       font-size: 12px;
-    }
-    & .number,
-    & .full-profile {
-      min-height: 30px;
-    }
-    & .dossier h3,
-    & .identity .ordinal {
-      font-variant-numeric: normal;
-      font-size: 13px;
-    }
-    & .dossier .queen-line {
-      gap: 6px;
-      margin: 6px 0 0;
-      min-height: 44px;
-    }
-    & .queen-line img {
-      width: 36px;
-      height: 36px;
-    }
-    & .queen-line strong {
-      font-size: 14px;
-    }
-    & .ledger.peek {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-    }
-    & .ledger.peek .profile-bar {
-      grid-column: 2;
-      grid-row: 1;
-      border: 0;
-      padding: 0 4px 0 0;
-    }
-    & .ledger.peek .back {
-      display: none;
-    }
-    & .ledger.peek .expand {
-      font-size: 12px;
-      padding: 0 3px;
-    }
-    & .ledger.peek .face {
-      width: 50px;
-      height: 53px;
-    }
-    & .ledger.peek .ordinal {
-      font-size: 12px;
-    }
-    & .ledger.peek .dossier .hero {
-      gap: 10px;
-    }
-    & .ledger.peek .dossier {
-      grid-row: 1;
-      grid-column: 1;
-      display: block;
-      padding: 10px 0 10px 12px;
-    }
-    & .ledger.peek .hero {
-      flex-direction: row;
-      align-items: center;
-      gap: 14px;
-    }
-    & .ledger.peek :is(.entry, .full-profile) {
-      display: none;
-    }
-    & .ledger.peek .number {
-      min-height: 0;
-    }
-    & .ledger.peek .identity h2 {
-      font-size: 22px;
-      margin: 1px 0 4px;
     }
   }
 }
-@media (max-width: 360px) {
-  .royal-council {
-    & .identity h2 {
-      font-size: 21px;
+@media (max-width: 365px) {
+  .royal-council .ledger {
+    & .face {
+      width: 45px;
+      height: 52px;
     }
-    & .queen-line img {
-      width: 29px;
-      height: 29px;
+    & .dossier {
+      padding: 9px 10px;
     }
-    & .queen-line strong {
-      font-size: 12px;
+    & .hero {
+      gap: 8px;
     }
-    & .ledger.peek .face {
-      width: 37px;
-      height: 40px;
-    }
-    & .ledger.peek .expand {
-      flex-direction: column;
-      gap: 0;
-      justify-content: center;
-    }
-    & .ledger.peek .number {
-      font-size: 11px;
-      gap: 3px;
-    }
-    & .ledger.peek .identity h2 {
-      font-size: 19px;
-    }
-    & .ledger .profile-bar {
-      font-size: 12px;
-      padding: 0 4px;
-      gap: 0;
-    }
+  }
+}
+
+@media (max-width: 670px) and (max-height: 750px) {
+  .royal-council .ledger.peek .dossier {
+    padding-block: 6px;
   }
 }

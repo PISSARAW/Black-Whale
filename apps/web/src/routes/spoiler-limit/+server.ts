@@ -1,6 +1,11 @@
 import { redirect, type RequestHandler } from '@sveltejs/kit'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
-import { beginSpoilerChange, parseSpoilerChapter, saveSpoilerChoice } from '$lib/server/spoiler'
+import {
+  beginSpoilerChange,
+  parseSpoilerChapter,
+  readSpoilerLimit,
+  saveSpoilerChoice,
+} from '$lib/server/spoiler'
 
 /**
  * The only writer of the reader's spoiler cap. It is an endpoint rather than a
@@ -26,7 +31,13 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
   // Anything else is junk from a hand-made request: leave the current cap alone
   // rather than widening it, and send the reader back where they were.
 
-  redirect(303, sameOriginPath(form.get('redirectTo')))
+  redirect(303, returnPath(sameOriginPath(form.get('redirectTo')), readSpoilerLimit(cookies)))
+}
+
+function returnPath(path: string, limit?: number) {
+  // A newly hidden chapter still returns 404 on direct visits, so leave it via its index.
+  const detail = path.match(/^(\/(?:fr\/)?chapters)\/(\d+)\/?(?:[?#].*)?$/)
+  return detail && Number(detail[2]) > (limit ?? Infinity) ? detail[1] : path
 }
 
 /**

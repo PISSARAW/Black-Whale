@@ -5,8 +5,11 @@ import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = ({ cookies, url, setHeaders }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
-  return voyageIndex({
-    locale: parsePathname(url.pathname).locale,
-    limit: readSpoilerLimit(cookies),
-  })
+  return voyageIndex(
+    {
+      locale: parsePathname(url.pathname).locale,
+      limit: readSpoilerLimit(cookies),
+    },
+    true,
+  )
 }

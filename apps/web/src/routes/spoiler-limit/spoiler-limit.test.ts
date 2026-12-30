@@ -42,6 +42,16 @@ async function post(fields: Record<string, string>, initial: Record<string, stri
 }
 
 describe('POST /spoiler-limit', () => {
+  it('returns to the localized guide if a new limit hides the open chapter', async () => {
+    for (const prefix of ['', '/fr']) {
+      const redirectTo = prefix + '/chapters/390?chapter=400'
+      const earlier = await post({ chapter: '389', redirectTo })
+      expect(earlier.redirect?.location).toBe(prefix + '/chapters')
+      const same = await post({ chapter: '390', redirectTo })
+      expect(same.redirect?.location).toBe(redirectTo)
+    }
+  })
+
   it('stores the cap the reader submitted', async () => {
     const { cookies, store } = await post({ chapter: '370', redirectTo: '/timeline' })
     expect([...store.values()]).toEqual(['370'])

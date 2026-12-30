@@ -1,12 +1,19 @@
 <script lang="ts">
-  import SocialPicks from '$lib/components/SocialPicks.svelte'
-  import RelatedTheories from '$lib/components/RelatedTheories.svelte'
+  import { goto } from '$app/navigation'
+  import type { Snippet } from 'svelte'
+  import Portrait from '../../characters/Portrait.svelte'
+  import Action from '../../questions/Icon.svelte'
+  import Icon from '../../archive-coverage/Icon.svelte'
+  import AppIcon from '$lib/search/AppIcon.svelte'
+  import Reader from '../Reader.svelte'
+  import Illustration from '../Illustration.svelte'
+  import Meta from '../Meta.svelte'
+  import References from './References.svelte'
+  import { canSearch } from '../search'
   import { link, locale } from '$lib/i18n'
-  import Cite from '$lib/reading/Cite.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
   import type { PageData } from './$types'
-  import '../guide.css'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const chapter = $derived((fr ? 'Chapitre ' : 'Chapter ') + data.number)
@@ -31,7 +38,24 @@
       people: data.credits.flashback,
     },
   ])
+  const list = $derived($link('/chapters'))
+  function keydown(event: KeyboardEvent) {
+    if (canSearch(event)) {
+      event.preventDefault()
+      void goto(list + '#cp-q')
+      return
+    }
+    if (event.key !== 'Escape' || event.defaultPrevented || event.repeat) return
+    if (
+      document.querySelector('dialog:modal, .app-header details[open], .app-header :popover-open')
+    )
+      return
+    if (event.target instanceof Element && event.target.closest('input, textarea, select')) return
+    void goto(list)
+  }
 </script>
+
+<svelte:window onkeydown={keydown} />
 
 <Seo
   {title}
@@ -53,138 +77,176 @@
     publisherSchema(),
   ]}
 />
-<article class="voyage" data-hatsu-pass>
-  <nav>
-    <a href={$link('/chapters')}>← {guide}</a>
-    {#if data.scenes.some((s) => !s.flashback)}<a href={$link('/timeline#chapter-' + data.number)}
-        >{fr ? 'Chronologie' : 'Timeline'}</a
-      >{/if}
-  </nav>
-  <header>
-    <small>Hunter × Hunter · Black Whale 01</small>
-    <h1>{chapter} · {data.title}</h1>
-    <p>{data.summary}</p>
-  </header>
-  <Cite reference={{ title, path, chapters: [data.number] }} />
-  <a href={$link('/cite')}
-    >{fr ? 'Dossiers et index des scènes' : 'Research briefs and scene index'} →</a
-  >
-  <h2>{fr ? 'Scènes dans l’ordre du chapitre' : 'Scenes in chapter order'}</h2>
-  <p>
-    {fr
-      ? 'Les liens indiquent les personnages associés à chaque scène. Une mention ne prouve pas leur présence au même endroit.'
-      : 'Links identify characters associated with each scene. A reference does not establish that they were in the same place.'}
-  </p>
-  <ol>
-    {#each data.scenes as scene, index (scene.text)}
-      <li id={'scene-' + (index + 1)}>
-        <a class="permalink" href={'#scene-' + (index + 1)}>{fr ? 'Scène' : 'Scene'} {index + 1}</a>
-        {#if scene.flashback}<small>{fr ? 'Retour en arrière' : 'Flashback'}</small>
-        {:else if scene.tier}<small
-            >{fr ? 'Niveau' : 'Tier'}
-            {scene.tier}{#if scene.room}
-              · {fr ? 'Pièce' : 'Room'} {scene.room}{/if}</small
-          >{/if}
-        <p>{scene.text}</p>
-        <div class="links">
-          {#each scene.people as person (person.id)}<a href={$link('/characters/' + person.id)}
-              >{person.name}</a
-            >{/each}
-        </div>
-      </li>
+
+{#snippet people(items: PageData['credits']['appears'])}
+  <div class="cp-links">
+    {#each items as person (person.id)}
+      <a class="cp-personlink" href={$link('/characters/' + person.id)}>
+        <Portrait id={person.id} name={person.name} /><span>{person.name}</span>
+      </a>
     {/each}
-  </ol>
-  {#each groups as group (group.label)}
-    {#if group.people.length}
-      <h2>{group.label}</h2>
-      <div class="links">
-        {#each group.people as person (person.id)}
-          <a href={$link('/characters/' + person.id)}>{person.name}</a>
-        {/each}
-      </div>
-    {/if}
-  {/each}
-  {#if data.abilities.length}
-    <h2>{fr ? 'Pouvoirs de Nen associés' : 'Related Nen abilities'}</h2>
-    <div class="links">
-      {#each data.abilities as ability (ability.id)}<a href={$link('/abilities/' + ability.id)}
-          >{ability.name}</a
-        >{/each}
-    </div>
+  </div>
+{/snippet}
+
+{#snippet section(label: string, count: number, content: Snippet)}
+  {#if count}
+    <details class="cp-subgroup">
+      <summary><span>{label} ({count})</span><Icon name="down" /></summary>
+      {@render content()}
+    </details>
   {/if}
-  {#if data.events.length}
-    <h2>{fr ? 'Fiches des événements' : 'Event dossiers'}</h2>
-    {#each data.events as event (event.id)}<p>
-        <a href={$link('/events/' + event.id)}>{event.title}</a>
-        {#if event.aboard}
-          · <a href={$link('/ship?eventId=' + event.id)}>{fr ? 'Carte' : 'Map'}</a>
-          ·
-          <a href={$link('/simulations?eventId=' + event.id)}
-            >{fr ? 'Simuler une variante' : 'Simulate an alternative'}</a
-          >
+{/snippet}
+
+<Reader>
+  <div class="cp-reading">
+    <div class="cp-horizon" aria-hidden="true"></div>
+    <article id="cp-detail" class="cp-wrap">
+      <nav class="cp-breadcrumb" aria-label={guide}>
+        <a href={list}><Action name="back" />{fr ? 'Tous les chapitres' : 'All chapters'}</a>
+        {#if data.scenes.some((scene) => !scene.flashback)}
+          <a href={$link('/timeline#chapter-' + data.number)}>
+            <span class="cp-logo"><AppIcon href="/timeline" /></span>{fr
+              ? 'Chronologie'
+              : 'Timeline'}
+          </a>
         {/if}
-      </p>{/each}
-  {/if}
-  {#if data.questions.length}
-    <h2>{fr ? 'Questions sur ce chapitre' : 'Questions about this chapter'}</h2>
-    {#each data.questions as item (item.href)}<p>
-        <a href={$link(item.href)}>{item.question}</a>
-      </p>{/each}
-  {/if}
-  <SocialPicks items={data.social} />
-  <RelatedTheories items={data.relatedTheories} />
-
-  <footer>
-    <p>
-      {fr ? 'Source du récit' : 'Story source'} · Yoshihiro Togashi, <cite>Hunter × Hunter</cite>, {chapter}
-      ·
-      <a href="https://www.viz.com/shonenjump/chapters/hunter-x-hunter"
-        >{fr ? 'Catalogue VIZ' : 'VIZ catalogue'}</a
-      >
-    </p>
-    <nav>
-      {#if data.previous}<a href={$link('/chapters/' + data.previous)}
-          >← {fr ? 'Chapitre' : 'Chapter'} {data.previous}</a
-        >{/if}
-      <a href={$link('/chapters')}>{guide}</a>
-      {#if data.next}<a href={$link('/chapters/' + data.next)}
-          >{fr ? 'Chapitre' : 'Chapter'} {data.next} →</a
-        >{/if}
-    </nav>
-  </footer>
-</article>
-
-<style>
-  ol {
-    padding-left: 1.65rem;
-  }
-  li:target {
-    background: color-mix(in srgb, var(--accent-gold-bright) 10%, transparent);
-  }
-  .permalink {
-    font-size: 0.86rem;
-    margin-inline-end: 1rem;
-  }
-  li {
-    scroll-margin-top: 6rem;
-    padding: 1rem 0 1rem 0.5rem;
-  }
-  li p {
-    margin: 0.2rem 0 0.45rem;
-    font-size: 1.1rem;
-  }
-  li::marker {
-    color: var(--accent-gold-bright);
-    font-variant-numeric: tabular-nums;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    font-size: 0.95rem;
-  }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1rem;
-  }
-</style>
+      </nav>
+      <header class="cp-article">
+        <Illustration number={data.number} />
+        <div>
+          <Meta number={data.number} count={data.scenes.length} />
+          <h1><span class="sr-only">{chapter} · </span>{data.title}</h1>
+          <p>{data.summary}</p>
+        </div>
+      </header>
+      <References reference={{ title, path, chapters: [data.number] }} />
+      <h2>{fr ? 'Scènes dans l’ordre du chapitre' : 'Scenes in chapter order'}</h2>
+      <p class="cp-note">
+        {fr
+          ? 'Les liens indiquent les personnages associés à chaque scène. Une mention ne prouve pas leur présence au même endroit.'
+          : 'Links identify characters associated with each scene. A reference does not establish that they were in the same place.'}
+      </p>
+      <ol class="cp-scenes">
+        {#each data.scenes as scene, i (i)}
+          <li id={'scene-' + (i + 1)}>
+            <div>
+              <a class="cp-jump" href={'#scene-' + (i + 1)}
+                >{fr ? 'Scène' : 'Scene'} {i + 1}<Icon name="up-right" /></a
+              >
+              {#if scene.flashback}
+                <small class="cp-location">{fr ? 'Retour en arrière' : 'Flashback'}</small>
+              {:else if scene.tier || scene.room}
+                <small class="cp-location">
+                  {#if scene.tier}{fr ? 'Niveau' : 'Tier'}
+                    {scene.tier}{/if}{#if scene.room}{scene.tier ? ' · ' : ''}{fr
+                      ? 'Pièce'
+                      : 'Room'}
+                    {scene.room}{/if}
+                </small>
+              {/if}
+            </div>
+            <div>
+              <p>{scene.text}</p>
+              {#if scene.people.length}{@render people(scene.people)}{/if}
+            </div>
+          </li>
+        {/each}
+      </ol>
+      {#each groups as group (group.label)}
+        {#snippet cast()}{@render people(group.people)}{/snippet}
+        {@render section(group.label, group.people.length, cast)}
+      {/each}
+      {#snippet powers()}
+        <div class="cp-links">
+          {#each data.abilities as ability (ability.id)}
+            <a href={$link('/abilities/' + ability.id)}>
+              <span class="cp-logo"><AppIcon href="/abilities" /></span>{ability.name}
+            </a>
+          {/each}
+        </div>
+      {/snippet}
+      {@render section(
+        fr ? 'Pouvoirs de Nen associés' : 'Related Nen abilities',
+        data.abilities.length,
+        powers,
+      )}
+      {#snippet events()}
+        {#each data.events as event (event.id)}
+          <div class="cp-line">
+            <a href={$link('/events/' + event.id)}>{event.title}</a>
+            {#if event.aboard}
+              <a href={$link('/ship?eventId=' + event.id)}
+                ><Icon name="map" />{fr ? 'Carte' : 'Map'}</a
+              >
+              <a href={$link('/simulations?eventId=' + event.id)}
+                ><Icon name="way" />{fr ? 'Simuler une variante' : 'Simulate an alternative'}</a
+              >
+            {/if}
+          </div>
+        {/each}
+      {/snippet}
+      {@render section(fr ? 'Fiches des événements' : 'Event dossiers', data.events.length, events)}
+      {#snippet questions()}
+        {#each data.questions as item (item.href)}
+          <div class="cp-line"><a href={$link(item.href)}>{item.question}</a></div>
+        {/each}
+      {/snippet}
+      {@render section(
+        fr ? 'Questions sur ce chapitre' : 'Questions about this chapter',
+        data.questions.length,
+        questions,
+      )}
+      {#snippet videos()}
+        {#each data.social as item (item.href)}
+          <div class="cp-line">
+            <a href={$link(item.href)} rel="noopener noreferrer">
+              <Icon name="up-right" />{item.network} · {item[$locale]}
+            </a>
+          </div>
+        {/each}
+      {/snippet}
+      {@render section(fr ? 'Sur les réseaux' : 'On social media', data.social.length, videos)}
+      {#snippet theories()}
+        <p id="related-theories" class="cp-note">
+          {fr
+            ? 'Ces interprétations de fans peuvent se contredire. Chaque fiche présente ses sources et les indices du manga.'
+            : 'These fan interpretations may disagree. Each entry includes its sources and evidence from the manga.'}
+        </p>
+        {#each data.relatedTheories as item (item.path)}
+          <div class="cp-line">
+            <a href={$link(item.path)}>{item.title[$locale]}</a><small
+              ><bdi>{item.author}</bdi></small
+            >
+          </div>
+        {/each}
+      {/snippet}
+      {@render section(
+        fr ? 'Théories de fans associées' : 'Related fan theories',
+        data.relatedTheories.length,
+        theories,
+      )}
+      <footer>
+        <p class="cp-source">
+          {fr ? 'Source du récit' : 'Story source'} · Yoshihiro Togashi,
+          <cite>Hunter × Hunter</cite>, {chapter} ·
+          <a href="https://www.viz.com/shonenjump/chapters/hunter-x-hunter"
+            >{fr ? 'Catalogue VIZ' : 'VIZ catalogue'}</a
+          >
+        </p>
+        <nav class="cp-pair" aria-label={fr ? 'Navigation entre chapitres' : 'Chapter navigation'}>
+          {#if data.previous}
+            <a href={$link('/chapters/' + data.previous)} rel="prev"
+              ><Action name="back" />{fr ? 'Chapitre' : 'Chapter'} {data.previous}</a
+            >
+          {/if}
+          <a class="cp-index-link" href={list}>{guide}</a>
+          {#if data.next}
+            <a class="cp-next" href={$link('/chapters/' + data.next)} rel="next"
+              >{fr ? 'Chapitre' : 'Chapter'} {data.next}<Action name="arrow" /></a
+            >
+          {/if}
+        </nav>
+      </footer>
+    </article>
+  </div>
+</Reader>

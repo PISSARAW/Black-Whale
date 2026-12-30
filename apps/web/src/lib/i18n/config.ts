@@ -5,9 +5,13 @@ export type Locale = (typeof LOCALES)[number]
 /** English keeps the bare paths; every other locale is served under a prefix. */
 export const DEFAULT_LOCALE: Locale = 'en'
 
+export function isChapterGuide(path: string) {
+  return path === '/chapters' || path.startsWith('/chapters/')
+}
+
 /** These pages update html.lang themselves to keep their controls mounted. */
 export function keepsViewOnLocaleChange(path: string) {
-  return path === '/tour/meteor-city' || path === '/archive-coverage'
+  return path === '/tour/meteor-city' || path === '/archive-coverage' || isChapterGuide(path)
 }
 
 export const LOCALE_LABELS: Record<Locale, string> = {

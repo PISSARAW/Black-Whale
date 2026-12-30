@@ -9,7 +9,13 @@
     routePath,
     t,
   } from '$lib/i18n'
-  import { LOCALES, LOCALE_LABELS, keepsViewOnLocaleChange, localizePath } from '$lib/i18n/config'
+  import {
+    LOCALES,
+    LOCALE_LABELS,
+    isChapterGuide,
+    keepsViewOnLocaleChange,
+    localizePath,
+  } from '$lib/i18n/config'
 
   let { compact = false }: { compact?: boolean } = $props()
 
@@ -23,11 +29,17 @@
     !$theoryEdition && !$arabicWalk && !$spanishWalk && !$portugueseWalk ? $locale : undefined,
   )
   const keepView = $derived(keepsViewOnLocaleChange($routePath))
+  const chapters = $derived(isChapterGuide($routePath))
   const dropdown = $derived(
-    !compact && ['/about', '/archive-coverage', '/tiktok', '/guide'].includes($routePath),
+    !compact &&
+      (chapters || ['/about', '/archive-coverage', '/tiktok', '/guide'].includes($routePath)),
   )
   const pickerId = $derived(
-    $routePath === '/archive-coverage' ? 'coverage-languages' : $routePath.slice(1) + '-languages',
+    chapters
+      ? 'chapters-languages'
+      : $routePath === '/archive-coverage'
+        ? 'coverage-languages'
+        : $routePath.slice(1) + '-languages',
   )
   // A keyboard shortcut can focus the new tab before its navigation completes.
   const pending = $derived($navigating?.to?.url)
@@ -41,7 +53,7 @@
       href:
         localizePath($routePath, candidate) +
         search +
-        ($routePath === '/guide' ? $page.url.hash : ''),
+        ($routePath === '/guide' || chapters ? $page.url.hash : ''),
     })),
   )
 </script>

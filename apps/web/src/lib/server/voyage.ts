@@ -140,8 +140,11 @@ export async function visibleRecords(reader: Reader, only?: number) {
     })
 }
 
-export async function voyageIndex(reader: Reader) {
-  const records = await visibleRecords(reader)
+export async function voyageIndex(reader: Reader, searchable = false) {
+  const [records, related] = await Promise.all([
+    visibleRecords(reader),
+    searchable ? chapterLinks(reader) : undefined,
+  ])
   const people = new Map<string, string>()
   const chapters = records.map(({ scenes, credits, ...chapter }) => {
     const ids = new Set<string>()
@@ -152,7 +155,16 @@ export async function voyageIndex(reader: Reader) {
       people.set(person.id, person.name)
       ids.add(person.id)
     }
-    return { ...chapter, cast: [...ids], count: scenes.length }
+    const links = related?.(chapter.number)
+    // Only the chapter guide needs full-text search. Keep the 12-language index lightweight.
+    const keywords =
+      links &&
+      [
+        ...scenes.map((s) => [s.text, s.room].join(' ')),
+        ...links.abilities.map((a) => a.name),
+        ...links.events.map((e) => e.title),
+      ].join(' ')
+    return { ...chapter, cast: [...ids], count: scenes.length, keywords }
   })
   return {
     chapters,
@@ -162,22 +174,31 @@ export async function voyageIndex(reader: Reader) {
   }
 }
 
-async function relatedNen(number: number, reader: Reader) {
-  const [abilities, visibility] = await Promise.all([
+// Load once per request and apply the same visibility rules in search and on each page.
+async function chapterLinks(reader: Reader) {
+  const [abilities, visibility, events] = await Promise.all([
     readDataFile<{ id: string; name: string }[]>('abilities/abilities.json'),
     loadAbilityVisibility(),
+    readDataFile<EventRecord[]>('events/events.json'),
   ])
+  const visible = abilities.filter((a) => visibility.isVisible(a.id, reader.limit))
+  return (number: number) => ({
+    abilities: relatedNen(number, visible),
+    events: relatedEvents(number, reader, events),
+  })
+}
+
+function relatedNen(number: number, abilities: { id: string; name: string }[]) {
   const associated = voyageNotes.get(number)!.nen
   return abilities
-    .filter((a) => associated.includes(a.id) && visibility.isVisible(a.id, reader.limit))
+    .filter((a) => associated.includes(a.id))
     .map(({ id, name }) => ({
       id,
       name: id === 'parallel-future' && number < 419 ? 'Parallel Future' : name,
     }))
 }
 
-async function relatedEvents(number: number, reader: Reader) {
-  const events = await readDataFile<EventRecord[]>('events/events.json')
+function relatedEvents(number: number, reader: Reader, events: EventRecord[]) {
   return events
     .filter(
       (e) => e.chapter === number && ![396, 397].includes(number) && readableEvent(e.id, number),
@@ -194,16 +215,14 @@ export async function voyageChapter(slug: string, reader: Reader) {
   const number = Number(slug)
   if (String(number) !== slug || !voyagePath(number) || number > (reader.limit ?? Infinity))
     return null
-  const [records, abilities, events] = await Promise.all([
+  const [records, related] = await Promise.all([
     visibleRecords(reader, number),
-    relatedNen(number, reader),
-    relatedEvents(number, reader),
+    chapterLinks(reader),
   ])
   if (!records.length) return null
   return {
     ...records[0],
-    abilities,
-    events,
+    ...related(number),
     previous: voyageNotes.has(number - 1) ? number - 1 : null,
     next: voyageNotes.has(number + 1) && number < (reader.limit ?? Infinity) ? number + 1 : null,
   }

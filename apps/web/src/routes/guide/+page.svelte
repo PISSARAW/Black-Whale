@@ -19,6 +19,7 @@
   import './guide.css'
   import './reading.css'
   import './layout.css'
+  import '$lib/guide/toolbar.css'
 
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
@@ -144,7 +145,7 @@
   </ol>
 {/snippet}
 
-<article class="guide-page" class:scrolled={scrollY > 24} class:ready>
+<article class="guide-page guide-toolbar" class:scrolled={scrollY > 24} class:ready>
   <Hero {query} {search} {ready} />
   <div class="gd-wide gd-main">
     <aside>

@@ -1,3 +1,4 @@
+import { atlasHeader, atlasStyles, heading, startLink } from '$lib/server/tourAtlas/frame'
 import { sharePath } from '$lib/server/arabicAtlas/share'
 import { caption, photo, galleryPath } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
@@ -5,15 +6,12 @@ import { tiers, type Tier, type Stop } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
 import { escapeXml as esc } from '$lib/seo/xml'
-import base from '../../../black-whale/guide.css?raw'
-import styles from './tour.css?raw'
-import atlas from './atlas.css?raw'
 
 export function tierMenu(limit = Infinity) {
   const links = tiers
     .filter((t) => t.visibleFrom <= limit)
     .map((t) => `<a href="${t.path}">${t.name}</a>`)
-  return links.length ? `<nav aria-label="أدلة الطوابق">${links.join('')}</nav>` : ''
+  return links.length ? `<nav class="pills" aria-label="أدلة الطوابق">${links.join('')}</nav>` : ''
 }
 
 function available(tier: Tier, limit: number) {
@@ -24,17 +22,17 @@ function card(stop: Stop) {
   return `<a href="${stop.path}"><img width="640" height="360" src="${stop.image}" alt="${esc(caption(stop))}" loading="lazy"><span><strong>${esc(stop.name)}</strong>${esc(stop.description)}</span></a>`
 }
 function visit(stop: Stop) {
-  return `<a class="start" href="${esc(stop.walk)}">ادخل ${esc(stop.name)} بالجولة ثلاثية الأبعاد</a>`
+  return startLink(stop.walk, `ادخل ${stop.name} بالجولة ثلاثية الأبعاد`)
 }
 function room(stop: Stop) {
   const chapter =
     stop.chapter >= 359
       ? `<a href="/ar/black-whale#ch-${stop.chapter}">دليل الفصل ${stop.chapter}</a> · `
       : ''
-  return `<article><div><h2>ما الذي يمكنك ملاحظته؟</h2><p>${esc(stop.look)}</p>
+  return `<article class="room-view"><div><h2>ما الذي يمكنك ملاحظته؟</h2><p>${esc(stop.look)}</p>
  ${visit(stop)}</div><img src="${stop.image}" width="640" height="360" alt="${esc(caption(stop))}"></article>
- <h2>ما مصدر هذا التصميم؟</h2><p>${esc(stop.evidence)}</p>
- <p>${chapter}<a href="/tour/sources#rooms" hreflang="en">سجلّ مصادر الغرف بالإنجليزية</a></p>`
+ <section class="evidence"><h2>ما مصدر هذا التصميم؟</h2><p>${esc(stop.evidence)}</p>
+ <p>${chapter}<a href="/tour/sources#rooms" hreflang="en">سجلّ مصادر الغرف بالإنجليزية</a></p></section>`
 }
 
 function schema(tier: Tier, stop: Stop | undefined, visible: Stop[]) {
@@ -91,8 +89,8 @@ function render(tier: Tier, stop: Stop | undefined, limit: number) {
   const visible = available(tier, limit)
   const page = stop ?? tier
   const url = absoluteUrl(page.path)
-  const heading = esc(stop ? stop.name + ' في ' + tier.name : tier.name + ' من سفينة الحوت الأسود')
-  const title = heading + ' | ' + (stop ? 'الحوت الأسود · ' : '') + 'هنتر × هنتر'
+  const name = stop ? stop.name + ' في ' + tier.name : tier.name + ' من سفينة الحوت الأسود'
+  const title = esc(name) + ' | ' + (stop ? 'الحوت الأسود · ' : '') + 'هنتر × هنتر'
   const cover = stop ?? visible[0]
   const image = absoluteUrl(cover.image)
   const others = visible.filter((s) => s !== stop)
@@ -108,16 +106,15 @@ function render(tier: Tier, stop: Stop | undefined, limit: number) {
  <meta property="og:image" content="${image}"><meta property="og:image:alt" content="${esc(caption(cover))}"><meta property="og:site_name" content="${SITE_NAME}">
  <meta name="twitter:card" content="summary_large_image">
  <script type="application/ld+json">${JSON.stringify(schema(tier, stop, visible)).replaceAll('<', '\\u003c')}</script>
- <style>${base}\n${styles}\n${atlas}</style></head>
- <body><header class="brand"><a href="/" dir="ltr">${SITE_NAME}</a><a href="/ar/black-whale/map">خريطة السفينة</a></header>
- <main><nav aria-label="مسار التصفح"><a href="${arabicTourPath}">جولة الحوت الأسود</a>${trail}</nav>
- <p class="kicker" dir="ltr">Black Whale 01 / 0${tier.number}</p><h1>${heading}</h1>
- <p class="intro">${esc(page.description)}</p>
+ ${atlasStyles}</head>
+ ${atlasHeader({ path: page.path, limit })}
+ <nav class="crumbs" aria-label="مسار التصفح"><a href="${arabicTourPath}">جولة الحوت الأسود</a>${trail}</nav>
+ ${heading(name, page.description, 'Black Whale 01 / 0' + tier.number)}
  ${stop ? room(stop) : visit(visible[0])}${cards}
-${relatedLinks(tier, stop)}
+<div class="tour-links">${relatedLinks(tier, stop)}</div>
  <h2>استكشف طوابق السفينة</h2>${tierMenu(limit)}
  <p>هذه جولة غير رسمية من صنع المعجبين. لضبط حدّ القراءة افتح <a href="/ar/black-whale">دليل الفصول</a>.</p>
- </main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · ${SITE_NAME}</footer></body></html>`
+ </main><footer class="archive-inner" dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · ${SITE_NAME}</footer></body></html>`
 }
 
 export function atlasResponse(path: string, cap?: number) {
@@ -138,7 +135,7 @@ export function atlasResponse(path: string, cap?: number) {
   }
   headers.set('x-robots-tag', 'noindex')
   return new Response(
-    `<!doctype html><html lang="ar" dir="rtl"><title>غير متاح</title><p>هذا المكان غير متاح ضمن نطاق القراءة الحالي.</p><a href="${arabicTourPath}">العودة إلى الجولة</a></html>`,
+    `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>غير متاح</title>${atlasStyles}</head><body class="archive-reader"><main class="archive-inner atlas">${heading('غير متاح', 'هذا المكان غير متاح ضمن نطاق القراءة الحالي.')}<a href="${arabicTourPath}">العودة إلى الجولة</a></main></body></html>`,
     { status: 404, headers },
   )
 }

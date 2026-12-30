@@ -1,6 +1,6 @@
+import { atlasHeader, atlasStyles, heading } from '$lib/server/tourAtlas/frame'
 import type { RequestHandler } from './$types'
 import { readSpoilerLimit } from '$lib/server/spoiler'
-import { arabicTourPath } from '$lib/reading/arabicTour'
 import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
 import { escapeXml as esc } from '$lib/seo/xml'
 import {
@@ -10,9 +10,6 @@ import {
   shareTitle,
   type Resource,
 } from '$lib/server/arabicAtlas/share'
-import base from '../../../../black-whale/guide.css?raw'
-import tour from '../tour.css?raw'
-import css from './share.css?raw'
 
 const description =
   'اختر دليلًا أو مكانًا من سفينة بلاك ويل وانسخ رابطًا لوصف فيديو أو نقاش أو مقالة عن هنتر × هنتر.'
@@ -40,11 +37,11 @@ function page(cap?: number) {
  <meta name="description" content="${description}"><meta property="og:url" content="${url}">
  <meta property="og:title" content="${shareTitle}"><meta property="og:description" content="${description}">
  <meta property="og:image" content="${absoluteUrl('/og-default.png')}">
- <style>${base}\n${tour}\n${css}</style><script src="/arabic-share.js" defer></script></head>
- <body><header class="brand"><a href="/" dir="ltr">${SITE_NAME}</a><a href="${arabicTourPath}">دليل الجولة</a></header>
- <main><h1>${shareTitle}</h1><p class="intro">${description}</p>
+ ${atlasStyles}<script src="/arabic-share.js" defer></script></head>
+ ${atlasHeader({ path: sharePath, limit: cap })}
+ ${heading(shareTitle, description)}
  <p>هذه إعادة بناء من صنع المعجبين. عند مناقشة حدث في القصة، اذكر الفصل الأصلي من مانغا يوشيهيرو توغاشي. قد تختلف الأماكن المعروضة حسب <a href="/ar/black-whale">حدّ القراءة</a> لدى كل قارئ.</p>
- <nav aria-label="اختر القسم">${links}</nav>${body}
+ <div class="reference"><nav aria-label="اختر القسم">${links}</nav><div class="resources">${body}</div></div>
  <output role="status" aria-live="polite"></output></main></body></html>`
 }
 export const GET: RequestHandler = ({ cookies }) => {
@@ -57,7 +54,7 @@ export const GET: RequestHandler = ({ cookies }) => {
       'cache-control': cap === undefined ? 'public, max-age=3600' : 'private, no-store',
       ...(cap === undefined ? {} : { 'x-robots-tag': 'noindex' }),
       'content-security-policy':
-        "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+        "default-src 'none'; img-src 'self'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
     },
   })
 }

@@ -1,13 +1,11 @@
+import { arabicTourPath } from '$lib/reading/arabicTour'
+import { atlasHeader, atlasStyles, heading } from '$lib/server/tourAtlas/frame'
 import { alternateLinks, citeLinks } from '$lib/server/arabicAtlas/citations'
 import type { RequestHandler } from './$types'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { faqPath, faqTitle, visibleSections, type Entry } from '$lib/server/arabicAtlas/questions'
-import { arabicTourPath } from '$lib/reading/arabicTour'
-import { absoluteUrl, SITE_NAME, DEFAULT_IMAGE } from '$lib/seo/config'
+import { absoluteUrl, DEFAULT_IMAGE } from '$lib/seo/config'
 import { escapeXml as esc } from '$lib/seo/xml'
-import base from '../../../../black-whale/guide.css?raw'
-import styles from '../tour.css?raw'
-import faq from './faq.css?raw'
 
 const url = absoluteUrl(faqPath)
 const description =
@@ -63,12 +61,11 @@ ${alternateLinks}
 <meta name="description" content="${description}"><meta property="og:type" content="website">
 <meta property="og:title" content="${faqTitle}"><meta property="og:url" content="${url}">
 <meta property="og:description" content="${description}"><meta property="og:image" content="${DEFAULT_IMAGE}">
-<script type="application/ld+json">${schema(entries)}</script><style>${base}\n${styles}\n${faq}</style></head>
-<body><header class="brand"><a href="/" dir="ltr">${SITE_NAME}</a><a href="${arabicTourPath}">دليل الجولة</a></header>
-<main><p class="kicker" dir="ltr">BLACK WHALE 01 / FAQ</p><h1>${faqTitle}</h1>
-<p class="intro">${description}</p>
+<script type="application/ld+json">${schema(entries)}</script>${atlasStyles}</head>
+${atlasHeader({ path: faqPath, limit })}
+${heading(faqTitle, description, 'BLACK WHALE 01 / FAQ')}
 <p>عدد الأسئلة المتاحة الآن <bdi>${entries.length}</bdi> · <a href="/ar/black-whale">ضبط حدّ القراءة</a></p>
-<nav id="index" aria-label="فهرس الأسئلة">${menu}</nav>${body}${citeLinks}</main></body></html>`
+<div class="reference"><nav id="index" aria-label="فهرس الأسئلة">${menu}</nav><div class="answers">${body}</div></div>${citeLinks}</main></body></html>`
 }
 export const GET: RequestHandler = ({ cookies }) => {
   const cap = readSpoilerLimit(cookies)
@@ -78,7 +75,7 @@ export const GET: RequestHandler = ({ cookies }) => {
       'content-language': 'ar',
       vary: 'Cookie',
       'content-security-policy':
-        "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+        "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
       'cache-control': cap === undefined ? 'public, max-age=3600' : 'private, no-store',
       ...(cap === undefined ? {} : { 'x-robots-tag': 'noindex' }),
     },

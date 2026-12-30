@@ -54,7 +54,7 @@
         <Icon name="close" />
       </button>
     </div>
-    <div class="contents"><Archive /></div>
+    <div class="register-body"><Archive /></div>
   </dialog>
 {/if}
 
@@ -100,7 +100,7 @@
   button:hover {
     background: #ffffff10;
   }
-  .contents {
+  .register-body {
     max-height: calc(92dvh - 60px);
     overflow: auto;
     overscroll-behavior: contain;

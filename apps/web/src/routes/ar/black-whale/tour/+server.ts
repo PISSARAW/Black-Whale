@@ -1,3 +1,4 @@
+import { atlasHeader, atlasStyles, tourCover, startLink } from '$lib/server/tourAtlas/frame'
 import { sharePath, shareTitle } from '$lib/server/arabicAtlas/share'
 import { dialectLinks, shipNames } from '$lib/server/arabicAtlas/variants'
 import { alternateLinks, citeLinks, overview } from '$lib/server/arabicAtlas/citations'
@@ -14,8 +15,6 @@ import {
 import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
 import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
 import { escapeXml } from '$lib/seo/xml'
-import base from '../../../black-whale/guide.css?raw'
-import styles from './tour.css?raw'
 
 const freeWalk = '/ar' + TOUR_MODE_PATHS.free
 const url = absoluteUrl(arabicTourPath)
@@ -79,33 +78,30 @@ ${alternateLinks}
 <meta property="og:image" content="${absoluteUrl(stops[0].image)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema(limit)).replaceAll('<', '\\u003c')}</script>
-<style>${base}\n${styles}</style></head><body>
-<header class="brand"><a href="/" dir="ltr">${SITE_NAME}</a><a href="/ar/black-whale/map">خريطة السفينة</a></header>
-<main><p class="kicker" dir="ltr">Hunter × Hunter / Black Whale 01</p>
-<h1>جولة افتراضية داخل سفينة الحوت الأسود</h1>
-<p class="intro">${overview}</p>
-<a class="start" href="${freeWalk}">ابدأ الجولة الحرة ثلاثية الأبعاد</a>
+${atlasStyles}</head>${atlasHeader({ path: arabicTourPath, limit })}
+${tourCover('جولة افتراضية داخل سفينة الحوت الأسود', overview, startLink(freeWalk, 'ابدأ الجولة الحرة ثلاثية الأبعاد'))}
+<div class="tour-links">
 <p>الجولة بالعربية. يمكنك أيضًا <a href="${TOUR_MODE_PATHS.free}" hreflang="en">الدخول بالإنجليزية</a> أو <a href="/fr${TOUR_MODE_PATHS.free}" hreflang="fr">الدخول بالفرنسية</a>.</p>
 ${limit >= 359 ? `<p><a href="${galleryPath}">${galleryTitle}</a></p>` : ''}
 <p><a href="${faqPath}">أسئلة وأجوبة عن الزيارة والطوابق</a></p>
-${tierMenu(limit)}
+</div>${tierMenu(limit)}
 ${
   limit < 359
     ? ''
     : `<h2>من أين تريد أن تبدأ؟</h2>
 <p>اختر صورة للدخول مباشرة إلى المكان. جرّب الانتقال من ممرّ الملكات إلى المستودع لتقارن بين المساحات المخصّصة للعائلة الملكية وتلك المخصّصة للبضائع.</p>
-<div class="stops">${cards}</div>`
+<div class="stops departures">${cards}</div>`
 }
-<h2>كيف أتجوّل داخل السفينة؟</h2>
+<div class="notes"><section><h2>كيف أتجوّل داخل السفينة؟</h2>
 <p><strong>على الجوال</strong> حرّك عصا التحكّم أسفل اليسار للمشي واسحب بإصبعك لتغيير اتجاه النظر. استخدم زرّ الباب للدخول.</p>
 <p><strong>على الكمبيوتر</strong> انقر داخل المشهد وتحرك بالأسهم أو بمفاتيح <bdi>W A S D</bdi>. حرّك الفأرة للنظر حولك واضغط على <bdi>E</bdi> عند الدرج لتغيير الطابق. افتح الخريطة بمفتاح <bdi>M</bdi> وابحث عن غرفة باستخدام <bdi>Ctrl + K</bdi> أو <bdi>⌘ + K</bdi>.</p>
-<h2>هل تطابق سفينة بلاك ويل ما رسمه توغاشي؟</h2>
+</section><section><h2>هل تطابق سفينة بلاك ويل ما رسمه توغاشي؟</h2>
 <p>هذه نسخة ثلاثية الأبعاد غير رسمية من صنع المعجبين لسفينة القارة المظلمة في أرك حرب الخلافة. تستند إلى مخططات المانغا ولوحاتها، وبعض التفاصيل اجتهاد لتوصيل الأماكن ببعضها. اضغط على <bdi>L</bdi> لعرض الأدلة أو راجع <a href="/tour/sources" hreflang="en">مصادر إعادة البناء</a>.</p>
-<h2>هل تحتوي الجولة على حرق للأحداث؟</h2>
+</section><section><h2>هل تحتوي الجولة على حرق للأحداث؟</h2>
 <p>قد تكشف الجولة تفاصيل من فصول لاحقة. لتجنّب الحرق، اضبط حدّ القراءة في <a href="/ar/black-whale">دليل الرحلة بالعربية</a> حتى الفصل الذي وصلت إليه.</p>
-${dialectLinks()}
+</section></div>${dialectLinks()}
 <p><a href="${sharePath}#tour">${shareTitle}</a></p>
-${citeLinks}</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
+${citeLinks}</main><footer class="archive-inner" dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
 
 export function GET(event?: { cookies: Cookies }) {
   const cap = event ? readSpoilerLimit(event.cookies) : undefined

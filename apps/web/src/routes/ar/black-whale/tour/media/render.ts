@@ -1,3 +1,4 @@
+import { atlasHeader, atlasStyles, heading, startLink } from '$lib/server/tourAtlas/frame'
 import {
   galleryPath,
   galleryTitle,
@@ -10,11 +11,8 @@ import {
 import { tiers, type Stop } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { chapterTime, youtubeWatch, youtubeEmbed, YOUTUBE_EMBED_ORIGIN } from '$lib/cinema/youtube'
-import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
+import { absoluteUrl } from '$lib/seo/config'
 import { escapeXml as esc } from '$lib/seo/xml'
-import base from '../../../../black-whale/guide.css?raw'
-import styles from '../tour.css?raw'
-import media from './media.css?raw'
 
 type Page = {
   path: string
@@ -24,6 +22,7 @@ type Page = {
   alt: string
   schema: object
   body: string
+  start?: number
 }
 function cards(stops: Stop[]) {
   return stops
@@ -67,8 +66,8 @@ function gallery(cap?: number): Page | undefined {
       image: stops.map(photo),
       ...(cap === undefined ? { relatedLink: videos.map((v) => absoluteUrl(v.path)) } : {}),
     },
-    body: `<p class="intro">${galleryDescription}</p><nav aria-label="صور الطوابق">${links}</nav>
- ${cap === undefined ? `<h2>شاهد السفينة من الخارج والداخل</h2><div class="stops">${films()}</div>` : '<p>تُعرض الصور بحسب حدّ القراءة. أُخفيت مقاطع الفيديو لتجنّب الحرق.</p>'}${body}`,
+    body: `<nav class="pills" aria-label="صور الطوابق">${links}</nav>
+ ${cap === undefined ? `<h2>شاهد السفينة من الخارج والداخل</h2><div class="stops films">${films()}</div>` : '<p>تُعرض الصور بحسب حدّ القراءة. أُخفيت مقاطع الفيديو لتجنّب الحرق.</p>'}${body}`,
   }
 }
 function watch(v: Video, start: number): Page {
@@ -86,6 +85,7 @@ function watch(v: Video, start: number): Page {
   const selected = chapters.find((c) => c.start === start)?.start ?? 0
   return {
     ...v,
+    start: selected,
     image: v.poster,
     alt: v.title,
     schema: {
@@ -108,9 +108,9 @@ function watch(v: Video, start: number): Page {
         : {}),
     },
     body: `<iframe title="${esc(v.title)}" src="${youtubeEmbed(v.release.id, selected)}" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
- ${menu ? `<nav aria-label="مشاهد الفيديو">${menu}</nav>` : ''}
- <p class="intro">${v.description}</p><p><a href="${youtubeWatch(v.release.id)}">شاهد على يوتيوب</a> · <a href="${galleryPath}">كل الصور والفيديوهات</a></p>
- <a class="start" href="${esc(stop.walk)}">استكشف ${stop.name} في الجولة ثلاثية الأبعاد</a>`,
+ ${menu ? `<nav class="pills clips" aria-label="مشاهد الفيديو">${menu}</nav>` : ''}
+ <p><a href="${youtubeWatch(v.release.id)}">شاهد على يوتيوب</a> · <a href="${galleryPath}">كل الصور والفيديوهات</a></p>
+ ${startLink(stop.walk, 'استكشف ' + stop.name + ' في الجولة ثلاثية الأبعاد')}`,
   }
 }
 function render(p: Page) {
@@ -131,9 +131,9 @@ function render(p: Page) {
  <meta property="og:image" content="${esc(p.image)}"><meta property="og:image:alt" content="${esc(p.alt)}">
  <meta name="twitter:card" content="summary_large_image">
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
- <style>${base}\n${styles}\n${media}</style></head>
- <body><header class="brand"><a href="/" dir="ltr">${SITE_NAME}</a><a href="${arabicTourPath}">دليل الجولة</a></header>
- <main><h1>${esc(p.title)}</h1>${p.body}</main></body></html>`
+ ${atlasStyles}</head>
+ ${atlasHeader({ path: p.path, start: p.start })}
+ ${heading(p.title, p.description)}${p.body}</main></body></html>`
 }
 export function mediaResponse(cap?: number, slug?: string, start = 0) {
   const headers = new Headers({
@@ -149,7 +149,7 @@ export function mediaResponse(cap?: number, slug?: string, start = 0) {
   if (hidden) headers.set('x-robots-tag', 'noindex')
   if (!page)
     return new Response(
-      `<!doctype html><html lang="ar" dir="rtl"><title>غير متاح</title><p>المحتوى غير متاح ضمن نطاق القراءة الحالي.</p><a href="${arabicTourPath}">دليل الجولة</a></html>`,
+      `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>غير متاح</title>${atlasStyles}</head><body class="archive-reader"><main class="archive-inner atlas">${heading('غير متاح', 'المحتوى غير متاح ضمن نطاق القراءة الحالي.')}<a href="${arabicTourPath}">دليل الجولة</a></main></body></html>`,
       { status: 404, headers },
     )
   return new Response(render(page), { headers })

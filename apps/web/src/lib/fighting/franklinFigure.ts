@@ -46,7 +46,7 @@ export function shapeFranklinFigure(options: {
   if (model.root.getObjectByName('manga-head:franklin-bordeau')) return
   const head = model.root.getObjectByName('face-mouth')!.parent!
   head.scale.x = 1.12
-  const skin = (model.root.getObjectByName('hand-left') as Mesh).material
+  const skin = (model.root.getObjectByName('hand-skin-left') as Mesh).material
   const jaw = new THREE.Mesh(shapes.jaw, skin)
   jaw.name = 'franklin-square-jaw'
   jaw.position.set(0, -0.1, 0.01)

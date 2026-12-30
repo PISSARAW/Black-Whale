@@ -3,7 +3,8 @@ import type { BufferGeometry, Mesh, Object3D } from 'three'
 export const EXTREMITY_QUALITY_TARGET = {
   nearDistance: 8,
   midDistance: 24,
-  hand: { maxTriangles: 1_500, bones: 16, maxDrawCalls: 2 },
+  // Lukso close-up mesh: 720 palm triangles and 528 per continuous digit.
+  hand: { maxTriangles: 3_360, bones: 16, maxDrawCalls: 2 },
   foot: { maxTriangles: 900, bones: 4, maxDrawCalls: 2 },
   maxAddedDrawCalls: 4,
 } as const

@@ -2,16 +2,10 @@ import type { HumanProfile } from './humanProfiles'
 
 export type HumanExtremityFamily = 'child' | 'delicate' | 'average' | 'broad'
 
-const LEGACY_HANDS = new Set(['franklin-bordeau'])
-
 export function humanExtremityFamily(profile: HumanProfile): HumanExtremityFamily {
   if (profile.frame !== 'adult') return 'child'
   if (profile.build === 'slim') return 'delicate'
   return profile.build
-}
-
-export function usesSkinnedHands(profile: HumanProfile): boolean {
-  return Boolean(profile.likeness) && !LEGACY_HANDS.has(profile.likeness ?? '')
 }
 
 export function usesSkinnedFeet(profile: HumanProfile): boolean {

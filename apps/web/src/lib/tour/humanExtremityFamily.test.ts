@@ -5,7 +5,6 @@ import {
   handFamilyScale,
   humanExtremityFamily,
   usesSkinnedFeet,
-  usesSkinnedHands,
 } from './humanExtremityFamily'
 
 function profile(overrides: Partial<HumanProfile>): HumanProfile {
@@ -39,10 +38,8 @@ describe('roster extremity families', () => {
     expect(footFamilyScale('broad')[0]).toBeGreaterThan(footFamilyScale('average')[0])
   })
 
-  it('keeps anonymous bodies and Franklin finger cannons on their authored geometry', () => {
-    expect(usesSkinnedHands(profile({ likeness: null }))).toBe(false)
+  it('keeps anonymous feet on their authored geometry', () => {
     expect(usesSkinnedFeet(profile({ likeness: null }))).toBe(false)
-    expect(usesSkinnedHands(profile({ likeness: 'franklin-bordeau' }))).toBe(false)
     expect(usesSkinnedFeet(profile({ likeness: 'franklin-bordeau' }))).toBe(true)
   })
 })

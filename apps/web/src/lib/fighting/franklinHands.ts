@@ -1,3 +1,4 @@
+import { humanHandRig } from '$lib/tour/humanHandRig'
 import type { Group, Mesh, MeshBasicMaterial, Object3D } from 'three'
 import type { HumanFigure, HumanFigureBuild } from '$lib/tour/humanFigure'
 import {
@@ -11,11 +12,16 @@ import type { ArcadeFighter } from './types'
 
 type Three = HumanFigureBuild['THREE']
 interface Finger {
+  root: Group
   tip: Group
   chain: Group
   flash: Mesh
 }
-const HANDS = new WeakMap<Object3D, Finger[]>()
+interface BarrageHands {
+  palms: { skin: Mesh; cannon: Mesh }[]
+  fingers: Finger[]
+}
+const HANDS = new WeakMap<Object3D, BarrageHands>()
 const GEOMETRIES = new WeakMap<Three, ReturnType<typeof makeGeometries>>()
 
 function makeGeometries(THREE: Three) {
@@ -52,24 +58,28 @@ export function addFranklinHands(options: {
     shapes = makeGeometries(THREE)
     GEOMETRIES.set(THREE, shapes)
   }
+  const palms: BarrageHands['palms'] = []
   const fingers: Finger[] = []
   for (const side of ['left', 'right']) {
     const hand = model.root.getObjectByName(`hand-${side}`) as Mesh
-    hand.geometry = shapes.palm
-    hand.children.forEach((child) => {
-      child.visible = false
-    })
+    const skin = humanHandRig(hand)!.mesh
+    const cannon = new THREE.Mesh(shapes.palm, skin.material)
+    cannon.name = `franklin-cannon-palm-${side}`
+    cannon.visible = false
+    hand.add(cannon)
+    palms.push({ skin, cannon })
     for (let index = 0; index < 5; index++) {
       const finger = makeFinger(
-        { THREE, glow, shapes, skin: hand.material as MeshBasicMaterial },
+        { THREE, glow, shapes, skin: skin.material as MeshBasicMaterial },
         index,
       )
       finger.root.name = `franklin-finger-${side}-${index}`
+      finger.root.visible = false
       hand.add(finger.root)
       fingers.push(finger)
     }
   }
-  HANDS.set(model.turns, fingers)
+  HANDS.set(model.turns, { palms, fingers })
 }
 
 function makeFinger(build: HandBuild, index: number) {
@@ -105,11 +115,17 @@ function makeFinger(build: HandBuild, index: number) {
 }
 
 export function animateFranklinHands(figure: Object3D, fighter: ArcadeFighter): void {
-  const fingers = HANDS.get(figure)
-  if (!fingers) return
+  const hands = HANDS.get(figure)
+  if (!hands) return
   const shot = franklinNenAvailable(fighter) ? franklinShotAt(fighter) : null
   const opening = fingertipOpening(fighter)
-  fingers.forEach((finger, index) => {
+  const active = opening > 0 || shot !== null
+  for (const { skin, cannon } of hands.palms) {
+    skin.visible = !active
+    cannon.visible = active
+  }
+  hands.fingers.forEach((finger, index) => {
+    finger.root.visible = active
     finger.tip.rotation.z = opening * 1.9
     finger.chain.visible = opening > 0.1
     const physicalHand = index < 5 ? 0 : 1

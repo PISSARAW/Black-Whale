@@ -3,7 +3,7 @@ import type { Bone, BufferGeometry, Material, Mesh, Object3D, SkinnedMesh } from
 import type { HumanFigureBuild } from './humanFigure'
 import type { HumanProfile } from './humanProfiles'
 import type { HumanSide } from './humanExtremityAnchors'
-import { handFamilyScale, humanExtremityFamily, usesSkinnedHands } from './humanExtremityFamily'
+import { handFamilyScale, humanExtremityFamily } from './humanExtremityFamily'
 
 type Three = HumanFigureBuild['THREE']
 export type HumanHandPose = 'relaxed' | 'guard' | 'fist' | 'book' | 'pistol' | 'point' | 'thumbs-up'
@@ -30,13 +30,18 @@ const HIDDEN_MATERIALS = new WeakMap<Material, Material>()
 const FINGER_X = [-0.0285, -0.0095, 0.0095, 0.0285] as const
 const FINGER_LENGTHS = [0.044, 0.054, 0.05, 0.039] as const
 
-/** Install the close hand rig on declared likenesses that do not own bespoke hand geometry. */
+// Lukso orders the fingers by local X, so the index sits at opposite ends on each hand.
+const LUKSO_LENGTHS = {
+  left: [1.35, 1.15, 1.16, 1.12],
+  right: [1, 1.08, 1.24, 1.52],
+} as const
+
+/** Shared by the full cast, background actors and film close-ups. */
 export function addHumanHandRigs(options: {
   THREE: Three
   root: Object3D
   profile: HumanProfile
 }): readonly HumanHandRig[] {
-  if (!usesSkinnedHands(options.profile)) return []
   return (['left', 'right'] as const).map((side) => addHumanHandRig({ ...options, side }))
 }
 
@@ -44,18 +49,19 @@ export function humanHandRig(hand: Object3D): HumanHandRig | undefined {
   return RIGS.get(hand)
 }
 
-const FILM_GEOMETRIES = new WeakMap<object, Map<HumanSide, BufferGeometry>>()
-
 /** Keep the authored rig and pose; use blended skin across the finger joints in close-ups. */
 export function smoothHumanHand(THREE: Three, hand: Object3D) {
   const rig = humanHandRig(hand)
-  if (!rig) return
-  let cache = FILM_GEOMETRIES.get(THREE)
+  if (rig) rig.mesh.geometry = luksoHandGeometry(THREE, rig.side)
+}
+
+function luksoHandGeometry(THREE: Three, side: HumanSide): BufferGeometry {
+  let cache = GEOMETRIES.get(THREE)
   if (!cache) {
     cache = new Map()
-    FILM_GEOMETRIES.set(THREE, cache)
+    GEOMETRIES.set(THREE, cache)
   }
-  let geometry = cache.get(rig.side)
+  let geometry = cache.get(side)
   if (!geometry) {
     const palm = skinnedPart(
       THREE,
@@ -76,12 +82,12 @@ export function smoothHumanHand(THREE: Three, hand: Object3D) {
         joints: [length * 0.42, length * 0.75],
       })
     })
-    const side = rig.side === 'left' ? -1 : 1
+    const direction = side === 'left' ? -1 : 1
     const thumb = continuousDigit(THREE, {
-      at: [side * 0.035, 0.003, 0.004],
+      at: [direction * 0.035, 0.003, 0.004],
       length: 0.054,
       radius: 0.0105,
-      angle: side * -0.72,
+      angle: direction * -0.72,
       bone: 13,
       joints: [0.022, 0.04],
     })
@@ -89,9 +95,10 @@ export function smoothHumanHand(THREE: Three, hand: Object3D) {
     geometry = mergeGeometries(parts, false) ?? undefined
     parts.forEach((part) => part.dispose())
     if (!geometry) throw new Error('Film hand geometry could not be merged')
-    cache.set(rig.side, geometry)
+    geometry.userData = { sharedHuman: true, skinnedHand: true, side }
+    cache.set(side, geometry)
   }
-  rig.mesh.geometry = geometry
+  return geometry
 }
 
 function continuousDigit(
@@ -151,7 +158,7 @@ export function addHumanHandRig(options: {
 
   const bones = handBones(THREE, side)
   hand.add(bones.palm)
-  const mesh = new THREE.SkinnedMesh(handGeometry(THREE, side), material)
+  const mesh = new THREE.SkinnedMesh(luksoHandGeometry(THREE, side), material)
   mesh.name = `hand-skin-${side}`
   mesh.frustumCulled = false
   mesh.scale.set(...handFamilyScale(humanExtremityFamily(options.profile)))
@@ -159,6 +166,10 @@ export function addHumanHandRig(options: {
   hand.updateMatrixWorld(true)
   const skeleton = new THREE.Skeleton(bones.all)
   mesh.bind(skeleton)
+  // Apply after binding so the inverse bind matrices do not cancel the finger lengths.
+  bones.fingers.forEach((finger, index) => {
+    finger.proximal.scale.y = LUKSO_LENGTHS[side][index]
+  })
 
   const rig: HumanHandRig = {
     side,
@@ -174,7 +185,7 @@ export function addHumanHandRig(options: {
     },
   }
   rig.pose('relaxed')
-  mesh.userData.humanHandRig = 'roster-v1'
+  mesh.userData.humanHandRig = 'lukso-v1'
   mesh.userData.extremityFamily = humanExtremityFamily(options.profile)
   mesh.userData.likeness = options.profile.likeness
   RIGS.set(hand, rig)
@@ -201,7 +212,13 @@ function handBones(THREE: Three, side: HumanSide) {
   })
   thumb.proximal.rotation.z = direction * -0.72
   thumb.proximal.rotation.y = direction * 0.28
-  return { palm, fingers, thumb, all: [palm, ...fingers.flatMap(parts), ...parts(thumb)] }
+  return {
+    palm,
+    fingers,
+    thumb,
+    indexFinger: side === 'left' ? 0 : 3,
+    all: [palm, ...fingers.flatMap(parts), ...parts(thumb)],
+  }
 }
 
 function fingerBones(
@@ -225,76 +242,6 @@ function fingerBones(
   return { proximal, middle, distal }
 }
 
-function handGeometry(THREE: Three, side: HumanSide): BufferGeometry {
-  const key = THREE as unknown as object
-  let cache = GEOMETRIES.get(key)
-  if (!cache) {
-    cache = new Map()
-    GEOMETRIES.set(key, cache)
-  }
-  const held = cache.get(side)
-  if (held) return held
-  const parts: BufferGeometry[] = []
-  parts.push(skinnedPart(THREE, palmGeometry(THREE), 0))
-  let boneIndex = 1
-  for (let finger = 0; finger < 4; finger += 1) {
-    const length = FINGER_LENGTHS[finger]
-    const lengths = [length * 0.42, length * 0.33, length * 0.25]
-    let y = -0.024
-    for (const [section, sectionLength] of lengths.entries()) {
-      const geometry = phalanxGeometry(THREE, {
-        x: FINGER_X[finger],
-        y,
-        length: sectionLength,
-        radius: (0.0094 - finger * 0.0003) * (1 - section * 0.09),
-      })
-      parts.push(skinnedPart(THREE, geometry, boneIndex++))
-      y -= sectionLength
-    }
-  }
-  const direction = side === 'left' ? -1 : 1
-  let thumbY = 0.003
-  for (const [section, length] of [0.022, 0.018, 0.014].entries()) {
-    const geometry = phalanxGeometry(THREE, {
-      x: direction * (0.035 + section * 0.008),
-      y: thumbY,
-      length,
-      radius: 0.0092 - section * 0.0006,
-      z: 0.004 + section * 0.005,
-      angle: direction * -0.72,
-    })
-    parts.push(skinnedPart(THREE, geometry, boneIndex++))
-    thumbY -= length * 0.68
-  }
-  const merged = mergeGeometries(parts, false)
-  parts.forEach((part) => part.dispose())
-  if (!merged) throw new Error('Unable to merge skinned hand geometry')
-  merged.userData = { sharedHuman: true, skinnedHand: true, side }
-  cache.set(side, merged)
-  return merged
-}
-
-function palmGeometry(THREE: Three): BufferGeometry {
-  return new THREE.SphereGeometry(1, 10, 6)
-    .toNonIndexed()
-    .scale(0.045, 0.052, 0.027)
-    .translate(0, 0.015, 0)
-}
-
-function phalanxGeometry(
-  THREE: Three,
-  options: { x: number; y: number; length: number; radius: number; z?: number; angle?: number },
-): BufferGeometry {
-  const geometry = new THREE.CapsuleGeometry(
-    options.radius,
-    Math.max(0.002, options.length - options.radius * 2),
-    2,
-    6,
-  ).toNonIndexed()
-  if (options.angle) geometry.rotateZ(options.angle)
-  return geometry.translate(options.x, options.y - options.length / 2, options.z ?? 0)
-}
-
 function skinnedPart(THREE: Three, geometry: BufferGeometry, bone: number): BufferGeometry {
   const count = geometry.getAttribute('position').count
   const indices = new Uint16Array(count * 4)
@@ -311,7 +258,8 @@ function skinnedPart(THREE: Three, geometry: BufferGeometry, bone: number): Buff
 function poseHand(bones: ReturnType<typeof handBones>, pose: HumanHandPose, amount: number): void {
   const target = POSES[pose]
   bones.fingers.forEach((finger, index) => {
-    const turns = pose === 'point' && index === 1 ? POSES.relaxed.fingers : target.fingers
+    const turns =
+      pose === 'point' && index === bones.indexFinger ? POSES.relaxed.fingers : target.fingers
     rotateFinger(finger, { turns, rest: POSES.relaxed.fingers, amount })
   })
   rotateFinger(bones.thumb, { turns: target.thumb, rest: POSES.relaxed.thumb, amount })
@@ -368,6 +316,10 @@ function hiddenMaterial(source: Material): Material {
   if (held) return held
   const made = source.clone()
   made.visible = false
+  // glTF retains alpha, but not Material.visible. Keep the LOD palm invisible on import.
+  made.transparent = true
+  made.opacity = 0
+  made.depthWrite = false
   HIDDEN_MATERIALS.set(source, made)
   return made
 }

@@ -218,12 +218,19 @@ describe('Franklin’s Double Machine Gun', () => {
       if (part.name === 'franklin-finger-chain') chains.push(part)
       if (part.name === 'franklin-muzzle-flash') flashes.push(part)
     })
+    const skin = model.root.getObjectByName('hand-skin-left')!
+    const cannon = model.root.getObjectByName('franklin-cannon-palm-left')!
+    expect(skin.visible).toBe(true)
+    expect(cannon.visible).toBe(false)
+    expect(caps.every((part) => !part.parent!.visible)).toBe(true)
     expect(caps).toHaveLength(10)
     const active = atActive(technique(ready)).player
     model.animate(1, 'idle', {
       motion: fightBodyMotion({ fighter: active, seconds: 1, progress: 0 }),
     })
-    expect(caps.every((part) => part.rotation.z > 1)).toBe(true)
+    expect(skin.visible).toBe(false)
+    expect(cannon.visible).toBe(true)
+    expect(caps.every((part) => part.parent!.visible && part.rotation.z > 1)).toBe(true)
     expect(chains.every((part) => part.visible)).toBe(true)
     expect(flashes.filter((part) => part.visible)).toHaveLength(1)
     const muzzle = flashes.find((part) => part.visible)!
@@ -238,7 +245,9 @@ describe('Franklin’s Double Machine Gun', () => {
         progress: 0,
       }),
     })
-    expect(caps.every((part) => part.rotation.z === 0)).toBe(true)
+    expect(skin.visible).toBe(true)
+    expect(cannon.visible).toBe(false)
+    expect(caps.every((part) => !part.parent!.visible && part.rotation.z === 0)).toBe(true)
     expect(flashes.some((part) => part.visible)).toBe(false)
   })
 

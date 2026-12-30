@@ -1,0 +1,486 @@
+@media (min-width: 1540px) {
+  .guide-page .gd-sky {
+    max-width: 1680px;
+    margin: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 90%, transparent);
+  }
+  .guide-page .gd-hero {
+    padding-block: 30px 60px;
+  }
+}
+@media (max-width: 910px) {
+  .guide-page .gd-main {
+    grid-template-columns: 190px minmax(0, 1fr);
+    column-gap: 3.3vw;
+  }
+  .guide-page .gd-thumbs {
+    gap: 13px;
+  }
+  .guide-page #gd-nav a {
+    font-size: 14px;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .guide-page .gd-label {
+    font-size: 14px;
+  }
+  .guide-page .gd-ship {
+    width: 52%;
+    right: 0.8%;
+    bottom: 3.4%;
+  }
+  .guide-page .gd-search {
+    width: 47vw;
+    min-height: 52px;
+  }
+  .guide-page .gd-label .ico {
+    width: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .guide-page .gd-main {
+    grid-template-columns: 1fr;
+    padding-top: 10px;
+    gap: 21px;
+  }
+  .guide-page #gd-toggle {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    justify-content: flex-start;
+    width: 100%;
+    height: 52px;
+    border-block: 1px solid var(--gd-stroke);
+    color: #e3effc;
+    font-size: 15px;
+    font-weight: 490;
+  }
+  .guide-page #gd-toggle strong {
+    color: var(--gd-muted);
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 410;
+  }
+  .guide-page #gd-toggle .ico:last-child {
+    width: 16px;
+  }
+  .guide-page #gd-toggle[aria-expanded='true'] .ico:last-child {
+    transform: rotate(180deg);
+  }
+  .guide-page #gd-nav {
+    display: none;
+    margin: 0;
+    padding: 9px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 6px;
+  }
+  .guide-page #gd-toggle[aria-expanded='true'] + #gd-nav {
+    display: grid;
+  }
+  .guide-page #gd-nav h2 {
+    display: none;
+  }
+  .guide-page #gd-nav a {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .guide-page .gd-label {
+    font-size: 15px;
+  }
+  .guide-page .gd-ship {
+    width: 54%;
+    right: 0;
+    bottom: 3.5%;
+  }
+  .guide-page .gd-hero {
+    padding-block: 21px 26px;
+  }
+  .guide-page .gd-search {
+    width: 48vw;
+  }
+  .guide-page .gd-faq {
+    font-size: 13px;
+  }
+}
+@media (max-width: 665px) {
+  .guide-page .gd-hero h1 {
+    font-size: clamp(28px, 5.1vw, 36px);
+  }
+  .guide-page .gd-hero {
+    min-height: 210px;
+  }
+  .guide-page .gd-search {
+    width: 51vw;
+    gap: 0;
+  }
+  .guide-page .gd-search kbd {
+    display: none;
+  }
+  .guide-page .gd-faq {
+    gap: 6px;
+  }
+  .guide-page .gd-ship {
+    width: 55%;
+    right: -2.3%;
+    bottom: 4.8%;
+  }
+  .guide-page .gd-thumbs {
+    gap: 12px;
+  }
+  .guide-page .gd-label {
+    font-size: 14px;
+  }
+  .guide-page #gd-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-page .gd-content .gd-row {
+    gap: 13px;
+  }
+}
+@media (max-width: 570px) {
+  .guide-page .gd-intro {
+    background: var(--gd-body);
+  }
+  .guide-page .gd-sky {
+    height: clamp(205px, 53vw, 270px);
+    bottom: auto;
+    background-position: 80% center;
+  }
+  .guide-page .gd-sky:after {
+    background: linear-gradient(
+      180deg,
+      #040911b8,
+      transparent 36%,
+      transparent 62%,
+      #080f17ad 80%,
+      var(--gd-body) 99%
+    );
+  }
+  .guide-page .gd-ship {
+    width: min(84%, 412px);
+    right: max(8%, 50% - 206px);
+    bottom: 0;
+  }
+  .guide-page .gd-hero {
+    padding-top: clamp(111px, 30.5vw, 160px);
+    padding-bottom: 0;
+    align-items: stretch;
+  }
+  .guide-page .gd-hero h1 {
+    font-size: clamp(28px, 7.65vw, 36px);
+    letter-spacing: -0.027em;
+    font-weight: 500;
+    margin: 0 0 17px;
+  }
+  .guide-page .gd-search {
+    width: 100%;
+    min-height: 50px;
+    padding-left: 3px;
+    gap: 2px;
+  }
+  .guide-page .gd-search .ico {
+    width: 21px;
+    height: 21px;
+  }
+  .guide-page .gd-faq {
+    font-size: 13.5px;
+    gap: 7px;
+    margin-top: 5px;
+    align-self: flex-start;
+  }
+  .guide-page .gd-main {
+    padding-top: 7px;
+    gap: 22px;
+  }
+  .guide-page #gd-nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 5px;
+  }
+  .guide-page #gd-nav a {
+    font-size: 13px;
+    gap: 9px;
+    padding-inline: 9px;
+  }
+  .guide-page #gd-nav a .gd-mark {
+    width: 21px;
+  }
+  .guide-page .gd-thumbs {
+    grid-template-columns: 1fr;
+    margin: 14px 0 25px;
+    gap: 13px;
+  }
+  .guide-page .gd-thumbs a {
+    gap: 16px;
+    align-items: center;
+    flex-direction: row;
+  }
+  .guide-page .gd-thumbs .gd-art {
+    width: 32.5%;
+    aspect-ratio: 1.69;
+    border-radius: min(11px, var(--gd-pitch));
+  }
+  .guide-page .gd-label {
+    padding: 0;
+    flex: 1;
+    font-size: clamp(14.5px, 4vw, 17px);
+  }
+  .guide-page .gd-label .ico {
+    width: 18px;
+  }
+  .guide-page .gd-content h2 {
+    font-size: 22px;
+  }
+  .guide-page .gd-content .gd-row {
+    gap: 12px;
+    padding-block: 16px;
+  }
+  .guide-page .gd-content .gd-row .gd-mark {
+    width: 26px;
+  }
+  .guide-page .gd-content .gd-row .ico:last-child {
+    width: 16px;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .guide-page .gd-copy small {
+    font-size: 14px;
+  }
+  .guide-page .gd-lesson {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .guide-page .gd-lesson .gd-art {
+    grid-row: 1;
+    aspect-ratio: 2.55;
+  }
+  .guide-page .gd-limit {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 12px;
+  }
+  .guide-page .gd-limit p {
+    flex: 1 1 165px;
+  }
+  .guide-page .gd-content .gd-limit button {
+    margin-left: 28px;
+  }
+  .guide-page .gd-content dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .guide-page .gd-content .gd-stages li {
+    gap: 11px;
+  }
+  .guide-page .gd-switch {
+    gap: 7px;
+    justify-content: space-between;
+  }
+  .guide-page .gd-switch a {
+    max-width: 48%;
+    line-height: 1.4;
+  }
+  .guide-page .gd-switch a:last-child {
+    text-align: right;
+  }
+  .guide-page .gd-switch a:first-child {
+    text-align: left;
+  }
+}
+@media (max-width: 366px) {
+  .guide-page .gd-faq {
+    font-size: 12.9px;
+    gap: 6px;
+  }
+  .guide-page .gd-thumbs a {
+    gap: 11px;
+  }
+  .guide-page #gd-nav a {
+    font-size: 13px;
+    gap: 7px;
+    padding-inline: 7px;
+  }
+  .guide-page .gd-content .gd-row {
+    gap: 10px;
+  }
+  .guide-page .gd-hero h1 {
+    font-size: 28px;
+  }
+  .guide-page .gd-label {
+    font-size: 14.5px;
+  }
+  .guide-page .gd-ship {
+    bottom: 4.1%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-page * {
+    transition: none !important;
+  }
+}
+@media (max-width: 570px) {
+  .guide-page .gd-content summary {
+    gap: 9px;
+  }
+  .guide-page .gd-content .gd-results summary:has(.gd-tag) {
+    display: grid;
+    grid-template-columns: auto 1fr 18px;
+    gap: 4px 0;
+  }
+  .guide-page .gd-content .gd-results summary > :is(img, .gd-specimen, .ico:first-child) {
+    grid-area: 1 / 1 / 3;
+    margin-right: 10px;
+  }
+  .guide-page .gd-content .gd-results summary .gd-tag {
+    grid-area: 1 / 2;
+    margin: 0;
+    text-align: left;
+  }
+  .guide-page .gd-content .gd-results summary .gd-copy {
+    grid-area: 2 / 2;
+    padding-right: 8px;
+  }
+  .guide-page .gd-content .gd-results summary > .ico:last-child {
+    grid-area: 1 / 3 / 3;
+  }
+}
+@media (max-width: 419px) {
+  .guide-page .gd-main,
+  .guide-page .gd-hero {
+    padding-inline: 5.2vw;
+  }
+}
+
+/* The shared Black Whale toolbar sits over the sky until the page scrolls. */
+.app-shell:has(.guide-page) {
+  --header-height: clamp(63px, 6.2vw, 76px);
+  background: #080f17;
+}
+.app-shell:has(.guide-page) .app-header {
+  margin-bottom: calc(-1 * var(--header-height));
+  background: transparent;
+  border: none;
+  padding-inline: max(3vw, (100vw - 1520px)/2) max(2vw, (100vw - 1540px)/2);
+  transition: background-color 0.18s ease;
+  grid-template-columns: 1fr auto auto 44px;
+}
+.app-shell:has(.guide-page.scrolled) .app-header {
+  background: #080f17fa;
+}
+.app-shell:has(.guide-page) .brand {
+  justify-self: start;
+  gap: 10px;
+  padding: 0;
+  color: #fff;
+}
+.app-shell:has(.guide-page) .brand strong {
+  display: block;
+  font:
+    560 clamp(18px, 1.9vw, 22px)/1.16 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+}
+.app-shell:has(.guide-page) .brand-icon svg {
+  width: clamp(32px, 3.55vw, 40px);
+  height: auto;
+}
+.app-shell:has(.guide-page) .header-language {
+  display: block;
+}
+.app-shell:has(.guide-page) .header-meta {
+  gap: clamp(2px, 1vw, 18px);
+  font:
+    450 14px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.app-shell:has(.guide-page) .menu-toggle {
+  min-width: 44px;
+}
+.app-shell:has(.guide-page) > .app-footer {
+  background: #080f17;
+  --text-secondary: #b4c3d2;
+  --text-muted: #9baebd;
+}
+@media (max-width: 870px) {
+  .app-shell:has(.guide-page) {
+    --header-height: 60px;
+  }
+  .app-shell:has(.guide-page) .header-meta {
+    gap: 0;
+    font-size: 13px;
+  }
+}
+@media (max-width: 714px) {
+  .app-shell:has(.guide-page) .spoiler-filter .filter-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .app-shell:has(.guide-page) :is(.spoiler-filter summary, .nen-toggle) {
+    padding: 0;
+    width: 44px;
+    justify-content: center;
+    gap: 0;
+  }
+  .app-shell:has(.guide-page) .nen-toggle {
+    font-size: 0;
+  }
+  .app-shell:has(.guide-page) .language-picker svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 590px) {
+  .app-shell:has(.guide-page) {
+    --header-height: 58px;
+  }
+  .app-shell:has(.guide-page) .app-header {
+    padding-inline: 4vw 2vw;
+  }
+  .app-shell:has(.guide-page) .brand {
+    gap: 7px;
+  }
+  .app-shell:has(.guide-page) .brand strong {
+    font-size: 17px;
+  }
+  .app-shell:has(.guide-page) .brand-icon svg {
+    width: 30px;
+  }
+  .app-shell:has(.guide-page) .language-picker svg {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .app-shell:has(.guide-page) .app-header:has(a[href$='/alerts']) .brand strong {
+    display: none;
+  }
+}
+@media (max-width: 354px) {
+  .app-shell:has(.guide-page) .brand strong {
+    display: none;
+  }
+}
+@media (scripting: enabled) {
+  .guide-page:not(.ready) #gd-view > section:not(#tools),
+  .guide-page:not(.ready) #gd-tools > a:nth-child(n + 5) {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .guide-page :is(#gd-start, #gd-toggle, .gd-search) {
+    display: none;
+  }
+  .guide-page #gd-nav {
+    display: grid;
+  }
+  .guide-page #gd-view > section {
+    padding-block: 22px;
+  }
+}

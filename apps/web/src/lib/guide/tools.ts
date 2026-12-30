@@ -11,7 +11,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Recherche universelle',
-      'Saisissez un nom, une salle ou une question. Indiquez votre dernier chapitre pour limiter les spoilers dans les résultats.',
+      'Saisis un nom, une salle ou une question. Indique ton dernier chapitre lu pour éviter les spoilers.',
     ],
   },
   {
@@ -22,7 +22,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Hunter Earth',
-      'Explorez la carte du monde de Hunter × Hunter en 3D et suivez le voyage du Black Whale chapitre par chapitre.',
+      'Explore le monde de Hunter × Hunter en 3D et suis le voyage du Black Whale chapitre par chapitre.',
     ],
   },
   {
@@ -33,7 +33,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Theory Arena',
-      'Comparez deux théories de fans à partir des scènes communes, des indices et des objections.',
+      'Compare deux théories de fans à partir des scènes, des indices et des objections qu’elles ont en commun.',
     ],
   },
   {
@@ -44,7 +44,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Théories de créateurs YouTube',
-      'Retrouvez un créateur YouTube, ses théories et les sources originales.',
+      'Retrouve un créateur YouTube, ses théories et les sources originales.',
     ],
   },
   {
@@ -55,7 +55,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Comparer les pouvoirs de Nen',
-      'Choisissez deux pouvoirs pour comparer leurs utilisateurs, leurs catégories et les chapitres cités.',
+      'Choisis deux pouvoirs pour comparer leurs utilisateurs, leurs catégories et les chapitres cités.',
     ],
   },
   {
@@ -66,7 +66,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Black Whale Clash',
-      'Retrouve les techniques, les coûts en aura et les commandes de ce jeu de combat Hunter × Hunter.',
+      'Retrouve les techniques, les coûts en aura et les commandes de chaque combattant.',
     ],
   },
   {
@@ -77,7 +77,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Simulateur de Nen',
-      'Compare le démarrage de deux attaques puis joue le duel dans l’arène 3D.',
+      'Compare le démarrage de deux attaques, puis joue le duel dans l’arène 3D.',
     ],
   },
   {
@@ -99,7 +99,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'NenDex',
-      'Observez les bêtes, objets et constructions de Nen à 360° et activez leurs techniques.',
+      'Observe les bêtes, les objets et les constructions de Nen à 360° et active leurs techniques.',
     ],
   },
   {
@@ -110,7 +110,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Reconstruction des déplacements',
-      'Avancez événement par événement pour suivre les changements de position documentés à bord du Black Whale.',
+      'Avance d’un événement à l’autre pour suivre les déplacements documentés à bord du Black Whale.',
     ],
   },
   {
@@ -121,7 +121,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Simulations alternatives',
-      'Partez d’un événement du manga et testez une autre issue dans un scénario fictif.',
+      'Pars d’un événement du manga et teste une autre issue dans un scénario fictif.',
     ],
   },
   {
@@ -132,7 +132,7 @@ export const tools: Tool[] = [
     ],
     fr: [
       'Greed Island',
-      'Essayez la démo en français, participez au tournoi d’Antokiba et visitez la boutique de sorts de Masadora.',
+      'Essaie la démo en français, participe au tournoi d’Antokiba et visite la boutique de sorts de Masadora.',
     ],
   },
 ]

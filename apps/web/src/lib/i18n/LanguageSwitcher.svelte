@@ -24,7 +24,7 @@
   )
   const keepView = $derived(keepsViewOnLocaleChange($routePath))
   const dropdown = $derived(
-    !compact && ['/about', '/archive-coverage', '/tiktok'].includes($routePath),
+    !compact && ['/about', '/archive-coverage', '/tiktok', '/guide'].includes($routePath),
   )
   const pickerId = $derived(
     $routePath === '/archive-coverage' ? 'coverage-languages' : $routePath.slice(1) + '-languages',
@@ -38,7 +38,10 @@
     LOCALES.map((candidate) => ({
       code: candidate,
       label: LOCALE_LABELS[candidate],
-      href: `${localizePath($routePath, candidate)}${search}`,
+      href:
+        localizePath($routePath, candidate) +
+        search +
+        ($routePath === '/guide' ? $page.url.hash : ''),
     })),
   )
 </script>

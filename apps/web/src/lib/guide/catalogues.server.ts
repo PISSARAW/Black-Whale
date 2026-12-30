@@ -49,10 +49,11 @@ const powers = (locale: Locale) =>
 function fighters(locale: Locale) {
   const fr = locale === 'fr'
   const bindings = defaultBindings()
-  return FIGHTING_ROSTER.map(({ id, name, specialFr, specialEn }) => {
+  return FIGHTING_ROSTER.map(({ id, modelId, name, specialFr, specialEn }) => {
     const moveset = movesetFor(id)
     return {
       id,
+      modelId,
       name,
       special: fr ? specialFr : specialEn,
       mechanic: moveset && moveInputHint(fr ? moveset.mechanicFr : moveset.mechanicEn, bindings),
@@ -73,6 +74,7 @@ const specimens = (locale: Locale) =>
   NEN_ARCHIVE_ENTRIES.map(({ id, name, description, technique, techniqueDescription }) => ({
     id,
     name: name[locale],
+    alternateName: name[locale === 'fr' ? 'en' : 'fr'],
     description: description[locale],
     technique: technique[locale],
     effect: techniqueDescription[locale],

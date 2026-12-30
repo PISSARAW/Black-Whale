@@ -96,9 +96,6 @@
         >
           <AppIcon href={app.href} />
           <span>{app.label}</span>
-          {#if app.href === '/news'}<small
-              >{$locale === 'fr' ? 'Bientôt disponible' : 'Coming soon'}</small
-            >{/if}
         </a>
       {/each}
     </div>
@@ -155,12 +152,6 @@
   a:focus-visible {
     outline: 2px solid #2966b0;
     outline-offset: -2px;
-  }
-  small {
-    font-size: 0.71rem;
-    line-height: 1.25;
-    margin-top: -0.25rem;
-    color: #64522b;
   }
   @media (max-width: 370px) {
     a {

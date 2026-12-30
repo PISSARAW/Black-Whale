@@ -10,6 +10,8 @@ import { theories } from '$lib/server/theories/catalog'
 import { theoryPath } from '$lib/server/theories/paths'
 import { readableFilms, filmPoster } from '$lib/cinema/catalog'
 import { publishedPages } from '$lib/cinema/discovery.server'
+import { durationSeconds } from '$lib/cinema/youtube'
+import { chapterArt, theoryArt } from './discoverArt'
 import { error } from '@sveltejs/kit'
 import type { Cookies } from '@sveltejs/kit'
 import type { Story } from '../../routes/discover/feed/feed'
@@ -27,6 +29,7 @@ async function chapters(limit: number, locale: Locale): Promise<Story[]> {
         kind: 'chapter' as const,
         id: String(number),
         chapter: number,
+        image: chapterArt(number),
         path,
         date,
         title: locale === 'fr' ? note.titleFr : title,
@@ -48,6 +51,12 @@ function predictions(limit: number, locale: Locale, targets: string[]): Story[] 
       title: current.title[locale],
       text: current.summary[locale],
       author: source.author,
+      source: source.platform,
+      image: theoryArt(
+        current.hypotheses.flatMap((h) => h.actors),
+        current.chapter,
+      ),
+      subscribed: targets.includes('creator/' + creator),
       date: source.published,
       creator,
       followed: targets.includes('creator/' + creator) || targets.includes('theory/' + id),
@@ -67,7 +76,11 @@ async function films(limit: number | undefined, locale: Locale): Promise<Story[]
       title: (trailer ? prefix : '') + film.copy[locale].title,
       text: film.copy[locale].synopsis,
       image: filmPoster(film),
+      // Alerts use the chapter range as part of their stable entry identifiers.
       chapter: film.chapters?.[1] ?? null,
+      spoilerThrough: film.spoilerThrough,
+      seconds:
+        video.kind === 'youtube' ? durationSeconds(video.video.duration) : film.trailer?.seconds,
       date: video.kind === 'youtube' ? video.video.publishedAt : video.publishedAt,
     }
   })

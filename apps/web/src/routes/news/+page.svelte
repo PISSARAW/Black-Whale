@@ -1,71 +1,89 @@
 <script lang="ts">
-  import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
+  import { onMount } from 'svelte'
+  import { page } from '$app/state'
   import { locale, link } from '$lib/i18n'
-  $: fr = $locale === 'fr'
-  $: status = fr ? 'Bientôt disponible' : 'Coming soon'
+  import Icon from '$lib/components/editorial/Icon.svelte'
+  import { Reader } from './reader.svelte'
+  import { editions } from './editions'
+  import Toolbar from './Toolbar.svelte'
+  import Cover from './Cover.svelte'
+  import Article from './Article.svelte'
+  import Stream from './Stream.svelte'
+  import '$lib/components/editorial/feed.css'
+  import '$lib/components/editorial/mobile.css'
+  import './news.css'
+  import './reading.css'
+  import './responsive.css'
+  const reader = new Reader(() => $locale)
+  const fr = $derived(reader.fr)
+  const slug = $derived(page.url.searchParams.get('article'))
+  const article = $derived(editions.find((item) => item.slug === slug))
+  const description = $derived(
+    article?.[$locale].lead ??
+      (fr
+        ? 'Hunter × Hunter en brèves, des manuscrits de Yoshihiro Togashi aux sorties en librairie.'
+        : 'Hunter × Hunter news, from Yoshihiro Togashi’s manuscripts to new releases.'),
+  )
+  onMount(() => reader.connect())
+  export const snapshot = {
+    capture: () => $state.snapshot(reader.view),
+    restore: (value: typeof reader.view) => (reader.view = value),
+  }
 </script>
 
 <svelte:head>
-  <title>Hunter News · {status} — Explore Black Whale</title>
+  <title>{article ? article[$locale].title + ' · ' : ''}Hunter News · Black Whale</title>
+  <meta name="description" content={description} />
   <meta name="robots" content="noindex,follow" />
 </svelte:head>
-<main class="news">
-  <div class="status"><MangaIcon name="scroll" size="1.5rem" />{status}</div>
-  <h1>Hunter News</h1>
-  <p>
-    {fr
-      ? 'Tu retrouveras ici les nouvelles du manga Hunter × Hunter, des avancées du manuscrit partagées par Yoshihiro Togashi aux annonces de publication.'
-      : 'Follow Hunter × Hunter manga news here, from Yoshihiro Togashi’s manuscript updates to publication announcements.'}
-  </p>
-  <p>
-    {fr
-      ? 'Chaque brève sera vérifiée avant publication et accompagnée d’un lien vers sa source.'
-      : 'Each update will be checked before publication and linked to its original source.'}
-  </p>
-  <a href={$link('/discover/feed')}
-    >{fr ? 'En attendant, explorer Discover' : 'Explore Discover in the meantime'} →</a
-  >
-</main>
-
-<style>
-  .news {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: clamp(3rem, 12vh, 9rem) 1.35rem;
-    line-height: 1.65;
-    color: var(--text-primary);
-  }
-  .status {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: #efc785;
-    font-size: 0.86rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  h1 {
-    font:
-      500 clamp(2.6rem, 9vw, 5rem)/1.1 Georgia,
-      serif;
-    color: #ffebbe;
-    margin: 0.35em 0;
-  }
-  p {
-    margin: 1rem 0;
-  }
-  a {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    color: #102729;
-    background: #a6ebdf;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  a:hover,
-  a:focus-visible {
-    text-decoration: underline;
-  }
-</style>
+<div class="bw-feed news" data-hatsu-pass>
+  <div class="df-wrap">
+    {#if reader.temporary}
+      <p class="df-message" role="status">
+        {fr
+          ? 'Stockage local indisponible. Les changements sont temporaires.'
+          : 'Local storage unavailable. Changes are temporary.'}
+      </p>
+    {/if}
+    {#if article}
+      <Article item={article} {reader} />
+    {:else}
+      <Toolbar {reader} />
+      {#if slug}<p class="df-message" role="status">
+          {fr ? 'Cette brève est introuvable.' : 'Story not found.'}
+        </p>{/if}
+      {#if reader.featured}<Cover {reader} />{/if}
+      <Stream {reader} />
+      <footer class="hn-foot">
+        <p>
+          {fr
+            ? 'Brèves sans spoilers. Illustrations générées à partir des personnages et décors de Tour.'
+            : 'Spoiler-free stories. Illustrations generated from Tour characters and settings.'}
+        </p>
+        <a href={$link('/discover/feed')}
+          >{fr ? 'Aller sur Découvrir' : 'Explore Discover'} <Icon name="arrow" size={16} /></a
+        >
+      </footer>
+    {/if}
+  </div>
+  {#if reader.notice || reader.fallback}
+    <div class="df-toast" role="status">
+      {#if reader.fallback}
+        <input
+          aria-label={fr ? 'Lien à copier' : 'Link to copy'}
+          readonly
+          value={reader.fallback}
+          onfocus={(e) => e.currentTarget.select()}
+        />
+      {:else}{reader.notice}{/if}
+      <button
+        class="df-icon"
+        aria-label={fr ? 'Fermer' : 'Dismiss'}
+        onclick={() => {
+          reader.notice = ''
+          reader.fallback = ''
+        }}><Icon name="close" /></button
+      >
+    </div>
+  {/if}
+</div>

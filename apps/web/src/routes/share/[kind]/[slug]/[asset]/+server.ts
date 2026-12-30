@@ -22,8 +22,8 @@ function findCard(
 
 export const GET: RequestHandler = async ({ url, params, cookies }) => {
   const { kind, slug, asset } = params
-  if ((kind !== 'theory' && kind !== 'creator') || (asset !== 'badge.svg' && asset !== 'card.png'))
-    error(404)
+  if (kind !== 'theory' && kind !== 'creator') error(404)
+  if (!['badge.svg', 'card.png', 'card.svg'].includes(asset)) error(404)
   const { locale } = parsePathname(url.pathname)
   const { chapter, profiles } = await directory(url, cookies)
   const card = findCard(profiles, { kind, slug }, locale)
@@ -32,16 +32,16 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
   if (lang) localizeCard(card, lang)
   const badge = asset === 'badge.svg'
   const language = lang ?? locale
-  const body = badge
-    ? badgeSvg(card, chapter)
-    : await cardPng(cardSvg(card, chapter, await cardArt()))
+  const svg = badge ? badgeSvg(card, chapter) : cardSvg(card, chapter, await cardArt())
+  const png = asset === 'card.png'
+  const body = png ? await cardPng(svg) : svg
   return new Response(responseBody(body), {
     headers: {
       ...privateHeaders,
-      'content-type': badge ? 'image/svg+xml; charset=utf-8' : 'image/png',
+      'content-type': png ? 'image/png' : 'image/svg+xml; charset=utf-8',
       'content-language': language,
       'x-content-type-options': 'nosniff',
-      'content-security-policy': "default-src 'none'; sandbox",
+      'content-security-policy': "default-src 'none'; img-src data:; sandbox",
     },
   })
 }

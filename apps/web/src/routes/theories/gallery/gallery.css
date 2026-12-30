@@ -1,0 +1,352 @@
+.exhibition {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  color: #fffbf2;
+  background: #101827;
+  overflow: hidden;
+  --glass: #0b1528df;
+  &.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    height: 100dvh !important;
+  }
+  & canvas,
+  .curtain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    cursor: grab;
+    touch-action: none;
+  }
+  & canvas:active {
+    cursor: grabbing;
+  }
+  & .curtain {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 15px;
+    color: #ffe4b2;
+    font-size: 14px;
+    background:
+      linear-gradient(#0b1936aa, #0f1631f7),
+      url('/photos/rooms/tier-1-banquet-hall.webp') center/cover;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(#071225c9, transparent 23%, transparent 66%, #060b18e8);
+    z-index: -1;
+  }
+  & .mast {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    pointer-events: none;
+    text-shadow: 0 2px 9px #111427c9;
+  }
+  & .mast span {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #f6d5a5;
+  }
+  & .mast div {
+    font: 400 clamp(27px, 3vw, 48px)/1.08 var(--font-display);
+    letter-spacing: -0.03em;
+    margin-top: 6px;
+  }
+  & button,
+  .current {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    border: 0;
+    text-decoration: none;
+    background: none;
+    min-width: 0;
+  }
+  & button:disabled {
+    opacity: 0.42;
+    cursor: default;
+  }
+  & .tools,
+  .scale,
+  .guide,
+  .selector,
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  & .tools,
+  .scale {
+    position: absolute;
+    right: 22px;
+    gap: 6px;
+  }
+  & .tools {
+    top: 22px;
+  }
+  & .scale {
+    bottom: 26px;
+    flex-direction: column;
+    gap: 2px;
+  }
+  & .tools button,
+  .scale button,
+  .selector,
+  .marker,
+  nav {
+    background: var(--glass);
+    border: 1px solid #fff3;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 14px #0811222b;
+  }
+  & .tools button,
+  .scale button,
+  .marker {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+  }
+  & .marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    font: 21px var(--font-display);
+    border-color: #ffdf9a;
+  }
+  & :is(button, .current):hover {
+    background-color: #28425d;
+    color: #ffdfa4;
+  }
+  & button[aria-pressed='true'] {
+    background: #ffdfaa;
+    color: #152338;
+  }
+  & .guide {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    width: min(410px, 90%);
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+  }
+  & .guide p {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #fffbf1;
+    text-shadow:
+      0 1px 5px #090a0d,
+      0 1px 3px #000;
+    margin: 0;
+  }
+  & .selector,
+  nav {
+    pointer-events: auto;
+  }
+  & .selector {
+    width: 100%;
+    border-radius: 18px;
+    padding: 4px;
+    gap: 5px;
+  }
+  & .selector > button:not(.current) {
+    flex: none;
+    width: 46px;
+    height: 50px;
+    border-radius: 13px;
+    color: #ffe2af;
+  }
+  & .selector > button:first-child svg {
+    transform: rotate(180deg);
+  }
+  & .current {
+    flex: 1;
+    gap: 13px;
+    justify-content: flex-start;
+    padding: 6px 11px;
+    border-radius: 12px;
+    text-align: left;
+  }
+  & .current b {
+    font: 25px var(--font-display);
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, var(--ink), #1a1c30);
+    border: 1px solid #ffe4b2;
+  }
+  & .current span {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  & .current strong,
+  .current small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  & .current strong {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  & .current small {
+    font-size: 11px;
+    color: #e3ddcf;
+  }
+  & nav {
+    padding: 5px;
+    gap: 4px;
+    border-radius: 32px;
+  }
+  & nav button {
+    border-radius: 100%;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--ink);
+    font: 16px var(--font-display);
+    background: linear-gradient(140deg, color-mix(in srgb, var(--ink) 70%, #1d2131), #111c31);
+    color: white;
+  }
+  & nav button[aria-pressed='true'] {
+    background: #ffe5af;
+    color: #161b2a;
+    border-color: #fff8db;
+  }
+  @media (max-width: 980px) {
+    height: clamp(410px, 58dvh, 670px);
+    & .guide {
+      bottom: 14px;
+      gap: 7px;
+    }
+    & .guide p,
+    .scale {
+      display: none;
+    }
+    & .tools {
+      top: 14px;
+      right: 13px;
+      gap: 4px;
+    }
+    & .tools button {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+    & .mast {
+      left: 16px;
+      top: 12px;
+    }
+    & .mast span {
+      font-size: 9px;
+      letter-spacing: 1.65px;
+    }
+    & .mast div {
+      font-size: clamp(18px, 5.5vw, 32px);
+      margin-top: 4px;
+    }
+    & .current {
+      padding: 3px 4px;
+      gap: 9px;
+    }
+    & .selector > button:not(.current) {
+      width: 34px;
+      height: 40px;
+    }
+    & .current strong {
+      font-size: 14px;
+    }
+    & .current b {
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+    }
+    & nav {
+      max-width: 100%;
+      gap: 3px;
+    }
+    & nav button {
+      height: clamp(26px, 7.65vw, 32px);
+      width: clamp(26px, 7.65vw, 32px);
+      font-size: 14px;
+      padding: 0;
+    }
+    & .marker {
+      width: 31px;
+      height: 31px;
+      font-size: 17px;
+    }
+  }
+}
+
+.exhibition .rooms {
+  display: inline-block;
+  position: relative;
+  pointer-events: auto;
+}
+.exhibition .rooms:focus-within {
+  outline: 2px solid #fff;
+}
+.exhibition .rooms select {
+  position: absolute;
+  inset: -6px 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+@media (max-width: 980px) {
+  .exhibition.map .guide nav {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  .exhibition .mast span {
+    letter-spacing: 0.6px;
+  }
+  .exhibition .mast div {
+    font-size: 17px;
+  }
+}
+
+.exhibition .reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 14px;
+  pointer-events: auto;
+  background: #0b1528f0;
+  color: #ffe0ac;
+  border: 1px solid #fff3;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.exhibition .reading:hover {
+  text-decoration: underline;
+}
+
+.exhibition.projecting .mast div {
+  visibility: hidden;
+}

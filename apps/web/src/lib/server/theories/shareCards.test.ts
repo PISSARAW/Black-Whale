@@ -90,6 +90,18 @@ describe('public share assets', () => {
     })
     await expect(GET(request('bad', '420'))).rejects.toMatchObject({ status: 404 })
   })
+  it('only serves creator gallery previews within the reading limit', async () => {
+    const profile = profilesAt(420, await theoryArchive()).find((p) => p.author === 'RVANIME')!
+    const visible = request(profile.slug, '420', 'creator')
+    visible.params.asset = 'card.svg'
+    const preview = await GET(visible)
+    expect(preview.headers.get('content-type')).toContain('image/svg+xml')
+    expect(preview.headers.get('cache-control')).toContain('private')
+    expect(await preview.text()).toContain(profile.author)
+    const hidden = request(profile.slug, '409', 'creator')
+    hidden.params.asset = 'card.svg'
+    await expect(GET(hidden)).rejects.toMatchObject({ status: 404 })
+  })
   it('escapes labels, uses the public host and preserves historical links', () => {
     const author = '"><script> & [test]'
     const doc = {

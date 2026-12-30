@@ -148,10 +148,10 @@
       {:else if room === 'forum' || extra}
         <Board {data} {room} {write} events={extra === 'calendar'} />
       {:else if room === 'creators'}
-        <People creators={data.creators} {write} {query} {suffix} {offline} />
         <a class="row" href={$link('/theories/community' + suffix)}
-          >{fr ? 'Créateurs et votes' : 'Creators and votes'} <Icon name="arrow" /></a
+          >{fr ? 'Visiter la galerie 3D' : 'Visit the 3D gallery'} <Icon name="arrow" /></a
         >
+        <People creators={data.creators} {write} {query} {suffix} {offline} />
       {:else if room === 'games'}
         <a class="row" href={$link('/tour/modes?view=community&tab=friends')}
           >{fr ? 'Mes amis et groupes' : 'Friends and groups'} <Icon name="creators" /></a

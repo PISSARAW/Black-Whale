@@ -1,3 +1,4 @@
+import { artist, byWork } from '../../gallery/catalog'
 import { creatorPairs } from '$lib/server/community/peers'
 import { error, fail, type Actions, type ServerLoad } from '@sveltejs/kit'
 import { directory, privateHeaders, reader } from '$lib/server/community/reader'
@@ -8,14 +9,21 @@ async function lookup(url: URL, cookies: Parameters<typeof reader>[0], slug?: st
   const { chapter, suffix, profiles } = await directory(url, cookies)
   const profile = profiles.find((p) => p.slug === slug)
   if (!profile) error(404, 'Profile unavailable')
-  return { chapter, suffix, profile }
+  return { chapter, suffix, profile, profiles }
 }
 
 export const load = (async ({ url, params, cookies, setHeaders }) => {
   setHeaders(privateHeaders)
-  const { chapter, suffix, profile } = await lookup(url, cookies, params.slug)
+  const { chapter, suffix, profile, profiles } = await lookup(url, cookies, params.slug)
   const state = await profileState(profile, reader(cookies)).catch(() => null)
-  return { chapter, suffix, profile, state, pairs: creatorPairs(profile, chapter) }
+  return {
+    chapter,
+    suffix,
+    profile,
+    state,
+    artists: profiles.map(artist).sort(byWork),
+    pairs: creatorPairs(profile, chapter),
+  }
 }) satisfies ServerLoad
 
 const operations = new Set([

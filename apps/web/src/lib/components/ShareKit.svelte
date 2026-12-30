@@ -3,7 +3,27 @@
 
   import { locale } from '$lib/i18n'
   import type { shareKit } from '$lib/seo/share'
-  let { kit, result }: { result?: string; kit: ReturnType<typeof shareKit> } = $props()
+  let {
+    kit,
+    result,
+    preview,
+  }: { result?: string; kit: ReturnType<typeof shareKit>; preview?: string } = $props()
+  let card: HTMLImageElement
+  function download(event: MouseEvent) {
+    if (!preview || !card.naturalWidth) return
+    // Keep the downloadable PNG even on installations without a server-side rasterizer.
+    const surface = document.createElement('canvas')
+    surface.width = 1200
+    surface.height = 630
+    const ctx = surface.getContext('2d')
+    if (!ctx) return
+    ctx.drawImage(card, 0, 0, surface.width, surface.height)
+    const link = document.createElement('a')
+    link.href = surface.toDataURL('image/png')
+    link.download = 'black-whale.png'
+    event.preventDefault()
+    link.click()
+  }
   const fr = $derived($locale === 'fr')
   let format = $state<'signature' | 'html' | 'markdown'>('signature')
   let feedback = $state('')
@@ -27,13 +47,21 @@
   >
   <div class="tools">
     <div>
-      <img class="card" loading="lazy" src={kit.card} alt={kit.alt} width="1200" height="630" />
+      <img
+        bind:this={card}
+        class="card"
+        loading="lazy"
+        src={preview ?? kit.card}
+        alt={kit.alt}
+        width="1200"
+        height="630"
+      />
       <ResultShare
         path={kit.shareUrl}
         summary={result ? kit.alt + ' · ' + result : kit.alt}
         label={fr ? 'Personnaliser le partage' : 'Customize share'}
       />
-      <a href={kit.card} download="black-whale.png"
+      <a href={kit.card} download="black-whale.png" onclick={download}
         >{fr ? 'Télécharger la carte' : 'Download card'} ↓</a
       >
     </div>

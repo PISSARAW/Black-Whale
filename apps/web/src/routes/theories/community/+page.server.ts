@@ -20,11 +20,13 @@ export const load = (async ({ url, cookies, setHeaders }) => {
     )
     .sort((a, b) => b.changed - a.changed)
   const shelf = profiles.flatMap((p) =>
-    p.items.map(({ id, path, title, changed }) => ({
+    p.items.map(({ id, path, title, changed, verdict, source }) => ({
       id,
       path,
       title,
       changed,
+      verdict,
+      published: source.published,
       slug: p.slug,
       author: p.author,
     })),

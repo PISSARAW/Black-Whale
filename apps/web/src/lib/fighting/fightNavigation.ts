@@ -21,6 +21,8 @@ export function routeTransitionKey(pathname: string): string {
   const { path, locale } = parsePathname(pathname)
   // A language switch must preserve the visitor, camera and companions.
   if (path === '/tour/meteor-city') return path
+  // Browsing another exhibit changes the profile while the gallery keeps its camera.
+  if (/^\/theories\/creators\/[^/]+\/?$/.test(path)) return locale + ':creator-gallery'
   if (path === '/fighting') return `${locale}:clash`
   if (FIGHT_SCREENS.some((screen) => path === `/fighting/${screen}`)) return `${locale}:clash`
   return pathname

@@ -1,24 +1,70 @@
 <script lang="ts">
+  import { enhance } from '$app/forms'
   import { locale, link } from '$lib/i18n'
+  import Emblem from '../../gallery/Emblem.svelte'
+  import Icon from '../../../community/Icon.svelte'
   import type { PageData } from './$types'
-  let { data }: { data: PageData } = $props()
-  const fr = $derived($locale === 'fr')
+  let { data, tab }: { data: PageData; tab: string } = $props()
   const profile = $derived(data.profile)
+  const state = $derived(data.state)
+  const fr = $derived($locale === 'fr')
   const unresolved = $derived(profile.items.length - profile.confirmed - profile.refuted)
-  const initial = $derived(Array.from(profile.author.trim())[0]?.toUpperCase())
-  let index = $state(0)
-  let peer = $state(0)
-  const pair = $derived(data.pairs[index])
-  const rival = $derived(pair?.others[peer])
+  const tabs = $derived([
+    { id: 'publications', name: fr ? 'Théories' : 'Theories' },
+    { id: 'activity', name: fr ? 'Activité' : 'Activity' },
+    { id: 'compare', name: fr ? 'Comparer' : 'Compare' },
+    { id: 'share', name: fr ? 'Profil et partage' : 'Profile & sharing' },
+  ])
 </script>
 
 <header>
-  <div class="identity">
-    <span aria-hidden="true">{initial}</span>
+  <div class="trail">
+    <a href={$link('/theories/community' + data.suffix)}
+      ><Icon name="arrow" size={16} />{fr ? 'Tous les créateurs' : 'All creators'}</a
+    >
+    <small>Ch. {data.chapter}</small>
+  </div>
+  <div class="row">
+    <Emblem author={profile.author} slug={profile.slug} large />
     <div>
-      <small>{profile.platform} · Ch. {data.chapter}</small>
+      <span class="upper"
+        >{profile.platform} · {profile.publications}
+        {profile.publications === 1 ? 'publication' : 'publications'}</span
+      >
       <h1><bdi>{profile.author}</bdi></h1>
     </div>
+  </div>
+  <p>
+    {profile.topics
+      .slice(0, 2)
+      .map((t) => t[$locale])
+      .join(' · ')}
+  </p>
+  <div class="actions">
+    {#if state}
+      <form method="POST" use:enhance>
+        <button
+          class="command primary"
+          aria-pressed={state.following}
+          name="op"
+          value={state.following ? 'unsubscribe' : 'subscribe'}
+        >
+          <Icon name={state.following ? 'check' : 'plus'} size={17} />
+          {state.following
+            ? fr
+              ? 'Ne plus suivre ce profil'
+              : 'Unfollow creator'
+            : fr
+              ? 'Suivre ce profil'
+              : 'Follow creator'}
+        </button>
+      </form>
+    {:else}<small role="alert"
+        >{fr ? 'Interactions momentanément indisponibles.' : 'Interactions unavailable.'}</small
+      >{/if}
+    <a class="command" href="#share" aria-label={fr ? 'Partager le profil' : 'Share profile'}
+      ><Icon name="networks" size={17} />{fr ? 'Partager' : 'Share'}</a
+    >
   </div>
   <dl>
     <div>
@@ -38,129 +84,56 @@
       <dd>{unresolved}</dd>
     </div>
   </dl>
-  {#if profile.rankScore !== null}
-    <small
-      >{fr
-        ? 'Taux de réussite sur les seules théories résolues'
-        : 'Accuracy for resolved theories only'} · {Math.round(profile.rankScore * 100)} %</small
-    >
-  {/if}
-  <nav>
-    <a href="#publications">{fr ? 'Parcourir les fiches' : 'Browse entries'}</a><a href="#share"
-      >{fr ? 'Partager le profil' : 'Share profile'}</a
-    >
-    {#if pair}<a href="#compare">{fr ? 'Comparer les créateurs' : 'Compare creators'}</a>{/if}
-  </nav>
 </header>
-{#if pair && rival}
-  <details id="compare" open>
-    <summary>{fr ? 'Regards croisés' : 'Creator perspectives'}</summary>
-    <label
-      >{fr ? 'Mystère' : 'Mystery'}
-      <select bind:value={index} onchange={() => (peer = 0)}>
-        {#each data.pairs as group, i (group.question.en)}<option value={i}
-            >{group.question[$locale]}</option
-          >{/each}
-      </select>
-    </label>
-    <p><bdi>{profile.author}</bdi> · {pair.left.title[$locale]}</p>
-    <label
-      >{fr ? 'Autre hypothèse' : 'Alternative theory'}
-      <select bind:value={peer}>
-        {#each pair.others as other, i (other.id)}<option value={i}
-            >{other.author} · {other.title[$locale]}</option
-          >{/each}
-      </select>
-    </label>
-    <p><bdi>{rival.author}</bdi> · {rival.title[$locale]}</p>
-    <a
-      href={$link(
-        '/theories/arena?chapter=' + data.chapter + '&a=' + pair.left.id + '&b=' + rival.id,
-      )}>{fr ? 'Comparer les arguments' : 'Compare arguments'} →</a
-    >
-  </details>
-{/if}
+<nav class="tabs" aria-label={fr ? 'Fiche du créateur' : 'Creator profile'}>
+  {#each tabs as item (item.id)}<a
+      href={'#' + item.id}
+      aria-current={tab === item.id ? 'page' : undefined}>{item.name}</a
+    >{/each}
+</nav>
 
 <style>
-  header,
-  details {
-    padding: 1.35rem;
-    margin: 1.3rem 0;
-    border-radius: 0.9rem;
-    border: 1px solid var(--line-subtle);
-  }
-  header {
-    background:
-      radial-gradient(ellipse at top right, #62471f52, transparent 58%),
-      linear-gradient(120deg, #17252c, #101318);
-  }
-  .identity,
-  nav {
+  .actions {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0 19px;
   }
-  .identity div {
-    min-width: 0;
+  form {
+    flex: 1;
   }
-  .identity span {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 3.6rem;
-    aspect-ratio: 1;
-    border: 1px solid var(--accent-gold-bright);
-    border-radius: 50%;
-    font: 2rem var(--font-display);
-    color: var(--accent-gold-bright);
+  .actions .command {
+    width: 100%;
+    height: 41px;
   }
-  .identity h1 {
-    margin: 0.25rem 0;
-    font-size: clamp(1.7rem, 5vw, 3.3rem);
+  .actions a.command {
+    width: auto;
   }
   dl {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin: 1.35rem 0;
+    margin: 0;
+    padding: 13px 0;
+    background: #f0ede7;
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    text-align: center;
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+  }
+  dl div + div {
+    border-left: 1px solid var(--edge);
   }
   dt {
-    color: var(--text-secondary);
-    font-size: 0.87rem;
+    font-size: clamp(10px, 0.82vw, 12px);
+    color: var(--muted);
   }
   dd {
-    font: 1.6rem var(--font-display);
+    font: 500 24px/1.05 var(--font-display);
     margin: 0;
-  }
-  nav {
-    flex-wrap: wrap;
-    font-size: 0.92rem;
-    margin-top: 1rem;
-  }
-  details {
-    scroll-margin-top: 6rem;
-  }
-  summary {
-    font: 1.4rem var(--font-display);
-  }
-  label {
-    display: grid;
-    gap: 0.45rem;
-    margin-top: 1rem;
-  }
-  select {
-    min-width: 0;
-    width: 100%;
-    padding: 0.75rem;
-    background: var(--surface-void);
-    color: inherit;
-    border: 1px solid var(--text-muted);
-    border-radius: 0.4rem;
-    font: inherit;
-  }
-  @media (max-width: 540px) {
-    dl {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 </style>

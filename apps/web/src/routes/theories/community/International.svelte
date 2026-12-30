@@ -37,7 +37,7 @@
 </script>
 
 {#if videos.length}
-  <details id="international">
+  <details id="international" open>
     <summary
       >{fr ? 'Vidéos du monde' : 'Videos worldwide'} · {new Set(videos.map((v) => v.author)).size}
       {fr ? 'chaînes' : 'channels'} · {videos.length}
@@ -83,6 +83,22 @@
 {/if}
 
 <style>
+  article {
+    border-top: 1px solid var(--edge);
+    margin: 18px 0;
+    padding: 16px 0 0;
+  }
+  article small {
+    display: block;
+    margin-bottom: 5px;
+  }
+  select {
+    margin: 10px 0;
+  }
+  label {
+    display: grid;
+    gap: 6px;
+  }
   details {
     margin: 1rem 0;
     padding: 1rem;

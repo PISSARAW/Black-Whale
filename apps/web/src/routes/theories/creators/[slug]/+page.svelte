@@ -1,20 +1,56 @@
 <script lang="ts">
   import CreatorPanel from './CreatorPanel.svelte'
-  import ResultShare from '$lib/components/ResultShare.svelte'
+  import { goto } from '$app/navigation'
+  import { page } from '$app/state'
+  import { tick } from 'svelte'
+  import Gallery from '../../gallery/Gallery.svelte'
+  import { profilePath } from '../../gallery/catalog'
+  import Works from './Works.svelte'
+  import Activity from './Activity.svelte'
+  import Compare from './Compare.svelte'
   import TheoryLanguages from '$lib/components/TheoryLanguages.svelte'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
   import { creatorAnswers, questionSchema } from '$lib/seo/theoryAnswers'
   import { locale, link as localLink } from '$lib/i18n'
   import ShareKit from '$lib/components/ShareKit.svelte'
+  import { SITE_URL } from '$lib/seo/config'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
   import { creatorMetadata } from '$lib/seo/creator'
   import type { PageData, ActionData } from './$types'
-  import '../../community.css'
+  import '../../gallery/surface.css'
   let { data, form }: { data: PageData; form: ActionData } = $props()
   const fr = $derived($locale === 'fr')
   const profile = $derived(data.profile)
-  const state = $derived(data.state)
+  const hash = $derived(page.url.hash.slice(1))
+  const tab = $derived(
+    hash.startsWith('qa-')
+      ? 'share'
+      : ['activity', 'compare', 'share'].includes(hash)
+        ? hash
+        : 'publications',
+  )
+  function open(slug: string) {
+    void goto($localLink(profilePath(slug, data.suffix)), { keepFocus: true, noScroll: true })
+  }
+  let gallery = $state<Gallery>()
+  let ledger = $state<HTMLElement>()
+  $effect(() => {
+    const target = hash
+    const node = ledger
+    const current = profile.slug
+    if (!node || !current) return
+    if (!target) {
+      node.scrollTop = 0
+      return
+    }
+    void tick().then(() => {
+      const section = document.getElementById(target)
+      if (!section || !node.contains(section)) return
+      if (target === 'share') section.querySelector('details.share')?.setAttribute('open', '')
+      section.scrollIntoView({ block: 'start' })
+    })
+  })
   const meta = $derived(creatorMetadata(profile, $locale))
   const origins = {
     publication: { fr: 'D’après la publication', en: 'From the publication' },
@@ -60,202 +96,98 @@
   jsonLd={{ ...meta.jsonLd, hasPart: questionSchema(answers) }}
   translateJsonLd={false}
 />
-<section class="community">
-  <a href={$localLink('/theories/community' + data.suffix)}
-    >← {fr ? 'Créateurs et abonnements' : 'Creators and subscriptions'}</a
-  >
-  {#key data}<CreatorPanel {data} />{/key}
-  <TheoryLanguages path={'/theories/creators/' + profile.slug} suffix={data.suffix} />
 
-  <small>{profile.topics.map((topic) => topic[$locale]).join(' · ')}</small>
-  <p>
-    <time datetime={profile.first}>{profile.first}</time>
-    {#if profile.last !== profile.first}
-      – <time datetime={profile.last}>{profile.last}</time>{/if}
-    · {profile.publications}
-    {profile.publications === 1 ? 'publication' : 'publications'}
-  </p>
-  <p>
-    {fr
-      ? 'Profil éditorial des publications recensées, y compris les reprises. Les sources externes peuvent contenir des spoilers.'
-      : 'Editorial profile of listed publications, including reposts. External sources may contain spoilers.'}
-  </p>
-  {#if profile.accounts.length}
-    <ul class="accounts">
-      {#each profile.accounts as account (account.url)}
-        <li>
-          <a href={account.url} rel="noreferrer"
-            >{account.network} {account.alias ?? profile.author} ↗</a
-          >
-          <small>{origins[account.origin][$locale]}</small>
-        </li>
-      {/each}
-    </ul>
-  {/if}
-  <div id="share">
-    {#key kit.shareUrl}<ShareKit
-        {kit}
-        result={profile.items.length +
-          (fr ? ' théories · ' : ' theories · ') +
-          profile.confirmed +
-          (fr ? ' confirmées · ' : ' confirmed · ') +
-          profile.refuted +
-          (fr ? ' réfutées' : ' refuted')}
-      />{/key}
-  </div>
-  {#if state}
-    <form method="POST">
-      <button name="op" value={state.following ? 'unsubscribe' : 'subscribe'}
-        >{state.following
-          ? fr
-            ? 'Ne plus suivre ce profil'
-            : 'Unfollow creator'
-          : fr
-            ? 'Suivre ce profil'
-            : 'Follow creator'}</button
-      >
-    </form>
-    <p>
-      {fr
-        ? 'Vos choix sont liés à ce navigateur par un cookie. Un vote par version et par navigateur, indépendant du score du moteur.'
-        : 'Your choices are linked to this browser by a cookie. One vote per version and browser, independent of the engine score.'}
-    </p>
-  {:else}
-    <p role="alert">
-      {fr ? 'Interactions momentanément indisponibles.' : 'Interactions temporarily unavailable.'}
-    </p>
-  {/if}
-  {#if form && 'busy' in form}<p role="alert">
-      {fr
-        ? 'Trop de demandes. Réessayez dans une minute.'
-        : 'Too many requests. Try again in a minute.'}
-    </p>{/if}
-  <h2 id="publications">{fr ? 'Historique des publications' : 'Publication history'}</h2>
-  {#each profile.items as item, i (item.edition)}
-    {@const info = state?.items[i]}
-    <article id={item.id}>
-      <small
-        >{item.source.published} · V{item.version}
-        {info?.verified
-          ? fr
-            ? ' · Compte source vérifié'
-            : ' · Source account verified'
-          : ''}</small
-      >
-      <h2>
-        <a href={$localLink(item.path + data.suffix)}>{item.title[$locale]}</a>
-      </h2>
-      <small
-        >{fr ? 'Dernière évolution' : 'Last update'} · Ch. {item.changed}
-        {#if item.score !== null}
-          · {item.score}/100{/if}
-        {#if item.delta}
-          ({item.delta > 0 ? '+' : ''}{item.delta}){/if}</small
-      >
-      <p>{item.summary[$locale]}</p>
-      <a href={$localLink('/theories/arena?chapter=' + data.chapter + '&a=' + item.id + '#graph')}
-        >{fr ? 'Théories liées' : 'Related theories'} →</a
-      >
-      {#key data.chapter}<ResultShare
-          path={$localLink(item.path + '?chapter=' + data.chapter)}
-          label={fr ? 'Partager cette théorie' : 'Share this theory'}
-          summary={item.title[$locale] + ' · ' + profile.author + ' · Ch. ' + data.chapter}
-        />{/key}
-      <small>{fr ? 'Pour évaluer cette piste' : 'Testing this theory'}</small>
-      <p>{item.focus[$locale]}</p>
-      <a href={item.source.url} rel="noreferrer"
-        >{item.source.originalTitle ?? (fr ? 'Source originale' : 'Original source')} ↗</a
-      >
-      {#if item.source.credit}<small>{item.source.credit[$locale]}</small>{/if}
-      <small
-        ><a
-          href={'https://github.com/PISSARAW/Black-Whale/issues/new?title=' +
-            encodeURIComponent('Theory ' + item.id + ' / V' + item.version) +
-            '&body=' +
-            encodeURIComponent(
-              item.source.url +
-                '\n\n' +
-                (fr ? 'Correction proposée' : 'Suggested correction') +
-                '\n',
-            )}
-          rel="noreferrer"
-          >{fr ? 'Proposer une correction sur GitHub' : 'Suggest a correction on GitHub'} ↗</a
-        ></small
-      >
-      {#if info}
-        <form method="POST" action={'#' + item.id}>
-          <input type="hidden" name="edition" value={item.edition} />
-          <button name="op" value={info.following ? 'unfollow' : 'follow'}
-            >{info.following
-              ? fr
-                ? 'Ne plus suivre'
-                : 'Unfollow'
-              : fr
-                ? 'Suivre la théorie'
-                : 'Follow theory'}</button
-          >
-          <fieldset>
-            <legend
-              >{fr
-                ? 'Cette théorie vous convainc-elle ?'
-                : 'Do you find this theory convincing?'}</legend
-            >
-            <button name="op" value="yes" aria-pressed={info.vote === true}
-              >{fr ? 'Oui' : 'Yes'} · {info.yes}</button
-            >
-            <button name="op" value="no" aria-pressed={info.vote === false}
-              >{fr ? 'Non' : 'No'} · {info.no}</button
-            >
-            {#if info.vote !== null}<button name="op" value="clear"
-                >{fr ? 'Retirer mon vote' : 'Remove vote'}</button
-              >{/if}
-          </fieldset>
-          {#if !info.verified}
-            <details open={!!info.status}>
-              <summary>{fr ? 'Revendiquer cette fiche' : 'Claim this entry'}</summary>
-              {#if info.challenge}
-                <p>
-                  {fr
-                    ? 'Publiez ce code depuis le compte source, dans le profil ou la publication. Laissez-le visible jusqu’à la vérification.'
-                    : 'Post this code on the source account’s profile or original post. Keep it visible until review.'}
-                </p>
-                <code>{info.challenge}</code>
-                <button name="op" value="submit"
-                  >{fr ? 'Demander la vérification' : 'Request review'}</button
+<div class="creator-hall">
+  <Gallery
+    artists={data.artists}
+    selected={profile.slug}
+    select={open}
+    suffix={data.suffix}
+    bind:this={gallery}
+    works={profile.items}
+  />
+  <section bind:this={ledger} class="ledger" aria-label={profile.author}>
+    <CreatorPanel {data} {tab} />
+    {#if form?.busy}<p role="alert">
+        {fr
+          ? 'Trop de demandes. Réessayez dans une minute.'
+          : 'Too many requests. Try again in a minute.'}
+      </p>{/if}
+    {#key profile.slug}
+      <div hidden={tab !== 'publications'}>
+        <Works
+          {data}
+          project={gallery?.available() ? (work) => gallery?.project(work) : undefined}
+        />
+        <p class="notice">
+          {fr
+            ? 'Un vote par version et par navigateur. Les votes et abonnements restent liés à ce navigateur. Les liens externes peuvent contenir des spoilers.'
+            : 'One vote per version and browser. Votes and subscriptions are tied to this browser. External links may contain spoilers.'}
+        </p>
+      </div>
+      {#if tab === 'activity'}<Activity {data} />{/if}
+      {#if tab === 'compare'}<Compare {data} />{/if}
+      <div hidden={tab !== 'share'} id="share">
+        <h2>{fr ? 'Profil et partage' : 'Profile & sharing'}</h2>
+        <TheoryLanguages path={'/theories/creators/' + profile.slug} suffix={data.suffix} />
+
+        <small>{profile.topics.map((topic) => topic[$locale]).join(' · ')}</small>
+        <p>
+          <time datetime={profile.first}>{profile.first}</time>
+          {#if profile.last !== profile.first}
+            – <time datetime={profile.last}>{profile.last}</time>{/if}
+          · {profile.publications}
+          {profile.publications === 1 ? 'publication' : 'publications'}
+        </p>
+        <p>
+          {fr
+            ? 'Profil éditorial des publications recensées, y compris les reprises. Les sources externes peuvent contenir des spoilers.'
+            : 'Editorial profile of listed publications, including reposts. External sources may contain spoilers.'}
+        </p>
+        {#if profile.accounts.length}
+          <ul class="accounts">
+            {#each profile.accounts as account (account.url)}
+              <li>
+                <a href={account.url} rel="noreferrer"
+                  >{account.network} {account.alias ?? profile.author} ↗</a
                 >
-              {:else if info.status}
-                <p>
-                  {info.status === 'pending'
-                    ? fr
-                      ? 'Vérification en cours'
-                      : 'Under review'
-                    : fr
-                      ? 'Demande refusée ou révoquée'
-                      : 'Rejected or revoked'}
-                </p>
-              {:else}
-                <p>
-                  {fr
-                    ? 'Vous devrez publier un code depuis le compte source. La rédaction examinera la preuve.'
-                    : 'You will need to post a code from the source account for editorial review.'}
-                </p>
-                <button name="op" value="start">{fr ? 'Obtenir un code' : 'Get a code'}</button>
-              {/if}
-              {#if info.status}<button name="op" value="cancel"
-                  >{fr ? 'Retirer ma demande' : 'Withdraw request'}</button
-                >{/if}
-            </details>
-          {/if}
-        </form>
-      {/if}
-    </article>
-  {/each}
-  <CitableAnswers {answers} />
-</section>
+                <small>{origins[account.origin][$locale]}</small>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+        <div>
+          {#key kit.shareUrl}<ShareKit
+              preview={kit.card.slice(SITE_URL.length).replace('/card.png?', '/card.svg?')}
+              kit={{
+                ...kit,
+                card: kit.card.slice(SITE_URL.length),
+                badge: kit.badge.slice(SITE_URL.length),
+              }}
+              result={profile.items.length +
+                (fr ? ' théories · ' : ' theories · ') +
+                profile.confirmed +
+                (fr ? ' confirmées · ' : ' confirmed · ') +
+                profile.refuted +
+                (fr ? ' réfutées' : ' refuted')}
+            />{/key}
+        </div>
+
+        <CitableAnswers {answers} />
+      </div>
+    {/key}
+  </section>
+</div>
 
 <style>
-  #share,
-  #publications {
-    scroll-margin-top: 6rem;
+  .accounts {
+    list-style: none;
+    padding: 0;
+  }
+  .accounts li {
+    display: grid;
+    gap: 3px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--edge);
   }
 </style>

@@ -1,0 +1,107 @@
+.film-panel {
+  color: #e4e9ec;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 4px 0 24px;
+  font: 14px/1.45 var(--font-sans, system-ui, sans-serif);
+  --gold: #e5c181;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.film-panel :is(button, input, select, a) {
+  font: inherit;
+  border: 1px solid #ffffff20;
+  background: #151e26;
+  padding: 9px 11px;
+  color: inherit;
+  border-radius: 4px;
+  min-height: 40px;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  text-decoration: none;
+}
+.film-panel :is(input, select) {
+  color-scheme: dark;
+  display: block;
+  width: 100%;
+  color: #eaeef0;
+  font-variant-numeric: tabular-nums;
+}
+.film-panel input[type='checkbox'] {
+  width: 17px;
+  min-height: 17px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.film-panel :is(button, a):hover,
+.film-panel [aria-pressed='true'] {
+  color: var(--gold);
+  border-color: #e5c18199;
+}
+.film-panel :is(button, select, a, input):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.film-panel button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.film-panel button.primary {
+  background: var(--gold);
+  color: #171717;
+  font-weight: 600;
+}
+.film-panel .row,
+.film-panel .inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.film-panel .row > * {
+  flex: 1;
+}
+.film-panel .stack,
+.film-panel label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.film-panel .stack button {
+  text-align: left;
+}
+.film-panel label,
+.film-panel small {
+  color: #aab8c0;
+  font-size: 13px;
+}
+.film-panel h3 {
+  margin: 0;
+  font:
+    500 22px/1.25 Georgia,
+    serif;
+}
+.film-panel p {
+  margin: 0;
+  line-height: 1.55;
+  color: #b8c5cc;
+}
+.film-panel hr {
+  border: 0;
+  border-top: 1px solid #ffffff1a;
+  width: 100%;
+  margin: 2px 0;
+}
+.film-panel strong,
+.film-panel a {
+  color: var(--gold);
+}
+.film-panel .meta {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,32 @@
+.reconstruction-page {
+  min-height: 45vh;
+  background: #03080b;
+  color: #edf1ee;
+}
+.reconstruction-page > .error-state,
+.reconstruction-page > .empty-state {
+  max-width: 46rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  color: #bac9cf;
+  line-height: 1.7;
+}
+.reconstruction-page > .error-state {
+  border: 1px solid #86574c;
+  background: #271110;
+}
+.reconstruction-page > .error-state h2 {
+  margin: 0.5rem 0;
+  font-size: 1.4rem;
+}
+.reconstruction-page > .error-state button {
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e5c57a;
+  color: #e5c57a;
+}
+.reconstruction-page > .error-state .eyebrow {
+  color: #d5b86e;
+  font-size: 0.7rem;
+}

@@ -1,12 +1,15 @@
 <script lang="ts">
+  import './reconstruction.css'
   import type { PageData } from './$types'
-  import { onDestroy, onMount, tick, untrack } from 'svelte'
+  import { onMount, tick, untrack } from 'svelte'
   import { browser } from '$app/environment'
   import { replaceState } from '$app/navigation'
   import { page } from '$app/stores'
   import Seo from '$lib/components/Seo.svelte'
-  import TourScene from '$lib/components/tour/TourScene.svelte'
-  import ReconstructionHeader from '$lib/components/reconstruction/ReconstructionHeader.svelte'
+  import Walk from '$lib/components/reconstruction/film/Walk.svelte'
+  import { cast, type Frame } from '$lib/reconstruction/film/model'
+  import { createPlayer, identitiesFor } from './playback'
+  import { shipTimeOfDay } from '$lib/tour/sky'
   import ReconstructionWorkspace from '$lib/components/reconstruction/ReconstructionWorkspace.svelte'
   import ReconstructionViewport from '$lib/components/reconstruction/ReconstructionViewport.svelte'
   import ReconstructionTimeline from '$lib/components/reconstruction/ReconstructionTimeline.svelte'
@@ -18,19 +21,12 @@
   import { activeHatsu, hatsuPanelOpen } from '$lib/nen/hatsuState'
   import { localizeHatsu } from '$lib/i18n/hatsu'
   import { theShip } from '$lib/tour/blueprint'
-  import { flashFor, type Apparition, type TourFlash } from '$lib/tour/apparitions'
-  import { EMPTY_WORLD, type TourReport, type TourWorld } from '$lib/tour/hatsu'
-  import { TourHatsuView } from '$lib/tour/pageHatsuView.svelte'
-  import { TourHatsuSession } from '$lib/tour/pageHatsuSession.svelte'
-  import { TourCastController } from '$lib/tour/pageCastController'
-  import type { CastHand } from '$lib/tour/pageCasting'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import { displayName, eventTitle } from '$lib/utils/displayNames'
   import { evidenceForEvent } from '$lib/reconstruction/evidence'
   import { observedBy } from '$lib/reconstruction/perspective'
   import { PerspectiveLoader } from '$lib/reconstruction/perspectiveLoader.svelte'
-  import { mainSceneSpace } from '$lib/reconstruction/sceneEntry'
   import { reconstructAt } from '$lib/reconstruction/reconstructAt'
   import {
     resolveInitialReconstructionParams,
@@ -38,8 +34,6 @@
     writeReconstructionUrl,
   } from '$lib/reconstruction/urlState'
   import { shipHourOf } from '$lib/tour/hour'
-  import { stationIn } from '$lib/tour/cast/stations'
-  import type { Space, Vec2 } from '$lib/tour/types'
 
   let { data }: { data: PageData } = $props()
   const ship = theShip()
@@ -52,11 +46,19 @@
     ),
   )
 
-  let currentIndex = $state(initialParams.index)
-  let isPlaying = $state(false)
-  let playbackTimer: ReturnType<typeof setTimeout> | undefined
-  let extras = $state<Apparition[]>([])
-  let viewMode = $state<'overview' | 'scene'>(initialParams.view)
+  const identities = $derived(identitiesFor(data))
+  const player = untrack(() =>
+    createPlayer(data, chronologicalEvents, {
+      index: initialParams.index,
+      query: browser ? new URLSearchParams(location.search) : $page.url.searchParams,
+    }),
+  )
+  const currentIndex = $derived(player.index)
+  const perspectiveCharacterId = $derived(player.observer)
+  const current = $derived(momentAt(currentIndex))
+  const currentPresences = $derived(current.presences)
+  const previousPresences = $derived(momentAt(currentIndex - 1).presences)
+  const extras = $derived(current.extras)
   let selectedBodyId = $state<string | null>(null)
   let followedBodyId = $state<string | null>(initialParams.follow)
   let eventQuery = $state('')
@@ -64,9 +66,10 @@
   let certaintyFilter = $state<'all' | DisplayPresence['certainty']>(
     initialParams.certaintyFilter as 'all' | DisplayPresence['certainty'],
   )
-  let perspectiveCharacterId = $state(initialParams.observer)
   const lens = new PerspectiveLoader()
-  const perspective = $derived(lens.projection)
+  const perspective = $derived(
+    lens.key === `${player.observer}/${player.event?.id}` ? lens.projection : null,
+  )
   const perspectiveLoading = $derived(lens.loading)
   const perspectiveError = $derived(lens.error)
   let mounted = $state(false)
@@ -75,112 +78,19 @@
     // Waiting one tick keeps URL synchronisation from calling replaceState
     // while that root is still undefined.
     await tick()
+    player.load()
     mounted = true
   })
 
-  let currentPresences = $state<DisplayPresence[]>([])
-  let previousPresences = $state<DisplayPresence[]>([])
-
-  let tierId = $state(ship.tiers[0].id)
-  let currentSpace = $state<Space | null>(null)
-  let position = $state<Vec2>([0, 0])
-  let heading = $state(0)
-  let engaged = $state(false)
-  let jumpTo = $state<string | null>(null)
-  let jumpAt = $state<Vec2 | null>(null)
-  let aimedAt = $state<Space | null>(null)
-  let aimedSolidAt = $state<import('$lib/tour/types').Structure | null>(null)
-  let hatsuWorld = $state<TourWorld>(EMPTY_WORLD)
-  let hatsuReport = $state<TourReport | null>(null)
-  let hatsuFlash = $state<(TourFlash & { seq: number }) | null>(null)
-  let hatsuFlashSequence = 0
-  let nextHand = $state<Record<CastHand, 'sun' | 'moon'>>({
-    first: 'sun',
-    second: 'sun',
-    third: 'sun',
-  })
-
-  const hatsuView = new TourHatsuView({
-    active: () => $activeHatsu,
-    world: () => hatsuWorld,
-    locale: () => $locale,
-    tuneName: (air) => $t.tour.hatsu.tunes[air],
-  })
-  let sceneTechnique = $derived(hatsuView.technique)
-  let hatsuHands = $derived(hatsuView.hands)
-  let hatsuTunes = $derived(hatsuView.tunes)
-
-  function showHatsuReport(report: TourReport) {
-    hatsuReport = report
-    const flash = flashFor({ report, from: position }, ship, hatsuWorld)
-    if (flash) hatsuFlash = { ...flash, seq: ++hatsuFlashSequence }
-  }
-
-  function goToHatsuSpace(space: Space, landing?: Vec2 | null) {
-    tierId = space.tierId
-    jumpTo = space.id
-    jumpAt = landing ?? null
-  }
-
-  const hatsuCasting = new TourCastController({
-    read: () => ({
-      world: hatsuWorld,
-      ship,
-      activeKind: sceneTechnique?.kind ?? null,
-      pages: hatsuView.openPages,
-      hands: nextHand,
-      currentSpace,
-      aimedAt,
-      aimedSolidAt,
-      position,
-      heading,
-    }),
-    updateWorld: (next) => (hatsuWorld = next),
-    updateReport: (next) => (hatsuReport = next),
-    updateHands: (next) => (nextHand = next),
-    show: showHatsuReport,
-    goToSpace: goToHatsuSpace,
-    vowRules: (subjectId) => {
-      const subjectName =
-        subjectId === 'self'
-          ? $t.tour.hatsu.vow.self
-          : displayName(ship.spaces.get(subjectId)?.name)
-      return [$t.tour.hatsu.vow.ruleA(subjectName), $t.tour.hatsu.vow.ruleB(subjectName)]
-    },
-  })
-
-  const hatsuSession = new TourHatsuSession({
-    readActivation: () => ({
-      ship,
-      activeKind: sceneTechnique?.kind ?? null,
-      hasAura: Boolean($activeHatsu),
-      position,
-      spaceId: currentSpace?.id ?? null,
-    }),
-    read: () => ({
-      world: hatsuWorld,
-      ship,
-      activeKind: sceneTechnique?.kind ?? null,
-      hasAura: Boolean($activeHatsu),
-      position,
-      spaceId: currentSpace?.id ?? null,
-    }),
-    updateWorld: (next) => (hatsuWorld = next),
-    updateReport: (next) => (hatsuReport = next),
-    resetHands: () => (nextHand = { first: 'sun', second: 'sun', third: 'sun' }),
-    show: showHatsuReport,
-    goToSpace: (spaceId) => {
-      const space = ship.spaces.get(spaceId)
-      if (space) goToHatsuSpace(space)
-    },
-    reboundText: () => $t.tour.hatsu.reports.snakesRebound,
-    vowText: (spaceId) => $t.tour.hatsu.reports.vowBroken(spaceId),
-  })
-  hatsuSession.watchActivation()
-  hatsuSession.watchFuture()
-
   // A character's point of view hides, in the scene as on the map, every body
   // their projection does not name — and everybody while it is still loading.
+  const subjective = $derived(perspectiveCharacterId !== 'canon')
+  const observerBody = $derived(
+    [...identities].find(([, id]) => id === perspectiveCharacterId)?.[0],
+  )
+  const observerTitle = $derived(
+    observerBody ? presenceName(observerBody) : $t.reconstruction.unknownCharacter,
+  )
   const observerView = $derived({ observer: perspectiveCharacterId, projection: perspective })
   const visibleExtras = $derived(
     observedBy(extras, observerView, (shown) => shown.id.slice('avatar-'.length)),
@@ -237,6 +147,7 @@
         continue
       characters[character.characterId] = displayName(character.canonicalName, $locale)
     }
+    if (subjective) return [{ id: perspectiveCharacterId, name: observerTitle }]
     return Object.entries(characters)
       .map(([id, name]) => ({ id, name }))
       .sort((a, b) => a.name.localeCompare(b.name, $locale))
@@ -244,7 +155,18 @@
   let unknownPresences = $derived(visibleCurrentPresences.filter((presence) => !presence.tierId))
   let filteredEvents = $derived(
     chronologicalEvents
-      .map((entry, index) => ({ ...entry, index }))
+      .map((entry, index) => ({
+        ...entry,
+        index,
+        event: subjective
+          ? {
+              ...entry.event,
+              title: `${$locale === 'fr' ? 'Séquence' : 'Sequence'} ${index + 1}`,
+              summary: '',
+              isFlashback: false,
+            }
+          : entry.event,
+      }))
       .filter((entry) => {
         const query = eventQuery.trim().toLocaleLowerCase($locale)
         return (
@@ -269,9 +191,11 @@
       sources: data.sources,
     })
   })
-  let followedName = $derived(followedBodyId ? presenceName(followedBodyId) : null)
+  let followedName = $derived(
+    visibleCurrentPresences.find((a) => a.entityId === followedBodyId)?.name ?? null,
+  )
   let followedEventIndexes = $derived.by(() => {
-    if (!followedBodyId) return [] as number[]
+    if (subjective || !followedBodyId) return [] as number[]
     const indexes: number[] = []
     chronologicalEvents.forEach((entry, index) => {
       if (
@@ -292,30 +216,23 @@
     return indexes
   })
   let activeTechnique = $derived($activeHatsu ? localizeHatsu($activeHatsu, $locale) : null)
-
-  let hatsuMomentId: string | null = null
-  $effect(() => {
-    const eventId = selectedEvent?.event.id ?? null
-    if (eventId === hatsuMomentId) return
-    hatsuMomentId = eventId
-    hatsuWorld = EMPTY_WORLD
-    hatsuReport = null
-    hatsuFlash = null
-  })
-
   $effect(() => {
     if (!mounted) return
-    const query = writeReconstructionUrl({
-      eventId: selectedEvent?.event.id ?? null,
-      view: viewMode,
-      follow: followedBodyId,
-      changesOnly: changeFilter === 'changed',
-      certainty: certaintyFilter,
-      observer: perspectiveCharacterId,
-    })
-    if (window.location.search.slice(1) === query) return
+    const query = player.query(
+      writeReconstructionUrl({
+        eventId: selectedEvent?.event.id ?? null,
+        view: player.mode === 'scene' ? 'scene' : 'overview',
+        follow: followedBodyId,
+        changesOnly: changeFilter === 'changed',
+        certainty: certaintyFilter,
+        observer: perspectiveCharacterId,
+      }),
+    )
+    const hash =
+      !player.incoming && window.location.hash.startsWith('#cut=') ? '' : window.location.hash
+    if (window.location.search.slice(1) === query && hash === window.location.hash) return
     untrack(() =>
-      replaceState(`${window.location.pathname}${query ? `?${query}` : ''}`, $page.state),
+      replaceState(`${window.location.pathname}${query ? `?${query}` : ''}${hash}`, $page.state),
     )
   })
 
@@ -329,7 +246,7 @@
   let hatsuReading = $derived.by(() => {
     if (!$activeHatsu) return null
     const selected = selectedBodyId
-      ? presenceChanges.find((presence) => presence.entityId === selectedBodyId)
+      ? visiblePresenceChanges.find((presence) => presence.entityId === selectedBodyId)
       : null
     switch ($activeHatsu.kind) {
       case 'future':
@@ -378,122 +295,35 @@
     })
   }
 
-  $effect(() => {
-    const current = momentAt(currentIndex)
-    const previous = momentAt(currentIndex - 1)
-    extras = current.extras
-    currentPresences = current.presences
-    previousPresences = previous.presences
-
-    // When the moment or the followed person changes, stay on the visitor's deck
-    // if it has a known presence, else go to a populated one. The deck is read
-    // untracked: a visitor walking to an empty deck is not sent back.
-    const deck = untrack(() => tierId)
-    const followed = followedBodyId
-      ? current.extras.find((shown) => shown.id === `avatar-${followedBodyId}`)
-      : null
-    const focus =
-      followed ?? current.extras.find((shown) => shown.tierId === deck) ?? current.extras[0]
-    if (focus && focus.tierId !== deck) {
-      tierId = focus.tierId
-      jumpTo = focus.spaceId
-      jumpAt = focus.at
-    }
+  const frame: Frame = $derived({
+    id: selectedEvent?.event.id,
+    chapter: selectedEvent?.chapter.number,
+    title: subjective ? observerTitle : eventTitle(selectedEvent?.event.title ?? '', $locale),
+    source: selectedEvent?.event.sourceId ?? '',
+    hour: shipTimeOfDay('canon', selectedHour.hours),
+    locationId: selectedEvent?.event.locationId,
+    slug: (data.locationSlugs as Record<string, string>)[selectedEvent?.event.locationId ?? ''],
+    actors: cast({
+      slugs: data.locationSlugs,
+      presences: visibleCurrentPresences,
+      avatars: visibleExtras,
+      cast: sceneCharacters,
+      identities,
+    }),
+    subjective,
+    observerBody,
+    nen: activeTechnique?.name ?? null,
   })
-
-  function stopPlayback() {
-    isPlaying = false
-    if (playbackTimer) clearTimeout(playbackTimer)
-    playbackTimer = undefined
-  }
-
-  function togglePlay() {
-    if (isPlaying) {
-      stopPlayback()
-      return
-    }
-    if (chronologicalEvents.length < 2) return
-    isPlaying = true
-    schedulePlayback()
-  }
-
-  function schedulePlayback() {
-    const next = momentAt(currentIndex + 1)
-    const nextChanges = diffPresences(currentPresences, next.presences)
-    const delay = Math.min(
-      5000,
-      1200 + nextChanges.filter((change) => change.change !== 'unchanged').length * 240,
-    )
-    playbackTimer = setTimeout(() => {
-      if (currentIndex < chronologicalEvents.length - 1) currentIndex++
-      else stopPlayback()
-      if (isPlaying) schedulePlayback()
-    }, delay)
-  }
-
   function chooseScene(index: number) {
-    if (!Number.isInteger(index) || index < 0 || index >= chronologicalEvents.length) return
-    stopPlayback()
-    currentIndex = index
+    player.choose(index)
   }
-
-  function enterSelectedScene() {
-    viewMode = 'scene'
-    const event = selectedEvent?.event
-    if (!event) return
-    const locationSlug = event.locationId
-      ? ((data.locationSlugs as Record<string, string>)[event.locationId] ?? event.locationId)
-      : null
-    const primary = mainSceneSpace(ship, locationSlug)
-    const participantBodyIds = new Set(
-      data.sceneCharacters
-        .filter((character) => character.eventId === event.id)
-        .map((character) => character.bodyId),
-    )
-    const shownParticipants = extras.filter((shown) =>
-      participantBodyIds.has(shown.id.slice('avatar-'.length)),
-    )
-    const countsBySpace: Record<string, number> = {}
-    for (const shown of shownParticipants) {
-      countsBySpace[shown.spaceId] = (countsBySpace[shown.spaceId] ?? 0) + 1
-    }
-    const participant = shownParticipants.reduce<Apparition | null>(
-      (best, shown) =>
-        !best || (countsBySpace[shown.spaceId] ?? 0) > (countsBySpace[best.spaceId] ?? 0)
-          ? shown
-          : best,
-      null,
-    )
-    const destination = primary ?? participant
-    if (!destination) return
-    tierId = destination.tierId
-    jumpTo = 'footprint' in destination ? destination.id : destination.spaceId
-    jumpAt =
-      'footprint' in destination ? stationIn(destination, `visitor:${event.id}`).at : destination.at
-  }
-
-  let lastAutomaticallyEnteredSceneKey: string | null = null
-  $effect(() => {
-    const eventId = viewMode === 'scene' ? (selectedEvent?.event.id ?? null) : null
-    if (!eventId) return
-    // The cast spaces let an inferred room settle once the extras are replaced;
-    // sorted, so the language's name order never reads as a new scene.
-    const spaces = extras.map((shown) => shown.spaceId).toSorted()
-    const sceneKey = `${eventId}:${selectedEvent?.event.locationId ?? ''}:${spaces.join('|')}`
-    if (sceneKey === lastAutomaticallyEnteredSceneKey) return
-    lastAutomaticallyEnteredSceneKey = sceneKey
-    enterSelectedScene()
-  })
-
   function watchCharacter(character: SceneTarget) {
     if (!character.shown) return
     selectedBodyId = character.bodyId
-    viewMode = 'scene'
-    tierId = character.shown.tierId
-    jumpTo = character.shown.spaceId
-    jumpAt = character.shown.at
+    player.show('scene')
+    player.camera = 'shoulder'
+    player.pick(frame, character.bodyId)
   }
-
   function selectOverviewCharacter(entityId: string) {
     selectedBodyId = entityId
   }
@@ -501,6 +331,7 @@
   function toggleFollow(entityId: string) {
     followedBodyId = followedBodyId === entityId ? null : entityId
     selectedBodyId = entityId
+    player.picks = followedBodyId ? [entityId] : []
   }
 
   function jumpFollow(direction: -1 | 1) {
@@ -511,11 +342,6 @@
         : candidates.find((index) => index > currentIndex)
     if (destination !== undefined) chooseScene(destination)
   }
-
-  onDestroy(() => {
-    stopPlayback()
-    hatsuSession.dispose()
-  })
 </script>
 
 <Seo
@@ -528,7 +354,6 @@
 />
 
 <div class="reconstruction-page">
-  <ReconstructionHeader />
   {#if data.error}
     <section class="error-state" role="alert" aria-labelledby="reconstruction-error-title">
       <p class="eyebrow">{$t.reconstruction.loadErrorEyebrow}</p>
@@ -540,37 +365,32 @@
     <section class="empty-state"><p>{$t.reconstruction.empty}</p></section>
   {:else}
     <ReconstructionWorkspace
-      bind:viewMode
-      bind:observer={perspectiveCharacterId}
+      {player}
+      {frame}
+      markers={overviewMarkers}
+      venues={data.locations}
+      links={data.sceneCharacters}
       bind:selectedId={selectedBodyId}
       observers={perspectiveCharacters}
-      event={{
-        chapter: selectedEvent.chapter.number,
-        title: eventTitle(selectedEvent.event.title, $locale),
-        time: selectedEvent.event.occurredAtLabel,
-      }}
-      index={currentIndex}
-      count={chronologicalEvents.length}
-      {isPlaying}
+      time={selectedHour.label}
       filtered={changeFilter !== 'all' || certaintyFilter !== 'all'}
       loading={perspectiveLoading}
       error={perspectiveError}
-      activeTechnique={activeTechnique?.name ?? null}
-      follow={followedBodyId && followedName
+      follow={!subjective && followedBodyId && followedName
         ? {
             name: followedName,
             count: followedEventIndexes.length,
             onPrevious: () => jumpFollow(-1),
             onNext: () => jumpFollow(1),
-            onStop: () => (followedBodyId = null),
+            onStop: () => {
+              followedBodyId = null
+              player.picks = []
+            },
           }
         : null}
-      onEnter={enterSelectedScene}
-      onChoose={chooseScene}
-      onPlay={togglePlay}
     >
       {#snippet children(showNames, inspect, inspectDeck)}
-        {#if viewMode === 'overview'}
+        {#if player.mode !== 'walk'}
           <ReconstructionViewport>
             <ReconstructionOverview
               markers={overviewMarkers}
@@ -583,46 +403,7 @@
             />
           </ReconstructionViewport>
         {:else}
-          <div class="tour-stage">
-            <TourScene
-              {ship}
-              bind:tierId
-              bind:currentSpace
-              bind:position
-              bind:heading
-              bind:engaged
-              bind:jumpTo
-              bind:jumpAt
-              world={hatsuWorld}
-              auraColour={sceneTechnique?.color ?? null}
-              flash={hatsuFlash}
-              aiming={Boolean(sceneTechnique)}
-              selfCastable={hatsuView.selfCastable}
-              hands={hatsuHands}
-              tunes={hatsuTunes}
-              twoHanded={hatsuView.twoHanded}
-              bind:aimedAt
-              bind:aimedSolidAt
-              onCast={hatsuCasting.castOn}
-              modeKeyboard
-              onHatsu={hatsuCasting.castOn}
-              nen={hatsuSession.nen}
-              onNenChange={hatsuSession.useNen}
-              onArrive={hatsuSession.arrived}
-              extras={visibleExtras}
-              touchLabels={{ move: $t.tour.touch.move, cast: $t.tour.touch.cast }}
-              soundLabels={{ silence: $t.tour.sound.silence, restore: $t.tour.sound.restore }}
-              hour={selectedHour}
-              loadingLabel={$t.tour.loading}
-              unsupportedLabel={$t.tour.unsupported}
-            />
-            {#if hatsuReport}
-              <output class="scene-hatsu-report mode-hud mode-hud-surface" aria-live="polite">
-                <strong>{activeTechnique?.name ?? $t.reconstruction.hatsuLens}</strong>
-                <span>{$t.reconstruction.hatsuApplied}</span>
-              </output>
-            {/if}
-          </div>
+          <Walk {frame} requested={player.picks[0]} extras={visibleExtras} {selectedHour} />
         {/if}
       {/snippet}
       {#snippet timeline(dismiss)}
@@ -640,10 +421,10 @@
           {initial}
           event={{
             chapter: selectedEvent.chapter.number,
-            title: eventTitle(selectedEvent.event.title, $locale),
-            summary: selectedEvent.event.summary,
+            title: frame.title,
+            summary: subjective ? '' : selectedEvent.event.summary,
             time: selectedEvent.event.occurredAtLabel,
-            evidence: selectedEvidence,
+            evidence: subjective ? [] : selectedEvidence,
           }}
           changes={changedPresences}
           people={{
@@ -697,58 +478,3 @@
     </ReconstructionWorkspace>
   {/if}
 </div>
-
-<style>
-  .reconstruction-page {
-    min-height: 100vh;
-    background: #03080b;
-    color: #edf1ee;
-  }
-  .tour-stage {
-    position: absolute;
-    inset: 0;
-  }
-  .scene-hatsu-report {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 5;
-    display: grid;
-    gap: 0.25rem;
-    padding: 0.6rem 0.8rem;
-    max-width: calc(100% - 1.5rem);
-    pointer-events: none;
-    font-size: 0.8rem;
-  }
-  .scene-hatsu-report span {
-    color: #99adb5;
-    font-size: 0.7rem;
-  }
-  .error-state,
-  .empty-state {
-    max-width: 46rem;
-    margin: 4rem auto;
-    padding: 2rem;
-    color: #bac9cf;
-    line-height: 1.7;
-  }
-  .error-state {
-    border: 1px solid #86574c;
-    background: #271110;
-  }
-  .error-state h2 {
-    margin: 0.5rem 0;
-    font-size: 1.4rem;
-  }
-  .error-state button {
-    min-height: 44px;
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid #e5c57a;
-    color: #e5c57a;
-  }
-  .eyebrow {
-    color: #d5b86e;
-    font-size: 0.7rem;
-  }
-</style>

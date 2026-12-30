@@ -1,156 +1,362 @@
 <script lang="ts">
-  import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
-  import { t } from '$lib/i18n'
+  import { onDestroy } from 'svelte'
+  import { locale, t } from '$lib/i18n'
   import { reconstructionWords } from '$lib/reconstruction/workspaceWords'
+  import { Ambience } from '$lib/reconstruction/film/ambience'
+  import type { Player, Panel } from '$lib/reconstruction/film/player.svelte'
+  import { elapsed } from '$lib/reconstruction/film/itinerary'
+  import Icon from './film/Icon.svelte'
   let {
-    index,
-    count,
-    isPlaying,
-    onChoose,
-    onPlay,
-    onTimeline,
-    immersive,
-    arrowShortcuts,
-  }: {
-    index: number
-    count: number
-    isPlaying: boolean
-    immersive: boolean
-    arrowShortcuts: boolean
-    onChoose: (index: number) => void
-    onPlay: () => void
-    onTimeline: (event: MouseEvent) => void
-  } = $props()
+    player: p,
+    open,
+    outside,
+  }: { player: Player; open: (key: Panel) => void; outside: boolean } = $props()
+  const fr = $derived($locale === 'fr')
+  const sound = new Ambience()
+  let unavailable = $state(false)
+  const cut = $derived(p.take >= 0)
+  const ruler = $derived(p.ruler)
+  const trip = $derived(p.trip)
+  const size = $derived(trip?.duration ?? (cut ? ruler.length : p.entries.length))
+  const back = $derived(
+    trip
+      ? fr
+        ? 'Étape précédente'
+        : 'Previous stop'
+      : cut
+        ? fr
+          ? 'Plan précédent'
+          : 'Previous shot'
+        : $t.reconstruction.previous,
+  )
+  const next = $derived(
+    trip
+      ? fr
+        ? 'Étape suivante'
+        : 'Next stop'
+      : cut
+        ? fr
+          ? 'Plan suivant'
+          : 'Next shot'
+        : $t.reconstruction.next,
+  )
+  const current = $derived(
+    trip
+      ? p.progress * trip.duration
+      : cut
+        ? ruler.marks[p.take].i + p.progress * p.duration
+        : p.index + p.progress,
+  )
+  const marks = $derived(
+    trip
+      ? trip.stops.map((step) => ({ i: step.start }))
+      : cut
+        ? ruler.marks
+        : p.entries
+            .map(({ chapter }, i) => ({ number: chapter.number, i }))
+            .filter(({ number, i }) => !i || number !== p.entries[i - 1].chapter.number),
+  )
+  $effect(() =>
+    sound.update(
+      p.audio && p.running && p.mode !== 'walk',
+      outside,
+      trip ? current : (p.index + p.progress) * 4,
+    ),
+  )
+  onDestroy(() => sound.dispose())
+  async function audio() {
+    try {
+      if (!p.audio) await sound.start()
+      p.audio = !p.audio
+    } catch {
+      unavailable = true
+    }
+  }
+  function seek(e: Event) {
+    p.seek(Number((e.currentTarget as HTMLInputElement).value))
+  }
 </script>
 
-<footer
-  class="reconstruction-transport mode-hud mode-hud-surface"
-  class:immersive
-  data-tone="gold"
-  data-hatsu-pass
->
-  <div class="playback">
+<footer class="reconstruction-transport" data-hatsu-pass>
+  <div class="seek" style:--progress={`${(100 * current) / size}%`}>
+    <div class="ticks">
+      {#each marks as mark (mark.i)}<i style:left={`${(100 * mark.i) / size}%`}></i>{/each}
+    </div>
+    <div class="track"></div>
+    {#if !trip && !cut && (p.first !== 0 || p.last !== size - 1)}<div
+        class="loop"
+        style:left={`${(100 * p.first) / size}%`}
+        style:width={`${(100 * (p.last - p.first + 1)) / size}%`}
+      ></div>{/if}
+    <input
+      type="range"
+      min="0"
+      max={size}
+      step="0.01"
+      value={current}
+      oninput={seek}
+      aria-label={trip
+        ? fr
+          ? 'Position dans le trajet'
+          : 'Trip position'
+        : cut
+          ? fr
+            ? 'Position dans le montage'
+            : 'Position in cut'
+          : $t.reconstruction.timeline}
+      aria-valuetext={trip
+        ? elapsed(current) + ' / ' + elapsed(size)
+        : cut
+          ? `${current.toFixed(1)} / ${size} s`
+          : `${p.index + 1} / ${size}`}
+    />
+  </div>
+  <div class="controls">
     <button
-      type="button"
-      aria-label={$t.reconstruction.previous}
-      aria-keyshortcuts={arrowShortcuts ? 'ArrowLeft' : undefined}
-      disabled={index === 0}
-      onclick={() => onChoose(index - 1)}>←</button
-    ><button
-      type="button"
-      class="play mode-hud-button mode-command"
-      aria-label={isPlaying ? $t.reconstruction.pause : $t.reconstruction.play}
-      aria-keyshortcuts={arrowShortcuts ? 'P Space' : 'P'}
+      aria-label={back}
+      disabled={trip ? p.leg === 0 : cut ? !p.take : !p.index}
+      onclick={() => p.step(-1)}><Icon name="prev" /></button
+    >
+    <button
+      class="play"
+      aria-label={p.running ? $t.reconstruction.pause : $t.reconstruction.play}
+      aria-pressed={p.running}
       title="P"
-      aria-pressed={isPlaying}
-      onclick={onPlay}><MangaIcon name={isPlaying ? 'pause' : 'play'} /></button
-    ><button
-      type="button"
-      aria-label={$t.reconstruction.next}
-      aria-keyshortcuts={arrowShortcuts ? 'ArrowRight' : undefined}
-      disabled={index >= count - 1}
-      onclick={() => onChoose(index + 1)}>→</button
+      onclick={() => p.toggle()}><Icon name={p.running ? 'pause' : 'play'} /></button
+    >
+    <button
+      aria-label={next}
+      disabled={trip
+        ? p.leg === trip.stops.length - 1
+        : cut
+          ? p.take === p.shots.length - 1
+          : p.index === size - 1}
+      onclick={() => p.step(1)}><Icon name="next" /></button
+    >
+    <button
+      class="event-count"
+      onclick={() => open(trip ? 'branch' : cut ? 'studio' : 'timeline')}
+      aria-label={trip
+        ? fr
+          ? 'Modifier le trajet'
+          : 'Edit trip'
+        : cut
+          ? fr
+            ? 'Ouvrir le montage'
+            : 'Open cut'
+          : $reconstructionWords.timeline}
+      >{#if trip}{elapsed(current)} <span>/ {elapsed(size)}</span>{:else if cut}{Math.floor(
+          current,
+        )} s <span>/ {size} s</span>{:else}{String(p.index + 1).padStart(3, '0')}
+        <span>/ {size}</span>{/if}</button
+    >
+    {#if p.take >= 0}<button class="exit" onclick={() => p.stopEdit()}
+        >{fr ? 'Plan' : 'Shot'} {p.take + 1}/{p.shots.length} ×</button
+      >{/if}
+    <div class="spacer"></div>
+    <button
+      aria-label={fr ? 'Lecture inversée' : 'Reverse playback'}
+      title={fr ? 'Lecture inversée' : 'Reverse playback'}
+      aria-pressed={p.direction === -1}
+      onclick={() => {
+        p.direction = p.direction === 1 ? -1 : 1
+        if (!p.running) p.toggle()
+      }}><Icon name="reverse" /></button
+    >
+    <select aria-label={fr ? 'Vitesse de lecture' : 'Playback speed'} bind:value={p.speed}
+      >{#each [0.25, 0.5, 1, 1.5, 2, 4] as rate (rate)}<option value={rate}>{rate}×</option
+        >{/each}</select
+    >
+    <button
+      aria-label={fr ? 'Lecture en boucle' : 'Loop playback'}
+      aria-pressed={p.loop}
+      title={fr ? 'Lecture en boucle' : 'Loop playback'}
+      onclick={() => (p.loop = !p.loop)}><Icon name="repeat" /></button
+    >
+    {#if !cut && !trip}<button
+        aria-label={fr ? 'Plage de lecture' : 'Playback range'}
+        title={fr ? 'Plage de lecture' : 'Playback range'}
+        onclick={() => open('playback')}><Icon name="range" /></button
+      >{/if}
+    <button
+      aria-label={fr ? 'Ambiance sonore' : 'Ambient audio'}
+      title={fr ? 'Ambiance sonore' : 'Ambient audio'}
+      disabled={unavailable || p.mode === 'walk'}
+      aria-pressed={p.audio}
+      onclick={audio}><Icon name={p.audio ? 'volume' : 'mute'} /></button
     >
   </div>
-  <input
-    type="range"
-    aria-label={$t.reconstruction.timeline}
-    min="0"
-    max={Math.max(0, count - 1)}
-    value={index}
-    oninput={(event) => onChoose(Number(event.currentTarget.value))}
-  />
-  <button
-    type="button"
-    class="event-count mode-hud-button mode-hud-value"
-    onclick={onTimeline}
-    aria-label={$reconstructionWords.timeline}
-    aria-keyshortcuts="M">{index + 1} / {count}</button
-  >
 </footer>
 
 <style>
-  .reconstruction-transport {
+  footer {
+    background: #0b0f13;
+    color: #e3e7e9;
+    padding: 0 clamp(14px, 2.4vw, 48px) max(10px, env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 4;
+  }
+  .controls {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.6rem 5rem 0.6rem 0.8rem;
-    border: 1px solid #303d44;
-    border-radius: 0 0 5px 5px;
-    border-inline-start: 2px solid var(--mode-accent);
+    gap: 4px;
   }
-  .playback {
-    display: flex;
-    gap: 0.25rem;
-    flex-shrink: 0;
+  .spacer {
+    flex: 1;
   }
-  .playback button {
+  button,
+  select {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    padding: 0.5rem;
-  }
-  .play {
-    color: #e5c57a;
-    border-color: #8c7948;
-  }
-  button:disabled {
-    opacity: 0.3;
-  }
-  input[type='range'] {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    accent-color: #d5b86e;
-  }
-  .event-count {
+    min-width: 40px;
+    height: 40px;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
     border: 0;
-    padding: 0.5rem;
-    min-width: 65px;
-    color: var(--mode-accent);
-    font-size: 0.78rem;
+    border-radius: 4px;
     font-variant-numeric: tabular-nums;
   }
-
-  button {
-    min-height: 44px;
-    padding: 0.5rem 0.8rem;
-    border: 1px solid #303d44;
-    border-radius: 4px;
-    background: #0b1419;
-    color: #b9c7cc;
-    font-size: 0.8rem;
+  select {
+    color-scheme: dark;
+    padding: 0 6px;
   }
-  button:focus-visible,
-  input:focus-visible {
-    outline: 2px solid var(--mode-accent);
-    outline-offset: 2px;
+  option {
+    background: #11181c;
   }
-  button:hover {
-    color: #f1dfb9;
-    border-color: #a78d51;
+  button:hover,
+  select:hover {
+    background: #ffffff13;
   }
-  .immersive {
-    padding-right: 5rem;
-    border-radius: 0;
-    flex-shrink: 0;
+  button:disabled {
+    opacity: 0.33;
   }
-  @media (max-width: 700px) {
-    .reconstruction-transport {
-      gap: 0.5rem;
-      padding: 0.5rem 4.5rem 0.5rem 0.5rem;
+  button[aria-pressed='true'],
+  .exit {
+    color: var(--gold);
+  }
+  .play {
+    color: #121515 !important;
+    background: var(--gold) !important;
+    border-radius: 50%;
+  }
+  .event-count {
+    margin-left: 12px;
+    gap: 7px;
+    font:
+      13px ui-monospace,
+      monospace;
+  }
+  .event-count span {
+    color: #8e9ba4;
+  }
+  .seek {
+    position: relative;
+    height: 34px;
+  }
+  .ticks,
+  .track,
+  .loop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 15px;
+    height: 3px;
+    background: #46525b;
+  }
+  .ticks {
+    background: repeating-linear-gradient(90deg, #ffffff32 0 1px, transparent 1px 8px);
+    height: 4px;
+    top: 7px;
+  }
+  .ticks i {
+    position: absolute;
+    width: 1px;
+    bottom: 0;
+    height: 8px;
+    background: #89949a;
+  }
+  .track {
+    background: linear-gradient(to right, var(--gold) var(--progress), #455058 var(--progress));
+  }
+  .loop {
+    height: 3px;
+    top: 21px;
+    background: var(--gold);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    margin: 0;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    background: var(--gold);
+    height: 15px;
+    width: 7px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px #0004;
+  }
+  input::-moz-range-thumb {
+    background: var(--gold);
+    border: 0;
+    width: 8px;
+    height: 14px;
+  }
+  @media (max-width: 620px) {
+    footer {
+      padding-inline: 10px;
     }
-    .playback button {
-      width: 40px;
-      min-width: 40px;
+    .controls {
+      gap: 0;
+      justify-content: space-between;
+    }
+    button,
+    select {
+      min-width: 32px;
+      height: 36px;
+      font-size: 12px;
+    }
+    select {
+      padding: 0;
+      width: 53px;
     }
     .event-count {
-      min-width: 55px;
-      font-size: 0.65rem;
+      margin: 0 4px;
+      font-size: 11px;
+      gap: 2px;
     }
-    .immersive {
-      padding-right: 4.5rem;
+    .play {
+      min-width: 36px;
+    }
+    .spacer {
+      display: none;
+    }
+    .exit {
+      position: absolute;
+      bottom: 100%;
+      left: 10px;
+      background: #0b0f13;
+      padding: 0 7px;
+    }
+    .event-count span {
+      display: none;
+    }
+  }
+  .controls {
+    padding-left: max(0px, 52px - clamp(14px, 2.4vw, 48px));
+  }
+  @media (max-width: 620px) {
+    .controls {
+      padding-left: 36px;
     }
   }
 </style>

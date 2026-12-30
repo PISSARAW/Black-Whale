@@ -1,0 +1,152 @@
+@media (max-width: 980px) {
+  .sillage {
+    --gutter: 24px;
+    & nav button span {
+      display: none;
+    }
+    & .tabs {
+      width: 91px;
+      gap: 6px;
+    }
+    & .lounge nav {
+      margin-right: 108px;
+      gap: 7px;
+    }
+    & .dialogue {
+      gap: 40px;
+      padding: 0 5vw 32px;
+    }
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .sillage {
+    --gutter: 15px;
+    & .lounge header,
+    & .tabs {
+      top: 12px;
+    }
+    & .lounge .sign {
+      gap: 7px;
+    }
+    & .lounge .sign svg {
+      width: 23px;
+    }
+    & .lounge h1 {
+      font-size: 21px;
+    }
+    & .lounge nav {
+      margin-right: 80px;
+      gap: 0;
+    }
+    & .tabs {
+      width: 74px;
+      gap: 0;
+    }
+    & .lounge nav button,
+    & .tabs button {
+      font-size: 11px;
+      gap: 4px;
+      min-width: 34px;
+    }
+    & .lounge[data-view='bar'] canvas {
+      height: 70%;
+    }
+    & .lounge:not([data-view='bar']) .sign h1 {
+      display: none;
+    }
+    & .dialogue {
+      display: block;
+      padding: 0 6vw max(env(safe-area-inset-bottom), 17px);
+    }
+    & .dialogue:before {
+      inset: -62px 0 0;
+      background: linear-gradient(0deg, #0b0b12 0%, #0b0b12 58%, #0b0b12df 76%, transparent);
+    }
+    & .dialogue .line {
+      max-height: 31dvh;
+      margin-bottom: 12px;
+    }
+    & .dialogue h2 {
+      font-size: 24px;
+    }
+    & .dialogue .speaker {
+      margin-bottom: 6px;
+    }
+    & .dialogue .answer > p,
+    & .dialogue .question {
+      font-size: clamp(17px, 2.3dvh, 21px);
+      line-height: 1.35;
+    }
+    & .dialogue .prompts button {
+      min-height: 36px;
+      padding: 6px 0;
+      font-size: 16px;
+      gap: 14px;
+    }
+    & .dialogue .prompts span:before {
+      width: 16px;
+      height: 16px;
+    }
+    & .dialogue .prompts span {
+      font-size: 14px;
+    }
+    & .compose form {
+      margin-top: 5px;
+    }
+    & .citation {
+      font-size: 14px;
+    }
+    & .answer a:not(.source),
+    & .citation button {
+      font-size: 12px;
+      margin-right: 12px;
+    }
+    & .lounge .chart {
+      top: 18%;
+      align-items: start;
+    }
+    & .lounge .chart a {
+      font-size: 12px;
+      max-width: 88px;
+      padding: 5px;
+      line-height: 1.25;
+    }
+    & .drawer {
+      --gutter: 14px;
+    }
+    & .drawer > header {
+      font-size: 12px;
+    }
+    & .lounge .standby {
+      align-content: start;
+      padding-top: 20vh;
+    }
+  }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  .sillage {
+    min-height: 312px;
+    & .lounge header,
+    & .tabs {
+      top: 8px;
+    }
+    & .dialogue {
+      padding-bottom: 10px;
+      gap: 26px;
+    }
+    & .dialogue .line {
+      max-height: 50dvh;
+    }
+    & .dialogue .answer > p,
+    & .dialogue .prompts button {
+      font-size: 16px;
+    }
+    & .dialogue .prompts button {
+      padding: 4px 0;
+      min-height: 32px;
+    }
+    & .compose form {
+      margin-top: 0;
+    }
+  }
+}

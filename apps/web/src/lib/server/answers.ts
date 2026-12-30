@@ -134,7 +134,7 @@ async function politics(scope: Scope, question: Question): Promise<Citation[]> {
     .map((edge) => ({
       chapter: edge.chapter,
       text: edge.from + ' → ' + edge.to + ' · ' + edge.label,
-      href: edge.href ?? '/war?view=network&since=' + edge.chapter + '&chapter=' + edge.chapter,
+      href: '/events/' + encodeURIComponent(edge.event),
     }))
 }
 async function events(scope: Scope, terms: string[]): Promise<Citation[]> {

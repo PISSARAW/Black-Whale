@@ -1,3 +1,5 @@
+import { readChapterBounds } from '$lib/server/effectiveLimit'
+import { decks } from './conversation/plan.server'
 import { searchMatches } from '$lib/server/theories/searchMatches'
 import { validNavigation } from '$lib/search/navigation'
 import { foldSearch } from '$lib/search/text'
@@ -43,6 +45,12 @@ function withSubject(question: Question, title?: string) {
   return { ...question, subject, terms: subject.split(' ') }
 }
 
+async function plan(limit: number | undefined, question: Question) {
+  const bounds = await readChapterBounds()
+  const readingLimit = Math.min(limit ?? Infinity, bounds?.last ?? 0)
+  return { readingLimit, decks: await decks(Math.min(readingLimit, question.cap ?? readingLimit)) }
+}
+
 export const load = (async ({ url, cookies, setHeaders, getClientAddress }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie', 'x-robots-tag': 'noindex' })
   const address = getClientAddress()
@@ -64,6 +72,7 @@ export const load = (async ({ url, cookies, setHeaders, getClientAddress }) => {
     : null
   const { response, selected } = refine(matches, url.searchParams.get('choice'))
   return {
+    ...(await plan(limit, question)),
     selected,
     neutral: url.searchParams.get('neutral') === '1',
     nav,

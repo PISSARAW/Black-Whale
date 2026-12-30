@@ -167,3 +167,21 @@
     padding: 16px;
   }
 }
+.guide-creators {
+  display: block;
+  margin-block-start: 0.65rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.directory .guide-creators {
+  margin: 0;
+  padding-inline: 9px;
+}
+.guide-creators a {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

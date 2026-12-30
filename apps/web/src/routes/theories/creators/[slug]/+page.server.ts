@@ -1,7 +1,10 @@
+import { parsePathname } from '$lib/i18n/config'
+import { creatorMetadata } from '$lib/seo/creator'
+import { restrictedView, viewHeaders } from '$lib/server/community/indexing'
 import { artist, byWork } from '../../gallery/catalog'
 import { creatorPairs } from '$lib/server/community/peers'
 import { error, fail, type Actions, type ServerLoad } from '@sveltejs/kit'
-import { directory, privateHeaders, reader } from '$lib/server/community/reader'
+import { directory, reader } from '$lib/server/community/reader'
 import { claim, follow, profileState, vote } from '$lib/server/community/store'
 import { rateLimit } from '$lib/server/rateLimit'
 
@@ -13,10 +16,13 @@ async function lookup(url: URL, cookies: Parameters<typeof reader>[0], slug?: st
 }
 
 export const load = (async ({ url, params, cookies, setHeaders }) => {
-  setHeaders(privateHeaders)
   const { chapter, suffix, profile, profiles } = await lookup(url, cookies, params.slug)
+  const noindex = restrictedView(url, suffix)
+  setHeaders(viewHeaders(noindex))
   const state = await profileState(profile, reader(cookies)).catch(() => null)
   return {
+    noindex,
+    meta: creatorMetadata(profile, parsePathname(url.pathname).locale),
     chapter,
     suffix,
     profile,

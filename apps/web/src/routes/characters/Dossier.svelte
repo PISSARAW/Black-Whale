@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CreatorLinks from '$lib/components/CreatorLinks.svelte'
   import { publicText } from '$lib/i18n/publicText'
   import { page } from '$app/stores'
   import { goto } from '$app/navigation'
@@ -188,6 +189,7 @@
     {#if powered && s.wide}<ActivePower {p} />{/if}
     <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" hidden={active !== 0}>
       <Overview {p} {location} {openMap} {select} {ship} />
+      <CreatorLinks items={profile.relatedTheories} limit={4} />
     </div>
     <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden={active !== 1}>
       <Relations {profile} />

@@ -1,3 +1,4 @@
+import { creatorCopy } from './creatorCopy'
 import { localizePath, type Locale } from '../i18n/config'
 import type { Profile } from '../server/community/profiles'
 import { absoluteUrl } from './config'
@@ -24,33 +25,27 @@ function collection(path: string, locale: Locale, entries: { name: string; path:
 }
 
 export function creatorMetadata(profile: Profile, locale: Locale) {
-  const fr = locale === 'fr'
-  const { author, platform, items, aliases, accounts } = profile
+  const { author, items, aliases, accounts } = profile
   const path = '/theories/creators/' + profile.slug
   const url = absoluteUrl(localizePath(path, locale))
-  const title =
-    author + ' · ' + platform + (fr ? ' | Théories Hunter × Hunter' : ' | Hunter × Hunter theories')
-  const description = fr
-    ? 'Parmi les hypothèses discutées par ' +
-      author +
-      ' sur ' +
-      platform +
-      ' au sujet du Black Whale, retrouvez « ' +
-      items[0].title.fr +
-      ' ».'
-    : 'Explore the Black Whale theories discussed by ' +
-      author +
-      ' on ' +
-      platform +
-      ', including “' +
-      items[0].title.en +
-      '”.'
+  const { title, description, intro, check } = creatorCopy(
+    locale,
+    items.map((item) => ({
+      edition: item.edition,
+      source: item.source,
+      topic: item.topic[locale],
+      title: item.title[locale],
+      focus: item.focus[locale],
+    })),
+  )
   const sameAs = accounts
     .filter((a) => a.origin === 'channel' || a.origin === 'declared')
     .map((a) => a.url)
   return {
     title,
     description,
+    intro,
+    check,
     jsonLd: {
       ...collection(
         path,

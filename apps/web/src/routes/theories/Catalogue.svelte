@@ -87,7 +87,9 @@
     {#each data.entries as entry (entry.id)}
       {@const row = entry.current}
       {@const source = row.sources[0]}
-      {@const path = $link(entry.path + (data.historical ? '?chapter=' + data.chapter : ''))}
+      {@const suffix = data.historical ? '?chapter=' + data.chapter : ''}
+      {@const path = $link(entry.path + suffix)}
+      {@const profile = $link('/theories/creators/' + entry.creator + suffix)}
       {@const photo = portrait(entry)}
       {@const delta = entry.history[0].delta}
       <article id={entry.id}>
@@ -103,7 +105,7 @@
           </div>
           <p>{row.summary[$locale]}</p>
           <div class="meta">
-            <bdi>{source.author}</bdi> · {source.platform} ·
+            <a href={profile}><bdi>{source.author}</bdi></a> · {source.platform} ·
             <time datetime={source.published}>{source.published}</time>
           </div>
           <div class="score">
@@ -127,11 +129,7 @@
             <a href={$link(entry.path + '?chapter=' + data.chapter + '&whatif=1#whatif')}>
               {fr ? 'Et si…' : 'What if…'}
             </a>
-            <a
-              href={$link(
-                '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
-              )}
-            >
+            <a href={profile + '#' + entry.id}>
               {fr ? 'Voter et suivre' : 'Vote and follow'}
             </a>
             {#if entry.discussionCount}<a href={path + '#discussion-x'}>

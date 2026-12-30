@@ -8,7 +8,7 @@ import ar from './editions/ar.json'
 import ja from './editions/ja.json'
 import ko from './editions/ko.json'
 import zh from './editions/zh.json'
-import { creatorSlug } from '../community/profiles'
+import { creatorSlug, creatorTopic } from '../community/profiles'
 import { theories } from './catalog'
 import { theoryPath } from './paths'
 import { registryAt, type Theory } from './registry'
@@ -185,6 +185,8 @@ export function editionRows(path: string | null, chapter: number, copy: Edition)
         sources: current.sources,
         chapter: current.chapter,
         summary: current.summary.en,
+        topic: creatorTopic(id, current).en,
+        focus: current.hypotheses[0].test.en,
       },
     ]
   })

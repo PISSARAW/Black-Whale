@@ -56,6 +56,8 @@
           <h1><bdi>{data.heading}</bdi></h1>
         </div>
       </div>
+      <p class="creator-intro">{data.intro}</p>
+      {#if data.check}<p>{data.check}</p>{/if}
       <p>{data.note}</p>
       <a class="command primary" href={$link('/theories' + data.suffix)}>{data.label} →</a>
     </header>
@@ -82,6 +84,7 @@
               </button>
             {/if}
           </div>
+          <p>{work.summary}</p>
           <h3>{data.sourceLabel}</h3>
           <ul>
             {#each work.sources as source, i (i)}

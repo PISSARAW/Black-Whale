@@ -1,11 +1,15 @@
+import { parsePathname } from '$lib/i18n/config'
+import { directoryMetadata } from '$lib/seo/creator'
+import { restrictedView, viewHeaders } from '$lib/server/community/indexing'
 import { archiveAt } from '$lib/server/theories/international'
 import type { ServerLoad } from '@sveltejs/kit'
-import { directory, privateHeaders, reader } from '$lib/server/community/reader'
+import { directory, reader } from '$lib/server/community/reader'
 import { follows } from '$lib/server/community/store'
 
 export const load = (async ({ url, cookies, setHeaders }) => {
-  setHeaders(privateHeaders)
   const { chapter, suffix, profiles } = await directory(url, cookies)
+  const noindex = restrictedView(url, suffix)
+  setHeaders(viewHeaders(noindex))
   const targets = await follows(reader(cookies)).catch(() => null)
   const creators = profiles.map(({ items, accounts: _accounts, ...person }) => ({
     ...person,
@@ -32,6 +36,8 @@ export const load = (async ({ url, cookies, setHeaders }) => {
     })),
   )
   return {
+    noindex,
+    meta: directoryMetadata(creators, parsePathname(url.pathname).locale),
     shelf,
     videos: archiveAt(chapter),
     chapter,

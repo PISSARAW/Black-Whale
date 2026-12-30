@@ -85,6 +85,16 @@ describe('Black Whale editions', () => {
     expect(response.headers.get('content-language')).toBe(tag)
     expect(response.headers.get('vary')).toBe('Cookie')
     const html = await response.text()
+    const prefix = code === 'en' ? '' : '/' + code
+    const creatorLinks = [...html.matchAll(/href="([^"]*\/theories\/creators\/[^"]+)"/g)].map(
+      (hit) => hit[1],
+    )
+    expect(creatorLinks.length).toBeGreaterThan(0)
+    expect(
+      creatorLinks.every(
+        (link) => link.startsWith(prefix + '/theories/creators/') && !link.includes('?'),
+      ),
+    ).toBe(true)
     const text = await (await request(path + '.txt')).text()
     expect(html).toContain('<html lang="' + tag + '" dir="' + (code === 'ar' ? 'rtl' : 'ltr') + '"')
     expect(html).toContain('rel="canonical" href="' + absoluteUrl(path) + '"')
@@ -123,6 +133,7 @@ describe('Black Whale editions', () => {
       expect(body).not.toContain('Borksen')
       expect(body).not.toContain('Woble Hui Guo Rou')
       expect(body).not.toContain('/chapters/369')
+      expect(body).not.toContain('/theories/creators/')
       if (!suffix) {
         const json = JSON.parse(body.split('application/ld+json">')[1].split('</script>')[0])
         expect(json.mainEntity.itemListElement).toHaveLength(10)

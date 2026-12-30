@@ -215,7 +215,7 @@
         {#each data.relatedTheories as item (item.path)}
           <div class="cp-line">
             <a href={$link(item.path)}>{item.title[$locale]}</a><small
-              ><bdi>{item.author}</bdi></small
+              ><a href={$link(item.profile)}><bdi>{item.author}</bdi></a></small
             >
           </div>
         {/each}

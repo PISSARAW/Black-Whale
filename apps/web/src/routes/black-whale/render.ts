@@ -1,3 +1,4 @@
+import type { GuideCreators } from './creators.server'
 import {
   archiveFooter,
   archiveHeader,
@@ -87,7 +88,7 @@ function controls({ edition: { copy, path }, limit, chapters }: Guide) {
  ${limit === undefined ? '' : `<button name="intent" value="clear" formnovalidate>${esc(copy.clear)}</button>`}</div></form>`
 }
 
-function chapterList({ chapters, edition: { copy } }: Guide) {
+function chapterList({ chapters, edition: { copy } }: Guide, creators: GuideCreators) {
   if (!chapters.length) return `<p class="empty">${esc(copy.empty)}</p>`
   const questions = chapters
     .map(({ number, question }) =>
@@ -99,33 +100,33 @@ function chapterList({ chapters, edition: { copy } }: Guide) {
       ({ number, note }) =>
         `<li id="ch-${number}"><div><a href="#ch-${number}">${esc(copy.chapter)} <bdi>${number}</bdi></a>
   <span dir="ltr"><a href="/chapters/${number}" hreflang="en">EN</a> · <a href="/fr/chapters/${number}" hreflang="fr">FR</a></span></div>
-  <p>${esc(note)}</p></li>`,
+  <p>${esc(note)}</p>${creators.get('/chapters/' + number) ?? ''}</li>`,
     )
     .join('')
   return `<div class="reading">${questions ? `<section><h2>${esc(copy.questionsLabel)}</h2><ul>${questions}</ul></section>` : ''}
  <ol>${notes}</ol></div>`
 }
 
-function directory({ people, edition: { copy, code } }: Guide) {
+function directory({ people, edition: { copy, code } }: Guide, creators: GuideCreators) {
   if (!people.length) return ''
   const entries = people
     .map(
       ({ id, variants }) =>
-        `<li><a href="${code === 'fr' ? '/fr' : ''}/characters/${encodeURIComponent(id)}">${variants.map((v) => '<bdi>' + esc(v) + '</bdi>').join(' · ')}</a></li>`,
+        `<li><a href="${code === 'fr' ? '/fr' : ''}/characters/${encodeURIComponent(id)}">${variants.map((v) => '<bdi>' + esc(v) + '</bdi>').join(' · ')}</a>${creators.get('/characters/' + encodeURIComponent(id)) ?? ''}</li>`,
     )
     .join('')
   return `<details class="directory"><summary>${esc(copy.namesLabel)} · ${people.length} (${code === 'fr' ? 'FR' : 'EN'})</summary><ul>${entries}</ul></details>`
 }
 
-export function guideHtml(guide: Guide) {
+export function guideHtml(guide: Guide, creators: GuideCreators = new Map()) {
   const { tag, copy } = guide.edition
   return `<!doctype html><html lang="${tag}" dir="${tag === 'ar' ? 'rtl' : 'ltr'}">
  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  ${metadata(guide)}${documentStyles(styles)}</head>
  <body class="archive-reader" data-archive-view="voyage">${navigation(guide)}
  <div class="archive-inner"><main>${cover(guide)}
- <div class="reading-controls">${controls(guide)}${directory(guide)}</div>
- ${chapterList(guide)}</main>
+ <div class="reading-controls">${controls(guide)}${directory(guide, creators)}</div>
+ ${chapterList(guide, creators)}</main>
  ${archiveFooter(`<a href="${esc(copy.url)}" rel="noreferrer">${esc(copy.reference)}</a>`)}</div></body></html>`
 }
 

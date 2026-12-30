@@ -1,3 +1,5 @@
+import { archiveLimit } from '$lib/server/theories/connections'
+import { guideCreators } from './creators.server'
 import { error, type RequestHandler } from '@sveltejs/kit'
 import { guideLanguage } from '$lib/reading/guideLanguages'
 import { editions, readingGuide } from '$lib/server/readingGuide'
@@ -8,7 +10,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   const language = guideLanguage(url.pathname)
   const edition = editions.find((item) => item.code === language?.code)
   if (!edition) error(404)
-  const limit = readSpoilerLimit(cookies)
+  const limit = archiveLimit(readSpoilerLimit(cookies), url)
   const guide = await readingGuide(edition, limit)
   const plain = url.pathname.endsWith('.txt')
   const headers = new Headers({
@@ -20,5 +22,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
     vary: 'Cookie',
   })
   if (plain || limit !== undefined) headers.set('x-robots-tag', 'noindex')
-  return new Response(plain ? guideText(guide) : guideHtml(guide), { headers })
+  return new Response(plain ? guideText(guide) : guideHtml(guide, await guideCreators(guide)), {
+    headers,
+  })
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CreatorLinks from '$lib/components/CreatorLinks.svelte'
   import { theoryLabel } from './labels'
   import { page } from '$app/state'
   import { goto } from '$app/navigation'
@@ -366,6 +367,10 @@
       <h3>Source</h3>
       <a href={$link(active.profile + data.suffix)}><bdi>{active.author}</bdi></a>
       <small>{active.platform} · {date.format(new Date(active.published))}</small>
+      <CreatorLinks
+        items={cards.filter((card) => card.profile !== active.profile)}
+        suffix={data.suffix}
+      />
       {#if active.score !== null}
         <details class="score">
           <summary

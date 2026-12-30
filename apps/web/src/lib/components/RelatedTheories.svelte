@@ -19,7 +19,7 @@
       {#each items as item (item.path)}
         <li>
           <a href={$link(item.path)}>{item.title[$locale]}</a>
-          <small>· <bdi>{item.author}</bdi></small>
+          <small>· <a href={$link(item.profile)}><bdi>{item.author}</bdi></a></small>
         </li>
       {/each}
     </ul>

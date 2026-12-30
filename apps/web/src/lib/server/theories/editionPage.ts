@@ -1,3 +1,6 @@
+import { creatorEditionFor, type TheoryEdition } from '../../i18n/theoryPath'
+import { creatorCopy } from '../../seo/creatorCopy'
+import { restrictedView, viewHeaders } from '../community/indexing'
 import editionStyles from './editionDocument.css?inline'
 import { translationFor } from './translations'
 import { error, type Cookies } from '@sveltejs/kit'
@@ -50,7 +53,7 @@ function article(row: Row, { link, copy, tag }: Context, profile: boolean) {
     .join('')
   return `<article id="${esc(row.id)}"><h2><a href="${esc(link(profile ? row.detail : row.profile))}"><bdi>${esc(profile ? row.title : source.author)}</bdi></a></h2>
  <small>${copy.chapter} ${row.chapter}</small>
- ${profile ? '' : `<p lang="${translate ? tag : 'en'}" dir="${tag === 'ar' ? 'rtl' : 'ltr'}">${esc(translate ? translate(row.summary) : row.summary)}</p>`}
+ <p lang="${translate ? tag : 'en'}" dir="${tag === 'ar' ? 'rtl' : 'ltr'}">${esc(translate ? translate(row.summary) : row.summary)}</p>
  <h3>${copy.original}</h3><ul>${references}</ul></article>`
 }
 
@@ -60,25 +63,26 @@ function answerBlock(item: CitableAnswer) {
  <p>${esc(item.answer)}</p><small dir="ltr">${sources}</small></section>`
 }
 
-function pageLabels(rows: Row[], profile: boolean, copy: Copy) {
+function pageLabels(rows: Row[], language: TheoryEdition | undefined, copy: Copy) {
   const first = rows[0]
-  const author = first.sources[0]
-  const heading = profile ? author.author : first.title
-  const title = [
-    heading,
-    profile ? author.platform : author.author,
-    copy.label,
-    'Hunter × Hunter',
-    SITE_NAME,
-  ].join(' · ')
-  const description = [
-    copy.label,
-    author.author,
-    author.platform,
-    first.title,
-    profile ? rows.length + ' ' + copy.label : author.published,
-  ].join(' · ')
-  return { heading, title, description }
+  const { author, platform, published } = first.sources[0]
+  if (!language)
+    return {
+      heading: first.title,
+      title: [first.title, author, copy.label, 'Hunter × Hunter', SITE_NAME].join(' · '),
+      description: [copy.label, author, platform, first.title, published].join(' · '),
+      intro: '',
+      check: '',
+    }
+  const translate = translationFor(language)!
+  const works = rows.map((row) => ({
+    edition: row.id + '/' + row.version,
+    source: row.sources[0],
+    topic: translate(row.topic),
+    title: row.title,
+    focus: translate(row.focus),
+  }))
+  return { heading: author, ...creatorCopy(language, works) }
 }
 
 export async function editionDocument(url: URL, cookies: Cookies) {
@@ -95,7 +99,12 @@ export async function editionDocument(url: URL, cookies: Cookies) {
   const first = rows[0]
   const profile = path === first.profile
   const author = first.sources[0]
-  const { heading, title, description } = pageLabels(rows, profile, copy)
+  const noindex = profile ? restrictedView(url, suffix) : Boolean(suffix)
+  const { heading, title, description, intro, check } = pageLabels(
+    rows,
+    creatorEditionFor(url.pathname),
+    copy,
+  )
   const schema = {
     '@context': 'https://schema.org',
     '@type': profile ? 'ProfilePage' : 'WebPage',
@@ -120,24 +129,22 @@ export async function editionDocument(url: URL, cookies: Cookies) {
 <link rel="alternate" type="application/ld+json" href="${esc(link('/theories/graph.jsonld'))}">
 <link rel="alternate" type="application/json" href="${esc(link('/theories/answers.json'))}">
 <link rel="canonical" href="${esc(canonical)}">
+${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 ${alternates}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(DEFAULT_IMAGE)}">
 <meta property="og:type" content="${profile ? 'profile' : 'article'}">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
 `
-  const headers = {
-    'content-language': tag,
-    'cache-control': 'private, no-store',
-    vary: 'Cookie',
-    ...(suffix ? { 'x-robots-tag': 'noindex' } : {}),
-  }
+  const headers = { 'content-language': tag, ...viewHeaders(noindex) }
   return {
     code,
     tag,
     title,
     head,
     heading,
+    intro,
+    check,
     headers,
     chapter,
     suffix,
@@ -173,7 +180,10 @@ export async function editionPage(url: URL, cookies: Cookies) {
 <style>${editionStyles}</style></head>
 <body><main class="edition-document">
 <header><a href="/${code}/black-whale${suffix}">${SITE_NAME}</a> · Hunter × Hunter · ${copy.label}</header>
-<h1>${esc(doc.heading)}</h1><p>${copy.note}</p>
+<h1>${esc(doc.heading)}</h1>
+${doc.intro ? `<p class="creator-intro">${esc(doc.intro)}</p>` : ''}
+${doc.check ? `<p>${esc(doc.check)}</p>` : ''}
+<p>${copy.note}</p>
 ${publications}${citations}${more}${languages}</main></body></html>`
   return new Response(body, {
     headers: { ...doc.headers, 'content-type': 'text/html; charset=utf-8' },

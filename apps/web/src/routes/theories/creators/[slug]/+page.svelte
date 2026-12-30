@@ -16,7 +16,6 @@
   import { SITE_URL } from '$lib/seo/config'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
-  import { creatorMetadata } from '$lib/seo/creator'
   import type { PageData, ActionData } from './$types'
   import '../../gallery/surface.css'
   let { data, form }: { data: PageData; form: ActionData } = $props()
@@ -51,7 +50,7 @@
       section.scrollIntoView({ block: 'start' })
     })
   })
-  const meta = $derived(creatorMetadata(profile, $locale))
+  const meta = $derived(data.meta)
   const origins = {
     publication: { fr: 'D’après la publication', en: 'From the publication' },
     channel: { fr: 'Chaîne YouTube', en: 'YouTube channel' },
@@ -89,6 +88,8 @@
 </svelte:head>
 
 <Seo
+  appendSiteName={false}
+  noindex={data.noindex ? 'follow' : false}
   image={kit.card}
   imageAlt={kit.alt}
   title={meta.title}

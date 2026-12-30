@@ -1,3 +1,4 @@
+import { creatorSlug } from '../community/profiles'
 import { describe, it, expect } from 'vitest'
 import { relatedTheories, theoryReferences, archiveLimit } from './connections'
 import { theories } from './catalog'
@@ -27,10 +28,11 @@ describe('reciprocal theory links', () => {
       for (const path of paths) {
         targets.add(path)
         const links = await relatedTheories(path)
-        expect(
-          links.filter((l) => l.path === theoryPath(entry.id)),
-          path,
-        ).toHaveLength(1)
+        const matches = links.filter((l) => l.path === theoryPath(entry.id))
+        expect(matches, path).toHaveLength(1)
+        expect(matches[0].profile).toBe(
+          '/theories/creators/' + creatorSlug(entry.current.sources[0]),
+        )
       }
     }
     for (const group of ['characters', 'events', 'abilities', 'chapters']) {
@@ -72,6 +74,7 @@ describe('reciprocal theory links', () => {
     expect(later.length).toBeGreaterThan(1)
     expect(early).toEqual([])
     expect(first.map((l) => l.path)).toEqual(['/theories/silent-majority-kurapika?chapter=370'])
+    expect(first[0].profile).toBe('/theories/creators/oneeyedking-bbeebd45d150?chapter=370')
     expect(await theoryReferences('bw-024', 399)).toBeUndefined()
     expect(await relatedTheories('/events/ch-392-lynch-exposes-the-false-hisoka', 404)).toEqual([])
     expect(await relatedTheories('/chapters/414', 413)).toEqual([])

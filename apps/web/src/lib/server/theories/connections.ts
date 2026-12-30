@@ -12,8 +12,8 @@ import { visiblePeople } from '../warPeople'
 import { theoryArchive } from './archive'
 import { theories } from './catalog'
 import { historyAt } from './history'
-import { theoryPath } from './paths'
-import { registryAt, type Revision } from './registry'
+import { theoryLink, type TheoryLink } from './theoryLink'
+import { registryAt } from './registry'
 
 type Link = { path: string; label: string }
 type References = {
@@ -22,7 +22,7 @@ type References = {
   chapters: Link[]
   events: (Link & { chapter: number })[]
 }
-export type TheoryLink = { path: string; title: Revision['title']; author: string }
+export type { TheoryLink } from './theoryLink'
 
 // Subjects of the first published revision, independent of evidence and scoring.
 // Only add a technique when the proposal actually discusses it.
@@ -145,11 +145,7 @@ async function buildConnections(chapter: number) {
     })
     forward.set(id, { characters, abilities: powers, chapters, events: citedEvents })
     for (const item of [...characters, ...powers, ...chapters]) paths.add(item.path)
-    const link = {
-      path: theoryPath(id) + suffix,
-      title: current.title,
-      author: current.sources[0].author,
-    }
+    const link = theoryLink(id, current, suffix)
     for (const path of paths) {
       const links = reverse.get(path) ?? []
       links.push(link)
@@ -186,17 +182,23 @@ export async function theoryReferences(id: string, chapter: number, locale: Loca
   }
 }
 
-export async function relatedTheories(path: string, limit?: number): Promise<TheoryLink[]> {
-  if (limit != null && limit < 359) return []
+export async function relatedTheoryIndex(
+  limit?: number,
+): Promise<ReadonlyMap<string, TheoryLink[]>> {
+  if (limit != null && limit < 359) return new Map()
   try {
     const { through } = await theoryArchive()
     const chapter = Math.min(limit ?? through, through)
-    return (await connections(chapter)).reverse.get(path) ?? []
+    return (await connections(chapter)).reverse
   } catch (error) {
     // A missing history file must not take the public archive offline.
     log.error('Theory links unavailable', {
       reason: error instanceof Error ? error.name : 'unknown',
     })
-    return []
+    return new Map()
   }
+}
+
+export async function relatedTheories(path: string, limit?: number): Promise<TheoryLink[]> {
+  return (await relatedTheoryIndex(limit)).get(path) ?? []
 }

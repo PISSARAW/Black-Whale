@@ -34,12 +34,8 @@
       <h1><bdi>{profile.author}</bdi></h1>
     </div>
   </div>
-  <p>
-    {profile.topics
-      .slice(0, 2)
-      .map((t) => t[$locale])
-      .join(' · ')}
-  </p>
+  <p class="creator-intro">{data.meta.intro}</p>
+  {#if data.meta.check}<p>{data.meta.check}</p>{/if}
   <div class="actions">
     {#if state}
       <form method="POST" use:enhance>

@@ -1,7 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { locale, link } from '$lib/i18n'
-  import { directoryMetadata } from '$lib/seo/creator'
   import { foldSearch } from '$lib/search/text'
   import Seo from '$lib/components/Seo.svelte'
   import Gallery from '../gallery/Gallery.svelte'
@@ -15,7 +14,6 @@
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
-  const meta = $derived(directoryMetadata(data.creators, $locale))
   const tabs = $derived([
     { id: 'directory', name: fr ? 'Annuaire' : 'Directory' },
     { id: 'feed', name: fr ? 'Mon fil' : 'Feed' },
@@ -54,7 +52,7 @@
   }
 </script>
 
-<Seo {...meta} translateJsonLd={false} />
+<Seo noindex={data.noindex ? 'follow' : false} {...data.meta} translateJsonLd={false} />
 <div class="creator-hall">
   <Gallery artists={results} selected={focus?.slug ?? ''} select={visit} suffix={data.suffix} />
   <section class="ledger" aria-label={fr ? 'Répertoire des créateurs' : 'Creator directory'}>

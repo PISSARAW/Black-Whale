@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CreatorLinks from '$lib/components/CreatorLinks.svelte'
   import { theoryLabel } from './labels'
   import { link, locale, theoryEdition } from '$lib/i18n'
   import type { PageData } from '../$types'
@@ -236,6 +237,11 @@
             >{/if}
         </div>
       {/if}
+      <CreatorLinks
+        items={data.creators}
+        suffix={data.historical ? '?chapter=' + data.chapter : ''}
+        expandable
+      />
     </section>
   </div>
 </Workspace>

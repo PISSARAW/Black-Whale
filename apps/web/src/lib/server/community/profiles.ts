@@ -27,6 +27,15 @@ export function profileRoutes() {
   return [...slugs].map((slug) => '/theories/creators/' + slug)
 }
 
+// The two original catalogue entries predate the topic field.
+export function creatorTopic(id: string, revision: Revision) {
+  if (revision.topic) return revision.topic
+  if (id === 'silent-majority-kurapika') return { en: 'Silent Majority', fr: 'Silent Majority' }
+  if (id === 'beyond-no-royal-child')
+    return { en: 'Beyond and the royal bloodlines', fr: 'Beyond et les lignées royales' }
+  return revision.title
+}
+
 export function profilesAt(chapter: number, archive: Archive) {
   const cards = registryAt(theories, chapter).map((entry) => {
     const { assessment, history } = historyAt(archive, entry, chapter)
@@ -40,7 +49,7 @@ export function profilesAt(chapter: number, archive: Archive) {
       version,
       slug,
       source,
-      topic: entry.current.topic ?? entry.current.title,
+      topic: creatorTopic(entry.id, entry.current),
       focus: entry.current.hypotheses[0].test,
       title: entry.current.title,
       summary: entry.current.summary,

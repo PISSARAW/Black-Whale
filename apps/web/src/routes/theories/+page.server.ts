@@ -36,6 +36,14 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const entries = filtered.slice((page - 1) * 24, page * 24)
   return theoryPresentation(url, {
     ...controls,
+    creators: [
+      ...new Map(
+        rows.map(({ creator, current }) => [
+          creator,
+          { profile: '/theories/creators/' + creator, author: current.sources[0].author },
+        ]),
+      ).values(),
+    ].sort((a, b) => a.author.localeCompare(b.author, 'en')),
     tracks: visible.map(({ id, current }) => ({
       id,
       actor: current.hypotheses[0].actors[0],

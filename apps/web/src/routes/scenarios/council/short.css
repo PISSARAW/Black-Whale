@@ -1,0 +1,114 @@
+@media (min-width: 740px) and (max-height: 558px) {
+  #hs-influence .cb-council {
+    min-height: calc(330px - var(--header-height));
+  }
+  #hs-influence .cb-tools {
+    height: 35px;
+  }
+  #hs-influence .cb-tools button {
+    min-height: 31px;
+  }
+  #hs-influence .cb-question {
+    top: 50%;
+    width: 30%;
+    left: 17px;
+  }
+  #hs-influence .cb-question h1 {
+    font-size: clamp(16px, 4.2vh, 20px);
+    margin: 3px 0 6px;
+    max-width: 260px;
+  }
+  #hs-influence .cb-question .cb-source {
+    min-height: 22px;
+  }
+  #hs-influence .cb-question .cb-camp {
+    font-size: 12px;
+    min-height: 27px;
+  }
+  #hs-influence .cb-decisions {
+    flex-direction: row;
+    margin-top: 8px;
+    gap: 4px;
+  }
+  #hs-influence .cb-decisions button {
+    flex: 1;
+    padding: 4px 6px;
+    gap: 6px;
+    min-height: 33px;
+    font-size: 12px;
+    justify-content: center;
+  }
+  #hs-influence .cb-decisions button svg {
+    display: none;
+  }
+  #hs-influence .cb-decisions b {
+    font-size: 10px;
+    min-width: 17px;
+    height: 17px;
+  }
+  #hs-influence .cb-legend {
+    display: none;
+  }
+  #hs-influence .cb-time {
+    height: 36px;
+    padding: 0 10px;
+  }
+  #hs-influence .cb-summary {
+    min-height: 42px;
+  }
+  #hs-influence .cb-result small {
+    display: none;
+  }
+  #hs-influence .cb-salon .drawer {
+    max-height: calc(100% - 14px);
+    top: 7px;
+    transform: none;
+    width: 29%;
+    padding: 5px 12px;
+  }
+  #hs-influence .cb-salon .drawer .plot {
+    display: none;
+  }
+  #hs-influence .cb-salon .cb-tag {
+    font-size: 10px;
+    min-height: 18px;
+    padding: 1px 5px;
+  }
+  #hs-influence .cb-salon .cb-tag b {
+    font-size: 9px;
+  }
+  #hs-influence .cb-salon .cb-knot {
+    margin-top: 9px;
+    width: 27px;
+    height: 27px;
+  }
+  #hs-influence .cb-lens {
+    bottom: 5px;
+    right: 5px;
+  }
+  #hs-influence .cb-lens button {
+    width: 31px;
+    height: 31px;
+  }
+  #hs-influence .inspecting .cb-lens {
+    left: 6px;
+    right: auto;
+  }
+}
+@media (max-width: 739px) and (max-height: 740px) {
+  #hs-influence .cb-salon {
+    --reserved: 130px;
+  }
+  #hs-influence .cb-question h1 {
+    font-size: 17px;
+  }
+  #hs-influence .cb-question .cb-source {
+    font-size: 10px;
+  }
+}
+@media (min-width: 740px) and (max-aspect-ratio: 1/1) {
+  #hs-influence .cb-question {
+    top: 26%;
+    left: 18px;
+  }
+}

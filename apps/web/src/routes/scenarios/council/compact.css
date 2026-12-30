@@ -1,0 +1,378 @@
+@container atlas (max-width:980px) {
+  #hs-influence .cb-summary {
+    gap: 9px;
+    padding-inline: 12px;
+  }
+  #hs-influence .cb-summary .cb-result {
+    padding: 7px 9px;
+    gap: 7px;
+  }
+  #hs-influence .cb-summary .cb-explain {
+    font-size: 0;
+    gap: 0;
+    min-width: 28px;
+  }
+  #hs-influence .cb-tools {
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  #hs-influence .cb-lens {
+    bottom: 11px;
+    right: 11px;
+  }
+  #hs-influence .cb-legend {
+    font-size: 11px;
+    gap: 10px;
+  }
+  #hs-influence .cb-question {
+    width: 226px;
+  }
+  #hs-influence .cb-question .cb-source {
+    gap: 5px;
+    font-size: 11px;
+  }
+  #hs-influence .cb-question h1 {
+    font-size: 23px;
+  }
+  #hs-influence .cb-decisions {
+    margin-top: 10px;
+  }
+  #hs-influence .cb-decisions button {
+    min-height: 40px;
+  }
+}
+@container atlas (max-width:739px) {
+  #hs-influence .cb-tools {
+    height: 42px;
+  }
+  #hs-influence .cb-tools button {
+    min-width: 34px;
+    padding: 0 6px;
+  }
+  #hs-influence .cb-tools button span {
+    display: none;
+  }
+  #hs-influence .cb-tools .cb-title {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #hs-influence .cb-council {
+    min-height: 538px;
+  }
+  #hs-influence .cb-salon {
+    display: flex;
+    flex-direction: column;
+    --reserved: 141px;
+  }
+  #hs-influence .cb-salon canvas {
+    height: calc(100% - var(--reserved));
+    top: var(--reserved);
+  }
+  #hs-influence .cb-council:is(.split, .bare) .cb-salon {
+    --reserved: 0px;
+  }
+  #hs-influence .cb-salon:after {
+    display: none;
+  }
+  #hs-influence .cb-question {
+    order: -1;
+    background: #0b1920;
+    position: static;
+    width: 100%;
+    transform: none;
+    padding: 7px 15px 10px;
+    height: var(--reserved);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #hs-influence .cb-question h1 {
+    margin: 4px 0 9px;
+    font-size: clamp(17px, 5cqw, 22px);
+    line-height: 1.23;
+    max-width: 490px;
+    text-wrap: pretty;
+  }
+  #hs-influence .cb-question .cb-source span,
+  #hs-influence .cb-camp > span:last-of-type {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  #hs-influence .cb-question .cb-source {
+    max-width: 60%;
+    white-space: nowrap;
+    min-height: 20px;
+    font-size: 11px;
+  }
+  #hs-influence .cb-question .cb-camp {
+    position: absolute;
+    top: 3px;
+    right: 13px;
+    font-size: 11px;
+    gap: 5px;
+    max-width: 39%;
+    white-space: nowrap;
+    overflow: hidden;
+    min-height: 29px;
+  }
+  #hs-influence .cb-camp .scenario-face {
+    display: none;
+  }
+  #hs-influence .cb-decisions {
+    flex-direction: row;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    gap: 7px;
+    margin-top: auto;
+  }
+  #hs-influence .cb-decisions button {
+    padding: 5px 9px;
+    flex: 1;
+    gap: 7px;
+    font-size: 13px;
+  }
+  #hs-influence .cb-decisions b {
+    font-size: 11px;
+    min-width: 18px;
+    height: 19px;
+  }
+  #hs-influence .cb-lens button {
+    width: 34px;
+    height: 34px;
+  }
+  #hs-influence .cb-lens {
+    right: 7px;
+    bottom: 7px;
+  }
+  #hs-influence .cb-legend {
+    left: 7px;
+    bottom: 9px;
+    background: #06121bea;
+    color: #eef4f3;
+    border-radius: 5px;
+    padding: 8px;
+    font-size: 10px;
+    gap: 8px;
+  }
+  #hs-influence .cb-legend i {
+    width: 12px;
+  }
+  #hs-influence .cb-legend span {
+    gap: 3px;
+  }
+  #hs-influence .cb-salon :is(.cb-tag, .cb-knot) {
+    margin-top: var(--reserved);
+  }
+  #hs-influence .cb-salon .cb-tag {
+    font-size: 11px;
+    gap: 0;
+    padding: 2px 6px;
+    max-width: 40%;
+    min-height: 24px;
+    transform: translate(-50%, 3px);
+  }
+  #hs-influence .cb-tag > span {
+    display: flex;
+    align-items: baseline;
+    max-width: 100%;
+  }
+  #hs-influence .cb-tag span span,
+  #hs-influence .cb-tag small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  #hs-influence .cb-tag b {
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  #hs-influence .cb-salon .cb-knot {
+    width: 31px;
+    height: 31px;
+  }
+  #hs-influence .cb-salon .drawer {
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: var(--reserved);
+    border: 0;
+    width: 100%;
+    transform: none;
+    border-radius: 0;
+    padding: 9px 16px;
+    max-height: none;
+  }
+  #hs-influence .cb-council.inspecting .cb-salon {
+    --reserved: 202px;
+  }
+  #hs-influence .cb-salon .drawer .divider {
+    display: none;
+  }
+  #hs-influence .cb-salon .drawer .fact {
+    display: inline-flex;
+    font-size: 11.5px;
+    min-height: 31px;
+    width: auto;
+    padding: 2px 6px;
+    border: 0;
+    gap: 4px;
+  }
+  #hs-influence .cb-salon .drawer .fact svg:first-child {
+    display: none;
+  }
+  #hs-influence .cb-salon .drawer .idline {
+    min-height: 34px;
+  }
+  #hs-influence .cb-salon .drawer .analysis-text {
+    margin: 4px 0 7px;
+    line-height: 1.32;
+  }
+  #hs-influence .cb-salon .drawer .plot {
+    display: none;
+  }
+  #hs-influence .cb-loading {
+    inset: var(--reserved) 0 0;
+  }
+  #hs-influence .cb-time {
+    padding: 0 10px;
+    gap: 5px;
+    height: 43px;
+  }
+  #hs-influence .cb-time output {
+    font-size: 10px;
+    min-width: 65px;
+  }
+  #hs-influence .cb-time button {
+    height: 31px;
+    width: 31px;
+  }
+  #hs-influence .cb-track {
+    margin-inline: 9px;
+  }
+  #hs-influence .cb-summary {
+    gap: 0;
+    min-height: 65px;
+    padding: 0 5px;
+  }
+  #hs-influence .cb-summary .cb-result {
+    display: grid;
+    grid-template-columns: 24px auto;
+    grid-template-rows: auto auto;
+    font-size: 11.5px;
+    gap: 2px 5px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 6px;
+    align-items: center;
+  }
+  #hs-influence .cb-summary .cb-result .scenario-face {
+    width: 23px !important;
+    height: 23px !important;
+    grid-row: 1/3;
+  }
+  #hs-influence .cb-summary .cb-result span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #hs-influence .cb-result small {
+    display: none;
+  }
+  #hs-influence .cb-result b {
+    font-size: 12px;
+    margin: 0;
+  }
+  #hs-influence .cb-summary .cb-explain {
+    min-width: 23px;
+  }
+  #hs-influence .cb-return {
+    top: 211px;
+    bottom: auto;
+    left: auto;
+    right: 10px;
+    transform: none;
+    height: 34px;
+    font-size: 12px;
+  }
+}
+@container atlas (max-width:649px) {
+  #hs-influence .cb-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  #hs-influence .cb-split:after {
+    inset: 50% 0 auto;
+    width: 100%;
+    height: 1px;
+  }
+  #hs-influence .cb-split button {
+    margin: 6px 0;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+}
+@container atlas (max-width:374px) {
+  #hs-influence .cb-salon .cb-tag {
+    font-size: 10px;
+    max-width: 41%;
+    padding-inline: 5px;
+  }
+  #hs-influence .cb-tools {
+    gap: 0;
+    padding-inline: 3px;
+  }
+  #hs-influence .cb-tools button {
+    min-width: 31px;
+    padding: 0 4px;
+  }
+  #hs-influence .cb-tools .cb-title {
+    font-size: 12px;
+  }
+  #hs-influence .cb-legend {
+    gap: 4px;
+  }
+  #hs-influence .cb-legend i {
+    width: 9px;
+  }
+  #hs-influence .cb-lens {
+    right: 4px;
+  }
+  #hs-influence .cb-summary .cb-result {
+    padding: 4px;
+    grid-template-columns: 1fr;
+  }
+  #hs-influence .cb-summary .cb-result .scenario-face {
+    display: none;
+  }
+  #hs-influence .cb-question .cb-camp {
+    max-width: 36%;
+  }
+  #hs-influence .cb-decisions button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-height: 660px) and (min-width: 740px) {
+  #hs-influence .cb-question h1 {
+    margin: 3px 0 9px;
+    font-size: 22px;
+  }
+  #hs-influence .cb-decisions button {
+    min-height: 37px;
+  }
+  #hs-influence .cb-decisions {
+    margin-top: 7px;
+  }
+  #hs-influence .cb-summary {
+    min-height: 56px;
+  }
+  #hs-influence .cb-summary .cb-result {
+    padding-block: 3px;
+  }
+  #hs-influence .cb-legend {
+    bottom: 8px;
+  }
+}

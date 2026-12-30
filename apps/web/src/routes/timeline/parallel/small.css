@@ -1,0 +1,433 @@
+@media (max-height: 790px) {
+  .sync-page {
+    & .captionbar {
+      min-height: 42px;
+    }
+    & .legend {
+      margin-top: 2rem;
+    }
+    & .legend h2 {
+      margin: 0.5rem 0;
+    }
+    & .legend p {
+      -webkit-line-clamp: 2;
+    }
+    & .story-links {
+      margin-top: 0.55rem;
+    }
+    & .transport {
+      height: 47px;
+    }
+    & .overview {
+      min-height: 40px;
+    }
+  }
+}
+@media (min-width: 1101px) and (max-width: 1260px) {
+  .sync-page {
+    & .commands {
+      gap: 0.9rem;
+    }
+    & .filter-btn span {
+      display: none;
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .sync-page {
+    & .commands {
+      height: 51px;
+      gap: 1.35rem;
+    }
+    & .commands form {
+      height: 39px;
+      border-radius: 9px;
+    }
+    & .legend {
+      width: 49%;
+      margin-left: 3.1vw;
+    }
+    & .picture {
+      left: 32%;
+    }
+    & .screen .shade {
+      background:
+        linear-gradient(90deg, #081218f0 1%, #081218b0 38%, transparent 69%),
+        linear-gradient(#0410187d, transparent 35%, transparent 65%, #07131d90);
+    }
+    & .inspect .picture,
+    & .sea .picture {
+      left: 0;
+    }
+    & .transport {
+      font-size: 0.77rem;
+    }
+    & .scale-picker,
+    & .count {
+      gap: 1rem;
+    }
+    & .jump-link span {
+      display: none;
+    }
+    & .commands > button {
+      font-size: 0.8rem;
+    }
+    & .story-links {
+      gap: 1rem;
+    }
+  }
+}
+@media (max-width: 840px) {
+  .sync-page {
+    & .strip {
+      --gutter: 158px;
+    }
+    & .track-name {
+      padding: 0 0.4rem 0 0.65rem;
+    }
+    & .track-name .isolate {
+      font-size: 0.76rem;
+      gap: 0.45rem;
+    }
+    & .commands {
+      padding: 0 0.95rem;
+      gap: 1.1rem;
+    }
+    & .cross-btn span,
+    & .filter-btn span,
+    & .count a span,
+    & .count > span {
+      display: none;
+    }
+    & .captionbar {
+      padding: 0 1rem;
+    }
+    & .legend {
+      margin-left: 1.5rem;
+    }
+    & .legend h2 {
+      font-size: 1.6rem;
+    }
+    & .legend p {
+      -webkit-line-clamp: 2;
+    }
+    & .story-links a {
+      font-size: 0.74rem;
+      line-height: 1.2;
+    }
+    & .scale-picker {
+      gap: 0.8rem;
+    }
+    & .transport-center {
+      gap: 0.3rem;
+    }
+    & .transport {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+}
+@media (max-width: 660px) {
+  .sync-page {
+    & .workspace {
+      min-height: 620px;
+    }
+    & .commands {
+      justify-content: space-between;
+      height: 45px;
+      padding: 0 12px;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    & .commands .launch {
+      display: flex;
+    }
+    & .commands > button {
+      min-width: 32px;
+    }
+    & .commands form,
+    & .commands.editing > button {
+      display: none;
+    }
+    & .commands.editing form {
+      display: flex;
+      font-size: 16px;
+    }
+    & .hits {
+      font-size: 0.85rem;
+    }
+    & .captionbar {
+      gap: 0.45rem;
+      min-height: 40px;
+      padding: 0 0.9rem;
+    }
+    & .captionbar a,
+    & .captionbar > span,
+    & .wide {
+      display: none;
+    }
+    & .captionbar h1 {
+      font-size: 0.77rem;
+    }
+    & .captionbar form {
+      font-size: 0.74rem;
+      gap: 0.4rem;
+    }
+    & .narrow {
+      display: inline;
+    }
+    & .picture,
+    & .sea .picture {
+      inset: 0 0 23%;
+      mask-image: none;
+    }
+    & .picture :is(img, video) {
+      object-position: 68% 50%;
+    }
+    & .sea .picture :is(img, video) {
+      object-position: 84% 48%;
+    }
+    & .screen .shade {
+      background: linear-gradient(
+        #030d17a1,
+        transparent 20%,
+        transparent 32%,
+        #071016c9 59%,
+        #071016 77%
+      );
+    }
+    & .legend {
+      width: auto;
+      margin: 0;
+      padding: 0 1.15rem 0.8rem;
+      align-self: flex-end;
+    }
+    & .legend h2,
+    & .legend.compact h2 {
+      font-size: clamp(1.34rem, 5.9vw, 1.9rem);
+      line-height: 1.16;
+      margin: 0.45rem 0 0.25rem;
+    }
+    & .legend.compact h2 {
+      font-size: 1.24rem;
+    }
+    & .legend h2 button {
+      -webkit-line-clamp: 2;
+    }
+    & .legend p {
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    & .place {
+      font-size: 0.7rem;
+      gap: 0.6rem;
+    }
+    & .story-links {
+      margin: 0.4rem 0 0;
+      gap: 1rem;
+    }
+    & .story-links button,
+    & .story-links a {
+      font-size: 0.75rem;
+      min-height: 30px;
+    }
+    & .story-links a {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 30px;
+    }
+    & .story-links a svg {
+      display: none;
+    }
+    & .orbit {
+      bottom: auto;
+      top: 44px;
+      right: 13px;
+      font-size: 0.7rem;
+    }
+    & .orbit button,
+    & .orbit span {
+      padding: 0 0.6rem;
+      min-height: 32px;
+    }
+    & .inspect .picture {
+      inset: 0;
+    }
+    & .inspect .orbit {
+      top: auto;
+      bottom: 1rem;
+    }
+    & .transport {
+      min-height: 46px;
+      height: 46px;
+      padding: 0 0.7rem;
+      gap: 0.25rem;
+      font-size: 0.71rem;
+    }
+    & .transport-center {
+      gap: 0.22rem;
+    }
+    & .transport-center .run {
+      width: 30px;
+      height: 30px;
+      min-height: 30px;
+    }
+    & .transport-center button {
+      width: 29px;
+    }
+    & .transport-center button svg {
+      width: 15px;
+    }
+    & .transport-center label {
+      min-width: 28px;
+      font-size: 0.72rem;
+    }
+    & .scale-picker {
+      gap: 0.6rem;
+    }
+    & .count {
+      gap: 0.5rem;
+    }
+    & .count .jump-link {
+      display: none;
+    }
+    & .strip {
+      --gutter: 116px;
+      --ruler: 30px;
+    }
+    & .track-options {
+      font-size: 0.72rem;
+      gap: 0.35rem;
+      padding: 0 0.55rem;
+    }
+    & .track-name {
+      padding: 0 0.3rem 0 0.5rem;
+    }
+    & .track-name .isolate {
+      font-size: 0.66rem;
+      gap: 0.36rem;
+    }
+    & .symbol {
+      width: 25px;
+      height: 25px;
+    }
+    & .mute {
+      display: none;
+    }
+    & .measure button {
+      font-size: 0.65rem;
+    }
+    & .cut {
+      margin: 6px 4px;
+      height: calc(var(--line) - 12px);
+      width: calc(var(--cell) - 8px);
+      gap: 0.32rem;
+    }
+    & .cut span {
+      font-size: 0.63rem;
+      line-height: 1.25;
+      -webkit-line-clamp: 3;
+    }
+    & .cut img {
+      width: 36%;
+    }
+    & .tight .cut:not(.on) span,
+    & .tight .cut.on span {
+      display: -webkit-box;
+    }
+    & .zoom button {
+      min-width: 28px;
+    }
+    & .zoom {
+      font-size: 0.66rem;
+      padding: 0 2px;
+    }
+    & .overview {
+      min-height: 40px;
+      grid-template-columns: var(--gutter) minmax(0, 1fr) 36px;
+    }
+    & .source-index {
+      padding: 2rem 1rem;
+    }
+    & .source-index h2 {
+      font-size: 1.2rem;
+    }
+    & .source-index header a {
+      font-size: 0.76rem;
+    }
+    & .book-row {
+      grid-template-columns: 1fr;
+    }
+    & .book-row p {
+      max-width: none;
+    }
+    & .book-item span {
+      font-size: 0.9rem;
+    }
+  }
+}
+@media (max-width: 375px) {
+  .sync-page {
+    & .count {
+      display: none;
+    }
+    & .transport {
+      padding: 0 0.4rem;
+    }
+    & .scale-picker {
+      gap: 0.45rem;
+    }
+    & .captionbar h1 {
+      font-size: 0.72rem;
+    }
+    & .captionbar button {
+      padding: 5px;
+    }
+    & .tabs {
+      gap: 0.7rem;
+    }
+    & .tabs button {
+      font-size: 0.76rem;
+    }
+  }
+}
+@media (max-height: 720px) {
+  .sync-page {
+    & .legend p {
+      display: none;
+    }
+    & .legend h2 {
+      margin: 0.3rem 0;
+    }
+    & .story-links {
+      margin: 0;
+    }
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .sync-page {
+    & .workspace {
+      min-height: 490px;
+    }
+    & .legend h2 {
+      font-size: 1.2rem;
+    }
+    & .legend {
+      margin-top: 2.1rem;
+    }
+    & .story-links {
+      display: none;
+    }
+    & .transport {
+      height: 40px;
+    }
+    & .commands {
+      height: 42px;
+    }
+    & .screen {
+      min-height: 172px;
+    }
+  }
+}

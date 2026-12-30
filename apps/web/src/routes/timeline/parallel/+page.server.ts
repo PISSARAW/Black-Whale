@@ -1,7 +1,8 @@
 import { parsePathname } from '$lib/i18n/config'
-import { MORENA_STORY, parallelLanes, recapPath, storylines } from '$lib/reading/storylines'
-import { loadParallelTimeline, readingChapterOptions, readingWindow } from '$lib/server/reading'
+import { parallelLanes, recapPath, storylines } from '$lib/reading/storylines'
+import { readingWindow } from '$lib/server/reading'
 import { readSpoilerLimit } from '$lib/server/spoiler'
+import { soundtrack } from './score.server'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
@@ -11,20 +12,14 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     url.searchParams.get('chapter'),
     readSpoilerLimit(cookies),
   )
-  const lanes = parallelLanes.map((id) => ({
-    id,
-    label:
-      id === MORENA_STORY && chapter >= storylines[id].first
-        ? 'Morena–Borksen'
-        : storylines[id][locale],
-    recapHref: recapPath(id, chapter),
-  }))
-
-  return {
-    chapter,
-    max,
-    ...readingChapterOptions('parallel', max),
-    lanes,
-    rows: await loadParallelTimeline(chapter, locale),
-  }
+  const score = await soundtrack(chapter, locale)
+  const options = Array.from({ length: Math.max(0, max - 339) }, (_, i) => i + 340)
+  const lanes = parallelLanes
+    .filter((id) => score.rows.some((row) => row.groups.some((g) => g.id === id)))
+    .map((id) => ({
+      id,
+      label: storylines[id][locale],
+      recapHref: recapPath(id, chapter),
+    }))
+  return { chapter, max, options, lanes, fr: locale === 'fr', ...score }
 }

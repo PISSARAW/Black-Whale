@@ -5,7 +5,8 @@ import { Workshop, dispose } from '$lib/war/knowledge/room/workshop'
 import { shell } from '$lib/war/knowledge/room/shell'
 import { furnish } from '$lib/war/knowledge/room/furniture'
 import type { Stage, SetName } from '$lib/war/knowledge/setting'
-import type { Entry } from './entries'
+import type { Entry as Article } from './entries'
+type Entry = Pick<Article, 'places' | 'story' | 'id' | 'where' | 'image' | 'joint' | 'people'>
 export type View = { orbit: boolean; angle: number; elevation: number; scale: number }
 function venue(e: Entry): SetName | undefined {
   const pos = e.places[0]?.id ?? ''

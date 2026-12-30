@@ -1,5 +1,14 @@
+import type { Snippet } from 'svelte'
 import type { PageData } from '../../mysteries/[slug]/$types'
 import { actorName, preferredPair } from './library'
+
+// Only the canonical theory route loads the scenario, voting and discussion data.
+export type FullTheory = {
+  assessment: Snippet
+  investigation: Snippet
+  appendix: Snippet
+  discussion: boolean
+}
 
 export type Track = PageData['cards'][number]
 export type NotebookLocale = 'fr' | 'en'

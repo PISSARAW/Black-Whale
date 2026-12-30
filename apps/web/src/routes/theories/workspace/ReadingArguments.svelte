@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { theoryLabel } from './labels'
   import { locale } from '$lib/i18n'
   import { commentLink } from '$lib/redditComment'
   import type { Revision } from '$lib/server/theories/registry'
@@ -8,10 +9,11 @@
   const fr = $derived($locale === 'fr')
   const points = $derived([...(row.sourceArguments ?? []), ...(row.redditReview?.supplement ?? [])])
   const primary = $derived(row.sources[0])
+  const firstVideo = $derived(points.find((point) => 'startSeconds' in point.passage))
+  const firstWritten = $derived(points.find((point) => point.passage.kind === 'text'))
   const timed = $derived(points.some((p) => p.passage.kind === 'timed-summary'))
-  const captions = $derived(points.some((p) => p.passage.kind === 'transcript'))
   const labels = {
-    alternative: { fr: 'Autre interprétation', en: 'Alternative reading' },
+    alternative: { fr: 'Autre interprétation', en: 'Alternative' },
     objection: { fr: 'Objection', en: 'Objection' },
     support: { fr: 'Argument', en: 'Argument' },
   }
@@ -28,17 +30,44 @@
 
 <section class="reasoning" aria-labelledby="reader-arguments">
   <h2 id="reader-arguments">{fr ? 'Le raisonnement' : 'The reasoning'}</h2>
-  {#if row.redditReview?.note}<p>{row.redditReview.note[$locale]}</p>{/if}
-  {#if timed}
-    <p class="origin">
+  {#if row.redditReview}
+    <p class="origin" id="reddit-passages">
       {fr
-        ? 'Ces arguments et minutages proviennent d’un résumé fourni à la rédaction. La vidéo n’a pas pu être vérifiée directement.'
-        : 'These arguments and timestamps come from a supplied summary. The video could not be verified directly.'}
+        ? 'Les repères § comptent les blocs de texte du billet, titres et listes compris, hors images seules. Ces reformulations ne changent pas le score.'
+        : '§ counts text blocks in the post including headings and list items, excluding standalone images. These paraphrases do not affect the score.'}
+      {#if row.redditReview.comment}
+        <a
+          href={commentLink(primary.url, row.redditReview.comment)}
+          target="_blank"
+          rel="noreferrer">{fr ? 'Commentaire d’origine' : 'Original comment'} ↗</a
+        >
+      {/if}
     </p>
   {/if}
+  {#if primary.platform === 'note'}
+    <p class="origin">
+      {fr
+        ? 'Les repères japonais indiquent un titre ou un terme à rechercher dans le texte.'
+        : 'Japanese pointers identify a heading or search term in the text.'}
+    </p>
+  {/if}
+  {#if row.redditReview?.note}<p>{row.redditReview.note[$locale]}</p>{/if}
   {#each points as point, index (point.id)}
     {@const ref = pointer(point)}
-    <p>
+    {#if point === firstVideo}
+      <p class="origin" id="video-passages">
+        {#if timed}
+          {fr
+            ? 'Ces arguments et minutages viennent d’un résumé fourni à la rédaction. Nous n’avons pas pu vérifier directement la vidéo. Le score éditorial reste inchangé.'
+            : 'These arguments and timestamps come from a supplied summary. We could not independently verify the video. The editorial score is unchanged.'}
+        {:else}
+          {fr
+            ? 'Sélection de passages reformulés à partir des sous-titres automatiques. Les minutages sont approximatifs. Ces arguments ne modifient pas le score éditorial.'
+            : 'Selected passages paraphrased from automatic captions. Timestamps are approximate. These arguments do not affect the editorial score.'}
+        {/if}
+      </p>
+    {/if}
+    <p id={point === firstWritten ? 'written-passages' : undefined}>
       {#if point.stance !== 'support'}<strong>{labels[point.stance][$locale]} · </strong>{/if}
       {point.premise[$locale]}
       {point.reasoning[$locale]}<sup
@@ -47,7 +76,10 @@
           target="_blank"
           rel="noreferrer"
           title={ref.text}
-          aria-label={'Passage ' + (index + 1) + ' · ' + ref.text}>{index + 1}</a
+          aria-label={'startSeconds' in point.passage
+            ? (fr ? 'Voir sur YouTube à ' : $theoryLabel('Watch on YouTube at') + ' ') + ref.text
+            : 'Passage ' + (index + 1) + ' · ' + ref.text}
+          >{'startSeconds' in point.passage ? ref.text : index + 1}</a
         ></sup
       >
     </p>
@@ -59,19 +91,9 @@
       >
       <p>
         {fr
-          ? 'Les arguments sont reformulés à partir des sources citées.'
-          : 'Arguments are paraphrased from the cited sources.'}
-        {#if captions}{fr
-            ? 'Les minutages issus des sous-titres automatiques sont approximatifs.'
-            : 'Timestamps from automatic captions are approximate.'}{/if}
+          ? 'Ces reformulations ne modifient pas le score éditorial.'
+          : 'These paraphrases do not affect the editorial score.'}
       </p>
-      {#if row.redditReview?.comment}
-        <a
-          href={commentLink(primary.url, row.redditReview.comment)}
-          target="_blank"
-          rel="noreferrer">{fr ? 'Commentaire d’origine' : 'Original comment'} ↗</a
-        >
-      {/if}
       <ol>
         {#each points as point (point.id)}
           {@const ref = pointer(point)}

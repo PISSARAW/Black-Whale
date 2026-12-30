@@ -1,11 +1,15 @@
 <script lang="ts">
+  import { theoryLabel } from './labels'
   import { page } from '$app/state'
   import { goto } from '$app/navigation'
   import { tick } from 'svelte'
-  import { link, locale } from '$lib/i18n'
-  import type { PageData } from '../../mysteries/[slug]/$types'
+  import { link, locale, theoryEdition } from '$lib/i18n'
+  import { theoryTag } from '$lib/i18n/theoryPath'
+  import type { PageServerData as PageData } from '../../mysteries/[slug]/$types'
   import { duelPath } from './library'
   import {
+    type Track,
+    type FullTheory,
     chapterLinks,
     comparisonTarget,
     notebookPath,
@@ -26,7 +30,8 @@
   import Icon from './Icon.svelte'
   import './notebook.css'
 
-  let { data }: { data: PageData } = $props()
+  let { data, fullTheory }: { data: PageData; fullTheory?: FullTheory } = $props()
+  const documentId = $derived(fullTheory ? data.reading?.entry.id : undefined)
   const reading = $derived(!!data.reading)
   let mobile = $state<'tracks' | 'paper' | 'notes'>('paper')
   let left = $state(true)
@@ -38,8 +43,8 @@
   const selection = $derived(
     selectPair(
       data.cards,
-      page.url.searchParams.get('track'),
-      page.url.searchParams.get('compare'),
+      documentId ?? page.url.searchParams.get('track'),
+      documentId ? null : page.url.searchParams.get('compare'),
     ),
   )
   const active = $derived(selection.active)
@@ -50,15 +55,24 @@
   const opponent = $derived(other ?? comparisonTarget(cards, activeId, recent))
   const pinned = $derived($settings.favorites.includes(data.slug))
   const favorite = $derived($favorites.includes(active.id))
-  const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
+  const date = $derived(
+    new Intl.DateTimeFormat($theoryEdition ? theoryTag($theoryEdition) : $locale, {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }),
+  )
   const chapters = $derived(chapterLinks(active, data.reading?.atomicHypotheses))
   const offsets: Record<string, number> = {}
   async function jumpToSection(id: string) {
     mobile = 'paper'
+    if (fullTheory && page.url.hash !== '#' + id) {
+      await goto('#' + id, { noScroll: true, keepFocus: true })
+      return
+    }
     await tick()
     const target = document.getElementById(id)
     if (!target) return
-    const heading = target.querySelector('h3') ?? target
+    const heading = target.querySelector<HTMLElement>(':scope > :is(h2,h3)') ?? target
     heading.tabIndex = -1
     heading.focus({ preventScroll: true })
     target.scrollIntoView({ block: 'start' })
@@ -72,6 +86,16 @@
     view.addEventListener('scroll', save)
     return { destroy: () => view.removeEventListener('scroll', save) }
   }
+  // The reader scrolls independently of the page, including on a direct fragment load.
+  $effect(() => {
+    const hash = page.url.hash.slice(1)
+    if (!hash || !data.reading || other) return
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(hash)
+      if (target?.closest('.bw-reader')) void jumpToSection(hash)
+    })
+    return () => cancelAnimationFrame(frame)
+  })
   const tracks = $derived(
     data.cards.map((c) => ({
       id: c.id,
@@ -82,7 +106,10 @@
     })),
   )
   const locationFor = (ids: string[]) => $link(notebookPath(data, ids, reading))
-  const picked = (id: string) => locationFor(nextSelection(id, active.id, other?.id))
+  const picked = (card: Track) =>
+    fullTheory
+      ? $link(card.path + data.suffix)
+      : locationFor(nextSelection(card.id, active.id, other?.id))
   const tabs = [
     { key: 'tracks', fr: 'Pistes', en: 'Theories', icon: 'list' },
     { key: 'paper', fr: 'Carnet', en: 'Notebook', icon: 'book' },
@@ -90,6 +117,7 @@
   ] as const
 
   function changeMode(read: boolean) {
+    if (read && fullTheory) return
     if (other) lastComparison = [active.id, other.id]
     void goto($link(notebookPath(data, [active.id], read)), { noScroll: true, keepFocus: true })
   }
@@ -105,7 +133,9 @@
     await tick()
     document.getElementById((open ? 'collapse-' : 'open-') + panel)?.focus({ preventScroll: true })
   }
-  $effect(() => remember(data.slug))
+  $effect(() => {
+    if (data.slug) remember(data.slug)
+  })
   $effect(() => {
     if (!listHeight || !trackList) return
     const position = cards.findIndex((card) => card.id === activeId)
@@ -119,9 +149,10 @@
 
 <Workspace
   chapter={data.chapter}
-  {reading}
+  reading={data.slug ? reading : undefined}
+  arenaPath={fullTheory ? '/theories/arena?chapter=' + data.chapter + '&a=' + active.id : undefined}
   onChangeMode={changeMode}
-  {tracks}
+  tracks={data.slug ? tracks : []}
   reference="dossier-sources"
   onShowPaper={() => (mobile = 'paper')}
 >
@@ -137,8 +168,8 @@
             id="open-tracks"
             aria-controls="notebook-tracks"
             aria-expanded="false"
-            title={fr ? 'Ouvrir les pistes' : 'Open theories'}
-            aria-label={fr ? 'Ouvrir les pistes' : 'Open theories'}
+            title={fr ? 'Ouvrir les pistes' : $theoryLabel('Open theories')}
+            aria-label={fr ? 'Ouvrir les pistes' : $theoryLabel('Open theories')}
             onclick={() => toggle('tracks')}><Icon name="openLeft" /></button
           >
         {/if}
@@ -148,8 +179,8 @@
             id="open-notes"
             aria-controls="notebook-notes"
             aria-expanded="false"
-            title={fr ? 'Ouvrir les repères' : 'Open references'}
-            aria-label={fr ? 'Ouvrir les repères' : 'Open references'}
+            title={fr ? 'Ouvrir les repères' : $theoryLabel('Open references')}
+            aria-label={fr ? 'Ouvrir les repères' : $theoryLabel('Open references')}
             onclick={() => toggle('notes')}><Icon name="openRight" /></button
           >
         {/if}
@@ -166,7 +197,7 @@
     <div
       class="bw-pill mobile-tabs"
       role="group"
-      aria-label={fr ? 'Panneaux du carnet' : 'Notebook panels'}
+      aria-label={fr ? 'Panneaux du carnet' : $theoryLabel('Notebook panels')}
     >
       {#each tabs as tab (tab.key)}
         <button
@@ -178,22 +209,28 @@
         </button>
       {/each}
     </div>
-    <nav class="bw-panel tracks" id="notebook-tracks" aria-label={fr ? 'Pistes' : 'Theories'}>
+    <nav
+      class="bw-panel tracks"
+      id="notebook-tracks"
+      aria-label={fr ? 'Pistes' : $theoryLabel('Theories')}
+    >
       <header>
-        <h2>{fr ? 'Pistes' : 'Theories'}</h2>
-        <button
-          class="bw-small pin"
-          title={fr ? 'Dossier favori' : 'Favorite topic'}
-          aria-label={fr ? 'Dossier favori' : 'Favorite topic'}
-          aria-pressed={pinned}
-          onclick={() => bookmark(data.slug)}
-          ><Icon name="bookmark" size={16} filled={pinned} /></button
-        >
+        <h2>{fr ? 'Pistes' : $theoryLabel('Theories')}</h2>
+        {#if data.slug}
+          <button
+            class="bw-small pin"
+            title={fr ? 'Dossier favori' : $theoryLabel('Favorite topic')}
+            aria-label={fr ? 'Dossier favori' : $theoryLabel('Favorite topic')}
+            aria-pressed={pinned}
+            onclick={() => bookmark(data.slug)}
+            ><Icon name="bookmark" size={16} filled={pinned} /></button
+          >
+        {/if}
         <button
           id="collapse-tracks"
           class="bw-small fold"
-          aria-label={fr ? 'Replier les pistes' : 'Collapse theories'}
-          title={fr ? 'Replier les pistes' : 'Collapse theories'}
+          aria-label={fr ? 'Replier les pistes' : $theoryLabel('Collapse theories')}
+          title={fr ? 'Replier les pistes' : $theoryLabel('Collapse theories')}
           aria-expanded="true"
           aria-controls="notebook-tracks"
           onclick={() => toggle('tracks')}><Icon name="collapseLeft" size={17} /></button
@@ -202,7 +239,7 @@
       <div class="track-list" bind:this={trackList} bind:clientHeight={listHeight}>
         {#each cards as card (card.id)}
           <a
-            href={picked(card.id)}
+            href={picked(card)}
             aria-current={card.id === active.id ? 'page' : undefined}
             title={card.title[$locale]}
             aria-label={card.title[$locale]}
@@ -222,7 +259,7 @@
       <article class="bw-panel paper" class:full={reading && !other} id="notebook-paper">
         <div class="bar">
           <a href={$link('/theories?chapter=' + data.chapter)}
-            ><Icon name="book" size={15} />{fr ? 'Théories' : 'Theories'}</a
+            ><Icon name="book" size={15} />{fr ? 'Théories' : $theoryLabel('Theories')}</a
           >
           <Icon name="right" size={13} />
           <span
@@ -235,7 +272,7 @@
                 : 'Notebook'}</span
           >
           {#if data.reading && !other}
-            <ReadingContents reading={data.reading} {jumpToSection} />
+            <ReadingContents reading={data.reading} {jumpToSection} {fullTheory} />
           {/if}
           {#if opponent}
             <button
@@ -265,7 +302,7 @@
           />
         {:else if data.reading}
           <div class="bw-reader" use:resumeReading>
-            <Reading {data} {active} reading={data.reading} {chapters} />
+            <Reading {data} {active} reading={data.reading} {chapters} {fullTheory} />
           </div>
         {:else}
           <div class="claim">
@@ -277,7 +314,8 @@
             </h3>
             <button
               class="bw-small"
-              aria-label={(fr ? 'Favori · ' : 'Favorite · ') + active.title[$locale]}
+              aria-label={(fr ? 'Favori · ' : $theoryLabel('Favorite') + ' · ') +
+                active.title[$locale]}
               aria-pressed={favorite}
               onclick={() => toggleFavorite(active.id)}
             >
@@ -296,12 +334,12 @@
     {/key}
     <aside class="bw-panel notes" id="notebook-notes">
       <header>
-        <h2>{fr ? 'Repères' : 'References'}</h2>
+        <h2>{fr ? 'Repères' : $theoryLabel('References')}</h2>
         <button
           id="collapse-notes"
           class="bw-small fold"
-          aria-label={fr ? 'Replier les repères' : 'Collapse references'}
-          title={fr ? 'Replier les repères' : 'Collapse references'}
+          aria-label={fr ? 'Replier les repères' : $theoryLabel('Collapse references')}
+          title={fr ? 'Replier les repères' : $theoryLabel('Collapse references')}
           aria-expanded="true"
           aria-controls="notebook-notes"
           onclick={() => toggle('notes')}><Icon name="collapseRight" size={17} /></button
@@ -339,8 +377,8 @@
           >
           <p>
             {fr
-              ? 'Cette note résume les indices et les objections disponibles à ce chapitre. Elle ne donne pas une probabilité.'
-              : 'This score weighs the evidence and objections available at this chapter. It is not a probability.'}
+              ? 'Évaluation éditoriale des indices disponibles à ce chapitre. Ce score ne mesure pas une probabilité.'
+              : 'An editorial assessment of the evidence available at this chapter. The score is not a probability.'}
           </p>
         </details>
       {/if}

@@ -4,7 +4,8 @@ import { scenario } from './scenario.server'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { parsePathname } from '$lib/i18n/config'
 import { error, type ServerLoad } from '@sveltejs/kit'
-import { mysteryLinks } from '$lib/server/theories/mysteries'
+import { notebookContext } from '$lib/server/theories/notebook'
+import { mysteriesAt } from '$lib/server/theories/mysteries'
 import { creatorSlug } from '$lib/server/community/profiles'
 import { theories } from '$lib/server/theories/catalog'
 import { theoryPath } from '$lib/server/theories/paths'
@@ -19,8 +20,23 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   const entry = theory && registryAt([theory], chapter)[0]
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
+  const topics = mysteriesAt(chapter).filter((topic) =>
+    topic.rows.some((row) => row.id === entry.id),
+  )
+  const topic = topics[0] ?? {
+    slug: '',
+    path,
+    question: entry.current.title,
+    intro: entry.current.summary,
+    rows: [entry],
+  }
+  const [reading, notebook] = await Promise.all([
+    theoryReading(entry, chapter, parsePathname(url.pathname).locale),
+    notebookContext(topic, chapter, latest),
+  ])
   return theoryPresentation(url, {
-    ...(await theoryReading(entry, chapter, parsePathname(url.pathname).locale)),
+    ...reading,
+    notebook,
     scenario:
       url.searchParams.get('whatif') === '1'
         ? scenario(entry.id, chapter, parsePathname(url.pathname).locale)
@@ -32,7 +48,12 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
     discussion: discussionFor(entry.id, chapter, source.url),
     chapter,
     path: theoryPath(entry.id),
-    mysteries: mysteryLinks(chapter, entry.id),
+    mysteries: topics.map(({ path, question, intro, rows }) => ({
+      path,
+      question,
+      intro,
+      count: rows.length,
+    })),
     profile: '/theories/creators/' + creatorSlug(source),
     historical: chapter < latest,
   })

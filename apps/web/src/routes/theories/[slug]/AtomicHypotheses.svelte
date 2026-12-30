@@ -3,13 +3,11 @@
   import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
   import type { Rating } from '$lib/server/theories/credibility'
   let {
-    reader = false,
     ratings = {},
     points,
     fr,
     chapterHref,
   }: {
-    reader?: boolean
     ratings?: Record<string, Rating>
     points: ConnectedHypothesis[]
     fr: boolean
@@ -72,13 +70,10 @@
         : 'The World Model checks the stated condition using positions, times and documented manga facts. A shared place proves neither interaction nor action. An excluded condition leaves other variants open.'}
     </p>
   {/snippet}
-  {#if reader}
-    <details>
-      <summary>{fr ? 'Méthode d’analyse' : 'Review method'}</summary>{@render method()}
-    </details>
-  {:else}
-    {@render method()}
-  {/if}
+  <details>
+    <summary>{fr ? 'Méthode d’analyse' : 'Review method'}</summary>{@render method()}
+  </details>
+
   <ol>
     {#each points as point (point.id)}
       {@const result = point.feasibility}
@@ -86,10 +81,7 @@
       <li id={point.id}>
         <small>{fr ? 'Dès le chapitre' : 'From chapter'} {point.since}</small>
         <h3>
-          <a href={'#' + point.id}
-            >{point.claim[lang]}{#if !reader}
-              <span aria-hidden="true">#</span>{/if}</a
-          >
+          <a href={'#' + point.id}>{point.claim[lang]}</a>
         </h3>
         {#if rating}
           <details class="calculation">
@@ -161,7 +153,7 @@
           </div>
           <p>{rating.decision.reason[lang]}</p>
         {/if}
-        {#if point.review && (reader || !rating?.decision)}
+        {#if point.review}
           <div class="finding">
             <strong class={point.review.verdict}>{labels[point.review.verdict][lang]}</strong>
             {#each point.review.references as ref (ref.number)}
@@ -256,14 +248,11 @@
             {/if}
           </div>
         {/snippet}
-        {#if reader}
-          <details>
-            <summary>{fr ? 'Vérification des conditions' : 'Feasibility check'}</summary
-            >{@render conditions()}
-          </details>
-        {:else}
-          {@render conditions()}
-        {/if}
+        <details>
+          <summary>{fr ? 'Vérification des conditions' : 'Feasibility check'}</summary
+          >{@render conditions()}
+        </details>
+
         {#if point.links.length}
           <details>
             <summary
@@ -312,7 +301,7 @@
               {/each}
             </ul>
           </details>
-        {:else if !reader}
+        {:else}
           <small
             >{fr
               ? 'Aucun lien direct retenu à ce chapitre.'

@@ -117,6 +117,7 @@
       [
         '/scenarios',
         '/theories',
+        '/theories/[slug]',
         '/mysteries/[slug]',
         '/theories/arena',
         '/theories/arena/[comparison]',

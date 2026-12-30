@@ -1,6 +1,6 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
-  import type { PageData } from '../../mysteries/[slug]/$types'
+  import type { PageServerData as PageData } from '../../mysteries/[slug]/$types'
   import { chapterLinks, notebookPath, verdicts, type Track } from './notebook'
   import Portrait from './Portrait.svelte'
   import Icon from './Icon.svelte'
@@ -20,7 +20,8 @@
   const fr = $derived($locale === 'fr')
   let first = $derived(active.id)
   let second = $derived(other?.id ?? cards.find((c) => c.id !== active.id)?.id)
-  const open = (ids: string[]) => $link(notebookPath(data, ids, !!data.reading))
+  const open = (ids: string[]) =>
+    $link(data.slug ? notebookPath(data, ids, !!data.reading) : active.path + data.suffix)
 </script>
 
 <div class="index">

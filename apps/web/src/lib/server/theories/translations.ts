@@ -1,3 +1,4 @@
+import notebookLabels from './notebookLabels.json'
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
 import esClaims from './spanish/claims.json'
@@ -169,6 +170,9 @@ export function theoryPresentation<T extends object>(
   visit(result)
   return {
     ...result,
-    localizedContent: interfaceLabels[code],
+    localizedContent:
+      'notebook' in data
+        ? { ...notebookLabels[code], ...interfaceLabels[code] }
+        : interfaceLabels[code],
   }
 }

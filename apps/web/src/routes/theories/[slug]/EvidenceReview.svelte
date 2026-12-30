@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { theoryLabel } from '../workspace/labels'
   import { theoryChapter, locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   import EvidenceLinks from '../EvidenceLinks.svelte'
@@ -26,7 +27,7 @@
 </script>
 
 {#if all.length}
-  <div role="group" aria-label={fr ? 'Filtrer les arguments' : 'Filter arguments'}>
+  <div role="group" aria-label={fr ? 'Filtrer les arguments' : $theoryLabel('Filter arguments')}>
     {#each filters as filter, i (filter.name[0])}
       {@const count = all.filter((e) => accepts(e.effect, i)).length}
       <button

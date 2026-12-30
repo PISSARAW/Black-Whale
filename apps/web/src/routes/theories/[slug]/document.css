@@ -1,0 +1,93 @@
+.bw-workspace .bw-notebook .paper.full .bw-reader {
+  --surface-void: var(--wing);
+  --line-default: var(--line);
+  --accent-gold: var(--blue);
+  & [id] {
+    scroll-margin-top: 0;
+  }
+  & .result-share {
+    background: var(--wing);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  & .result-share input {
+    color: var(--ink);
+    background-color: var(--sheet);
+    border: 1px solid var(--line);
+    padding: 8px;
+    max-width: 100%;
+  }
+  & .reader-kicker {
+    display: flex;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-weight: 650;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  & .reader-assessment {
+    margin: 20px 0 24px;
+    padding: 16px 20px;
+    background: var(--wing);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  & .reader-assessment small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  & .reader-assessment h2 {
+    margin-block: 4px 8px;
+    color: var(--blue);
+  }
+  & .reader-assessment p {
+    margin: 8px 0 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  & .reader-assessment .reader-links {
+    margin: 12px 0 0;
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 12px;
+    font-weight: 600;
+  }
+  & .answers h2 {
+    font-size: 17px;
+    margin-block: 0 6px;
+  }
+  & .answers p {
+    font-size: 15px;
+    margin: 0 0 4px;
+  }
+  & :is(#whatif, #investigate, .share) :is(select, textarea) {
+    max-width: 100%;
+    border: 1px solid var(--line);
+    background-color: var(--sheet);
+    color: var(--ink);
+    padding: 7px 10px;
+    border-radius: 8px;
+  }
+  & :is(#whatif, #investigate) {
+    border-block-start: 1px solid var(--line);
+    margin-block: 22px;
+    padding-top: 16px;
+  }
+  & :is(#whatif, #investigate) h2 {
+    margin-top: 0;
+  }
+  & :is(#whatif .switch, .share button, .follow-project a) {
+    display: inline-flex;
+    padding: 7px 13px;
+    color: var(--blue);
+    background: var(--pale);
+    border-radius: 24px;
+    font-weight: 600;
+  }
+  & :is(#whatif .switch, .share button, .follow-project a):hover {
+    background-color: var(--active);
+  }
+}

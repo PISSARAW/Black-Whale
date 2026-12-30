@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { locale, link } from '$lib/i18n'
-  import type { PageData } from '../../mysteries/[slug]/$types'
-  import type { Track } from './notebook'
+  import { theoryLabel } from './labels'
+  import { locale, link, theoryEdition } from '$lib/i18n'
+  import { theoryTag } from '$lib/i18n/theoryPath'
+  import type { PageServerData as PageData } from '../../mysteries/[slug]/$types'
+  import type { Track, FullTheory } from './notebook'
   import { notebookPath } from './notebook'
   import Icon from './Icon.svelte'
   import ReadingArguments from './ReadingArguments.svelte'
@@ -9,7 +11,7 @@
   import AtomicHypotheses from '../[slug]/AtomicHypotheses.svelte'
   import EvidenceReview from '../[slug]/EvidenceReview.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
-  import { favorites, toggleFavorite } from '../favorites'
+  import { favorites, toggleFavorite, temporary } from '../favorites'
   import './reading.css'
 
   let {
@@ -17,24 +19,37 @@
     active,
     reading,
     chapters,
+    fullTheory,
   }: {
     data: PageData
     active: Track
     reading: NonNullable<PageData['reading']>
     chapters: Track['references']
+    fullTheory?: FullTheory
   } = $props()
   const fr = $derived($locale === 'fr')
   const entry = $derived(reading.entry)
   const row = $derived(entry.current)
   const author = $derived(row.sources[0])
   const published = $derived(
-    new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }),
+    new Intl.DateTimeFormat($theoryEdition ? theoryTag($theoryEdition) : $locale, {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }),
   )
   const refs = $derived(reading.references)
+  const chapterRefs = $derived([
+    ...new Map(
+      [
+        ...(refs?.chapters ?? []),
+        ...chapters.map(({ number, href }) => ({ path: href, label: 'Ch. ' + number })),
+      ].map((ref) => [ref.path, ref]),
+    ).values(),
+  ])
   const groups = $derived([
     {
       title: fr ? 'Chapitres' : 'Chapters',
-      links: chapters.map(({ number, href }) => ({ path: href, label: 'Ch. ' + number })),
+      links: chapterRefs,
     },
     { title: fr ? 'Scènes' : 'Scenes', links: refs?.events },
     { title: fr ? 'Personnages' : 'Characters', links: refs?.characters },
@@ -43,22 +58,35 @@
   const timeline = $derived(reading.comparison?.timeline ?? [])
   const related = $derived(reading.comparison?.alternatives ?? [])
   function localReference(path: string) {
+    if (fullTheory) return $link(path + data.suffix)
     const target = data.cards.find((card) => card.path === path)
     return $link(target ? notebookPath(data, [target.id], true) : path + data.suffix)
   }
 </script>
 
+{#if fullTheory}
+  <div class="reader-kicker">
+    <span>{row.topic?.[$locale] ?? 'Black Whale 01'}</span><bdi>{entry.id.toUpperCase()}</bdi>
+  </div>
+{/if}
 <div class="reader-title">
   <h1 id="reader-start">{row.title[$locale]}</h1>
   <button
     class="bw-small"
-    aria-label={(fr ? 'Favori · ' : 'Favorite · ') + row.title[$locale]}
+    aria-label={(fr ? 'Favori · ' : $theoryLabel('Favorite') + ' · ') + row.title[$locale]}
     aria-pressed={$favorites.includes(entry.id)}
     onclick={() => toggleFavorite(entry.id)}
   >
     <Icon name="bookmark" filled={$favorites.includes(entry.id)} size={18} />
   </button>
 </div>
+{#if $temporary && $favorites.includes(entry.id)}
+  <small role="status"
+    >{fr
+      ? 'Stockage indisponible, favori temporaire.'
+      : 'Storage unavailable, temporary favorite.'}</small
+  >
+{/if}
 <div class="byline">
   <a href={$link(active.profile + data.suffix)}><bdi>{author.author}</bdi></a>
   <span>· {author.platform}</span>
@@ -66,6 +94,7 @@
 </div>
 <p class="lead">{row.summary[$locale]}</p>
 
+{@render fullTheory?.assessment()}
 {#if row.sourceArguments?.length || row.redditReview}
   <ReadingArguments {row} chapter={data.chapter} />
 {/if}
@@ -74,23 +103,23 @@
 {/if}
 {#if reading.atomicHypotheses.length}
   <AtomicHypotheses
-    reader
     points={reading.atomicHypotheses}
     ratings={entry.assessment.credibility?.ratings}
     {fr}
     chapterHref={localReference}
   />
 {/if}
-<section aria-labelledby="reader-evidence">
+<section id="evidence" aria-labelledby="reader-evidence">
   <h2 id="reader-evidence">{fr ? 'Les indices du manga' : 'Manga evidence'}</h2>
   <EvidenceReview {entry} suffix={data.suffix} />
 </section>
-<section aria-labelledby="reader-sources">
+{@render fullTheory?.investigation()}
+<section id="sources" aria-labelledby="reader-sources">
   <h2 id="reader-sources">{fr ? 'Sources et références' : 'Sources and references'}</h2>
   <p class="origin">
     {fr
-      ? 'Les publications externes peuvent contenir des spoilers.'
-      : 'External publications may contain spoilers.'}
+      ? 'La date et le crédit correspondent à la publication citée. Les liens externes peuvent contenir des spoilers.'
+      : 'The credit and date refer to the cited publication. External links may contain spoilers.'}
   </p>
   {#each row.sources as item (item.url)}
     <div class="source">
@@ -124,6 +153,11 @@
   {#if timeline.length > 1}
     <details>
       <summary>{fr ? 'Chronologie des publications' : 'Publication timeline'}</summary>
+      <p>
+        {fr
+          ? 'Ces dates concernent les publications recensées. Elles ne permettent pas d’identifier l’auteur initial.'
+          : 'These dates cover indexed publications only. They do not establish who first proposed the idea.'}
+      </p>
       {#each timeline as post (post.url)}
         <p>
           {post.published} · <bdi>{post.author}</bdi> ·
@@ -132,25 +166,31 @@
       {/each}
     </details>
   {/if}
-  <details>
-    <summary>{fr ? 'Évolution du score' : 'Score history'}</summary>
-    <ScoreHistory history={entry.history} chapter={data.chapter} assessment={entry.assessment} />
-  </details>
+  {#if !fullTheory}
+    <details>
+      <summary>{fr ? 'Évolution du score' : 'Score history'}</summary>
+      <ScoreHistory history={entry.history} chapter={data.chapter} assessment={entry.assessment} />
+    </details>
+  {/if}
   {#if related.length}
     <details>
-      <summary>{fr ? 'Autres interprétations' : 'Other interpretations'}</summary>
+      <summary>{fr ? 'Autres lectures du même mystère' : 'Other readings of this mystery'}</summary>
       {#each related as other (other.id)}
         <p>
           <a href={localReference(other.path)}>{other.title[$locale]}</a> ·
-          <bdi>{other.source.author}</bdi>
+          <bdi>{other.source.author}</bdi> · {other.source.published}
         </p>
       {/each}
     </details>
   {/if}
-  <div class="reader-end">
+</section>
+{@render fullTheory?.appendix()}
+<div class="reader-end">
+  {#if !fullTheory}
     <a href={$link(active.path + data.suffix)}
       >{fr ? 'Fiche et discussions' : 'Theory page and discussions'} ↗</a
     >
-    <a href="#reader-start">{fr ? 'Haut de page' : 'Back to top'} ↑</a>
-  </div>
-</section>
+  {/if}
+  <a href="#reader-start">{fr ? 'Haut de page' : 'Back to top'} <span aria-hidden="true">↑</span></a
+  >
+</div>

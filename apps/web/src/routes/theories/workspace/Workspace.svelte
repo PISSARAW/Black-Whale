@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { theoryLabel } from './labels'
   import { base } from '$app/paths'
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
@@ -100,7 +101,13 @@
   const listing = $derived('/theories?chapter=' + chapter)
   const duel = $derived(arenaPath ?? '/theories/arena?chapter=' + chapter)
   const themeLabel = $derived(
-    $settings.night ? (fr ? 'Mode jour' : 'Light mode') : fr ? 'Mode nuit' : 'Dark mode',
+    $settings.night
+      ? fr
+        ? 'Mode jour'
+        : $theoryLabel('Light mode')
+      : fr
+        ? 'Mode nuit'
+        : $theoryLabel('Dark mode'),
   )
   const sceneLabel = $derived(earth ? 'La Traversée' : 'Hunter Earth')
   const notebook = $derived(reading !== undefined)
@@ -108,10 +115,10 @@
     notebook
       ? fr
         ? 'Rechercher dans le carnet'
-        : 'Search notebook'
+        : $theoryLabel('Search notebook')
       : fr
         ? 'Rechercher une théorie'
-        : 'Search theories',
+        : $theoryLabel('Search theories'),
   )
   let hidden = $state(false)
   let searching = $state(false)
@@ -177,7 +184,13 @@
 </script>
 
 <svelte:window onkeydown={escape} />
-<div class="bw-workspace" class:night={$settings.night} class:scenic={hidden} class:earth>
+<div
+  class="bw-workspace"
+  data-ready={mounted}
+  class:night={$settings.night}
+  class:scenic={hidden}
+  class:earth
+>
   <div class="bw-landscape" aria-hidden="true">
     <img
       src={base + (earth ? '/earth/globe-preview.webp' : '/voyage/la-traversee-affiche.webp')}
@@ -206,7 +219,7 @@
         <button
           type="button"
           class="search-close"
-          aria-label={fr ? 'Fermer' : 'Close'}
+          aria-label={fr ? 'Fermer' : $theoryLabel('Close')}
           onclick={() => mobileSearch(false)}><Icon name="back" /></button
         >
         <input type="hidden" name="chapter" value={chapter} />
@@ -227,7 +240,9 @@
           aria-label={searchLabel}
           maxlength="100"
         />
-        <button aria-label={fr ? 'Rechercher' : 'Search'}><Icon name="search" size={20} /></button>
+        <button aria-label={fr ? 'Rechercher' : $theoryLabel('Search')}
+          ><Icon name="search" size={20} /></button
+        >
         {#if suggestions.length}
           <div class="bw-suggestions">
             {#each suggestions as item (item.id)}
@@ -239,7 +254,7 @@
           </div>
         {:else if notebook && showing && term.trim()}
           <div class="bw-suggestions bw-empty-search" role="status">
-            {fr ? 'Aucune piste trouvée' : 'No theories found'}
+            {fr ? 'Aucune piste trouvée' : $theoryLabel('No theories found')}
           </div>
         {/if}
       </form>
@@ -247,7 +262,7 @@
         <div
           class="bw-pill bw-tabs"
           role="group"
-          aria-label={fr ? 'Mode du carnet' : 'Notebook mode'}
+          aria-label={fr ? 'Mode du carnet' : $theoryLabel('Notebook mode')}
         >
           <button aria-pressed={!reading} onclick={() => changeMode(false)}>
             <Icon name="compass" size={16} />{fr ? 'Exploration' : 'Explore'}
@@ -257,7 +272,10 @@
           </button>
         </div>
       {:else}
-        <nav class="bw-pill bw-tabs" aria-label={fr ? 'Théories et Arène' : 'Theories and Arena'}>
+        <nav
+          class="bw-pill bw-tabs"
+          aria-label={fr ? 'Théories et Arène' : $theoryLabel('Theories and Arena')}
+        >
           <a
             href={$link(listing)}
             aria-current={!arena ? 'page' : undefined}
@@ -296,7 +314,13 @@
     {#if !active}
       <div class="bw-actions">
         {#if !hidden}
-          <a class="bw-pill bw-more" bind:this={panelLink} href="#{reference}">
+          <a
+            class="bw-pill bw-more"
+            bind:this={panelLink}
+            href={reference === 'dossier-sources' && !notebook
+              ? $link(listing + '#results')
+              : '#' + reference}
+          >
             <Icon name={arena ? 'clue' : notebook ? 'list' : 'library'} size={16} />{launcher}
           </a>
           {#if $temporary}<span role="status" class="bw-pill"
@@ -309,10 +333,10 @@
           aria-label={hidden
             ? fr
               ? 'Afficher les panneaux'
-              : 'Show panels'
+              : $theoryLabel('Show panels')
             : fr
               ? 'Voir le paysage'
-              : 'View landscape'}
+              : $theoryLabel('View landscape')}
           onclick={() => (hidden = !hidden)}><Icon name={hidden ? 'panel' : 'hide'} /></button
         >
       </div>

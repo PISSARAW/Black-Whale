@@ -1,0 +1,354 @@
+@media (max-width: 1050px) {
+  .premiere {
+    --side: 26px;
+    & .marquee .brand {
+      gap: 13px;
+    }
+    & .marquee nav {
+      gap: 24px;
+    }
+    & .marquee h1 span {
+      display: none;
+    }
+    & .reels {
+      max-width: 48%;
+    }
+    & .bill h2 {
+      font-size: clamp(34px, 4.4vw, 52px);
+    }
+    & .reels .rail button {
+      flex-basis: 42px;
+    }
+  }
+}
+@media (max-width: 730px), (max-aspect-ratio: 4/5) {
+  .premiere {
+    --side: 19px;
+    --low: max(16px, env(safe-area-inset-bottom));
+    min-height: 520px;
+    & .marquee {
+      grid-template-columns: 1fr auto;
+      top: 14px;
+      row-gap: 7px;
+    }
+    & .marquee .brand {
+      gap: 14px;
+    }
+    & .marquee h1 span {
+      display: inline;
+    }
+    & .marquee h1 {
+      font-size: 24px;
+      gap: 4px;
+    }
+    & .marquee h1 svg {
+      width: 21px;
+      height: 27px;
+    }
+    & .marquee nav {
+      grid-row: 2;
+      grid-column: span 2;
+      justify-content: center;
+      gap: clamp(22px, 8vw, 48px);
+    }
+    & .marquee nav button {
+      font-size: 14px;
+      min-height: 38px;
+    }
+    & .actions {
+      gap: 10px;
+    }
+    & .marquee .circle {
+      width: 37px;
+      height: 37px;
+    }
+    & canvas {
+      height: 87%;
+      top: 4%;
+    }
+    &::after {
+      background: linear-gradient(
+        180deg,
+        #07070efc 3%,
+        #0b070f8a 12%,
+        transparent 23%,
+        transparent 51%,
+        #08050c66 63%,
+        #08070def 81%,
+        #08070d 98%
+      );
+    }
+    & .bill {
+      max-width: none;
+      right: var(--side);
+      bottom: calc(var(--low) + 77px);
+    }
+    & .bill .info {
+      font-size: 12px;
+      gap: 9px;
+    }
+    & .bill .info span {
+      font-size: 11px;
+    }
+    & .bill h2 {
+      font-size: clamp(30px, min(9.2vw, 5dvh), 46px);
+      margin: 7px 0 4px;
+    }
+    & .bill p {
+      font-size: 15px;
+    }
+    & .bill .actions {
+      margin-top: 14px;
+    }
+    & .watch {
+      min-height: 43px;
+      padding: 0 22px;
+    }
+    & .bill .circle {
+      width: 40px;
+      height: 40px;
+    }
+    & .reels {
+      left: 10px;
+      right: 10px;
+      gap: 2px;
+      max-width: none;
+      justify-content: center;
+    }
+    & .reels .rail {
+      gap: 7px;
+    }
+    & .reels .rail button {
+      flex-basis: 32px;
+    }
+    & .reels .arrow {
+      width: 30px;
+    }
+    & .instructions {
+      top: 108px;
+      right: 5%;
+    }
+    & .reset-view {
+      top: 105px;
+      font-size: 12px;
+      min-height: 34px;
+    }
+    & .curtain {
+      padding-bottom: 22dvh;
+    }
+    & .curtain img {
+      height: min(50dvh, 75vw);
+    }
+    & .curtain small {
+      top: 14%;
+    }
+    & .list-panel .list-layout {
+      gap: 14px;
+    }
+    & .list-panel nav {
+      gap: 7px;
+    }
+    & .list-panel nav button {
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+    & .list-panel .ticket {
+      grid-template-columns: 62px minmax(0, 1fr) auto;
+      gap: 11px;
+    }
+    & .list-panel .title {
+      font-size: 20px;
+    }
+    & .list-panel .circle {
+      height: 36px;
+      width: 36px;
+    }
+    & .list-panel .ticket-links {
+      gap: 7px 10px;
+    }
+    & .screening .player-panel {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: max(17px, env(safe-area-inset-bottom));
+    }
+    & .screening header {
+      min-height: 54px;
+      gap: 8px;
+    }
+    & .screening .exit {
+      font-size: 13px;
+      gap: 6px;
+    }
+    & .screening .auto {
+      font-size: 11px;
+      gap: 6px;
+    }
+    & .screening .actions {
+      width: 100%;
+      gap: 8px;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    & .screening .actions .circle {
+      width: 37px;
+      height: 37px;
+    }
+    & .screening .player-panel h2 {
+      font-size: 21px;
+    }
+    & .screening[open] {
+      gap: 6px;
+    }
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .premiere {
+    & .bill {
+      bottom: var(--low);
+    }
+    & .bill .actions {
+      margin-top: 9px;
+    }
+    & .reels {
+      gap: 6px;
+      left: auto;
+      right: var(--side);
+      bottom: var(--low);
+    }
+    & .reels .rail {
+      display: none;
+    }
+    & .reels .arrow {
+      min-height: 43px;
+    }
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .premiere {
+    --side: 20px;
+    --low: 12px;
+    min-height: 300px;
+    & .marquee {
+      top: 9px;
+      grid-template-columns: 1fr auto 1fr;
+    }
+    & .marquee nav {
+      grid-row: 1;
+      grid-column: 2;
+      gap: 17px;
+    }
+    & .marquee nav button {
+      font-size: 12px;
+      min-height: 31px;
+    }
+    & .marquee h1 {
+      font-size: 20px;
+    }
+    & .marquee h1 span {
+      display: none;
+    }
+    & .marquee h1 svg {
+      width: 19px;
+    }
+    & canvas {
+      height: 100%;
+      top: 0;
+    }
+    & .bill {
+      max-width: 38%;
+      bottom: var(--low);
+    }
+    & .bill h2 {
+      font-size: 26px;
+    }
+    & .bill p {
+      font-size: 13px;
+    }
+    & .bill .info,
+    & .bill .info span {
+      font-size: 11px;
+    }
+    & .bill .actions {
+      margin-top: 8px;
+    }
+    & .circle,
+    & .marquee .circle {
+      height: 32px;
+      width: 32px;
+    }
+    & .watch {
+      font-size: 13px;
+      min-height: 34px;
+      padding: 0 16px;
+    }
+    & .reels {
+      max-width: 43%;
+      left: auto;
+      right: var(--side);
+    }
+    & .reels .rail button {
+      flex-basis: 27px;
+    }
+    & .screening[open] {
+      grid-template-columns: 1fr 30%;
+      grid-template-rows: 1fr auto;
+      gap: 6px;
+    }
+    & .screening header {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 12px;
+    }
+    & .screening .screen-space {
+      grid-row: 1/3;
+      grid-column: 1;
+    }
+    & .screening .player-panel {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+    }
+    & .screening .actions {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    & .screening .player-panel h2 {
+      font-size: 18px;
+    }
+  }
+}
+
+@media (max-width: 730px), (max-aspect-ratio: 4/5) {
+  .premiere {
+    & .explore {
+      font-size: 13px;
+      padding: 0;
+      gap: 6px;
+      min-height: 37px;
+    }
+    & .marquee h1 span {
+      display: none;
+    }
+    & .walk-guide small {
+      display: none;
+    }
+    &[data-roaming='true'] .bill {
+      bottom: var(--low);
+      right: 120px;
+    }
+    &[data-roaming='true'] .bill h2 {
+      font-size: 26px;
+    }
+    &[data-roaming='true'] .bill p,
+    &[data-roaming='true'] .bill .info {
+      display: none;
+    }
+    &[data-roaming='true'] .bill .actions a {
+      display: none;
+    }
+  }
+}

@@ -177,6 +177,10 @@
       <strong>Black Whale</strong>
     </a>
 
+    {#if $routePath === '/archive-coverage' && $page.status === 200}
+      <h1 class="coverage-title">{$locale === 'fr' ? 'Couverture' : 'Coverage'}</h1>
+    {/if}
+
     <div class="header-meta">
       <SpoilerFilter
         {...data.spoilerFilter}

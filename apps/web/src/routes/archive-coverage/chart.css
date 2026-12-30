@@ -1,0 +1,340 @@
+.event-chart {
+  --bars: #a6c8e4;
+  border-top: 1px solid var(--hair);
+  padding-top: clamp(16px, 2.1vw, 29px);
+}
+.event-chart :is(.chart-heading, .chart-mode, .chart-selection, .chart-arrows) {
+  display: flex;
+  align-items: center;
+}
+.chart-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+.event-chart .chart-heading h2 {
+  font-size: clamp(19px, 2.15vw, 28px);
+  letter-spacing: -0.04em;
+}
+.chart-mode {
+  gap: 1px;
+  margin-right: -11px;
+  flex-shrink: 0;
+}
+.chart-mode button {
+  font-weight: 475;
+  font-size: clamp(13px, 1.35vw, 15px);
+  padding: 0 12px;
+  color: var(--low);
+  gap: 7px;
+  position: relative;
+}
+.chart-mode svg,
+.chart-arrows svg {
+  width: 17px;
+  height: 17px;
+}
+.chart-mode button[aria-pressed='true'] {
+  color: #b4d7f6;
+}
+.chart-mode button[aria-pressed='true'] span {
+  font-weight: 600;
+}
+.chart-mode button:hover,
+.chart-chapter a:hover,
+.event-chart .citations summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.event-chart .diagram {
+  padding: 18px 13px 46px 25px;
+  color: #aabcca;
+  user-select: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.event-chart .diagram.cumulative {
+  padding-left: 34px;
+}
+.event-chart .plot {
+  position: relative;
+  height: clamp(119px, 12.4vw, 161px);
+}
+.event-chart .gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dotted #adccdf24;
+}
+.event-chart .gridline span {
+  position: absolute;
+  right: calc(100% + 13px);
+  top: 0;
+  transform: translateY(-56%);
+}
+.event-chart .tick {
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+.event-chart .tick.highlight {
+  color: var(--gold);
+  font-weight: 600;
+}
+.event-chart :is(.curve, .bars) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.event-chart .bars {
+  display: flex;
+  color: var(--bars);
+}
+.event-chart .column {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-items: center;
+}
+.event-chart .column span {
+  width: min(69%, 25px);
+  height: min(72%, 19px);
+  background: currentColor;
+}
+.event-chart .column.highlight {
+  color: var(--gold);
+}
+.event-chart .marker {
+  position: absolute;
+  bottom: 0;
+  border-left: 1px dashed var(--gold);
+}
+.event-chart .marker::before {
+  content: '';
+  position: absolute;
+  inset: -5px auto auto -5.5px;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border: 1.7px solid #0d1924;
+  border-radius: 50%;
+}
+.event-chart input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  appearance: none;
+  cursor: crosshair;
+  margin: 0;
+}
+.event-chart input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--bin);
+  height: 100%;
+}
+.event-chart input::-moz-range-thumb {
+  width: var(--bin);
+  border: none;
+}
+.event-chart .plot:has(:focus-visible) {
+  outline: 2px solid #8fc2ff;
+  outline-offset: 6px;
+}
+.chart-tip {
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 7px));
+  padding: 6px 11px;
+  background: #dceaf3;
+  color: #0c1b2c;
+  box-shadow: 0 4px 18px #0004;
+  border-radius: 4px;
+  white-space: nowrap;
+  line-height: 1.4;
+  font-weight: 550;
+}
+.chart-selection {
+  gap: 18px;
+  padding: 11px 205px 11px 0;
+  min-height: 71px;
+  border-top: 1px solid var(--hair);
+}
+.chart-arrows {
+  flex-shrink: 0;
+  margin-left: -10px;
+}
+.chart-arrows button {
+  width: 39px;
+  border-radius: 50%;
+}
+.chart-arrows button:enabled:hover {
+  background: #ffffff12;
+}
+.chart-chapter {
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 510;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.chart-chapter svg {
+  width: 15px;
+  height: 15px;
+  color: var(--blue);
+}
+.event-chart .citations {
+  position: relative;
+}
+.event-chart .citations summary {
+  position: absolute;
+  right: 0;
+  top: -57px;
+  font-size: clamp(13px, 1.46vw, 16px);
+  font-weight: 480;
+  color: var(--blue);
+  list-style: none;
+}
+.event-chart .citations svg {
+  width: 16px;
+  height: 16px;
+}
+.event-chart .citations ol {
+  padding-bottom: 8px;
+}
+.event-chart .citations li :is(a, p) {
+  justify-content: flex-start;
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  padding: 12px 10px 12px 4px;
+  color: #d8e1e9;
+  border-top: 1px solid #c3dbf017;
+  font-size: 0.98em;
+}
+.event-chart .citations a:hover {
+  color: var(--ice);
+  background: #dceaff08;
+}
+.event-chart .citations a small {
+  color: #a1b0bd;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  width: 29px;
+  flex-shrink: 0;
+}
+.event-chart .citations a svg {
+  color: #a6c2d6;
+  margin-left: auto;
+}
+@media (max-width: 870px) {
+  .event-chart .plot {
+    height: 111px;
+  }
+  .chart-mode button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 714px) {
+  .chart-mode button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 590px) {
+  .event-chart {
+    border: none;
+    padding-top: 0;
+  }
+  .chart-heading {
+    gap: 8px;
+  }
+  .event-chart .chart-heading h2 {
+    font-size: clamp(16px, 4.7vw, 20px);
+  }
+  .chart-mode {
+    gap: 0;
+  }
+  .chart-mode button {
+    width: 44px;
+    padding: 0;
+  }
+  .chart-mode button span {
+    display: none;
+  }
+  .chart-mode button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .chart-mode button[aria-pressed='true']::after {
+    content: '';
+    width: 21px;
+    height: 2px;
+    background: var(--blue);
+    position: absolute;
+    bottom: 2px;
+  }
+  .event-chart .diagram {
+    padding: 10px 10px 42px 17px;
+    font-size: 11px;
+  }
+  .event-chart .gridline span {
+    right: calc(100% + 8px);
+  }
+  .event-chart .plot {
+    height: 109px;
+  }
+  .chart-selection {
+    padding: 10px 0 0;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    gap: 8px;
+    min-height: 54px;
+  }
+  .chart-arrows {
+    margin: 0 -9px 0 0;
+  }
+  .chart-arrows button {
+    width: 44px;
+  }
+  .chart-chapter {
+    font-size: clamp(14px, 3.95vw, 17px);
+    letter-spacing: -0.35px;
+  }
+  .chart-chapter a {
+    gap: 5px;
+  }
+  .event-chart .citations summary {
+    position: static;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .event-chart .citations {
+    padding-bottom: 4px;
+    margin-top: -3px;
+  }
+  .event-chart .citations li :is(a, p) {
+    gap: 9px;
+    padding-left: 0;
+  }
+  .event-chart .citations a small {
+    width: 20px;
+  }
+}
+@media (max-width: 359px) {
+  .event-chart .chart-heading h2 {
+    font-size: 16.5px;
+  }
+}
+@media (pointer: coarse) {
+  .chart-arrows button {
+    width: 44px;
+  }
+}
+@media (scripting: none) {
+  .event-chart :is(.chart-mode, .chart-arrows, .plot input) {
+    display: none;
+  }
+}

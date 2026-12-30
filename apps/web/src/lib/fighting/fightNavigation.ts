@@ -1,4 +1,4 @@
-import { parsePathname } from '$lib/i18n/config'
+import { keepsViewOnLocaleChange, parsePathname } from '$lib/i18n/config'
 
 export const FIGHT_SCREENS = [
   'characters',
@@ -19,8 +19,7 @@ export function fightScreen(pathname: string): FightScreen {
 /** Keep the match runtime mounted across the preparation pages. */
 export function routeTransitionKey(pathname: string): string {
   const { path, locale } = parsePathname(pathname)
-  // A language switch must preserve the visitor, camera and companions.
-  if (path === '/tour/meteor-city') return path
+  if (keepsViewOnLocaleChange(path)) return path
   // Browsing another exhibit changes the profile while the gallery keeps its camera.
   if (/^\/theories\/creators\/[^/]+\/?$/.test(path)) return locale + ':creator-gallery'
   if (path === '/fighting') return `${locale}:clash`

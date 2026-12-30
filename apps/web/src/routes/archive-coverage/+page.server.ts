@@ -6,8 +6,9 @@ import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ cookies, url, setHeaders }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
+  const { locale } = parsePathname(url.pathname)
   return {
-    report: await coverage(readSpoilerLimit(cookies)),
-    resources: resourceIndex(parsePathname(url.pathname).locale),
+    report: await coverage(readSpoilerLimit(cookies), locale),
+    resources: resourceIndex(locale),
   }
 }

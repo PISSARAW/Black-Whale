@@ -1,0 +1,298 @@
+.coverage {
+  --ink: #f7f9fd;
+  --ice: #dceaff;
+  --blue: #a9ceeb;
+  --muted: #bdcbd5;
+  --low: #9baebd;
+  --line: #b7d2e02b;
+  --gold: #eacc91;
+  --hair: #afcddd30;
+  --space: clamp(26px, 3.2vw, 46px);
+  color: var(--ink);
+  font:
+    400 clamp(14px, 1.46vw, 17px)/1.48 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.13px;
+  -webkit-font-smoothing: antialiased;
+}
+.coverage-shell {
+  max-width: 1360px;
+  padding-inline: var(--coverage-pad);
+  margin-inline: auto;
+}
+.coverage :is(a, button, summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.coverage button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.coverage-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.coverage h2 {
+  font:
+    510 clamp(21px, 2.35vw, 30px)/1.25 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: #e9ece8;
+  font-synthesis: weight;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.coverage-shell > section:not(.overview) {
+  padding-block: var(--space) 16px;
+}
+.coverage .edit-limit {
+  color: var(--blue);
+  margin-top: 12px;
+}
+.coverage-nav,
+.coverage-nav nav {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(28px, 4vw, 58px);
+}
+.coverage-nav {
+  height: clamp(53px, 5.6vw, 68px);
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.coverage-nav nav a {
+  position: relative;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.12px;
+  font-size: clamp(14px, 1.47vw, 17px);
+  padding: 0 1px;
+  color: #b1bfcc;
+}
+.coverage-nav nav a:hover {
+  color: white;
+}
+.coverage-nav nav a[aria-current] {
+  color: var(--ice);
+}
+.coverage-nav nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  background: #a5caf0;
+  height: 2.5px;
+  border-radius: 5px 5px 0 0;
+}
+.coverage .chapter-guide {
+  color: var(--blue);
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 480;
+  gap: 6px;
+  line-height: 1.2;
+}
+.coverage .chapter-guide svg {
+  width: 16px;
+}
+.coverage .mobile-guide {
+  display: none;
+}
+.coverage .chapter-guide:hover,
+.coverage footer a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.coverage .fold {
+  border-block: 1px solid var(--line);
+  margin-bottom: var(--space);
+}
+.coverage .fold summary {
+  font-weight: 550;
+  min-height: 56px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--ice);
+  gap: 10px;
+  list-style: none;
+}
+.coverage summary::-webkit-details-marker {
+  display: none;
+}
+.coverage details[open] summary svg {
+  transform: rotate(180deg);
+}
+.coverage .fold p {
+  padding-bottom: 16px;
+}
+.coverage-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: clamp(12px, 1.3vw, 15px);
+  line-height: 1.5;
+  color: var(--low);
+  text-wrap: pretty;
+}
+.coverage-note .coverage-icon {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+}
+.coverage .resources summary {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+.coverage .resources small {
+  color: var(--low);
+  font-size: 0.8em;
+  font-weight: 400;
+}
+.coverage .resource-warning {
+  margin: 18px 0 25px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--gold);
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+.coverage .resource-warning svg {
+  margin-top: 2px;
+}
+.coverage .resource-list a {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 24px;
+  width: 100%;
+  padding: 17px 6px;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+.coverage .resource-list a:hover {
+  background: #aecffd0a;
+  color: var(--ice);
+}
+.coverage .resource-list span {
+  display: grid;
+  gap: 3px;
+}
+.coverage .resource-list strong {
+  font-size: 1.08em;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.coverage .resource-list small {
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.coverage .resource-list svg:first-child {
+  width: 25px;
+  height: 25px;
+  color: var(--blue);
+  justify-self: center;
+}
+.coverage .resource-list svg:last-child {
+  color: var(--muted);
+}
+.coverage footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: clamp(22px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+  padding: 12px 0 16px;
+  color: var(--muted);
+  font-size: clamp(13px, 1.4vw, 16px);
+}
+.coverage footer a {
+  gap: 5px;
+  font-weight: 450;
+}
+.coverage footer a:first-child {
+  margin-left: -4px;
+}
+.coverage footer svg {
+  width: 17px;
+}
+@media (max-width: 870px) {
+  .coverage-nav,
+  .coverage-nav nav {
+    gap: 3.3vw;
+  }
+}
+@media (max-width: 714px) {
+  .coverage-nav nav a,
+  .coverage .chapter-guide {
+    font-size: 13px;
+  }
+  .coverage .chapter-guide svg {
+    width: 14px;
+  }
+}
+@media (max-width: 590px) {
+  .coverage-nav {
+    height: 49px;
+  }
+  .coverage-nav nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .coverage-nav nav a {
+    font-size: clamp(12.3px, 3.4vw, 14px);
+    padding: 0;
+    letter-spacing: -0.2px;
+  }
+  .coverage-nav .chapter-guide {
+    display: none;
+  }
+  .coverage .mobile-guide {
+    display: block;
+    margin-top: 14px;
+  }
+  .coverage footer {
+    margin-top: 0;
+    font-size: clamp(11.5px, 3.16vw, 14px);
+    gap: 5px;
+    padding: 6px 0 10px;
+  }
+  .coverage footer a {
+    gap: 4px;
+  }
+  .coverage footer svg {
+    width: 14px;
+  }
+  .coverage-note {
+    gap: 7px;
+  }
+  .coverage .resource-list a {
+    gap: 10px;
+    padding: 15px 0;
+    grid-template-columns: 30px 1fr 22px;
+  }
+  .coverage .resource-list svg:first-child {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (scripting: none) {
+  .coverage .edit-limit {
+    display: none;
+  }
+}

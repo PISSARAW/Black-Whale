@@ -147,56 +147,6 @@
 .app-shell:has(.about-page) .header-language {
   display: block;
 }
-.app-shell:has(.about-page) .language-picker {
-  border: none;
-  background: none;
-  color: inherit;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  border-radius: 24px;
-  gap: 6px;
-  padding: 0 10px;
-  cursor: pointer;
-}
-.app-shell:has(.about-page) .language-picker:hover {
-  background: #ffffff20;
-}
-#about-languages {
-  inset: calc(var(--header-height) - 4px) max(60px, 6vw) auto auto;
-  margin: 0;
-  width: 166px;
-  background: #17222f;
-  border: 1px solid #ffffff20;
-  box-shadow: 0 8px 38px #0008;
-  border-radius: 19px;
-  padding: 8px;
-  font: 500 14px/1.35 system-ui;
-}
-#about-languages:not(:popover-open) {
-  display: none;
-}
-#about-languages:popover-open {
-  display: grid;
-}
-#about-languages a {
-  color: #f8fafd;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  min-height: 44px;
-  border-radius: 12px;
-}
-#about-languages a.active {
-  background: #37516f;
-}
-#about-languages a.active::after {
-  content: '✓';
-}
 .app-shell:has(.about-page) > .app-footer {
   grid-template-columns: 1fr;
   background: #04080e;

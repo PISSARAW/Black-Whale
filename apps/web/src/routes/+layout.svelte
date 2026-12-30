@@ -7,6 +7,8 @@
   import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
   import { immersiveMode } from '$lib/tour/fullscreen.svelte'
   import { nenSurface, type NenSurface } from '$lib/nen/surface'
+  import { activeHatsu } from '$lib/nen/hatsuState'
+  import { isPanelPower } from '$lib/nen/panelPowers'
   import AppGrid from '$lib/search/AppGrid.svelte'
   import Analytics from '$lib/analytics/Analytics.svelte'
   import '../app.css'
@@ -104,14 +106,20 @@
     }
   }
 
+  $: archive = $page.route.id === '/abilities' && $page.status === 200
+  $: inlinePower = archive && isPanelPower($activeHatsu?.id) && $page.data.spoilerLimit === null
   $: surface = nenSurface($routePath)
   $: localizedWalk = $arabicWalk || $spanishWalk || $portugueseWalk
   $: floatingWorkspace =
     !$theoryEdition &&
     $page.status === 200 &&
-    (['/theories', '/mysteries/[slug]', '/theories/arena', '/theories/arena/[comparison]'].includes(
-      $page.route.id ?? '',
-    ) ||
+    (archive ||
+      [
+        '/theories',
+        '/mysteries/[slug]',
+        '/theories/arena',
+        '/theories/arena/[comparison]',
+      ].includes($page.route.id ?? '') ||
       ($routePath === '/war' && $page.data.panel?.view === 'recap'))
   // Links from partial translations can change the document language and direction.
   $: reloadMenuLinks = localizedWalk || !!$theoryEdition
@@ -178,7 +186,9 @@
     </a>
 
     {#if $routePath === '/archive-coverage' && $page.status === 200}
-      <h1 class="coverage-title">{$locale === 'fr' ? 'Couverture' : 'Coverage'}</h1>
+      <h1 class="section-heading coverage-title">{$locale === 'fr' ? 'Couverture' : 'Coverage'}</h1>
+    {:else if $routePath === '/tiktok' && $page.status === 200}
+      <h1 class="section-heading">TikTok</h1>
     {/if}
 
     <div class="header-meta">
@@ -301,8 +311,8 @@
   {/if}
 
   <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->
-  <GlobalHatsuEffects {surface} />
-  <GlobalHatsuController {surface} floating={$immersiveMode} />
+  <GlobalHatsuEffects surface={inlinePower ? 'practice' : surface} />
+  <GlobalHatsuController {surface} {inlinePower} floating={$immersiveMode} />
 
   {#if $theoryEdition}
     <TheoryEditionNav />

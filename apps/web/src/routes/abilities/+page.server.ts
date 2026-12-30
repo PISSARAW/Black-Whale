@@ -4,6 +4,8 @@ import { maskAbilityDetail, type AbilityDetailRecord } from '$lib/server/ability
 import { effectiveLimit, readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { readDataFile } from '$lib/server/data-files'
+import { voyageNotes } from '$lib/server/voyageNotes'
+import { parsePathname } from '$lib/i18n/config'
 import type { PageServerLoad } from './$types'
 import abilityUses from '../../../../../data/abilities/uses.json'
 import { ABILITY_PRESENTATIONS } from '$lib/nen/abilityPresentations.gen'
@@ -36,7 +38,7 @@ function preview(record: AbilityDetailRecord, cap?: number) {
 }
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ cookies }: Parameters<PageServerLoad>[0]) => {
+  async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
     const [visibility, catalogue, bounds] = await Promise.all([
       loadAbilityVisibility(),
       readDataFile<AbilityDetailRecord[]>('abilities/abilities.json'),
@@ -48,8 +50,15 @@ export const load: PageServerLoad = localizedLoad(
       .map((ability) => preview(ability, cap))
     // The interactive profiles contain undated owner identities and current Hatsu rules.
     const presentations = cap === undefined ? ABILITY_PRESENTATIONS : []
+    const language = parsePathname(url?.pathname ?? '/').locale
+    const chapters: Record<number, string> = {}
+    for (const n of new Set(abilities.flatMap((ability) => ability.sources))) {
+      const note = voyageNotes.get(n)
+      if (note) chapters[n] = note[language]
+    }
     return {
       abilities,
+      chapters,
       presentations,
       spoilerLimit: cap ?? null,
       modifiedAt: catalogue.reduce(

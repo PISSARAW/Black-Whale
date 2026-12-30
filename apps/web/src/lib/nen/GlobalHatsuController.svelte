@@ -27,6 +27,7 @@
 
   export let surface: NenSurface
   export let floating: boolean
+  export let inlinePower = false
   let practice: ReturnType<typeof NenPractice> | undefined
   let showActive = false
   let now = Date.now()
@@ -95,7 +96,7 @@
         <small>{$t.nen.zetsuCost}</small>
       </div>
     </section>
-  {:else if activeProfile}
+  {:else if activeProfile && !inlinePower}
     <HatsuActive
       profile={activeProfile}
       {floating}

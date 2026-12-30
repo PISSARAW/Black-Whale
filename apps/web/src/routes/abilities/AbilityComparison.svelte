@@ -1,98 +1,79 @@
 <script lang="ts">
-  import { link, locale, t } from '$lib/i18n'
-
-  type Entry = {
-    id: string
-    name: string
-    owner: string
-    category: string
-    sources: number[]
-    description: string
-  }
-
-  let { abilities, capped }: { abilities: Entry[]; capped: boolean } = $props()
-  let ids = $state(['', ''])
+  import { locale, t, link } from '$lib/i18n'
+  import type { PageData } from './$types'
+  import type { Power } from './catalogue'
+  import Artwork from './Artwork.svelte'
+  import Sources from './Sources.svelte'
+  import Icon from '../theories/workspace/Icon.svelte'
+  import type { Snippet } from 'svelte'
+  let {
+    abilities,
+    first,
+    chapters,
+    close,
+    bookmark,
+    activate,
+  }: {
+    abilities: Power[]
+    first: Power
+    chapters: PageData['chapters']
+    close: () => void
+    bookmark: Snippet<[Power]>
+    activate: (p: Power) => void
+  } = $props()
   const fr = $derived($locale === 'fr')
+  let picks = $state<string[]>([])
+  const pair = $derived.by(() => {
+    const a = abilities.find((p) => p.id === picks[0]) ?? first
+    const b = abilities.find((p) => p.id === picks[1] && p !== a) ?? abilities.find((p) => p !== a)
+    return [a, b]
+  })
 </script>
 
-<section id="compare" aria-labelledby="compare-title">
-  <h2 id="compare-title">{fr ? 'Comparer deux pouvoirs de Nen' : 'Compare two Nen abilities'}</h2>
-  {#if abilities.length < 2}
-    <p>
-      {fr
-        ? 'Moins de deux pouvoirs sont disponibles à ce chapitre.'
-        : 'Fewer than two abilities are available at this chapter.'}
-    </p>
-  {:else}
-    {#if capped}<p>{$t.discovery.ability.capped}</p>{/if}
-    <div class="pair">
-      {#each [0, 1] as index (index)}
-        {@const entry = abilities.find((item) => item.id === ids[index])}
-        <div>
-          <label>
-            {fr ? 'Pouvoir' : 'Ability'}
-            {index + 1}
-            <select bind:value={ids[index]}>
-              <option value="">{fr ? 'Choisir un pouvoir' : 'Choose an ability'}</option>
-              {#each abilities as ability (ability.id)}
-                <option value={ability.id} disabled={ability.id === ids[1 - index]}
-                  >{ability.name}</option
-                >
-              {/each}
-            </select>
-          </label>
-          {#if entry}
-            <h3><a href={$link('/abilities/' + entry.id)}>{entry.name}</a></h3>
-            {#if !capped}
-              <p>
-                {entry.owner} · {entry.category === 'unknown'
-                  ? $t.abilities.unknownCategory
-                  : entry.category}
-              </p>
-              <p>{entry.description}</p>
+<section id="compare" class="bw-panel compare-sheet" aria-labelledby="compare-title">
+  <div class="paper-heading">
+    <h1 id="compare-title">{fr ? 'Comparer deux pouvoirs' : 'Compare two abilities'}</h1>
+    <button
+      class="bw-small"
+      aria-label={fr ? 'Fermer la comparaison' : 'Close comparison'}
+      onclick={close}><Icon name="close" /></button
+    >
+  </div>
+  <div class="power-pair">
+    {#each pair as p, i (i)}
+      {#if p}
+        <section>
+          <select
+            aria-label={(fr ? 'Pouvoir ' : 'Ability ') + (i + 1)}
+            value={p.id}
+            onchange={(e) => {
+              picks = pair.map((q, j) => (i === j ? e.currentTarget.value : (q?.id ?? '')))
+            }}
+          >
+            {#each abilities as candidate (candidate.id)}
+              <option value={candidate.id} disabled={candidate === pair[1 - i]}
+                >{candidate.name}</option
+              >
+            {/each}
+          </select>
+          {#key p.id}
+            <Artwork power={p} />
+            <p>{p.summary || $t.discovery.ability.capped}</p>
+            {#if p.profile}
+              {#if p.profile.rule !== p.summary}<p class="limit">{p.profile.rule}</p>{/if}
+              <p class="limit">{$t.abilities.cost(p.profile.cost)}</p>
             {/if}
-            <strong>{$t.abilities.sources}</strong>
-            <p>{entry.sources.map((n) => 'ch. ' + n).join(' · ') || '—'}</p>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
+            <Sources power={p} {chapters} />
+            <div class="compare-actions">
+              {#if p.profile}<button class="bw-soft" onclick={() => activate(p)}
+                  >{fr ? 'Essayer' : 'Try'}</button
+                >{/if}
+              <a href={$link('/abilities/' + p.id)}>Dossier →</a>
+              {@render bookmark(p)}
+            </div>
+          {/key}
+        </section>
+      {/if}
+    {/each}
+  </div>
 </section>
-
-<style>
-  section {
-    scroll-margin-top: 6rem;
-    padding: 1.2rem;
-    margin-block: 1.5rem;
-    border: 1px solid var(--line-default);
-    border-radius: 0.6rem;
-  }
-  h2 {
-    font-size: 1.1rem;
-    margin: 0 0 1rem;
-  }
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1.4rem;
-    overflow-wrap: anywhere;
-  }
-  select {
-    display: block;
-    width: 100%;
-    padding: 0.7rem;
-    margin-top: 0.4rem;
-    color: inherit;
-    background: #101923;
-    border: 1px solid var(--line-default);
-    border-radius: 0.35rem;
-    font: inherit;
-  }
-  a {
-    color: var(--accent-gold-bright);
-  }
-  p {
-    line-height: 1.55;
-  }
-</style>

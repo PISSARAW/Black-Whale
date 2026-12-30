@@ -44,7 +44,7 @@ test.describe('smoke — public archive', () => {
   test('the ability archive lists the catalogue', async ({ page }) => {
     const response = await page.goto('/abilities')
     expect(response?.status()).toBeLessThan(400)
-    await expect(page.locator('[data-hatsu-id]').first()).toBeVisible()
+    await expect(page.locator('[data-ability]').first()).toBeVisible()
   })
 
   test('source-backed entity pages and discovery files are server rendered', async ({
@@ -86,7 +86,8 @@ test.describe('smoke — public archive', () => {
 test.describe('smoke — spoiler cap', () => {
   test('a capped reader is served fewer abilities than an uncapped one', async ({ page }) => {
     await page.goto('/abilities')
-    const uncapped = await page.locator('[data-hatsu-id]').count()
+    const total = async () => Number(await page.locator('.result-count').getAttribute('data-total'))
+    const uncapped = await total()
     expect(uncapped).toBeGreaterThan(0)
 
     await page
@@ -97,21 +98,22 @@ test.describe('smoke — spoiler cap', () => {
     await page.reload()
     // The count is a server-rendered fact, but hydration re-renders the list, so
     // poll rather than read once.
-    await expect.poll(() => page.locator('[data-hatsu-id]').count()).toBeLessThan(uncapped)
+    await expect.poll(total).toBeLessThan(uncapped)
   })
 })
 
 test.describe('smoke — casting a Hatsu', () => {
-  test('activating a technique from the archive puts it on screen', async ({ page }) => {
+  test('activating a technique from the archive puts it on screen', async ({ page, isMobile }) => {
     await page.goto('/abilities')
+    await page.locator('.ability-archive[data-ready=true]').waitFor()
+    if (isMobile) await page.locator('.pick-power').first().click()
     const first = page.locator('[data-hatsu-id]').filter({ has: page.locator('[data-hatsu-pass]') })
     await expect(first.first()).toBeVisible()
     const id = await first.first().getAttribute('data-hatsu-id')
     expect(id).toBeTruthy()
 
     await first.first().locator('[data-hatsu-pass]').click()
-    // The dock only offers a release while a technique is actually in hand, so
-    // its presence is the honest signal that the cast took.
+    // Both the inline controls and the global dock expose a release after activation.
     await expect(page.locator('[data-hatsu-release]')).toBeVisible({ timeout: 10_000 })
   })
 })

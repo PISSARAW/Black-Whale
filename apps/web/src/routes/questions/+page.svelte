@@ -1,27 +1,30 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
   import { collectionSchema, publisherSchema } from '$lib/seo/schema'
   import type { PageData } from './$types'
-  import '../chapters/guide.css'
+  import { Notebook } from './notebook.svelte'
+  import { records, frequent, suggested } from './model'
+  import Tools from './Tools.svelte'
+  import Finder from './Finder.svelte'
+  import Rows from './Rows.svelte'
+  import Directory from './Directory.svelte'
+  import './questions.css'
   let { data }: { data: PageData } = $props()
+  const index = $derived(data.index)
+  const rows = $derived(records(index))
   const fr = $derived($locale === 'fr')
+  const notebook = new Notebook()
+  onMount(() => notebook.connect())
   const title = $derived(fr ? 'Questions sur le Black Whale' : 'Black Whale questions')
   const description = $derived(
     fr
-      ? 'Retrouvez une scène de la guerre de succession, vérifiez un détail dans son chapitre ou découvrez la carte et les adaptations du navire.'
-      : 'Find a Succession War scene, check a detail against its chapter or explore the ship map and fan adaptations.',
+      ? 'Retrouve une scène de la guerre de succession, vérifie un détail dans son chapitre ou explore la carte du navire.'
+      : 'Find a Succession War scene, check a detail against its chapter or explore the ship map.',
   )
-  const groups = $derived([
-    {
-      title: fr ? 'Dans le manga' : 'In the manga',
-      items: data.topics.filter((t) => !t.practical),
-    },
-    {
-      title: fr ? 'Explorer le site' : 'Explore the site',
-      items: data.topics.filter((t) => t.practical),
-    },
-  ])
+  const picks = $derived(frequent(rows, notebook.book.counts))
+  const more = $derived(suggested(rows, notebook.book.recent, picks))
 </script>
 
 <Seo
@@ -32,74 +35,91 @@
       name: title,
       description,
       path: $link('/questions'),
-      items: data.topics.map((t) => ({ name: t.title, path: $link(t.path) })),
+      items: index.folders.map((t) => ({ name: t.title, path: $link(t.path) })),
     }),
     publisherSchema(),
   ]}
 />
-<main class="voyage" data-hatsu-pass>
-  <nav>
-    <a href={$link('/')}>← Explore Black Whale</a><a href={$link('/chapters')}
-      >{fr ? 'Chapitres' : 'Chapters'}</a
-    >
-  </nav>
-  <header>
-    <small>Hunter × Hunter · Black Whale 01</small>
-    <h1>{title}</h1>
-    <p>{description}</p>
-  </header>
-  {#each groups as group (group.title)}
-    {#if group.items.length}
-      <h2>{group.title}</h2>
-      <ul>
-        {#each group.items as item (item.path)}
-          <li>
-            <a href={$link(item.path)}>
-              <small
-                >{item.count}
-                {item.count === 1 ? 'question' : 'questions'} · {fr ? 'Dès le ch.' : 'From ch.'}
-                {item.first}</small
-              >
-              <h3>{item.title} →</h3>
-              <p>{item.preview}</p>
-            </a>
-          </li>
-        {/each}
-      </ul>
+<div class="aq" data-hatsu-pass>
+  <div class="aq-cover">
+    <img src="/voyage/black-whale-at-sea.jpg" alt="" fetchpriority="high" />
+  </div>
+  <div class="aq-wrap">
+    <Tools {rows} {notebook} cap={index.cap} />
+    <header>
+      <div class="aq-kicker">
+        {rows.length} questions · {index.cap === null
+          ? index.folders.length + (fr ? ' dossiers' : ' topics')
+          : (fr ? 'Jusqu’au ch. ' : 'Through ch. ') + index.cap}
+      </div>
+      <h1>
+        {#if fr}Questions sur le <br />Black Whale{:else}Black Whale <br />questions{/if}
+      </h1>
+    </header>
+    {#if rows.length}
+      {#key index.cap}
+        <Finder {rows} cap={index.cap}>
+          <Directory {index} plan={data.plan} />
+          <div class="lists">
+            <section>
+              <div class="aq-heading">
+                <h2>{fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>
+              </div>
+              <Rows items={picks} {notebook} />
+            </section>
+            {#if more.length}
+              <section>
+                <div class="aq-heading"><h2>{fr ? 'Pour toi' : 'For you'}</h2></div>
+                <Rows items={more} {notebook} />
+              </section>
+            {/if}
+          </div>
+        </Finder>
+      {/key}
+    {:else}
+      <p>
+        {fr
+          ? 'Les premières questions s’ouvrent au chapitre 359. Tu peux modifier ta limite de lecture dans le menu du site.'
+          : 'The first questions unlock at chapter 359. You can change your reading limit in the site menu.'}
+      </p>
     {/if}
-  {/each}
-  {#if !data.topics.length}
-    <p>
-      {fr
-        ? 'Les premières questions sont disponibles dès le départ au chapitre 359.'
-        : 'The first questions are available from the departure in chapter 359.'}
-    </p>
-  {/if}
-</main>
+    <footer class="aq-footer">
+      <a href={$link('/')}>Explore Black Whale</a><a href={$link('/cite')}
+        >{fr ? 'Dossiers et sources' : 'Research briefs'}</a
+      >
+      <a href={$link('/timeline')}>Timeline</a><a href={$link('/ship')}>Ship</a><a
+        href={$link('/tour')}>Black Whale Tour</a
+      >
+    </footer>
+  </div>
+</div>
 
 <style>
-  ul {
+  header {
+    padding: 27px 0;
+  }
+  h1 {
+    margin-top: 14px;
+  }
+  .lists {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    column-gap: 2rem;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+    margin-top: 34px;
   }
-  li a {
-    display: block;
-    padding: 1.2rem 0;
-    text-decoration: none;
+  @media (max-width: 850px) {
+    .lists {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
   }
-  li a:hover h3 {
-    text-decoration: underline;
-  }
-  li h3 {
-    font:
-      1.4rem/1.2 Georgia,
-      serif;
-    margin: 0.4rem 0;
-  }
-  li p {
-    color: var(--text-primary);
+  @media (max-width: 640px) {
+    header {
+      padding: 22px 0;
+    }
+    h1 {
+      margin-top: 9px;
+    }
   }
 </style>

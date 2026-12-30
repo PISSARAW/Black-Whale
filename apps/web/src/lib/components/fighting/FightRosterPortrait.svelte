@@ -1,37 +1,35 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-  import { createFightState } from '$lib/fighting/fightState'
+  import { base } from '$app/paths'
   import type { FighterId } from '$lib/fighting/types'
-  import FighterAvatar from './FighterAvatar.svelte'
+  import { fighterDefinition } from '$lib/fighting/roster'
   export let id: FighterId
-  let target: HTMLSpanElement
-  let visible = false
-  $: fighter = createFightState(id, id).player
-  onMount(() => {
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return
-      visible = true
-      observer.disconnect()
-    })
-    observer.observe(target)
-    return () => observer.disconnect()
-  })
+  $: model = fighterDefinition(id).modelId
+  $: source =
+    id === 'gon' ? '/nen-academy/clash/gon-thumb.webp' : '/photos/portraits/' + model + '.webp'
 </script>
 
-<span class="roster-portrait" bind:this={target} aria-hidden="true">
-  {#if visible}<FighterAvatar {fighter} preview />{/if}
-</span>
+<span class="roster-portrait" aria-hidden="true"
+  ><img src={base + source} alt="" decoding="async" draggable="false" /></span
+>
 
 <style>
   .roster-portrait {
     position: absolute;
     inset: 0;
-    overflow: hidden;
     pointer-events: none;
+    overflow: hidden;
   }
-  .roster-portrait :global(.fighter-model) {
-    width: 110px;
-    height: 165px;
-    top: -8px;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    transition: transform 0.19s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(button:hover) img,
+    :global(button:focus-visible) img {
+      transform: scale(1.09);
+    }
   }
 </style>

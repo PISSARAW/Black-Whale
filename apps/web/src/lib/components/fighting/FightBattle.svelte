@@ -4,6 +4,8 @@
   import FightReplayDirector from './FightReplayDirector.svelte'
   import { createReplayDirector } from '$lib/fighting/replayDirector'
   import { onMount, onDestroy } from 'svelte'
+  import { lastExchange } from '$lib/fighting/duelReview'
+  import TouchOptions from './TouchOptions.svelte'
   import FightStage from './FightStage.svelte'
   import FightFullscreenButton from './FightFullscreenButton.svelte'
   import { enterFightFullscreen, mountFightViewport } from '$lib/fighting/fightFullscreen'
@@ -45,6 +47,7 @@
   } from '$lib/fighting/perception/hudMode'
   import { defaultEasterEggPreferences } from '$lib/fighting/easterEggPreferences'
   import './fightBattle.css'
+  import './fightInk.css'
   export let language: 'fr' | 'en'
   export let state: FightState
   export let paused: boolean
@@ -64,6 +67,14 @@
     onClose: () => void
     onRestart: () => void
     review?: ReplayReviewActions
+  }
+  function ending() {
+    const saved = $replays.library.find((entry) => entry.id === replays.lastMatch)
+    if (!saved || !replayActions.review) return
+    replayActions.onOpen(saved.id)
+    if (!replays.active) return
+    replayActions.review.seek(lastExchange(saved.replay))
+    replays.playUntil(saved.replay.packets.length)
   }
   let victoryActive = false
   let target: HTMLDivElement
@@ -218,11 +229,19 @@
           if (touchDevice) void enterFightFullscreen(target)
           actions.startFight()
         }}
+        onEnding={replays.lastMatch && state.matchWinner && replayActions.review
+          ? ending
+          : undefined}
         rematch={actions.rematch}
         continueMatch={actions.continueMatch}
         chooseAgain={actions.chooseAgain}
         quitFight={actions.quitFight}
       />{/if}
+    {#if $replays.playback && !paused}
+      <button type="button" class="return-results" onclick={replayActions.onClose}
+        >{fr ? 'Quitter le replay' : 'Exit replay'}</button
+      >
+    {/if}
     {#if $replays.playback}<span class="battle-replay-label" role="status"
         >{#if $director.phase === 'recording'}REC ·
         {:else if $director.take}{language === 'fr'
@@ -281,7 +300,7 @@
             />
           </details>
         </div>
-      {:else if pauseTab === 'settings'}<FightPauseDisplay
+      {:else if pauseTab === 'settings'}<TouchOptions {language} /><FightPauseDisplay
           {language}
           {target}
           bind:comfort

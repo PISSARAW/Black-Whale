@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
+  import { duelPreferences, loadPreferences } from '$lib/fighting/duelPreferences'
+  onMount(loadPreferences)
   import FightHeldButton from './FightHeldButton.svelte'
   import FightDirectionPad from './FightDirectionPad.svelte'
   import FightTouchButton from './FightTouchButton.svelte'
@@ -31,6 +34,8 @@
 
 <div
   class="touch-controls"
+  class:southpaw={$duelPreferences.left}
+  style:--touch-scale={$duelPreferences.scale}
   role="group"
   aria-label={fr ? 'Commandes tactiles' : 'Touch controls'}
   oncontextmenu={(event) => event.preventDefault()}

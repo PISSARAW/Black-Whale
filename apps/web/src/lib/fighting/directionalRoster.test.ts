@@ -85,8 +85,8 @@ function finishInput(ending: DirectionalEnding, facing: 1 | -1): Partial<FightIn
   return {
     down: ending === 'ground',
     jump: ending === 'air',
-    left: facing === -1 && ending === 'carry',
-    right: facing === 1 && ending === 'carry',
+    left: facing === -1 ? ending === 'carry' : ending === 'close',
+    right: facing === 1 ? ending === 'carry' : ending === 'close',
   }
 }
 

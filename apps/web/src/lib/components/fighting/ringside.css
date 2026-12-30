@@ -1,0 +1,374 @@
+.clash-menu {
+  position: relative;
+  isolation: isolate;
+  min-height: max(635px, calc(100svh - var(--ceiling)));
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  grid-template-rows: 1fr auto;
+  --strip: clamp(72px, 9vh, 98px);
+  overflow: clip;
+}
+.duel-window {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 var(--strip);
+  overflow: hidden;
+}
+.duel-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #05111bf7 0%,
+      #06121bef 18%,
+      #091522b5 29%,
+      #08152113 50%,
+      transparent 65%
+    ),
+    linear-gradient(0deg, #07131e 0%, #091723ae 13%, transparent 46%, #08131f10 77%, #050e1744);
+}
+.clash-menu :is(.duel-index, .duel-strip, .duel-bill) :is(a, button) {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  color: inherit;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+.duel-index {
+  margin: clamp(32px, 6.6vh, 112px) 0 clamp(32px, 6.6vh, 112px) var(--gutter);
+  align-self: center;
+  width: clamp(294px, 24vw, 442px);
+}
+.duel-index h1 {
+  width: 93%;
+  margin: 0 0 clamp(28px, 5.5vh, 80px);
+  color: var(--paper);
+  line-height: 1;
+}
+.duel-index h1 span {
+  display: block;
+  color: var(--gold);
+  font: 400 clamp(16px, 1.56vw, 30px)/1.35 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.295em;
+  text-align: center;
+  padding-left: 0.5em;
+}
+.duel-mark {
+  width: 100%;
+  display: block;
+}
+.duel-modes {
+  display: grid;
+}
+.clash-menu .duel-modes :is(button, a) {
+  font: 650 clamp(16px, 1.28vw, 24px)/1.3 var(--font-sans);
+  letter-spacing: -0.02em;
+  width: 100%;
+  min-height: clamp(49px, 6.75vh, 76px);
+  gap: 18px;
+  border-bottom: 1px solid #d6e0e529;
+  padding: 0 1.18em;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.duel-modes svg {
+  width: 1.13em;
+  height: 1.13em;
+  color: #d6e2e8;
+  flex: none;
+}
+.duel-modes :is(button, a):last-child {
+  border-bottom: 0;
+}
+.clash-menu .duel-modes .quick {
+  position: relative;
+  background: var(--paper);
+  color: #0a1a25;
+  border: 0;
+  font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+  margin-bottom: 6px;
+}
+.duel-modes .quick svg {
+  color: inherit;
+}
+.duel-modes .quick svg:last-child {
+  margin-left: auto;
+  margin-right: 6px;
+}
+.clash-menu .duel-modes :is(button, a):is(:hover, :focus-visible) {
+  color: var(--gold);
+  background: #d7eaff0b;
+}
+.clash-menu .duel-modes .quick:is(:hover, :focus-visible),
+.clash-game[data-device='pad'] .quick:focus {
+  color: #0a1a25;
+  background: var(--gold);
+}
+.clash-menu .duel-modes .quick:focus {
+  box-shadow: inset 0 0 0 3px #be8d3c;
+}
+.duel-bill {
+  place-self: end center;
+  margin-bottom: clamp(16px, 3.8vh, 64px);
+  max-width: calc(100% - 104px);
+  min-width: 0;
+  text-align: center;
+  text-shadow: 0 3px 14px #000b;
+}
+.pairing,
+.venue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.clash-menu .pairing button:first-child {
+  gap: 0.7em;
+  font: 400 clamp(20px, 2.4vw, 48px)/1.4 var(--font-display);
+  text-shadow: inherit;
+  justify-content: center;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.pairing i {
+  color: var(--gold);
+  font: italic 600 0.65em var(--font-mono);
+}
+.clash-menu .duel-bill .change {
+  position: absolute;
+  left: calc(100% + 7px);
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  color: #e4edf3ae;
+}
+.clash-menu .duel-bill :is(button, a):hover,
+.clash-menu .duel-strip :is(button, a):hover {
+  color: var(--gold);
+}
+.clash-menu .venue button {
+  height: 44px;
+  width: 50px;
+  justify-content: center;
+}
+.clash-menu .venue a {
+  color: var(--gold);
+  font: 600 0.94rem var(--font-sans);
+  min-height: 42px;
+}
+.venue svg {
+  width: 17px;
+}
+.duel-strip {
+  grid-column: 1/-1;
+  min-height: var(--strip);
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 0 var(--gutter);
+  gap: 1.6rem;
+  background: #08141e;
+}
+.clash-menu .duel-strip .story {
+  gap: 16px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.reel-still {
+  width: clamp(78px, 7vw, 138px);
+  aspect-ratio: 1.9;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.reel-still:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#0003, #0005),
+    url('/cinema-media/salle/hisoka-vs-chrollo.jpg') center/cover;
+}
+.story i {
+  color: var(--gold);
+  font-style: normal;
+}
+.story small {
+  display: block;
+  color: #a8becb;
+  font-size: 0.74rem;
+  margin: 0 0 3px;
+  font-weight: 500;
+}
+.story > svg {
+  width: 17px;
+  color: var(--gold);
+}
+.duel-strip nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 72px);
+  color: #d4dfe5;
+}
+.clash-menu .duel-strip nav :is(a, button) {
+  min-height: 44px;
+  font: 550 0.9rem var(--font-sans);
+  gap: 4px;
+}
+.duel-strip nav svg {
+  width: 16px;
+}
+@media (min-width: 821px) and (max-aspect-ratio: 4/3) {
+  .duel-window {
+    left: 0;
+  }
+  .duel-window:after {
+    background:
+      linear-gradient(90deg, #08141e 1%, #08141ed1 18%, transparent 44%),
+      linear-gradient(0deg, #08141e 1%, transparent 52%);
+  }
+  .duel-bill {
+    margin-right: 0;
+  }
+}
+@media (max-width: 820px) and (orientation: portrait), (max-width: 675px) {
+  .clash-menu {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--ceiling));
+    --show: clamp(270px, 78vw, 480px);
+  }
+  .duel-window {
+    height: var(--show);
+    inset: 0 0 auto;
+  }
+  .duel-window:after {
+    background: linear-gradient(0deg, #08141e 0%, #08141eaa 19%, transparent 65%, #050e175e);
+  }
+  .duel-index {
+    display: contents;
+  }
+  .duel-index h1 {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    width: clamp(106px, 27vw, 170px);
+    filter: drop-shadow(0 3px 7px #0008);
+  }
+  .duel-index h1 span {
+    font-size: clamp(7px, 1.85vw, 12px);
+    letter-spacing: 0.19em;
+  }
+  .duel-bill {
+    order: -1;
+    align-self: center;
+    margin: calc(var(--show) - 89px) auto 10px;
+    display: grid;
+    justify-items: center;
+    max-width: calc(100% - 72px);
+  }
+  .clash-menu .pairing button:first-child {
+    font-size: clamp(17px, 5.25vw, 25px);
+    gap: 0.45em;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .clash-menu .duel-bill .change {
+    left: 100%;
+    width: 34px;
+  }
+  .clash-menu .venue a {
+    font-size: 0.84rem;
+  }
+  .duel-modes {
+    width: 100%;
+    max-width: 540px;
+    padding: 0 22px 12px;
+    margin: 0 auto;
+  }
+  .clash-menu .duel-modes :is(button, a) {
+    min-height: clamp(47px, 6.2svh, 64px);
+    font-size: 1rem;
+  }
+  .duel-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: auto;
+    padding: 14px 22px 28px;
+  }
+  .duel-strip nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 16px;
+    padding-left: 34px;
+  }
+  .clash-menu .duel-strip nav :is(a, button) {
+    font-size: 0.82rem;
+  }
+  .story > svg {
+    margin-left: auto;
+  }
+}
+@media (max-height: 600px) and (min-width: 676px) {
+  .clash-menu {
+    --strip: 56px;
+    min-height: calc(100svh - var(--ceiling));
+  }
+  .duel-index {
+    width: min(33vw, 305px);
+    margin: 14px 0 14px 4vw;
+  }
+  .duel-index h1 {
+    width: 54%;
+    margin: 0 0 12px;
+  }
+  .duel-index h1 span {
+    font-size: 10px;
+  }
+  .duel-modes {
+    gap: 0;
+  }
+  .clash-menu .duel-modes :is(button, a) {
+    font-size: 0.85rem;
+    min-height: 38px;
+    gap: 12px;
+  }
+  .duel-strip nav {
+    gap: 14px;
+  }
+  .clash-menu .duel-strip nav :is(a, button) {
+    font-size: 0.74rem;
+  }
+  .duel-strip nav a:nth-child(3) {
+    display: none;
+  }
+  .duel-bill {
+    margin-bottom: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duel-window canvas.painted {
+    animation: ring-in 0.36s ease-out;
+  }
+  @keyframes ring-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,4 +1,9 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
+  import { completedLessons, syllabus } from '$lib/fighting/lessonRecord'
+  import { signatureCombosFor } from '$lib/fighting/signatureCombos'
+  import { admitsSignature } from '$lib/fighting/academyReading'
+  import { fighterDefinition } from '$lib/fighting/roster'
   import FightLessons from './FightLessons.svelte'
   import FightCombatSchool from './FightCombatSchool.svelte'
   import FightPracticeHub from './FightPracticeHub.svelte'
@@ -19,7 +24,23 @@
   export let onLesson: (id: LessonId) => void
   export let onLaunch: (state: FightState | null) => void
   export let onExit: () => void
+  let ready = false
   let tab = 'lessons'
+  let done: LessonId[] = []
+  onMount(() => {
+    done = completedLessons()
+    ready = true
+  })
+  $: limit = {
+    chapter: $page.data.spoilerFilter?.limit ?? null,
+    fighters: $page.data.playable?.fighters ?? null,
+  }
+  $: progress = syllabus(limit, done)
+  $: special = signatureCombosFor(player).find((combo) => admitsSignature(combo, limit))
+  function drill(id: string) {
+    practice.exit()
+    onLaunch(school.start(id, false))
+  }
   $: fr = language === 'fr'
   $: tabs = [
     { id: 'lessons', name: fr ? 'Les bases & le Nen' : 'Fundamentals & Nen', note: '01' },
@@ -29,20 +50,43 @@
 </script>
 
 <section class="clash-page academy-page" aria-labelledby="academy-title">
-  <p class="clash-kicker">TRAIN / LEARN / MASTER</p>
-  <h1 class="clash-title" id="academy-title">{fr ? 'Académie du Nen.' : 'Nen Academy.'}</h1>
-  <p class="clash-subtitle">
-    {fr
-      ? 'Un pas après l’autre. Apprends les bases, trouve tes enchaînements, relève les défis.'
-      : 'One step at a time. Learn the basics, find your combos, take on the challenges.'}
-  </p>
-  <div class="academy-tabs" aria-label={fr ? 'Catégories d’entraînement' : 'Training categories'}>
+  <h1 class="clash-title" id="academy-title">{fr ? 'Académie du Nen' : 'Nen Academy'}</h1>
+  <div class="study-plan">
+    {#if progress.total}
+      <div>
+        <small
+          >{progress.completed} / {progress.total}
+          {fr ? 'exercices réussis' : 'lessons completed'}</small
+        >
+        <progress
+          value={progress.completed}
+          max={progress.total}
+          aria-label={fr ? 'Progression' : 'Progress'}
+        ></progress>
+      </div>
+      {#if progress.next}
+        {@const next = progress.next}
+        <button type="button" class="clash-secondary" onclick={() => onLesson(next.id)}
+          >{fr ? 'Suite' : 'Next'} · {next.title[fr ? 0 : 1]}</button
+        >
+      {/if}
+    {/if}
+    {#if special}
+      {@const combo = special}
+      <button type="button" class="clash-secondary" onclick={() => drill(combo.id)}
+        >{fighterDefinition(player).name} · {combo.title[fr ? 0 : 1]}</button
+      >
+    {/if}
+  </div>
+  <div
+    class="academy-tabs clash-filter-row"
+    aria-label={fr ? 'Catégories d’entraînement' : 'Training categories'}
+  >
     {#each tabs as entry (entry.id)}<button
         type="button"
+        disabled={!ready}
         aria-pressed={tab === entry.id}
-        onclick={() => (tab = entry.id)}
-        ><small>{entry.note} /</small><strong>{entry.name}</strong><span aria-hidden="true">↗</span
-        ></button
+        onclick={() => (tab = entry.id)}>{entry.name}</button
       >{/each}
   </div>
   <div class="academy-content">
@@ -79,87 +123,56 @@
 <style>
   .academy-page {
     padding-bottom: 3rem;
-    min-height: 65vh;
   }
-  .academy-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 2rem 0;
+  .study-plan {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .study-plan small {
+    color: #c3d6e0;
+  }
+  progress {
+    display: block;
+    max-width: 100%;
+    margin-top: 5px;
+    height: 7px;
+    accent-color: var(--gold);
   }
   .academy-tabs button {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1rem;
-    padding: 1.3rem;
-    border: 1px solid #514158;
-    color: #e8d8f4;
-    background: #1b1422;
+    font-size: 0.92rem;
+  }
+  .academy-content :global(details[open]) {
+    background: #0e202d;
+    border-color: #374e5a;
+    color: var(--paper);
+    font: 500 0.9rem/1.5 var(--font-sans);
+  }
+  .academy-content :global(.lesson-list button) {
+    background: transparent;
+    color: var(--paper);
+    border-width: 0 0 1px;
+    border-color: #2d4857;
+    font: 550 0.9rem/1.45 var(--font-sans);
     text-align: left;
-    cursor: pointer;
+    padding: 0.8rem;
   }
-  .academy-tabs button[aria-pressed='true'] {
-    border-color: #ff864b;
-    background: #ff864b12;
-  }
-  .academy-tabs small {
-    grid-column: 1 / -1;
-    color: #b998ce;
-    font: 0.6rem var(--font-mono);
-  }
-  .academy-tabs strong {
-    font:
-      italic 800 1.1rem Arial,
-      sans-serif;
-  }
-  .academy-tabs span {
-    color: #ff864b;
-  }
-  .academy-content {
-    max-width: 1000px;
-    margin: auto;
-  }
-  .academy-content :global(.lessons-launcher),
-  .academy-content :global(.combat-school),
-  .academy-content :global(.practice-hub) {
-    background: #16111c;
-    border-color: #514158;
-    border-radius: 0;
-    padding: 1.2rem;
-  }
-  .academy-content :global(summary) {
-    color: #d5b5ee;
-  }
-  .academy-content :global(.practice-hub > a) {
-    display: none;
+  .academy-content :global(.lesson-list button:hover) {
+    color: var(--gold);
+    background: #162e3e;
   }
   .arcade-fighter {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.8rem;
     align-items: center;
-    gap: 1rem;
-    color: #c3b3cf;
-    font-size: 0.8rem;
+    margin-bottom: 1.2rem;
   }
-  select {
-    min-height: 44px;
-    padding: 0.6rem;
-    border: 1px solid #7d6190;
-    background: #20152a;
-    color: #f5eafa;
-  }
-  @media (max-width: 600px) {
-    .academy-tabs {
-      gap: 0.5rem;
-    }
-    .academy-tabs button {
-      padding: 0.8rem 0.6rem;
-    }
-    .academy-tabs strong {
-      font-size: 0.8rem;
-    }
-    .academy-tabs span {
-      display: none;
-    }
+  .arcade-fighter select {
+    color: inherit;
+    background: #173043;
+    padding: 0.5rem;
   }
 </style>

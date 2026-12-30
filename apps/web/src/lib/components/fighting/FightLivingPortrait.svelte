@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FightRosterPortrait from './FightRosterPortrait.svelte'
   import { onMount } from 'svelte'
   import { fightLivingPortraits, type LivingPortraitSet } from '$lib/fighting/fightIdentityPortrait'
   import type { LivingPortraitMood } from '$lib/fighting/perception/opponentHudView'
@@ -35,7 +36,13 @@
   data-portrait-mood={mood}
   aria-hidden="true"
 >
-  {#if image}<img src={image} alt="" width="56" height="56" decoding="async" />{/if}
+  {#if image}<img
+      src={image}
+      alt=""
+      width="56"
+      height="56"
+      decoding="async"
+    />{:else}<FightRosterPortrait {id} />{/if}
 </span>
 
 <style>

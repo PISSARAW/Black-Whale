@@ -1,3 +1,4 @@
+import { impactBrush } from './impactBrush'
 import { FIGHT_FPS } from './fightClock'
 import type * as Three from 'three'
 import { comfortableImpact, type FightComfort } from './fightComfort'
@@ -14,6 +15,10 @@ import { fightImpactPunctuation } from './fightImpactPunctuation'
 import { feitanBladeSpark } from './feitanSignatureImpact'
 import type { FightImpact, FightSide, FightState } from './types'
 
+function visibleMove(state: FightState, impact: FightImpact) {
+  if (impact.concealed) return undefined
+  return state[impact.attacker].attack?.moveId
+}
 export function createFightImpactScene(options: {
   THREE: typeof Three
   scene: Three.Scene
@@ -24,6 +29,7 @@ export function createFightImpactScene(options: {
   glow: (colour: number, opacity: number) => Three.MeshBasicMaterial
 }) {
   const { THREE, scene, comfort } = options
+  const brush = impactBrush(options, scene)
   const shapes = {
     hit: options.geometry(new THREE.SphereGeometry(0.045, 5, 4)),
     guard: options.geometry(new THREE.BoxGeometry(0.025, 0.09, 0.025)),
@@ -68,6 +74,7 @@ export function createFightImpactScene(options: {
   let frame = options.initial.frame
   let round = options.initial.roundNumber
   function clearParticles() {
+    brush.clear()
     for (const spark of sparks) scene.remove(spark.mesh)
     sparks.length = 0
     scene.remove(light)
@@ -169,8 +176,8 @@ export function createFightImpactScene(options: {
       last = impact.sequence
       const style = fightContactStyle(impact)
       if (style === 'evaded') return
-      const { id, facing, attack } = state[impact.attacker]
-      const moveId = impact.concealed ? undefined : attack?.moveId
+      const { id, facing } = state[impact.attacker]
+      const moveId = visibleMove(state, impact)
       const profile = comfortableImpact({
         impact,
         attacker: id,
@@ -181,6 +188,8 @@ export function createFightImpactScene(options: {
       shake.hit(impact, { profile, facing })
       if (!profile.sparks) return
       const origin = contactOrigin(THREE, { state, impact, figureOf: options.figureOf })
+      if (!impact.concealed)
+        brush.hit(origin, now, { rank: punctuation.rank, guard: style !== 'hit', facing })
       const speed = style === 'parry' ? 0 : profile.sparkSpeed
       const count = style === 'parry' ? 1 : Math.min(profile.sparks, 2 + punctuation.rank * 3)
       for (let i = 0; i < count; i++) {
@@ -212,6 +221,7 @@ export function createFightImpactScene(options: {
     },
     animate(now: number) {
       if (!comfort().flashes) return clearParticles()
+      brush.animate(now)
       if (light.parent) {
         const decay = Math.max(0, 1 - Math.max(0, now - litAt) / 95)
         light.intensity = light.userData.peak * decay ** 2

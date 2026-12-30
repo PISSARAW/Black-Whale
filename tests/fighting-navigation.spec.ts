@@ -5,7 +5,7 @@ test('preparation pages keep the matchup and stage through back navigation and r
   page,
 }) => {
   await page.goto('/fr/fighting', { waitUntil: 'networkidle' })
-  await expect(page.getByRole('heading', { name: 'À TOI DE JOUER.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Black Whale Clash' })).toBeVisible()
   await expect(page.getByLabel('Liste des combattants')).toHaveCount(0)
   await expect(page.getByLabel('Choix du terrain')).toHaveCount(0)
   await page.getByRole('button', { name: 'Versus local', exact: true }).click()

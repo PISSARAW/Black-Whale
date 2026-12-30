@@ -1,6 +1,6 @@
 .touch-controls {
-  --pad-size: 144px;
-  --attack-size: 54px;
+  --pad-size: clamp(95px, calc(144px * var(--touch-scale, 1)), 34vw);
+  --attack-size: clamp(41px, calc(54px * var(--touch-scale, 1)), 13.5vw);
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -119,8 +119,8 @@
 }
 @media (max-width: 600px) {
   .touch-controls {
-    --pad-size: 132px;
-    --attack-size: 48px;
+    --pad-size: clamp(95px, calc(132px * var(--touch-scale, 1)), 34vw);
+    --attack-size: clamp(41px, calc(48px * var(--touch-scale, 1)), 13.5vw);
     padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
     gap: 4px;
   }
@@ -154,8 +154,8 @@
     pointer-events: auto;
   }
   .touch-controls {
-    --pad-size: 132px;
-    --attack-size: 50px;
+    --pad-size: clamp(95px, calc(132px * var(--touch-scale, 1)), 34vw);
+    --attack-size: clamp(41px, calc(50px * var(--touch-scale, 1)), 13.5vw);
   }
   .touch-attacks {
     margin: 0;
@@ -183,6 +183,32 @@
 }
 @media (max-width: 350px) {
   .touch-controls {
-    --attack-size: 46px;
+    --attack-size: clamp(41px, calc(46px * var(--touch-scale, 1)), 13.5vw);
+  }
+}
+
+.touch-controls.southpaw {
+  flex-direction: row-reverse;
+}
+.clash-battle .touch-controls {
+  color: #f5efe5;
+}
+.clash-battle .touch-controls .touch-tools-toggle,
+.clash-battle .touch-controls .touch-tools-panel {
+  background: #10222fee;
+  color: #e3edf3;
+  border-color: #516977;
+}
+.clash-battle .touch-attacks .special-button {
+  background: #534022ed;
+  border-color: #efcf8f;
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  .clash-battle .touch-controls {
+    --pad-size: clamp(94px, calc(122px * var(--touch-scale, 1)), 32dvh);
+    --attack-size: clamp(40px, calc(48px * var(--touch-scale, 1)), 14dvh);
+  }
+  .clash-battle .touch-defense button {
+    min-height: 38px;
   }
 }

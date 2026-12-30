@@ -1,3 +1,5 @@
+import { combatPattern } from './combatPatterns'
+import { FIGHTING_ROSTER } from './roster'
 import { ROSTER_COMBAT_ROUTES } from './rosterCombatRoutes'
 import { describe, expect, it } from 'vitest'
 import { AI_CONFIRM_RATE, aiComboFollowUp } from './aiComboFollowUp'
@@ -123,5 +125,27 @@ it.each(Object.keys(ROSTER_COMBAT_ROUTES))(
       }
       expect(state.opponent.attack?.confirmedHit).toBe(true)
     }
+  },
+)
+
+it.each(FIGHTING_ROSTER.map(({ id }) => id))(
+  '%s can play its neutral string through ordinary opponent inputs',
+  (fighter) => {
+    const seed = seedWhere((chance) => chance >= 0.5 && chance < AI_CONFIRM_RATE)
+    const start = confirmed(fighter, { blocked: false, seed })
+    let state = aiComboFollowUp(start)!
+    const style = combatPattern(fighter)!
+    expect(slot(state)).toBe(style.link)
+    for (let frame = 0; frame < 60; frame++) {
+      if (state.opponent.attack?.confirmedHit && !state.hitstop) break
+      state = tickFight(state, EMPTY_INPUT, {
+        dt: FIXED_STEP,
+        ai: false,
+        opponentInput: EMPTY_INPUT,
+      })
+    }
+    expect(aiComboFollowUp({ ...state, rng: seed })?.opponent.attack?.directionalChain).toBe(
+      style.light,
+    )
   },
 )

@@ -52,6 +52,33 @@ export function createPreparationScene(options: EffectSceneOptions) {
     return root
   }
 
+  function cargo(root: import('three').Group) {
+    const shell = box([0.65, 0.75, 0.6], 0x241d21)
+    shell.position.y = 0.38
+    root.add(shell)
+    for (let i = 0; i < 5; i++) {
+      const board = box([0.625, 0.133, 0.613], i % 2 === 0 ? 0x996039 : 0x805034)
+      board.position.y = 0.093 + 0.144 * i
+      root.add(board)
+    }
+    const lid = box([0.64, 0.018, 0.59], 0xc88b53)
+    lid.position.y = 0.75
+    root.add(lid)
+    for (const dir of [-1, 1]) {
+      const strap = box([0.076, 0.759, 0.646], 0x1e2b37)
+      strap.position.set(dir * 0.237, 0.381, 0)
+      const glint = box([0.013, 0.746, 0.65], 0x849095)
+      glint.position.set(dir * 0.237 - 0.022, 0.382, 0)
+      const brace = box([0.047, 0.58, 0.02], 0xe9c389)
+      brace.position.set(0, 0.39, 0.313)
+      brace.rotation.z = dir * 0.55
+      root.add(strap, glint, brace)
+      const buckle = box([0.087, 0.078, 0.658], 0xb28547)
+      buckle.position.set(dir * 0.237, 0.535, 0)
+      root.add(buckle)
+    }
+  }
+
   function decorate(root: import('three').Group, entry: PreparedEntity) {
     const builders: Partial<Record<PreparedEntity['kind'], () => void>> = {
       camera: () => {
@@ -61,11 +88,7 @@ export function createPreparationScene(options: EffectSceneOptions) {
         root.add(body, lens)
         root.position.y = 0.18
       },
-      crate: () => {
-        const object = box([0.65, 0.75, 0.6], 0x8e623c)
-        object.position.y = 0.38
-        root.add(object)
-      },
+      crate: () => cargo(root),
       needles: () => {
         for (let index = 0; index < (entry.detachedFaceNeedles ? 3 : 1); index++) {
           const pin = box([0.02, 0.35, 0.02], 0xd8dce1)

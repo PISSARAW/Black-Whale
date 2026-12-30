@@ -1,0 +1,138 @@
+.clash-battle .battle-bar {
+  background: linear-gradient(100deg, #07141e, #12293b 58%, #07141e);
+  border: 0;
+}
+.clash-battle .battle-identity strong {
+  font:
+    italic 700 1.4rem/1 'Barlow Condensed',
+    sans-serif;
+  letter-spacing: 0;
+}
+.clash-battle .battle-menu-button {
+  border: 0;
+  border-left: 1px solid #90abbe55;
+  border-radius: 0;
+  background: transparent;
+}
+.clash-battle .battle-menu-button:hover {
+  background: #1b3444;
+}
+.clash-battle .hud {
+  background: linear-gradient(#030d19d6, transparent);
+  text-shadow: 1px 2px 3px #030816;
+}
+.clash-battle .meter-label strong,
+.clash-battle .tower-score .timer {
+  font:
+    italic 700 calc(clamp(1.18rem, 2vw, 2.1rem) * var(--hud-scale, 1))/0.98 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  paint-order: stroke;
+  -webkit-text-stroke: 0.13em #050913;
+  letter-spacing: 0.015em;
+}
+.clash-battle .fighter-meter {
+  --edge: #ffb33f;
+}
+.clash-battle .opponent-meter {
+  --edge: #54d7ff;
+}
+.clash-battle :is(.fight-identity-portrait, .fight-living-portrait) {
+  transform: skewX(-9deg);
+  border-radius: 0;
+  border: 2px solid var(--edge);
+  background: linear-gradient(135deg, #0d1324, var(--nen-color));
+  box-shadow: 3px 4px #07111c;
+}
+.clash-battle .opponent-meter :is(.fight-identity-portrait, .fight-living-portrait) {
+  transform: skewX(9deg);
+}
+.clash-battle :is(.fight-identity-portrait, .fight-living-portrait) img {
+  transform: skewX(9deg) scale(1.18);
+}
+.clash-battle .opponent-meter :is(.fight-identity-portrait, .fight-living-portrait) img {
+  transform: skewX(-9deg) scale(1.18);
+}
+.clash-battle .health-reserve {
+  filter: drop-shadow(0 3px #07101f);
+}
+.clash-battle .health-reserve .health-bar {
+  transform: skewX(-23deg);
+  border: 2px solid #f7eabd;
+  border-bottom-color: var(--edge);
+  background: #240e21;
+}
+.clash-battle .opponent-meter .health-reserve .health-bar {
+  transform: skewX(23deg);
+}
+.clash-battle .health-reserve:not(.critical) .health-fill {
+  background: linear-gradient(#ffeb80 12%, #ffc439 14% 50%, #ff9837 53% 86%, #ffce48);
+}
+.clash-battle .opponent-meter .health-reserve:not(.critical) .health-fill {
+  background: linear-gradient(#bdfffb 12%, #55dde8 14% 50%, #1d9bec 53% 86%, #6addff);
+}
+.clash-battle .tower-score .timer {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  color: #ffefb9;
+  font-size: calc(clamp(2rem, 4vw, 4.2rem) * var(--hud-scale, 1));
+  text-shadow:
+    2px 3px #c9682a,
+    4px 5px #061521;
+  padding-bottom: 5px;
+  line-height: 1.04;
+}
+.clash-battle .tower-score .timer.urgent {
+  color: #ff7743;
+}
+.clash-battle .timer::before {
+  content: '';
+  position: absolute;
+  inset: -8% -33% -22%;
+  z-index: -1;
+  background: linear-gradient(172deg, #ffc245 10%, #071224 11% 70%, #452515 71% 75%, #ffb226 76%);
+  clip-path: polygon(
+    0 4%,
+    100% 0,
+    87% 35%,
+    97% 29%,
+    75% 66%,
+    89% 61%,
+    50% 100%,
+    12% 68%,
+    24% 70%,
+    5% 34%,
+    13% 39%
+  );
+}
+@media (max-width: 750px), (max-height: 510px) {
+  .clash-battle .meter-label strong {
+    font-size: calc(0.94rem * var(--hud-scale, 1));
+  }
+  .clash-battle .tower-score .timer {
+    font-size: calc(1.62rem * var(--hud-scale, 1));
+  }
+  .clash-battle .health-reserve .health-bar {
+    border-width: 1px;
+  }
+}
+
+.clash-battle .impact-flash {
+  --burst: #fff4b7;
+  background:
+    repeating-conic-gradient(
+      at 50% 48%,
+      transparent 0 5deg,
+      var(--burst) 5.3deg,
+      transparent 5.9deg 8deg
+    ),
+    radial-gradient(ellipse, transparent 33%, var(--burst));
+}
+.clash-battle .impact-flash.blocked {
+  --burst: #76d8ff;
+}
+
+.clash-battle .fight-living-portrait.blinded .roster-portrait {
+  visibility: hidden;
+}

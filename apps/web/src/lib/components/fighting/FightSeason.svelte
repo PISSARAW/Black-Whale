@@ -58,7 +58,7 @@
   })
 </script>
 
-<section class="season-panel" aria-label={fr ? 'Saison PvP' : 'PvP season'}>
+<section id="ranking" class="season-panel" aria-label={fr ? 'Saison PvP' : 'PvP season'}>
   <h2>{fr ? 'Saison PvP' : 'PvP season'} · {season}</h2>
   <p>
     {fr

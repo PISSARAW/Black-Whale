@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FightRosterPortrait from './FightRosterPortrait.svelte'
   import { onMount } from 'svelte'
   import { fightIdentityPortrait } from '$lib/fighting/fightIdentityPortrait'
   import type { FighterId } from '$lib/fighting/types'
@@ -16,11 +17,18 @@
 </script>
 
 <span class="fight-identity-portrait" aria-hidden="true">
-  {#if image}<img src={image} alt="" width="56" height="56" decoding="async" />{/if}
+  {#if image}<img
+      src={image}
+      alt=""
+      width="56"
+      height="56"
+      decoding="async"
+    />{:else}<FightRosterPortrait {id} />{/if}
 </span>
 
 <style>
   .fight-identity-portrait {
+    position: relative;
     display: block;
     flex: 0 0 auto;
     width: 56px;

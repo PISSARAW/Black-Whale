@@ -1,3 +1,4 @@
+import { inkFigure } from './duelInk'
 import { kameoAppearance } from './kameos/catalogue'
 import { addBenjaminRifle } from './benjaminRifle'
 import { gumBodyFigureKey, shapeGumProstheses } from './gumProsthesisFigure'
@@ -130,6 +131,7 @@ export function buildFightFigure(options: {
   addKallutoPaper({ THREE, glow, fighter, model })
   shapeFightEyes({ root: model.root, fighter, glow })
   registerFightExpression({ THREE, model, fighter, skin: finalProfile.skin })
+  inkFigure(model.root)
   if (jointVolumes) {
     const animate = model.animate
     model.animate = (seconds, pose, layer) => {

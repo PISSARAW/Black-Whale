@@ -46,11 +46,13 @@ export function createFightReplayController(reading = fullFightReading) {
   let player: ReturnType<typeof createReplayPlayer> | null = null
   let source: SavedFightReplay | null = null
   let suspended: FightState | null = null
+  let lastSaved: string | null = null
   let sequence = 0
   let rehearsal = false
   const status = (message: string) => view.update((value) => ({ ...value, status: message }))
-  async function remember(replay: FightReplay): Promise<SavedFightReplay> {
+  async function remember(replay: FightReplay, final = false): Promise<SavedFightReplay> {
     const entry = { id: `${Date.now().toString(36)}-${++sequence}`, createdAt: Date.now(), replay }
+    if (final) lastSaved = entry.id
     view.update((value) => ({
       ...value,
       library: [entry, ...value.library].slice(0, 5),
@@ -77,6 +79,7 @@ export function createFightReplayController(reading = fullFightReading) {
     return remember(replay)
   }
   function begin(state: FightState | null) {
+    lastSaved = null
     recorder = state ? createReplayRecorder(state) : null
     player = null
     source = null
@@ -92,9 +95,16 @@ export function createFightReplayController(reading = fullFightReading) {
       status: '',
     }))
   }
+  function saveCompleted(completed: FightReplay | null | undefined) {
+    if (completed?.complete && fightReplayIsReadable(completed, reading))
+      void remember(completed, true)
+  }
   return {
     subscribe: view.subscribe,
     begin,
+    get lastMatch() {
+      return lastSaved
+    },
     get active() {
       return player !== null && !rehearsal
     },
@@ -128,7 +138,9 @@ export function createFightReplayController(reading = fullFightReading) {
           packets: recorder!.count,
           captureIssue: recorder!.error,
         }))
-      if (after.matchWinner && !before.matchWinner) void save()
+      if (after.matchWinner && !before.matchWinner && !rehearsal) {
+        saveCompleted(recorder.snapshot())
+      }
     },
     invalidate() {
       recorder?.invalidate()

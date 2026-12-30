@@ -24,25 +24,26 @@
 
 <style>
   .clash-setup-footer {
-    position: relative;
+    position: sticky;
+    bottom: 0;
     z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 2rem;
-    padding: 1rem 0;
+    margin-top: 1.4rem;
+    padding: 0.8rem 0 max(0.8rem, env(safe-area-inset-bottom)) 0;
     border-top: 1px solid #ffffff20;
-    background: #0d0c10f5;
+    background: #08141ef5;
     backdrop-filter: blur(16px);
   }
   .clash-back {
     display: flex;
     align-items: center;
     min-height: 44px;
-    color: #b9b0c4;
+    color: #c5d5df;
     text-decoration: none;
-    font: 500 0.72rem var(--font-mono);
+    font: 600 0.9rem var(--font-sans);
   }
   .clash-duel-summary {
     display: flex;
@@ -59,13 +60,18 @@
     color: var(--clash-violet);
   }
   .clash-duel-summary b {
-    color: #74667c;
+    color: var(--gold);
     font-style: italic;
     margin: 0 0.3rem;
   }
   @media (max-width: 850px) {
     .clash-duel-summary {
       display: none;
+    }
+  }
+  @media (max-width: 1150px) {
+    .clash-back {
+      padding-left: 42px;
     }
   }
   @media (max-width: 400px) {

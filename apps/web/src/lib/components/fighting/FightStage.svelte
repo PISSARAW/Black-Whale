@@ -25,6 +25,7 @@
   import { defaultEasterEggPreferences } from '$lib/fighting/easterEggPreferences'
   import type { EasterEggSlot } from '$lib/fighting/easterEggCatalogue'
   import FightSaiyuSenses from './FightSaiyuSenses.svelte'
+  import DuelAssist from './DuelAssist.svelte'
   import FightHud from './FightHud.svelte'
   import FightCatsName from './FightCatsName.svelte'
   import FightResources from './FightResources.svelte'
@@ -119,6 +120,11 @@
   aria-label={language === 'fr' ? 'Arène de combat' : 'Fight arena'}
 >
   <div class="fight-arena">
+    {#if !paused && state.phase === 'fighting' && !$intro && !victoryActive}<DuelAssist
+        state={visibleState}
+        {language}
+        touch={showControls}
+      />{/if}
     {#if !victoryActive && !$intro}<FightHud state={visibleState} {language} {detailed} {hudMode} />
       <FightCatsName state={visibleState} {language} />
       <FightEasterEggCaptions state={visibleState} {language} />{/if}
@@ -315,8 +321,12 @@
     top: 43%;
     left: 38%;
     color: #fff;
-    font: 700 1.4rem/1 var(--font-display);
-    text-shadow: 0 2px 8px #000;
+    font:
+      italic 700 clamp(1.35rem, 2.1vw, 2.5rem)/1 'Barlow Condensed',
+      sans-serif;
+    paint-order: stroke;
+    -webkit-text-stroke: 0.12em #050d1c;
+    text-shadow: 2px 3px #d46224;
     pointer-events: none;
     animation: callout 600ms ease-out forwards;
   }

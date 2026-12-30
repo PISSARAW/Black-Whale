@@ -1,6 +1,7 @@
 <script lang="ts">
   import { terrainWind, hiddenByTerrain } from '$lib/fighting/terrainSight'
   import { fightSeatLabel } from '$lib/fighting/pvp/presentation'
+  import { fighterAuraColour } from '$lib/fighting/auraColours'
   import { fighterDefinition } from '$lib/fighting/roster'
   import { fightFormat } from '$lib/fighting/formats'
   import { auraDistribution, nenStatus } from '$lib/fighting/nen'
@@ -50,7 +51,11 @@
     )}
     {@const memory = texturePov.maskBodyMemory ? null : bodyMemoryLabel(fighter, language)}
     {@const auraKnown = auraInformationKnown(state, 'player', side)}
-    <div class="fighter-meter" class:opponent-meter={mirrored}>
+    <div
+      class="fighter-meter"
+      style:--nen-color={fighterAuraColour(fighter.id)}
+      class:opponent-meter={mirrored}
+    >
       {#key fighter.id}
         {#if useLivingPortrait}
           <FightLivingPortrait

@@ -1,3 +1,4 @@
+import { contactStep } from './contactStep'
 import { missStep } from './exchangeStyle'
 import { gelSnakeNormalAvailable } from './gelSnakeNormals'
 import { interruptHanzoBlade } from './hanzoBlade'
@@ -60,6 +61,8 @@ export function advanceFighterAttack(fighter: ArcadeFighter): ArcadeFighter {
   )
   if (!fighter.attack.impacted && frame >= data.startup + data.active) {
     next = missStep(setIn(releaseFocusedAura(next), false), data)
+  } else if (fighter.attack.confirmedHit) {
+    next = contactStep(next, data)
   }
   return frame >= attackTotal(data)
     ? {

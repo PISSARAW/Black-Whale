@@ -88,6 +88,17 @@ function freshConfirmation(state: FightState): { attack: Attack; move: FighterMo
   return move ? { attack, move } : null
 }
 
+// Share the contact roll with the Academy routes. The neutral string goes
+// through the same command, resource checks and cancel window as human input.
+function repeatButton(state: FightState, move: FighterMove, chance: number) {
+  const attack = state.opponent.attack!
+  if (!attack.confirmedHit || chance >= AI_CONFIRM_RATE) return
+  if (attack.directionalChain === 'bridge') return 'light'
+  if (attack.directionalChain || state.player.comboHits !== 1 || chance < 0.5) return
+  if (move.slot === 'standingLight') return 'light'
+  if (move.slot === 'standingHeavy') return 'heavy'
+}
+
 export function aiComboFollowUp(state: FightState): FightState | null {
   const confirmed = freshConfirmation(state)
   if (!confirmed) return null
@@ -97,6 +108,8 @@ export function aiComboFollowUp(state: FightState): FightState | null {
     ...rolled,
     opponent: { ...rolled.opponent, attack: { ...attack, aiFollowUpRolled: true } },
   }
+  const repeat = repeatButton(marked, move, chance)
+  if (repeat) return performMove({ state: marked, side: 'opponent', action: repeat })
   const continues = attack.confirmedHit ? chance < AI_CONFIRM_RATE : chance < AI_PRESSURE_RATE
   const slot = continues ? (attack.confirmedHit ? onHit : onBlock)(marked, move) : null
   if (!slot) return marked

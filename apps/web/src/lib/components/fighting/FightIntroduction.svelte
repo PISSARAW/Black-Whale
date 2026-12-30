@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DuelSplash from './DuelSplash.svelte'
   import { onMount } from 'svelte'
   import { mountIntroClock } from '$lib/fighting/presentation/introClock'
   import { introShot, type IntroPlayback } from '$lib/fighting/presentation/introPlayback'
@@ -60,7 +61,7 @@
       <span>CLASH / {String(state.roundNumber).padStart(2, '0')}</span>
     </div>
     {#if frame.waiting}
-      <p class="signal" role="status">{fr ? 'Entrée en scène…' : 'Entering the arena…'}</p>
+      <DuelSplash {state} {language} />
     {:else if actor && shot?.side}
       {#key `${frame.run}:${shot.side}`}
         <div class="actor" style={`--intro-accent:${actor.colour}`}>
@@ -72,15 +73,17 @@
     {:else}
       <div class="signal" role="status">
         <span>{fr ? 'MANCHE' : 'ROUND'} {state.roundNumber}</span>
-        <strong
-          >{shot && shot.progress > 0.62
-            ? fr
-              ? 'COMBAT !'
-              : 'FIGHT!'
-            : fr
-              ? 'PRÊTS ?'
-              : 'READY?'}</strong
-        >
+        {#key Boolean(shot && shot.progress > 0.62)}
+          <strong
+            >{shot && shot.progress > 0.62
+              ? fr
+                ? 'COMBAT !'
+                : 'FIGHT!'
+              : fr
+                ? 'PRÊTS ?'
+                : 'READY?'}</strong
+          >
+        {/key}
       </div>
     {/if}
     <div class="letterbox bottom">
@@ -133,10 +136,34 @@
     bottom: 68px;
     left: 6%;
     right: 6%;
-    border-left: 3px solid var(--intro-accent);
+    isolation: isolate;
     padding-left: 18px;
     text-shadow: 0 2px 8px #000;
     animation: reveal 320ms ease-out both;
+  }
+  .actor:before {
+    content: '';
+    position: absolute;
+    inset: -12% 0 -12% -25px;
+    max-width: 660px;
+    z-index: -1;
+    background: linear-gradient(177deg, var(--intro-accent) 15%, #051321e8 16% 83%, #091424a8 85%);
+    clip-path: polygon(
+      2% 12%,
+      96% 0,
+      85% 12%,
+      100% 9%,
+      77% 40%,
+      88% 36%,
+      68% 54%,
+      90% 51%,
+      75% 82%,
+      88% 80%,
+      58% 92%,
+      0 100%,
+      3% 60%,
+      0 65%
+    );
   }
   .actor span,
   .signal span {
@@ -145,7 +172,12 @@
   }
   h2 {
     margin: 4px 0 8px;
-    font: 700 clamp(30px, 5vw, 64px)/1 var(--font-display, sans-serif);
+    font:
+      italic 700 clamp(37px, 6vw, 90px)/0.95 'Barlow Condensed',
+      sans-serif;
+    paint-order: stroke;
+    -webkit-text-stroke: 0.08em #09111d;
+    text-shadow: 3px 4px var(--intro-accent);
     text-transform: uppercase;
   }
   p {
@@ -163,8 +195,61 @@
   }
   .signal strong {
     display: block;
-    font: 800 italic clamp(32px, 7vw, 76px)/1.3 var(--font-display, sans-serif);
-    color: #efcf8c;
+    font:
+      italic 700 clamp(62px, 13vw, 200px)/1 'Barlow Condensed',
+      sans-serif;
+    color: #ffdf60;
+    letter-spacing: -0.03em;
+    paint-order: stroke;
+    -webkit-text-stroke: 0.1em #100f17;
+    text-shadow:
+      0.04em 0.04em #f26a24,
+      0.07em 0.07em #070e16;
+    transform: rotate(-6deg);
+  }
+  .signal strong:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -15% 13%;
+    background: #030b17ba;
+    clip-path: polygon(
+      1% 30%,
+      27% 26%,
+      15% 14%,
+      45% 21%,
+      38% 7%,
+      52% 22%,
+      96% 3%,
+      78% 29%,
+      100% 24%,
+      80% 47%,
+      96% 46%,
+      73% 69%,
+      92% 63%,
+      65% 84%,
+      74% 97%,
+      41% 86%,
+      10% 99%,
+      23% 68%,
+      1% 72%,
+      21% 49%
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .signal strong {
+      animation: strike 0.19s cubic-bezier(0.15, 0.83, 0.3, 1.3) both;
+    }
+  }
+  @keyframes strike {
+    from {
+      transform: rotate(-12deg) scale(1.7);
+      opacity: 0;
+    }
+    to {
+      transform: rotate(-6deg);
+      opacity: 1;
+    }
   }
   button {
     min-height: 36px;

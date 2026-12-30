@@ -23,7 +23,7 @@ export function defaultFightSetup(): FightSetupDraft {
   return {
     player: 'kurapika',
     opponent: 'hisoka',
-    environment: createFightEnvironment({ arenaInteractions: true }),
+    environment: createFightEnvironment({ stageId: 'heavens-arena', arenaInteractions: true }),
     format: DEFAULT_FIGHT_FORMAT,
     mode: 'versus-ai',
   }
@@ -79,7 +79,9 @@ export function saveFightSetup(draft: FightSetupDraft): void {
 }
 
 function restoreEnvironment(value: Record<string, unknown>): FightEnvironment {
-  const stageId = FIGHT_STAGES.find((entry) => entry.id === value.stageId)?.id ?? 'whale-hold'
+  const stageId =
+    FIGHT_STAGES.find((entry) => entry.id === value.stageId)?.id ??
+    defaultFightSetup().environment.stageId
   const arenaInteractions =
     typeof value.arenaInteractions === 'boolean' ? value.arenaInteractions : true
   return createFightEnvironment({ stageId, arenaInteractions })

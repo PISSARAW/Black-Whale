@@ -149,7 +149,11 @@ function baseAttackData(kind: AttackKind, fighter: ArcadeFighter): AttackFrameDa
   const move = moveById(frameMoveId(fighter))
   if (move)
     return blinkyAttackData(
-      directionalFrameData(movesetAttackData(fighter, move), fighter.attack?.directionalChain),
+      directionalFrameData(
+        movesetAttackData(fighter, move),
+        fighter.attack?.directionalChain,
+        fighter.id,
+      ),
       fighter,
     )
   const definition = fighterDefinition(fighter.id)

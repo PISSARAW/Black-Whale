@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { inviteDuel } from '$lib/fighting/pvp/invitation'
   import type { PvpClient } from '$lib/fighting/pvp/client'
   import { fighterDefinition } from '$lib/fighting/roster'
   import type { PvpStatus } from '$lib/fighting/pvp/types'
@@ -6,6 +7,31 @@
   export let language: 'fr' | 'en'
   export let invite = ''
   export let watchInvite = ''
+  let shared = ''
+  let pending = false
+  async function copyInvitation(url: string) {
+    try {
+      await navigator.clipboard.writeText(url)
+      shared = language === 'fr' ? 'Lien copié' : 'Link copied'
+    } catch {
+      shared =
+        language === 'fr' ? 'Sélectionne le lien pour le copier.' : 'Select the link to copy it.'
+    }
+  }
+  async function rematch() {
+    if (!view || view.status !== 'finished' || view.side !== 'player' || pending) return
+    pending = true
+    try {
+      await inviteDuel(view.setup)
+    } catch {
+      shared =
+        language === 'fr'
+          ? 'Invitation indisponible. Réessaie.'
+          : 'Invitation unavailable. Try again.'
+    } finally {
+      pending = false
+    }
+  }
   const labels: Record<PvpStatus, [string, string]> = {
     waiting: ['En attente du second joueur', 'Waiting for the second player'],
     ready: ['Confirmer le duel ou la manche suivante', 'Confirm the duel or next round'],
@@ -74,7 +100,10 @@
         ? 'Commandes P1 sur cet écran'
         : 'P1 controls on this screen'}
     </p>
-    <small>{view.ruleset} · {view.configHash} · tick {view.tick} · {view.authorityHash}</small>
+    <details>
+      <summary>{language === 'fr' ? 'Synchronisation' : 'Synchronization'}</summary>
+      <small>{view.ruleset} · {view.configHash} · tick {view.tick} · {view.authorityHash}</small>
+    </details>
     {#if ['waiting', 'ready'].includes(view.status)}
       <button
         type="button"
@@ -104,12 +133,19 @@
         >{language === 'fr' ? 'Quitter le duel' : 'Leave duel'}</button
       >{/if}
   {/if}
-  {#if invite}<label
+  {#if view?.status === 'finished' && view.side === 'player'}
+    <button type="button" class="pvp-rematch" disabled={pending} onclick={rematch}
+      >{language === 'fr' ? 'Créer une revanche' : 'Create rematch'}</button
+    >
+  {/if}
+  {#if invite && view?.status === 'waiting' && view.side === 'player'}<label
       >{language === 'fr' ? 'Invitation à transmettre' : 'Invite to share'}<input
         readonly
         value={invite}
         onfocus={(event) => event.currentTarget.select()}
       /></label
+    ><button type="button" onclick={() => copyInvitation(invite)}
+      >{language === 'fr' ? 'Copier l’invitation' : 'Copy invitation'}</button
     >{/if}
   {#if watchInvite}<label
       >{language === 'fr' ? 'Invitation spectateur' : 'Spectator invite'}<input
@@ -117,7 +153,10 @@
         value={watchInvite}
         onfocus={(event) => event.currentTarget.select()}
       /></label
+    ><button type="button" onclick={() => copyInvitation(watchInvite)}
+      >{language === 'fr' ? 'Copier le lien spectateur' : 'Copy spectator link'}</button
     >{/if}
+  {#if shared}<p role="status">{shared}</p>{/if}
   {#if $client.error}<p role="alert">
       {$client.connection === 'diverged'
         ? language === 'fr'

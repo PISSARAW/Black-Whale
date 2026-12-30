@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { link } from '$lib/i18n'
   import { onMount } from 'svelte'
   import { clashCareer, careerFighters } from '$lib/fighting/career/profile'
   import { fighterDefinition } from '$lib/fighting/roster'
@@ -72,7 +73,9 @@
   <h2>{fr ? 'Maîtrise des personnages' : 'Fighter mastery'}</h2>
   {#if played.length}<div class="career-grid">
       {#each played as fighter (fighter.id)}<article>
-          <strong>{fighter.name} · {fr ? 'niveau' : 'level'} {fighter.level}</strong>
+          <a class="mastery-name" href={$link('/clash/' + fighter.id)}
+            >{fighter.name} · {fr ? 'niveau' : 'level'} {fighter.level}</a
+          >
           <p>
             {fighter.matches}
             {fighter.matches === 1 ? 'match' : fr ? 'matchs' : 'matches'} · {fighter.wins} V / {fighter.losses}

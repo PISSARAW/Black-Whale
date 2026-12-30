@@ -1,382 +1,147 @@
 <script lang="ts">
-  import Recommendations from '$lib/cinema/Recommendations.svelte'
-  import type { FightSelectionMode } from '$lib/fighting/fightSetupDraft'
-  import FightMainMenuLinks from './FightMainMenuLinks.svelte'
   import { page } from '$app/stores'
+  import { link } from '$lib/i18n'
+  import { onMount } from 'svelte'
   import { readableRoster } from '$lib/fighting/readableRoster'
-  import { FIGHT_STAGES } from '$lib/fighting/stages'
+  import { fighterDefinition } from '$lib/fighting/roster'
+  import { createFightState } from '$lib/fighting/fightState'
+  import type { FightSelectionMode } from '$lib/fighting/fightSetupDraft'
+  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
+  import { FIGHT_STAGES, fightStage } from '$lib/fighting/stages'
   import type { FighterId } from '$lib/fighting/types'
-  import FightJukebox from './FightJukebox.svelte'
-  import FightPortrait from './FightPortrait.svelte'
-  import { fightMainMenuModes } from './fightMainMenuModes'
+  import Icon from './ClashIcon.svelte'
+  import ClashMark from './ClashMark.svelte'
+  import Ringside from './Ringside.svelte'
+  import Extras from './ClashExtras.svelte'
+  import FaceOff from './FaceOff.svelte'
+  import './ringside.css'
+  import './duelArt.css'
   export let language: 'fr' | 'en'
   export let player: FighterId
   export let opponent: FighterId
+  export let environment: FightEnvironment
   export let onMode: (mode: FightSelectionMode) => void
-  export let onHistorical: () => void = () => {}
+  export let onHistorical: () => void
+  export let onPlayer: (id: FighterId) => void
+  export let onOpponent: (id: FighterId) => void
+  export let onEnvironment: (next: FightEnvironment) => void
+  export let quick: () => void
+  let extras: Extras
+  let ready = false
+  $: fr = language === 'fr'
   $: available = readableRoster($page.data.playable?.fighters)
   $: capped = $page.data.playable?.fighters != null
   $: historical =
     !capped ||
     (($page.data.spoilerFilter?.limit ?? 0) >= 357 &&
-      available.some(({ id }) => id === 'hisoka') &&
-      available.some(({ id }) => id === 'chrollo'))
-  $: fr = language === 'fr'
-  $: modes = fightMainMenuModes(fr)
+      available.some((f) => f.id === 'hisoka') &&
+      available.some((f) => f.id === 'chrollo'))
+  $: stage = fightStage(environment.stageId)
+  $: preview = createFightState(player, opponent, { environment })
+  $: names = [fighterDefinition(player).name, fighterDefinition(opponent).name]
+  function rotate(step: number) {
+    const pool = FIGHT_STAGES.filter((s) => s.id !== 'heilly-hideout')
+    const index = pool.findIndex((s) => s.id === stage.id)
+    const next = pool[(index + step + pool.length) % pool.length]
+    onEnvironment({ ...environment, stageId: next.id })
+  }
+  function shuffle() {
+    const choices = available.filter((f) => f.id !== player)
+    if (!choices.length) return
+    const one = choices[Math.floor(Math.random() * choices.length)].id
+    const rivals = available.filter((f) => f.id !== one)
+    onPlayer(one)
+    onOpponent(rivals[Math.floor(Math.random() * rivals.length)].id)
+  }
+  onMount(() => {
+    ready = true
+  })
 </script>
 
-<section class="clash-menu">
-  <div class="clash-menu-hero">
-    <div class="clash-menu-copy">
-      <p class="clash-kicker">FIGHTING GROUND / BLACK WHALE</p>
-      <h1>{fr ? 'À TOI' : 'MAKE IT'}<br /><span>{fr ? 'DE JOUER.' : 'YOUR FIGHT.'}</span></h1>
-      <p class="hero-description">
-        {fr ? 'Choisis ton camp. Trouve ton style.' : 'Choose your side. Find your style.'}<br />{fr
-          ? 'Le prochain duel commence ici.'
-          : 'Your next duel starts here.'}
-      </p>
-      <div class="menu-stats">
-        <span><b>{available.length}</b> {fr ? 'combattants' : 'fighters'}</span><i></i><span
-          ><b>{FIGHT_STAGES.length}</b> {fr ? 'terrains' : 'stages'}</span
-        ><i></i><span>{fr ? 'Clavier & manette' : 'Keyboard & controller'}</span>
-      </div>
-    </div>
-    <div class="clash-menu-art" aria-hidden="true">
-      <span class="art-word">CLASH</span><span class="art-slash"></span>
-      <div class="menu-fighter menu-fighter--one"><FightPortrait id={player} /></div>
-      <div class="menu-fighter menu-fighter--two"><FightPortrait id={opponent} reverse /></div>
-      <span class="art-versus"></span>
-      <span class="art-caption">AURA MEETS INSTINCT.</span>
-    </div>
+<section class="clash-menu" data-ready={ready} aria-label="Black Whale Clash">
+  <div class="duel-window">
+    {#key player + ':' + opponent + ':' + stage.id}
+      <Ringside state={preview} /><FaceOff />
+    {/key}
   </div>
-
-  <div class="mode-heading">
-    <h2>{fr ? 'CHOISIS TON MODE' : 'CHOOSE YOUR MODE'}</h2>
-    <span>SELECT / 01—04</span>
-  </div>
-  <div class="clash-mode-cards">
-    {#each modes as mode, index (mode.id)}
+  <div class="duel-index">
+    <h1 aria-label="Black Whale Clash"><span>Black Whale</span><ClashMark /></h1>
+    <div class="duel-modes">
+      <button class="quick" type="button" disabled={!ready} onclick={quick} data-first>
+        <Icon name="fight" />{fr ? 'Combat rapide' : 'Quick match'}<Icon name="arrow" />
+      </button>
+      <button type="button" disabled={!ready} onclick={() => onMode('versus-ai')}
+        ><Icon name="solo" />{fr ? 'Contre l’IA' : 'Versus AI'}</button
+      >
+      <button type="button" disabled={!ready} onclick={() => onMode('versus-local')}
+        ><Icon name="pair" />{fr ? 'Versus local' : 'Local versus'}</button
+      >
+      <a href={$link('/fighting/pvp')}
+        ><Icon name="online" />{fr ? 'Duel privé en ligne' : 'Private online duel'}</a
+      >
+      <button type="button" disabled={!ready} onclick={() => onMode('training')}
+        ><Icon name="target" />{fr ? 'Entraînement' : 'Training'}</button
+      >
       <button
         type="button"
-        class="clash-mode-card"
-        class:featured={index === 0}
-        aria-label={mode.name}
-        onclick={() => onMode(mode.id)}
+        disabled={!ready}
+        onclick={() => extras.show('modes')}
+        aria-haspopup="dialog"><Icon name="dots" />{fr ? 'Autres modes' : 'More modes'}</button
       >
-        <span class="mode-meta"><span>{mode.number} /</span><span>{mode.tag}</span></span>
-        <strong>{mode.name}</strong><span class="mode-description">{mode.description}</span>
-        <span class="mode-action">{fr ? 'Jouer' : 'Play'}<span aria-hidden="true">↗</span></span>
-      </button>
-    {/each}
+    </div>
   </div>
-  {#if historical}
-    <button type="button" class="clash-historical" onclick={onHistorical}>
-      <span class="mode-meta"
-        ><span>05 /</span><span>{fr ? 'CHAPITRES 351–357' : 'CHAPTERS 351–357'}</span></span
+  <div class="duel-bill">
+    <div class="pairing" aria-live="polite">
+      <button
+        type="button"
+        onclick={() => onMode('versus-ai')}
+        aria-label={fr ? 'Choisir les combattants' : 'Choose fighters'}
       >
-      <strong>{fr ? 'Combat historique' : 'Historical fight'}</strong>
-      <span class="mode-description"
-        >{fr
-          ? 'Hisoka contre Chrollo, à mort, au sommet de la Tour Céleste.'
-          : 'Hisoka versus Chrollo, to the death, atop Heavens Arena.'}</span
+        <span>{names[0]}</span><span>{names[1]}</span>
+      </button>
+      {#if available.length > 1}<button
+          type="button"
+          class="change"
+          onclick={shuffle}
+          title={fr ? 'Duel aléatoire' : 'Random matchup'}
+          aria-label={fr ? 'Duel aléatoire' : 'Random matchup'}><Icon name="swap" /></button
+        >{/if}
+    </div>
+    <div class="venue">
+      <button
+        type="button"
+        onclick={() => rotate(-1)}
+        aria-label={fr ? 'Terrain précédent' : 'Previous stage'}><Icon name="back" /></button
       >
-      <span class="mode-action">{fr ? 'Revivre' : 'Relive'}<span aria-hidden="true">↗</span></span>
-    </button>
-  {/if}
-  <Recommendations slug="hisoka-vs-chrollo" />
-  {#if !capped}
-    <FightJukebox {language} />
-  {/if}
-  <FightMainMenuLinks {fr} {capped} />
+      <a href={$link('/fighting/stage')} aria-live="polite">{fr ? stage.nameFr : stage.nameEn}</a>
+      <button
+        type="button"
+        onclick={() => rotate(1)}
+        aria-label={fr ? 'Terrain suivant' : 'Next stage'}><Icon name="arrow" /></button
+      >
+    </div>
+  </div>
+  <div class="duel-strip">
+    {#if historical}
+      <button type="button" class="story" onclick={() => extras.show('film')}>
+        <span class="reel-still"><Icon name="play" /></span>
+        <span
+          ><small>{fr ? 'Combat historique' : 'Historical fight'}</small>Hisoka <i>×</i> Chrollo</span
+        ><Icon name="arrow" />
+      </button>
+    {:else}
+      <a href={$link('/clash')}
+        ><Icon name="fight" />{available.length} {fr ? 'combattants' : 'fighters'}</a
+      >
+    {/if}
+    <nav aria-label={fr ? 'Autour du combat' : 'Beyond the ring'}>
+      <a href={$link('/clash')}>{fr ? 'Combattants' : 'Fighters'}</a>
+      <a href={$link('/fighting/pvp/online')}>{fr ? 'Match en ligne' : 'Online match'}</a>
+      {#if !capped}<a href={$link('/fighting/tournament')}>{fr ? 'Tournoi' : 'Tournament'}</a>{/if}
+      <button type="button" disabled={!ready} onclick={() => extras.show('world')}
+        >{fr ? 'Explorer' : 'Explore'}<Icon name="arrow" /></button
+      >
+    </nav>
+  </div>
+  <Extras bind:this={extras} {language} {capped} {historical} {onHistorical} {onMode} {player} />
 </section>
-
-<style>
-  .clash-historical {
-    background: linear-gradient(110deg, #2a1230, #17111e 60%);
-    border: 1px solid #7a3b63;
-    color: #f4ecf7;
-    cursor: pointer;
-    display: grid;
-    gap: 0.35rem;
-    margin: 1rem 0 0;
-    padding: 1.1rem 1.3rem;
-    text-align: left;
-    width: 100%;
-  }
-  .clash-historical strong {
-    font-size: 1.35rem;
-  }
-  .clash-menu {
-    padding-bottom: 1.5rem;
-  }
-  .clash-menu-hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 350px;
-    align-items: center;
-    overflow: hidden;
-  }
-  .clash-menu-copy {
-    position: relative;
-    z-index: 2;
-    padding: 2rem 0;
-  }
-  h1 {
-    margin: 1.25rem 0;
-    color: #f6f0e8;
-    font:
-      italic 900 clamp(3rem, 6.3vw, 6.8rem)/0.95 Arial,
-      sans-serif;
-    letter-spacing: -0.065em;
-  }
-  h1 span {
-    color: var(--clash-orange);
-  }
-  .hero-description {
-    color: #b2a9bc;
-    font-size: 0.9rem;
-    line-height: 1.65;
-  }
-  .menu-stats {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    margin-top: 1.6rem;
-    color: #a59aac;
-    font: 0.62rem var(--font-mono);
-  }
-  .menu-stats b {
-    color: #f1e8f8;
-  }
-  .menu-stats i {
-    height: 12px;
-    width: 1px;
-    background: #554457;
-  }
-  .clash-menu-art {
-    position: relative;
-    height: 350px;
-    align-self: end;
-    isolation: isolate;
-  }
-  .art-word {
-    position: absolute;
-    top: 80px;
-    right: -8%;
-    font:
-      italic 900 9vw/0.8 Arial,
-      sans-serif;
-    letter-spacing: -0.09em;
-    color: transparent;
-    -webkit-text-stroke: 1px #72557e52;
-    transform: rotate(-12deg);
-  }
-  .art-slash {
-    position: absolute;
-    inset: 20% 10% 10%;
-    z-index: -1;
-    transform: skew(-27deg) rotate(-12deg);
-    background: linear-gradient(120deg, #ed692c35, #9c4bea45 60%, #3b1e4e);
-    border: 1px solid #a5647845;
-  }
-  .menu-fighter {
-    position: absolute;
-    width: 55%;
-    height: 100%;
-    bottom: 0;
-  }
-  .menu-fighter--one {
-    left: 0;
-    z-index: 2;
-    transform: rotate(-6deg);
-  }
-  .menu-fighter--two {
-    right: 0;
-    transform: rotate(6deg);
-  }
-  .art-versus {
-    position: absolute;
-    left: 43%;
-    top: 45%;
-    z-index: 3;
-    font:
-      italic 900 clamp(2.5rem, 5vw, 5rem)/1 Arial,
-      sans-serif;
-    color: #f8ece5;
-    text-shadow: 4px 4px #ef704b;
-    transform: rotate(-10deg);
-  }
-  .art-versus::before {
-    content: 'VS';
-  }
-  .art-caption {
-    position: absolute;
-    right: 2%;
-    bottom: 14px;
-    color: #b695ce;
-    font: 0.55rem var(--font-mono);
-    letter-spacing: 0.25em;
-  }
-  .mode-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid #fff2;
-    margin-bottom: 1rem;
-  }
-  .mode-heading h2 {
-    margin: 0;
-    font: 600 0.7rem var(--font-mono);
-    letter-spacing: 0.12em;
-  }
-  .mode-heading > span {
-    color: #8d8199;
-    font: 0.55rem var(--font-mono);
-  }
-  .clash-mode-cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-  .clash-mode-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 210px;
-    padding: 1.4rem;
-    overflow: hidden;
-    border: 1px solid #514158;
-    background: linear-gradient(130deg, #2c203332, #17121e);
-    color: #f9f3ef;
-    text-align: left;
-    cursor: pointer;
-    transition:
-      transform 150ms,
-      border-color 150ms;
-  }
-  .clash-mode-card::after {
-    position: absolute;
-    right: -15px;
-    top: 28px;
-    width: 90px;
-    height: 160px;
-    content: '';
-    transform: rotate(30deg);
-    border: 18px solid #a97eea08;
-    pointer-events: none;
-  }
-  .clash-mode-card.featured {
-    border-color: #fc844b;
-    background: linear-gradient(120deg, #582d20, #241519);
-  }
-  .clash-mode-card:hover {
-    transform: translateY(-4px);
-    border-color: #b79aff;
-  }
-  .clash-mode-card.featured:hover {
-    border-color: #ffb38c;
-  }
-  .mode-meta {
-    display: flex;
-    justify-content: space-between;
-    color: #ac98ba;
-    font: 0.58rem var(--font-mono);
-    letter-spacing: 0.1em;
-  }
-  .featured .mode-meta {
-    color: #ffb58c;
-  }
-  .clash-mode-card strong {
-    margin: 1.3rem 0 0.6rem;
-    font:
-      italic 900 clamp(1.3rem, 2.4vw, 2.1rem)/1.1 Arial,
-      sans-serif;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-  }
-  .mode-description {
-    max-width: 25rem;
-    color: #b8a9c2;
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-  .featured .mode-description {
-    color: #d6b4a6;
-  }
-  .mode-action {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 1.3rem;
-    color: #c9a9f4;
-    font: 600 0.65rem var(--font-mono);
-  }
-  .featured .mode-action {
-    color: #ff9b67;
-  }
-  .mode-action > span {
-    font-size: 1.3rem;
-  }
-  @media (max-width: 850px) {
-    .clash-menu-hero {
-      min-height: 310px;
-    }
-    .clash-menu-art {
-      height: 300px;
-    }
-    .clash-mode-card {
-      padding: 1rem;
-    }
-  }
-  @media (max-width: 600px) {
-    .clash-menu-hero {
-      grid-template-columns: 1fr;
-      position: relative;
-      min-height: 300px;
-    }
-    .clash-menu-copy {
-      padding: 2rem 0;
-    }
-    .clash-menu-art {
-      position: absolute;
-      right: -18%;
-      width: 72%;
-      height: 260px;
-      opacity: 0.35;
-    }
-    h1 {
-      font-size: 3.2rem;
-    }
-    .hero-description {
-      font-size: 0.8rem;
-    }
-    .menu-stats {
-      font-size: 0.55rem;
-      gap: 0.5rem;
-    }
-    .clash-mode-cards {
-      grid-template-columns: 1fr;
-      gap: 0.7rem;
-    }
-    .clash-mode-card {
-      min-height: 0;
-      padding: 1.1rem;
-    }
-    .clash-mode-card strong {
-      margin-top: 0.8rem;
-      font-size: 1.7rem;
-    }
-    .mode-action {
-      position: absolute;
-      right: 1rem;
-      top: 2.7rem;
-      padding: 0;
-      font-size: 0;
-    }
-  }
-</style>

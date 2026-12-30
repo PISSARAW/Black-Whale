@@ -35,7 +35,7 @@ html.clash-immersive #main-content {
   width: 100%;
   overflow: hidden;
   background: #07090e;
-  color: #eee4f3;
+  color: #f6f1e5;
 }
 .battle-bar {
   display: flex;
@@ -46,7 +46,7 @@ html.clash-immersive #main-content {
   padding: max(0.3rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 0.3rem
     max(1.25rem, env(safe-area-inset-left));
   border-bottom: 1px solid #6a447b45;
-  background: #110e17;
+  background: #07131d;
   flex: 0 0 auto;
 }
 .battle-identity {
@@ -63,14 +63,14 @@ html.clash-immersive #main-content {
   letter-spacing: -0.06em;
 }
 .battle-identity strong span {
-  color: #ff864b;
+  color: #efcf8f;
 }
 .battle-identity > span {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #9e8dab;
-  font: 0.6rem var(--font-mono);
+  color: #a7becb;
+  font: 500 0.81rem var(--font-sans);
 }
 .battle-identity i {
   height: 12px;
@@ -84,15 +84,15 @@ html.clash-immersive #main-content {
   min-height: 44px;
   gap: 0.65rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid #624a73;
-  background: #211629;
-  color: #e1c7f2;
+  border: 1px solid #385464;
+  background: #112633;
+  color: #e1eaf2;
   white-space: nowrap;
-  font: 600 0.65rem var(--font-mono);
+  font: 600 0.77rem var(--font-sans);
   cursor: pointer;
 }
 .battle-menu-button > span {
-  color: #ff9d69;
+  color: #eaca89;
   font-size: 1rem;
 }
 .battle-menu-button kbd {
@@ -124,48 +124,48 @@ html.clash-immersive #main-content {
   margin: 0;
   padding: 1rem clamp(1rem, 4vw, 4rem) 1.8rem;
   gap: 1.8rem;
-  background: linear-gradient(#09070eea, #09070e80 65%, transparent);
+  background: linear-gradient(#04131cea, #04131c80 65%, transparent);
 }
 .clash-battle .meter-label {
   font:
-    italic 800 calc(1.05rem * var(--hud-scale, 1))/1.4 Arial,
+    400 calc(1.05rem * var(--hud-scale, 1))/1.4 var(--font-display),
     sans-serif;
   letter-spacing: 0.015em;
 }
 .clash-battle .rounds {
-  color: #ffb680;
+  color: #efce89;
   font-size: calc(0.65rem * var(--hud-scale, 1));
 }
 .clash-battle .opponent-meter .rounds {
-  color: #c5a0fa;
+  color: #afd7ed;
 }
 .clash-battle .health-bar {
   border-color: #d2aa7d85;
   height: calc(19px * var(--hud-scale, 1));
 }
 .clash-battle .health-fill {
-  background: linear-gradient(0deg, #c86c35, #ffd29a);
+  background: linear-gradient(0deg, #b98539, #ffe0a2);
 }
 .clash-battle .opponent-meter .health-bar {
   border-color: #b09ccc90;
 }
 .clash-battle .opponent-meter .health-fill {
-  background: linear-gradient(0deg, #8461b7, #d5b0ff);
+  background: linear-gradient(0deg, #54899f, #a5dbf1);
 }
 .clash-battle .critical .health-fill {
   background: linear-gradient(0deg, #b82f43, #ffb4a7);
 }
 .clash-battle .aura {
-  height: calc(5px * var(--hud-scale, 1));
+  height: calc(7px * var(--hud-scale, 1));
   margin-top: 0.4rem;
   border-color: #6d617d;
 }
 .clash-battle .aura > span {
-  background: #8ddde7;
+  background: color-mix(in srgb, var(--nen-color, #8ddde7) 75%, white);
 }
 .clash-battle .nen-status {
   margin-top: 0.35rem;
-  font-size: calc(0.6rem * var(--hud-scale, 1));
+  font-size: calc(0.7rem * var(--hud-scale, 1));
   color: #b6c9d6;
 }
 .clash-battle .nen-status b {
@@ -177,7 +177,7 @@ html.clash-immersive #main-content {
 .clash-battle .timer {
   border-color: #c9996a;
   font:
-    italic 900 min(calc(2.6rem * var(--hud-scale, 1)), 46cqi)/1 Arial,
+    600 min(calc(2.4rem * var(--hud-scale, 1)), 46cqi)/1 var(--font-mono),
     sans-serif;
 }
 .battle-replay-label {
@@ -279,8 +279,8 @@ html.clash-immersive #main-content {
   letter-spacing: -0.06em;
 }
 .clash-battle .match-overlay button {
-  border-color: #ff864b;
-  background: #ff864b;
+  border-color: #efcf8f;
+  background: #efcf8f;
   color: #211008;
   font-family: var(--font-mono);
 }
@@ -419,5 +419,59 @@ html.clash-immersive #main-content {
     max-width: none;
     text-align: center;
     font-size: 0.6rem;
+  }
+}
+
+.clash-battle .return-results {
+  position: absolute;
+  z-index: 33;
+  left: 1rem;
+  bottom: 1rem;
+  background: #0a1a26ed;
+  color: #f6e5bb;
+  border: 1px solid #ecd09188;
+  min-height: 42px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font: 600 0.84rem var(--font-sans);
+}
+.clash-battle .battle-fullscreen-button {
+  background: #112633;
+  border-color: #385464;
+  color: #dfebf4;
+}
+.clash-battle .battle-identity strong {
+  color: var(--paper);
+  font: 400 1rem var(--font-display);
+}
+.clash-battle .battle-menu-button {
+  border-radius: 4px;
+}
+.clash-battle .battle-identity > span {
+  color: #c1d0da;
+}
+.clash-battle .watch-ending {
+  width: 100%;
+  margin-top: 0.65rem;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid #a68e60;
+  padding: 10px;
+  font: 600 0.85rem var(--font-sans);
+  cursor: pointer;
+}
+@media (max-height: 500px) {
+  .clash-battle .battle-bar {
+    min-height: 37px;
+    padding-block: 0;
+  }
+  .clash-battle .battle-menu-button,
+  .clash-battle .battle-fullscreen-button {
+    min-height: 34px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.73rem;
+  }
+  .clash-battle .hud {
+    padding-top: 0.35rem;
   }
 }

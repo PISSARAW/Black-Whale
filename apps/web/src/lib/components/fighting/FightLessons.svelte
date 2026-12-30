@@ -1,4 +1,10 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
+  import { completedLessons } from '$lib/fighting/lessonRecord'
+  let done: LessonId[] = []
+  onMount(() => {
+    done = completedLessons()
+  })
   import { fightLesson, type LessonId } from '$lib/fighting/fightLessons'
   import { page } from '$app/stores'
   import { readableLessons } from '$lib/fighting/academyReading'
@@ -58,7 +64,8 @@
     <div class="lesson-list">
       {#each available as lesson, i (lesson.id)}
         <button type="button" onclick={() => onStart(lesson.id)}
-          >{i + 1}. {lesson.title[index]}</button
+          >{i + 1}. {lesson.title[index]}{#if done.includes(lesson.id)}
+            ✓{/if}</button
         >
       {/each}
     </div>

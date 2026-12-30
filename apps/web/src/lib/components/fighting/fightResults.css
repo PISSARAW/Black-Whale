@@ -8,8 +8,15 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: clamp(1rem, 4vh, 2.5rem) 1.25rem;
-  background: linear-gradient(115deg, #120c1cf5, #160f22eb 60%, #291a32df);
-  backdrop-filter: blur(8px) saturate(0.55);
+  background:
+    linear-gradient(108deg, #071624f7 20%, #081624d9 65%, #14243880),
+    repeating-conic-gradient(
+      from 25deg at 83% 35%,
+      transparent 0deg 7deg,
+      #ffc05924 7.5deg 8deg,
+      transparent 9deg 15deg
+    );
+  backdrop-filter: blur(3px) saturate(0.85);
 }
 .fight-results.lost {
   --result-accent: #c4a4ee;
@@ -35,9 +42,17 @@
   margin: 0;
   color: var(--result-accent);
   font:
-    italic 900 clamp(3rem, 9vw, 6.5rem)/0.95 Arial,
+    italic 700 clamp(3rem, 9vw, 7.5rem)/0.95 'Barlow Condensed',
     sans-serif;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  transform-origin: left;
+  paint-order: stroke;
+  -webkit-text-stroke: 0.09em #06101e;
+  text-shadow:
+    0.035em 0.045em #c45c31,
+    0.075em 0.07em #040911;
   overflow-wrap: anywhere;
 }
 .results-winner {

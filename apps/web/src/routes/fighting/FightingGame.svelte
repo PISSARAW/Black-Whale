@@ -40,6 +40,7 @@
   import { goto, afterNavigate } from '$app/navigation'
   import { fightScreen } from '$lib/fighting/fightNavigation'
   import {
+    defaultFightSetup,
     readFightSetup,
     saveFightSetup,
     type FightSelectionMode,
@@ -50,7 +51,6 @@
   import { primeIntroSpeech } from '$lib/fighting/audio/introSpeech'
   import { withKameos, type KameoPicks } from '$lib/fighting/kameos/state'
   import { DEFAULT_FIGHT_FORMAT, type FightFormatId } from '$lib/fighting/formats'
-  import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
   import {
     EMPTY_INPUT,
     type AttackKind,
@@ -87,7 +87,7 @@
   })
   let selectedPlayer: FighterId = readableFighter(visibleFighters, 'kurapika')
   let selectedOpponent: FighterId = readableFighter(visibleFighters, 'hisoka')
-  let environment = createFightEnvironment({ arenaInteractions: true })
+  let environment = defaultFightSetup().environment
   let selectedFormat: FightFormatId = DEFAULT_FIGHT_FORMAT
   let selectedMode: FightSelectionMode = 'versus-ai'
   let kameos: KameoPicks = {}
@@ -449,7 +449,7 @@
 </script>
 
 {#if !islandDuel}<FightGameSeo {language} />{/if}
-<FightGameShell {language} {screen} playing={screen === 'battle' && Boolean(state)}>
+<FightGameShell {controls} {language} {screen} playing={screen === 'battle' && Boolean(state)}>
   {#if screen !== 'battle' || !state}
     <FightLobby
       {language}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { goto } from '$app/navigation'
+  import { inviteDuel } from '$lib/fighting/pvp/invitation'
   import { onMount } from 'svelte'
   import { link, locale } from '$lib/i18n'
   import { get } from 'svelte/store'
@@ -10,7 +10,6 @@
   import { FIGHT_FORMATS } from '$lib/fighting/formats'
   import { FIGHT_STAGES } from '$lib/fighting/stages'
   import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
-  import { PVP_RULESET, pvpSessionKey, type PvpSession } from '$lib/fighting/pvp/types'
   import FightPreparationSetup from '$lib/components/fighting/FightPreparationSetup.svelte'
   import FightArenaSetup from '$lib/components/fighting/FightArenaSetup.svelte'
   import FightIllumiEquipment from '$lib/components/fighting/FightIllumiEquipment.svelte'
@@ -22,7 +21,6 @@
   import type { FightFormatId } from '$lib/fighting/formats'
   import './pvp.css'
   import { onlineError } from '$lib/fighting/online/client'
-  import { rankingToken } from '$lib/fighting/career/ranking'
   const permitted = get(page).data.playable?.fighters ?? null
   let player: FighterId = readableFighter(permitted, 'kurapika'),
     opponent: FighterId = readableFighter(permitted, 'hisoka')
@@ -45,21 +43,7 @@
     creating = true
     error = ''
     try {
-      const response = await fetch($link('/fighting/pvp/api/matches'), {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-clash-profile': rankingToken() },
-        body: JSON.stringify({
-          ruleset: PVP_RULESET,
-          setup: { player, opponent, formatId, environment, ...kameoSetupField(supports) },
-        }),
-      })
-      const value = await response.json()
-      if (!response.ok) throw Error(value.error ?? 'CREATE_FAILED')
-      const session = value as PvpSession
-      sessionStorage.setItem(pvpSessionKey(session.matchId), session.token)
-      if (session.watchHref)
-        sessionStorage.setItem(`clash:watch:${session.matchId}`, session.watchHref)
-      await goto($link(session.inviteHref))
+      await inviteDuel({ player, opponent, formatId, environment, ...kameoSetupField(supports) })
     } catch (failure) {
       error =
         failure instanceof Error && failure.message === 'READING_LIMIT'
@@ -125,27 +109,34 @@
       ></label
     >
   </div>
-  <FightPreparationSetup
-    {environment}
-    {player}
-    {opponent}
-    {language}
-    onChange={(next) => (environment = next)}
-  />
-  <FightArenaSetup {environment} {language} onEnvironment={(next) => (environment = next)} />
-  {#if cap === null || cap >= 383}<FightLsdfSetup
+  <details class="setup-extra">
+    <summary
+      >{language === 'fr'
+        ? 'Équipement, renforts et terrain'
+        : 'Equipment, assists and stage settings'}</summary
+    >
+    <FightPreparationSetup
       {environment}
+      {player}
+      {opponent}
       {language}
       onChange={(next) => (environment = next)}
-    />{/if}
-  <FightIllumiEquipment
-    {environment}
-    {player}
-    {opponent}
-    {language}
-    onEnvironment={(next) => (environment = next)}
-  />
-  <FightKameoPicker {language} />
+    />
+    <FightArenaSetup {environment} {language} onEnvironment={(next) => (environment = next)} />
+    {#if cap === null || cap >= 383}<FightLsdfSetup
+        {environment}
+        {language}
+        onChange={(next) => (environment = next)}
+      />{/if}
+    <FightIllumiEquipment
+      {environment}
+      {player}
+      {opponent}
+      {language}
+      onEnvironment={(next) => (environment = next)}
+    />
+    {#if cap === null}<FightKameoPicker {language} />{/if}
+  </details>
   <button type="button" onclick={create} disabled={!mounted || creating || !fighters.length}
     >{language === 'fr' ? 'Créer une invitation' : 'Create invite'}</button
   >

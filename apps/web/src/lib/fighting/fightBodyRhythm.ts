@@ -1,3 +1,4 @@
+import { combatGuard } from './combatPosture'
 import { fighterMovementBible } from './fighterMovementBible'
 import { addPoses, scalePose, type FightPose } from './fightPose'
 import type { ArcadeFighter } from './types'
@@ -19,7 +20,7 @@ export function readyRhythm(fighter: ArcadeFighter, standing: FightPose, seconds
   const breath = Math.sin(seconds * Math.PI * beat[style.tempo] * (1 + effort * 0.65))
   const settle = effort * (0.1 + 0.045 * breath) * style.weight
   const lean = pitch[style.centre] * style.commitment
-  return addPoses(standing, {
+  return addPoses(combatGuard(fighter, standing, seconds), {
     chest: [lean + settle, 0, style.exaggeration * breath * 0.015],
     head: [-lean * 0.7 + settle * 0.38, 0, 0],
     rearShoulder: [settle * 0.9, 0, 0],

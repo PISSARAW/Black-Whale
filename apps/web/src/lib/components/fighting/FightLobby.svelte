@@ -63,6 +63,11 @@
   function navigate(destination: string) {
     void goto($link(`/fighting/${destination}`))
   }
+  function quick() {
+    onMode('versus-ai')
+    onFormat(duelFormat(format))
+    onLaunch()
+  }
   function chooseMode(next: FightSelectionMode) {
     onMode(next)
     onFormat(duelFormat(format))
@@ -103,6 +108,10 @@
     {opponent}
     {onPlayer}
     {onOpponent}
+    onDemo={(id, demo) => {
+      practice.exit()
+      onPractice(school.start(id, demo))
+    }}
     onContinue={() => navigate('stage')}
   />
 {:else if screen === 'stage'}
@@ -143,12 +152,11 @@
   />
 {:else if screen === 'replays'}
   <section class="clash-page replay-page">
-    <p class="clash-kicker">WATCH / ANALYZE / IMPROVE</p>
-    <h1 class="clash-title">{language === 'fr' ? 'Salle des replays.' : 'Replay room.'}</h1>
+    <h1 class="clash-title">{language === 'fr' ? 'Salle des replays' : 'Replay room'}</h1>
     <p class="clash-subtitle">
       {language === 'fr'
-        ? 'Revois tes duels, étudie tes ouvertures. Tes cinq derniers combats sont conservés ici.'
-        : 'Revisit your duels. Study your openings. Your five latest fights live here.'}
+        ? 'Les cinq derniers combats sont conservés sur cet appareil.'
+        : 'Your last five fights are saved on this device.'}
     </p>
     <FightReplays {replays} {language} {...replayActions} expanded />
   </section>
@@ -157,6 +165,11 @@
     {language}
     {player}
     {opponent}
+    {environment}
+    {onEnvironment}
+    {onPlayer}
+    {onOpponent}
+    {quick}
     onMode={chooseMode}
     onHistorical={chooseHistorical}
   />
@@ -168,8 +181,8 @@
     padding-bottom: 3rem;
   }
   .replay-page :global(.fight-replays) {
-    background: #17111e;
-    border-color: #5d436e;
+    background: #0c1b27;
+    border-color: #304754;
     border-radius: 0;
     padding: 1.5rem;
   }

@@ -27,7 +27,7 @@ function addRing(kit: SceneryKit, root: Three.Group): void {
   const [width, depth] = RING
   root.add(
     sceneryBox(kit, { size: [60, 0.1, 44], at: [0, -PIT - 0.05, -4], colour: 0x221f1d }),
-    sceneryBox(kit, { size: [width, PIT, depth], at: [0, -PIT / 2, 0.3], colour: 0xb9b3a2 }),
+    sceneryBox(kit, { size: [width, PIT, depth], at: [0, -PIT / 2, 0.3], colour: 0x9ca7b4 }),
     sceneryBox(kit, {
       size: [width + 0.5, 0.16, depth + 0.5],
       at: [0, -PIT + 0.08, 0.3],
@@ -36,11 +36,11 @@ function addRing(kit: SceneryKit, root: Three.Group): void {
   )
   // The joints between the slabs: one tile a metre, as the ring is always drawn.
   for (let x = -width / 2 + 1; x < width / 2; x += 1) {
-    root.add(sceneryBox(kit, { size: [0.03, 0.01, depth], at: [x, 0.004, 0.3], colour: 0x8e8775 }))
+    root.add(sceneryBox(kit, { size: [0.03, 0.01, depth], at: [x, 0.004, 0.3], colour: 0x687586 }))
   }
   for (let z = -depth / 2 + 1; z < depth / 2; z += 1) {
     root.add(
-      sceneryBox(kit, { size: [width, 0.01, 0.03], at: [0, 0.004, z + 0.3], colour: 0x8e8775 }),
+      sceneryBox(kit, { size: [width, 0.01, 0.03], at: [0, 0.004, z + 0.3], colour: 0x687586 }),
     )
   }
 }
@@ -56,12 +56,23 @@ function addStands(kit: SceneryKit, root: Three.Group): void {
       }),
     )
   }
+  // Ringside lights sit behind the playable edge, level with the top of the barrier.
+  const railZ = STAND_START + TIER_DEPTH / 2 + 0.21
+  for (const height of [0.25, 0.37]) {
+    root.add(
+      sceneryBox(kit, {
+        size: [STAND_WIDTH, 0.035, 0.045],
+        at: [0, height, railZ],
+        colour: 0xf9cb74,
+      }),
+    )
+  }
   // The barrier between the pit and the first row.
   root.add(
     sceneryBox(kit, {
       size: [STAND_WIDTH, 1.1, 0.18],
       at: [0, -PIT + 0.55, STAND_START + TIER_DEPTH / 2 + 0.1],
-      colour: 0x4a3b2c,
+      colour: 0x192737,
     }),
   )
 }
@@ -166,7 +177,9 @@ export function buildHeavensArenaScenery(
   addLights(kit, root)
   return {
     root,
-    fog: { kind: 'linear', colour: 0x0c0a10, near: 9, far: 46 },
+    fog: context.fight?.().deathMatch
+      ? { kind: 'linear', colour: 0x0c0a10, near: 9, far: 46 }
+      : { kind: 'linear', colour: 0x17243c, near: 9, far: 23 },
     cameraFar: 80,
     clipped: false,
     update: syncCrowd.update,

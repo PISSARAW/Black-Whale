@@ -8,7 +8,7 @@
 </script>
 
 <section class="format-picker" aria-label={language === 'fr' ? 'Type de combat' : 'Fight type'}>
-  <p class="format-label"><span>04</span>{language === 'fr' ? 'Type de combat' : 'Fight type'}</p>
+  <p class="format-label">{language === 'fr' ? 'Type de combat' : 'Fight type'}</p>
   <div class="format-grid">
     {#each PICKABLE_FIGHT_FORMATS as format (format.id)}
       <button
@@ -43,9 +43,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .format-label span {
-    color: #c7952d;
-  }
+
   .format-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

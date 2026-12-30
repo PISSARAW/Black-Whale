@@ -1,5 +1,6 @@
 <script lang="ts">
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
+  import FightPatternGuide from './FightPatternGuide.svelte'
   import FightStyleGuide from './FightStyleGuide.svelte'
   import FightMovementGuide from './FightMovementGuide.svelte'
   import FightMoveProperties from './FightMoveProperties.svelte'
@@ -55,6 +56,7 @@
           : moveInputHint(moveset.mechanicEn, hints)}
       </p>
     </header>
+    <FightPatternGuide fighter={fighterId} {language} {touch} />
     <FightStyleGuide {fighterId} {language} />
     <FightMovementGuide {fighterId} {language} />
     {#if fighterId === 'bonolenov'}

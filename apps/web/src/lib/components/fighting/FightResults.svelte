@@ -11,6 +11,7 @@
   import { finishLabel } from '../../../routes/fighting/fightingPageHelpers'
   import FightCeremony from './FightCeremony.svelte'
   import './fightResults.css'
+  export let onEnding: (() => void) | undefined = undefined
   export let state: FightState
   export let language: 'fr' | 'en'
   export let islandDuel = false
@@ -129,6 +130,9 @@
         >
       {/if}
     </div>
+    {#if onEnding}<button type="button" class="watch-ending" onclick={onEnding}
+        >{fr ? 'Revoir le dernier échange' : 'Watch the final exchange'}</button
+      >{/if}
     {#if state.matchWinner || islandDuel}
       {@const score =
         fighterDefinition(state.player.id).name +

@@ -20,7 +20,7 @@ import { resolveKoClash } from './koClash'
 import { tradeGumState, tradeFighter, tradeTotals } from './combatTrade'
 import { resolveSweetHomeImpact } from './sweetHomeImpact'
 import { comboOpening, type ComboOpening } from './comboOpenings'
-import { launchesWithDirectionalEnding } from './directionalChain'
+import { launchesWithDirectionalEnding, repeatContact } from './directionalChain'
 import {
   activeHitbox,
   attackData,
@@ -368,12 +368,13 @@ function spendAttacker(
   defence: ImpactDefence,
   opening?: ComboOpening,
 ): ArcadeFighter {
-  const spent = setIn(
+  return setIn(
     releaseFocusedAura({
       ...attacker,
       attack: {
         ...attacker.attack,
         impacted: true,
+        ...repeatContact(attacker, defence.fighter),
         confirmedHit: !defence.blocked && !defence.avoided,
         ...(opening ? { comboOpening: opening } : {}),
         confirmedBlock: defence.blocked && !defence.parried && !defence.avoided,
@@ -382,7 +383,6 @@ function spendAttacker(
     }),
     false,
   )
-  return spent
 }
 
 function shouldResolveHatsu(

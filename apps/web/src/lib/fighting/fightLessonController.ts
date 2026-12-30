@@ -1,3 +1,4 @@
+import { completeLesson } from './lessonRecord'
 import { get, writable } from 'svelte/store'
 import type { LessonId } from './fightLessons'
 import { readableLessons } from './academyReading'
@@ -24,6 +25,7 @@ export function createFightLessons(reading = fullFightReading) {
       if (!current) return
       if (!state) return session.set(null)
       const next = observeLesson(current, state)
+      if (next.complete && !current.complete) completeLesson(current.id)
       if (next !== current) session.set(next)
     },
     next(): LessonId | null {

@@ -36,7 +36,7 @@
   aria-label={language === 'fr' ? 'Kaméos de soutien' : 'Support kameos'}
 >
   <p class="kameo-label">
-    <span>05</span>{language === 'fr' ? 'Kaméo de soutien' : 'Support kameo'}
+    {language === 'fr' ? 'Kaméo de soutien' : 'Support kameo'}
   </p>
   <div class="kameo-grid">
     {#each seats as [side, seat] (side)}
@@ -73,9 +73,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .kameo-label span {
-    color: #c7952d;
-  }
+
   .kameo-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

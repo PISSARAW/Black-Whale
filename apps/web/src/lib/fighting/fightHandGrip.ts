@@ -1,7 +1,9 @@
+import { combatPattern, type GuardLine } from './combatPatterns'
+import { usesRightHandPose } from './fightHandConvention'
 import type { Object3D } from 'three'
 import type { HumanFigure } from '$lib/tour/humanFigure'
 import { humanHandRig, type HumanHandPose, type HumanHandRig } from '$lib/tour/humanHandRig'
-import { moveById } from './movesets'
+import { attackData } from './frameData'
 import type { ArcadeFighter } from './types'
 
 export type FightGripProfile =
@@ -37,14 +39,36 @@ export function fightGripProfiles(
   fighter: ArcadeFighter,
 ): readonly [FightGripProfile, FightGripProfile] {
   const held = hands.map(heldProfile) as [FightGripProfile | null, FightGripProfile | null]
-  if (!fighter.attack) return passiveProfiles(held)
+  if (!fighter.attack) return passiveProfiles(held, fighter)
   return attackProfiles(held, fighter)
+}
+
+const READY_HANDS: Record<GuardLine, [FightGripProfile, FightGripProfile]> = {
+  reach: ['guard', 'fist'],
+  shell: ['fist', 'fist'],
+  draw: ['guard', 'fist'],
+  palm: ['relaxed', 'guard'],
+  blade: ['guard', 'guard'],
+  loose: ['relaxed', 'guard'],
+  cross: ['guard', 'relaxed'],
+  box: ['fist', 'fist'],
+}
+
+function readyHand(fighter: ArcadeFighter) {
+  return fighter.facing === 1 || usesRightHandPose(fighter, 'stance') ? 1 : 0
 }
 
 function passiveProfiles(
   held: readonly [FightGripProfile | null, FightGripProfile | null],
+  fighter: ArcadeFighter,
 ): [FightGripProfile, FightGripProfile] {
-  return [held[0] ?? 'relaxed', held[1] ?? 'relaxed']
+  const pattern = combatPattern(fighter.id)
+  if (!pattern || !['idle', 'walk', 'guard'].includes(fighter.pose))
+    return [held[0] ?? 'relaxed', held[1] ?? 'relaxed']
+  const lead = readyHand(fighter)
+  const fists = fighter.blocking || fighter.id === 'kurapika'
+  const pair = READY_HANDS[fists ? 'shell' : pattern.guard]
+  return [held[0] ?? pair[lead], held[1] ?? pair[1 - lead]]
 }
 
 function attackProfiles(
@@ -97,9 +121,8 @@ function heldProfile(hand: Object3D): FightGripProfile | null {
 
 function gripAmount(fighter: ArcadeFighter): number {
   const attack = fighter.attack
-  const move = moveById(attack?.moveId)
-  if (!attack || !move) return 1
-  const { startup, active, recovery } = move.tuning
+  if (!attack?.moveId) return 1
+  const { startup, active, recovery } = attackData(attack.kind, fighter)
   if (attack.frame < startup) return clamp01((attack.frame + 1) / Math.max(1, startup))
   if (attack.frame < startup + active) return 1
   const progress = clamp01((attack.frame - startup - active) / Math.max(1, recovery))

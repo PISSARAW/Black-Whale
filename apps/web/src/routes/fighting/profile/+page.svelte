@@ -10,6 +10,7 @@
 <main class="pvp-page">
   <a href={$link('/fighting')}>{$locale === 'fr' ? 'Retour à Clash' : 'Back to Clash'}</a>
   <h1>{$locale === 'fr' ? 'Profil et saison' : 'Profile and season'}</h1>
+  <a href="#ranking">{$locale === 'fr' ? 'Classement' : 'Leaderboard'}</a>
   <a href={$link('/fighting/profile/solo')}
     >{$locale === 'fr' ? 'Parcours et défis solo' : 'Solo routes and challenges'}</a
   >

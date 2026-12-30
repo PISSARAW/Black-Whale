@@ -16,6 +16,8 @@ export interface FightAttack {
   aiFollowUpRolled?: boolean
   aiRouteFinish?: MoveSlot
   confirmedHit?: boolean
+  /** A falling target or an extended combo cannot open a new repeated-button string. */
+  repeatLocked?: true
   comboOpening?: import('./comboOpenings').ComboOpening
   comboFollowup?: import('./comboOpenings').ComboOpening
   /** Started by a relance; it may strike a body put down by its predecessor. */

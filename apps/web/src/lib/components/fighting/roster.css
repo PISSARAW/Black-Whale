@@ -1,0 +1,351 @@
+.clash-game .roster-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-top: 0;
+  background: radial-gradient(ellipse at center top, #244254, transparent 83%), #07131d;
+}
+.roster-page h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.character-showcase {
+  height: clamp(215px, calc(56svh - 155px), 520px);
+  margin-inline: calc(-1 * var(--gutter));
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(108deg, var(--aura-one), #192134 45% 55%, var(--aura-two));
+}
+.character-showcase .ringside {
+  max-width: calc((56svh - 155px) * 3.1);
+  min-width: min(100%, 560px);
+  margin: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 20% 80%, transparent);
+}
+.character-showcase::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #081827, transparent 28%),
+    linear-gradient(110deg, #081827a1, transparent 34% 66%, #081827a1),
+    repeating-linear-gradient(169deg, transparent 0 46px, #ffeeb514 48px, transparent 50px);
+}
+.character-slots {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 6%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.character-slots button {
+  --seat: #ffb135;
+  pointer-events: auto;
+  width: clamp(185px, 28%, 520px);
+  background: none;
+  color: white;
+  text-align: left;
+  isolation: isolate;
+  position: relative;
+  cursor: pointer;
+  padding: 9px 3.4%;
+  border: 0;
+  transform: rotate(-2deg);
+  text-shadow: 2px 3px 1px #050e15;
+}
+.character-slots button + button {
+  --seat: #63dafa;
+  text-align: right;
+  transform: rotate(2deg);
+}
+.character-slots button::before {
+  content: '';
+  position: absolute;
+  inset: 10% 0 -4%;
+  z-index: -1;
+  background: linear-gradient(10deg, var(--seat) 5%, #0b1725 6% 82%, #08162382);
+  clip-path: polygon(
+    0 5%,
+    98% 0,
+    85% 12%,
+    99% 7%,
+    92% 38%,
+    96% 32%,
+    86% 77%,
+    92% 75%,
+    67% 93%,
+    89% 93%,
+    0 100%
+  );
+}
+.character-slots button + button:before {
+  transform: scaleX(-1);
+}
+.character-slots button.active:before {
+  background: linear-gradient(1deg, #0d1b29 36%, var(--seat) 37% 56%, #fff5b4 95%);
+}
+.character-slots button.active strong {
+  color: #061421;
+  text-shadow: none;
+}
+.character-slots strong {
+  font: italic 700 clamp(24px, 3vw, 64px)/1 var(--rush);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.character-slots small {
+  position: absolute;
+  top: -20px;
+  color: var(--seat);
+  font: italic 700 1.65rem var(--rush);
+  paint-order: stroke;
+  -webkit-text-stroke: 5px #07111c;
+}
+.character-slots button + button small {
+  right: 12%;
+}
+.character-slots span {
+  display: block;
+  font: 600 0.85rem var(--font-sans);
+  margin-top: 0.34rem;
+}
+.character-browser {
+  position: relative;
+  max-width: min(1280px, 130svh);
+  margin: 0 auto;
+}
+.roster-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  margin-top: -16px;
+}
+.roster-tools .clash-search {
+  width: min(30vw, 320px);
+  min-width: 0;
+}
+.roster-tools :is(.clash-search, .clash-secondary) {
+  border-radius: 0;
+  min-height: 38px;
+  background: #081926ee;
+  padding-block: 0;
+}
+.character-browser .clash-filter-row {
+  justify-content: safe center;
+  margin: 3px 0 6px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.character-browser .clash-filter-row button {
+  min-height: 34px;
+}
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  max-height: max(210px, calc(44svh - 104px));
+  padding: 5px 12px 6px;
+  overflow: auto;
+  scrollbar-color: #567082 transparent;
+}
+.character-grid button {
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  background: #29445a;
+  color: white;
+  border: 0;
+  height: clamp(50px, calc(11svh - 32px), 90px);
+  padding: 0;
+  transform: skewX(-9deg);
+  box-shadow: 0 3px #010811;
+  transition: transform 0.12s ease;
+}
+.character-grid .roster-portrait {
+  background: linear-gradient(
+    160deg,
+    #10202faa,
+    color-mix(in srgb, var(--tile-accent) 70%, #1d3342)
+  );
+  isolation: isolate;
+}
+.character-grid img {
+  transform: skewX(9deg) scale(1.28);
+  transform-origin: center 34%;
+  mix-blend-mode: luminosity;
+}
+.character-grid button:is(.is-player, .is-opponent, :hover, :focus-visible) img {
+  mix-blend-mode: normal;
+  transform: skewX(9deg) scale(1.35);
+}
+.character-grid button strong {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #05131ef5 48%);
+  font: 600 clamp(10px, 0.82vw, 15px)/1.2 var(--font-sans);
+  padding: 8px 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.character-grid button:is(.is-player, .is-opponent) {
+  outline: 2px solid var(--seat);
+  z-index: 1;
+}
+.character-grid .is-player {
+  --seat: #ffb135;
+}
+.character-grid .is-opponent {
+  --seat: #63dafa;
+}
+.character-grid button:is([aria-pressed='true'], :hover, :focus-visible) {
+  transform: skewX(-9deg) scale(1.08);
+  z-index: 2;
+  outline: 3px solid var(--seat, #fffada);
+  box-shadow: 0 0 15px #fff3a477;
+}
+.tile-marks {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  display: flex;
+}
+.tile-marks b {
+  background: #ffb135;
+  color: #071521;
+  padding: 1px 5px;
+  font: italic 700 1rem var(--rush);
+}
+.is-opponent .tile-marks b:last-child {
+  background: #63dafa;
+}
+.character-grid .clash-empty {
+  grid-column: 1/-1;
+}
+.roster-page .clash-setup-footer {
+  margin-top: 5px;
+}
+.roster-guide {
+  color: var(--paper);
+  width: min(505px, 95vw);
+  background: linear-gradient(150deg, #1d3542, #091823 66%);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  padding: 1.75rem;
+  max-height: 80dvh;
+}
+.roster-guide::backdrop {
+  background: #020a14cc;
+}
+.roster-guide h2 {
+  margin: 0;
+  font: italic 700 2.5rem/1 var(--rush);
+  text-transform: uppercase;
+}
+.roster-guide h3 {
+  color: var(--gold);
+}
+.close-guide {
+  float: right;
+  background: none;
+  color: white;
+  font-size: 1.8rem;
+  border: 0;
+  cursor: pointer;
+}
+.demonstration {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.roster-guide .voices {
+  margin-top: 1rem;
+}
+.roster-guide summary {
+  cursor: pointer;
+}
+@media (max-width: 940px) {
+  .character-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .character-slots button {
+    width: 29%;
+  }
+}
+@media (max-width: 780px) {
+  .roster-page .character-showcase {
+    height: clamp(180px, 30svh, 310px);
+    margin-inline: -16px;
+  }
+  .character-showcase .ringside {
+    min-width: 0;
+    mask-image: none;
+  }
+  .character-slots button {
+    width: 46%;
+    padding: 5px 4%;
+    max-width: none;
+  }
+  .character-slots small {
+    font-size: 1.08rem;
+    top: -12px;
+  }
+  .character-slots span {
+    font-size: 0.68rem;
+  }
+  .character-slots strong {
+    font-size: clamp(17px, 5.25vw, 30px);
+  }
+  .character-slots {
+    bottom: 4%;
+  }
+  .roster-tools {
+    margin: 6px auto 0;
+    gap: 4px;
+  }
+  .roster-tools .clash-search {
+    flex: 1;
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  .roster-tools .clash-secondary {
+    padding-inline: 7px;
+    gap: 3px;
+  }
+  .character-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-height: max(212px, calc(70svh - 336px));
+    padding-inline: 5px;
+  }
+  .character-grid button {
+    height: clamp(52px, 13vw, 68px);
+    transform: skewX(-4deg);
+  }
+  .character-grid button strong {
+    font-size: 9px;
+  }
+  .tile-marks b {
+    font-size: 12px;
+    padding: 1px 2px;
+  }
+}
+@media (max-width: 525px) {
+  .character-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-grid button {
+    transition: none;
+  }
+}

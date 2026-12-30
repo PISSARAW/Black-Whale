@@ -6,6 +6,7 @@
   import type { FightState } from '$lib/fighting/types'
   import { fighterDefinition } from '$lib/fighting/roster'
   import { fightingCopy } from '../../../routes/fighting/fightingCopy'
+  export let onEnding: (() => void) | undefined = undefined
   export let state: FightState
   export let language: 'fr' | 'en'
   export let replay = false
@@ -36,6 +37,7 @@
     {state}
     {language}
     {islandDuel}
+    {onEnding}
     onRematch={rematch}
     onContinue={continueMatch}
     onChoose={chooseAgain}

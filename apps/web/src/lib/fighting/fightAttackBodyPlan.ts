@@ -1,3 +1,4 @@
+import { strokeWeight } from './combatPosture'
 import { supportedTimeline } from './fightLowerBody'
 import { fighterKeyedMove } from './fighterKeyedMove'
 import { fightPhysicalProfile } from './fightPhysicalProfile'
@@ -114,6 +115,7 @@ export function attackPlan(
         continuous: true,
       }),
       attackMotionAccent({ fighter, frames, authored, frame: at }),
+      strokeWeight(fighter, at, frames),
       strikeSupportPose(fighter, { transfer, frame: at, frames }),
       strikeSilhouette(fighter, { frames, frame: strikePresentationFrame(fighter, frames, at) }),
       physicalAttackOutcomePose(fighter, { slot, frame: at, frames }),

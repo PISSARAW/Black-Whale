@@ -1,171 +1,307 @@
 .clash-page {
-  padding: clamp(1.5rem, 3vw, 2.75rem) 0 0;
+  width: min(100%, 1650px);
+  padding: clamp(18px, 3vh, 42px) var(--gutter) 0;
+  margin: auto;
 }
 .clash-kicker {
-  margin: 0 0 0.75rem;
-  color: var(--clash-orange);
-  font: 600 0.65rem/1.4 var(--font-mono);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  color: var(--gold);
+  font: 500 0.78rem var(--font-mono);
+  letter-spacing: 0.08em;
 }
 .clash-title {
+  font: 400 clamp(1.7rem, 2.7vw, 3rem)/1.2 var(--font-display);
   margin: 0;
-  color: #f7f3ed;
-  font:
-    italic 900 clamp(2rem, 4.5vw, 4.25rem)/1 Arial,
-    sans-serif;
-  letter-spacing: -0.055em;
-  text-transform: uppercase;
+  color: var(--paper);
 }
 .clash-subtitle {
-  margin: 0.8rem 0 1.5rem;
-  color: #ada6b6;
-  font-size: 0.85rem;
-  line-height: 1.6;
+  margin: 0.65rem 0 1.5rem;
+  color: #beccd5;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
-.clash-game button,
-.clash-game input,
-.clash-game select,
-.clash-game summary,
-.clash-game a {
+.clash-game :is(button, input, select, summary, a) {
   -webkit-tap-highlight-color: transparent;
 }
-.clash-game :is(a, button, input, select, summary):focus-visible {
-  outline: 2px solid #ffb389;
-  outline-offset: 4px;
-}
-.clash-primary {
-  display: inline-flex;
-  min-height: 50px;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  padding: 0.9rem 1.5rem;
-  background: #ff864b;
-  border: 1px solid #ff864b;
-  color: #1d0f09;
-  font: 800 0.75rem/1.4 var(--font-mono);
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 150ms,
-    box-shadow 150ms;
-}
-.clash-primary:hover {
-  background: #ffa574;
-  box-shadow: 0 0 24px #ff864b25;
-}
+.clash-game .clash-primary,
 .clash-secondary {
   display: inline-flex;
-  min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid #49404f;
-  color: #d0c8d9;
-  background: #18151d;
-  font: 600 0.7rem/1.4 var(--font-mono);
-  text-decoration: none;
+  gap: 12px;
+  font: 650 0.88rem/1.3 var(--font-sans);
+  border-radius: 4px;
   cursor: pointer;
+  min-height: 44px;
+}
+.clash-game .clash-primary {
+  padding: 0.65rem 1.65rem;
+  background: linear-gradient(170deg, #ffed9c 4%, #ffd550 55%, #ff9437 89%);
+  color: #0a1521;
+  border: 0;
+  clip-path: polygon(
+    5% 0,
+    100% 1%,
+    94% 19%,
+    99% 17%,
+    93% 85%,
+    98% 82%,
+    89% 99%,
+    0 100%,
+    4% 76%,
+    1% 78%,
+    7% 15%,
+    2% 16%
+  );
+  font: italic 700 1.27rem/1.1 var(--rush);
+  text-transform: uppercase;
+}
+.clash-game .clash-primary:focus-visible {
+  background: #fffae2;
+  text-decoration: underline;
+}
+.clash-game #rules-title {
+  font: italic 700 clamp(2rem, 3.8vw, 4rem)/1 var(--rush);
+  text-transform: uppercase;
+}
+.clash-game .rules-layout .format-grid button.selected {
+  box-shadow: inset 4px 0 #ffcd4c;
+  background: linear-gradient(130deg, #593f20, #152433 82%);
+}
+.rules-layout .format-grid button.selected strong {
+  color: #ffdc72;
+}
+.rules-layout .duel-preview {
+  border-radius: 0;
+  box-shadow: 0 3px #f4cb70;
+}
+.rules-layout .ticket-names {
+  font-style: italic;
+}
+
+.clash-game .clash-primary:hover {
+  background: var(--gold);
+}
+.clash-secondary {
+  border: 1px solid #475b67;
+  background: #122431;
+  color: var(--paper);
+  padding: 0.5rem 0.85rem;
 }
 .clash-secondary:hover {
-  color: white;
-  border-color: #b79aff;
+  border-color: var(--gold);
 }
 .clash-section-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.3rem;
+  gap: 12px;
 }
 .clash-search {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 9px;
   min-height: 44px;
-  border: 1px solid #4a414f;
-  background: #151218;
-  padding: 0.3rem 0.8rem;
-  color: #ada5b8;
+  border: 1px solid #455e6e;
+  background: #10212c;
+  border-radius: 4px;
+  padding: 0.2rem 0.85rem;
+  color: #b9c9d2;
+}
+.clash-search svg {
+  flex: none;
 }
 .clash-search input {
   min-width: 0;
   width: 100%;
-  min-height: 36px;
+  height: 34px;
   background: transparent;
   border: 0;
-  color: #f4f0e8;
-  font: 0.75rem var(--font-mono);
+  color: white;
+  font: 500 0.88rem var(--font-sans);
+}
+.clash-search:focus-within {
+  border-color: var(--gold);
 }
 .clash-search input::placeholder {
-  color: #aaa2b2;
+  color: #aec1cf;
 }
 .clash-filter-row {
   display: flex;
+  gap: 1.3rem;
+  margin: 10px 0 16px;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  row-gap: 0;
 }
 .clash-filter-row button {
-  min-height: 44px;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid #3a323f;
-  background: #17131b;
-  color: #aba3b5;
-  font: 500 0.65rem/1.3 var(--font-mono);
+  min-height: 39px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  background: none;
+  color: #b8cbd5;
+  font: 550 0.79rem/1.2 var(--font-sans);
   cursor: pointer;
 }
 .clash-filter-row button[aria-pressed='true'] {
-  color: #f8f4ff;
-  border-color: #b79aff;
-  background: #b79aff17;
+  color: var(--gold);
+  border-color: var(--gold);
 }
-.clash-empty {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  border: 1px dashed #4c4056;
-  color: #bcb3c7;
-  font-size: 0.85rem;
+.clash-filter-row button:hover {
+  color: var(--paper);
 }
-.clash-page :is(.preparation, .needle-equipment) {
-  margin-top: 1.2rem;
+.rules-layout {
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  gap: clamp(24px, 3.8vw, 72px);
+  align-items: start;
 }
-@media (max-width: 700px) {
-  .clash-section-heading {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .clash-section-heading .clash-subtitle {
-    margin-bottom: 0;
-  }
-  .clash-search {
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .clash-primary {
-    gap: 1rem;
-    padding-inline: 1rem;
-  }
-  .clash-title {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
-  }
+.rules-main,
+.match-ticket {
+  min-width: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .clash-game *,
-  .clash-game *::before,
-  .clash-game *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+.duel-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #0d212e;
+  aspect-ratio: 1.72;
 }
-
-.clash-match-navigation {
+.ticket-head {
+  font: italic 700 1.4rem var(--rush);
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.rules-layout {
+  margin-top: 1.5rem;
+}
+.rules-main {
+  display: grid;
+  gap: 16px;
+}
+.rules-layout .format-picker {
+  margin: 0;
+}
+.rules-layout .format-grid button,
+.rules-layout .kameo-picker {
+  border-color: #324959;
+  color: var(--paper);
+  background: #102431;
+  border-radius: 4px;
+}
+.rules-layout .format-grid button.selected {
+  border-color: var(--gold);
+  background: #172d39;
+}
+.rules-layout .format-grid button strong {
+  color: var(--paper);
+  font: italic 700 1.32rem var(--rush);
+}
+.rules-layout .format-grid button small,
+.rules-controls small {
+  color: #bacece;
+  font: 500 0.8rem/1.5 var(--font-sans);
+}
+.rules-layout .format-grid button b {
+  color: var(--gold);
+}
+.rules-layout .arena-option p {
+  font-size: 0.8rem;
+  color: #aec4d0;
+  margin: 0.35rem 0;
+}
+.rules-controls,
+.clash-advanced {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.clash-advanced summary {
+  cursor: pointer;
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+}
+.clash-advanced summary span {
+  color: #b3c6d0;
+}
+.rules-controls small,
+.rules-controls strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.advanced-content {
+  margin-top: 1rem;
+}
+.match-ticket {
+  position: sticky;
+  top: calc(var(--ceiling) + 10px);
+}
+.ticket-head {
+  margin-bottom: 14px;
+}
+.ticket-names,
+.ticket-stage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ticket-names strong {
+  font: italic 700 1.8rem var(--rush);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ticket-stage small,
+.ticket-stage a {
+  color: var(--gold);
+  font-size: 0.82rem;
+}
+.ticket-stage strong {
+  font-size: 0.88rem;
+}
+@media (max-width: 780px) {
+  .clash-page {
+    padding-inline: 16px;
+  }
+  .rules-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .clash-filter-row {
+    gap: 15px;
+    overflow: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+  }
+  .clash-secondary {
+    font-size: 0.78rem;
+  }
+  .clash-secondary svg {
+    width: 16px;
+  }
+  .match-ticket {
+    position: static;
+    order: -1;
+  }
+  .clash-search input {
+    font-size: 16px;
+  }
+  .ticket-head {
+    font-size: 0.8rem;
+  }
+  .ticket-names strong {
+    font-size: 1.1rem;
+  }
+  .ticket-stage,
+  .ticket-names {
+    padding: 0.55rem 0;
+  }
+  .clash-game .clash-primary {
+    font-size: 1.04rem;
+    padding: 0.7rem 1rem;
+  }
 }

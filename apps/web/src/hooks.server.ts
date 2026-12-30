@@ -1,4 +1,4 @@
-import { theoryEditionFor, theoryTag } from '$lib/i18n/theoryPath'
+import { creatorEditionFor, theoryPageEdition, theoryTag } from '$lib/i18n/theoryPath'
 import { isArabicWalk, isPortugueseWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { error, type Handle, type HandleServerError } from '@sveltejs/kit'
 import { blocksPlayableRoute } from '$lib/server/playable-route-limit'
@@ -98,14 +98,16 @@ function framePolicy(route: string | null) {
 }
 
 function editionLanguage(path: string) {
-  const edition = theoryEditionFor(path)
+  const edition = theoryPageEdition(path)
   if (edition) return theoryTag(edition)
   if (isPortugueseWalk(path)) return 'pt-BR'
   if (isSpanishWalk(path)) return 'es'
   if (isArabicWalk(path)) return 'ar'
 }
 
-function localizeHtml(html: string, lang: string) {
+function localizeHtml(html: string, lang: string, profile: boolean) {
+  if (profile && lang !== 'ar')
+    return html.replace('lang="%lang%"', 'lang="' + lang + '" dir="ltr"')
   return lang === 'ar'
     ? html.replace('lang="%lang%"', 'lang="ar" dir="rtl"')
     : html.replace('%lang%', lang)
@@ -159,7 +161,8 @@ export const handle: Handle = async ({ event, resolve }) => {
     { locale, path, method: event.request.method },
     () =>
       resolve(event, {
-        transformPageChunk: ({ html }) => localizeHtml(html, lang),
+        transformPageChunk: ({ html }) =>
+          localizeHtml(html, lang, !!creatorEditionFor(event.url.pathname)),
       }),
   )
   if (language) response.headers.set('content-language', language)

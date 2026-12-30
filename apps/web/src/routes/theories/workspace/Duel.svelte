@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { locale, link } from '$lib/i18n'
+  import { theoryLabel } from './labels'
+  import { locale, link, theoryEdition } from '$lib/i18n'
   import type { PageData } from '../arena/$types'
   import type { Panel } from './panels'
   import Workspace from './Workspace.svelte'
@@ -57,7 +58,8 @@
     const actor = side.current.hypotheses[0].actors[0]
     if (!actor) return undefined
     const name = actorName(actor)
-    return side.current.title[$locale].includes(name) ? name : undefined
+    const localized = $theoryLabel(name)
+    return side.current.title[$locale].includes(localized) ? localized : undefined
   }
   function clue(side: Side) {
     const evidence = side.assessment.claims.flatMap((claim) => claim.evidence)
@@ -79,7 +81,7 @@
     {#if picked}
       <span class="bw-pill decision" role="status"
         ><Icon name="check" size={16} />{fr ? 'Mon choix' : 'My pick'} · {subject(picked) ??
-          (fr ? 'Piste ' : 'Theory ') + (ids[0] === picked.id ? 'A' : 'B')}
+          (fr ? 'Piste ' : $theoryLabel('Theory') + ' ') + (ids[0] === picked.id ? 'A' : 'B')}
         <button onclick={() => vote(key, picked.id)}>{fr ? 'Annuler' : 'Undo'}</button>
       </span>
     {/if}
@@ -94,7 +96,7 @@
           {#if available.length}
             <Icon name="down" />
             <select
-              aria-label={fr ? 'Changer de dossier' : 'Switch topic'}
+              aria-label={fr ? 'Changer de dossier' : $theoryLabel('Switch topic')}
               value={group?.slug ?? ''}
               onchange={(event) => openGroup(event.currentTarget.value)}
             >
@@ -108,12 +110,16 @@
       {#if group}
         <a
           class="notebook-link"
-          aria-label={fr ? 'Carnet' : 'Notebook'}
+          aria-label={fr ? 'Carnet' : $theoryLabel('Notebook')}
           href={$link(group.path + '?chapter=' + data.chapter + '&track=' + ids[0])}
           ><Icon name="book" size={16} /><span>{fr ? 'Carnet' : 'Notebook'}</span></a
         >
       {/if}
-      <a class="bw-soft next" aria-label={fr ? 'Duel suivant' : 'Next duel'} href={path(next)}>
+      <a
+        class="bw-soft next"
+        aria-label={fr ? 'Duel suivant' : $theoryLabel('Next duel')}
+        href={path(next)}
+      >
         <Icon name="shuffle" size={16} /><span>{fr ? 'Duel suivant' : 'Next duel'}</span>
       </a>
     </header>
@@ -131,14 +137,17 @@
               <h3><a href={sidePath}>{name ?? side.current.title[$locale]}</a></h3>
               <p>
                 {name
-                  ? (side.brief.subtitle ?? side.current.title)[$locale]
+                  ? ($theoryEdition
+                      ? side.current.title
+                      : (side.brief.subtitle ?? side.current.title))[$locale]
                   : side.current.sources[0].author}
               </p>
             </div>
             <label class="picker">
               <Icon name="down" />
               <select
-                aria-label={(fr ? 'Changer la piste ' : 'Change theory ') + (i ? 'B' : 'A')}
+                aria-label={(fr ? 'Changer la piste ' : $theoryLabel('Change theory') + ' ') +
+                  (i ? 'B' : 'A')}
                 value={side.id}
                 onchange={(event) => swap(i, event.currentTarget.value)}
               >
@@ -150,7 +159,7 @@
               </select>
             </label>
           </div>
-          <p class="lead">{side.brief.lead[$locale]}</p>
+          <p class="lead">{($theoryEdition ? side.current.summary : side.brief.lead)[$locale]}</p>
           {#if info.reason}
             <section>
               <h4>
@@ -179,7 +188,9 @@
             <button
               class="vote"
               aria-pressed={mine}
-              title={fr ? 'Choix privé sur cet appareil' : 'Private choice on this device'}
+              title={fr
+                ? 'Choix privé sur cet appareil'
+                : $theoryLabel('Private choice on this device')}
               onclick={() => vote(key, side.id)}
             >
               <Icon name={mine ? 'check' : 'vote'} />{mine
@@ -193,7 +204,7 @@
             <a
               class="bw-small"
               href={sidePath}
-              aria-label={(fr ? 'Lire la piste' : 'Read theory') +
+              aria-label={(fr ? 'Lire la piste' : $theoryLabel('Read theory')) +
                 ' · ' +
                 side.current.title[$locale]}><Icon name="book" /></a
             >

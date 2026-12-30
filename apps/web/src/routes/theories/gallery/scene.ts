@@ -6,7 +6,7 @@ import { architecture } from './architecture'
 import { stands, bounds, nearest } from './positions'
 import { print, projection } from './art'
 import { controls } from './controls'
-import type { Artist, Work } from './catalog'
+import type { Exhibitor, Work } from './catalog'
 import type { Locale } from '$lib/i18n/config'
 
 export type Pin = { index: number; x: number; y: number }
@@ -42,7 +42,7 @@ function light(scene: T.Scene) {
   }
   return sun
 }
-function artworkKey(language: Locale, person?: Artist, slide?: Work) {
+function artworkKey(language: Locale, person?: Exhibitor, slide?: Work) {
   return [language, person?.slug, person?.count, slide?.edition, slide?.changed].join('/')
 }
 function frames(scene: T.Scene) {
@@ -132,7 +132,7 @@ export function start(canvas: HTMLCanvasElement, events: Events) {
   function wake() {
     if (!disposed && visible && !frame) frame = requestAnimationFrame(draw)
   }
-  function display(artists: Artist[], language: Locale, work?: Work) {
+  function display(artists: Exhibitor[], language: Locale, work?: Work) {
     canvas.dataset.edition = work?.edition ?? ''
     count = artists.length
     prints.forEach((frame, i) => {

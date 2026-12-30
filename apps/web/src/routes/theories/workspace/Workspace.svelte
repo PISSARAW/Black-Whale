@@ -5,10 +5,11 @@
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
   import { onMount } from 'svelte'
+  import EditionSections from './EditionSections.svelte'
   import PanelView from './Panel.svelte'
   import { notebookPath } from './notebook'
   import { panelFor, returnPath, type Panel, type WorkspaceKey } from './panels'
-  import { link, locale } from '$lib/i18n'
+  import { link, locale, theoryEdition } from '$lib/i18n'
   import { tick, type Snippet } from 'svelte'
   import { foldSearch } from '$lib/search/text'
   import type { PageData } from '../$types'
@@ -57,8 +58,12 @@
       void goto(location.href, { replaceState: true, noScroll: true })
   })
   const fragment = $derived(mounted ? page.url.hash.slice(1) : '')
+  // International editions keep all deep links and GET forms in the server document.
+  const continuous = $derived(!!$theoryEdition && reference !== 'dossier-sources')
   const active = $derived(
-    panelFor(reference, fragment, filtered || tracks.some((track) => track.id === fragment)),
+    continuous
+      ? ''
+      : panelFor(reference, fragment, filtered || tracks.some((track) => track.id === fragment)),
   )
   const back = $derived(returnPath(page.url, reference))
   const panelTitle = $derived(
@@ -178,12 +183,17 @@
 <div
   class="bw-workspace"
   data-ready={mounted}
+  class:continuous
+  data-edition-view={continuous ? (arena ? 'arena' : 'catalogue') : undefined}
   class:night={$settings.night}
   class:scenic={hidden}
   class:earth
 >
   <Landscape {earth} />
   <CoverDefinitions />
+  {#if continuous && !arena}
+    <a class="skip" href="#results">Skip to results</a>
+  {/if}
   <div class="bw-width" class:with-panel={!!active}>
     <div class="bw-tools" class:searching>
       <button
@@ -209,7 +219,7 @@
           onclick={() => mobileSearch(false)}><Icon name="back" /></button
         >
         <input type="hidden" name="chapter" value={chapter} />
-        {#if active === 'results'}
+        {#if active === 'results' || (continuous && reference === 'register')}
           {#each Object.entries(searchParams) as [name, value] (name)}
             {#if name !== 'q' && name !== 'chapter'}<input type="hidden" {name} {value} />{/if}
           {/each}
@@ -315,4 +325,57 @@
       </div>
     {/if}
   </div>
+  {#if continuous}
+    <EditionSections {reference} {panel} {filtered} />
+  {/if}
 </div>
+
+<style>
+  .continuous :global(.bw-landscape) {
+    position: fixed;
+    top: var(--header-height);
+  }
+  .continuous .skip {
+    position: absolute;
+    z-index: 6;
+    top: 12px;
+    inset-inline-start: 16px;
+    background: var(--sheet);
+    color: var(--ink);
+    padding: 10px 20px;
+  }
+  .skip:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .continuous .bw-tools {
+    min-width: 0;
+  }
+  .continuous .bw-tools :global(.bw-search) {
+    min-width: 0;
+  }
+  .continuous :global(.bw-library .folder),
+  .continuous :global(.bw-arena article) {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .continuous :global(.bw-arena .heading h1) {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 500px) {
+    .continuous .bw-tools :global(.bw-tabs a) {
+      padding-inline: 7px;
+      line-height: 1.15;
+      text-align: center;
+      font-size: 12px;
+    }
+    .continuous .bw-tools :global(.bw-tabs) {
+      min-width: 0;
+    }
+    .continuous .bw-tools :global(.bw-tabs svg) {
+      display: none;
+    }
+  }
+</style>

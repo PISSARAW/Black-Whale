@@ -1,6 +1,6 @@
 import {
   formatTheoryChapter,
-  theoryEditionFor,
+  theoryPageEdition,
   theoryEditionLink,
   stripTheoryEdition,
 } from './theoryPath'
@@ -34,13 +34,13 @@ export const locale = derived(page, ($page): Locale => parsePathname($page.url.p
 export const portugueseWalk = derived(page, (p) => isPortugueseWalk(p.url.pathname))
 export const spanishWalk = derived(page, (p) => isSpanishWalk(p.url.pathname))
 export const arabicWalk = derived(page, ($page) => isArabicWalk($page.url.pathname))
-export const theoryEdition = derived(page, (p) => theoryEditionFor(p.url.pathname))
+export const theoryEdition = derived(page, (p) => theoryPageEdition(p.url.pathname))
 export const theoryChapter = derived(
   theoryEdition,
   (edition) => (chapter: number | string) => formatTheoryChapter(chapter, edition),
 )
 export const routePath = derived(page, ($page) =>
-  theoryEditionFor($page.url.pathname)
+  theoryPageEdition($page.url.pathname)
     ? stripTheoryEdition($page.url.pathname)
     : isPortugueseWalk($page.url.pathname) ||
         isSpanishWalk($page.url.pathname) ||

@@ -38,6 +38,7 @@ type Filters = {
   favorites: string[]
   recent: string[]
   locale: 'fr' | 'en'
+  language?: string
 }
 function collect(rows: Dossier[], { shelf, favorites, recent }: Filters) {
   if (shelf === 'all') return [...rows]
@@ -52,7 +53,9 @@ export function selectDossiers(rows: Dossier[], filters: Filters) {
   const { sort, locale, shelf } = filters
   if (sort === 'count') return selected.sort((a, b) => b.count - a.count)
   if (sort === 'title')
-    return selected.sort((a, b) => a.question[locale].localeCompare(b.question[locale], locale))
+    return selected.sort((a, b) =>
+      a.question[locale].localeCompare(b.question[locale], filters.language ?? locale),
+    )
   if (shelf === 'recent' || shelf === 'favorites') return selected
   const order = Object.keys(artwork)
   return selected.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))

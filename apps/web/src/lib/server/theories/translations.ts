@@ -1,3 +1,4 @@
+import workspaceLabels from './workspaceLabels.json'
 import notebookLabels from './notebookLabels.json'
 import content from './spanish/content.json'
 import ui from './spanish/ui.json'
@@ -171,8 +172,10 @@ export function theoryPresentation<T extends object>(
   return {
     ...result,
     localizedContent:
-      'notebook' in data
-        ? { ...notebookLabels[code], ...interfaceLabels[code] }
-        : interfaceLabels[code],
+      'tracks' in data || 'dossiers' in data
+        ? { ...notebookLabels[code], ...workspaceLabels[code], ...interfaceLabels[code] }
+        : 'notebook' in data
+          ? { ...notebookLabels[code], ...interfaceLabels[code] }
+          : interfaceLabels[code],
   }
 }

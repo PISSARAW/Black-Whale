@@ -15,7 +15,6 @@
     section,
   }: { data: PageData; heading: string; arenaName: string; section: string } = $props()
   const fr = $derived($locale === 'fr')
-  const edition = $derived(section === 'edition')
   const lang = $derived(fr ? 0 : 1)
   const match = $derived(data.match)
   let left = $derived(match?.sides[0].id ?? '')
@@ -60,16 +59,17 @@
   }
 </script>
 
-<section
-  class:theory-arena={edition}
-  class:bw-analysis={!edition}
-  id={edition ? 'analysis' : undefined}
->
-  {#if edition}
-    <a href={$link('/theories?chapter=' + data.chapter)}
-      >← {fr ? 'Registre des théories' : 'Theory registry'}</a
-    >
-    <h1>{heading}</h1>
+<section class="bw-analysis">
+  {#if $theoryEdition}
+    {#if section === 'duel'}
+      <div class="bw-heading">
+        <h2>{heading}</h2>
+        <small>{$theoryChapter(data.chapter)}</small>
+      </div>
+      <a href={$link('/theories?chapter=' + data.chapter)}
+        >← {fr ? 'Registre des théories' : 'Theory registry'}</a
+      >
+    {/if}
   {:else}
     <div class="bw-heading">
       <h2>
@@ -91,7 +91,7 @@
       </div>
     {/if}
   {/if}
-  {#if edition || section === 'duel'}
+  {#if section === 'duel'}
     {#if data.feature}
       <a href={$link(base)}>{arenaName} {$theoryEdition === 'ar' ? '←' : '→'}</a>
     {/if}
@@ -122,7 +122,7 @@
         <button>{fr ? 'Comparer' : 'Compare'}</button>
       </form>
     {/if}
-    {#if !edition}
+    {#if !$theoryEdition}
       <details class="languages">
         <summary>{fr ? 'Autres langues' : 'Other languages'}</summary>
         <div class="bw-chips">
@@ -144,9 +144,9 @@
   {#if match}
     {@const [a, b] = match.sides}
     {@const relation = match.relation}
-    {#if edition || section === 'comparison'}
-      <div class="tools" class:bw-chips={!edition}>
-        <a href={pair(b.id, a.id) + (edition ? '' : '#comparison')}
+    {#if section === 'comparison'}
+      <div class="tools bw-chips">
+        <a href={pair(b.id, a.id) + ($theoryEdition ? '' : '#comparison')}
           >B ⇄ A · {fr ? 'Inverser' : 'Swap'}</a
         >
         <a href="#scenes"
@@ -154,7 +154,7 @@
         >
         <a href="#graph">{fr ? 'Explorer les liens' : 'Explore connections'}</a>
       </div>
-      <div class="finding" id={edition ? 'comparison' : undefined}>
+      <div class="finding">
         <strong
           >{relation.rank === 6 && (match.checks.length || match.prompt)
             ? fr
@@ -226,7 +226,7 @@
         {/each}
       </div>
     {/if}
-    {#if edition || section === 'cases'}
+    {#if section === 'cases'}
       <div class="pair">
         {#each match.sides as side, i (side.id)}
           <article>
@@ -269,8 +269,8 @@
           : 'Independent editorial scores. External links may contain spoilers.'}
       </p>
     {/if}
-    {#if edition || section === 'scenes'}
-      <h2 id={edition ? 'scenes' : undefined}>
+    {#if section === 'scenes'}
+      <h2>
         {fr ? 'Les scènes à l’épreuve des deux théories' : 'Evidence by scene'}
       </h2>
       {#if scenes.length}
@@ -322,8 +322,8 @@
           </p>{/if}
       {/each}
     {/if}
-    {#if edition || section === 'graph'}
-      <h2 id={edition ? 'graph' : undefined}>
+    {#if section === 'graph'}
+      <h2>
         {fr ? 'Graphe des relations' : 'Relationship graph'}
       </h2>
       <p>
@@ -336,7 +336,7 @@
           ? 'Les oppositions et les complémentarités reposent sur les propositions annotées par la rédaction. Les thèmes et personnages partagés servent à explorer le registre.'
           : 'Conflicts and complementary explanations rely on editorial annotations. Shared subjects and characters help you browse the registry.'}
       </p>
-      <a class="swap" href={pair(b.id, a.id) + (edition ? '' : '#graph')}
+      <a class="swap" href={pair(b.id, a.id) + ($theoryEdition ? '' : '#graph')}
         >B ⇄ A · {fr ? 'Inverser' : 'Swap'}</a
       >
       {#key match}<TheoryGraph {match} chapter={data.chapter} {labels} />{/key}
@@ -348,7 +348,7 @@
         : 'At least two visible theories are needed for comparison.'}
     </p>
   {/if}
-  {#if (edition || section === 'duel') && data.comparisons.length}
+  {#if section === 'duel' && data.comparisons.length}
     <nav class="comparisons" aria-label={fr ? 'Comparaisons' : 'Comparisons'}>
       <h2>
         {fr

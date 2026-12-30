@@ -239,7 +239,7 @@
 {/snippet}
 
 {#snippet links()}
-  <nav aria-label={title} class:bw-chips={!$theoryEdition}>
+  <nav aria-label={title} class="bw-chips">
     <a href={documentLink('/theories')} aria-current={$theoryEdition ? 'page' : undefined}
       >{fr ? 'Découvrir' : 'Discover'}</a
     >
@@ -258,34 +258,28 @@
   </nav>
 {/snippet}
 
-{#if section === 'edition'}
-  <section>
-    <span>Black Whale 01</span>
-    <h1>{title}</h1>
-    <p class="lead">
-      {fr
-        ? 'Recherchez une théorie Hunter × Hunter par auteur ou personnage. Suivez son évolution chapitre par chapitre et comparez les indices du manga avec les objections des fans.'
-        : 'Search the Hunter × Hunter theory database by creator or character. Track each theory chapter by chapter and compare manga evidence with fan objections.'}
-    </p>
-    <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
-    {@render links()}
-    {#if data.max >= 359}
-      <Filters {data} />
-    {/if}
-    <Methodology {documentLink} />
-    <Spotlight {data} showDossiers />
-    {@render catalogue()}
-    <FollowProject placement="theories" />
-  </section>
-{:else if section === 'results'}
+{#if section === 'results'}
   <div class="bw-catalogue">
+    {#if $theoryEdition}
+      <div class="bw-heading">
+        <h2>{title}</h2>
+        <small><bdi>Black Whale 01</bdi> · {$theoryChapter(data.chapter)}</small>
+      </div>
+      <p>
+        Search the Hunter × Hunter theory database by creator or character. Track each theory
+        chapter by chapter and compare manga evidence with fan objections.
+      </p>
+      {#if data.max >= 359}
+        <div class="filter-drawer"><Filters {data} /></div>
+      {/if}
+    {/if}
     {#key data}
       {@render catalogue()}
     {/key}
   </div>
 {:else if section === 'discover'}
   <div class="bw-discover">
-    <Spotlight {data} showDossiers={false} browse />
+    <Spotlight {data} showDossiers={!!$theoryEdition} browse={!$theoryEdition} />
   </div>
 {:else}
   <div class="bw-resources">
@@ -309,33 +303,6 @@
 {/if}
 
 <style>
-  .skip:not(:focus) {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  .lead {
-    margin: 0 0 1.4rem;
-  }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem 1.3rem;
-    border-bottom: 1px solid var(--line-subtle);
-  }
-  nav a {
-    margin: 0;
-    padding: 0.6rem 0;
-    text-decoration: none;
-    color: var(--text-secondary);
-  }
-  nav a:hover,
-  nav a[aria-current] {
-    color: var(--accent-gold-bright);
-    box-shadow: inset 0 -2px;
-  }
   .evolution {
     margin: 1rem 0;
     font-size: 0.95rem;
@@ -375,14 +342,6 @@
     color: var(--accent-gold-bright);
   }
 
-  section {
-    max-width: 74rem;
-    margin: auto;
-    padding: 3rem 1.25rem 6rem;
-    color: var(--text-primary);
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-  }
   span,
   h3 {
     font: 600 0.78rem/1.5 monospace;
@@ -390,14 +349,10 @@
     letter-spacing: 0.12em;
     color: var(--accent-gold-bright);
   }
-  h1,
   h2 {
     font-family: var(--font-display);
     line-height: 1.15;
     margin: 0.55rem 0 1rem;
-  }
-  h1 {
-    font-size: clamp(2.4rem, 6vw, 3.6rem);
   }
   h2 {
     font-size: clamp(1.5rem, 4vw, 2.1rem);
@@ -443,22 +398,5 @@
   }
   details header {
     margin-top: 1.6rem;
-  }
-  @media (max-width: 700px) {
-    section {
-      padding-top: 1.35rem;
-    }
-    nav {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: thin;
-    }
-    h1 {
-      font-size: clamp(1.75rem, 8vw, 2.4rem);
-    }
-    .lead {
-      margin-bottom: 0.55rem;
-    }
   }
 </style>

@@ -1,9 +1,10 @@
 <script lang="ts">
   import { onMount, onDestroy, untrack } from 'svelte'
+  import { theoryLabel } from '../workspace/labels'
   import { locale, link } from '$lib/i18n'
   import { Fullscreen } from '$lib/tour/fullscreen.svelte'
   import Icon from '../../community/Icon.svelte'
-  import { colors, initial, profilePath, type Artist, type Work } from './catalog'
+  import { colors, initial, profilePath, type Exhibitor, type Work } from './catalog'
   import { exhibition, stands } from './positions'
   import type { start, Pin } from './scene'
   import './gallery.css'
@@ -14,7 +15,7 @@
     suffix,
     works = [],
   }: {
-    artists: Artist[]
+    artists: Exhibitor[]
     selected: string
     select: (slug: string) => void
     suffix: string
@@ -63,15 +64,21 @@
     map
       ? fr
         ? 'Suivre mon avatar'
-        : 'Follow my avatar'
+        : $theoryLabel('Follow my avatar')
       : fr
         ? 'Plan de la galerie'
-        : 'Gallery map',
+        : $theoryLabel('Gallery map'),
   )
   const full = $derived(
-    fs.immersive ? (fr ? 'Réduire' : 'Exit full screen') : fr ? 'Plein écran' : 'Full screen',
+    fs.immersive
+      ? fr
+        ? 'Réduire'
+        : $theoryLabel('Exit full screen')
+      : fr
+        ? 'Plein écran'
+        : $theoryLabel('Full screen'),
   )
-  const center = $derived(fr ? 'Revenir au centre' : 'Back to centre')
+  const center = $derived(fr ? 'Revenir au centre' : $theoryLabel('Back to centre'))
   let previous = untrack(() => selected)
   let previousSlot = untrack(() => slot)
   function fallback() {
@@ -122,7 +129,7 @@
   onDestroy(() => {
     if (fs.immersive) fs.leave()
   })
-  function choose(person: Artist) {
+  function choose(person: Exhibitor) {
     if (person.slug === selected) stage?.visit(slot)
     else select(person.slug)
   }
@@ -152,7 +159,7 @@
   class:expanded={fs.immersive}
   data-state={status}
   data-artist={active?.slug}
-  aria-label={fr ? 'Galerie 3D des créateurs' : '3D creator gallery'}
+  aria-label={fr ? 'Galerie 3D des créateurs' : $theoryLabel('3D creator gallery')}
 >
   {#if status !== 'fallback'}
     <canvas
@@ -160,7 +167,7 @@
       tabindex="0"
       aria-label={fr
         ? 'Marcher avec les flèches ou ZQSD. Glisser pour tourner.'
-        : 'Walk with arrow keys or WASD. Drag to turn.'}
+        : $theoryLabel('Walk with arrow keys or WASD. Drag to turn.')}
     ></canvas>
   {/if}
   {#if status !== 'ready'}
@@ -183,7 +190,7 @@
           {String(number + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
           {count > 1 ? '⌄' : ''}
           <select
-            aria-label={fr ? 'Choisir une salle' : 'Choose a room'}
+            aria-label={fr ? 'Choisir une salle' : $theoryLabel('Choose a room')}
             value={number}
             onchange={(e) =>
               choose(
@@ -253,7 +260,7 @@
         </p>{/if}
       <div class="selector">
         <button
-          aria-label={fr ? 'Créateur précédent' : 'Previous creator'}
+          aria-label={fr ? 'Créateur précédent' : $theoryLabel('Previous creator')}
           disabled={artists.length < 2}
           onclick={() => step(-1)}><Icon name="arrow" /></button
         >
@@ -294,12 +301,12 @@
           >
         {/if}
         <button
-          aria-label={fr ? 'Créateur suivant' : 'Next creator'}
+          aria-label={fr ? 'Créateur suivant' : $theoryLabel('Next creator')}
           disabled={artists.length < 2}
           onclick={() => step(1)}><Icon name="arrow" /></button
         >
       </div>
-      <nav aria-label={fr ? 'Expositions de la salle' : 'Room exhibits'}>
+      <nav aria-label={fr ? 'Expositions de la salle' : $theoryLabel('Room exhibits')}>
         {#each room as person, i (person.slug)}
           <button
             aria-label={person.author}

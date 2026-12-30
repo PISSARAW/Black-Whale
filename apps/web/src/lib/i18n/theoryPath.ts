@@ -22,6 +22,14 @@ export function theoryEditionFor(path: string): TheoryEdition | undefined {
   if (Object.hasOwn(theoryEditionNames, code) && fullTheoryPath(path.slice(code.length + 1)))
     return code as TheoryEdition
 }
+// Profiles have their own route so their short-edition sources and metadata stay intact.
+export function creatorEditionFor(path: string): TheoryEdition | undefined {
+  const match = /^\/([^/]+)\/theories\/creators\/[a-z0-9-]+\/?$/.exec(path)
+  if (match && Object.hasOwn(theoryEditionNames, match[1])) return match[1] as TheoryEdition
+}
+export function theoryPageEdition(path: string) {
+  return theoryEditionFor(path) ?? creatorEditionFor(path)
+}
 export function theoryTag(code: TheoryEdition) {
   if (code === 'zh') return 'zh-Hant'
   return code === 'pt-br' ? 'pt-BR' : code

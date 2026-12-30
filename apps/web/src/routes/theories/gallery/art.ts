@@ -1,5 +1,5 @@
 import { paint } from '../../community/scene/art'
-import { colors, initial, signature, type Artist, type Work } from './catalog'
+import { colors, initial, signature, type Exhibitor, type Work } from './catalog'
 import type { Locale } from '$lib/i18n/config'
 type Ink = CanvasRenderingContext2D
 const tau = Math.PI * 2
@@ -87,8 +87,9 @@ function lettering(c: Ink, text: string, [y, size]: [number, number]) {
   c.textAlign = 'center'
   c.fillText(text, 400, y, 704)
 }
-function caption(person: Artist | undefined, locale: Locale) {
+function caption(person: Exhibitor | undefined, locale: Locale) {
   if (!person) return 'B L A C K   W H A L E   •   0 1'
+  if (person.caption) return person.caption
   const noun =
     locale === 'fr'
       ? person.count === 1
@@ -150,7 +151,7 @@ function seascape(c: Ink, key: number, palette: string[]) {
   }
   c.restore()
 }
-export function print(person: Artist | undefined, locale: Locale, ordinal: number) {
+export function print(person: Exhibitor | undefined, locale: Locale, ordinal: number) {
   const slug = person?.slug ?? 'black-whale-' + ordinal
   const palette = colors(slug)
   const [dark, mid, light] = palette
@@ -290,7 +291,7 @@ function lines(c: Ink, text: string) {
   return [...rows, line]
 }
 
-export function projection(person: Artist, work: Work, locale: Locale) {
+export function projection(person: Exhibitor, work: Work, locale: Locale) {
   const [dark, mid, light] = colors(person.slug)
   const random = seed(signature(work.edition))
   return paint(800, 1060, (c) => {
@@ -323,6 +324,10 @@ export function projection(person: Artist, work: Work, locale: Locale) {
       lettering(c, text, [491 + (i - (rows.length - 1) / 2) * spacing, spacing * 0.85]),
     )
     c.fillText('✦', 400, 805)
-    lettering(c, person.platform + '   •   Ch. ' + work.changed, [965, 35])
+    lettering(
+      c,
+      person.platform + '   •   ' + (work.chapterLabel ?? 'Ch. ' + work.changed),
+      [965, 35],
+    )
   })
 }

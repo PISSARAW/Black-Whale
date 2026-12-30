@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { link, locale } from '$lib/i18n'
+  import { theoryLabel } from './labels'
+  import { link, locale, theoryEdition } from '$lib/i18n'
   import type { PageData } from '../$types'
   import Workspace from './Workspace.svelte'
   import type { Panel } from './panels'
@@ -42,6 +43,7 @@
       shelf,
       sort,
       locale: $locale,
+      language: $theoryEdition,
       favorites: $settings.favorites,
       recent: $settings.recent,
     }),
@@ -89,7 +91,7 @@
   reference="register"
 >
   <div class="bw-library">
-    <nav class="bw-panel shelves" aria-label={fr ? 'Bibliothèque' : 'Library'}>
+    <nav class="bw-panel shelves" aria-label={fr ? 'Bibliothèque' : $theoryLabel('Library')}>
       <h2>{fr ? 'Bibliothèque' : 'Library'}</h2>
       {#each menu as item (item.id)}
         <button aria-pressed={shelf === item.id} onclick={() => filter(item.id)}>
@@ -108,7 +110,7 @@
         {/each}
         <label class="theme-select">
           <Icon name="sort" /><select
-            aria-label={fr ? 'Thèmes' : 'Topics'}
+            aria-label={fr ? 'Thèmes' : $theoryLabel('Topics')}
             value={options.find((k) => k === shelf) ?? 'all'}
             onchange={(e) => filter(e.currentTarget.value as Shelf)}
           >
@@ -137,11 +139,11 @@
         </a>
       {/if}
     </nav>
-    <section class="bw-panel gallery" aria-label={fr ? 'Dossiers' : 'Topics'}>
+    <section class="bw-panel gallery" aria-label={fr ? 'Dossiers' : $theoryLabel('Topics')}>
       <header>
         <h1>{title}</h1>
         {#if count > 1}
-          <nav class="pages" aria-label={fr ? 'Pages de dossiers' : 'Topic pages'}>
+          <nav class="pages" aria-label={fr ? 'Pages de dossiers' : $theoryLabel('Topic pages')}>
             {#each Array(count) as _, n (n)}
               <button aria-current={current === n ? 'page' : undefined} onclick={() => (index = n)}
                 >{n + 1}</button
@@ -155,7 +157,7 @@
             size={14}
           />
           <select
-            aria-label={fr ? 'Trier les théories' : 'Sort theories'}
+            aria-label={fr ? 'Trier les théories' : $theoryLabel('Sort theories')}
             bind:value={sort}
             onchange={() => (index = 0)}
           >
@@ -167,7 +169,13 @@
         <div class="view">
           {#each [false, true] as list (list)}
             <button
-              aria-label={list ? (fr ? 'Liste' : 'List') : fr ? 'Grille' : 'Grid'}
+              aria-label={list
+                ? fr
+                  ? 'Liste'
+                  : $theoryLabel('List')
+                : fr
+                  ? 'Grille'
+                  : $theoryLabel('Grid')}
               aria-pressed={$settings.list === list}
               onclick={() => update(() => ({ list }))}
               ><Icon name={list ? 'list' : 'grid'} size={16} /></button
@@ -201,7 +209,9 @@
               <button
                 class="save"
                 aria-pressed={saved}
-                aria-label={(fr ? 'Favori' : 'Favorite') + ' · ' + item.question[$locale]}
+                aria-label={(fr ? 'Favori' : $theoryLabel('Favorite topic')) +
+                  ' · ' +
+                  item.question[$locale]}
                 onclick={() => bookmark(item.slug)}
                 ><Icon name="bookmark" filled={saved} size={16} /></button
               >

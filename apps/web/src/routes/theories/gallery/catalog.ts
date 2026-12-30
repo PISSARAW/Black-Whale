@@ -3,7 +3,7 @@ import type { Profile } from '$lib/server/community/profiles'
 export type Work = Pick<
   Profile['items'][number],
   'edition' | 'title' | 'path' | 'changed' | 'slug' | 'topic'
->
+> & { chapterLabel?: string }
 export type Artist = Pick<
   Profile,
   | 'author'
@@ -16,6 +16,10 @@ export type Artist = Pick<
   | 'rankScore'
   | 'last'
 > & { count: number }
+// The exhibition needs no rankings, verdicts or private reader state.
+export type Exhibitor = Pick<Artist, 'author' | 'slug' | 'platform' | 'count'> & {
+  caption?: string
+}
 export function artist(profile: Profile): Artist {
   const {
     slug,

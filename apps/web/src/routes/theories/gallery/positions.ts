@@ -1,4 +1,4 @@
-import type { Artist } from './catalog'
+import type { Exhibitor } from './catalog'
 
 export const bounds = { x: 5.48, front: -5.85, back: 8.3 }
 
@@ -22,7 +22,7 @@ export const stands = [
   stand(-7.3, 7.3, 90),
   stand(7.3, 7.3, -90),
 ]
-export function exhibition<T extends Artist>(artists: T[], anchor: number, room: number) {
+export function exhibition<T extends Exhibitor>(artists: T[], anchor: number, room: number) {
   const start = anchor + room * stands.length
   const count = Math.max(0, Math.min(artists.length - room * stands.length, stands.length))
   return Array.from({ length: count }, (_, i) => artists[(start + i) % artists.length])

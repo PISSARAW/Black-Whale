@@ -8,7 +8,6 @@
   import Analysis from './Analysis.svelte'
   import { theoryEdition, link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
-  import './arena.css'
   let { data }: { data: PageData } = $props()
   const arena = tools.find((tool) => tool.path === '/theories/arena')!
   const fr = $derived($locale === 'fr')
@@ -103,9 +102,7 @@
   <Analysis {data} {heading} {arenaName} {section} />
 {/snippet}
 
-{#if $theoryEdition}
-  {@render panel('edition')}
-{:else if match}
+{#if match}
   <Duel {data} {match} {panel} />
 {:else}
   <Workspace chapter={data.chapter} arena reference="duel" {panel}>

@@ -1,3 +1,4 @@
+import editionStyles from './editionDocument.css?inline'
 import { translationFor } from './translations'
 import { error, type Cookies } from '@sveltejs/kit'
 import { absoluteUrl, DEFAULT_IMAGE, SITE_NAME } from '../../seo/config'
@@ -44,12 +45,12 @@ function article(row: Row, { link, copy, tag }: Context, profile: boolean) {
         s,
       ) => `<li><bdi>${esc(s.author)}</bdi> · ${esc(s.platform)} · <time>${esc(s.published)}</time>
  <br><a href="${esc(s.url)}"><bdi>${esc(s.originalTitle || copy.original)}</bdi> ↗</a>
- ${s.credit ? `<p lang="${translate ? tag : 'en'}" dir="ltr">${esc(translate ? translate(s.credit.en) : s.credit.en)}</p>` : ''}</li>`,
+ ${s.credit ? `<p lang="${translate ? tag : 'en'}" dir="${tag === 'ar' ? 'rtl' : 'ltr'}">${esc(translate ? translate(s.credit.en) : s.credit.en)}</p>` : ''}</li>`,
     )
     .join('')
-  return `<article><h2><a href="${esc(link(profile ? row.detail : row.profile))}"><bdi>${esc(profile ? row.title : source.author)}</bdi></a></h2>
+  return `<article id="${esc(row.id)}"><h2><a href="${esc(link(profile ? row.detail : row.profile))}"><bdi>${esc(profile ? row.title : source.author)}</bdi></a></h2>
  <small>${copy.chapter} ${row.chapter}</small>
- ${profile ? '' : `<p lang="${translate ? tag : 'en'}" dir="ltr">${esc(translate ? translate(row.summary) : row.summary)}</p>`}
+ ${profile ? '' : `<p lang="${translate ? tag : 'en'}" dir="${tag === 'ar' ? 'rtl' : 'ltr'}">${esc(translate ? translate(row.summary) : row.summary)}</p>`}
  <h3>${copy.original}</h3><ul>${references}</ul></article>`
 }
 
@@ -58,11 +59,6 @@ function answerBlock(item: CitableAnswer) {
   return `<section id="${item.id}"><h2><a href="${esc(item.url)}">${esc(item.question)}</a></h2>
  <p>${esc(item.answer)}</p><small dir="ltr">${sources}</small></section>`
 }
-
-const style = `body{background:#121216;color:#faf3e6;font:1rem/1.6 system-ui;margin:0 auto;max-width:48rem;padding:5vw;overflow-wrap:anywhere}
-a,small,header{color:#f9cb72}header{letter-spacing:.04em}h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.25}
-article{background:#201f21;padding:1rem 5%;border:1px solid #695332;border-radius:1rem;margin:1.5rem 0}
-ul{padding:0;list-style:none}li+li{margin-top:1rem}nav{display:flex;flex-wrap:wrap;gap:1rem}a:hover{color:white}`
 
 function pageLabels(rows: Row[], profile: boolean, copy: Copy) {
   const first = rows[0]
@@ -85,7 +81,7 @@ function pageLabels(rows: Row[], profile: boolean, copy: Copy) {
   return { heading, title, description }
 }
 
-export async function editionPage(url: URL, cookies: Cookies) {
+export async function editionDocument(url: URL, cookies: Cookies) {
   const code = url.pathname.split('/')[1]
   const path = url.pathname.slice(code.length + 1)
   const { chapter, latest } = await theoryLimit(url, cookies)
@@ -119,16 +115,7 @@ export async function editionPage(url: URL, cookies: Cookies) {
   const alternates = [...pages, { tag: 'x-default', path }]
     .map((p) => `<link rel="alternate" hreflang="${p.tag}" href="${esc(absoluteUrl(p.path))}">`)
     .join('\n')
-  const navigation = pages
-    .map(
-      (p) =>
-        `<a hreflang="${p.tag}" href="${esc(p.path + suffix)}">${p.code === 'en' ? 'English' : p.code === 'fr' ? 'Français' : p.tag}</a>`,
-    )
-    .join('')
-  const body = `<!doctype html>
-<html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+  const head = `<meta name="description" content="${esc(description)}">
 <link rel="alternate" type="text/markdown" href="${esc(link(path + '/source.md'))}">
 <link rel="alternate" type="application/ld+json" href="${esc(link('/theories/graph.jsonld'))}">
 <link rel="alternate" type="application/json" href="${esc(link('/theories/answers.json'))}">
@@ -138,20 +125,57 @@ ${alternates}
 <meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(DEFAULT_IMAGE)}">
 <meta property="og:type" content="${profile ? 'profile' : 'article'}">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
-<style>${style}</style></head>
-<body><header><a href="/${code}/black-whale${suffix}">${SITE_NAME}</a> · Hunter × Hunter · ${copy.label}</header>
-<main><h1>${esc(heading)}</h1><p>${copy.note}</p>
-<p>${copy.full} · <a href="${path + suffix}">English</a> · <a href="/fr${path + suffix}">Français</a> · <a href="${esc(link(path + '/source.md'))}">Markdown</a></p>
-${answers.map(answerBlock).join('\n')}
-${rows.map((row) => article(row, context, profile)).join('\n')}</main>
-<nav dir="ltr">${navigation}</nav></body></html>`
+`
+  const headers = {
+    'content-language': tag,
+    'cache-control': 'private, no-store',
+    vary: 'Cookie',
+    ...(suffix ? { 'x-robots-tag': 'noindex' } : {}),
+  }
+  return {
+    code,
+    tag,
+    title,
+    head,
+    heading,
+    headers,
+    chapter,
+    suffix,
+    rows,
+    copy,
+    pages,
+    path,
+    context,
+    answers,
+    profile,
+  }
+}
+
+export async function editionPage(url: URL, cookies: Cookies) {
+  const doc = await editionDocument(url, cookies)
+  const { tag, code, copy, suffix } = doc
+  const { rows, profile, context, answers, path, pages } = doc
+  const { link } = context
+  const navigation = pages
+    .map(
+      (p) =>
+        `<a hreflang="${p.tag}" href="${esc(p.path + suffix)}">${p.code === 'en' ? 'English' : p.code === 'fr' ? 'Français' : p.tag}</a>`,
+    )
+    .join('')
+  const publications = rows.map((row) => article(row, context, profile)).join('\n')
+  const citations = answers.map(answerBlock).join('\n')
+  const languages = `<nav dir="ltr">${navigation}</nav>`
+  const more = `<p>${copy.full} · <a href="${esc(path + suffix)}">English</a> · <a href="/fr${esc(path + suffix)}">Français</a> · <a href="${esc(link(path + '/source.md'))}">Markdown</a></p>`
+  const body = `<!doctype html>
+<html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(doc.title)}</title>${doc.head}
+<style>${editionStyles}</style></head>
+<body><main class="edition-document">
+<header><a href="/${code}/black-whale${suffix}">${SITE_NAME}</a> · Hunter × Hunter · ${copy.label}</header>
+<h1>${esc(doc.heading)}</h1><p>${copy.note}</p>
+${publications}${citations}${more}${languages}</main></body></html>`
   return new Response(body, {
-    headers: {
-      'content-type': 'text/html; charset=utf-8',
-      'content-language': tag,
-      'cache-control': 'private, no-store',
-      vary: 'Cookie',
-      ...(suffix ? { 'x-robots-tag': 'noindex' } : {}),
-    },
+    headers: { ...doc.headers, 'content-type': 'text/html; charset=utf-8' },
   })
 }

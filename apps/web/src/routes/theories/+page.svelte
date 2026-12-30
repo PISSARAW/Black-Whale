@@ -14,12 +14,8 @@
 </script>
 
 <CatalogueSeo {data} {title} {documentLink} />
-{#if $theoryEdition}
-  <Registry {data} {title} {documentLink} section="edition" />
-{:else}
-  <Library {data}>
-    {#snippet panel(section)}
-      <Registry {data} {title} {documentLink} {section} />
-    {/snippet}
-  </Library>
-{/if}
+<Library {data}>
+  {#snippet panel(section)}
+    <Registry {data} {title} {documentLink} {section} />
+  {/snippet}
+</Library>

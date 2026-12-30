@@ -9,7 +9,7 @@
   import ModelCoverage from './ModelCoverage.svelte'
   import SearchCoverage from './SearchCoverage.svelte'
   import './coverage.css'
-  import './shell.css'
+  import '../section-header.css'
 
   let { data }: { data: PageData } = $props()
   const report = $derived(data.report)

@@ -38,7 +38,11 @@ const config = {
         'object-src': ['none'],
         'base-uri': ['self'],
         'form-action': ['self'],
-        'frame-src': ['self', 'https://www.youtube-nocookie.com'],
+        'frame-src': [
+          'self',
+          'https://www.youtube-nocookie.com',
+          'https://www.tiktok.com/player/v1/',
+        ],
         'frame-ancestors': ['none'],
       },
     },

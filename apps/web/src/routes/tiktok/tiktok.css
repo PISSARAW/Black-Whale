@@ -1,0 +1,460 @@
+.tik-page {
+  --pad: clamp(33px, 4.6vw, 74px);
+  --paper: #f5f8fc;
+  --ice: #b4d7fa;
+  --gold: #efd397;
+  --hair: #b7d2e02b;
+  --font-display: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--paper);
+  background: #09121b;
+  font: 400 15px/1.45 var(--font-display);
+  letter-spacing: -0.13px;
+  -webkit-font-smoothing: antialiased;
+  scroll-margin-top: var(--header-height);
+}
+.tik-page :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.tik-page button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+.tik-page svg {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.tik-page :is(a, button):focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+.tik-page a:not(.follow, .poster):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tik-wrap {
+  max-width: 1440px;
+  padding-inline: var(--pad);
+  margin-inline: auto;
+}
+.tik-page .crossing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.tik-page .crossing:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #09121b 0%, rgba(9, 18, 27, 0.56) 12%, transparent 43%),
+    linear-gradient(
+      90deg,
+      #09121b 14%,
+      rgba(9, 18, 27, 0.95) 21%,
+      rgba(9, 18, 27, 0.73) 34%,
+      rgba(9, 18, 27, 0.19) 57%,
+      transparent 75%
+    ),
+    linear-gradient(180deg, #06162a38, #0726380a 62%, #122a465e),
+    url('/voyage/la-traversee-affiche.webp') right 50% / 87% auto no-repeat;
+}
+.tik-page .intro {
+  min-height: clamp(270px, 32vw, 490px);
+  padding-block: clamp(28px, 4.6vw, 76px) clamp(37px, 5.1vw, 86px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.tik-page .handle {
+  color: #f4f8fc;
+  font-size: clamp(15px, 1.65vw, 22px);
+  gap: 10px;
+  font-weight: 510;
+  min-height: 36px;
+  letter-spacing: -0.25px;
+}
+.tik-page .handle svg {
+  width: clamp(22px, 2.4vw, 29px);
+  height: auto;
+}
+.tik-page .byline h2 {
+  font-size: clamp(30px, 4.85vw, 71px);
+  line-height: 1.13;
+  font-weight: 540;
+  letter-spacing: -0.05em;
+  margin: 8px 0 9px;
+  text-shadow: 0 2px 13px #00101722;
+}
+.tik-page .byline p {
+  font-size: clamp(15px, 1.77vw, 23px);
+  line-height: 1.46;
+  color: #d9e3ed;
+  letter-spacing: -0.018em;
+}
+.tik-page .follow {
+  font-weight: 560;
+  font-size: clamp(14px, 1.48vw, 17px);
+  min-height: clamp(44px, 4.6vw, 54px);
+  gap: 11px;
+  background: #d5e8ff;
+  color: #0c243e;
+  border-radius: 38px;
+  padding: 0 clamp(19px, 2vw, 27px);
+  margin-top: clamp(20px, 2.65vw, 35px);
+  letter-spacing: -0.12px;
+}
+.tik-page .follow svg {
+  height: 17px;
+  width: 17px;
+  stroke-width: 2;
+}
+.tik-page .follow:hover {
+  background: #e8f4ff;
+}
+.tik-page .collection {
+  padding-bottom: clamp(22px, 2.7vw, 42px);
+}
+.tik-page .heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(12px, 1.55vw, 18px);
+}
+.tik-page .heading h2 {
+  font-size: clamp(20px, 2.43vw, 33px);
+  font-weight: 530;
+  line-height: 1.2;
+  letter-spacing: -0.036em;
+  margin-right: auto;
+}
+.tik-page :is(.more, .all) {
+  color: var(--ice);
+  font-size: clamp(13px, 1.43vw, 16px);
+  font-weight: 450;
+  gap: 7px;
+  letter-spacing: -0.18px;
+}
+.tik-page :is(.more, .all) svg {
+  width: 16px;
+  height: 16px;
+}
+.tik-page .all:not(.live) {
+  display: none;
+}
+.tik-page .paging {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-right: -10px;
+}
+.tik-page .paging:before {
+  content: '';
+  width: 1px;
+  height: 21px;
+  background: var(--hair);
+  margin: 0 5px;
+}
+.tik-page .paging button {
+  width: 44px;
+  border-radius: 50%;
+}
+.tik-page .paging button:enabled:hover {
+  background: #bfdcff1c;
+}
+.tik-page .permission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--hair);
+  padding-top: clamp(13px, 1.7vw, 26px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.tik-page .permission p {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #a8b7c8;
+  font-size: clamp(12.5px, 1.33vw, 16px);
+  text-wrap: pretty;
+  line-height: 1.55;
+}
+.tik-page .permission svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+}
+.tik-page .text-action {
+  color: var(--ice);
+  gap: 8px;
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.tik-page .load {
+  border: 1px solid #87abc961;
+  padding-inline: 17px;
+  border-radius: 40px;
+  flex-shrink: 0;
+}
+.tik-page .text-action:hover {
+  color: #eaf4ff;
+}
+.tik-page .load:hover {
+  background: #c9e8ff10;
+}
+.tik-page .guard {
+  padding-block: clamp(25px, 4vw, 56px);
+  border-top: 1px solid var(--hair);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.tik-page .guard > svg {
+  color: var(--gold);
+  width: 29px;
+  height: 29px;
+}
+.tik-page .guard h3 {
+  font-weight: 525;
+  font-size: clamp(19px, 2.15vw, 29px);
+  letter-spacing: -0.036em;
+  line-height: 1.26;
+}
+.tik-page .guard p {
+  line-height: 1.55;
+  color: #b9c9d9;
+  max-width: 65ch;
+  font-size: clamp(14px, 1.5vw, 17px);
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+.tik-page .guard button {
+  margin-top: 10px;
+}
+.tik-page .live-profile {
+  display: block;
+  width: 100%;
+  height: 520px;
+  max-width: 720px;
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+}
+.tik-page.watching .intro {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 21px 26px;
+  gap: 14px;
+}
+.tik-page.watching .follow {
+  margin: 0;
+}
+.tik-page.watching .byline {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.tik-page.watching .handle {
+  min-height: 29px;
+  align-self: start;
+  font-size: 14px;
+  gap: 7px;
+}
+.tik-page.watching .handle svg {
+  height: 18px;
+  width: 18px;
+}
+.tik-page.watching .byline h2 {
+  font-size: clamp(22px, 2.8vw, 36px);
+  margin: 0 0 6px;
+}
+.tik-page.watching .byline p {
+  display: none;
+}
+.tik-page.watching .crossing:before {
+  opacity: 0.48;
+}
+@media (min-width: 1656px) {
+  .tik-page .crossing:before {
+    max-width: 1656px;
+    margin: auto;
+    mask-image: linear-gradient(to left, transparent, black 10%);
+  }
+}
+@media (max-width: 880px) {
+  .tik-page {
+    --pad: 4.45vw;
+  }
+  .tik-page .intro {
+    padding-block: 27px 38px;
+  }
+  .tik-page .byline h2 {
+    font-size: clamp(30px, 4.95vw, 43px);
+  }
+  .tik-page .paging {
+    gap: 0;
+  }
+  .tik-page .follow {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 690px) {
+  .tik-page .intro {
+    min-height: 252px;
+  }
+  .tik-page .permission {
+    gap: 12px;
+  }
+  .tik-page .permission p {
+    gap: 8px;
+  }
+}
+@media (max-width: 590px) {
+  .tik-page .live-profile {
+    height: 430px;
+  }
+  .tik-page {
+    --pad: 5vw;
+  }
+  .tik-page .intro {
+    min-height: 0;
+    padding-top: clamp(115px, 38vw, 230px);
+    padding-bottom: 23px;
+  }
+  .tik-page .crossing:before {
+    background:
+      linear-gradient(0deg, #09121b 10%, #09121bed 23%, #09121ba3 42%, #09121b0a 66%),
+      linear-gradient(75deg, #07111cbd 0%, transparent 72%),
+      url('/voyage/la-traversee-affiche.webp') 80% 34% / auto 100% no-repeat;
+  }
+  .tik-page .byline h2 {
+    font-size: clamp(29px, 8vw, 42px);
+    line-height: 1.07;
+    margin: 5px 0 7px;
+  }
+  .tik-page .byline p {
+    font-size: clamp(14px, 3.9vw, 17px);
+  }
+  .tik-page .handle {
+    font-size: 14.5px;
+    gap: 7px;
+    min-height: 32px;
+  }
+  .tik-page .handle svg {
+    width: 20px;
+  }
+  .tik-page .follow {
+    margin-top: 17px;
+    font-size: 14px;
+  }
+  .tik-page .heading {
+    gap: 5px;
+    margin: 0 0 10px;
+  }
+  .tik-page .heading h2 {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .tik-page .more,
+  .tik-page .paging:before {
+    display: none;
+  }
+  .tik-page .all:not(.live) {
+    display: inline-flex;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .tik-page .paging {
+    margin-right: -9px;
+  }
+  .tik-page .permission {
+    margin-top: 21px;
+    padding-top: 17px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .tik-page .permission p {
+    font-size: 13px;
+  }
+  .tik-page .load {
+    font-size: 14px;
+  }
+  .tik-page .guard {
+    gap: 13px;
+    padding-block: 19px 14px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .tik-page .guard > svg {
+    width: 22px;
+    height: 22px;
+  }
+  .tik-page .guard h3 {
+    font-size: 18px;
+  }
+  .tik-page.watching .intro {
+    padding-block: 16px 21px;
+    gap: 7px;
+  }
+  .tik-page.watching .byline h2 {
+    font-size: clamp(16px, 4.3vw, 21px);
+    margin: 0;
+  }
+  .tik-page.watching .handle {
+    font-size: 12px;
+    min-height: 24px;
+  }
+  .tik-page.watching .follow {
+    font-size: 12px;
+    padding: 0 13px;
+    gap: 5px;
+  }
+  .tik-page.watching .follow svg {
+    width: 14px;
+  }
+  .tik-page.watching .crossing:before {
+    background: #0d1a26;
+  }
+  .tik-page.watching .heading {
+    margin-top: 9px;
+  }
+  .tik-page.watching .heading h2 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 359px) {
+  .tik-page .byline h2 {
+    font-size: 8.45vw;
+  }
+  .tik-page .text-action {
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .tik-page.watching .follow {
+    padding: 0 11px;
+  }
+  .tik-page.watching .heading h2 {
+    font-size: 18px;
+  }
+}
+@media (pointer: coarse) {
+  .tik-page .handle {
+    min-height: 44px;
+  }
+}
+@media (scripting: none) {
+  .tik-page .paging,
+  .tik-page .permission,
+  .tik-page .guard button {
+    display: none;
+  }
+}

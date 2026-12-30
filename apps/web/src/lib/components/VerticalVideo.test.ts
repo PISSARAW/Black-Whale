@@ -5,6 +5,7 @@ import type { Writable } from 'svelte/store'
 import { describe, expect, it, vi } from 'vitest'
 import HomeEntrances from './home/HomeEntrances.svelte'
 import TikTok from '../../routes/tiktok/+page.svelte'
+import { profileVideos } from '../../routes/tiktok/catalogue.server'
 import Shorts from '../../routes/shorts/+page.svelte'
 import { GET } from '../../routes/tiktok/profile/+server'
 import { layoutFixture } from './layoutFixture'
@@ -14,7 +15,8 @@ vi.mock('$app/stores', async () => ({ page: (await import('svelte/store')).writa
 
 function visit(path: string, limit: number | null = null) {
   const url = new URL(path, 'https://exploreblackwhale.com')
-  const data = layoutFixture(limit)
+  const layout = layoutFixture(limit)
+  const data = { ...layout, videos: profileVideos(layout.spoilerFilter) }
   ;(page as unknown as Writable<unknown>).set({ url, data })
   return { props: { data } }
 }
@@ -35,6 +37,17 @@ describe('Vertical video pages', () => {
       expect(result.body).not.toContain('<iframe')
       expect(result.body).not.toContain('embed.js')
       expect(result.body).not.toContain('youtube.com')
+      expect(result.body).not.toContain('tiktokcdn')
+      expect(result.body).not.toContain('tiktok.com/player/')
+      const posts = profileVideos(layoutFixture().spoilerFilter)!
+      expect(new Set(posts.map((post) => post.id)).size).toBe(11)
+      for (const post of posts) {
+        expect(post.url).toMatch(/^https:\/\/www\.tiktok\.com\/@aetelion\/video\/\d{19}$/)
+        expect(result.body).toContain('href="' + post.url + '"')
+        expect(result.body).toContain('src="' + post.poster + '"')
+        expect(result.body).toContain(prefix ? post.fr : post.en)
+        expect(existsSync('static' + post.poster)).toBe(true)
+      }
     })
     it('lists playable Shorts without loading external players at ' + prefix + '/shorts', () => {
       const result = render(Shorts, visit(prefix + '/shorts'))
@@ -48,7 +61,14 @@ describe('Vertical video pages', () => {
     })
   }
   it('hides the unfiltered feed and later Shorts under the chapter cap', () => {
-    expect(render(TikTok, visit('/tiktok', 350)).body).not.toContain('Show TikTok videos')
+    const hidden = render(TikTok, visit('/tiktok', 350))
+    expect(hidden.body).not.toContain('Show TikTok videos')
+    expect(hidden.body).toContain('Change reading limit')
+    expect(hidden.body).toContain('Follow on TikTok')
+    expect(hidden.body + hidden.head).not.toContain('/cinema-media/tiktok/')
+    expect(hidden.body + hidden.head).not.toContain('/@aetelion/video/')
+    expect(hidden.body + hidden.head).not.toContain('Halkenburg')
+    expect(profileVideos({ limit: 419, chapters: null })).toBeNull()
     expect(render(TikTok, visit('/tiktok', 420)).body).toContain('Show TikTok videos')
     const result = render(Shorts, visit('/shorts', 350))
     expect(result.body + result.head).not.toContain('alw6-R3T9eI')
@@ -64,5 +84,7 @@ describe('Vertical video pages', () => {
     const body = await response.text()
     expect(body).toContain('data-unique-id="aetelion"')
     expect(body).toContain('data-embed-type="creator"')
+    expect(body).toContain('src="https://www.tiktok.com/embed/@aetelion"')
+    expect(body).not.toContain('<script')
   })
 })

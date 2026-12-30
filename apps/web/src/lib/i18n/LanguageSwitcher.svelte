@@ -24,9 +24,11 @@
   )
   const keepView = $derived(keepsViewOnLocaleChange($routePath))
   const dropdown = $derived(
-    !compact && ($routePath === '/about' || $routePath === '/archive-coverage'),
+    !compact && ['/about', '/archive-coverage', '/tiktok'].includes($routePath),
   )
-  const pickerId = $derived($routePath === '/about' ? 'about-languages' : 'coverage-languages')
+  const pickerId = $derived(
+    $routePath === '/archive-coverage' ? 'coverage-languages' : $routePath.slice(1) + '-languages',
+  )
   // A keyboard shortcut can focus the new tab before its navigation completes.
   const pending = $derived($navigating?.to?.url)
   const search = $derived(

@@ -5,6 +5,24 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('.film-action')).toBeEnabled()
 })
 
+test('the fifth home search suggestion stays clickable above Hunter Earth', async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('#home-search').fill('Kurapika')
+  const fifth = page.getByRole('listbox').getByRole('option').nth(4).locator('a')
+  await expect(fifth).toBeInViewport()
+  // Locator clicks can scroll the suggestion clear of an overlapping card.
+  const { x, y, destination } = await fifth.evaluate((link: HTMLAnchorElement) => {
+    const rect = link.getBoundingClientRect()
+    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2, destination: link.href }
+  })
+  if (isMobile) await page.touchscreen.tap(x, y)
+  else await page.mouse.click(x, y)
+  await expect(page).toHaveURL(destination)
+})
+
 test('Surprenez-moi shows a full interlude before requesting the discovery redirect', async ({
   page,
 }) => {

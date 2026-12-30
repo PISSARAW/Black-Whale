@@ -297,12 +297,11 @@
     border-radius: 0.2rem;
   }
   @media (max-width: 760px), (max-aspect-ratio: 11/10) {
-    .home ul {
-      max-height: 31svh;
-    }
     .home a {
+      min-height: 44px;
       font-size: 0.9rem;
-      padding: 0.65rem;
+      line-height: 1.3;
+      padding: 0.4rem 0.65rem;
     }
     form.home {
       padding: 0.3rem 0.4rem;

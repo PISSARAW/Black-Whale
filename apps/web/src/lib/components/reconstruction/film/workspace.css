@@ -372,3 +372,28 @@ body:has(.reconstruction-workspace) .unlock[role='status'] a {
     font-size: 11px;
   }
 }
+.reconstruction-workspace .restore-film {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  color: #fff;
+  background: #071018b0;
+  opacity: 0.34;
+  z-index: 9;
+  border-radius: 4px;
+}
+.reconstruction-workspace .restore-film:is(:focus-visible, :hover) {
+  opacity: 1;
+}
+@media (max-width: 780px) {
+  .reconstruction-workspace .chart-label {
+    display: none;
+  }
+  .reconstruction-workspace .tools {
+    flex-wrap: wrap;
+  }
+}

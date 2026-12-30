@@ -13,6 +13,7 @@ export type TimelineItem = {
 }
 export type Venue = { id: string; name: string; slug: string; type: string }
 export type Actor = DisplayPresence & {
+  identity?: string
   slug?: string
   shown: Apparition | null
   active: boolean
@@ -49,6 +50,7 @@ export function cast(options: {
         slug: p.locationId ? options.slugs[p.locationId] : undefined,
         shown: appearances.get(p.entityId) ?? null,
         active: !!actor,
+        identity: actor?.name,
         character: options.identities.get(p.entityId),
         role: actor?.participationType,
       }
@@ -61,12 +63,13 @@ export function cast(options: {
     )
 }
 export type Mode = 'overview' | 'section' | 'scene' | 'multi' | 'walk' | 'compare'
-export const cameras = ['director', 'eyes', 'shoulder', 'free'] as const
+export const cameras = ['director', 'eyes', 'shoulder', 'portrait', 'free'] as const
 export type Camera = (typeof cameras)[number]
 export type Rig = { yaw: number; pitch: number; scale: number; x: number; z: number }
 export const neutral = (): Rig => ({ yaw: 0, pitch: 0, scale: 1, x: 0, z: 0 })
 export type Shot = {
   event: string
+  space?: string
   mode: 'overview' | 'scene' | 'multi'
   camera: Camera
   subjects: string[]

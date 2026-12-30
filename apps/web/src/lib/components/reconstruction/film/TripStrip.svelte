@@ -12,8 +12,20 @@
     onclick={edit}
     aria-label={fr ? 'Ouvrir l’itinéraire' : 'Open itinerary'}
   >
-    <small>Simulation · {Math.round(trip.metres)} m · +{elapsed(trip.arrival)}</small>
-    <strong>{p.branch?.summary}</strong>
+    {#if stop.future}
+      <small
+        >+{stop.future.step} · Ch. {stop.future.frame.chapter} · {stop.future.absent.length ||
+        stop.future.dependsOn.length
+          ? fr
+            ? 'Issue incertaine'
+            : 'Uncertain outcome'
+          : fr
+            ? 'Hypothèse'
+            : 'Hypothesis'}</small
+      >
+      <strong>{stop.future.frame.title}</strong>
+    {:else}<small>Simulation · {Math.round(trip.metres)} m · +{elapsed(trip.arrival)}</small>
+      <strong>{p.branch?.summary}</strong>{/if}
   </button>
   <div class="trip">
     <button onclick={() => p.seek(0)} disabled={p.progress === 0}>{fr ? 'Départ' : 'From'}</button>
@@ -29,7 +41,7 @@
         >
       {/each}
     </div>
-    <button onclick={() => p.seek(trip!.arrival)} disabled={stop.kind === null}
+    <button onclick={() => p.seek(trip!.arrival)} disabled={!stop.future && stop.kind === null}
       >{fr ? 'Arrivée' : 'To'}</button
     >
   </div>

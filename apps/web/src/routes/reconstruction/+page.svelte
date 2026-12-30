@@ -7,9 +7,8 @@
   import { page } from '$app/stores'
   import Seo from '$lib/components/Seo.svelte'
   import Walk from '$lib/components/reconstruction/film/Walk.svelte'
-  import { cast, type Frame } from '$lib/reconstruction/film/model'
+  import { provideReader } from '$lib/reconstruction/film/reader'
   import { createPlayer, identitiesFor } from './playback'
-  import { shipTimeOfDay } from '$lib/tour/sky'
   import ReconstructionWorkspace from '$lib/components/reconstruction/ReconstructionWorkspace.svelte'
   import ReconstructionViewport from '$lib/components/reconstruction/ReconstructionViewport.svelte'
   import ReconstructionTimeline from '$lib/components/reconstruction/ReconstructionTimeline.svelte'
@@ -295,25 +294,18 @@
     })
   }
 
-  const frame: Frame = $derived({
-    id: selectedEvent?.event.id,
-    chapter: selectedEvent?.chapter.number,
-    title: subjective ? observerTitle : eventTitle(selectedEvent?.event.title ?? '', $locale),
-    source: selectedEvent?.event.sourceId ?? '',
-    hour: shipTimeOfDay('canon', selectedHour.hours),
-    locationId: selectedEvent?.event.locationId,
-    slug: (data.locationSlugs as Record<string, string>)[selectedEvent?.event.locationId ?? ''],
-    actors: cast({
-      slugs: data.locationSlugs,
-      presences: visibleCurrentPresences,
-      avatars: visibleExtras,
-      cast: sceneCharacters,
+  const source = untrack(() =>
+    provideReader({
+      moment: (index) => (index === currentIndex ? current : momentAt(index)),
+      name: presenceName,
+      title: (title) => eventTitle(title, $locale),
+      nen: () => activeTechnique?.name ?? null,
+      data,
       identities,
+      events: chronologicalEvents,
     }),
-    subjective,
-    observerBody,
-    nen: activeTechnique?.name ?? null,
-  })
+  )
+  const frame = $derived(source.at(currentIndex, observerView))
   function chooseScene(index: number) {
     player.choose(index)
   }

@@ -1,3 +1,4 @@
+import { allowedSpaces } from '$lib/reconstruction/film/chart'
 import type { PageData } from './$types'
 import { Player } from '$lib/reconstruction/film/player.svelte'
 import type { TimelineItem } from '$lib/reconstruction/film/model'
@@ -19,6 +20,7 @@ export function createPlayer(
     ...options,
     scope: String(data.spoilerLimit ?? 'all'),
     allow: {
+      spaces: allowedSpaces(data.locations, data.spoilerLimit !== undefined),
       actors: new Set([...identities.keys(), ...data.presences.map((row) => row.entityId)]),
       observers: new Set(identities.values()),
       events: new Set(entries.map((row) => row.event.id)),

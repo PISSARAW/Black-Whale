@@ -24,14 +24,14 @@ function sameOriginal(a?: Feed, b?: Feed) {
     a.action === b.action
   )
 }
-export function renderer(canvas: HTMLCanvasElement) {
+export function renderer(canvas: HTMLCanvasElement, output?: { width: number; height: number }) {
   const gl = new T.WebGLRenderer({
     canvas,
     antialias: true,
     alpha: false,
     powerPreference: 'high-performance',
   })
-  gl.setPixelRatio(Math.min(1.6, window.devicePixelRatio))
+  gl.setPixelRatio(output ? 1 : Math.min(1.6, window.devicePixelRatio))
   gl.setClearColor(0x0e161c)
   gl.setScissorTest(true)
   let ship: ReturnType<typeof exterior> | undefined
@@ -53,8 +53,10 @@ export function renderer(canvas: HTMLCanvasElement) {
     if (feeds.some((f) => f.kind === 'ship')) ship ??= exterior()
   }
   function draw(clock: Clock, style: Camera, overview: boolean) {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight
+    const { width: w, height: h } = output ?? {
+      width: canvas.clientWidth,
+      height: canvas.clientHeight,
+    }
     if (!w || !h) return
     if (w !== width || h !== height) {
       gl.setSize(w, h, false)

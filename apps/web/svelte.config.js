@@ -31,6 +31,8 @@ const config = {
           'blob:',
           'https://static.wikia.nocookie.net/hunterxhunter/images/',
         ],
+        // In-browser replays are previewed via local MediaRecorder object URLs.
+        'media-src': ['self', 'blob:'],
         'font-src': ['self', 'data:'],
         'connect-src': ['self'],
         'object-src': ['none'],

@@ -43,6 +43,7 @@
     director: fr ? 'Réalisation automatique' : 'Automatic direction',
     eyes: fr ? 'Première personne' : 'First person',
     shoulder: fr ? 'Troisième personne' : 'Third person',
+    portrait: fr ? 'Gros plan' : 'Close-up',
     free: fr ? 'Caméra libre' : 'Free camera',
   })
   function camera(key: Camera) {
@@ -54,7 +55,7 @@
       p.picks = [target.entityId]
     }
     if (key === 'director' && !multi) p.picks = []
-    if (key === 'shoulder' && !multi && target) p.picks = [target.entityId]
+    if (['shoulder', 'portrait'].includes(key) && !multi && target) p.picks = [target.entityId]
   }
   function assign(id: string, slot = 0) {
     p.stopEdit()
@@ -179,6 +180,11 @@
             >{/if}
         {/each}
       </div>
+      <label class="row"
+        ><input type="checkbox" bind:checked={p.life} />{fr
+          ? 'Vie à bord hors lecture'
+          : 'Ambient movement between takes'}</label
+      >
       {#if !multi && lead}<p>
           {fr
             ? 'En première personne, vous voyez uniquement les présences connues de'

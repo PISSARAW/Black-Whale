@@ -11,6 +11,8 @@
     screen: 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
     timeline: 'M4 5v14M9 5h11M9 12h7M9 19h11',
     filters: 'M3 7h6m4 0h8M3 17h12m4 0h2M9 4v6m8 4v6',
+    map: 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16',
+    cinema: 'M3 4v5m0-5h5m8 0h5v5M3 15v5h5m8 0h5v-5M6 12h12',
     camera: 'M3 6h12v12H3ZM15 10l6-3v10l-6-3Z',
     cut: 'M3 3h18v18H3ZM7 3v18M17 3v18M3 9h4m-4 6h4m10-6h4m-4 6h4M7 12h10',
     branch: 'M6 21V4m-3 3 3-3 3 3M6 16q0-5 5-5h4q4 0 4-4V4m-3 3 3-3 3 3',

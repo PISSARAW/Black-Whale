@@ -15,14 +15,25 @@ export function readRig(input?: Partial<Rig> | null): Rig {
 export function readCamera(name: unknown): Camera {
   return cameras.find((k) => k === name) ?? 'director'
 }
-export type Allow = { events: Set<string>; actors: Set<string>; observers: Set<string> }
+export type Allow = {
+  spaces?: Set<string>
+  events: Set<string>
+  actors: Set<string>
+  observers: Set<string>
+}
+function permitted(row: Shot, allow: Allow) {
+  if (row.observer !== 'canon' && !allow.observers.has(row.observer)) return false
+  if (row.space && (row.observer !== 'canon' || !allow.spaces?.has(row.space))) return false
+  if (!row.subjects.every((id) => allow.actors.has(id))) return false
+  return true
+}
 function unpack(row: Shot, allow: Allow): Shot[] {
   if (!row || !allow.events.has(row.event) || !Array.isArray(row.subjects)) return []
-  if (row.observer !== 'canon' && !allow.observers.has(row.observer)) return []
-  if (!row.subjects.every((id) => allow.actors.has(id))) return []
+  if (!permitted(row, allow)) return []
   return [
     {
       event: row.event,
+      space: row.space || undefined,
       observer: row.observer,
       mode: row.mode === 'multi' || row.mode === 'overview' ? row.mode : 'scene',
       camera: readCamera(row.camera),

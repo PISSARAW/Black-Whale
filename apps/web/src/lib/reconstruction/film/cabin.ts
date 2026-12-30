@@ -1,3 +1,4 @@
+import { roomActivity } from '$lib/tour/roomActivity'
 import { twoShot } from './staging'
 import * as T from 'three'
 import { buildHumanFigure } from '$lib/tour/humanFigure'
@@ -21,7 +22,7 @@ function identityFor(name: string) {
   return [id, 'prince-' + short, 'queen-' + short, short].find(hasLikeness) ?? id
 }
 function performer(actor: Actor, aura: boolean) {
-  const identity = identityFor(actor.name)
+  const identity = identityFor(actor.identity ?? actor.name)
   return buildHumanFigure({
     THREE: T,
     seen: {
@@ -50,7 +51,14 @@ function stageCast(set: SetPiece, feed: Feed, nen: boolean) {
     set.scene.add(model.root)
     const direction = part(actor, i, feed.action ?? '')
     const target = actor.entityId === feed.actor?.entityId
-    return { ...mark, model, direction, target, stride: direction.passive ? 0 : mark.stride }
+    return {
+      ...mark,
+      model,
+      direction,
+      target,
+      activity: roomActivity(set.room),
+      stride: direction.passive ? 0 : mark.stride,
+    }
   })
   return { actors, pair }
 }
@@ -74,7 +82,7 @@ function aimEyes(camera: T.PerspectiveCamera, clock: Clock, body: Cast[number]) 
   camera.position.copy(body.model.root.position)
   camera.position.y += eyeHeight(body)
   const { yaw, pitch } = clock.rig
-  camera.rotation.set(pitch, body.yaw + yaw + Math.PI, 0, 'YXZ')
+  camera.rotation.set(pitch, body.model.root.rotation.y + yaw + Math.PI, 0, 'YXZ')
 }
 function sweepFor(clock: Clock, style: Camera) {
   return clock.reduced || style !== 'director' ? 0 : smooth(clock.progress) - 0.5
@@ -121,7 +129,7 @@ function moveCamera(set: SetPiece, camera: T.PerspectiveCamera, { rig }: Clock) 
   }
 }
 function setPath(set: SetPiece, cast: Cast, feed: Feed) {
-  if (!feed.stop || !cast[0]) return
+  if (!feed.stop || feed.future || !cast[0]) return
   const paired = !!feed.paired && cast.length > 1
   const stationary = cast.slice(paired ? 2 : 1)
   const track = crossing(
@@ -146,6 +154,52 @@ function railAngle(lead: Performer, clock: Clock) {
   const yaw = lead.model.root.rotation.y
   return yaw + (clock.progress < 0.48 ? 0.28 : Math.PI - 0.28)
 }
+function rise(
+  camera: T.PerspectiveCamera,
+  set: SetPiece,
+  flight: { actor?: Performer; lift: number },
+) {
+  const { actor, lift } = flight
+  const [x, z] = actor?.at ?? set.center
+  const start = camera.quaternion.clone()
+  const origin = camera.position.clone()
+  camera.position.set(x, set.floor + set.height - 0.09, z + 0.045)
+  camera.lookAt(x, set.floor, z)
+  camera.quaternion.slerp(start, 1 - lift)
+  camera.position.lerp(origin, 1 - lift)
+  camera.fov += (96 - camera.fov) * lift
+}
+function eyeClearance(set: SetPiece, point: readonly [number, number], yaw: number) {
+  let d = 0.27
+  while (d < 3.6 && set.eyeClear(offset(point, yaw, d + 0.045))) d += 0.045
+  return d
+}
+function portrait(
+  lead: Performer,
+  set: SetPiece,
+  view: { camera: T.PerspectiveCamera; clock: Clock },
+) {
+  const { camera, clock } = view
+  const { rig } = clock
+  const aim = lead.model.root.position.clone()
+  aim.y += eyeHeight(lead) - 0.055
+  const yaw = lead.model.root.rotation.y + rig.yaw + 0.21
+  // The walking clearance includes tables and seats well below eye level.
+  // Limit portrait lenses against walls, so passing a chair cannot snap the framing.
+  const d = Math.min(eyeClearance(set, [aim.x, aim.z], yaw), 1.23 / rig.scale)
+  camera.fov = clamp(
+    (2 * Math.atan2(0.32 / Math.min(1, camera.aspect), d * rig.scale) * 180) / Math.PI,
+    21,
+    88,
+  )
+  camera.position.set(
+    aim.x + Math.sin(yaw) * d,
+    aim.y + 0.085 + rig.pitch * d,
+    aim.z + Math.cos(yaw) * d,
+  )
+  camera.lookAt(aim)
+  moveCamera(set, camera, clock)
+}
 export function cabin(feed: Feed, nen: boolean) {
   const set = buildRoom(feed.room!)
   const camera = new T.PerspectiveCamera(54, 1, 0.035, 120)
@@ -153,14 +207,19 @@ export function cabin(feed: Feed, nen: boolean) {
   const cast = [...actors].sort((a, b) => Number(b.target) - Number(a.target))
   setPath(set, actors, feed)
   const angle = pair?.angle ?? vantage(set, cast)
-  function update(shared: Clock, aspect: number, style: Camera) {
-    const clock = shotClock(shared, feed)
-    animate(actors, set, { clock, nen })
+  function prepareCamera(clock: Clock, aspect: number, style: Camera) {
     const eyes = style === 'eyes' && cast[0]
     if (cast[0]) cast[0].model.root.visible = !eyes
     camera.aspect = aspect
     camera.fov = eyes ? clamp(74 / clock.rig.scale, 27, 105) : aspect < 1 ? 72 : 54
+    return eyes
+  }
+  function update(shared: Clock, aspect: number, style: Camera) {
+    const clock = shotClock({ ...shared, hour: feed.hour ?? shared.hour }, feed)
+    animate(actors, set, { clock, nen })
+    const eyes = prepareCamera(clock, aspect, style)
     if (eyes) aimEyes(camera, clock, eyes)
+    else if (style === 'portrait' && cast[0]) portrait(cast[0], set, { camera, clock })
     else if (pair && style === 'director') {
       const t = sweepFor(clock, style)
       const yaw = pair.angle + clock.rig.yaw + 0.1 * t
@@ -184,6 +243,7 @@ export function cabin(feed: Feed, nen: boolean) {
       const rail = cast[0]?.path ? railAngle(cast[0], clock) : angle
       orbit(set, cast, { camera, clock, style, angle: rail })
     }
+    if (clock.lift) rise(camera, set, { actor: cast[0], lift: clock.lift })
     camera.updateProjectionMatrix()
   }
   return { scene: set.scene, camera, update }

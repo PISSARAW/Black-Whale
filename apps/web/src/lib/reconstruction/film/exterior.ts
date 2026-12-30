@@ -3,7 +3,15 @@ import { traverseeHull } from '$lib/voyage/traverseeHull'
 import { seascape, hullLight } from './seascape'
 import { spray } from './spray'
 import { clamp, smooth, type Rig } from './model'
-export type Clock = { hour: number; time: number; progress: number; rig: Rig; reduced: boolean }
+export type Clock = {
+  idle?: number
+  lift?: number
+  hour: number
+  time: number
+  progress: number
+  rig: Rig
+  reduced: boolean
+}
 export function exterior() {
   const scene = new T.Scene()
   const sea = seascape()
@@ -23,12 +31,13 @@ export function exterior() {
     const { rig, hour, time } = clock
     const sweep = clock.reduced ? 0 : smooth(clock.progress) - 0.5
     const aim = new T.Vector3(rig.x, 15 + rig.z, 0)
+    const lift = clock.lift ?? 0
     const yaw = -0.43 + rig.yaw + sweep * 0.37,
-      pitch = clamp(0.15 + rig.pitch - sweep * 0.065, 0.03, 1.52)
+      pitch = clamp(lift * 1.32 + 0.15 + rig.pitch - sweep * 0.065, 0.03, 1.52)
     const reach = Math.max(42, ((153 - sweep * 10) * Math.max(1, 1.15 / aspect)) / rig.scale)
     camera.position
       .set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch))
-      .multiplyScalar(reach)
+      .multiplyScalar(reach * (1 - lift * 0.54))
       .add(aim)
     camera.lookAt(aim)
     camera.setViewOffset(

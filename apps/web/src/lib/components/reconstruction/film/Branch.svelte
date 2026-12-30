@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Consequences from './Consequences.svelte'
   import { link } from '$lib/i18n'
   import { theShip } from '$lib/tour/blueprint'
   import { mainSceneSpace } from '$lib/reconstruction/sceneEntry'
@@ -45,8 +46,8 @@
     blocked ? simulate(frame, { actor, room }, { pace, blocked, companion }) : direct,
   )
   const names = $derived(new Map(actors.map((a) => [a.entityId, a.name])))
-  function compare(at = 0) {
-    if (!preview || !trip) return
+  function compare(at = 0, route = trip) {
+    if (!preview || !route) return
     p.stopEdit()
     p.camera = 'director'
     p.direction = 1
@@ -54,7 +55,7 @@
       event: frame.id,
       actor: actor.entityId,
       location: room,
-      trip,
+      trip: route,
       source: actor.locationLabel ?? '',
       summary: actor.name + ' → ' + room.name,
     }
@@ -148,6 +149,7 @@
     >
       {fr ? 'Comparer les deux scènes' : 'Compare scenes'}
     </button>
+    {#if !fallback}<Consequences {p} actor={actor.entityId} {room} {trip} {fr} {compare} />{/if}
     <details>
       <summary
         >{fr ? 'Itinéraire' : 'Route'} · {trip.stops.length} {fr ? 'étapes' : 'stops'}</summary

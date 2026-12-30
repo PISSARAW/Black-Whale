@@ -1,3 +1,4 @@
+import { inlay, textile } from './decor'
 import * as T from 'three'
 import { lampsOf, lamplightOf } from '$lib/tour/light'
 import type { Space, Tier, Vec2 } from '$lib/tour/types'
@@ -20,6 +21,7 @@ export function lights(options: {
 }) {
   const { room, tier, center, floor, height } = options
   const uniforms = {
+    ...inlay(room, center),
     practical: { value: practicals(room, tier, center) },
     actorXZ: { value: Array.from({ length: 5 }, () => new T.Vector2(1e4, 1e4)) },
     deck: { value: floor },
@@ -61,6 +63,7 @@ const setShader = /* glsl */ `
     float aa = max(fwidth(x),.001);
     return 1.-smoothstep(width-aa,width+aa,abs(x));
   }
+  ${textile}
   vec3 panel(vec3 c, vec3 p, vec3 n) {
     float u = abs(n.z) > .6 ? p.x : p.z;
     float joint = abs(fract(u*.73)-.5);
@@ -69,7 +72,12 @@ const setShader = /* glsl */ `
     vec3 oak = mix(c*vec3(.29,.19,.16), vec3(.062,.041,.039),.38);
     oak *= .93+.05*grain - .3*edge(slat,.035);
     float brass = edge(p.y-.87,.013)+edge(p.y-.91,.005)+edge(p.y-.115,.008);
-    vec3 base=mix(oak,c,smoothstep(.86,.87,p.y));
+    float crown=edge(roof-p.y-.19,.015)+edge(roof-p.y-.24,.007);
+    brass+=crown;
+    vec3 linen=mix(c,fabric,.22+.08*edge(joint,.055));
+    float inner=max(joint/.43,abs((p.y-1.74)/.67));
+    linen*=1.-.24*edge(inner-1.,.017)-.10*edge(inner-.94,.008);
+    vec3 base=mix(oak,linen,smoothstep(.86,.87,p.y));
     base*=1.-.24*edge(joint,.003);
     base*=1.-.68*edge(p.y,.1);
     base*=1.-.34*edge(roof-p.y,.11);
@@ -104,7 +112,7 @@ const setShader = /* glsl */ `
       vec2 reflection=p.xz+mirror.xz*(roof/max(.1,mirror.y));
       float sheen=pool(reflection);
       float rim=pow(1.-abs(dot(view,n)),3.);
-      c*=.64;
+      c=carpet(c,p.xz)*.74;
       c+=key*(.14*pow(sheen,6.)+.065*sheen)*(.4+rim);
       c*=penumbra(p.xz);
     }

@@ -6,6 +6,8 @@ import { onStage, type Stop } from './itinerary'
 import type { Player } from './player.svelte'
 export type Feed = {
   action?: string
+  future?: boolean
+  hour?: number
   stop?: Stop
   paired?: boolean
   kind: 'ship' | 'room' | 'uncertain'
@@ -33,8 +35,32 @@ function person(frame: Frame, id: string): Feed {
 function comparison(frame: Frame, p: Player): Feed[] {
   const branch = p.branch
   if (!branch || branch.event !== frame.id || frame.subjective) return []
+  return compareAt(frame, branch, p.leg)
+}
+function compareAt(frame: Frame, branch: NonNullable<Player['branch']>, leg: number): Feed[] {
   const canon = person(frame, branch.actor)
-  const stop = branch.trip.stops[p.leg]
+  const stop = branch.trip.stops[leg]
+  if (stop.future) {
+    const { frame: real, next } = stop.future
+    return [
+      {
+        ...person(real, branch.actor),
+        stop,
+        comparison: 'canon',
+        future: true,
+        hour: real.hour,
+        action: real.source,
+      },
+      {
+        ...person(next, branch.actor),
+        comparison: 'branch',
+        future: true,
+        hour: real.hour,
+        action: stop.future.absent.length || stop.future.dependsOn.length ? '' : real.source,
+        stop,
+      },
+    ]
+  }
   const room = theShip().spaces.get(stop?.space)
   if (!room || !canon.actor?.shown) return []
   const actor = {
@@ -81,7 +107,7 @@ function stageTogether(views: Feed[]) {
 }
 export function feeds(p: Player, frame: Frame): Feed[] {
   const action = frame.subjective ? '' : frame.source
-  return viewsFor(p, frame).map((view) => ({ ...view, action }))
+  return viewsFor(p, frame).map((view) => ({ action, ...view }))
 }
 function viewsFor(p: Player, frame: Frame): Feed[] {
   if (p.mode === 'overview') return [ship]
@@ -92,10 +118,17 @@ function viewsFor(p: Player, frame: Frame): Feed[] {
   if (p.mode === 'compare') return comparison(frame, p)
   return [single(p, frame)]
 }
+function focused(id: string, frame: Frame): Feed {
+  const room = theShip().spaces.get(id)
+  if (!room) return directed(frame)
+  const crew = frame.actors.filter((a) => onStage(a)?.id === id)
+  return roomFeed(room, crew, crew[0])
+}
 function single(p: Player, frame: Frame): Feed {
   if (p.camera === 'eyes' || frame.subjective) return person(frame, frame.observerBody ?? '')
+  if (p.focus) return focused(p.focus, frame)
   if (p.picks[0]) return person(frame, p.picks[0])
-  if (p.camera === 'shoulder')
+  if (p.camera === 'shoulder' || p.camera === 'portrait')
     return person(frame, frame.actors.find((a) => a.shown)?.entityId ?? '')
   return directed(frame)
 }

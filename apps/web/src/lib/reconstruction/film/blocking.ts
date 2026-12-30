@@ -48,13 +48,15 @@ export function marks(set: SetPiece, cast: Actor[]) {
     const toward = points[i ? 0 : 1] ?? set.center
     const yaw = heading(at, toward)
     let stride = 0
-    const budget = i === 0 ? 1.32 : i === 1 ? 0.57 : 0.27
+    const path: Vec2[] = []
+    const budget = i === 0 ? 1.32 : i === 1 ? 1.08 : 0.81
     while (stride + 0.09 <= budget) {
       const step = offset(at, yaw, -stride - 0.09)
       if (!set.clear(step) || reserved.some((q) => q !== at && distance(step, q) < 0.77)) break
-      reserved.push(step)
+      path.push(step)
       stride += 0.09
     }
+    reserved.push(...path)
     return { at, yaw, stride: stride > 0.2 ? stride : 0 }
   })
 }

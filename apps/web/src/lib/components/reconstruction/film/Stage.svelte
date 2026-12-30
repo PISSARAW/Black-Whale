@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { atmosphere } from '$lib/reconstruction/film/life.svelte'
   import { SvelteMap } from 'svelte/reactivity'
   import { onMount, untrack } from 'svelte'
   import { locale } from '$lib/i18n'
@@ -41,20 +42,10 @@
   let pressed = { x: 0, y: 0 }
   let lastPlan = ''
   let mounted = false
-  let seaTime = $state(0)
-  $effect(() => {
-    if (!engine || !overview || reduced || p.take >= 0 || p.panel || p.running) return
-    let id = 0,
-      previous = performance.now()
-    const drift = (now: number) => {
-      id = requestAnimationFrame(drift)
-      if (now - previous < 1000 / 24) return
-      if (!document.hidden) seaTime += Math.min(0.1, (now - previous) / 1000)
-      previous = now
-    }
-    id = requestAnimationFrame(drift)
-    return () => cancelAnimationFrame(id)
-  })
+  const motionClock = atmosphere(
+    untrack(() => p),
+    () => !!engine && !reduced,
+  )
   onMount(() => {
     mounted = true
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -86,7 +77,7 @@
     if (gl)
       untrack(() => {
         gl.change(data, nen)
-        if (lastPlan && plan !== lastPlan && !reduced && !p.trip)
+        if (lastPlan && plan !== lastPlan && !reduced && !p.trip && !motionClock.lift)
           canvas.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' })
         lastPlan = plan
       })
@@ -95,10 +86,12 @@
     if (!engine || !width || !height) return
     const clock = {
       hour: frame.hour,
+      idle: motionClock.idle,
+      lift: motionClock.lift,
       progress: p.progress,
       time: p.trip
         ? p.progress * p.duration
-        : (p.index + p.progress) * 4 + (p.take < 0 && overview ? seaTime : 0),
+        : (p.index + p.progress) * 4 + (p.take < 0 && overview ? motionClock.time : 0),
       rig: p.angle,
       reduced,
     }
@@ -136,7 +129,9 @@
   }
   function zoom(e: WheelEvent) {
     e.preventDefault()
-    p.setAngle({ scale: p.angle.scale * Math.exp(-e.deltaY * 0.0015) })
+    const scale = p.angle.scale * Math.exp(-e.deltaY * 0.0015)
+    if (overview && scale > 2.65 && !frame.subjective && e.deltaY < 0) return p.chart()
+    p.setAngle({ scale })
   }
   const certainty = $derived({
     CONFIRMED: fr ? 'Présence confirmée' : 'Confirmed',
@@ -153,6 +148,9 @@
     onpointermove={move}
     onlostpointercapture={(e) => pointers.delete(e.pointerId)}
     onwheel={zoom}
+    ondblclick={() => {
+      if (overview) p.chart()
+    }}
     oncontextmenu={(e) => e.preventDefault()}
   ></canvas>
   {#if !engine}<span class="loading">{fr ? 'Préparation de la scène…' : 'Loading scene…'}</span
@@ -173,7 +171,7 @@
           {#if feed.kind === 'uncertain'}<div class="unknown-text">
               {fr ? 'Position précise inconnue' : 'Exact position unknown'}
             </div>{/if}
-          {#if feed.actor || split}<div class="legend film-ui">
+          {#if feed.actor || feed.room || split}<div class="legend film-ui">
               {#if feed.comparison}<strong
                   >{feed.comparison === 'canon'
                     ? fr
@@ -183,12 +181,15 @@
                       ? 'Hypothèse locale'
                       : 'Local hypothesis'}</strong
                 >{/if}
-              {#if feed.actor}<button onclick={() => inspect(feed.actor!.entityId)}
-                  >{feed.actor.name}</button
+              {#if feed.actor}<button
+                  disabled={feed.future}
+                  onclick={() => inspect(feed.actor!.entityId)}>{feed.actor.name}</button
                 ><span
-                  >{feed.stop ? placeName(feed.stop, fr) : (feed.actor.locationLabel ?? '—')}</span
+                  >{feed.stop && !feed.future
+                    ? placeName(feed.stop, fr)
+                    : (feed.actor.locationLabel ?? '—')}</span
                 >
-                {#if feed.stop && p.trip}<small
+                {#if feed.stop && p.trip && !feed.future}<small
                     >{p.leg + 1}/{p.trip.stops.length} · {feed.stop.kind === null
                       ? fr
                         ? 'Arrivée'
@@ -204,7 +205,9 @@
                   >{/if}
                 {#if feed.comparison !== 'branch'}<small>{certainty[feed.actor.certainty]}</small
                   >{/if}
-              {:else}<span>{fr ? 'Vue indisponible' : 'View unavailable'}</span>{/if}
+              {:else if feed.room}<span>{fr ? feed.room.nameFr : feed.room.name}</span>{:else}<span
+                  >{fr ? 'Vue indisponible' : 'View unavailable'}</span
+                >{/if}
             </div>{/if}
         </div>
       {/each}

@@ -1,3 +1,5 @@
+import { roomActivity, localGesture } from '$lib/tour/roomActivity'
+import { patrol, easeStride } from './routine'
 import { followTrack, type Track } from './crossing'
 import { seedOf } from '$lib/tour/cast/stations'
 import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
@@ -23,6 +25,7 @@ export type Performer = Mark & {
   model: HumanFigure
   direction: Direction
   target: boolean
+  activity: ReturnType<typeof roomActivity>
   path?: { track: Track; behind: boolean; paired: boolean }
 }
 const beat = (v: number, mid: number, width: number) =>
@@ -34,7 +37,9 @@ function gesture(rig: AnimatedHuman, char: Direction, t: number) {
   const move = char.index === 0 ? turn : reply
   const listen = char.index === 0 ? reply : turn
   rig.head.rotation.y += (char.index % 2 ? 1 : -1) * 0.19 * (turn - reply)
-  rig.head.rotation.x += 0.12 * listen - 0.055 * move
+  rig.head.rotation.x += 0.12 * listen - 0.055 * move + 0.045 * listen * Math.sin(47 * t)
+  rig.head.rotation.z += 0.072 * (listen - move)
+  rig.pelvis.rotation.y -= 0.046 * move
   rig.torso.rotation.y += 0.078 * (turn - reply)
   if (char.talk) {
     const side = char.seed % 2
@@ -59,22 +64,52 @@ function place(body: Performer, t: number) {
   const pos = offset(at, yaw, -stride * (1 - fraction))
   return { pos, yaw, walking, walked: fraction * stride }
 }
+function direct(
+  rig: AnimatedHuman,
+  body: Performer,
+  step: { walking: boolean; t: number; walked: number },
+) {
+  const { walking, t, walked } = step
+  if (walking) {
+    if (!body.path) {
+      const x = walked % body.stride
+      easeStride(rig, smooth(clamp(Math.min(x, body.stride - x) / 0.18, 0, 1)))
+    }
+    return
+  }
+  gesture(rig, body.direction, t)
+  if (!body.direction.passive)
+    localGesture(rig, body.activity, beat(t, 0.19 + (body.direction.seed % 11) * 0.009, 0.155))
+}
+function reaction(dir: Direction, t: number, reduced: boolean) {
+  return {
+    id: dir.role,
+    secondary: {
+      id: dir.tense
+        ? 'attention/soupconneux'
+        : dir.talk
+          ? 'attention/intrigue'
+          : 'attention/pensif',
+      weight: 0.77 * beat(t, dir.index % 2 ? 0.54 : 0.79, 0.21),
+    },
+    intensity: reduced ? 0.45 : 0.38 + 0.49 * beat(t, 0.54, 0.42),
+  }
+}
 export function act(body: Performer, clock: Clock, floor: number) {
   const { model, direction: dir } = body
-  const t = clock.reduced ? 1 : clock.progress
-  const { pos, yaw, walking, walked } = place(body, t)
+  const idle = clock.idle
+  const t = clock.reduced ? 1 : idle === undefined ? clock.progress : (idle % 7) / 7
+  const { pos, yaw, walking, walked } =
+    idle === undefined ? place(body, t) : patrol(body, idle, dir.seed)
   model.root.position.set(pos[0], floor, pos[1])
   model.root.rotation.y = yaw + (clock.reduced ? 0 : 0.065 * beat(t, 0.63, 0.36))
   const pose = rest(dir)
-  const time = (clock.reduced ? 0 : clock.time) + (dir.seed % 97) * 0.13
+  const time = (clock.reduced ? 0 : (idle ?? clock.time)) + (dir.seed % 97) * 0.13
   model.animate(time, walking ? 'walk' : pose, {
     strideClock: (walked * WALK_STRIDE_SECONDS) / WALK_STRIDE_METRES,
     transitionSeconds: 0,
-    expression: {
-      id: dir.role,
-      intensity: clock.reduced ? 0.45 : 0.38 + 0.49 * beat(t, 0.54, 0.42),
-    },
-    motion: clock.reduced || walking ? undefined : (rig) => gesture(rig, dir, t),
+    expression: reaction(dir, t, clock.reduced),
+    presence: clock.reduced ? undefined : (rig) => direct(rig, body, { walking, t, walked }),
   })
 }
 export function eyeHeight(body: Performer) {

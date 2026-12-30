@@ -10,6 +10,7 @@
   import ReconstructionTransport from './ReconstructionTransport.svelte'
   import ReconstructionDrawer from './ReconstructionDrawer.svelte'
   import TripStrip from './film/TripStrip.svelte'
+  import Atlas from './film/Atlas.svelte'
   import Stage from './film/Stage.svelte'
   import Panels from './film/Panels.svelte'
   import Icon from './film/Icon.svelte'
@@ -60,6 +61,7 @@
   $effect(() => screen.watch())
   onDestroy(() => screen.leave())
   const sources = $derived(feeds(p, frame))
+  let cinema = $state(false)
   let showNames = $state(false),
     fallback = $state(false),
     idle = $state(false)
@@ -77,6 +79,10 @@
     branch: fr ? 'Et si…' : 'What if…',
   })
   const layout = $derived(p.mode === 'section' || fallback)
+  const canMap = $derived(
+    !frame.subjective && !fallback && !p.trip && p.mode !== 'walk' && !!p.allow.spaces?.size,
+  )
+  const canHide = $derived(!layout && p.mode !== 'walk')
   let ready = $state(false)
   let timer: ReturnType<typeof setTimeout>
   function reveal() {
@@ -117,12 +123,20 @@
     open('person')
     selectedDeck = tier
   }
+  function viewCommand(code: string | null) {
+    if (code === 'KeyH' && canHide) return () => (cinema = !cinema)
+    if (code === 'KeyA' && canMap) return () => p.chart()
+    if (code === 'KeyV' || (code === 'Escape' && screen.immersive && !screen.native))
+      return () => void screen.toggle()
+    return null
+  }
   function keyboard(event: KeyboardEvent) {
     reveal()
-    if (p.panel) return
+    if (p.panel || p.atlas) return
     const code = modeShortcut(event)
-    if (code === 'KeyV' || (code === 'Escape' && screen.immersive && !screen.native))
-      return runModeCommand(event, () => void screen.toggle())
+    if (code === 'Escape' && cinema) return runModeCommand(event, () => (cinema = false))
+    const view = viewCommand(code)
+    if (view) return runModeCommand(event, view)
     const actions: Record<string, () => void> = {
       KeyP: () => p.toggle(),
       KeyF: () => open('event'),
@@ -138,6 +152,7 @@
   }
   function perspective(id: string) {
     p.stopEdit()
+    p.focus = ''
     p.observer = id
     p.picks = []
     if (p.mode === 'compare' || p.mode === 'walk') p.show('scene')
@@ -149,12 +164,8 @@
 <div
   class="reconstruction-workspace"
   class:immersive={screen.immersive}
-  class:quiet={idle &&
-    p.running &&
-    p.mode !== 'compare' &&
-    !p.panel &&
-    !layout &&
-    p.mode !== 'walk'}
+  class:quiet={(cinema && canHide && !p.panel) ||
+    (idle && p.running && p.mode !== 'compare' && !p.panel && !layout && p.mode !== 'walk')}
 >
   <header inert={!ready} class="workspace-toolbar" data-hatsu-pass>
     <h1>{fr ? 'Reconstruction vivante' : 'Living reconstruction'}</h1>
@@ -229,8 +240,25 @@
         {inspect}
         onFailure={() => (fallback = true)}
       />{/if}
+    {#if p.atlas && canMap}<Atlas {p} {frame} {fr} initial={sources[p.active]?.room} />{/if}
+    {#if cinema && canHide}<button
+        class="restore-film"
+        aria-label={fr ? 'Afficher les commandes' : 'Show controls'}
+        onclick={() => (cinema = false)}><Icon name="cinema" /></button
+      >{/if}
     <div class="tools" data-hatsu-pass>
       <button onclick={() => open('views')}><Icon name="camera" />{titles.views}</button>
+      {#if canMap}<button
+          aria-label={fr ? 'Plans des ponts' : 'Deck maps'}
+          title={fr ? 'Plans des ponts (A)' : 'Deck maps (A)'}
+          onclick={() => p.chart()}
+          ><Icon name="map" /><span class="chart-label">{fr ? 'Plans' : 'Maps'}</span></button
+        >{/if}
+      {#if canHide}<button
+          aria-label={fr ? 'Masquer les commandes' : 'Hide controls'}
+          title={fr ? 'Masquer les commandes (H)' : 'Hide controls (H)'}
+          onclick={() => (cinema = true)}><Icon name="cinema" /></button
+        >{/if}
       {#if layout || p.mode === 'overview'}<button
           disabled={fallback}
           onclick={() => {

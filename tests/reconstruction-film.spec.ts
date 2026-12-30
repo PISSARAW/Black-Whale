@@ -1,3 +1,4 @@
+import { stat } from 'node:fs/promises'
 import { expect, test, type Page } from 'playwright/test'
 
 function button(page: Page, name: string) {
@@ -161,4 +162,61 @@ test('replans a journey, keeps the original story and follows the escort on mobi
   await button(page, 'Retour à la scène ×').click()
   await expect(trip).toHaveCount(0)
   await expect(page).toHaveURL((url) => url.searchParams.get('event') === event)
+})
+
+test('opens the deck chart, descends into a cabin and restores the controls on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await button(page, 'Plans des ponts').click()
+  const chart = page.getByRole('dialog', { name: 'Plans des ponts' })
+  await expect(
+    chart.getByRole('combobox', { name: 'Pont', exact: true }).locator('option'),
+  ).toHaveCount(11)
+  await chart.getByRole('searchbox').fill('1010')
+  await chart.locator('.matches button').first().click()
+  await button(page, 'Plan intérieur →').click()
+  await expect(chart.locator('polygon').first()).toBeVisible()
+  await chart.locator('polygon').first().press('Enter')
+  await button(page, 'Entrer en 3D →').click()
+  await expect(page).toHaveURL((url) => !!url.searchParams.get('room'))
+  await expect(chart).toHaveCount(0)
+  await button(page, 'Masquer les commandes').click()
+  await expect(page.locator('.reconstruction-workspace')).toHaveClass(/quiet/)
+  await button(page, 'Afficher les commandes').click()
+  await expect(page.locator('.reconstruction-workspace')).not.toHaveClass(/quiet/)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+test('compares later events independently of the timeline', async ({ page }) => {
+  const event = new URL(page.url()).searchParams.get('event')
+  await button(page, 'Et si…').click()
+  await page.getByText('Simuler la suite', { exact: true }).click()
+  await expect(page.locator('.effect')).toHaveCount(8)
+  await button(page, 'Comparer la suite').click()
+  await expect(page.locator('.event-strip small')).toContainText('+1 ·')
+  await button(page, 'Étape suivante').click()
+  await expect(page.locator('.event-strip small')).toContainText('+2 ·')
+  await button(page, 'Retour à la scène ×').click()
+  await expect(page).toHaveURL((url) => url.searchParams.get('event') === event)
+})
+test('exports a decodable HD movie and allows canceling another capture', async ({ page }) => {
+  await button(page, 'Montage').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Durée en secondes', { exact: true }).fill('1')
+  await button(page, '+ Ajouter le plan').click()
+  await button(page, 'Exporter la vidéo').click()
+  const link = dialog.getByRole('link', { name: /Télécharger · (WEBM|MP4)/ })
+  await expect(link).toBeVisible({ timeout: 40000 })
+  await expect
+    .poll(() => dialog.locator('video').evaluate((v) => (v as HTMLVideoElement).videoWidth))
+    .toBe(1280)
+  const download = page.waitForEvent('download')
+  await link.click()
+  const file = await download
+  expect(file.suggestedFilename()).toMatch(/^Black-Whale\.(webm|mp4)$/)
+  expect((await stat(await file.path())).size).toBeGreaterThan(3000)
+  await button(page, 'Exporter la vidéo').click()
+  await button(page, 'Annuler').click()
+  await expect(button(page, 'Exporter la vidéo')).toBeEnabled()
+  await expect(link).toHaveCount(0)
 })

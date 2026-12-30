@@ -1,3 +1,6 @@
+import { ripple, extendTrip } from './cascade'
+import { allowedSpaces, drawing, occupants, parent, neighbours } from './chart'
+import { patrol } from './routine'
 import { describe, expect, it } from 'vitest'
 import { theShip } from '$lib/tour/blueprint'
 import { mainSceneSpace } from '../sceneEntry'
@@ -174,5 +177,67 @@ describe('camera blocking and motion', () => {
     expect(part(party[0], 0, 'talk').talk).toBe(true)
     expect(part({ ...party[0], role: 'VICTIM' }, 0, 'talk').talk).toBe(false)
     expect(part(party[1], 1, 'confrontation').tense).toBe(true)
+  })
+})
+
+describe('the chart, life aboard and subsequent events', () => {
+  const sourceIds = [
+    'start',
+    'ch-359-woody-is-found-dead',
+    'ch-360-kurapika-interrogates-the-detail',
+    'unrelated',
+  ]
+  const events = sourceIds.map((sourceId) => ({
+    chapter: { number: 360 },
+    event: { id: sourceId, sourceId, title: sourceId, summary: '', locationId: '1010' },
+  }))
+  const run = { events, start: 0, count: 16, fr: true }
+  const decision = { ids: ['first'], room, stay: 1 }
+  const read = (index: number) => ({ ...frame, id: String(index), locationId: '1010' })
+  it('propagates uncertainty along documented dependencies past the return, leaving canon untouched', () => {
+    const outcomes = ripple(run, decision, read)
+    expect(outcomes).toHaveLength(3)
+    const [change, linked, unrelated] = outcomes
+    expect(change.absent).toEqual(['first'])
+    expect(change.missed).toEqual(['second'])
+    expect(change.gained).toEqual(['third'])
+    expect(change.next.actors[0].slug).toBe(room.slug)
+    expect(party[0].locationId).toBe('1010')
+    expect(linked.dependsOn[0]).toContain('Woody')
+    expect(linked.next.actors[0]).toBe(party[0])
+    expect(unrelated.dependsOn).toEqual([])
+    const extended = extendTrip(trip, outcomes)
+    expect(extended.duration).toBe(trip.duration + 12)
+    expect(extended.stops[stopAt(extended, trip.duration / extended.duration)].future).toBe(change)
+    expect(trip.stops.at(-1)?.future).toBeUndefined()
+  })
+  it('respects subjective frames and does not infer a missed meeting from an unknown location', () => {
+    expect(ripple(run, decision, () => ({ ...frame, subjective: true }))).toEqual([])
+    const outcomes = ripple(run, decision, () => ({ ...frame, locationId: null }))
+    expect(outcomes[0].absent).toEqual([])
+    expect(outcomes[1].dependsOn).toEqual([])
+  })
+  it('visits every visible deck and aggregates the cast once per matching interior and envelope', () => {
+    const visible = allowedSpaces([], false)
+    const count = ship.tiers.reduce((sum, t) => sum + drawing(t.id, visible).rooms.length, 0)
+    expect(count).toBe(ship.spaces.size)
+    const groups = occupants(frame)
+    expect(groups.get(start.id)).toHaveLength(2)
+    expect(groups.get(parent(start)!.id)).toHaveLength(2)
+    expect(allowedSpaces([{ slug: suite(1010) }], true).has(goal.id)).toBe(false)
+    expect(neighbours(start, new Set())).toEqual([])
+  })
+  it('keeps simultaneous out-and-back paths clear of furniture and other people', () => {
+    const set = buildRoom(start)
+    const cast = marks(set, party)
+    expect(cast.filter((m) => m.stride > 0.35).length).toBeGreaterThan(1)
+    for (let i = 0; i < 140; i++) {
+      const positions = cast.map((m, k) => patrol(m, i * 0.1, k * 3).pos)
+      for (const [k, at] of positions.entries()) {
+        expect(set.clear(at)).toBe(true)
+        for (const q of positions.slice(k + 1))
+          expect(Math.hypot(q[0] - at[0], q[1] - at[1])).toBeGreaterThan(0.67)
+      }
+    }
   })
 })

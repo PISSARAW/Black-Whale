@@ -42,6 +42,7 @@ export type Pace = 'careful' | 'normal' | 'brisk'
 export const speeds = { careful: 0.85, normal: 1.35, brisk: 2.1 }
 export type Policy = { pace: Pace; blocked: string; companion: string }
 export type Stop = {
+  future?: import('./cascade').Outcome
   space: string
   start: number
   end: number
@@ -170,6 +171,7 @@ export function elapsed(seconds: number) {
   return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
 }
 export function placeName(stop: Stop, fr: boolean) {
+  if (stop.future) return stop.future.frame.title
   const space = theShip().spaces.get(stop.space)!
   return fr ? space.nameFr : space.name
 }

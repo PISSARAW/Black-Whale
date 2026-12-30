@@ -43,6 +43,9 @@ export class Player {
   progress = $state(0)
   running = $state(false)
   audio = $state(false)
+  life = $state(true)
+  atlas = $state(false)
+  focus = $state('')
   active = $state(0)
   views = $state(4)
   picks = $state.raw<string[]>([])
@@ -70,9 +73,20 @@ export class Player {
       .slice(0, 4)
     this.speed = rates.find((n) => n === Number(p.get('rate'))) ?? 1
     this.direction = p.get('reverse') === '1' ? -1 : 1
+    this.restoreRoom(p)
     this.validateView()
     this.restoreRange(p)
     this.restoreRig(p.get('angle'))
+  }
+  private restoreRoom(p: URLSearchParams) {
+    const space = p.get('room')
+    if (
+      space &&
+      this.observer === 'canon' &&
+      this.mode === 'scene' &&
+      this.allow.spaces?.has(space)
+    )
+      this.focus = space
   }
   private validateView() {
     if (this.observer !== 'canon' && this.mode === 'walk') this.mode = 'scene'
@@ -132,6 +146,7 @@ export class Player {
   }
   private writeView(q: URLSearchParams) {
     if (this.mode !== 'overview') q.set('view', this.mode === 'compare' ? 'scene' : this.mode)
+    if (this.focus && this.observer === 'canon') q.set('room', this.focus)
     if (this.camera !== 'director') q.set('camera', this.camera)
     if (this.picks.length) q.set('cast', this.picks.join(','))
     if (this.views !== 4) q.set('views', String(this.views))
@@ -173,6 +188,7 @@ export class Player {
       ...this.shots,
       {
         event: frame.id,
+        space: this.focus || undefined,
         mode: multi ? 'multi' : this.mode === 'overview' ? 'overview' : 'scene',
         camera: this.camera,
         rig: this.rig,
@@ -199,6 +215,7 @@ export class Player {
     this.take = i
     this.index = index
     this.mode = s.mode
+    this.focus = s.space ?? ''
     this.camera = s.camera
     this.rig = s.rig
     this.observer = s.observer
@@ -215,7 +232,22 @@ export class Player {
     this.take = -1
     this.running = false
   }
+  chart() {
+    if (this.observer !== 'canon' || this.trip || !this.allow.spaces?.size) return
+    this.running = false
+    this.panel = null
+    this.atlas = true
+  }
+  enter(space: string, id?: string) {
+    if (this.observer !== 'canon' || !this.allow.spaces?.has(space)) return
+    this.show('scene')
+    this.camera = id ? 'portrait' : 'free'
+    this.focus = id ? '' : space
+    this.picks = id ? [id] : []
+    this.atlas = false
+  }
   show(mode: Mode) {
+    this.focus = ''
     if (this.take >= 0) this.stopEdit()
     if (this.mode === 'multi' && mode === 'scene') this.picks = this.picks.slice(0, 1)
     if (mode === 'multi' && this.camera === 'eyes') this.camera = 'shoulder'
@@ -325,6 +357,7 @@ export class Player {
     this.rig = readRig({ ...this.rig, ...change })
   }
   pick(frame: Frame, id: string, slot = 0) {
+    this.focus = ''
     const list = this.mode === 'multi' ? subjects(frame.actors, this.picks, this.views) : []
     const other = list.indexOf(id)
     if (other !== -1) list[other] = list[slot]

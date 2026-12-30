@@ -14,7 +14,7 @@ export class ViewGuard {
   }
   render = (camera: PerspectiveCamera, canvas: HTMLCanvasElement) => {
     if (this.canvas !== canvas) {
-      this.detach()
+      if (this.canvas) this.detach()
       this.canvas = canvas
       canvas.addEventListener('webglcontextlost', this.lost)
     }

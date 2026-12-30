@@ -1,3 +1,4 @@
+import { recoveryStep, type RecoveryStep } from './recoveryStep'
 import { tieredComboScale } from '../fighting/comboDamageScale'
 import { moveById } from '../fighting/movesets'
 import { clashGrade, type ExchangeGrade } from './clashGrade'
@@ -25,6 +26,7 @@ export const CHAIN_BUFFER = 0.2
 
 /** The cancel route a landed Clash move leaves open to its owner. */
 export interface MoveChain {
+  step?: RecoveryStep
   moveId: string
   connected: 'hit' | 'block'
   /** Arena clock at which the cancel window closes. */
@@ -146,6 +148,8 @@ export function settleFightingMove({ before, after, side, intent }: Settlement):
   })
   const points = (intent.scored ?? 0) + event.points
   const chain = openChain({ move, connected, clock: after.clock, history: intent.combo, points })
+  const step = recoveryStep({ state: after, move, intent, side })
+  if (step) chain.step = step
   return { ...after, [side]: { ...after[side], chain }, [defenderSide]: defender }
 }
 

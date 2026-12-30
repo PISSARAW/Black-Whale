@@ -1459,7 +1459,7 @@
             },
             seconds,
           }),
-          ...extras,
+          ...(drive?.stage ? extras.filter((seen) => seen.human?.firstPerson) : extras),
           ...liveShuTraces(shuTraces).map((trace) => trace.apparition),
         ].filter(
           (seen) =>
@@ -4297,7 +4297,7 @@
             calm: $reducedMotion,
             seconds: now / 1000,
             depthTexture: renderTarget?.depthTexture ?? undefined,
-            hideResting: !$comfort.restingAura,
+            hideResting: !!drive?.stage || !$comfort.restingAura,
             autopilot: pilot?.active
               ? {
                   at: pointer,
@@ -4736,7 +4736,6 @@
           pitch,
           concert: concertView.active,
         })
-
         if (!apparitions.chain) {
           chainAura?.hide()
           if (chainPending !== null) onChainContact?.(chainPending, false)
@@ -4744,6 +4743,7 @@
         }
         if (!apparitions.chain || thirdPerson || authoredCameraDistance) chainHand.visible = false
         updateChainJail()
+        if (canvas) drive?.stage?.({ scene, camera, canvas, ground })
         if (!gangwayView?.renderLockdown(renderer, scene)) composer.render()
         if (canvas) drive?.onRender?.(camera, canvas)
         if (canvas?.hasAttribute(TOUR_CAMERA_TRACE_ATTRIBUTE)) {

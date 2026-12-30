@@ -55,6 +55,7 @@ export interface ArenaReplay {
   sightRules?: true
   tacticalRules?: true
   individualRules?: true
+  footworkRules?: true
   version: typeof ARENA_REPLAY_VERSION
   tickRate: number
   ticks: number

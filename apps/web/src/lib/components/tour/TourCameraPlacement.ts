@@ -40,12 +40,15 @@ interface CameraPlacement {
   impulse?: Vec2
 }
 
+export type ThirdPersonFrame = CameraPlacement & { thirdPerson: ThirdPersonCamera; ground: number }
+
 export interface ThirdPersonCamera {
   target: Vec2
   distance: number
   shoulder: number
   walls?: readonly WallSegment[]
   lockOn?: boolean
+  compose?: (frame: ThirdPersonFrame) => void
 }
 
 /** Keeps authored and combat eye offsets inside the same camera placement seam. */
@@ -59,10 +62,9 @@ export function placeTourCamera(options: CameraPlacement): void {
 }
 
 /** Places a shoulder camera behind the walked body while keeping the reticle on its target. */
-export function placeThirdPersonCamera(
-  options: CameraPlacement & { thirdPerson: ThirdPersonCamera; ground: number },
-): void {
+export function placeThirdPersonCamera(options: ThirdPersonFrame): void {
   const { camera, at, eye, yaw, pitch, roll, impulse = [0, 0], thirdPerson, ground } = options
+  if (thirdPerson.compose && thirdPerson.lockOn) return thirdPerson.compose(options)
   const distance = thirdPerson.distance * Math.max(1, 1.15 / camera.aspect)
   const offset: Vec2 = [
     Math.sin(yaw) * distance + Math.cos(yaw) * thirdPerson.shoulder,

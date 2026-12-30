@@ -1,3 +1,4 @@
+import { followThrough } from './recoveryStep'
 import { resolveMovement, wallsNear } from '../tour/navigation'
 import type { Vec2 } from '../tour/types'
 import { clashAuraFlow, usesClashNen } from './clashNen'
@@ -52,7 +53,7 @@ export function advanceFighter(
     : chargeContinuous(recovered, context.dt)
   const shifted = settleRyu(charged, context.dt)
   const driven = advanceIntentDrive({
-    fighter: shifted,
+    fighter: followThrough(shifted, rival, context),
     rival,
     walls: context.state.terrain.walls,
     dt: context.dt,

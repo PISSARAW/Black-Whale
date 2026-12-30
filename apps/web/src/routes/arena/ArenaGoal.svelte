@@ -69,7 +69,7 @@
   .goal em {
     display: none;
   }
-  @media (pointer: coarse) {
+  @media (pointer: coarse), (max-width: 800px) {
     .goal span {
       display: none;
     }

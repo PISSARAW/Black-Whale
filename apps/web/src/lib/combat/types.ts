@@ -173,6 +173,7 @@ export interface CombatState {
   legacyHatsu?: true
   roster?: Partial<Record<CombatSide, import('../fighting/types').FighterId>>
   legacyTactics?: true
+  legacyFootwork?: true
   tactics?: import('../arena/tactics').Tactics
   player: FighterState
   opponent: FighterState

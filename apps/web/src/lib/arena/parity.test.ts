@@ -92,7 +92,10 @@ describe('Arena and Clash parity traces', () => {
     expect(clash.events).toHaveLength(1)
     expect(compareParityEvents(arena, clash)).toEqual([])
     expect(compareParityResults(arena, clash)).toEqual([])
-    expect(arena.player.position[0]).toBeGreaterThan(setup.playerAt[0])
+    const contact = runArenaParityScenario({ ...scenario, frames: arena.events[0].frame + 1 })
+    expect(contact.player.position[0]).toBeGreaterThan(setup.playerAt[0])
+    // Kurapika steps in, then checks the jab and gives up 9.18 cm in recovery.
+    expect(arena.player.position[0]).toBeCloseTo(contact.player.position[0] - 0.0918, 5)
     expect(arena.opponent.position[0]).toBeGreaterThan(setup.opponentAt[0])
   })
 
@@ -118,7 +121,9 @@ describe('Arena and Clash parity traces', () => {
 
     expect(compareParityResults(arena, clash)).toEqual([])
     expect(arena.player.position[0]).toBe(0)
-    expect(arena.player.position[1]).toBeGreaterThan(0)
+    const contact = runArenaParityScenario({ ...scenario, frames: arena.events[0].frame + 1 })
+    expect(contact.player.position[1]).toBeGreaterThan(0)
+    expect(arena.player.position[1]).toBeCloseTo(contact.player.position[1] - 0.0918, 5)
   })
 
   it('runs the authored air-light slot only after both fighters leave the ground', () => {

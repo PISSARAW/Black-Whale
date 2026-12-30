@@ -12,13 +12,7 @@
   import type { Sighting } from '$lib/arena/intel'
   import { emptyNotebook, observe } from '$lib/arena/notebook'
   import ArenaTools from './ArenaTools.svelte'
-  import {
-    CAMERA_KEY,
-    CAMERA_DEFAULTS,
-    activeStick,
-    cameraSettings,
-    duelStride,
-  } from '$lib/arena/drive'
+  import { CAMERA_KEY, CAMERA_DEFAULTS, cameraSettings } from '$lib/arena/drive'
   import ArenaRematch from './ArenaRematch.svelte'
   import { saveBout, type SoloVerdict } from '$lib/arena/solo'
   import ArenaResult from './ArenaResult.svelte'
@@ -32,9 +26,11 @@
   import ArenaDuelPresence from '$lib/components/arena/ArenaDuelPresence.svelte'
   import ArenaFootwork from './ArenaFootwork.svelte'
   import ArenaScore from './ArenaScore.svelte'
+  import DuelTarget from './DuelTarget.svelte'
+  import { contactTempo, directionalGuard } from '$lib/arena/duel/timing'
   import ArenaGoal from './ArenaGoal.svelte'
   import ArenaRecovery from './ArenaRecovery.svelte'
-  import { ViewGuard } from '$lib/arena/viewGuard.svelte'
+  import { DuelView } from '$lib/arena/duel/drive'
   import ArenaSkillHunterBook from '$lib/components/arena/ArenaSkillHunterBook.svelte'
   import ArenaWoundStatus from '$lib/components/arena/ArenaWoundStatus.svelte'
   import { advanceArena, type ArenaDifficulty, type OpponentDoctrine } from '$lib/arena/ai'
@@ -184,7 +180,7 @@
   let lookPitch = $state(0)
   let aimedSolidAt = $state<Structure | null>(null)
   let currentSpace = $state<Space | null>(null)
-  const view = new ViewGuard()
+  const view = new DuelView()
   let tierId = $state(terrain.tierId)
   let sectorSnapshot = $state(createArenaSectorSnapshot())
 
@@ -530,6 +526,7 @@
 
   function guard() {
     cancelRush()
+    directionalGuard(game.player, heldDirection.vector(0), setZone)
     send({ type: 'GUARD', side: 'player' })
   }
 
@@ -800,7 +797,7 @@
     frame = requestAnimationFrame(tick)
     const elapsed = last === 0 ? 0 : (now - last) / 1000
     last = now
-    owed = Math.min(owed + elapsed, 0.2)
+    owed = Math.min(owed + elapsed * contactTempo(game, $reducedMotion || camera.steady), 0.2)
     const paused =
       briefingOpen ||
       manualOpen ||
@@ -827,7 +824,7 @@
       owed -= DT
       advanceRush()
       if ((touchGuardHeld || (clashGuardHeld && !clashAuraHeld)) && game.player.guardWindow <= DT) {
-        send({ type: 'GUARD', side: 'player' })
+        guard()
       }
       const previous = game.lastEvent
       game = advanceArena(game, DT, {
@@ -1149,22 +1146,19 @@
       keyboardNen={false}
       paceMultiplier={1.55}
       movementDisabled={rushTime > 0 || game.hitstop > 0 || !arenaFootworkAvailable(game.player)}
-      drive={{
-        ...camera,
-        onRender: view.render,
-        stride: duelStride,
-        filterStick: activeStick,
+      {...view.setup({
+        camera,
+        state: pov,
+        fighter: fighterId,
+        enemy: opponentFighterId,
+        visible: opponentVisible,
+        heading,
+        reduced: $reducedMotion,
+        pause: !!view.problem || briefingOpen || manualOpen || arenaPanel !== null,
+        rush: rushTime > 0,
+        pursuit: game.pursuit?.run[0],
         onStick,
-      }}
-      thirdPerson={camera.free
-        ? null
-        : {
-            target: game.pursuit?.run[0] ?? game.opponent.position,
-            distance: 3.6,
-            shoulder: 0.48,
-            lockOn: !!game.pursuit?.run.length || opponentVisible,
-            walls: game.terrain.walls,
-          }}
+      })}
       inputDisabled={!!view.problem ||
         briefingOpen ||
         manualOpen ||
@@ -1191,29 +1185,15 @@
     <ArenaDuelPresence presence={opponentPresence} french={$locale === 'fr'} />
   {/if}
 
-  <div class="reticle" class:near={inRange} class:locked={inRange}>
-    {#if inRange}
-      <span>{$t.arena.zone[aimedZone]}</span>
-    {/if}
-  </div>
-
-  {#if opponentVisible && !hideOpponentIntent && (reading.intentZone || reading.koZone) && !briefingOpen && !manualOpen}
-    <div class="attack-telegraph" aria-live="assertive">
-      {#if reading.intentZone}
-        <small>{$t.arena.ui.intentRead}</small>
-        <strong>{$t.arena.zone[reading.intentZone]}</strong>
-        <i
-          style:--threat-progress={`${Math.max(0, 1 - (reading.intentRemaining ?? 0) / 0.62) * 100}%`}
-        ></i>
-      {:else if reading.koZone}
-        <small>{$t.arena.ui.koRead}</small>
-        <strong>{$t.arena.zone[reading.koZone]}</strong>
-        <i
-          style:--threat-progress={`${Math.max(0, 1 - (pov.opponent.ko?.remaining ?? 0) / 0.8) * 100}%`}
-        ></i>
-      {/if}
-    </div>
-  {/if}
+  <DuelTarget
+    state={pov}
+    visible={opponentVisible && !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
+    near={inRange}
+    aimed={aimedZone}
+    reading={hideOpponentIntent ? null : reading}
+    guardKey={clashKey('playerGuard')}
+    lightKey={clashKey('playerLight')}
+  />
 
   {#if sensedOpponent && !briefingOpen && !manualOpen && game.outcome === 'playing'}
     <div class="arena-en-presence" role="status">
@@ -1464,8 +1444,9 @@
       </article>
     {/if}
 
-    {#if opponentVisible && arenaPanel === 'status'}
+    {#if opponentVisible}
       <ArenaOpponentStatus
+        expanded={arenaPanel === 'status'}
         opponent={pov.opponent}
         {opponentDisplayName}
         {reading}

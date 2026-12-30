@@ -1,0 +1,240 @@
+.arena-menu {
+  --arena-gold: #ffda8b;
+  --arena-cyan: #9ddce7;
+  --edge: clamp(28px, 5.1vw, 104px);
+  position: relative;
+  isolation: isolate;
+  color: #f8f6ec;
+  background: #070e19;
+  height: calc(100dvh - var(--header-height));
+  min-height: 560px;
+  overflow: hidden;
+}
+.arena-menu .menu-shell {
+  position: relative;
+  z-index: 2;
+  width: clamp(262px, 23vw, 435px);
+  margin-left: var(--edge);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.arena-menu .edition {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffd98e;
+  text-transform: uppercase;
+  font: 700 clamp(13px, 1.27vw, 24px)/1 var(--font-condensed);
+  letter-spacing: 0.31em;
+  margin: 0 0 0.4em 4px;
+}
+.arena-menu .edition i {
+  width: 26px;
+  height: 2px;
+  background: #d3a462;
+  transform: skewX(-31deg);
+}
+.arena-menu h1 {
+  width: fit-content;
+  margin: 0 0 0.26em -0.02em;
+  font: italic 700 clamp(82px, min(10vw, 16vh), 196px)/0.86 var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: -0.043em;
+  transform: skewX(-4deg);
+  background: linear-gradient(180deg, #fff 15%, #fff5de 68%, #d0b998);
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.135em 0.09em 0;
+}
+.arena-menu .quick-play,
+.arena-menu .mode-card {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.arena-menu .quick-play {
+  width: 100%;
+  justify-content: center;
+  gap: 13px;
+  font: italic 700 clamp(20px, 1.82vw, 34px)/1 var(--font-condensed);
+  background: linear-gradient(105deg, #ffedb3, #ffc15c 69%, #eba43f);
+  color: #17131a;
+  min-height: clamp(48px, 7vh, 76px);
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+}
+.arena-menu .quick-play:is(:hover, :focus-visible) {
+  background: #fff8cf;
+}
+.arena-menu .menu-shell h2 {
+  color: #c1c5cf;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font: 500 11px/1.5 var(--font-mono);
+  margin: clamp(20px, 4vh, 44px) 0 10px 5px;
+}
+.arena-menu .mode-card {
+  width: 100%;
+  background: transparent;
+  gap: 18px;
+  border: 0;
+  border-bottom: 1px solid #dfe6fe24;
+  text-align: left;
+  padding: 0 9px;
+  min-height: clamp(41px, 6.35vh, 74px);
+  color: #f8f5ee;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.arena-menu .mode-card strong {
+  font: 600 clamp(21px, 1.92vw, 37px)/1 var(--font-condensed);
+  letter-spacing: 0.016em;
+}
+.arena-menu .mode-index {
+  font: 500 11px var(--font-mono);
+  color: #a7adbc;
+}
+.arena-menu .mode-arrow {
+  font: 400 23px var(--font-sans);
+  margin-left: auto;
+  color: var(--arena-gold);
+}
+.arena-menu .mode-card:is(:hover, :focus-visible, [aria-expanded='true']) {
+  color: var(--arena-gold);
+  background: linear-gradient(90deg, #ffbb581c, transparent);
+}
+.arena-menu .mode-hint {
+  margin: 18px 0 0 7px;
+  font: 500 13px/1.5 var(--font-sans);
+  height: 42px;
+  color: #c7cdd5;
+}
+.arena-menu .mode-options {
+  position: absolute;
+  z-index: 4;
+  inset: 5% var(--edge) auto auto;
+  width: min(62%, 830px);
+  max-height: 90%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #08111cf7;
+  border-top: 2px solid #f4cb85;
+  box-shadow: 0 18px 60px #01031085;
+  padding: 0 clamp(16px, 2.4vw, 36px) 27px;
+}
+.arena-menu .mode-options > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #09121d;
+  padding: 18px 0;
+}
+.arena-menu .mode-options h3 {
+  margin: 0;
+  text-transform: uppercase;
+  outline: none;
+  font: italic 700 clamp(26px, 3vw, 48px)/1 var(--font-condensed);
+}
+.arena-menu .mode-options header button {
+  color: #ffdc99;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  font: 400 32px var(--font-sans);
+}
+@media (max-height: 700px) and (min-width: 740px) {
+  .arena-menu .mode-hint {
+    display: none;
+  }
+  .arena-menu .menu-shell h2 {
+    margin-top: 16px;
+  }
+}
+@media (min-width: 740px) and (max-width: 950px) {
+  .arena-menu {
+    --edge: 17px;
+  }
+  .arena-menu .menu-shell {
+    width: 226px;
+  }
+  .arena-menu .mode-card {
+    gap: 9px;
+  }
+  .arena-menu .mode-card strong {
+    font-size: 19px;
+  }
+}
+@media (max-width: 739px) {
+  .arena-menu {
+    --edge: 16px;
+    height: auto;
+    min-height: calc(100dvh - var(--header-height));
+    padding-bottom: 20px;
+  }
+  .arena-menu .menu-shell {
+    width: auto;
+    margin: 0 var(--edge);
+    position: static;
+    height: auto;
+  }
+  .arena-menu .menu-shell header {
+    position: absolute;
+    top: 11px;
+    left: var(--edge);
+    pointer-events: none;
+  }
+  .arena-menu h1 {
+    font-size: clamp(41px, 11vw, 61px);
+    text-shadow: none;
+  }
+  .arena-menu .edition {
+    gap: 4px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    margin: 0 0 3px;
+  }
+  .arena-menu .edition i {
+    width: 8px;
+    height: 1px;
+  }
+  .arena-menu .quick-play {
+    margin-top: 6px;
+    min-height: 48px;
+  }
+  .arena-menu .menu-shell h2 {
+    margin: 17px 0 7px;
+    font-size: 10px;
+  }
+  .arena-menu .mode-card {
+    min-height: clamp(40px, 6.1dvh, 60px);
+    padding: 0 3px;
+  }
+  .arena-menu .mode-hint {
+    display: none;
+  }
+  .arena-menu .mode-options {
+    position: relative;
+    inset: auto;
+    margin-top: 12px;
+    max-height: none;
+    width: 100%;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .arena-menu .mode-options h3 {
+    scroll-margin-top: calc(var(--header-height) + 18px);
+  }
+  .arena-menu .mode-card {
+    padding-left: 12px;
+  }
+  .arena-menu .mode-card:last-child {
+    padding-left: 30px;
+  }
+}

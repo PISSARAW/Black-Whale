@@ -99,6 +99,7 @@ function opening(replay: ArenaReplay) {
     ? structuredClone(replay.initialState)
     : initialArenaMatchState(replay.setup, replay.match)
   if (!replay.individualRules) state.legacyHatsu = true
+  if (replay.footworkRules !== true) state.legacyFootwork = true
   if (replay.sightRules !== true) state.legacySight = true
   if (replay.tacticalRules !== true) state.legacyTactics = true
   return state

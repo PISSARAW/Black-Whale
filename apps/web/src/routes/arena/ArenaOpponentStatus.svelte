@@ -4,12 +4,14 @@
   import type { FighterState } from '$lib/combat/types'
   import type { AuraReading } from '$lib/combat/perception'
   let {
+    expanded,
     opponent,
     opponentDisplayName,
     reading,
     gyo,
     hideOpponentIntent,
   }: {
+    expanded: boolean
     opponent: FighterState
     opponentDisplayName: string
     reading: AuraReading
@@ -18,12 +20,12 @@
   } = $props()
 </script>
 
-<article class="status-card opponent-card expanded" class:bound={opponent.bound > 0}>
+<article class="status-card opponent-card" class:expanded class:bound={opponent.bound > 0}>
   <header>
     <strong>{opponentDisplayName}</strong>
     <span>{reading.concealed ? $t.arena.state.concealed : $t.arena.mode[opponent.mode]}</span>
   </header>
-  <div class="meter enemy">
+  <div class="meter enemy" class:veiled={!gyo}>
     <i style:width={`${gyo ? auraPercent(opponent.aura, opponent.capacity) : 0}%`}></i>
   </div>
   <p>
@@ -40,3 +42,33 @@
     {/if}
   </div>
 </article>
+
+<style>
+  .opponent-card:not(.expanded) {
+    right: clamp(11.25rem, 13vw, 14rem);
+    width: min(28rem, calc(50% - 17rem));
+  }
+  .opponent-card .meter.veiled {
+    background: repeating-linear-gradient(-55deg, #d07776aa 0px 3px, #431b2c77 3px 6px);
+  }
+  @media (max-width: 900px) {
+    .opponent-card:not(.expanded) {
+      right: 5rem;
+      width: calc(50% - 9rem);
+    }
+    .opponent-card:not(.expanded) header span {
+      display: none;
+    }
+  }
+  @media (max-width: 579px) {
+    .opponent-card:not(.expanded) {
+      right: 3.85rem;
+      width: calc(50% - 7.1rem);
+    }
+    .opponent-card:not(.expanded) strong {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+</style>

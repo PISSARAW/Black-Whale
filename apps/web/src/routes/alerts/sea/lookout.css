@@ -1,0 +1,478 @@
+.hunter-alerts {
+  & .lookout {
+    position: absolute;
+    inset: var(--chart-top) 0 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    background: #0b1b24;
+  }
+  & .sea-area {
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#142533, #536583 30%, #d1aca1 56%, #173a4a 60%, #072438);
+  }
+  & .sea-area.chart {
+    background:
+      linear-gradient(#94c8ed08 1px, transparent 1px) center/48px 48px,
+      linear-gradient(90deg, #94c8ed08 1px, transparent 1px) center/48px 48px,
+      radial-gradient(ellipse at 50% 50%, #1d3943, #091820 78%, #08141a);
+  }
+  & .floors,
+  & .lens,
+  & .track-tools,
+  & .deck-action,
+  & .ship-link {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    background: var(--control);
+    box-shadow:
+      0 3px 14px #0004,
+      0 1px 3px #0003;
+    border-radius: 11px;
+    overflow: hidden;
+    color: #e5ebe8;
+    font: 500 13px var(--font-sans);
+  }
+  & .floors {
+    left: var(--pad);
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+  }
+  & .lens {
+    bottom: 16px;
+    right: var(--pad);
+  }
+  & .floors button,
+  & .lens button,
+  & .track-tools button {
+    position: relative;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 8px;
+  }
+  & .floors button {
+    font-size: 15px;
+  }
+  & .floors button[aria-pressed='true'] {
+    background: var(--paper);
+    color: #152933;
+  }
+  & .floors i {
+    position: absolute;
+    right: 4px;
+    top: 6px;
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    background: #ffb848;
+  }
+  & .lens button:first-child {
+    font-size: 20px;
+  }
+  & .lens button[aria-label] {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .lens button[aria-label]:first-child {
+    font-size: 20px;
+  }
+  & .buoy,
+  & .locator {
+    position: absolute;
+    color: #f9f8ee;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  & button.buoy {
+    gap: 10px;
+    padding: 5px 12px 5px 6px;
+    border-radius: 23px;
+    background: #122831f5;
+    box-shadow:
+      0 2px 6px #0005,
+      0 0 0 1px #b3c9c978;
+  }
+  & .buoy b,
+  & .locator b {
+    color: #ebc974;
+    font-weight: 550;
+  }
+  & .buoy.point {
+    transform: translate(-50%, calc(-100% - 13px));
+  }
+  & .point::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    border: 7px solid transparent;
+    border-top-color: #122831;
+  }
+  & .locator {
+    width: 44px;
+    height: 44px;
+    border: 10px solid transparent;
+    background-clip: padding-box;
+    border-radius: 50%;
+    background-color: #131e3570;
+    box-shadow: inset 0 0 0 1px #f8d48a;
+  }
+  & .locator::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #ffe7a7;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffc960;
+  }
+  & .locator span {
+    position: absolute;
+    bottom: calc(100% + 24px);
+    text-shadow:
+      0 1px 3px #000,
+      0 1px 8px #0009;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  & .locator::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 1px;
+    background: #ffe4a8;
+    bottom: 100%;
+    box-shadow: 0 0 3px #0007;
+  }
+  & .locator strong {
+    margin-left: 7px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: #d6ad57;
+    color: #08181c;
+    text-shadow: none;
+  }
+
+  & .deck-action {
+    bottom: 16px;
+    left: var(--pad);
+    height: 42px;
+    padding: 0 16px;
+  }
+  & .ship-link {
+    right: var(--pad);
+    top: 15px;
+    padding: 10px 14px;
+  }
+  & .observation {
+    position: absolute;
+    inset: 0;
+    background: #0d202b;
+  }
+  & .track-tools {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  & .track-tools button {
+    padding: 0 12px;
+  }
+  & .play-leg {
+    color: var(--accent);
+  }
+  & .seek {
+    position: absolute;
+    bottom: 14px;
+    left: 20%;
+    width: 60%;
+    accent-color: var(--accent);
+  }
+  & .log {
+    background: #0b141a;
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    color: #c7d1d1;
+  }
+  & .chronicle,
+  & .report,
+  & .bars,
+  & .scrub {
+    display: flex;
+    align-items: center;
+  }
+  & .chronicle {
+    padding: 0 var(--pad);
+    height: 39px;
+    border-block: 1px solid #284149;
+    gap: 24px;
+    background: #0d1e26;
+    color: #dbc180;
+    font: 500 12px var(--font-mono);
+  }
+  & .chronicle a {
+    font-family: var(--font-sans);
+  }
+  & .bars {
+    flex: 1;
+    align-items: end;
+    gap: 2px;
+    height: 100%;
+    min-width: 0;
+  }
+  & .bars button {
+    height: 100%;
+    flex: 1;
+    align-items: end;
+    position: relative;
+  }
+  & .bars i {
+    width: 100%;
+    max-width: 23px;
+    background: linear-gradient(#709aa0, #36535f);
+    border-radius: 1px 1px 0 0;
+  }
+  & .bars button:hover i,
+  & .bars button[aria-current] i {
+    background: linear-gradient(#ebca7a, #ac8540);
+  }
+  & .bars button[aria-current]::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: #ffe5a0;
+  }
+  & .report {
+    min-height: 66px;
+    gap: 16px;
+    padding: 8px var(--pad);
+  }
+  & .passenger {
+    flex: 1;
+    justify-content: start;
+    gap: 15px;
+    text-align: left;
+    overflow: hidden;
+  }
+  & .passenger > span:last-child {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+  }
+  & .passenger strong,
+  & .passenger span span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .passenger strong {
+    font: 600 16px/1.35 var(--font-sans);
+    color: var(--paper);
+  }
+  & .report .face {
+    margin: 2px;
+  }
+  & .scrub {
+    gap: 5px;
+  }
+  & .scrub button,
+  & .subscribe {
+    height: 37px;
+    min-width: 38px;
+    border: 1px solid #344952;
+    border-radius: 7px;
+  }
+  & .scrub button {
+    font-size: 17px;
+  }
+  & .subscribe {
+    color: var(--accent);
+    padding: 0 13px;
+  }
+  & .follow {
+    min-height: 40px;
+    padding: 0 8px;
+  }
+  & .retry,
+  & .waiting {
+    margin: 10px auto;
+    text-align: center;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  & .waiting {
+    position: absolute;
+    top: 46%;
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .hunter-alerts {
+    & .chronicle {
+      gap: 10px;
+      height: 34px;
+    }
+    & .chronicle .source {
+      display: none;
+    }
+    & .bars {
+      gap: 1px;
+    }
+    & .report {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px 9px;
+      padding-block: 10px max(10px, env(safe-area-inset-bottom));
+    }
+    & .passenger {
+      grid-column: 1/3;
+      gap: 9px;
+    }
+    & .passenger strong {
+      font-size: 14px;
+    }
+    & .passenger span span {
+      font-size: 11px;
+    }
+    & .scrub {
+      grid-column: 3;
+      justify-content: end;
+    }
+    & .follow,
+    & .subscribe {
+      height: 34px;
+      min-height: 34px;
+      grid-column: span 1;
+      border: 1px solid #334851;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+    & .subscribe {
+      grid-column: 2/4;
+    }
+    & .floors button,
+    & .lens button {
+      min-width: 35px;
+      height: 36px;
+      font-size: 13px;
+    }
+    & .lens,
+    & .deck-action {
+      bottom: 11px;
+    }
+    & .deck-action {
+      padding: 0 9px;
+      height: 36px;
+      font-size: 12px;
+    }
+    & .locator span {
+      font-size: 13px;
+    }
+    & .track-tools button {
+      min-width: 31px;
+      padding: 0 7px;
+      font-size: 12px;
+    }
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .hunter-alerts {
+    & .floors {
+      flex-direction: row;
+      bottom: 9px;
+      top: auto;
+      transform: none;
+    }
+    & .floors button,
+    & .lens button {
+      height: 32px;
+      min-width: 33px;
+    }
+    & .lens {
+      bottom: 9px;
+    }
+    & .chronicle {
+      display: none;
+    }
+    & .report {
+      display: flex;
+      min-height: 47px;
+      gap: 10px;
+      padding-block: 3px;
+    }
+    & .deck-action {
+      top: 6px;
+      bottom: auto;
+    }
+  }
+}
+
+.hunter-alerts {
+  & .sub-levels {
+    position: absolute;
+    top: 15px;
+    left: var(--pad);
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    background: var(--control);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  & .sub-levels button {
+    padding: 10px 12px;
+  }
+  & .sub-levels button[aria-pressed='true'] {
+    color: var(--paper);
+    background: #39515c;
+  }
+  & .buoy.point.secondary {
+    padding: 2px;
+    box-shadow: 0 2px 6px #0005;
+  }
+  & .buoy.point span {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .floors,
+  & .lens,
+  & .sub-levels,
+  & .deck-action,
+  & .ship-link {
+    z-index: 2;
+  }
+  & .floors button[aria-pressed='true']:hover {
+    color: #152933;
+  }
+}
+@media (max-width: 600px) {
+  .hunter-alerts .sub-levels button {
+    padding: 9px;
+  }
+  .hunter-alerts .buoy.point span {
+    max-width: 68px;
+  }
+}
+
+@media (max-height: 570px) and (orientation: landscape) {
+  .hunter-alerts .locator span {
+    bottom: 0;
+    left: 34px;
+    white-space: nowrap;
+  }
+  .hunter-alerts .locator::before {
+    height: 1px;
+    width: 20px;
+    bottom: 50%;
+    left: 100%;
+  }
+}

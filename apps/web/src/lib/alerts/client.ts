@@ -1,12 +1,13 @@
 import { derived, get, writable } from 'svelte/store'
 import { localizePath, type Locale } from '$lib/i18n/config'
-import { inbox, parse, remember, storageKey, type Item, type Settings } from './model'
+import { due, inbox, parse, remember, storageKey, type Item, type Settings } from './model'
 
 export const settings = writable(parse(null))
 export const temporary = writable(false)
 export const loading = writable(false)
 export const unavailable = writable(false)
 export const results = writable<Item[]>([])
+export const checked = writable<number | null>(null)
 export const chapter = writable<number | null>(null)
 export const messages = derived([results, settings], ([$items, $prefs]) =>
   inbox($items, $prefs.rules),
@@ -31,7 +32,11 @@ export function restore() {
 function notify(locale: Locale) {
   const state = get(settings)
   if (!state.desktop || !('Notification' in window) || Notification.permission !== 'granted') return
-  const pending = get(unread).filter((i) => !state.notified.includes(i.token))
+  const now = new Date()
+  if (!due(state, now)) return
+  const pending = get(unread).filter(
+    (i) => !state.notified.includes(i.token) && (!state.priorityOnly || i.priority),
+  )
   if (!pending.length) return
   try {
     const body =
@@ -44,6 +49,7 @@ function notify(locale: Locale) {
     }
     save({
       ...state,
+      lastNotice: now.getTime(),
       notified: remember(
         state.notified,
         pending.map((i) => i.token),
@@ -68,6 +74,7 @@ export async function refresh(locale: Locale, clear = false) {
     if (sequence !== revision) return
     results.set(data.items)
     chapter.set(data.chapter)
+    checked.set(Date.now())
     unavailable.set(data.offline)
     notify(locale)
   } catch {

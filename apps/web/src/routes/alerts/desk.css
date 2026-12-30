@@ -1,0 +1,227 @@
+.hunter-alerts {
+  --float-shadow: 0 3px 14px #0004, 0 1px 3px #0003;
+  & .dock {
+    top: 0;
+    left: 12.5rem;
+    right: 20rem;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.4vw, 27px);
+    z-index: 3;
+  }
+  &.expanded .dock {
+    left: var(--pad);
+    right: var(--pad);
+  }
+  & .dock.quiet {
+    visibility: hidden;
+  }
+  & .dock nav {
+    gap: 15px;
+  }
+  & .dock nav button,
+  & .filters,
+  & .create {
+    height: 44px;
+    font: 500 13px var(--font-sans);
+    color: #d2dddd;
+    white-space: nowrap;
+    gap: 7px;
+  }
+  & .dock nav button {
+    min-width: 36px;
+  }
+  & .dock nav b {
+    font: 600 11px var(--font-mono);
+    padding: 3px;
+    color: #a6b8bf;
+  }
+  & .dock nav b.hot {
+    color: var(--accent);
+  }
+  & .composer {
+    flex: 1;
+    order: -1;
+    min-width: 0;
+  }
+  & .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(144px, 11vw, 161px) auto auto;
+  }
+  & .topic,
+  & .scope {
+    height: 45px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--paper);
+    color: #253943;
+    min-width: 0;
+  }
+  & .topic {
+    border-radius: 12px 0 0 12px;
+  }
+  & .scope {
+    border-radius: 0 12px 12px 0;
+    border-left: 1px solid #d5cfbf;
+    padding: 0 11px;
+  }
+  & .entry label span {
+    display: none;
+  }
+  & .entry :is(input, select) {
+    width: 100%;
+    font-size: 14px;
+    outline: none;
+    color-scheme: light;
+  }
+  & .entry label:focus-within {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  & .topic input::placeholder {
+    color: #46595d;
+  }
+  & .filters {
+    width: auto;
+    padding: 0 12px;
+    margin-inline: 6px;
+  }
+  & .filters.enabled,
+  & .filters[aria-expanded='true'] {
+    color: var(--accent);
+  }
+  & .create {
+    color: #f2d896;
+    min-width: 42px;
+  }
+  & .create:disabled {
+    opacity: 0.68;
+  }
+  & .preview {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    max-width: 100%;
+    background: #152932;
+    color: #d5e0df;
+    border-left: 2px solid var(--accent);
+    padding: 9px 14px;
+    box-shadow: var(--float-shadow);
+    font-size: 12px;
+    display: none;
+  }
+  & .preview.visible {
+    display: block;
+  }
+  & .preview strong {
+    color: var(--accent);
+    margin-right: 6px;
+  }
+  & .preview button {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  & .options,
+  & .ledger {
+    --seam: #30414a;
+    --aqua: #9fd6d5;
+    background: #0d1b23;
+    color: var(--paper);
+    box-shadow: 0 7px 38px #03101677;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #2c414b;
+    border-radius: 12px;
+    scrollbar-width: thin;
+  }
+  & .options {
+    position: absolute;
+    top: calc(100% + 58px);
+    left: 0;
+    width: min(550px, 96vw);
+    max-height: calc(100dvh - 148px);
+    padding: 16px 21px;
+    z-index: 2;
+  }
+  & .options header {
+    gap: 12px;
+    border-bottom: 2px solid #41545f;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+  & h2 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  & .options h2 {
+    margin-right: auto;
+  }
+  & .levels {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0;
+  }
+  & .levels button {
+    padding: 5px 10px;
+    border: 1px solid var(--seam);
+    font: 500 14px var(--font-mono);
+  }
+  & .levels button[aria-pressed='true'],
+  & .levels button[aria-pressed='true']:not(:disabled):hover {
+    background: #51452b;
+    color: #f6efdb;
+  }
+  & .levels a {
+    color: var(--accent);
+    margin-left: auto;
+  }
+  & .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 30%;
+    gap: 16px;
+    margin: 15px 0;
+  }
+  & .filter-grid label {
+    display: grid;
+    justify-content: stretch;
+    font-size: 13px;
+    font-weight: 600;
+    align-items: end;
+    align-content: end;
+  }
+  & .filter-grid input {
+    padding: 9px 5px;
+    border-bottom: 1px solid #70818a;
+    background: #182e39;
+    font: 400 16px var(--font-mono);
+  }
+  & .filter-grid input::placeholder {
+    color: #c5ced1;
+    opacity: 1;
+  }
+  & .switch {
+    cursor: pointer;
+    min-height: 35px;
+    font-size: 14px;
+  }
+  & .switch input {
+    accent-color: var(--aqua);
+    width: 18px;
+    height: 18px;
+  }
+  & .options p {
+    color: #acbcc1;
+    font-size: 13px;
+  }
+  & .text-btn {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & :is(.options, .ledger) :focus-visible {
+    outline-color: var(--accent);
+  }
+}

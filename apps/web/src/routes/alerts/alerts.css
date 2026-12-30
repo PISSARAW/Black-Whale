@@ -1,109 +1,253 @@
+body:has(.hunter-alerts) .app-header {
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+body:has(.hunter-alerts) .app-header > * {
+  pointer-events: auto;
+}
+body:has(.hunter-alerts) .app-header .brand {
+  justify-self: start;
+}
 .hunter-alerts {
-  max-width: 68rem;
-  margin: auto;
-  padding: 2rem 1rem 6rem;
-  overflow-wrap: anywhere;
-  & h1 {
-    font-size: clamp(2rem, 6vw, 4rem);
-    line-height: 1.3;
-    margin: 1rem 0;
+  --ink: #08141b;
+  --paper: #f7f2e5;
+  --control: #172a33;
+  --chart-top: calc(var(--header-height) + 43px);
+  margin-top: calc(-1 * var(--header-height));
+  --accent: #e3c572;
+  --aqua: #77efdd;
+  --seam: #c4e6eb30;
+  --pad: clamp(14px, 1.65vw, 32px);
+  --label: 600 12px/1.3 var(--font-mono);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+  min-height: 450px;
+  background: #0b181e;
+  color: var(--paper);
+  font: 500 15px/1.45 var(--font-sans);
+  color-scheme: dark;
+  &.expanded {
+    margin-top: 0;
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    z-index: 150;
   }
-  & h2 {
-    font-size: 1.38rem;
-    margin-bottom: 1rem;
+  & :is(h1, h2, h3, p) {
+    margin: 0;
   }
-  & h3 {
-    font-size: 1.25rem;
-    margin: 0.5rem 0;
+  & :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+    font-weight: 600;
+    line-height: 1.04;
   }
-  & p {
-    margin: 0.75rem 0;
-    color: var(--text-secondary);
-  }
-  & a:hover,
-  & > a {
-    color: var(--accent-gold-bright);
-  }
-  & small {
-    display: block;
-    color: var(--accent-cyan);
-  }
-  & form,
-  & .actions {
-    display: flex;
-    align-items: end;
-    gap: 0.55rem;
-    flex-wrap: wrap;
-  }
-  & form {
-    background: var(--surface-panel);
-    border-radius: 1rem;
-    padding: 1.3rem;
-    margin-top: 1.6rem;
-  }
-  & label {
-    flex: 1 1 11rem;
-    font-size: 0.88rem;
+  & :is(button, input, select, a) {
+    font: inherit;
+    color: inherit;
     min-width: 0;
+    background: none;
+    text-decoration: none;
+    border: 0;
+    padding: 0;
   }
-  & label:first-child {
-    flex-grow: 2;
-  }
-  & input,
+  & button,
   & select,
-  & button {
-    border: 1px solid var(--line-default);
-    border-radius: 0.6rem;
-    padding: 0.65rem;
-    background: var(--surface-deep);
-    color: var(--text-primary);
-    min-height: 44px;
-  }
-  & input,
-  & select {
-    width: 100%;
-    display: block;
-    margin-top: 0.4rem;
-    font-size: 1rem;
-  }
-  & button {
+  & a {
     cursor: pointer;
-    font-size: 0.86rem;
-  }
-  & button:hover,
-  & button[aria-pressed='true'] {
-    border-color: var(--accent-gold-bright);
-    color: var(--accent-gold-bright);
-  }
-  & .create,
-  & .create:hover {
-    background: var(--accent-gold-bright);
-    color: var(--surface-void);
-    font-weight: bold;
-    padding-inline: 1.4rem;
   }
   & button:disabled {
-    opacity: 0.55;
+    opacity: 0.52;
     cursor: default;
   }
-  & .columns {
+  & button:not(:disabled):hover,
+  & a:hover {
+    color: var(--accent);
+  }
+  & button:not(:disabled, .locator, .buoy):active {
+    transform: translateY(1px);
+  }
+  & :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  & button,
+  & a,
+  & label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  & svg {
+    flex-shrink: 0;
+  }
+  & canvas,
+  & .standby,
+  & .veil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  & canvas {
+    touch-action: none;
+    cursor: grab;
+    outline-offset: -3px;
+  }
+  & canvas:active {
+    cursor: grabbing;
+  }
+  &.bridge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(#070f18 0%, #071019bf 9%, transparent 25% 80%, #070d173b);
+  }
+  &.bridge > canvas {
+    height: calc(100% - var(--header-height));
+    top: var(--header-height);
+  }
+  &.bridge.expanded > canvas {
+    height: 100%;
+    top: 0;
+  }
+  & .standby {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 2.4rem;
-    margin-top: 2rem;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    background:
+      linear-gradient(#04142277, #041422cc),
+      url('/voyage/black-whale-at-sea.jpg') center/cover;
   }
-  & section,
-  & article {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--line-default);
+  & .standby > svg {
+    color: var(--accent);
   }
-  & .actions {
-    margin-top: 0.7rem;
+  & .standby div {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
   }
-  @media (max-width: 720px) {
-    & .columns {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
+  & .standby button {
+    font-size: 14px;
+    background: var(--ink);
+    padding: 10px;
+    border: 1px solid var(--seam);
+    border-radius: 2px;
+  }
+  & .masthead,
+  & .guide,
+  & .dock,
+  & .storage {
+    position: absolute;
+    z-index: 2;
+  }
+
+  & .masthead,
+  & .commands,
+  & .dock nav,
+  & .entry,
+  & .ledger header,
+  & .options header {
+    display: flex;
+    align-items: center;
+  }
+  & .masthead {
+    top: calc(var(--chart-top) - 43px);
+    left: 0;
+    right: 0;
+    height: 43px;
+    padding-inline: var(--pad);
+    gap: 14px;
+    font-size: 13px;
+    color: #cad7d8;
+    border-bottom: 1px solid #293941;
+  }
+  &.bridge .masthead {
+    text-shadow: 0 1px 5px #000;
+    background: #07121975;
+  }
+  & h1 {
+    font: 550 14px var(--font-sans);
+    color: var(--paper);
+    white-space: nowrap;
+  }
+  & .masthead small {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  & .commands {
+    margin-left: auto;
+    gap: 6px;
+  }
+  & .tool,
+  & .explore,
+  & .new,
+  & .bridge-toggle {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 38px;
+  }
+  & .explore,
+  & .bridge-toggle {
+    width: auto;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  & .tool i {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffbf67;
+  }
+  & .guide {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 6%;
+    text-align: center;
+    pointer-events: none;
+    font-size: 14px;
+  }
+  & .joystick {
+    display: none;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid #fff9;
+    background: #07162255;
+    box-shadow: inset 0 0 25px #0005;
+  }
+  & .joystick i {
+    display: block;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #ffcf8f;
+    box-shadow: 0 1px 8px #0009;
+  }
+  & .storage {
+    top: 17%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px;
+    background: var(--ink);
+    color: var(--accent);
   }
 }

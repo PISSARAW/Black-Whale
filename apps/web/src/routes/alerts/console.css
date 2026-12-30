@@ -1,0 +1,219 @@
+.hunter-alerts {
+  & .veil {
+    z-index: 3;
+    cursor: default;
+    background: linear-gradient(to left, #0610166b, transparent);
+  }
+  & .ledger {
+    position: absolute;
+    z-index: 4;
+    right: 24px;
+    bottom: 24px;
+    top: calc(var(--header-height) + 10px);
+    width: min(440px, 93%);
+    padding: 0 24px 26px;
+    scrollbar-width: thin;
+    scrollbar-color: #907c5d80 transparent;
+    overflow-wrap: anywhere;
+  }
+  & .ledger header {
+    position: sticky;
+    top: 0;
+    background: #0d1b23;
+    gap: 12px;
+    z-index: 2;
+    padding: 18px 0;
+    border-bottom: 3px double #383f3d;
+    margin-bottom: 10px;
+  }
+  & .ledger h2 {
+    flex: 1;
+    font-size: 23px;
+  }
+  & .ledger header > svg {
+    color: var(--accent);
+  }
+  & .ledger .tool,
+  & .new {
+    width: 36px;
+    height: 36px;
+    border-radius: 1px;
+  }
+  & .ledger p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #b2c2c7;
+    margin: 8px 0;
+  }
+  & .rule-list {
+    max-height: min(28dvh, 250px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #907c5d80 transparent;
+  }
+  & .rule-list.complete {
+    max-height: none;
+  }
+  & .rule {
+    padding: 12px 0;
+  }
+  & .rule + .rule {
+    border-top: 1px solid var(--seam);
+  }
+  & .rule-title {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  & .rule-title strong {
+    min-width: 0;
+    flex: 1;
+    font-weight: 580;
+    font-size: 16px;
+  }
+  & .rule i {
+    flex: none;
+  }
+  & .paused i {
+    background: #8c9da1;
+    box-shadow: none;
+  }
+  & .paused strong {
+    color: #95a7ae;
+  }
+  & .rule-actions {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    gap: 20px;
+    color: #c0cdcf;
+    margin: 4px 0 0 18px;
+  }
+  & .rule-actions button {
+    min-height: 32px;
+  }
+  & .rule .flag,
+  & .reload {
+    margin-left: auto;
+  }
+  & .sorting,
+  & .summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  & .sorting {
+    margin: 18px 0 12px;
+    position: sticky;
+    top: 77px;
+    padding: 12px 0;
+    font-size: 15px;
+    border-top: 1px solid var(--seam);
+    border-bottom: 1px solid var(--seam);
+    background: #0d1b23;
+  }
+  & .sorting button {
+    min-height: 30px;
+  }
+  & .ledger button[aria-pressed='true']:not(.add),
+  & .chosen,
+  & .fresh small {
+    color: var(--accent);
+  }
+  & .summary {
+    justify-content: space-between;
+    font-size: 13px;
+    color: #acbcc0;
+    margin-bottom: 12px;
+  }
+  & .ledger article {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--seam);
+  }
+  & .ledger article small {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    font: 500 12px/1.5 var(--font-mono, monospace);
+    color: #c6bd9c;
+  }
+  & .ledger .fresh small {
+    color: var(--accent);
+  }
+  & .fresh small::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--accent);
+  }
+  & h3 {
+    font-size: 24px;
+    line-height: 1.13;
+  }
+  & h3 a {
+    display: inline;
+  }
+  & .delivery h3 {
+    margin: 24px 0 12px;
+  }
+  & .delivery .switch {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  & .delivery .switch:last-of-type {
+    margin: 18px 0;
+    border-top: 1px solid var(--seam);
+    padding-top: 18px;
+  }
+  & .add {
+    margin: 14px 0;
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  & .rule i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  & .rule.paused i {
+    background: #728087;
+  }
+  & .ledger b {
+    font: 600 13px var(--font-mono);
+  }
+  & .add {
+    padding: 10px 12px;
+    border: 1px solid #c1a867;
+    color: var(--accent);
+    border-radius: 8px;
+  }
+  & .ledger .text-btn {
+    font-size: 13px;
+  }
+  & .ledger h3 {
+    font: 600 19px/1.35 var(--font-sans);
+  }
+}
+
+.hunter-alerts .ledger {
+  & article.has-face {
+    position: relative;
+    padding-left: 49px;
+  }
+  & article .face {
+    position: absolute;
+    left: 2px;
+    top: 21px;
+  }
+  & article .visit {
+    margin: 9px 14px 0 0;
+  }
+}

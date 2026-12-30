@@ -1,0 +1,431 @@
+#hs-influence,
+.scenario-empty {
+  --paper: light-dark(#fff, #151e27);
+  --wing: light-dark(#f8fafd, #101923);
+  --ink: light-dark(#172335, #eef4fb);
+  --body: light-dark(#2b3948, #dce5ef);
+  --sub: light-dark(#546477, #a9bacc);
+  --line: light-dark(#dde5ed, #323f4d);
+  --pale: light-dark(#edf2f8, #253241);
+  --active: light-dark(#d7e8ff, #224467);
+  --blue: light-dark(#114f98, #baddff);
+  --action: var(--blue);
+  --orange: light-dark(#a74425, #ffa888);
+  --up: light-dark(#00745b, #78d6b8);
+  --loss: light-dark(#b4442b, #ffac95);
+  --shadow: 0 2px 6px #09233913, 0 5px 15px #08203912;
+  --radius: 20px;
+  --water: #88ccff;
+  --rust: #ffa589;
+  --atmos: 0.43;
+  container: atlas/inline-size;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  font: 500 14px/1.45 var(--font-sans);
+  letter-spacing: normal;
+  color: var(--ink);
+  background: #05101c;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+#hs-influence[data-theme='light'] {
+  color-scheme: light;
+}
+#hs-influence[data-theme='dark'] {
+  color-scheme: dark;
+}
+#hs-influence * {
+  box-sizing: border-box;
+}
+#hs-influence :is(h1, h2, h3, p) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  margin: 0;
+  padding: 0;
+}
+#hs-influence :is(button, input, select) {
+  margin: 0;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+}
+#hs-influence button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  vertical-align: middle;
+  border-radius: 22px;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+#hs-influence button:not(:disabled):hover {
+  background: var(--pale);
+}
+#hs-influence :is(button, input, select):focus-visible {
+  outline: 3px solid #65a6fc;
+  outline-offset: 2px;
+}
+#hs-influence .mini {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--sub);
+}
+#hs-influence .mini svg[viewBox='0 0 24 24'] {
+  width: 16px;
+  height: 16px;
+}
+#hs-influence .stage {
+  position: relative;
+  isolation: isolate;
+  min-height: max(594px, calc(100dvh - var(--header-height)));
+  background: #02060f;
+  overflow: clip;
+  --edge: 17px;
+  --leftW: clamp(258px, 28.6cqw, 310px);
+  --rightW: clamp(264px, 27.8cqw, 312px);
+}
+#hs-influence .field {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+#hs-influence .field.drag {
+  cursor: grabbing;
+  touch-action: none;
+}
+#hs-influence .space {
+  position: absolute;
+  inset: 0;
+  background:
+    url(../../lib/earth/stars.svg) center repeat,
+    radial-gradient(ellipse at 69% 67%, #0e2035 0, #07111e 38%, #030810 68%, #02050a 95%);
+}
+#hs-influence .planet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#hs-influence .planet:before {
+  content: '';
+  position: absolute;
+  top: 87%;
+  left: 76%;
+  width: clamp(806px, 104cqw, 1290px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  background: var(--earth) center/contain no-repeat;
+  opacity: var(--atmos);
+  filter: saturate(0.91);
+}
+#hs-influence .planet:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 82% 65%, #05112615 2%, #020a163d 54%, #02081113 93%),
+    linear-gradient(180deg, #00030a00 30%, #06132518 58%, #01061066 100%);
+}
+#hs-influence[data-bg='sea'] .space {
+  background: var(--ocean) 70% center/cover no-repeat;
+}
+#hs-influence[data-bg='sea'] .planet:before {
+  display: none;
+}
+#hs-influence[data-bg='sea'] .planet:after {
+  background: linear-gradient(180deg, #0c233c6b, #071b357a 65%, #071427bc);
+}
+#hs-influence .cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+#hs-influence .field.drag .cam {
+  transition: none;
+}
+#hs-influence .connections,
+#hs-influence .pins {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+#hs-influence .pins .pin,
+#hs-influence .pins .cut {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+  background: none !important;
+  gap: 0;
+}
+#hs-influence .pin .scenario-face {
+  height: var(--d);
+  width: var(--d);
+  border: 2px solid #f5f6f7;
+  box-shadow: 0 2px 6px #0005;
+  transition:
+    transform 0.18s ease,
+    filter 0.2s;
+}
+#hs-influence .pin.minor .scenario-face {
+  border: 1px solid #e6ecf19c;
+  box-shadow: 0 1px 5px #0005;
+  filter: saturate(0.73);
+  opacity: 0.81;
+  transition:
+    opacity 0.2s,
+    transform 0.18s ease;
+}
+#hs-influence .pin.minor:is(:hover, :focus-visible, .chosen) .scenario-face,
+#hs-influence[data-names='yes'] .pin.minor .scenario-face {
+  opacity: 1;
+  filter: none;
+}
+#hs-influence .pin:not(.minor) .scenario-face {
+  border: 1.75px solid #edf4fe;
+  box-shadow: 0 2px 7px #02071157;
+}
+#hs-influence .pin[data-source='true'] .scenario-face {
+  border-color: #fff;
+  border-width: 2.5px;
+}
+#hs-influence .pin.chosen .scenario-face {
+  outline: 2px solid #c1e3ff;
+  outline-offset: 3px;
+}
+#hs-influence .pin:not(.minor) .who {
+  font-size: 12px;
+  line-height: 1.36;
+  top: calc(100% + 27px);
+  opacity: 0.87;
+  color: #e5edf6;
+}
+#hs-influence .pin.minor {
+  min-height: 44px;
+  min-width: 44px;
+}
+#hs-influence .pin:hover .scenario-face,
+#hs-influence .pin:focus-visible .scenario-face {
+  transform: scale(1.09);
+}
+#hs-influence .pin strong {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: clamp(13px, 1.43cqw, 17px);
+  text-shadow:
+    0 1px 3px #010811,
+    0 1px 5px #010811,
+    0 1px 11px #010811;
+  color: #fffefa;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-weight: 660;
+  letter-spacing: -0.25px;
+}
+#hs-influence .pin[data-source='true'] strong {
+  font-size: clamp(15px, 1.7cqw, 20px);
+}
+#hs-influence .pin .who {
+  position: absolute;
+  top: calc(100% + 25px);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ebf3ff;
+  text-shadow:
+    0 1px 3px #00112a,
+    0 0 7px #031128;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#hs-influence .pin.minor .who {
+  top: calc(100% - 1px);
+  font-size: 11.5px;
+}
+#hs-influence .pin:is(:hover, :focus-visible) .who,
+#hs-influence[data-names='yes'] .pin .who {
+  opacity: 1;
+}
+#hs-influence .cut {
+  width: 42px;
+  height: 42px;
+  color: #ffdcc7;
+  filter: drop-shadow(0 1px 2px #07162b);
+}
+#hs-influence .cut svg[viewBox='0 0 24 24'] {
+  height: 18px;
+  width: 18px;
+  stroke-width: 1.9;
+}
+#hs-influence .cut span {
+  position: absolute;
+  white-space: nowrap;
+  left: calc(50% + 17px);
+  font-size: 12px;
+  color: #ffe1d5;
+  text-shadow: 0 1px 6px #021330;
+  font-weight: 550;
+}
+#hs-influence .cut:hover svg[viewBox='0 0 24 24'] {
+  transform: scale(1.15);
+}
+#hs-influence .hit {
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: stroke;
+  fill: none;
+}
+#hs-influence .relation path {
+  fill: none;
+  stroke-linecap: round;
+}
+#hs-influence .under {
+  stroke: #000d1d;
+  opacity: 0.32;
+  stroke-width: 3.3;
+}
+#hs-influence .strand {
+  stroke: var(--c);
+  stroke-width: 1.85;
+  opacity: 0.94;
+}
+#hs-influence .member {
+  fill: none;
+  stroke: #dbe5ed;
+  stroke-width: 1.1;
+  stroke-opacity: 0.55;
+}
+#hs-influence .impulse {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  opacity: 0.96;
+  stroke-dasharray: 0.13 0.87;
+  animation: scenario-flow 0.78s ease-in-out both;
+}
+#hs-influence .relation.lost .under {
+  display: none;
+}
+#hs-influence .relation.lost .strand {
+  stroke-width: 1.6;
+  opacity: 0.68;
+  stroke-dasharray: 3 7;
+}
+#hs-influence .relation:hover .strand {
+  stroke-width: 2.9;
+  opacity: 1;
+}
+#hs-influence .pin.minor .scenario-face img {
+  transform: scale(1.16);
+}
+#hs-influence .relation .under {
+  stroke-width: 3;
+}
+@keyframes scenario-flow {
+  0% {
+    stroke-dashoffset: 0.15;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+#hs-influence button,
+#hs-influence select,
+#hs-influence .hit,
+#hs-influence .scrub input {
+  cursor: pointer;
+}
+#hs-influence .relation:focus-visible .strand {
+  stroke-width: 4;
+}
+#hs-influence .relation:focus-visible {
+  outline: none;
+}
+#hs-influence .relation.conflict .strand {
+  stroke-dasharray: 6 6;
+}
+#hs-influence .relation.lost .strand {
+  stroke-dasharray: 3 7;
+}
+#hs-influence .pin .scenario-face {
+  background: #e8eff7;
+  color: #23486e;
+}
+#hs-influence .pin.minor:focus-visible,
+#hs-influence .pin:hover {
+  z-index: 1;
+}
+.scenario-empty {
+  min-height: calc(100dvh - var(--header-height));
+  display: grid;
+  place-items: center;
+  background: url(../../lib/earth/stars.svg) #060e18;
+  color-scheme: light;
+}
+.sc-paper {
+  width: min(380px, 92vw);
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--paper);
+}
+.sc-paper h1 {
+  font: 700 23px/1.3 var(--font-sans);
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.sc-paper :is(label, form) {
+  display: grid;
+  gap: 7px;
+}
+.sc-paper :is(input, select, button) {
+  border: 1px solid var(--line);
+  background: var(--wing);
+  color: var(--ink);
+  padding: 9px;
+  border-radius: 8px;
+}
+.sc-paper .primary {
+  background: var(--active);
+  cursor: pointer;
+}
+.sc-paper a {
+  color: var(--blue);
+}
+
+#hs-influence .relation.dim {
+  opacity: 0.38;
+}
+#hs-influence .relation.dim:is(:hover, :focus-visible) {
+  opacity: 1;
+}

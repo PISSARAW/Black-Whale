@@ -1,0 +1,498 @@
+@container atlas (max-width:920px) {
+  #hs-influence .stage {
+    --leftW: 245px;
+    --rightW: 220px;
+    --edge: 13px;
+  }
+  #hs-influence .question {
+    padding: 14px 16px 11px;
+  }
+  #hs-influence .kicker {
+    margin-bottom: 8px;
+  }
+  #hs-influence .outcomes {
+    padding: 14px 13px 10px;
+    bottom: 76px;
+  }
+  #hs-influence button.quote {
+    gap: 6px;
+    grid-template-columns: 29px minmax(0, 1fr) 38px 29px;
+    min-height: 47px;
+    font-size: 13px;
+  }
+  #hs-influence .leg {
+    gap: 11px;
+    font-size: 11.5px;
+  }
+  #hs-influence .leg i {
+    width: 15px;
+  }
+  #hs-influence .maptools {
+    gap: 7px;
+  }
+  #hs-influence .pin .who {
+    font-size: 11px;
+  }
+  #hs-influence .drawer {
+    width: 264px;
+    bottom: 76px;
+  }
+}
+@container atlas (max-width:770px) {
+  #hs-influence .stage {
+    --leftW: 230px;
+    --rightW: 207px;
+    --edge: 12px;
+  }
+  #hs-influence .question {
+    padding: 12px 14px 10px;
+  }
+  #hs-influence .question .divider {
+    margin: 10px 0;
+  }
+  #hs-influence .kicker {
+    margin-bottom: 7px;
+  }
+  #hs-influence .question h1 {
+    font-size: 20px;
+    line-height: 1.22;
+  }
+  #hs-influence .chapter {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+  #hs-influence .pick {
+    font-size: 13px;
+  }
+  #hs-influence .decision button {
+    font-size: 12px;
+    min-height: 33px;
+    gap: 4px;
+  }
+  #hs-influence .outcomes h2 {
+    font-size: 16px;
+  }
+  #hs-influence .outcomes {
+    padding: 13px 12px 8px;
+  }
+  #hs-influence .outcomes .minor-copy {
+    font-size: 11.5px;
+  }
+  #hs-influence button.quote {
+    grid-template-columns: 28px minmax(0, 1fr) 35px 28px;
+    gap: 5px;
+  }
+  #hs-influence .bottom {
+    grid-template-columns: 1fr 265px 1fr;
+    gap: 7px;
+  }
+  #hs-influence .leg {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  #hs-influence .pill svg[viewBox='0 0 24 24'] {
+    width: 16px;
+    height: 16px;
+  }
+  #hs-influence .tools button {
+    min-width: 31px;
+    width: 31px;
+  }
+  #hs-influence .transport {
+    gap: 9px;
+    padding-right: 11px;
+  }
+  #hs-influence .transport output {
+    font-size: 12px;
+  }
+  #hs-influence .cut span {
+    font-size: 11px;
+  }
+  #hs-influence .drawer {
+    width: 246px;
+  }
+}
+@container atlas (max-width:649px) {
+  #hs-influence .stage {
+    --edge: 11px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 9px;
+  }
+  #hs-influence .stage .question,
+  #hs-influence .stage .drawer,
+  #hs-influence .stage .outcomes,
+  #hs-influence .stage .reopen,
+  #hs-influence .bottom {
+    position: relative;
+    width: 100%;
+    inset: auto;
+  }
+  #hs-influence .stage .field {
+    position: relative;
+    width: calc(100% + 22px);
+    margin: -9px -11px;
+    height: clamp(348px, 92cqw, 418px);
+    overflow: visible;
+    clip-path: inset(0 -11px);
+    background: transparent;
+  }
+  #hs-influence .stage .space {
+    inset: -240px -10px -460px;
+  }
+  #hs-influence .stage .planet:before {
+    width: clamp(458px, 114cqw, 670px);
+  }
+  #hs-influence .stage .planet:after {
+    inset: -220px -10px -460px;
+  }
+  #hs-influence .question {
+    padding: 13px 15px 11px;
+  }
+  #hs-influence .question .kicker {
+    margin: -3px -5px 4px 0;
+  }
+  #hs-influence .question h1 {
+    font-size: clamp(19px, 5.25cqw, 22px);
+    line-height: 1.19;
+    letter-spacing: -0.56px;
+  }
+  #hs-influence .question .divider {
+    display: none;
+  }
+  #hs-influence .question .pick {
+    margin-top: 7px;
+    font-size: 12.5px;
+    min-height: 32px;
+  }
+  #hs-influence .question .decision {
+    margin: 6px 0 0;
+    flex: 1;
+  }
+  #hs-influence .question .decision button {
+    min-height: 31px;
+    font-size: 12.5px;
+  }
+  #hs-influence .question .chapter {
+    display: none;
+  }
+  #hs-influence .actions {
+    display: none;
+  }
+  #hs-influence .mobile-only {
+    display: inline-flex;
+  }
+  #hs-influence .mobile-only.mchapter {
+    font-size: 11.5px;
+    color: var(--action);
+    min-height: 30px;
+    margin-left: auto;
+  }
+  #hs-influence .kicker .push {
+    margin-left: 0;
+  }
+  #hs-influence .bottom {
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+  }
+  #hs-influence .leg {
+    grid-row: 2;
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    justify-self: center;
+    gap: 18px;
+    font-size: 11.5px;
+    padding: 3px 0;
+  }
+  #hs-influence .maptools .tools {
+    display: none;
+  }
+  #hs-influence .maptools button {
+    min-width: 35px;
+  }
+  #hs-influence .outcomes {
+    padding: 14px 17px 7px;
+  }
+  #hs-influence .outcomes h2 {
+    font-size: 18px;
+  }
+  #hs-influence .stage .outcomes .minor-copy {
+    margin: 0 0 7px;
+    font-size: 12px;
+  }
+  #hs-influence button.quote {
+    grid-template-columns: 31px minmax(0, 1fr) 58px 34px;
+    gap: 9px;
+    font-size: 13.5px;
+    min-height: 47px;
+  }
+  #hs-influence .pin strong {
+    font-size: 12.5px;
+    top: calc(100% + 5px);
+  }
+  #hs-influence .pin[data-source='true'] strong {
+    font-size: 13.5px;
+  }
+  #hs-influence .pin .who {
+    font-size: 11px;
+    top: calc(100% + 21px);
+  }
+  #hs-influence .pin.minor .who {
+    max-width: 88px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  #hs-influence .cut span {
+    display: none;
+  }
+  #hs-influence .drawer {
+    padding: 15px 18px;
+  }
+  #hs-influence .stage .reopen {
+    width: max-content;
+    max-width: 100%;
+    font-size: 13px;
+  }
+  #hs-influence .stage .reopen.r {
+    align-self: flex-end;
+  }
+}
+@container atlas (max-width:357px) {
+  #hs-influence .transport {
+    gap: 8px;
+    padding-right: 10px;
+  }
+  #hs-influence .transport output {
+    font-size: 11px;
+  }
+  #hs-influence .question h1 {
+    font-size: 19px;
+  }
+  #hs-influence .question .decision button {
+    font-size: 12px;
+  }
+  #hs-influence .question .title {
+    font-size: 12.5px;
+  }
+  #hs-influence .pill svg[viewBox='0 0 24 24'] {
+    height: 16px;
+    width: 16px;
+  }
+}
+@container atlas (min-width:650px) and (max-width:920px) {
+  #hs-influence .stage {
+    --rightW: 240px;
+  }
+  #hs-influence .outcomes button.quote {
+    min-height: 56px;
+    grid-template-columns: 30px minmax(0, 1fr) 29px 27px;
+    gap: 6px;
+  }
+  #hs-influence .outcomes .quote small {
+    font-size: 11.2px;
+  }
+  #hs-influence .outcomes .minor-copy {
+    font-size: 11.5px;
+    margin-bottom: 8px;
+  }
+  #hs-influence .quote .qname strong {
+    font-size: 13px;
+  }
+  #hs-influence .outcomes h2 {
+    font-size: 17px;
+  }
+  #hs-influence .question {
+    padding-bottom: 15px;
+  }
+  #hs-influence .pin:not(.minor) .who {
+    font-size: 11px;
+    top: calc(100% + 24px);
+  }
+  #hs-influence .drawer .plot {
+    height: 96px;
+  }
+  #hs-influence .drawer .analysis-text {
+    font-size: 12.2px;
+    line-height: 1.43;
+  }
+  #hs-influence .maptools {
+    gap: 6px;
+  }
+}
+@container atlas (min-width:650px) and (max-width:765px) {
+  #hs-influence .stage {
+    --rightW: 218px;
+  }
+  #hs-influence .outcomes button.quote {
+    grid-template-columns: 29px minmax(0, 1fr) 30px;
+    gap: 7px;
+  }
+  #hs-influence .outcomes .spark {
+    display: none;
+  }
+  #hs-influence .decision button {
+    font-size: 12px;
+  }
+  #hs-influence .drawer {
+    width: 239px;
+    padding: 13px 15px;
+  }
+  #hs-influence .pin:not(.minor) .who {
+    opacity: 0;
+  }
+  #hs-influence .pin:not(.minor):is(:hover, :focus-visible) .who,
+  #hs-influence[data-names='yes'] .pin:not(.minor) .who {
+    opacity: 1;
+  }
+  #hs-influence .drawer .plot {
+    height: 88px;
+  }
+  #hs-influence .drawer .chart-key {
+    font-size: 11px;
+  }
+}
+@container atlas (max-width:649px) {
+  #hs-influence .stage .planet:before {
+    width: clamp(470px, 124cqw, 835px);
+    left: 74%;
+    top: 80%;
+  }
+  #hs-influence .stage .planet:after {
+    inset: 0;
+    background: linear-gradient(to bottom, #02060f, transparent 11% 76%, #02060f 100%);
+  }
+  #hs-influence[data-bg='sea'] .stage .planet:after {
+    background: linear-gradient(to bottom, #02060f, #07112470 18%, #06162a60 75%, #02060f);
+  }
+  #hs-influence .stage .field {
+    height: clamp(365px, 100cqw, 442px);
+  }
+  #hs-influence .actor-line {
+    margin-top: 5px;
+  }
+  #hs-influence .actor-line .pick {
+    margin-top: 0;
+    min-height: 32px;
+  }
+  #hs-influence .question .decision {
+    margin-top: 7px;
+  }
+  #hs-influence .pin:not(.minor) .who {
+    opacity: 0;
+    top: calc(100% + 21px);
+    font-size: 11px;
+  }
+  #hs-influence .pin:not(.minor):is(:hover, :focus-visible) .who,
+  #hs-influence[data-names='yes'] .pin:not(.minor) .who {
+    opacity: 1;
+  }
+  #hs-influence .pin.minor .who {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84px;
+    white-space: normal;
+    top: 98%;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  #hs-influence .pin.minor.near-left .who {
+    left: 0;
+    transform: none;
+    text-align: left;
+  }
+  #hs-influence .pin.minor.near-right .who {
+    right: 0;
+    left: auto;
+    transform: none;
+    text-align: right;
+  }
+  #hs-influence .outcomes button.quote {
+    min-height: 55px;
+    gap: 10px;
+    grid-template-columns: 33px minmax(0, 1fr) clamp(36px, 14cqw, 65px) 32px;
+  }
+  #hs-influence .outcomes .minor-copy {
+    margin: 0 0 8px;
+    font-size: 12px;
+  }
+  #hs-influence .outcomes .quote .qname small {
+    font-size: 12px;
+  }
+  #hs-influence .leg {
+    gap: 18px;
+  }
+  #hs-influence .stage .drawer .plot {
+    height: 124px;
+  }
+  #hs-influence .question .settings svg[viewBox='0 0 24 24'] {
+    height: 16px;
+    width: 16px;
+  }
+}
+@container atlas (max-width:355px) {
+  #hs-influence .outcomes button.quote {
+    gap: 7px;
+    grid-template-columns: 30px minmax(0, 1fr) 31px 28px;
+  }
+  #hs-influence .outcomes .quote .qname small {
+    font-size: 11.5px;
+  }
+  #hs-influence .question h1 {
+    font-size: 19px;
+  }
+  #hs-influence .question .kicker {
+    gap: 3px;
+  }
+}
+@container atlas (min-width:650px) and (max-width:835px) {
+  #hs-influence .actor-line {
+    gap: 1px;
+  }
+  #hs-influence .actor-line .pick {
+    font-size: 12.5px;
+    gap: 6px;
+    padding-right: 0;
+  }
+  #hs-influence .actor-line .pick svg[viewBox='0 0 24 24'] {
+    margin-left: 0;
+    width: 13px;
+  }
+  #hs-influence .actor-line .settings {
+    width: 29px;
+    min-width: 29px;
+  }
+  #hs-influence .pin[data-person='troop'] strong {
+    font-size: 14px;
+  }
+  #hs-influence .pin[data-person='troop'] .who {
+    font-size: 11px;
+  }
+}
+@media (pointer: coarse) {
+  #hs-influence .mini,
+  #hs-influence .pill button {
+    min-width: 40px;
+  }
+  #hs-influence .pick select {
+    font-size: 16px;
+  }
+  #hs-influence :is(.pick, .decision button, .fact, .mini, .title) {
+    min-height: 42px;
+  }
+  #hs-influence .field[data-zoom='true'] {
+    touch-action: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hs-influence * {
+    transition: none !important;
+    animation: none !important;
+  }
+  #hs-influence .impulse {
+    display: none;
+  }
+}

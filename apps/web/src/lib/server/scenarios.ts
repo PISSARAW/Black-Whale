@@ -3,8 +3,7 @@ import { parseSpoilerChapter } from './spoiler'
 import { council, justiceName } from './warPeople'
 import { relations } from './warRelations'
 
-type Tie = ReturnType<typeof relations>[number]
-type Actor = { id: string; name: string }
+import { compare, hunt, maxSteps, troupe, type Tie } from '$lib/scenarios/model'
 
 async function participants(chapter: number, locale: Locale) {
   const fr = locale === 'fr'
@@ -28,71 +27,29 @@ async function participants(chapter: number, locale: Locale) {
   return { actors, ties }
 }
 
-// Conflict reverses a signal. Control and patronage transmit only from the source.
-function incoming(id: string, ties: Tie[]) {
-  return ties.flatMap((t) => {
-    const sign = t.type === 'conflict' ? -1 : 1
-    if (t.to === id) return [{ id: t.from, sign }]
-    if (t.from === id && t.type !== 'control' && t.type !== 'patronage') return [{ id: t.to, sign }]
-    return []
-  })
-}
-interface Assumptions {
-  source: string
-  stance: number
-  steps: number
-  response: number
-}
-function project(actors: Actor[], ties: Tie[], model: Assumptions) {
-  const network = actors.map((a) => ({ ...a, inputs: incoming(a.id, ties) }))
-  let scores = new Map(actors.map((a) => [a.id, a.id === model.source ? model.stance : 0]))
-  const history = [scores]
-  for (let step = 0; step < model.steps; step++) {
-    const next = new Map(scores)
-    for (const { id, inputs } of network) {
-      if (id === model.source || !inputs.length) continue
-      const signal = inputs.reduce((sum, n) => sum + scores.get(n.id)! * n.sign, 0) / inputs.length
-      next.set(id, (1 - model.response) * scores.get(id)! + model.response * signal)
-    }
-    scores = next
-    history.push(next)
-  }
-  return (id: string) => history.map((row) => Math.round(row.get(id)!))
-}
-function compare(actors: Actor[], ties: Tie[], model: Assumptions & { omitted: string }) {
-  const active = ties.filter((t) => t.id !== model.omitted)
-  const reference = project(actors, ties, { ...model, response: 0.5 })
-  const scenario = project(actors, active, model)
-  return actors
-    .map((actor) => {
-      const baseline = reference(actor.id)
-      const values = scenario(actor.id)
-      return { ...actor, baseline, values, delta: values[model.steps] - baseline[model.steps] }
-    })
-    .filter(
-      (row) => row.id === model.source || row.values.some(Boolean) || row.baseline.some(Boolean),
-    )
-}
-
 function settings(params: URLSearchParams) {
-  const steps = Math.min(6, Math.max(1, parseSpoilerChapter(params.get('steps')) ?? 3))
+  const steps = Math.min(maxSteps, parseSpoilerChapter(params.get('steps')) ?? 3)
   const response = [0.25, 0.5, 0.75].find((r) => r === Number(params.get('response'))) ?? 0.75
   const stance = params.get('stance') === 'against' ? -100 : 100
   return { steps, response, stance }
 }
 
+// Only open the featured decision on a fresh visit. Explicit links retain their assumptions.
+function initialDecision(ties: Tie[], params: URLSearchParams) {
+  if (['source', 'stance', 'response', 'steps', 'omit', 'story'].some((key) => params.has(key)))
+    return params
+  if (!ties.some((t) => t.id === hunt)) return params
+  return new URLSearchParams({ source: troupe, response: '0.5', omit: hunt })
+}
+
 export async function scenarios(chapter: number, locale: Locale, params: URLSearchParams) {
   const { actors, ties } = await participants(chapter, locale)
+  params = initialDecision(ties, params)
   const source = params.get('source') ?? actors[0]?.id ?? ''
   const selected = actors.find((a) => a.id === source)
   const omitted = ties.find((t) => t.id === params.get('omit'))?.id ?? ''
   const model = { source: selected?.id ?? '', ...settings(params), omitted }
   const rows = selected ? compare(actors, ties, model) : []
-  const name = (id: string) => actors.find((a) => a.id === id)!.name
-  return {
-    actors,
-    model,
-    rows,
-    ties: ties.map((t) => ({ ...t, from: name(t.from), to: name(t.to) })),
-  }
+  const story = ties.find((t) => t.id === params.get('story'))?.id
+  return { actors, model, rows, ties, story }
 }

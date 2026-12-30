@@ -1,0 +1,159 @@
+#hs-influence .actions {
+  right: var(--edge);
+  top: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#hs-influence .pill {
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+#hs-influence .pill button {
+  height: 36px;
+  min-width: 36px;
+  font-size: 13px;
+}
+#hs-influence .pill svg[viewBox='0 0 24 24'] {
+  height: 17px;
+  width: 17px;
+}
+#hs-influence .pill i {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  margin-inline: 2px;
+}
+#hs-influence .bottom {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: var(--edge);
+  display: grid;
+  grid-template-columns: 1fr minmax(292px, 35%) 1fr;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+#hs-influence .bottom > * {
+  pointer-events: auto;
+}
+#hs-influence .leg {
+  justify-self: start;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #fff;
+  text-shadow: 0 1px 5px #030811;
+  font-size: 12px;
+}
+#hs-influence .leg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#hs-influence .leg i {
+  width: 21px;
+  border-top: 2px solid var(--water);
+}
+#hs-influence .leg .war {
+  border-top: 2px dashed var(--rust);
+  border-top-style: dashed;
+}
+#hs-influence .maptools {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#hs-influence .transport {
+  padding: 5px 16px 5px 6px;
+  gap: 12px;
+}
+#hs-influence .transport .play {
+  color: var(--blue);
+  background: var(--active);
+  height: 35px;
+  width: 35px;
+  min-width: 35px;
+  flex: none;
+}
+#hs-influence .transport .play:not(:disabled):hover {
+  background: var(--pale);
+}
+#hs-influence .transport .play svg[viewBox='0 0 24 24'] {
+  height: 15px;
+  width: 15px;
+  fill: currentColor;
+  stroke-width: 1.35;
+}
+#hs-influence .transport output {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+#hs-influence .scrub {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 5px;
+  height: 32px;
+}
+#hs-influence .scrub:before {
+  content: '';
+  position: absolute;
+  height: 2px;
+  inset-inline: 6px;
+  top: 15px;
+  background: linear-gradient(90deg, var(--blue) var(--progress), var(--line) var(--progress));
+}
+#hs-influence .scrub i {
+  border-radius: 50%;
+  height: 6px;
+  width: 6px;
+  background: var(--line);
+  margin: 0;
+  z-index: 1;
+  flex: none;
+}
+#hs-influence .scrub i.past {
+  background: var(--blue);
+}
+#hs-influence .scrub input {
+  position: absolute;
+  width: 100%;
+  height: 40px;
+  inset: auto 0;
+  z-index: 2;
+  accent-color: var(--blue);
+  appearance: none;
+  background: transparent;
+}
+#hs-influence .scrub input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 2px var(--paper);
+  background: var(--blue);
+  border-radius: 50%;
+}
+#hs-influence .scrub input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--paper);
+  background: var(--blue);
+  border-radius: 50%;
+}
+#hs-influence .maptools .tools,
+#hs-influence .actions .pill {
+  gap: 1px;
+}
+#hs-influence .leg > span {
+  line-height: 1.2;
+}

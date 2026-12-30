@@ -115,6 +115,7 @@
     $page.status === 200 &&
     (archive ||
       [
+        '/scenarios',
         '/theories',
         '/mysteries/[slug]',
         '/theories/arena',

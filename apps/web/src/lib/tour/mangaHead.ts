@@ -1,6 +1,7 @@
 import type { Group, Mesh } from 'three'
 import type { HumanHeadBuild } from './humanHead'
-import { mangaLikeness } from './mangaLikeness'
+import { mangaLikeness, type MangaLikeness } from './mangaLikeness'
+import { benjaminMouth } from './mangaBenjamin'
 import { addMangaEyes } from './mangaEyes'
 import { addMangaHair } from './mangaHair'
 import { addMangaBandagedHead } from './mangaBandages'
@@ -83,20 +84,9 @@ export function buildMangaHead(build: HumanHeadBuild): Group {
   nose.name = 'face-relief'
   nose.position.set(0, -0.048, 0.17)
   head.add(nose)
-  const mouth = new THREE.Mesh(
-    geometry(THREE, `manga:mouth:${look.mouth}`, () =>
-      kurapikaPanel(THREE, [
-        [-look.mouth / 2, 0, 0],
-        [0, -0.002, 0],
-        [look.mouth / 2, 0, 0],
-        [0, -0.004, 0],
-      ]),
-    ),
-    materials.ink,
-  )
+  const mouth =
+    profile.likeness === 'prince-benjamin' ? benjaminMouth(build) : mangaMouth(build, look)
   mouth.name = 'face-mouth'
-  const mouthRadius = look.jaw + (look.cheek * 0.88 - look.jaw) * 0.4
-  mouth.position.set(0, -0.109, Math.min(0.171, mouthRadius * 1.32) + 0.003)
   head.add(mouth)
   for (const side of [-1, 1]) {
     const ear = new THREE.Mesh(
@@ -123,4 +113,21 @@ export function buildMangaHead(build: HumanHeadBuild): Group {
   addMangaHeadwear(build, head)
   if (profile.likeness === 'bonolenov-ndongo') addMangaBandagedHead(build, head)
   return head
+}
+
+function mangaMouth({ THREE, geometry, materials }: HumanHeadBuild, look: MangaLikeness) {
+  const mouth = new THREE.Mesh(
+    geometry(THREE, `manga:mouth:${look.mouth}`, () =>
+      kurapikaPanel(THREE, [
+        [-look.mouth / 2, 0, 0],
+        [0, -0.002, 0],
+        [look.mouth / 2, 0, 0],
+        [0, -0.004, 0],
+      ]),
+    ),
+    materials.ink,
+  )
+  const mouthRadius = look.jaw + (look.cheek * 0.88 - look.jaw) * 0.4
+  mouth.position.set(0, -0.109, Math.min(0.171, mouthRadius * 1.32) + 0.003)
+  return mouth
 }

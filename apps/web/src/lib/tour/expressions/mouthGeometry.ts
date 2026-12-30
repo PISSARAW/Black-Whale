@@ -6,9 +6,15 @@ import { prepareToothedExpressionMouth } from './toothedMouthGeometry'
 type Three = HumanFigureBuild['THREE']
 const CACHE = new Map<string, BufferGeometry>()
 
+/** Native targets survive GLB export even when callers strip the mesh's user data. */
+function hasExpressionTargets({ morphTargetDictionary: targets }: Mesh) {
+  return targets?.jawOpen === 0 && targets.pain === 1 && targets.smile === 2
+}
+
 /** Three shared GPU morphs on the existing mouth: no additional meshes or draw calls. */
 export function prepareExpressionMouth(options: { THREE: Three; mouth: Mesh; head: Object3D }) {
   const { THREE, mouth, head } = options
+  if (hasExpressionTargets(mouth)) return
   if (mouth.userData.expressionTeeth) return prepareToothedExpressionMouth({ THREE, mouth })
   if (mouth.userData.expressionCurve) return prepareCurveExpressionMouth({ THREE, mouth })
   const skin = expressionFaceSurface(head)

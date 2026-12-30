@@ -110,12 +110,18 @@ export function buildMangaTrunk(build: HumanTrunkBuild): HumanTrunk {
   torso.name = 'torso'
   figure.add(torso)
   const neckSize = mangaLikeness(profile).neck
+  const benjamin = profile.likeness === 'prince-benjamin'
   const neck = new THREE.Mesh(
-    geometry(
-      THREE,
-      `manga:neck:${neckSize}`,
-      () => new THREE.CylinderGeometry(neckSize, neckSize * 1.15, 0.16, 20),
-    ),
+    geometry(THREE, `manga:neck:${neckSize}:${benjamin}`, () => {
+      // Keep Benjamin's collar width, tapering into the skull behind his moving jaw.
+      if (benjamin)
+        return new THREE.CylinderGeometry(neckSize * 0.8, neckSize * 1.15, 0.16, 28).scale(
+          1,
+          1,
+          0.82,
+        )
+      return new THREE.CylinderGeometry(neckSize, neckSize * 1.15, 0.16, 20)
+    }),
     materials.skin,
   )
   neck.position.y = 1.5 * shape.neck

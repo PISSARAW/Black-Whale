@@ -45,6 +45,83 @@ const DETAILS = [
 ]
 
 describe('shared close-up finish in Tour and its game modes', () => {
+  it('keeps Benjamin’s cheek and brow folds clear of the moving lips', () => {
+    const { root } = buildHumanFigure({ THREE, glow, seen: seen('prince-benjamin') })
+    const mouth = named(root, 'face-mouth')[0]
+    const head = mouth.parent!
+    const lips = new THREE.Box3(
+      new THREE.Vector3(-0.069, -0.15, 0.14),
+      new THREE.Vector3(0.069, -0.075, 0.2),
+    )
+    for (const name of ['benjamin-facial-folds', 'clash-face-contours']) {
+      const mesh = named(head, name)[0]
+      const points = mesh.geometry.getAttribute('position')
+      mesh.updateMatrix()
+      const vertices = Array.from({ length: points.count }, (_, i) =>
+        new THREE.Vector3().fromBufferAttribute(points, i).applyMatrix4(mesh.matrix),
+      )
+      expect(
+        vertices.some((v) => lips.containsPoint(v)),
+        name,
+      ).toBe(false)
+      if (name === 'benjamin-facial-folds') {
+        expect(vertices.some((v) => v.y > 0.05)).toBe(true)
+        expect(vertices.some((v) => v.y < -0.08 && Math.abs(v.x) > 0.1)).toBe(true)
+      }
+    }
+  })
+
+  it('keeps Benjamin’s chin in front of his neck as he lowers his head', () => {
+    const { root } = buildHumanFigure({ THREE, glow, seen: seen('prince-benjamin') })
+    const face = root.getObjectByName('manga-face')!.children[1]
+    const neck = root.getObjectByName('manga-neck')!
+    const head = face.parent!.parent!
+    for (const pitch of [0, 0.12, 0.24]) {
+      head.rotation.x = pitch
+      root.updateMatrixWorld(true)
+      const chin = head.localToWorld(new THREE.Vector3(0, -0.21, 0.156))
+      const ray = new THREE.Raycaster(
+        chin.add(new THREE.Vector3(0, 0, 1)),
+        new THREE.Vector3(0, 0, -1),
+      )
+      const skinHit = ray.intersectObject(face)[0]
+      const neckHit = ray.intersectObject(neck)[0]
+      expect(skinHit.distance).toBeLessThan(neckHit.distance)
+    }
+  })
+
+  it('builds Benjamin’s speaking mouth on the same joint used by Clash', () => {
+    const { root } = buildHumanFigure({ THREE, glow, seen: seen('prince-benjamin') })
+    const fighter = buildFightFigure({
+      THREE,
+      glow,
+      fighter: createFightState('benjamin', 'hisoka').player,
+    })
+    const [mouth] = named(root, 'face-mouth')
+    const [other] = named(fighter.root, 'face-mouth')
+    expect(mouth.morphTargetDictionary).toEqual({ jawOpen: 0, pain: 1, smile: 2 })
+    expect(other.geometry).toBe(mouth.geometry)
+    expect(mouth.parent?.name).toBe('manga-head:prince-benjamin')
+    const bounds = () => {
+      const box = new THREE.Box3()
+      const point = new THREE.Vector3()
+      for (let i = 0; i < mouth.geometry.getAttribute('position').count; i++)
+        box.expandByPoint(mouth.getVertexPosition(i, point))
+      return box
+    }
+    const closed = bounds()
+    const size = closed.getSize(new THREE.Vector3())
+    expect(size.x).toBeCloseTo(0.106, 3)
+    expect(size.y).toBeLessThan(0.006)
+    mouth.morphTargetInfluences![0] = 1
+    const open = bounds().getSize(new THREE.Vector3())
+    expect(open.y).toBeGreaterThan(0.02)
+    expect(open.x).toBeGreaterThan(open.y * 3)
+    expect(other.morphTargetInfluences).toEqual([0, 0, 0])
+    mouth.morphTargetInfluences![0] = 0
+    expect(bounds().equals(closed)).toBe(true)
+  })
+
   it.each(FIGHTING_ROSTER)(
     '$name: the real apparition builder uses the same finish as Clash',
     (entry) => {

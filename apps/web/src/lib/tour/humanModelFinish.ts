@@ -146,6 +146,8 @@ function finishFace(options: FinishOptions, head: Group): void {
             .translate(side * 0.009 * look.nose, -0.059, 0.179),
         )
       }
+      // Benjamin's articulated lips already draw the lower edge.
+      if (profile.likeness === 'prince-benjamin') return mergeHumanDetails(parts)
       const mouthRadius = look.jaw + (look.cheek * 0.88 - look.jaw) * 0.4
       parts.push(
         new THREE.PlaneGeometry(look.mouth * 0.56, 0.0015).translate(

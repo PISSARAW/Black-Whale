@@ -1,4 +1,5 @@
 import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
+import { ABILITY_PRESENTATIONS } from '$lib/nen/abilityPresentations.gen'
 import { error } from '@sveltejs/kit'
 import { localizedLoad } from '$lib/server/localized-load'
 import { readDataFile } from '$lib/server/data-files'
@@ -57,6 +58,10 @@ export const load: PageServerLoad = localizedLoad(
       .map(({ id, name }) => ({ id, name }))
 
     return {
+      limit: spoilerLimit,
+      presentation: catalogueCapped
+        ? undefined
+        : ABILITY_PRESENTATIONS.find((p) => p.abilityId === ability.id),
       relatedTheories: await relatedTheories(
         '/abilities/' + encodeURIComponent(params.slug),
         spoilerLimit ?? undefined,

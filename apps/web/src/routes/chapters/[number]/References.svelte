@@ -12,7 +12,15 @@
   import Icon from '../../questions/Icon.svelte'
   import Bookmark from '../Bookmark.svelte'
 
-  let { reference }: { reference: Reference } = $props()
+  let {
+    reference,
+    markdown,
+    bookmark = true,
+  }: {
+    reference: Reference
+    markdown?: string
+    bookmark?: boolean
+  } = $props()
   const fr = $derived($locale === 'fr')
   const labels = $derived({
     text: fr ? 'Texte · YouTube' : 'Text · YouTube',
@@ -64,7 +72,12 @@
       ? 'Dossiers et index des scènes'
       : 'Research briefs and scene index'}</a
   >
-  <Bookmark {ready} number={reference.chapters[0]} />
+  {#if markdown}
+    <a href={markdown} data-sveltekit-reload>
+      <Icon name="link" />{fr ? 'Fiche Markdown' : 'Markdown source'}
+    </a>
+  {/if}
+  {#if bookmark}<Bookmark {ready} number={reference.chapters[0]} />{/if}
 </div>
 {#if open}
   <div id="cp-citation" class="cp-citation">

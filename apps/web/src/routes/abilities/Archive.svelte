@@ -8,15 +8,15 @@
     activeHatsu,
     activateHatsu,
     deactivateHatsu,
-    hatsuPanelOpen,
     forcedZetsuUntil,
   } from '$lib/nen/hatsuState'
   import { hatsuById } from '$lib/nen/hatsuRegistry'
-  import { readHatsuFavorites, saveHatsuFavorites } from '$lib/nen/hatsuPicker'
+  import { powerFavorites } from './favorites'
   import { isPanelPower } from '$lib/nen/panelPowers'
   import { settings, update } from '../theories/workspace/preferences'
   import Icon from '../theories/workspace/Icon.svelte'
   import '../theories/workspace/workspace.css'
+  import Favorite from './Favorite.svelte'
   import Artwork from './Artwork.svelte'
   import Filters from './Filters.svelte'
   import Detail from './Detail.svelte'
@@ -33,8 +33,8 @@
     category = $state(''),
     owner = $state(''),
     selected = $state('bungee-gum')
-  let favorites = $state<string[]>([]),
-    saved = $state(false)
+  let saved = $state(false)
+  const { favorites, toggleFavorite } = powerFavorites()
   let index = $state(0),
     preview = $state(false),
     folded = $state(false),
@@ -53,7 +53,7 @@
   const compare = $derived(mounted && page.url.hash === '#compare' && abilities.length >= 2)
   const filtered = $derived(
     abilities.filter(
-      (p) => (!saved || favorites.includes(p.id)) && matches(p, { query, category, owner }),
+      (p) => (!saved || $favorites.includes(p.id)) && matches(p, { query, category, owner }),
     ),
   )
   const start = $derived(index * pageSize < filtered.length ? index * pageSize : 0)
@@ -89,19 +89,11 @@
     compare: fr ? 'Comparer deux pouvoirs' : 'Compare two abilities',
   })
   const commandIcon = { favorites: 'bookmark', scene: 'globe', theme: 'moon' } as const
-  function sync() {
-    favorites = readHatsuFavorites()
-  }
   onMount(() => {
     mounted = true
-    sync()
-  })
-  $effect(() => {
-    if (!$hatsuPanelOpen && mounted) sync()
   })
   function toggle(id: string) {
-    favorites = favorites.includes(id) ? favorites.filter((x) => x !== id) : [...favorites, id]
-    saveHatsuFavorites(favorites)
+    toggleFavorite(id)
     if (saved && id === current?.id) preview = false
     if (saved && start >= filtered.length) index = Math.max(0, index - 1)
   }
@@ -189,26 +181,10 @@
   }
 </script>
 
-<svelte:window bind:innerWidth={width} onkeydown={escape} onstorage={sync} />
+<svelte:window bind:innerWidth={width} onkeydown={escape} />
 
 {#snippet bookmark(p: Power)}
-  {@const marked = favorites.includes(p.id)}
-  <button
-    class="mark bw-small"
-    aria-pressed={marked}
-    aria-label={(marked
-      ? fr
-        ? 'Retirer des favoris'
-        : 'Remove from favorites'
-      : fr
-        ? 'Ajouter aux favoris'
-        : 'Add to favorites') +
-      ' · ' +
-      p.name}
-    onclick={() => toggle(p.id)}
-  >
-    <Icon name="bookmark" filled={marked} size={16} />
-  </button>
+  <Favorite name={p.name} marked={$favorites.includes(p.id)} onclick={() => toggle(p.id)} />
 {/snippet}
 {#snippet command(key: Command, inside = false)}
   {@const icon =
@@ -393,7 +369,7 @@
                 <div class="bw-blank">
                   <Icon name={saved ? 'bookmark' : 'search'} size={24} />
                   <p>
-                    {saved && !favorites.length
+                    {saved && !$favorites.length
                       ? fr
                         ? 'Aucun favori pour le moment.'
                         : 'No favorites yet.'

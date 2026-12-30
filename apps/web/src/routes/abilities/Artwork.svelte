@@ -5,7 +5,11 @@
   import HatsuIcon from '$lib/nen/HatsuIcon.svelte'
   import Icon from '../theories/workspace/Icon.svelte'
   import type { Power } from './catalogue'
-  let { power, portrait = false }: { power: Power; portrait?: boolean } = $props()
+  let {
+    power,
+    portrait = false,
+    heading,
+  }: { power: Power; portrait?: boolean; heading?: string } = $props()
   const face = $derived(
     power.ownerId === 'hisoka'
       ? base + '/nen-academy/clash/hisoka-thumb.webp'
@@ -45,12 +49,12 @@
       <span class="archive-portrait">{@render avatar()}</span>
     {/if}
     <div class="art-caption">
-      <h2>
-        <a
-          href={$link('/abilities/' + power.id)}
-          title={$locale === 'fr' ? 'Ouvrir le dossier' : 'Open dossier'}>{power.name}</a
-        >
-      </h2>
+      {#if heading}<h1>{heading}</h1>{:else}<h2>
+          <a
+            href={$link('/abilities/' + power.id)}
+            title={$locale === 'fr' ? 'Ouvrir le dossier' : 'Open dossier'}>{power.name}</a
+          >
+        </h2>{/if}
       {#if power.owner}<div>
           <span class="owner">{power.owner}</span><span class="category">{power.category}</span>
         </div>{/if}

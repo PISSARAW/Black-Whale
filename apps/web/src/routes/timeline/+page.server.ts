@@ -1,3 +1,4 @@
+import { archiveReferences } from './archiveReferences.server'
 import { visibleLanes } from './lanes.server'
 import { loadIllustrator } from './timelineArt.server'
 import { readableEvent } from '$lib/server/eventReveals'
@@ -146,6 +147,10 @@ export const load: PageServerLoad = localizedLoad(
     return {
       parallel: await visibleLanes(last, parsePathname(url.pathname).locale, visibleIds),
       chapters: enrichedChapters,
+      references: archiveReferences(curatedEvents, enrichedChapters, {
+        limit: maxChapter,
+        storyline: !!story,
+      }),
       spoilerLimit: cap,
       storyline: story?.context ?? null,
       modifiedAt: enrichedChapters

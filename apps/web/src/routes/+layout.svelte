@@ -116,6 +116,7 @@
     (archive ||
       [
         '/scenarios',
+        '/abilities/[slug]',
         '/theories',
         '/theories/[slug]',
         '/mysteries/[slug]',

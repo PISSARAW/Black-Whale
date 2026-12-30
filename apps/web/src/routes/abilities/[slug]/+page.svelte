@@ -4,14 +4,48 @@
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import { hatsuById } from '$lib/nen/hatsuRegistry.js'
-  import { activateHatsu } from '$lib/nen/hatsuState.js'
+  import { base } from '$app/paths'
+  import { page } from '$app/state'
+  import { onMount } from 'svelte'
+  import { activeHatsu, activateHatsu, deactivateHatsu } from '$lib/nen/hatsuState'
+  import { powerFavorites } from '../favorites'
+  import { settings, update } from '../../theories/workspace/preferences'
+  import Icon from '../../theories/workspace/Icon.svelte'
+  import Artwork from '../Artwork.svelte'
+  import Favorite from '../Favorite.svelte'
+  import Instructions from '../Instructions.svelte'
+  import { cataloguePower } from '../catalogue'
+  import '../../theories/workspace/workspace.css'
+  import '../archive.css'
+  import './sheet.css'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
+  import { publicText } from '$lib/i18n/publicText'
   import { LOCALE_TAGS } from '$lib/i18n/config'
 
   let { data }: { data: PageData } = $props()
   let ability = $derived(data.ability)
-  let profile = $derived(hatsuById(ability.id))
+  const fr = $derived($locale === 'fr')
+  const aliases = $derived([
+    ...new Set(
+      ability.alternateNames?.map((name) => publicText(name, $locale, page.data.localizedContent)),
+    ),
+  ])
+  const active = $derived($activeHatsu?.id === ability.id)
+  let earth = $state(false)
+  let ready = $state(false)
+  const { favorites, toggleFavorite } = powerFavorites()
+  const scene = $derived(earth ? (fr ? 'La Traversée' : 'The Crossing') : 'Hunter Earth')
+  const theme = $derived(fr ? 'Mode nuit' : 'Night mode')
+  onMount(() => {
+    ready = true
+  })
+  function togglePower() {
+    const profile = hatsuById(ability.id)
+    if (!profile || data.catalogueCapped) return
+    if (active) deactivateHatsu()
+    else activateHatsu(profile)
+  }
   let ownerName = $derived(data.owner?.canonicalName ?? $t.common.unknown)
   let description = $derived($t.discovery.ability.seoDescription(ability.name, ownerName))
 
@@ -20,6 +54,17 @@
     const chapter = Number(chapterNumber(chapterId))
     return Number.isFinite(chapter) && chapter >= 340 ? $link(`/timeline#chapter-${chapter}`) : null
   }
+  const power = $derived(
+    cataloguePower(
+      {
+        ...ability,
+        owner: ability.ownerId,
+        sources: ability.sources.map((source) => Number(chapterNumber(source.chapterId))),
+      },
+      $locale,
+      data.catalogueCapped,
+    ),
+  )
 </script>
 
 <Seo
@@ -48,223 +93,163 @@
   ]}
 />
 
-<article class="ability-dossier" data-ability-detail={ability.id}>
-  <nav class="breadcrumb" aria-label={$t.discovery.ability.archive}>
-    <a href={$link('/abilities')}>← {$t.discovery.ability.archive}</a>
-  </nav>
-
-  <header>
-    <p class="category">
-      {ability.category === 'unknown' ? $t.abilities.unknownCategory : ability.category}
-    </p>
-    <h1>{ability.name}</h1>
-    {#if ability.alternateNames?.length}
-      <p class="aliases">{ability.alternateNames.join(' · ')}</p>
-    {/if}
-    <p class="answer">{data.catalogueCapped ? $t.discovery.ability.capped : ability.description}</p>
-    {#if profile && !data.catalogueCapped}
-      <button type="button" onclick={() => activateHatsu(profile)} data-hatsu-pass>
-        {$t.discovery.ability.activate} →
-      </button>
-    {/if}
-  </header>
-
-  <dl class="facts">
-    <div>
-      <dt>{$t.discovery.ability.owner}</dt>
-      <dd>
-        {#if data.owner}
-          <a href={$link(`/characters/${data.owner.id}`)}>{data.owner.canonicalName}</a>
-        {:else}{ownerName}{/if}
-      </dd>
+<article
+  class="bw-workspace ability-archive power-sheet"
+  class:night={$settings.night}
+  class:earth
+  data-ability-detail={ability.id}
+  data-ready={ready}
+>
+  <div class="bw-landscape" aria-hidden="true">
+    <img
+      src={base + (earth ? '/earth/globe-preview.webp' : '/voyage/la-traversee-affiche.webp')}
+      alt=""
+    />
+  </div>
+  <div class="bw-width">
+    <div class="bw-tools" data-hatsu-pass>
+      <a class="bw-pill bw-more return" href={$link('/abilities')}
+        ><Icon name="back" size={17} />{$t.discovery.ability.archive}</a
+      >
+      <nav class="bw-pill bw-tabs" aria-label={ability.name}>
+        <a href="#sources-title"><Icon name="book" size={16} />{$t.discovery.sources}</a>
+        <a href="#uses"><Icon name="history" size={16} />{$t.discovery.ability.uses}</a>
+      </nav>
+      <div class="bw-pill bw-options">
+        <Favorite
+          name={ability.name}
+          marked={$favorites.includes(ability.id)}
+          onclick={() => toggleFavorite(ability.id)}
+        />
+        <button title={scene} aria-label={scene} onclick={() => (earth = !earth)}
+          ><Icon name={earth ? 'ship' : 'globe'} size={17} /></button
+        >
+        <button
+          title={theme}
+          aria-label={theme}
+          aria-pressed={$settings.night}
+          onclick={() => update((s) => ({ night: !s.night }))}
+          ><Icon name={$settings.night ? 'sun' : 'moon'} size={17} /></button
+        >
+      </div>
     </div>
-    <div>
-      <dt>{$t.discovery.ability.users}</dt>
-      <dd>
-        {#each data.users as user, index (user.id)}
-          {#if index > 0}
-            ·
-          {/if}<a href={$link(`/characters/${user.id}`)}>{user.canonicalName}</a>
-        {/each}
-      </dd>
-    </div>
-    <div>
-      <dt>{$t.discovery.ability.category}</dt>
-      <dd>
-        {[ability.category, ...(ability.secondaryCategories ?? [])]
-          .map((category) => (category === 'unknown' ? $t.abilities.unknownCategory : category))
-          .join(' · ')}
-      </dd>
-    </div>
-  </dl>
 
-  <section class="sources" aria-labelledby="sources-title">
-    <h2 id="sources-title">{$t.discovery.sources}</h2>
-    <p>{$t.discovery.ability.sourceNote}</p>
-    <ul>
-      {#each ability.sources as source (source.chapterId)}
-        <li>
-          {#if timelineHref(source.chapterId)}
-            <a href={timelineHref(source.chapterId)!}
-              >{$t.discovery.chapter(chapterNumber(source.chapterId))}</a
-            >
-          {:else}
-            <span>{$t.discovery.chapter(chapterNumber(source.chapterId))}</span>
+    <div class="bw-content sheet-columns">
+      <header class="bw-panel identity">
+        <Artwork
+          power={{ ...power, owner: data.owner?.canonicalName ?? power.owner }}
+          heading={ability.name}
+        />
+        <div class="identity-body">
+          {#if aliases.length}
+            <p class="aliases">{aliases.join(' · ')}</p>
           {/if}
-          {#if source.note}<small>{source.note}</small>{/if}
-        </li>
-      {/each}
-    </ul>
-  </section>
+          <dl class="facts">
+            <div>
+              <dt>{$t.discovery.ability.owner}</dt>
+              <dd>
+                {#if data.owner}
+                  <a href={$link(`/characters/${data.owner.id}`)}>{data.owner.canonicalName}</a>
+                {:else}{ownerName}{/if}
+              </dd>
+            </div>
+            <div>
+              <dt>{$t.discovery.ability.users}</dt>
+              <dd>
+                {#each data.users as user, index (user.id)}
+                  {#if index > 0}
+                    ·
+                  {/if}<a href={$link(`/characters/${user.id}`)}>{user.canonicalName}</a>
+                {:else}{ownerName}{/each}
+              </dd>
+            </div>
+            <div>
+              <dt>{$t.discovery.ability.category}</dt>
+              <dd>
+                {[ability.category, ...(ability.secondaryCategories ?? [])]
+                  .map((category) =>
+                    category === 'unknown' ? $t.abilities.unknownCategory : category,
+                  )
+                  .join(' · ')}
+              </dd>
+            </div>
+          </dl>
 
-  <section>
-    <h2>{$t.discovery.ability.uses}</h2>
-    {#if data.uses.length}
-      <ol class="uses">
-        {#each data.uses as use (use.id)}
-          <li>
-            <strong>{$t.discovery.chapter(use.chapter)} · {use.userName}</strong>
-            <span>{use.note}</span>
-          </li>
-        {/each}
-      </ol>
-    {:else}
-      <p>{$t.discovery.ability.noUses}</p>
-    {/if}
-  </section>
+          {#if power.profile}
+            <div class="action-line" data-hatsu-pass>
+              <button
+                type="button"
+                class="activate"
+                aria-pressed={active}
+                data-hatsu-release={active ? '' : undefined}
+                onclick={togglePower}
+              >
+                <Icon name={active ? 'close' : 'spark'} size={16} />
+                {active ? $t.nen.release : $t.discovery.ability.activate}
+              </button>
+              {#key ability.id}
+                <Instructions {power} presentation={data.presentation} full />
+              {/key}
+            </div>
+          {/if}
+        </div>
+      </header>
 
-  {#if data.related.length}
-    <section>
-      <h2>{$t.discovery.ability.related}</h2>
-      <ul class="related">
-        {#each data.related as related (related.id)}
-          <li><a href={$link(`/abilities/${related.id}`)}>{related.name}</a></li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
+      <div class="bw-panel power-reading">
+        <p class="answer">
+          {data.catalogueCapped ? $t.discovery.ability.capped : ability.description}
+        </p>
+        <section class="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">{$t.discovery.sources}</h2>
+          <p>{$t.discovery.ability.sourceNote}</p>
+          <ul>
+            {#each ability.sources as source (source.chapterId)}
+              <li>
+                {#if timelineHref(source.chapterId)}
+                  <a href={timelineHref(source.chapterId)!}
+                    >{$t.discovery.chapter(chapterNumber(source.chapterId))}</a
+                  >
+                {:else}
+                  <span>{$t.discovery.chapter(chapterNumber(source.chapterId))}</span>
+                {/if}
+                {#if source.note}<small>{source.note}</small>{/if}
+              </li>
+            {/each}
+          </ul>
+        </section>
 
-  <RelatedTheories items={data.relatedTheories} />
+        <section aria-labelledby="uses">
+          <h2 id="uses">{$t.discovery.ability.uses}</h2>
+          {#if data.uses.length}
+            <ol class="uses">
+              {#each data.uses as use (use.id)}
+                <li>
+                  <strong>{$t.discovery.chapter(use.chapter)} · {use.userName}</strong>
+                  <span>{use.note}</span>
+                </li>
+              {/each}
+            </ol>
+          {:else}
+            <p>{$t.discovery.ability.noUses}</p>
+          {/if}
+        </section>
 
-  <footer>{$t.discovery.modified(ability.modifiedAt)}</footer>
-  <Recommendations target={'/abilities/' + ability.id} />
+        {#if data.related.length}
+          <section>
+            <h2>{$t.discovery.ability.related}</h2>
+            <ul class="related">
+              {#each data.related as related (related.id)}
+                <li><a href={$link(`/abilities/${related.id}`)}>{related.name}</a></li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+
+        <RelatedTheories items={data.relatedTheories} />
+
+        <footer>{$t.discovery.modified(ability.modifiedAt)}</footer>
+        <Recommendations chapter={data.limit} target={'/abilities/' + ability.id} />
+      </div>
+    </div>
+  </div>
 </article>
-
-<style>
-  .ability-dossier {
-    max-width: 900px;
-    margin: auto;
-    padding: 2rem var(--page-gutter) 6rem;
-  }
-  .breadcrumb a,
-  a {
-    color: var(--accent-gold-bright);
-  }
-  header {
-    padding: clamp(2rem, 6vw, 5rem) 0 3rem;
-    border-bottom: 1px solid var(--line-default);
-  }
-  .category {
-    margin: 0 0 0.75rem;
-    color: var(--accent-gold-bright);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.72rem;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 450;
-    line-height: 1;
-  }
-  .aliases {
-    color: var(--text-muted);
-  }
-  .answer {
-    max-width: 760px;
-    margin: 1.5rem 0 0;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-    line-height: 1.85;
-  }
-  button {
-    margin-top: 1.5rem;
-    min-height: 44px;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--accent-gold);
-    background: transparent;
-    color: var(--accent-gold-bright);
-    cursor: pointer;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    margin: 0;
-    background: var(--line-default);
-  }
-  .facts div {
-    padding: 1.25rem;
-    background: var(--surface-void);
-  }
-  dt {
-    color: var(--text-muted);
-    font-size: 0.72rem;
-  }
-  dd {
-    margin: 0.45rem 0 0;
-    line-height: 1.6;
-  }
-  section {
-    padding: 2.5rem 0;
-    border-bottom: 1px solid var(--line-default);
-  }
-  h2 {
-    margin: 0;
-    font-size: 1.2rem;
-  }
-  section > p {
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-  .sources ul,
-  .related {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    padding: 0;
-    list-style: none;
-  }
-  .sources li,
-  .related li {
-    padding: 0.55rem 0.75rem;
-    border: 1px solid var(--line-default);
-  }
-  .sources small {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--text-muted);
-  }
-  .uses {
-    padding-left: 1.2rem;
-  }
-  .uses li {
-    padding: 1rem 0;
-  }
-  .uses span {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-  footer {
-    padding-top: 2rem;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-  @media (max-width: 700px) {
-    .facts {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

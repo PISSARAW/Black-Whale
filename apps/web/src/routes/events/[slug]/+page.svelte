@@ -1,5 +1,11 @@
 <script lang="ts">
-  import Cite from '$lib/reading/Cite.svelte'
+  import Reader from '../../chapters/Reader.svelte'
+  import Illustration from '../../chapters/Illustration.svelte'
+  import References from '../../chapters/[number]/References.svelte'
+  import Portrait from '../../characters/Portrait.svelte'
+  import Icon from '../../questions/Icon.svelte'
+  import AppIcon from '$lib/search/AppIcon.svelte'
+  import './event.css'
   import { absoluteUrl } from '$lib/seo/config'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import RelatedTheories from '$lib/components/RelatedTheories.svelte'
@@ -11,6 +17,7 @@
   import { LOCALE_TAGS } from '$lib/i18n/config'
 
   let { data }: { data: PageData } = $props()
+  const fr = $derived($locale === 'fr')
   let event = $derived(data.event)
   const path = $derived($localizedLink('/events/' + encodeURIComponent(event.id)))
   const markdown = $derived(path + '/source.md')
@@ -57,192 +64,122 @@
   ]}
 />
 
-<article class="event-dossier" data-event-detail={event.id}>
-  <nav>
-    <a href={$localizedLink(`/timeline#event-${event.id}`)}>← {$t.discovery.event.archive}</a>
-  </nav>
-  {#if data.chapterHref}
-    <nav>
-      <a href={$localizedLink(data.chapterHref)}
-        >{$t.discovery.chapter(event.chapter)} · {$locale === 'fr'
-          ? 'Guide de lecture'
-          : 'Reading guide'}</a
-      >
-    </nav>
-  {/if}
-  {#if data.recapHref}
-    <nav><a href={$localizedLink(data.recapHref)}>{readingCopy[$locale].title}</a></nav>
-  {/if}
-  <header>
-    <p class="chapter">{$t.discovery.chapter(event.chapter)} · {event.chapterTitle}</p>
-    <h1>{event.title}</h1>
-    <p class="answer">{event.summary}</p>
-  </header>
-
-  <Cite reference={{ title: event.title, path, chapters: [event.chapter] }} />
-  <a href={markdown} data-sveltekit-reload
-    >{$locale === 'fr' ? 'Fiche Markdown' : 'Markdown source'}</a
-  >
-
-  <dl class="facts">
-    <div>
-      <dt>{$t.discovery.event.chapter}</dt>
-      <dd>{$t.discovery.chapter(event.chapter)}</dd>
-    </div>
-    <div>
-      <dt>{$t.discovery.event.time}</dt>
-      <dd>
-        {data.chronology?.occurredAtLabel ?? event.occurredAtLabel ?? $t.discovery.event.undated}
-      </dd>
-    </div>
-    <div>
-      <dt>{$t.discovery.event.location}</dt>
-      <dd>{data.location?.name ?? $t.discovery.event.unknownLocation}</dd>
-    </div>
-  </dl>
-
-  {#if data.participants.length}
-    <section>
-      <h2>{$t.discovery.event.participants}</h2>
-      <ul class="chips">
-        {#each data.participants as participant (participant.id)}
-          <li><a href={$localizedLink(`/characters/${participant.id}`)}>{participant.name}</a></li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
-
-  {#if data.uses.length}
-    <section>
-      <h2>{$t.discovery.event.abilities}</h2>
-      <ul class="uses">
-        {#each data.uses as use (use.id)}
-          <li>
-            <a href={$localizedLink(`/abilities/${use.abilityId}`)}>{use.abilityName}</a>
-            <span>{use.userName} · {use.note}</span>
-          </li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
-
-  <section class="sources">
-    <h2>{$t.discovery.sources}</h2>
-    <ul class="chips">
-      {#each event.sources as source (source.chapterId)}
-        <li>
-          <a href={$localizedLink(`/timeline#chapter-${chapterNumber(source.chapterId)}`)}
-            >{$t.discovery.chapter(chapterNumber(source.chapterId))}</a
+<Reader>
+  <div class="cp-reading">
+    <div class="cp-horizon" aria-hidden="true"></div>
+    <article id="cp-detail" class="cp-wrap event-sheet" data-event-detail={event.id}>
+      <nav class="cp-breadcrumb" aria-label={$t.discovery.event.archive}>
+        <a href={$localizedLink('/timeline#event-' + event.id)}
+          ><Icon name="back" />{$t.discovery.event.archive}</a
+        >
+        {#if data.chapterHref}
+          <a href={$localizedLink(data.chapterHref)}>
+            <Icon name="book" />{$t.discovery.chapter(event.chapter)} · {fr
+              ? 'Guide de lecture'
+              : 'Reading guide'}
+          </a>
+        {/if}
+        {#if data.recapHref}
+          <a href={$localizedLink(data.recapHref)}>{readingCopy[$locale].title}</a>
+        {/if}
+      </nav>
+      <header class="cp-article">
+        <Illustration number={event.chapter} />
+        <div>
+          <span class="cp-meta"
+            >{$t.discovery.chapter(event.chapter)} <small>{event.chapterTitle}</small></span
           >
-          {#if source.note}<small>{source.note}</small>{/if}
-        </li>
-      {/each}
-    </ul>
-  </section>
+          <h1>{event.title}</h1>
+          <p>{event.summary}</p>
+        </div>
+      </header>
+      {#key event.id}
+        <References
+          reference={{ title: event.title, path, chapters: [event.chapter] }}
+          {markdown}
+          bookmark={!!data.chapterHref}
+        />
+      {/key}
+      <dl class="facts">
+        <div>
+          <dt>{$t.discovery.event.chapter}</dt>
+          <dd>{$t.discovery.chapter(event.chapter)}</dd>
+        </div>
+        <div>
+          <dt>{$t.discovery.event.time}</dt>
+          <dd>
+            {data.chronology?.occurredAtLabel ??
+              event.occurredAtLabel ??
+              $t.discovery.event.undated}
+          </dd>
+        </div>
+        <div>
+          <dt>{$t.discovery.event.location}</dt>
+          <dd>{data.location?.name ?? $t.discovery.event.unknownLocation}</dd>
+        </div>
+      </dl>
 
-  <div class="actions" data-hatsu-pass>
-    <a href={$localizedLink(`/timeline#event-${event.id}`)}>{$t.discovery.event.openTimeline} →</a>
-    {#if data.mapHref}
-      <a href={$localizedLink(data.mapHref)}>{$t.discovery.event.openMap} →</a>
-    {/if}
+      {#if data.participants.length}
+        <section>
+          <h2>{$t.discovery.event.participants}</h2>
+          <div class="cp-links">
+            {#each data.participants as participant (participant.id)}
+              <a class="cp-personlink" href={$localizedLink(`/characters/${participant.id}`)}
+                ><Portrait id={participant.id} name={participant.name} /><span
+                  >{participant.name}</span
+                ></a
+              >
+            {/each}
+          </div>
+        </section>
+      {/if}
+
+      {#if data.uses.length}
+        <section>
+          <h2>{$t.discovery.event.abilities}</h2>
+          <ul class="uses">
+            {#each data.uses as use (use.id)}
+              <li>
+                <a href={$localizedLink(`/abilities/${use.abilityId}`)}
+                  ><span class="cp-logo"><AppIcon href="/abilities" /></span>{use.abilityName}</a
+                >
+                <span>{use.userName} · {use.note}</span>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+
+      <section class="sources">
+        <h2>{$t.discovery.sources}</h2>
+        <ul>
+          {#each event.sources as source (source.chapterId)}
+            <li>
+              <a href={$localizedLink(`/timeline#chapter-${chapterNumber(source.chapterId)}`)}
+                >{$t.discovery.chapter(chapterNumber(source.chapterId))}</a
+              >
+              {#if source.note}<small>{source.note}</small>{/if}
+            </li>
+          {/each}
+        </ul>
+      </section>
+
+      <div class="cp-links event-actions">
+        <a href={$localizedLink(`/timeline#event-${event.id}`)}
+          ><span class="cp-logo"><AppIcon href="/timeline" /></span>{$t.discovery.event
+            .openTimeline}
+          <Icon name="arrow" /></a
+        >
+        {#if data.mapHref}
+          <a href={$localizedLink(data.mapHref)}
+            ><Icon name="pin" />{$t.discovery.event.openMap} <Icon name="arrow" /></a
+          >
+        {/if}
+      </div>
+      <RelatedTheories items={data.relatedTheories} />
+
+      <footer>{$t.discovery.modified(event.modifiedAt)}</footer>
+      <Recommendations chapter={data.limit} target={'/events/' + event.id} />
+    </article>
   </div>
-  <RelatedTheories items={data.relatedTheories} />
-
-  <footer>{$t.discovery.modified(event.modifiedAt)}</footer>
-  <Recommendations target={'/events/' + event.id} />
-</article>
-
-<style>
-  .event-dossier {
-    max-width: 900px;
-    margin: auto;
-    padding: 2rem var(--page-gutter) 6rem;
-  }
-  a {
-    color: var(--accent-gold-bright);
-  }
-  header {
-    padding: clamp(2rem, 6vw, 5rem) 0 3rem;
-    border-bottom: 1px solid var(--line-default);
-  }
-  .chapter {
-    color: var(--accent-gold-bright);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.7rem, 7vw, 5.4rem);
-    font-weight: 450;
-    line-height: 1.05;
-  }
-  .answer {
-    max-width: 760px;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-    line-height: 1.85;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    margin: 0;
-    background: var(--line-default);
-  }
-  .facts div {
-    padding: 1.2rem;
-    background: var(--surface-void);
-  }
-  dt {
-    color: var(--text-muted);
-    font-size: 0.72rem;
-  }
-  dd {
-    margin: 0.45rem 0 0;
-    line-height: 1.6;
-  }
-  section {
-    padding: 2.5rem 0;
-    border-bottom: 1px solid var(--line-default);
-  }
-  h2 {
-    margin: 0 0 1rem;
-    font-size: 1.15rem;
-  }
-  .chips,
-  .uses {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    padding: 0;
-    list-style: none;
-  }
-  .chips li,
-  .uses li {
-    padding: 0.7rem 0.85rem;
-    border: 1px solid var(--line-default);
-  }
-  .uses span,
-  small {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--text-muted);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    padding-top: 2.5rem;
-  }
-  footer {
-    padding-top: 2rem;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-  @media (max-width: 700px) {
-    .facts {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+</Reader>

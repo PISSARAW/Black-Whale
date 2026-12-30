@@ -100,6 +100,7 @@ export const load: PageServerLoad = localizedLoad(
       }))
 
     return {
+      limit: spoilerLimit,
       relatedTheories: await relatedTheories(
         '/events/' + encodeURIComponent(params.slug),
         spoilerLimit ?? undefined,

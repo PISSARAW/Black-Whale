@@ -45,7 +45,7 @@ for (const locale of ['en', 'fr'] as const) {
 
     expect((await page.goto(`${prefix}${woody}`))?.status()).toBe(200)
     await expect(page.getByRole('main')).toContainText(
-      locale === 'fr' ? 'deux autres membres de l’escorte' : 'two more of the detail',
+      locale === 'fr' ? 'deux autres gardes' : 'two more of the detail',
     )
     await expect(
       page.locator(`section.sources a[href="${prefix}/timeline#chapter-359"]`),

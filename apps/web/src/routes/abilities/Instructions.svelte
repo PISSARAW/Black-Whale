@@ -6,8 +6,11 @@
   import { previewViewModel } from '$lib/nen/abilityPresentation'
   import type { Power } from './catalogue'
   import type { PageData } from './$types'
-  let { power, presentation }: { power: Power; presentation?: PageData['presentations'][number] } =
-    $props()
+  let {
+    power,
+    presentation,
+    full = false,
+  }: { power: Power; full?: boolean; presentation?: PageData['presentations'][number] } = $props()
   let choice = $state('')
   const selected = $derived(
     presentation?.actions.find((a) => a.entry.id === choice) ??
@@ -33,7 +36,9 @@
       <p>{power.profile.instruction}</p>
       <p>{$t.abilities.cost(power.profile.cost)}</p>
       <nav>
-        <a href={$link('/abilities/' + power.id)}>{fr ? 'Dossier complet' : 'Full dossier'} →</a>
+        {#if !full}<a href={$link('/abilities/' + power.id)}
+            >{fr ? 'Dossier complet' : 'Full dossier'} →</a
+          >{/if}
         <a href={$link(power.id === 'contagion' ? '/tour/morena' : '/tour?hatsu=' + power.id)}
           >{$t.abilities.tryTour} →</a
         >

@@ -140,47 +140,48 @@ function describe(a: Entry, profile: Profile, language: number) {
   return { effect, scene, summary, note }
 }
 
-export function catalogue(data: Pick<PageData, 'abilities' | 'spoilerLimit'>, locale: Locale) {
+export function cataloguePower(a: Entry, locale: Locale, capped: boolean) {
   const language = locale === 'fr' ? 0 : 1
+  const original = !capped ? hatsuById(a.id) : null
+  const profile = original ? localizeHatsu(original, locale) : null
+  const { category, owner, name } = identity(a, profile, language)
+  const { effect, scene, summary, note } = describe(a, profile, language)
+  const search = normalizeHatsu(
+    [
+      a.name,
+      name,
+      owner,
+      category,
+      a.category,
+      summary,
+      note,
+      a.description,
+      profile?.rule,
+      profile?.cost,
+      ...a.sources,
+    ].join(' '),
+  )
+  return {
+    ...a,
+    profile,
+    name,
+    ownerId: a.owner,
+    owner,
+    category,
+    summary,
+    note,
+    search,
+    effect,
+    scene,
+    order: effect ? panelPowers.indexOf(effect) : panelPowers.length,
+  }
+}
+export function catalogue(data: Pick<PageData, 'abilities' | 'spoilerLimit'>, locale: Locale) {
   return data.abilities
-    .map((a) => {
-      const original = data.spoilerLimit === null ? hatsuById(a.id) : null
-      const profile = original ? localizeHatsu(original, locale) : null
-      const { category, owner, name } = identity(a, profile, language)
-      const { effect, scene, summary, note } = describe(a, profile, language)
-      const search = normalizeHatsu(
-        [
-          a.name,
-          name,
-          owner,
-          category,
-          a.category,
-          summary,
-          note,
-          a.description,
-          profile?.rule,
-          profile?.cost,
-          ...a.sources,
-        ].join(' '),
-      )
-      return {
-        ...a,
-        profile,
-        name,
-        ownerId: a.owner,
-        owner,
-        category,
-        summary,
-        note,
-        search,
-        effect,
-        scene,
-        order: effect ? panelPowers.indexOf(effect) : panelPowers.length,
-      }
-    })
+    .map((a) => cataloguePower(a, locale, data.spoilerLimit !== null))
     .sort((a, b) => a.order - b.order)
 }
-export type Power = ReturnType<typeof catalogue>[number]
+export type Power = ReturnType<typeof cataloguePower>
 export function matches(
   p: Power,
   { query, category, owner }: { query: string; category: string; owner: string },

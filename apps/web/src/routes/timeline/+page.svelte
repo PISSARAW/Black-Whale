@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArchiveReferences from './ArchiveReferences.svelte'
   import { tick, onMount } from 'svelte'
   import { readingPosition, syncAddress, readingSearch } from './readingPosition'
   import { nearestScene, viewQuery, sharedKey, adjacentPeriod } from './viewState'
@@ -379,6 +380,7 @@
         </aside>
       {/if}
       <div use:followCards={followScroll} class="reading-list">
+        <ArchiveReferences groups={data.references} />
         {#if chronological && items.length}
           <section class="chapter">
             <header class="chapter-header">

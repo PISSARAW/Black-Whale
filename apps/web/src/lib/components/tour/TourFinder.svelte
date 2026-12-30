@@ -21,6 +21,7 @@
    */
   import { onMount, tick } from 'svelte'
   import type { Ship } from '$lib/tour/blueprint'
+  import BusyNotice from './BusyNotice.svelte'
   import { findByKeywords } from '$lib/tour/looseSearch'
   import { LooseSearch } from '$lib/tour/pageLooseSearch.svelte'
   import { findPlaces, type Naming } from '$lib/tour/search'
@@ -179,9 +180,22 @@
     </button>
   </div>
 
-  <p class="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#FFFFF0]/40" aria-live="polite">
-    {status}
-  </p>
+  {#if loose.busy}
+    <BusyNotice
+      {locale}
+      retry={() => {
+        loose.clear()
+        loose.ask(query, locale)
+      }}
+    />
+  {:else}
+    <p
+      class="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#FFFFF0]/40"
+      aria-live="polite"
+    >
+      {status}
+    </p>
+  {/if}
 
   <ul class="max-h-[52vh] overflow-y-auto border-t border-[#222]">
     {#each rows as place, index (place.id)}

@@ -49,7 +49,9 @@ it('synchronizes mist and sunlight from globe to street', () => {
     clock(r).seek(h)
     const w = localWeather(city, { dt: 1, seconds: 0 }, { auto: true, night: false, rain: false })
     expect(w).toEqual(climate(h * 7.5, pin.at, r))
-    expect(w.darkness).toBeCloseTo([0, 24].includes(h) ? 0 : h === 6 ? 0.5 : 1)
+    // Only the equator on the reference meridian has a six-hour sunset year-round.
+    const reference = climate(h * 7.5, [0.5, 0.5], { ...r, centre: 0, noon: 0 })
+    expect(reference.darkness).toBeCloseTo([0, 24].includes(h) ? 0 : h === 6 ? 0.5 : 1)
   }
 })
 it('lights visible cities only', () => {

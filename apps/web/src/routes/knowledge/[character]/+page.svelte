@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { knowledgeFact } from '$lib/reading/knowledgeFact'
   import Seo from '$lib/components/Seo.svelte'
   import KnowledgeStatus from '$lib/components/perspective/KnowledgeStatus.svelte'
   import { displayName } from '$lib/utils/displayNames'
@@ -9,6 +10,9 @@
   let { data }: { data: PageData } = $props()
   let name = $derived(displayName(data.character.canonicalName, $locale))
 
+  const facts = $derived(
+    new Map(data.entries.map((entry) => [entry.id, knowledgeFact(entry, $locale)])),
+  )
   type Entry = PageData['entries'][number]
 
   /** The chapter span of a row, so a chip says when it held, not only that it did. */
@@ -62,11 +66,11 @@
     </h2>
 
     {#if data.entries.length}
-      <div class="grid sm:grid-cols-2 gap-2">
+      <div class="entries grid sm:grid-cols-2 gap-2">
         {#each data.entries as entry (entry.id)}
           <KnowledgeStatus
             state={entry.state}
-            label={`${entry.subject.label} — ${entry.predicate}`}
+            label={`${entry.subject.label} ${facts.get(entry.id)}`}
             details={details(entry)}
           />
         {/each}
@@ -89,7 +93,7 @@
               >--{$t.identity.enums.epistemicRelation[edge.relation] ?? edge.relation}--&gt;</span
             >
             <span class="text-[#e5c57a]">[{edge.to}]</span>
-            <span class="text-slate-500">{edge.predicate}</span>
+            <span class="predicate text-slate-500">{facts.get(edge.id)}</span>
           </li>
         {/each}
       </ul>

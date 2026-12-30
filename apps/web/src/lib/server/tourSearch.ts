@@ -6,7 +6,7 @@
  *
  * - **One question at a time.** A CPU model answers one request at once; a
  *   second visitor is told it is busy rather than queued behind the first, and
- *   the finder simply keeps saying nothing matched.
+ *   the finder offers to retry.
  * - **A memory.** The same question in the same language gets the same answer,
  *   so it is asked once per process.
  * - **A fixed prompt.** The vocabulary sits in the system message, identical
@@ -20,6 +20,7 @@
 import type { Locale } from '$lib/i18n/config'
 import { theShip } from '$lib/tour/blueprint'
 import {
+  foldWord,
   groundKeywords,
   LOOSE_KEYWORDS_MAX,
   vocabularyOf,
@@ -86,8 +87,8 @@ export function parseKeywords(raw: string | null): string[] {
 }
 
 /**
- * An interpreter bound to one way of asking. `ask` is `null` when no model is
- * configured, and every question is then answered `off`.
+ * Resolve common dining requests locally. Other questions need a model and
+ * return `off` when none is configured.
  */
 export function createInterpreter(ask: Asker | null) {
   const cache = new Map<string, string[]>()
@@ -112,10 +113,20 @@ export function createInterpreter(ask: Asker | null) {
   }
 
   return async function interpret(query: string, locale: Locale): Promise<Interpretation> {
-    if (!ask) return { status: 'off' }
     const text = query.trim().replace(/\s+/g, ' ')
     if (!worthAsking(text)) return { status: 'rejected' }
 
+    if (
+      /\b(?:repas|dejeuner|diner|manger|meal|breakfast|lunch|dinner|eat)\b/.test(foldWord(text))
+    ) {
+      const proposed =
+        locale === 'fr'
+          ? ['réfectoire', 'restaurant', 'cafétéria', 'cuisine']
+          : ['dining', 'restaurant', 'cafeteria', 'kitchen']
+      const keywords = groundKeywords({ query: text, proposed, vocabulary: vocabularyFor(locale) })
+      if (keywords.length) return { status: 'ok', keywords }
+    }
+    if (!ask) return { status: 'off' }
     const key = `${locale}:${text.toLowerCase()}`
     const known = cache.get(key)
     if (known) return { status: 'ok', keywords: known }

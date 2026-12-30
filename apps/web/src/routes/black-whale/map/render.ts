@@ -50,7 +50,10 @@ export function shipMap(edition: MapEdition, limit = Infinity) {
       to: name(row.to),
       kind: copy.links[kinds[row.type]],
       chapter: row.chapter,
-      href: guide && row.chapter >= 359 ? guide + '#ch-' + row.chapter : '/chapters/' + row.chapter,
+      href:
+        guide && row.chapter >= 359
+          ? guide + '#ch-' + row.chapter
+          : (code === 'fr' ? '/fr' : '') + '/chapters/' + row.chapter,
     }))
   return { edition, guide, decks, edges }
 }

@@ -98,7 +98,9 @@ export function createTourVisit(input: VisitInput) {
   const currentSpace = $derived(navigation.currentSpace)
   let sceneUnavailable = $state(false)
   const fallback = $derived(
-    sceneUnavailable ? tourFallback({ ship, navigation, eventId: input.cast.eventId }) : null,
+    sceneUnavailable
+      ? tourFallback({ ship, navigation, eventId: input.cast.eventId, url: input.url })
+      : null,
   )
   const availableLink = $derived(navigation.availableLink)
   const engaged = $derived(navigation.engaged)

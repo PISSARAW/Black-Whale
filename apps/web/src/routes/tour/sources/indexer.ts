@@ -1,4 +1,5 @@
-import { theShip, deckOf } from '$lib/tour/blueprint'
+import { references, visibleShip } from './sourceVisibility'
+import { deckOf } from '$lib/tour/blueprint'
 import type { Space, Structure, Provenance, Tier } from '$lib/tour/types'
 import { foldSearch, searchWords } from '$lib/search/text'
 
@@ -37,25 +38,10 @@ export const empty: Filter = { query: '', deck: '', proof: '', chapter: 0, kind:
 export type Mark = { saved?: boolean; note?: string; highlight?: boolean }
 export type Marks = Record<string, Mark>
 export type Chapters = Record<number, { name: string; readable: boolean }>
-export function references(source: string) {
-  const found = new Set<number>()
-  for (const match of source.matchAll(
-    /\b(?:chs?\.?|chapters?|chap\.?)\s*(\d{3})\b((?:\s*(?:to|and|[,&–—-])\s*\d{3}\b)*)/gi,
-  )) {
-    let n = +match[1]
-    found.add(n)
-    for (const next of match[2].matchAll(/(to|and|[,&–—-])\s*(\d{3})/gi)) {
-      const end = +next[2]
-      if (/to|[–—-]/i.test(next[1]) && end - n < 50) for (let i = n + 1; i < end; i++) found.add(i)
-      found.add(end)
-      n = end
-    }
-  }
-  return [...found].sort((a, b) => a - b)
-}
+export { references } from './sourceVisibility'
 
-export function catalogue(fr: boolean) {
-  const ship = theShip()
+export function catalogue(fr: boolean, limit: number | null = null) {
+  const ship = visibleShip(limit)
   const name = (v: { name: string; nameFr: string }) => (fr ? v.nameFr : v.name)
   const rows: Entry[] = []
   const byRoom = new Map<string, Entry[]>()

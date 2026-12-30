@@ -7,9 +7,8 @@
   import { link } from '$lib/i18n'
   import { Fullscreen } from '$lib/tour/fullscreen.svelte'
   import {
-    catalogue,
+    type Library,
     empty,
-    featured,
     type Chapters,
     type Marks,
     type Mark,
@@ -22,13 +21,12 @@
   import Lineage from './Lineage.svelte'
   import Icon from './Icon.svelte'
 
-  let { fr, chapters }: { fr: boolean; chapters: Chapters } = $props()
-  const lib = $derived(catalogue(fr))
+  let { fr, chapters, lib }: { fr: boolean; chapters: Chapters; lib: Library } = $props()
   const params = untrack(() => page.url.searchParams)
   const deepLink = untrack(
     () => lib.byId.get(params.get('object') ?? '') ?? lib.byId.get(params.get('space') ?? ''),
   )
-  let id = $state(deepLink?.id ?? featured[0])
+  let id = $state(deepLink?.id ?? untrack(() => lib.rows[0].id))
   const entry = $derived(lib.byId.get(id) ?? lib.rows[0])
   const initial = params.get('view')
   let mode = $state<Mode>(initial === 'deck' || initial === 'graph' ? initial : 'room')

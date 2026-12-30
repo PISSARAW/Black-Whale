@@ -137,7 +137,7 @@
     const eventId = $page.url.searchParams.get('eventId')
     const linkedRoom = $page.url.searchParams.get('space')
     if (!linkedRoom || !eventId || eventId !== $page.data.cast?.eventId) return null
-    return tourFallback({ ship: scene.ship, navigation, eventId }).mapHref
+    return tourFallback({ ship: scene.ship, navigation, eventId, url: $page.url }).mapHref
   })
 
   function visitRouteStep(step: TserriednichRouteStep) {

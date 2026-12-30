@@ -31,8 +31,10 @@ it('samples all visible destinations from the same globe and resets on chapter c
   expect(region(catalogue(39, true)).layers).toBeUndefined()
 })
 it('keeps a shared clock and weather front when moving between sites', () => {
-  const city = located(atlas, atlas.pins[0]!)
-  const other = located(atlas, { ...atlas.pins[1]!, at: city.anchor!.at })
+  // At the equator and the reference meridian, six hours after noon is sunset.
+  const equator = { ...atlas, centre: 0 }
+  const city = located(equator, { ...atlas.pins[0]!, at: [0.5, 0.5] })
+  const other = located(equator, { ...atlas.pins[1]!, at: city.anchor!.at })
   const controls = { auto: true, night: false, rain: false }
   const a = localWeather(city, { dt: 45, seconds: 0 }, controls)
   const b = localWeather(other, { dt: 0, seconds: 0 }, controls)

@@ -2,11 +2,11 @@
   import { tick, onDestroy } from 'svelte'
   import { locale } from '$lib/i18n'
   import { localizePath } from '$lib/i18n/config'
-  import { page } from '$app/stores'
   import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
-  import { catalogue, categories, filters, type Category } from './catalogue'
+  import { categories, filters, type Category } from './catalogue'
   import Icon from './Icon.svelte'
 
+  export let total: number
   export let filter: Category
   export let query: string
   export let studio: boolean
@@ -40,8 +40,7 @@
   $: fr = $locale === 'fr'
   $: short = width < 438 || (width > 655 && width < 832)
   $: otherLanguage =
-    localizePath('/nen-archive', fr ? 'en' : 'fr') +
-    ($page.data.spoilerFilter?.limit == null ? '?entry=' + encodeURIComponent(selectedId) : '')
+    localizePath('/nen-archive', fr ? 'en' : 'fr') + ('?entry=' + encodeURIComponent(selectedId))
   function dismiss() {
     panel = null
     help = false
@@ -229,7 +228,7 @@
     <div class="nd-flyout" id="nd-drawer">
       <div class="nd-brand">
         <span class="nd-emblem"><VoyageIcon name="ship" size={33} /></span><strong>NenDex</strong
-        ><small>{catalogue.length} {fr ? 'fiches' : 'entries'}</small>
+        ><small>{total} {fr ? 'fiches' : 'entries'}</small>
       </div>
       <button
         onclick={() => {
@@ -239,8 +238,8 @@
           if (!grid) toggleGrid()
         }}
         ><Icon name="grid" />{fr
-          ? 'Voir les ' + catalogue.length + ' fiches'
-          : 'Browse all ' + catalogue.length + ' entries'}</button
+          ? 'Voir les ' + total + ' fiches'
+          : 'Browse all ' + total + ' entries'}</button
       >
       <button onclick={commands}
         ><Icon name="keyboard" />{fr ? 'Commande vocale ou texte' : 'Voice or text command'}</button

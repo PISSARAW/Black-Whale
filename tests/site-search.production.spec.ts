@@ -111,6 +111,7 @@ test('opening a known ability under a cap does not reveal later catalogue prose'
 
 async function open(page: Page, path: string, french: boolean) {
   await page.goto(path)
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
   await page.keyboard.press('ControlOrMeta+k')
   const dialog = page.getByRole('dialog', {
     name: french ? 'Navigation rapide' : 'Quick navigation',
@@ -124,7 +125,7 @@ test('French global search works from a catalogue page and opens a real result',
   page,
 }, testInfo) => {
   const dialog = await open(page, '/fr/characters', true)
-  const input = dialog.getByRole('textbox')
+  const input = dialog.getByRole('combobox')
   await input.fill('Quels pouvoirs reposent sur la manipulation ?')
   const pending = page.waitForResponse(
     (r) => new URL(r.url()).pathname === '/search' && r.request().method() === 'POST',
@@ -133,9 +134,9 @@ test('French global search works from a catalogue page and opens a real result',
   const body = (await (await pending).json()) as SearchResponse
   expect(body.mode).toBe('ai')
   expect(body.results.length).toBeGreaterThan(0)
-  await expect(dialog.locator('.site-search ol button').first()).toBeVisible()
+  await expect(dialog.getByRole('option').first()).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('global-search-fr.png') })
-  await dialog.locator('.site-search ol button').first().click()
+  await dialog.getByRole('option').first().click()
   await expect(page).toHaveURL(new RegExp(`/fr${body.results[0].href}$`))
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
@@ -144,14 +145,14 @@ test('English keyboard search opens the first semantic result from the timeline'
   page,
 }) => {
   const dialog = await open(page, '/timeline', false)
-  const input = dialog.getByRole('textbox')
+  const input = dialog.getByRole('combobox')
   await input.fill('Find powers using rubber and chewing gum')
   const pending = page.waitForResponse(
     (r) => new URL(r.url()).pathname === '/search' && r.request().method() === 'POST',
   )
   await input.press('Enter')
   expect((await (await pending).json()).mode).toBe('ai')
-  await expect(dialog.locator('.site-search ol button').first()).toContainText('Bungee Gum')
+  await expect(dialog.getByRole('option').first()).toContainText('Bungee Gum')
   await input.press('Enter')
   await expect(page).toHaveURL(/\/abilities\/bungee-gum$/)
 })
@@ -160,20 +161,21 @@ test('the palette does not retain full-canon results after changing the chapter'
   page,
 }) => {
   let dialog = await open(page, '/fr/about', true)
-  await dialog.getByRole('textbox').fill('Komiya')
+  await dialog.getByRole('combobox').fill('Komiya')
   let pending = page.waitForResponse((r) => new URL(r.url()).pathname === '/search')
-  await dialog.getByRole('textbox').press('Enter')
+  await dialog.getByRole('combobox').press('Enter')
   expect(
     (await (await pending).json()).results.some((r: { id: string }) => r.id === 'character:komiya'),
   ).toBe(true)
   await cap(page.request, 399)
   await page.reload()
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
   await page.keyboard.press('ControlOrMeta+k')
   dialog = page.getByRole('dialog', { name: 'Navigation rapide', exact: true })
   await expect(dialog.locator('.site-search ol')).toHaveCount(0)
-  await dialog.getByRole('textbox').fill('Komiya')
+  await dialog.getByRole('combobox').fill('Komiya')
   pending = page.waitForResponse((r) => new URL(r.url()).pathname === '/search')
-  await dialog.getByRole('textbox').press('Enter')
+  await dialog.getByRole('combobox').press('Enter')
   const body = await (await pending).json()
   expect(body.spoilerLimit).toBe(399)
   expect(JSON.stringify(body)).not.toContain('Komiya')
@@ -183,13 +185,14 @@ test('the palette does not retain full-canon results after changing the chapter'
 test('global search is reachable from the mobile navigation menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/fr/abilities')
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
   await page.locator('.menu-toggle').click()
   await page.locator('.menu-search').click()
   const dialog = page.getByRole('dialog', { name: 'Navigation rapide', exact: true })
-  await expect(dialog.getByRole('textbox')).toBeFocused()
-  await dialog.getByRole('textbox').fill('Kurapika')
-  await dialog.getByRole('textbox').press('Enter')
-  await expect(dialog.locator('.site-search ol button').first()).toContainText('Kurapika')
-  await dialog.locator('.site-search ol button').first().click()
+  await expect(dialog.getByRole('combobox')).toBeFocused()
+  await dialog.getByRole('combobox').fill('Kurapika')
+  await dialog.getByRole('combobox').press('Enter')
+  await expect(dialog.getByRole('option').first()).toContainText('Kurapika')
+  await dialog.getByRole('option').first().click()
   await expect(page).toHaveURL(/\/fr\/characters\/kurapika$/)
 })

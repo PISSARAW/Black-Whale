@@ -16,7 +16,8 @@ it('registers a metre on both atlas projections at every published approach', ()
   const size = { width: 1080, height: 760 }
   const camera = new PerspectiveCamera(67, size.width / size.height, 0.045, 18000)
   const model = { at: [7, -18, 0] } as Original
-  expect(atlas.pins).toHaveLength(196)
+  expect(atlas.pins).toHaveLength(197)
+  expect(atlas.pins.map((pin) => pin.id)).toContain('sector-passenger-chart')
   for (const pin of atlas.pins) {
     const anchor = located(atlas, pin).anchor!
     for (const flat of [true, false]) {

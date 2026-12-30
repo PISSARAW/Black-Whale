@@ -1,3 +1,4 @@
+import { preloadBudget, boundLinkHeader } from '$lib/server/preloadBudget'
 import { creatorEditionFor, theoryPageEdition, theoryTag } from '$lib/i18n/theoryPath'
 import { isArabicWalk, isPortugueseWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { error, type Handle, type HandleServerError } from '@sveltejs/kit'
@@ -161,6 +162,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     { locale, path, method: event.request.method },
     () =>
       resolve(event, {
+        preload: preloadBudget(),
         transformPageChunk: ({ html }) =>
           localizeHtml(html, lang, !!creatorEditionFor(event.url.pathname)),
       }),
@@ -185,6 +187,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   if (process.env.NODE_ENV === 'production') {
     response.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains')
   }
+  boundLinkHeader(response.headers)
   return response
 }
 

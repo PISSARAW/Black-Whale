@@ -4,7 +4,7 @@
   import { readingPosition, syncAddress, readingSearch } from './readingPosition'
   import { nearestScene, viewQuery, sharedKey, adjacentPeriod } from './viewState'
   import { filterQuery, readFilters, isCharacter } from './readingFilters'
-  import { timelineContext } from '$lib/reading/timelineLinks'
+  import { timelineContext, timelineEvent } from '$lib/reading/timelineLinks'
   import { mobileReading } from './mobileReading'
   import { dayChanges, intervals } from './timeScale'
   import './reading.css'
@@ -282,7 +282,7 @@
 {#snippet sources(scene: Scene)}
   <nav class="ship-sources" aria-label={fr ? 'Liens de la scène' : 'Scene links'}>
     {#if scene.event.publicId}
-      <a data-hatsu-pass href={$link('/events/' + scene.event.publicId)}
+      <a data-hatsu-pass href={$link(timelineEvent(scene.event.publicId, search))}
         >{fr ? 'Citer cet événement' : 'Cite this event'} →</a
       >
       <a

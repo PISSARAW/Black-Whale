@@ -1,0 +1,244 @@
+.archive-reader:is([data-archive-view='clash'], [data-archive-view='fighter']) {
+  --link: #ffda84;
+  background:
+    linear-gradient(#080f1722 45%, #080f17) center top / 100% 570px no-repeat,
+    linear-gradient(90deg, #050e19f5 4%, #071326ae 46%, #07101f22) center top / 100% 570px no-repeat,
+    url('/nen-academy/clash/arena.webp') center top / auto 570px repeat-x,
+    #080f17;
+}
+.archive-reader .clash-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px clamp(14px, 3vw, 34px);
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.archive-reader .clash-nav a {
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.archive-reader .clash-nav a:last-child {
+  margin-left: auto;
+  color: var(--link);
+}
+.archive-reader .clash-nav a:hover {
+  text-decoration: underline;
+}
+.roster-intro,
+.fighter-hero {
+  margin: clamp(32px, 5vw, 68px) 0 clamp(38px, 5vw, 68px);
+}
+.roster-intro > p {
+  max-width: 60ch;
+}
+.fighter-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+.fighter-hero h2 {
+  color: var(--link);
+  margin-bottom: 8px;
+}
+.fighter-hero p + p {
+  margin-top: 12px;
+}
+.fighter-hero .ar-actions {
+  margin-bottom: 0;
+}
+.fighter-photo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+}
+.fighter-hero .fighter-photo {
+  flex: 0 0 min(28%, 300px);
+  aspect-ratio: 1;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  box-shadow: 0 12px 44px #0005;
+}
+.roster-tools,
+.roster-empty {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  grid-column: 1/-1;
+}
+.roster-tools input {
+  max-width: 300px;
+}
+.roster-tools span {
+  color: var(--link);
+  font-variant-numeric: tabular-nums;
+}
+.fighter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 198px), 1fr));
+  gap: 18px;
+  padding: 0;
+  list-style: none;
+  margin-top: 16px;
+}
+.fighter-list a {
+  display: block;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background: #101d2c;
+}
+.fighter-list a:hover,
+.fighter-list a:focus-visible {
+  border-color: var(--link);
+  background: #1b2b3c;
+}
+.fighter-list .fighter-photo {
+  aspect-ratio: 1.26;
+}
+.fighter-label {
+  padding: 14px 16px 18px;
+  display: grid;
+  gap: 5px;
+}
+.fighter-label strong {
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.fighter-label span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.move-sheet {
+  margin: 24px 0;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #101b28;
+  font-variant-numeric: tabular-nums;
+}
+.move-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.move-sheet th,
+.move-sheet td {
+  padding: 14px clamp(10px, 1.55vw, 20px);
+}
+.move-sheet th {
+  font-size: 14px;
+  color: var(--muted);
+  background: #192838;
+}
+.move-sheet td {
+  border-top: 1px solid var(--edge);
+}
+.move-sheet tr:hover {
+  background: #ffffff08;
+}
+.move-sheet kbd {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid #ffffff38;
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 14px;
+  background: #233447;
+}
+.move-sheet td:last-child {
+  color: var(--link);
+  font-weight: 650;
+}
+.archive-reader .fighter-hero + h2 + p {
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .fighter-hero {
+    display: block;
+  }
+  .fighter-hero .fighter-photo {
+    width: clamp(112px, 30vw, 190px);
+    margin-bottom: 22px;
+  }
+  .archive-reader .clash-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .archive-reader .clash-nav a:last-child {
+    margin-left: 0;
+  }
+  .move-sheet thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .move-sheet tbody {
+    display: block;
+  }
+  .move-sheet tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    gap: 14px 4px;
+    padding: 16px 12px;
+  }
+  .move-sheet tr + tr {
+    border-top: 1px solid var(--edge);
+  }
+  .move-sheet td {
+    border: 0;
+    padding: 0;
+    text-align: center;
+  }
+  .move-sheet td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: clamp(10px, 2.8vw, 13px);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .move-sheet .move-name {
+    grid-column: span 2;
+    text-align: left;
+    font-weight: 600;
+  }
+  .move-sheet .move-input {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .move-sheet .move-name + .move-input {
+    grid-column: span 2;
+    text-align: right;
+  }
+}
+@media (max-width: 560px) {
+  .roster-tools input {
+    max-width: none;
+  }
+  .fighter-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fighter-label {
+    padding: 12px;
+  }
+  .fighter-label strong {
+    font-size: 17px;
+  }
+  .fighter-label span {
+    font-size: 13px;
+  }
+}

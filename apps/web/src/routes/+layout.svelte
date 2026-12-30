@@ -119,7 +119,9 @@
         '/abilities/[slug]',
         '/theories',
         '/theories/[slug]',
+        '/mysteries',
         '/mysteries/[slug]',
+        '/theories/backtest',
         '/theories/arena',
         '/theories/arena/[comparison]',
       ].includes($page.route.id ?? '') ||

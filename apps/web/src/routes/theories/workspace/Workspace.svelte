@@ -1,6 +1,7 @@
 <script lang="ts">
   import { theoryLabel } from './labels'
-  import { base } from '$app/paths'
+  import DisplayOptions from './DisplayOptions.svelte'
+  import Landscape from './Landscape.svelte'
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
   import { onMount } from 'svelte'
@@ -12,7 +13,7 @@
   import { foldSearch } from '$lib/search/text'
   import type { PageData } from '../$types'
   import Portrait from './Portrait.svelte'
-  import { settings, temporary, update } from './preferences'
+  import { settings, temporary } from './preferences'
   import Icon from './Icon.svelte'
   import CoverDefinitions from './CoverDefinitions.svelte'
   import './workspace.css'
@@ -100,16 +101,6 @@
   const earth = $derived($settings.scene === 'earth')
   const listing = $derived('/theories?chapter=' + chapter)
   const duel = $derived(arenaPath ?? '/theories/arena?chapter=' + chapter)
-  const themeLabel = $derived(
-    $settings.night
-      ? fr
-        ? 'Mode jour'
-        : $theoryLabel('Light mode')
-      : fr
-        ? 'Mode nuit'
-        : $theoryLabel('Dark mode'),
-  )
-  const sceneLabel = $derived(earth ? 'La Traversée' : 'Hunter Earth')
   const notebook = $derived(reading !== undefined)
   const searchLabel = $derived(
     notebook
@@ -191,12 +182,7 @@
   class:scenic={hidden}
   class:earth
 >
-  <div class="bw-landscape" aria-hidden="true">
-    <img
-      src={base + (earth ? '/earth/globe-preview.webp' : '/voyage/la-traversee-affiche.webp')}
-      alt=""
-    />
-  </div>
+  <Landscape {earth} />
   <CoverDefinitions />
   <div class="bw-width" class:with-panel={!!active}>
     <div class="bw-tools" class:searching>
@@ -289,20 +275,7 @@
           >
         </nav>
       {/if}
-      <div class="bw-pill bw-options">
-        <button
-          title={sceneLabel}
-          aria-label={sceneLabel}
-          onclick={() => update(() => ({ scene: earth ? 'sea' : 'earth' }))}
-          ><Icon name={earth ? 'ship' : 'globe'} /></button
-        >
-        <button
-          title={themeLabel}
-          aria-label={themeLabel}
-          onclick={() => update((s) => ({ night: !s.night }))}
-          ><Icon name={$settings.night ? 'sun' : 'moon'} /></button
-        >
-      </div>
+      <DisplayOptions />
     </div>
     <div class="bw-content" inert={hidden}>
       {#if active}

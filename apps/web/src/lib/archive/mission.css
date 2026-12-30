@@ -1,0 +1,34 @@
+.archive-reader .mission {
+  display: flex;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #101e2eee;
+  border: 1px solid var(--edge);
+  margin-top: clamp(24px, 4vw, 46px);
+  box-shadow: 0 18px 64px #01081144;
+}
+.mission .mission-image {
+  position: relative;
+  flex: 0 1 43%;
+  min-width: 0;
+}
+.mission .mission-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mission .mission-body {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(22px, 3.2vw, 40px);
+}
+@media (max-width: 900px) {
+  .archive-reader .mission {
+    display: block;
+  }
+  .mission .mission-image {
+    min-height: clamp(180px, 40vw, 340px);
+  }
+}

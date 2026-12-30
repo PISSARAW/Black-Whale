@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Section from '$lib/archive/Section.svelte'
+  import Portrait from '../characters/Portrait.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale } from '$lib/i18n'
   import { readingCopy } from '$lib/reading/copy'
@@ -16,11 +18,25 @@
   const reading = $derived(readingCopy[$locale])
 </script>
 
+{#snippet scene(source: PageData['reader'][number]['source'])}
+  <div class="scene">
+    <span class="meta">{copy.source}</span>
+    {#if source.kind === 'event'}
+      <a href={$link(source.href)}>{source.label}</a>
+    {:else}
+      <strong>{source.label}</strong>
+      <a href={$link(source.href)}>{copy.chapterSource}</a>
+    {/if}
+  </div>
+{/snippet}
+
 <Seo title={copy.title} description={copy.intro} />
 
-<div class="knowledge-page">
+<Section view="knowledge">
   <header>
-    <a href={$link(parallelTimelinePath(data.chapter))}>{parallelCopy[$locale].title}</a>
+    <a class="ar-tag" href={$link(parallelTimelinePath(data.chapter))}
+      >← {parallelCopy[$locale].title}</a
+    >
     <h1>{copy.title}</h1>
     <p>{copy.intro}</p>
   </header>
@@ -57,24 +73,12 @@
             {/each}
           </select>
         </label>
-        <button type="submit">{copy.show}</button>
+        <button class="ar-primary" type="submit">{copy.show}</button>
       {/key}
     </form>
   {:else}
     <p>{reading.cap} {data.max}.</p>
   {/if}
-
-  {#snippet scene(source: PageData['reader'][number]['source'])}
-    <div class="scene">
-      <span class="meta">{copy.source}</span>
-      {#if source.kind === 'event'}
-        <a href={$link(source.href)}>{source.label}</a>
-      {:else}
-        <strong>{source.label}</strong>
-        <a href={$link(source.href)}>{copy.chapterSource}</a>
-      {/if}
-    </div>
-  {/snippet}
 
   {#each data.facts as fact (fact.id)}
     <section class="fact" id="knowledge-{fact.id}">
@@ -83,17 +87,20 @@
         {#each fact.edges as edge (edge.id)}
           <li class="edge">
             <div class="observer">
-              <a
-                href={$link(
-                  readingKnowledgePath(data.chapter, {
-                    story: parseStoryline(data.story),
-                    actor: edge.actor.id,
-                  }),
-                )}
-              >
-                <strong>{edge.actor.name}</strong>
-              </a>
-              <span class="meta">{edge.storyLabel}</span>
+              <Portrait id={edge.actor.id} name={edge.actor.name} />
+              <div>
+                <a
+                  href={$link(
+                    readingKnowledgePath(data.chapter, {
+                      story: parseStoryline(data.story),
+                      actor: edge.actor.id,
+                    }),
+                  )}
+                >
+                  <strong>{edge.actor.name}</strong>
+                </a>
+                <span class="meta">{edge.storyLabel}</span>
+              </div>
             </div>
             <div class="acquisition">
               <strong>{reading.states[edge.state]}</strong>
@@ -123,148 +130,170 @@
   {/if}
 
   {#if !data.facts.length && !data.reader.length}
-    <p>{copy.empty}</p>
+    {#if data.options.length && data.chapter < data.first}
+      <aside>
+        <h2>{$locale === 'fr' ? 'Où en es-tu dans ta lecture ?' : 'How far have you read?'}</h2>
+        <p>
+          {$locale === 'fr'
+            ? 'Choisis le dernier chapitre que tu as lu pour afficher les informations connues à ce moment du récit.'
+            : 'Select the last chapter you read to see what the characters knew at that point in the story.'}
+        </p>
+      </aside>
+    {:else}
+      <p>{copy.empty}</p>
+    {/if}
   {/if}
-</div>
+</Section>
 
 <style>
-  .knowledge-page {
-    max-width: 77rem;
-    margin-inline: auto;
-    padding: clamp(1.25rem, 5vw, 4rem);
-    color: var(--ink);
+  aside {
+    padding: clamp(20px, 3vw, 36px);
+    border-left: 3px solid var(--link);
+    background: linear-gradient(90deg, #162b41, transparent);
   }
-
-  h1 {
-    font-size: clamp(2.2rem, 6vw, 3.75rem);
-    line-height: 1.15;
-    margin-block: 0.6rem;
+  aside p {
+    margin: 10px 0 0;
   }
-  h2 {
-    font-size: clamp(1.18rem, 2.4vw, 1.55rem);
-    line-height: 1.35;
+  header {
+    margin-bottom: 28px;
   }
-  p {
-    margin-block: 0.45rem;
-  }
-  a {
-    color: var(--accent-gold-bright);
-    text-underline-offset: 0.18em;
-    overflow-wrap: anywhere;
-  }
-
   form {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1.25fr auto;
+    gap: 16px;
     align-items: end;
-    gap: 0.75rem;
-    margin-block: 1.35rem 2rem;
+    padding: 20px;
+    background: #0b152399;
+    border: 1px solid var(--edge);
+    border-radius: 20px;
+    margin-bottom: 40px;
   }
-
   label {
     display: grid;
-    gap: 0.4rem;
+    gap: 6px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 14px;
   }
-  select,
-  button {
-    background: var(--surface-void);
-    color: inherit;
-    border: 1px solid var(--line-default);
-    padding: 0.55rem 0.8rem;
-    min-height: 44px;
-    max-width: 100%;
-    font: inherit;
+  select {
+    font-size: 16px;
   }
-
-  button {
-    color: var(--accent-gold-bright);
-    cursor: pointer;
+  section {
+    margin-top: 42px;
   }
-  :is(a, button, select):focus-visible {
-    outline: 2px solid var(--accent-gold-bright);
-    outline-offset: 3px;
+  section:target h2 {
+    color: var(--link);
   }
-
-  .fact {
-    scroll-margin-block-start: 5rem;
-    margin-block: 1.25rem;
-    border: 1px solid var(--line-default);
-    border-top: 2px solid var(--accent-gold-bright);
-    padding: clamp(0.65rem, 2vw, 1rem);
-  }
-
   ul {
     list-style: none;
     padding: 0;
-    margin: 0.65rem 0 0;
+    margin-top: 16px;
+    border-block: 1px solid var(--edge);
+  }
+  li {
+    display: grid;
+    align-items: start;
+    gap: 12px 30px;
+    padding: 22px 0;
+  }
+  li + li {
+    border-top: 1px solid var(--edge);
   }
   .edge {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.45fr) minmax(0, 1.1fr);
-    gap: 1rem;
-    margin-block: 0.5rem;
+    grid-template-columns: 1fr 1.25fr 1fr;
   }
-
-  .observer,
-  .acquisition,
-  .scene {
+  .observer {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.55rem 0.65rem;
-    background: var(--surface-void);
-    border: 1px solid var(--line-default);
-    min-width: 0;
+    align-items: center;
+    gap: 12px;
   }
-
-  .observer,
+  .observer :global(.bw-avatar) {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #22364d;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .meta {
+    font-size: 14px;
+    display: block;
+    color: var(--muted);
+  }
+  .scene a,
+  .scene strong {
+    display: block;
+  }
+  .scene {
+    font-size: 15px;
+  }
   .acquisition {
     position: relative;
+    padding-left: 18px;
   }
-  .observer::after,
-  .acquisition::after {
+  .acquisition::before {
     content: '';
     position: absolute;
-    top: 50%;
-    inset-inline-end: calc(-1rem - 1px);
-    width: 1rem;
-    border-top: 1px solid var(--line-default);
-  }
-
-  .meta {
-    color: var(--text-secondary);
-    font-size: 0.86rem;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 0 0 4px #99d5ff19;
   }
   .acquisition p {
-    margin-block: 0.15rem;
+    margin-top: 6px;
   }
-
   .reader {
-    margin-block-start: 2rem;
+    border-radius: 20px;
+    background: var(--panel);
+    padding: clamp(16px, 3vw, 32px);
+  }
+  .reader ul {
+    border-bottom: none;
   }
   .reader li {
-    padding: 0.65rem 0.85rem;
-    margin-block: 0.55rem;
-    border: 1px solid var(--line-default);
+    grid-template-columns: 1.6fr 1fr;
   }
   .reader .scene {
-    margin-top: 0.5rem;
+    grid-column: 2;
+    grid-row: 1/3;
   }
-
-  @media (max-width: 700px) {
-    label {
-      width: 100%;
+  .reader p {
+    color: var(--ink);
+  }
+  @media (max-width: 900px) {
+    form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .edge {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
+      gap: 18px;
     }
-    .edge > div + div {
-      border-top: 0;
+  }
+  @media (max-width: 700px) {
+    .edge,
+    .reader li {
+      grid-template-columns: 1fr;
     }
-    .observer::after,
-    .acquisition::after {
-      display: none;
+    .reader .scene {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .edge .scene {
+      margin-left: 18px;
+    }
+  }
+  @media (max-width: 540px) {
+    form {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 16px;
     }
   }
 </style>

@@ -24,7 +24,7 @@
 <section id="explore" aria-labelledby="explore-heading">
   <h2 id="explore-heading">{name || 'Clash'} · Explore Black Whale</h2>
   {#if connections}
-    <div class="clash-actions">
+    <div class="ar-actions">
       <a href={$link('/characters/' + connections.slug)}
         >{fr ? 'Fiche du personnage' : 'Character profile'}</a
       >
@@ -67,24 +67,26 @@
 
 <style>
   section {
-    margin-top: 2rem;
-    scroll-margin-top: 6rem;
+    margin-top: clamp(40px, 6vw, 80px);
   }
   nav {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 1.25rem;
-    border-block: 1px solid #c6a87755;
-    padding: 1.25rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 22px;
+    border-block: 1px solid var(--edge);
+    margin-top: 24px;
+    padding: 24px 0;
   }
   nav div {
     display: grid;
     align-content: start;
   }
   nav strong {
-    margin-bottom: 0.4rem;
+    margin-bottom: 8px;
+    font-size: 17px;
   }
   nav a {
-    padding: 0.45rem 0;
+    padding: 6px 0;
+    font-size: 15px;
   }
 </style>

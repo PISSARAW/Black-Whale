@@ -1,0 +1,132 @@
+.archive-reader {
+  --ink: #f5f9ff;
+  --muted: #b7c8db;
+  --edge: #bbdbfa33;
+  --link: #99d5ff;
+  --panel: #132233;
+  color: var(--ink);
+  color-scheme: dark;
+  background:
+    linear-gradient(180deg, #080f1777, #080f17 100%) center top / 100% 560px no-repeat,
+    url('../../routes/chapters/art/dusk.webp') center top / max(100%, 1000px) 560px no-repeat,
+    #080f17;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + clamp(24px, 3vw, 48px)) 5% clamp(60px, 9vw, 124px);
+  font:
+    400 16px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.archive-reader[data-archive-view='earth'] {
+  background:
+    radial-gradient(ellipse at 75% 30%, #1743775c, transparent 55%),
+    linear-gradient(transparent, #080f17 92%), url('../earth/stars.svg'), #060c15;
+}
+.archive-inner {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.archive-reader :where(h1, h2, h3, p, ul) {
+  margin: 0;
+  font-family: inherit;
+}
+.archive-reader h1 {
+  font-family: inherit;
+  font-weight: 680;
+  font-size: clamp(38px, 5.2vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  margin: 12px 0 18px;
+}
+.archive-reader h2 {
+  font-family: inherit;
+  font-weight: 640;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.archive-reader p {
+  color: var(--muted);
+  max-width: 72ch;
+}
+.archive-reader .ar-tag {
+  color: var(--link);
+  font-weight: 650;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.archive-reader a {
+  color: var(--link);
+  text-underline-offset: 0.22em;
+}
+.archive-reader a:hover {
+  color: white;
+}
+.archive-reader :is(input, select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: #0b1523cf;
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 46px;
+}
+.archive-reader :focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.archive-reader .ar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 24px;
+}
+.archive-reader :is(.ar-primary, .ar-actions a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 32px;
+  border: 1px solid var(--edge);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #152536c9;
+  text-decoration: none;
+  cursor: pointer;
+}
+.archive-reader :is(.ar-primary, .ar-actions a:first-child) {
+  background: var(--link);
+  color: #071321;
+}
+.archive-reader :is(.ar-primary, .ar-actions a):hover {
+  background: white;
+  color: #071321;
+}
+.archive-reader :where([id]) {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+@media (max-width: 600px) {
+  .archive-reader {
+    font-size: 15px;
+    padding-inline: 4.5%;
+  }
+  .archive-reader :is(input, select) {
+    font-size: 16px;
+  }
+  .archive-reader :is(.ar-primary, .ar-actions a) {
+    font-size: 14px;
+    padding-inline: 16px;
+  }
+}

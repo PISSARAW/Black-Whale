@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Section from '$lib/archive/Section.svelte'
+  import FightRosterPortrait from '$lib/components/fighting/FightRosterPortrait.svelte'
+  import '$lib/clash/roster.css'
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
   import ClashExplore from '$lib/clash/ClashExplore.svelte'
@@ -40,34 +43,41 @@
     },
   }}
 />
-<section class="clash-guide">
+<Section view="fighter">
   <ClashNav />
-  <p class="clash-tag">Black Whale Clash · Hunter × Hunter</p>
-  <h1>{f.name}</h1>
-  {#if f.special}<h2>{f.special}</h2>
-    <p>{f.mechanic}</p>
-  {:else}<p>
-      {fr
-        ? 'Seules les commandes de base sont visibles avec ta limite de lecture.'
-        : 'Your chapter limit shows only basic inputs.'}
-    </p>{/if}
-  {#if f.finisher}<p>
-      <strong>{fr ? 'Condition du coup final' : 'Finisher requirement'} · </strong>{f.finisher}
-    </p>{/if}
-  <div class="clash-actions">
-    <a href={$link('/nen-simulator?fighter=' + f.id)}
-      >{fr ? 'Simuler un échange' : 'Simulate an exchange'} →</a
-    ><a href={$link('/abilities#compare')}
-      >{fr ? 'Comparer les pouvoirs du manga' : 'Compare manga abilities'}</a
-    >
-  </div>
+  <header class="fighter-hero">
+    {#if f.special}
+      <div class="fighter-photo"><FightRosterPortrait id={f.id} /></div>
+    {/if}
+    <div>
+      <p class="ar-tag">Black Whale Clash · Hunter × Hunter</p>
+      <h1>{f.name}</h1>
+      {#if f.special}<h2>{f.special}</h2>
+        <p>{f.mechanic}</p>
+      {:else}<p>
+          {fr
+            ? 'Seules les commandes de base sont visibles avec ta limite de lecture.'
+            : 'Your chapter limit shows only basic inputs.'}
+        </p>{/if}
+      {#if f.finisher}<p>
+          <strong>{fr ? 'Condition du coup final' : 'Finisher requirement'} · </strong>{f.finisher}
+        </p>{/if}
+      <div class="ar-actions">
+        <a href={$link('/nen-simulator?fighter=' + f.id)}
+          >{fr ? 'Simuler un échange' : 'Simulate an exchange'} →</a
+        ><a href={$link('/abilities#compare')}
+          >{fr ? 'Comparer les pouvoirs du manga' : 'Compare manga abilities'}</a
+        >
+      </div>
+    </div>
+  </header>
   <h2>{fr ? 'Commandes et temps de combat' : 'Inputs and frame data'}</h2>
   <p>
     {fr
       ? 'Démarrage et récupération en images, dégâts de base avant les effets de situation. Ces valeurs sont propres au jeu.'
       : 'Startup and recovery are measured in frames. Damage is the base value before situational effects. All values are game-specific.'}
   </p>
-  <div class="clash-table" role="region" aria-label={f.name}>
+  <div class="move-sheet" role="region" aria-label={f.name}>
     <table>
       <thead
         ><tr
@@ -81,9 +91,13 @@
       <tbody
         >{#each f.moves as move (move.slot)}
           <tr
-            >{#if f.special}<td>{move.name}</td>{/if}<td>{move.input}</td><td>{move.aura}</td><td
+            >{#if f.special}<td class="move-name">{move.name}</td>{/if}<td class="move-input"
+              ><kbd>{move.input}</kbd></td
+            ><td data-label="Aura">{move.aura}</td><td data-label={fr ? 'Démarrage' : 'Startup'}
               >{move.startup}</td
-            ><td>{move.recovery}</td><td>{move.damage}</td></tr
+            ><td data-label={fr ? 'Récupération' : 'Recovery'}>{move.recovery}</td><td
+              data-label={fr ? 'Dégâts' : 'Damage'}>{move.damage}</td
+            ></tr
           >
         {/each}</tbody
       >
@@ -94,4 +108,4 @@
     connections={data.connections}
     capped={data.spoilerFilter.limit !== null}
   />
-</section>
+</Section>

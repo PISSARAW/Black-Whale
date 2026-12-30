@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Section from '$lib/archive/Section.svelte'
+  import '$lib/archive/mission.css'
   import { onMount } from 'svelte'
   import { link, locale } from '$lib/i18n'
   import { listCases } from '$lib/investigation/catalog'
@@ -51,7 +53,11 @@
   )
 
   onMount(() => {
-    portfolio = parsePortfolio(localStorage.getItem(INVESTIGATION_PORTFOLIO_KEY))
+    try {
+      portfolio = parsePortfolio(localStorage.getItem(INVESTIGATION_PORTFOLIO_KEY))
+    } catch {
+      // Storage can be disabled. Keep the fresh portfolio for this visit.
+    }
   })
 
   function statusFor(caseId: string) {
@@ -64,119 +70,115 @@
   <meta name="description" content={copy.intro} />
 </svelte:head>
 
-<main class="archive-page">
-  <header class="mb-8">
+<Section view="investigation">
+  <header>
+    <p class="ar-tag">{copy.eyebrow}</p>
     <h1>{copy.title}</h1>
     <p>{copy.intro}</p>
   </header>
   <section class="case-grid" aria-label={copy.title}>
     {#each cases as investigationCase (investigationCase.slug)}
       {@const status = statusFor(investigationCase.slug)}
-      <article>
-        <div class="case-heading">
-          <p>{investigationCase.location}</p>
-          <span class:solved={status === 'solved'}
-            >{status === 'solved'
-              ? copy.solved
-              : status === 'in-progress'
-                ? copy.inProgress
-                : copy.available}</span
+      <article class="mission">
+        {#if investigationCase.slug === 'eleven-seconds'}
+          <div class="mission-image"><img src="/photos/timeline/woble-wide.webp" alt="" /></div>
+        {/if}
+        <div class="mission-body">
+          <div class="case-heading">
+            <p>{investigationCase.location}</p>
+            <span class:solved={status === 'solved'}
+              >{status === 'solved'
+                ? copy.solved
+                : status === 'in-progress'
+                  ? copy.inProgress
+                  : copy.available}</span
+            >
+          </div>
+          <h2>{investigationCase.title}</h2>
+          <p class="teaser">{investigationCase.teaser}</p>
+          <dl>
+            <div>
+              <dt>{copy.investigator}</dt>
+              <dd>{investigationCase.investigator}</dd>
+            </div>
+            <div>
+              <dt>{copy.chapter}</dt>
+              <dd>{investigationCase.requiredChapter}</dd>
+            </div>
+            <div>
+              <dt>{copy.duration}</dt>
+              <dd>~{investigationCase.estimatedMinutes} min</dd>
+            </div>
+            <div>
+              <dt>{copy.difficulty}</dt>
+              <dd>
+                {investigationCase.difficulty === 'advanced'
+                  ? 3
+                  : investigationCase.difficulty === 'intermediate'
+                    ? 2
+                    : 1} / 3
+              </dd>
+            </div>
+          </dl>
+          <a class="ar-primary" href={$link(`/investigation/${investigationCase.slug}`)}
+            >{status === 'in-progress' ? copy.resume : copy.open}
+            <span aria-hidden="true">→</span></a
           >
         </div>
-        <h2>{investigationCase.title}</h2>
-        <p class="teaser">{investigationCase.teaser}</p>
-        <dl>
-          <div>
-            <dt>{copy.investigator}</dt>
-            <dd>{investigationCase.investigator}</dd>
-          </div>
-          <div>
-            <dt>{copy.chapter}</dt>
-            <dd>{investigationCase.requiredChapter}</dd>
-          </div>
-          <div>
-            <dt>{copy.duration}</dt>
-            <dd>~{investigationCase.estimatedMinutes} min</dd>
-          </div>
-          <div>
-            <dt>{copy.difficulty}</dt>
-            <dd>
-              {investigationCase.difficulty === 'advanced'
-                ? 3
-                : investigationCase.difficulty === 'intermediate'
-                  ? 2
-                  : 1} / 3
-            </dd>
-          </div>
-        </dl>
-        <a href={$link(`/investigation/${investigationCase.slug}`)}
-          >{status === 'in-progress' ? copy.resume : copy.open} <span aria-hidden="true">→</span></a
-        >
       </article>
+    {:else}
+      <p class="empty">
+        {$locale === 'fr'
+          ? 'Aucune affaire disponible à ce chapitre.'
+          : 'No cases are available at this chapter.'}
+      </p>
     {/each}
   </section>
-</main>
+</Section>
 
 <style>
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 3rem;
-  }
-  article {
-    min-width: 0;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--line-default);
-  }
   .case-heading {
     display: flex;
-    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    color: var(--text-muted);
-    font-size: 0.75rem;
+    margin-bottom: 16px;
+    font-size: 14px;
   }
-  .case-heading p {
-    margin: 0;
+  .case-heading span {
+    background: #123756;
+    color: #b1dfff;
+    padding: 4px 12px;
+    border-radius: 99px;
   }
-  .solved {
-    color: var(--state-known);
-  }
-  h2 {
-    margin: 0.75rem 0;
-    font: 500 1.2rem/1.5 var(--font-sans);
+  .case-heading span.solved {
+    background: #143f36;
+    color: #a6f5dc;
   }
   .teaser {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    line-height: 1.75;
+    margin-top: 12px;
   }
   dl {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 1.25rem 0;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 24px 0;
+    gap: 18px;
+    padding-block: 20px;
+    border-block: 1px solid var(--edge);
   }
   dt {
-    color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: 14px;
+    color: var(--muted);
   }
   dd {
-    margin: 0.35rem 0 0;
-    font-size: 0.85rem;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 2px 0 0;
   }
-  article > a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 1rem;
-    color: var(--accent-gold-bright);
-    font-size: 0.8rem;
-    text-decoration: none;
+  a {
+    gap: 12px;
   }
-  @media (max-width: 700px) {
-    .case-grid {
-      grid-template-columns: 1fr;
-    }
+  .empty {
+    margin-top: 40px;
   }
 </style>

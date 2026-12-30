@@ -1,6 +1,5 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
-  import './clash.css'
 </script>
 
 <nav aria-label="Black Whale Clash" class="clash-nav">

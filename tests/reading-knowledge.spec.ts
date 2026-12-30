@@ -4,7 +4,7 @@ test.use({ reducedMotion: 'reduce' })
 
 test('shows independent sources for the same fact and filters by observer', async ({ page }) => {
   await page.goto('/fr/timeline/parallel?chapter=409')
-  await page.getByRole('link', { name: 'Graphe des connaissances' }).click()
+  await page.getByRole('link', { name: 'Qui sait quoi' }).click()
   await expect(page).toHaveURL(/\/fr\/knowledge\?chapter=409$/)
   const hideout = page.locator('#knowledge-heil-ly-hideout-location')
   await expect(hideout.getByText('La Brigade fantôme', { exact: true })).toBeVisible()

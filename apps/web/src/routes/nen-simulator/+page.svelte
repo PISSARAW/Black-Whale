@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/clash/simulator.css'
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
   import ClashNav from '$lib/clash/ClashNav.svelte'
@@ -36,7 +37,7 @@
     isAccessibleForFree: true,
   }}
 />
-<section class="clash-guide">
+<section class="nen-exchange">
   <ClashNav />
   <p class="clash-tag">Hunter × Hunter · Black Whale Clash</p>
   <h1>{fr ? 'Simulateur de Nen' : 'Nen simulator'}</h1>

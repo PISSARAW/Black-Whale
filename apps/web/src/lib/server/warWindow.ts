@@ -1,9 +1,8 @@
 import { journalEntry } from './warJournal'
 import { hideoutClues } from './hideout'
-import { loadReadingKnowledgeGraph } from './reading-knowledge'
+import { knowledge } from './warKnowledge'
 import { loadReading, loadParallelTimeline } from './reading'
 import { parallelLanes } from '$lib/reading/storylines'
-import { foldSearch } from '$lib/search/text'
 import { network } from './warNetwork'
 import { dossiers } from './warDossiers'
 import { council, type WindowFilters } from './warPeople'
@@ -18,30 +17,6 @@ async function reading(filters: WindowFilters) {
     if (!chapters.length) return []
     return [{ id: parallelLanes[i], title: story.title, chapters }]
   })
-}
-
-async function knowledge(filters: WindowFilters) {
-  const graph = await loadReadingKnowledgeGraph(filters.chapter, filters.locale, {
-    story: null,
-    actor: null,
-  })
-  const actor = graph.actors.find((a) => a.id === filters.actor)?.id ?? ''
-  const unavailable = !!filters.actor && !actor
-  if (unavailable) return { actor, actors: graph.actors, facts: [], reader: [], unavailable }
-  const query = foldSearch(filters.query)
-  const facts = graph.facts.flatMap((node) => {
-    const edges = node.edges.filter(
-      (e) =>
-        e.chapter >= filters.since &&
-        (!actor || e.actor.id === actor) &&
-        foldSearch([e.actor.name, e.fact, node.label].join(' ')).includes(query),
-    )
-    return edges.length ? [{ id: node.id, label: node.label, edges }] : []
-  })
-  const reader = actor
-    ? []
-    : graph.reader.filter((e) => e.chapter >= filters.since && foldSearch(e.fact).includes(query))
-  return { actor, actors: graph.actors, facts, reader, unavailable }
 }
 
 export async function warView(view: WarTab, filters: WindowFilters) {

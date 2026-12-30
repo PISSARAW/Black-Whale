@@ -1,0 +1,133 @@
+.kw {
+  --gold: #efc967;
+  --paper: #f6f1e7;
+  --faint: #a5b8c0;
+  --hair: #d1e8ed30;
+  --deep: #08141a;
+  --margin: clamp(20px, 2.1vw, 38px);
+  --top: 0px;
+  --nav: 54px;
+  --clock: 68px;
+  --reel: clamp(90px, 11.6dvh, 112px);
+  color: var(--paper);
+  background: var(--deep);
+  font: 500 0.92rem/1.5 var(--font-sans);
+  position: relative;
+}
+.kw.full {
+  --header-height: 0px;
+  --top: 62px;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: auto;
+}
+body:has(.kw.full) {
+  overflow: hidden;
+}
+body:has(.kw) .app-header {
+  background: #09151b;
+  border-color: transparent;
+}
+body:has(.kw) .app-header .brand {
+  justify-self: start;
+}
+.kw :where(button, summary) {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
+}
+.kw :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.kw :where(p, h1, h2, h3) {
+  margin: 0;
+  letter-spacing: normal;
+}
+.kw :where(svg) {
+  flex: none;
+}
+.kw :where(button:disabled) {
+  opacity: 0.3;
+  cursor: default;
+}
+.kw :where(button, select, a, summary, input):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.kw :where(button:enabled, a, summary):hover {
+  color: var(--gold);
+}
+.kw :where(button, a, summary) {
+  transition: color 0.15s;
+}
+.kw :where(summary) {
+  list-style: none;
+}
+.kw summary::-webkit-details-marker {
+  display: none;
+}
+.kw-view {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: var(--nav) minmax(0, 1fr);
+  height: calc(100dvh - var(--header-height) - var(--top) - var(--clock));
+  min-height: 490px;
+  overflow: hidden;
+}
+.kw-face {
+  width: var(--face, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+  border: 1px solid #e8dfc676;
+  color: #d0dde0;
+  background: #233b44;
+}
+.kw-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kw-missing {
+  grid-row: 2;
+  align-self: center;
+  max-width: 36rem;
+  margin: 0 7vw;
+}
+.kw-missing h1 {
+  font: 400 2.3rem/1.3 var(--font-display);
+}
+.kw-missing p {
+  margin: 1rem 0;
+  color: #d4e2e4;
+}
+.kw-missing button {
+  color: var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes kw-print {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

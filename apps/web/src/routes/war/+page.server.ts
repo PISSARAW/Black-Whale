@@ -21,13 +21,16 @@ export const load: PageServerLoad = localizedLoad(
     const since = Math.min(chapter, parseSpoilerChapter(params.get('since')) ?? 340)
     const text = (key: string) => params.get(key)?.trim().slice(0, 120) ?? ''
     const query = text('q')
+    // Load every viewpoint up to the server-enforced chapter. A URL may focus
+    // one witness, but the same scene can be opened from another viewpoint.
+    const browse = view === 'knowledge'
     const panel = await warView(view, {
       chapter,
-      since,
+      since: browse ? 0 : since,
       locale,
-      query,
+      query: browse ? '' : query,
       room: text('room'),
-      actor: text('actor'),
+      actor: browse ? '' : text('actor'),
       mapLimit: limit === undefined && chapter === max ? null : chapter,
     })
     return { max, chapter, since, query, panel }

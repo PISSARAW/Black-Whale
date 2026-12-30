@@ -9,3 +9,7 @@ const reveals = new Map([
 export function readableEvent(id: string | null | undefined, limit?: number) {
   return !id || limit === undefined || (reveals.get(id) ?? 0) <= limit
 }
+
+export function eventRevealChapter(id: string, chapter: number) {
+  return Math.max(chapter, reveals.get(id) ?? 0)
+}

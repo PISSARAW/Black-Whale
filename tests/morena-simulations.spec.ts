@@ -10,12 +10,7 @@ async function openGame(panel: Locator) {
 }
 
 test.describe('Morena in simulation branches', () => {
-  test('opens the network and a playable negotiation', async ({ page, isMobile }) => {
-    test.skip(
-      isMobile,
-      'Morena touch interactions are covered in morena.spec; branch semantics need one browser.',
-    )
-
+  test('opens the network and a playable negotiation', async ({ page }) => {
     const response = await page.goto('/simulations')
     expect(response?.status()).toBeLessThan(400)
     await page.getByRole('button', { name: 'Create branch' }).click()
@@ -34,6 +29,10 @@ test.describe('Morena in simulation branches', () => {
     expect(rejected.status()).toBe(200)
     await expect(rejected.json()).resolves.toMatchObject({ type: 'failure', status: 400 })
 
+    await expect(page.locator('.studio')).toHaveAttribute('aria-busy', 'false')
+    const actions = page.locator('.actionbar .primary')
+    if (await actions.isVisible()) await actions.click()
+    await page.locator('.sheethead').getByRole('button', { name: 'Morena', exact: true }).click()
     const panel = page.getByTestId('morena-branch-panel')
     await expect(panel).toBeVisible()
     const openNetwork = panel.getByRole('button', { name: 'Open the 22-member network' })

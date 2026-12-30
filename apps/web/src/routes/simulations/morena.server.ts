@@ -25,6 +25,7 @@ import {
   loadVisibleSimulationBranch,
   type SimulationVisibility,
 } from '$lib/server/simulation-spoilers'
+import { labPath } from './history.server'
 import type { Actions } from './$types'
 
 type BranchSnapshot = Awaited<ReturnType<typeof simulationStore.getBranchState>>['snapshot']
@@ -214,11 +215,6 @@ function commandFailure(error: unknown) {
   return fail(400, { message: 'Morena action failed.' })
 }
 
-function branchLocation(branchId: string, targetId: string) {
-  const target = targetId ? `&target=${targetId}` : ''
-  return `/simulations?branch=${branchId}&ability=contagion&actor=morena-prudo${target}`
-}
-
 async function prepareVisibleCommand(
   command: string,
   context: CommandContext,
@@ -275,6 +271,7 @@ const morenaAction: Actions['morena'] = async ({ request, url, cookies, getClien
       parseSimulationActionInput({
         actionType: 'ACTIVATE_ABILITY',
         payload: {
+          expectedOrdinal: branch.snapshot.cursor.ordinal,
           abilityId: 'contagion',
           actorId: MORENA_ACTOR,
           interaction: command,
@@ -290,7 +287,19 @@ const morenaAction: Actions['morena'] = async ({ request, url, cookies, getClien
       return fail(404, { message: SIMULATION_BRANCH_UNAVAILABLE })
     return fail(400, { message: 'Morena action failed.' })
   }
-  throw redirect(303, branchLocation(branchId, targetId))
+  throw redirect(
+    303,
+    labPath(
+      url,
+      new URLSearchParams({
+        branch: branchId,
+        ability: 'contagion',
+        actor: MORENA_ACTOR,
+        panel: 'morena',
+        target: targetId,
+      }),
+    ),
+  )
 }
 
 export default morenaAction

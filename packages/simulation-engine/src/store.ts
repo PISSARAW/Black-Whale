@@ -167,6 +167,7 @@ function touchedEffectId(event: WorldEvent): string | undefined {
  */
 export class SimulationStore {
   private readonly engine = new SimulationEngine()
+  private readonly applying = new Set<string>()
 
   constructor(
     private readonly prisma: PrismaClient,
@@ -237,14 +238,35 @@ export class SimulationStore {
   }
 
   async applyAction(branchId: string, input: SimulationActionInput): Promise<SimulationStepResult> {
+    if (this.applying.has(branchId))
+      throw new SimulationInputError('A simulation step is in progress.')
+    this.applying.add(branchId)
+    try {
+      return await this.applyStep(branchId, input)
+    } finally {
+      this.applying.delete(branchId)
+    }
+  }
+
+  private async applyStep(branchId: string, input: SimulationActionInput) {
     const state = await this.getState(branchId)
+    const expected = input.payload['expectedOrdinal']
+    if (expected !== undefined && expected !== state.cursor.ordinal)
+      throw new SimulationInputError('Refresh the simulation.')
     const events =
       input.actionType === 'ACTIVATE_ABILITY'
         ? await this.activateAbility(state, input.payload)
         : this.moveEntity(state, input.payload)
 
     const result = this.engine.applyEvents(branchId, events)
-    await this.persistStep(branchId, result.appliedEvents, result.snapshot)
+    if (!result.appliedEvents.length) return result
+    try {
+      await this.persistStep(branchId, result.appliedEvents, result.snapshot)
+    } catch (error) {
+      // Rehydrate from the last committed projection after a failed transaction.
+      this.engine.dropBranch(branchId)
+      throw error
+    }
     return result
   }
 
@@ -321,7 +343,10 @@ export class SimulationStore {
   private evictResidentBranches(exceptId: string): void {
     const residents = this.engine
       .listBranches()
-      .filter((branch) => branch.kind === 'SIMULATION' && branch.id !== exceptId)
+      .filter(
+        (branch) =>
+          branch.kind === 'SIMULATION' && branch.id !== exceptId && !this.applying.has(branch.id),
+      )
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt))
     for (const branch of residents.slice(
       0,

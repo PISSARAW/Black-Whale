@@ -3,7 +3,7 @@ import { readableEvent } from '$lib/server/eventReveals'
 import { forkEvent } from '$lib/server/forkEvent'
 import { localizedLoad } from '$lib/server/localized-load'
 import { fail, redirect } from '@sveltejs/kit'
-import { listCanonicalEvents, projectMapScene } from '@black-whale/canon-engine'
+import { listCanonicalEvents } from '@black-whale/canon-engine'
 import {
   SimulationInputError,
   SimulationNotFoundError,
@@ -30,13 +30,14 @@ import {
 } from '$lib/server/simulation-spoilers'
 import {
   morenaState,
-  projectSimulationBranch,
-  sceneMarkers,
   simulationPlan,
   visibleSimulationActions,
   visibleScenarioFacts,
   type SimulationSelection,
 } from '$lib/server/simulation-presentation'
+import { labPath, readHistory, remix } from './history.server'
+import { branchView, comparison, mapView, roster } from './world.server'
+import { stage } from './stage.server'
 import morenaAction from './morena.server'
 
 /** Where the lab opens; every other runnable ability is one select away. */
@@ -85,10 +86,11 @@ async function visibleFork(eventId: string, spoilerLimit: number | undefined): P
 export const load: PageServerLoad = localizedLoad(
   async ({ url, cookies }: Parameters<PageServerLoad>[0]) => {
     const cap = readSpoilerLimit(cookies)
-    const [canonicalEvents, locationRows, visibility] = await Promise.all([
+    const [canonicalEvents, locationRows, visibility, people] = await Promise.all([
       listCanonicalEvents(prisma, cap),
       prisma.location.findMany({ where: locationSpoilerWhere(cap), orderBy: { name: 'asc' } }),
       loadSimulationVisibility(cap),
+      roster(cap),
     ])
     const events = canonicalEvents.filter((event) => readableEvent(event.sourceId, cap))
     const locations = locationRows as unknown as Location[]
@@ -114,6 +116,7 @@ export const load: PageServerLoad = localizedLoad(
       targetId: null,
     }
     const base = {
+      people,
       selectedForkId: forkEvent(events, url.searchParams, cap),
       events: events.map(({ id, title, sequence, chapter }) => ({
         id,
@@ -124,22 +127,29 @@ export const load: PageServerLoad = localizedLoad(
       abilities,
       locations: locations.map(({ id, name }) => ({ id, name })),
       branch: null,
-      scene: null,
+      history: null,
+      compare: null,
+      effects: [] as ReturnType<typeof mapView>['effects'],
       plan: null,
       actions: [] as Awaited<ReturnType<typeof visibleSimulationActions>>,
-      markers: [] as ReturnType<typeof sceneMarkers>['markers'],
+      markers: [] as ReturnType<typeof mapView>['markers'],
       tier: null as string | null,
       branchError: null as string | null,
       morena: null as ReturnType<typeof morenaState> | null,
     }
 
     const branchId = url.searchParams.get('branch')
-    if (!branchId) return { ...base, selection }
+    if (!branchId && !url.searchParams.has('watch')) return { ...base, selection }
 
     try {
-      const { branch, snapshot } = await loadVisibleSimulationBranch(branchId, visibility)
+      const source = await readHistory(url.searchParams, visibility)
+      const { snapshot, history } = source
+      if (!events.some((event) => event.id === history.fork))
+        throw new SimulationNotFoundError(SIMULATION_BRANCH_UNAVAILABLE)
+      const compare = await comparison({ source, query: url.searchParams }, visibility, locations)
       const actor = url.searchParams.get('actor') || selection.actorId
-      const target = url.searchParams.get('target')
+      const rawTarget = url.searchParams.get('target')
+      const target = people.find((p) => p.slug === rawTarget)?.id ?? rawTarget
       const requestedAction = url.searchParams.get('action')
       const available: SimulationSelection = {
         abilityId: selection.abilityId,
@@ -154,23 +164,19 @@ export const load: PageServerLoad = localizedLoad(
       }
       const parameters = scenarioParameters(resolved.abilityId, resolved.actionId, url.searchParams)
       const plan = await simulationPlan(snapshot, { ...resolved, parameters }, visibility)
-      const scene = projectMapScene(snapshot, { assetKey: 'black-whale-overview' })
-      const { markers, tier } = sceneMarkers(scene, snapshot, locations)
       return {
         ...base,
-        branch: projectSimulationBranch(branch, snapshot),
-        scene: {
-          markers: markers.length,
-          effectLinks: scene.effectLinks.length,
-          auraLayers: scene.auraLayers.length,
-        },
-        plan,
-        actions,
-        markers,
-        tier,
+        history,
+        compare,
+        branch: branchView(source),
+        ...mapView(snapshot, locations),
+        plan: history.frozen ? null : plan,
+        actions: history.frozen ? [] : actions,
         selection: resolved,
         morena:
-          canUseSimulationAbility(visibility, 'contagion') && canSeeMorenaGame(visibility)
+          !history.frozen &&
+          canUseSimulationAbility(visibility, 'contagion') &&
+          canSeeMorenaGame(visibility)
             ? morenaState(snapshot, visibility)
             : null,
       }
@@ -187,7 +193,8 @@ export const load: PageServerLoad = localizedLoad(
 )
 
 export const actions: Actions = {
-  create: async ({ request, cookies, getClientAddress }) => {
+  remix,
+  create: async ({ request, url, cookies, getClientAddress }) => {
     const throttle = rateLimit(`sim:create:${getClientAddress()}`, CREATE_LIMIT, RATE_WINDOW_MS)
     if (!throttle.allowed) {
       return fail(429, {
@@ -212,15 +219,16 @@ export const actions: Actions = {
         }),
       )
       branchId = branch.id
+      await stage(branchId, String(data.get('scenario') ?? ''), readSpoilerLimit(cookies))
     } catch (error) {
       return fail(400, { message: message(error, 'Unable to create branch.') })
     }
     const query = new URLSearchParams({ branch: branchId })
-    for (const key of ['ability', 'action']) {
+    for (const key of ['ability', 'action', 'target', 'panel', 'deck']) {
       const value = data.get(key)
       if (typeof value === 'string' && value && value.length <= 128) query.set(key, value)
     }
-    throw redirect(303, `/simulations?${query}`)
+    throw redirect(303, labPath(url, query))
   },
 
   /**
@@ -250,6 +258,8 @@ export const actions: Actions = {
     try {
       const visibility = cap === undefined ? null : await loadSimulationVisibility(cap)
       const { snapshot } = await loadVisibleSimulationBranch(branchId, visibility)
+      if (String(snapshot.cursor.ordinal) !== data.get('revision'))
+        return fail(409, { message: 'Refresh the simulation.' })
       const selection = { abilityId, actorId, actionId, targetId: targetId || null }
       const actions = await visibleSimulationActions(snapshot, selection, visibility)
       const selected = actions.find(({ id }) => id === actionId)
@@ -259,11 +269,14 @@ export const actions: Actions = {
       const parameters = scenarioParameters(abilityId, actionId, data)
       if (!visibleScenarioFacts(snapshot, visibility, parameters))
         return fail(400, { message: 'Unknown scenario reference.' })
+      const plan = await simulationPlan(snapshot, { ...selection, parameters }, visibility)
+      if (plan?.status !== 'AVAILABLE') return fail(400, { message: 'This action is unavailable.' })
       await simulationStore.applyAction(
         branchId,
         parseSimulationActionInput({
           actionType: 'ACTIVATE_ABILITY',
           payload: {
+            expectedOrdinal: snapshot.cursor.ordinal,
             abilityId,
             actorId,
             interaction: actionId,
@@ -285,7 +298,7 @@ export const actions: Actions = {
       actor: actorId,
       ...(targetId ? { target: targetId } : {}),
     })
-    throw redirect(303, `/simulations?${query}`)
+    throw redirect(303, labPath(url, query))
   },
 
   morena: morenaAction,
@@ -329,12 +342,17 @@ export const actions: Actions = {
         branchId,
         parseSimulationActionInput({
           actionType: 'MOVE_ENTITY',
-          payload: { entityId, locationId },
+          payload: { entityId, locationId, expectedOrdinal: Number(data.get('revision')) },
         }),
       )
     } catch (error) {
       return simulationActionFailure(error, cap, 'Move failed.')
     }
-    throw redirect(303, `/simulations?branch=${branchId}`)
+    const query = new URLSearchParams({ branch: branchId, panel: 'move', move: entityId })
+    for (const key of ['ability', 'actor', 'target', 'action']) {
+      const field = data.get(key)
+      if (typeof field === 'string' && field) query.set(key, field)
+    }
+    throw redirect(303, labPath(url, query))
   },
 }

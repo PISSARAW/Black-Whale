@@ -208,3 +208,35 @@ describe('SimulationStore bounds', () => {
     })
   })
 })
+
+describe('simulation replay consistency', () => {
+  const move = {
+    actionType: 'MOVE_ENTITY' as const,
+    payload: { entityId: 'hisoka', locationId: 'cabin', expectedOrdinal: 0 },
+  }
+  it('refuses a second use of an obsolete plan', async () => {
+    const store = new SimulationStore(fakePrisma() as never, ports())
+    const { id } = await store.createBranch({ parentEventId: 'event-1', mode: 'rule-compatible' })
+    await store.applyAction(id, move)
+    await expect(store.applyAction(id, move)).rejects.toThrow('Refresh')
+    expect((await store.getBranchState(id)).snapshot.cursor.ordinal).toBe(1)
+  })
+  it('allows only one write at a time per branch', async () => {
+    const store = new SimulationStore(fakePrisma() as never, ports())
+    const { id } = await store.createBranch({ parentEventId: 'event-1', mode: 'sandbox' })
+    const current = store.applyAction(id, move)
+    await expect(store.applyAction(id, move)).rejects.toThrow('in progress')
+    await current
+  })
+  it('discards an uncommitted step when persistence fails', async () => {
+    const db = fakePrisma()
+    const store = new SimulationStore(db as never, ports())
+    const { id } = await store.createBranch({ parentEventId: 'event-1', mode: 'sandbox' })
+    db.$transaction.mockRejectedValueOnce(new Error('transaction failed'))
+    await expect(store.applyAction(id, move)).rejects.toThrow('transaction failed')
+    expect((await store.getBranchState(id)).snapshot.cursor.ordinal).toBe(0)
+    await expect(store.applyAction(id, move)).resolves.toMatchObject({
+      snapshot: { cursor: { ordinal: 1 } },
+    })
+  })
+})

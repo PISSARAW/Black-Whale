@@ -56,6 +56,12 @@ describe('International ship maps', () => {
       expect(locations.find((location) => location.id === id)?.deck).toBe(item.tier)
     }
   })
+  it('keeps early chapter links in the language of the map', async () => {
+    for (const prefix of ['', '/fr']) {
+      const body = await (await request(prefix + '/black-whale/map', 350)).text()
+      expect(body).toContain('href="' + prefix + '/chapters/348"')
+    }
+  })
   it.each(mapEditions)(
     'filters names, links and markup before serialization in $code',
     async ({ path, copy }) => {

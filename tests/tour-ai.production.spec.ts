@@ -33,12 +33,22 @@ for (const [locale, query] of [
     expect(matchTopic(query)).toBeNull()
     const utterance = liveQuestion(query)
     expect(matchTopic(utterance)).toBeNull()
-    const response = await request.post('/tour/ask', {
-      data: { query: utterance, locale },
-      timeout: 30_000,
-    })
-    expect(response.status()).toBe(200)
-    expect(await response.json()).toEqual({ topic: 'allegiance' })
+    let answer: { topic: string; reason?: string } | undefined
+    await expect
+      .poll(
+        async () => {
+          const response = await request.post('/tour/ask', {
+            data: { query: utterance, locale },
+            timeout: 30_000,
+          })
+          expect(response.status()).toBe(200)
+          answer = await response.json()
+          return answer?.reason
+        },
+        { intervals: [3000, 6000], timeout: 45_000 },
+      )
+      .not.toBe('busy')
+    expect(answer).toEqual({ topic: 'allegiance' })
   })
 }
 
@@ -57,11 +67,13 @@ test('invalid inputs are rejected and known phrases still work', async ({ reques
 async function ready(page: Page) {
   await page.goto('/fr/tour?mangaView=benjamin-living-guards')
   await expect(
-    page.locator('#tour-stage-container').getByText('Salon — 1001 (Benjamin)', { exact: true }),
+    page
+      .locator('#tour-stage-container p')
+      .and(page.getByText('Salon — 1001 (Benjamin)', { exact: true })),
   ).toBeVisible()
 }
 
-test('the room finder displays real model results and navigates', async ({ page }, testInfo) => {
+test('the room finder displays interpreted results and navigates', async ({ page }, testInfo) => {
   await ready(page)
   await page.getByRole('button', { name: 'Chercher une pièce', exact: true }).click()
   const dialog = page.getByRole('dialog')

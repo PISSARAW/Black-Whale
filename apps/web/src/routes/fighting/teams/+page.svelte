@@ -3,6 +3,10 @@
   import { locale, link } from '$lib/i18n'
 </script>
 
+<svelte:head
+  ><title>{$locale === 'fr' ? 'Clash en équipes' : 'Team Clash'} · Black Whale</title></svelte:head
+>
+
 <main>
   <a href={$link('/fighting')}>{$locale === 'fr' ? 'Retour à Clash' : 'Back to Clash'}</a
   ><FightTeams language={$locale} />

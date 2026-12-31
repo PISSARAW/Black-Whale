@@ -3,6 +3,7 @@
   import type { MapPresence, MapMarker } from './markerProjection'
   import { shipSession } from '../ship/shipSession.svelte'
   import { mergeRoute } from '../ship/routeLink'
+  import { withTimeline } from '$lib/reading/timelineLinks'
   const session = shipSession()
   import WalkPoint from './WalkPoint.svelte'
   import RoomPreview from './RoomPreview.svelte'
@@ -133,7 +134,7 @@
     if (session.routeQuery && $page.data.selectedMoment)
       params.set('moment', $page.data.selectedMoment)
     mergeRoute(params, session.routeQuery)
-    return `${$link('/tour')}?${params}`
+    return withTimeline(`${$link('/tour')}?${params}`, $page.url)
   })
 
   function closePanel() {

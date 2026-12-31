@@ -9,7 +9,7 @@ export function siteNavigation(t: Messages, locale: Locale) {
     { href: '/ship', label: t.nav.explore },
     { href: '/timeline', label: t.nav.timeline },
     { href: '/characters', label: t.nav.characters },
-    { href: '/tour', label: t.nav.tour },
+    { href: '/tour', label: t.nav.virtualTour },
     { href: '/fighting', label: t.nav.clash },
     { href: '/cinema', label: cinemaCopy[locale].nav },
     { href: '/tiktok', label: 'TikTok' },

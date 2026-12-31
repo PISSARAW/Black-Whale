@@ -3,12 +3,14 @@
  *
  * The phrases in `cast/askRouting.ts` are tried here first, so most questions
  * never leave the browser. Only what they miss goes to `/tour/ask`, and every
- * failure there — offline, no model, model busy, a reply that is not a topic —
+ * failure there — offline, no model, a reply that is not a topic —
  * is read as `none`: the card then points back at its six questions.
  *
  * Holds a topic, never a line. The line is the catalogue's, already in the
  * interview the card is showing.
+ * A busy reply is kept separate so the visitor can retry the same question.
  */
+import { interpretTour } from './interpretation'
 import { get } from 'svelte/store'
 import { tourFutureSeconds } from '$lib/nen/hatsuState'
 import { matchTopic, readTopic, worthRouting, type AskedTopic } from './cast/askRouting'
@@ -19,6 +21,7 @@ export class AddressAsk {
   /** The topic it was routed to, or null while nothing has been asked. */
   topic = $state<AskedTopic | null>(null)
   pending = $state(false)
+  busy = $state(false)
 
   #request: AbortController | null = null
 
@@ -49,6 +52,7 @@ export class AddressAsk {
   clear(): void {
     this.#request?.abort()
     this.#request = null
+    this.busy = false
     this.asked = ''
     this.topic = null
     this.pending = false
@@ -59,13 +63,10 @@ export class AddressAsk {
     this.#request = request
     let topic: AskedTopic = 'none'
     try {
-      const response = await fetch('/tour/ask', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ query, locale }),
-        signal: request.signal,
-      })
-      topic = readTopic(((await response.json()) as { topic?: unknown }).topic)
+      const payload = await interpretTour('/tour/ask', { query, locale }, request.signal)
+      if (this.#request !== request) return
+      this.busy = payload.reason === 'busy'
+      topic = readTopic(payload.topic)
     } catch {
       // Aborted, offline or not JSON: all of them mean the archive has no line for it.
     }

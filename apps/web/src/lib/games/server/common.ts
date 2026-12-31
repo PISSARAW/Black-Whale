@@ -3,7 +3,7 @@ import { error, type Cookies } from '@sveltejs/kit'
 import type { Prisma } from '@black-whale/database'
 import { prisma } from '$lib/server/db'
 import { readSpoilerLimit } from '$lib/server/spoiler'
-import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
+import { modeVisible } from '$lib/tour/modePaths'
 import { gamePaths, type GameId } from '../library'
 
 export type Tx = Prisma.TransactionClient
@@ -24,7 +24,7 @@ export type PublicRow = Prisma.GamePlayerGetPayload<{ select: typeof profileSele
 
 export function allowed(id: unknown, limit: number | null): id is GameId {
   if (typeof id !== 'string' || !Object.hasOwn(gamePaths, id)) return false
-  return id !== 'morena' || limit === null || limit >= MORENA_MODE_CHAPTER
+  return modeVisible(id, limit)
 }
 
 export function asPlayer(row: PublicRow, limit: number | null) {

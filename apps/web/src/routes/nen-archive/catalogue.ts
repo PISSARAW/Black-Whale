@@ -71,23 +71,30 @@ function lookupTerms(e: NenArchiveEntry) {
   return [e.name.en, e.name.fr, title.fr, title.en, e.alias.fr, e.alias.en, e.number]
 }
 
-export function initialEntry(id: string | null, limited: boolean) {
-  if (limited) return NEN_ARCHIVE_ENTRIES[0]
-  if (!id) return catalogue[0]
-  return catalogue.find((item) => item.id === id) ?? NEN_ARCHIVE_ENTRIES[0]
+export function initialEntry(id: string | null, entries = catalogue) {
+  if (!id) return entries[0]
+  return (
+    entries.find((item) => item.id === id) ??
+    (entries === catalogue ? NEN_ARCHIVE_ENTRIES[0] : entries[0])
+  )
 }
 
-export function search(options: {
-  query: string
-  filter: Category
-  locale: ArchiveLocale
-  sort: Sort
-}) {
+export function search(
+  options: {
+    query: string
+    filter: Category
+    locale: ArchiveLocale
+    sort: Sort
+  },
+  entries = catalogue,
+) {
   const { query, filter, locale, sort } = options
   const parts = normalize(query).split(' ')
-  const results = catalogue.filter((e) => {
+  const results = entries.filter((e) => {
     if (filter !== 'all' && filter !== e.category) return false
     if (!query.trim()) return true
+    if (/^n\s*\d{3}$/.test(normalize(query)))
+      return normalize(e.number).replace(' ', '') === normalize(query).replace(' ', '')
     const text = normalize(
       [
         ...lookupTerms(e),
@@ -109,7 +116,7 @@ export function search(options: {
   return results
 }
 
-export function commandFor(input: string) {
+export function commandFor(input: string, entries = catalogue) {
   const t = normalize(input)
   if (!t) return null
   if (/\b(technique|pouvoir|hatsu|active|activer|activate|ability|ouvre|open)\b/.test(t))
@@ -127,9 +134,9 @@ export function commandFor(input: string) {
       .split(' ')
       .reduce((n, word) => n + (word.length > 4 && words.includes(word) ? word.length : 0), 0)
   }
-  const scores = catalogue.map((e) => Math.max(...lookupTerms(e).map(score)))
+  const scores = entries.map((e) => Math.max(...lookupTerms(e).map(score)))
   const best = Math.max(...scores)
-  return best ? catalogue[scores.indexOf(best)] : null
+  return best > 0 ? entries[scores.indexOf(best)] : null
 }
 
 export function pageSize(width: number, grid: boolean) {

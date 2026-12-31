@@ -1,6 +1,6 @@
 import { PAGES } from '$lib/search/pageCatalog'
 import { tools } from '$lib/guide/tools'
-import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
+import { modeChapter } from '$lib/tour/modePaths'
 import type { SearchDocument } from './siteSearchRanking'
 
 const aliases: Record<string, string[]> = {
@@ -23,7 +23,7 @@ export function searchPages(): SearchDocument[] {
     titleEn,
     titleFr,
     href,
-    chapter: href === '/tour/morena' ? MORENA_MODE_CHAPTER : null,
+    chapter: modeChapter(href),
     text: [titleEn, titleFr, descriptions.get(href)].filter(Boolean).join(' '),
     excerpt: '',
     category: 'none',

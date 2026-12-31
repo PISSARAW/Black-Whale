@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Greed Island">
+  <rect width="64" height="64" rx="14" fill="#072e30"/>
+  <path d="M32 5 54 28 32 59 10 28Z" fill="#87e0bc" stroke="#f4da8e" stroke-width="3"/>
+  <path d="m32 5 9 23-9 31-9-31Z" fill="#158473"/>
+  <path d="M10 28h44L32 59Z" fill="#075653" opacity=".65"/>
+  <path d="m18 24 11-13-7 13Z" fill="#fff5c8"/>
+</svg>

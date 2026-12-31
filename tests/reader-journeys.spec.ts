@@ -1,7 +1,12 @@
-import { expect, test } from 'playwright/test'
+import { expect, test, type Page } from 'playwright/test'
 
 const banquet = 'ch-359-the-inaugural-banquet-gathers-the-royal-family'
 const film = '/cinema/morenas-game'
+
+async function leaveImmersiveTour(page: Page) {
+  const exit = page.getByRole('button', { name: /Leave full screen|Quitter le plein écran/ })
+  if (await exit.isVisible()) await exit.click()
+}
 
 const languages = {
   en: {
@@ -72,10 +77,12 @@ for (const [language, copy] of Object.entries(languages)) {
 
     test('timeline to map to 3D and back at the same event', async ({ page }) => {
       await page.goto(copy.prefix + '/timeline#event-' + banquet)
+      await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
       await page.locator(`#event-${banquet} a`).first().click()
       await page.getByRole('link', { name: new RegExp(copy.map) }).click()
       await expect(page).toHaveURL(/location=tier-1-banquet-hall/)
       const map = new URL(page.url())
+      expect(map.searchParams.get('from')).toBe('timeline')
       const event = map.searchParams.get('eventId')
       expect(event).toBeTruthy()
 
@@ -94,20 +101,23 @@ for (const [language, copy] of Object.entries(languages)) {
       const target = new URL((await walk.getAttribute('href'))!, map)
       expect(target.searchParams.get('eventId')).toBe(event)
       expect(target.searchParams.get('space')).toBe('tier-1-banquet-hall')
+      expect(target.searchParams.get('from')).toBe('timeline')
       await walk.click()
       await expect(page).toHaveURL(target.toString())
       await expect(page.locator('#tour-stage-container canvas[data-engine]')).toBeVisible({
         timeout: 35_000,
       })
       await expect(
-        page.locator('#tour-stage-container').getByText(copy.room, { exact: true }),
+        page.locator('#tour-stage-container p').and(page.getByText(copy.room, { exact: true })),
       ).toBeVisible()
       await expect(
         page.locator('#tour-stage-container').getByText(hour!, { exact: true }),
       ).toBeVisible()
+      await leaveImmersiveTour(page)
       await page.getByRole('link', { name: new RegExp(copy.returnToMap) }).click()
       await expect(page).toHaveURL(/location=tier-1-banquet-hall/)
       expect(new URL(page.url()).searchParams.get('eventId')).toBe(event)
+      expect(new URL(page.url()).searchParams.get('from')).toBe('timeline')
       await page.locator(`main a[href$="#event-${banquet}"]`).click()
       await expect(page.locator(`#event-${banquet}`)).toBeInViewport()
     })
@@ -132,7 +142,9 @@ for (const [language, copy] of Object.entries(languages)) {
       await expect(page.locator('main a[href$="/tour/morena"]')).toHaveCount(0)
       expect((await page.request.get(copy.prefix + '/tour/morena')).status()).toBe(404)
       await page.goto(copy.prefix + '/fighting/characters')
-      await expect(page.getByRole('heading', { name: 'Kurapika', exact: true })).toBeVisible()
+      await expect(
+        page.locator('.character-grid').getByRole('button', { name: /^Kurapika,/ }),
+      ).toBeVisible()
       await expect(page.getByRole('main').getByText('Lynch', { exact: true })).toHaveCount(0)
 
       await page.goto(copy.prefix + '/arena')
@@ -151,6 +163,7 @@ for (const [language, copy] of Object.entries(languages)) {
         .poll(() => page.evaluate(() => sessionStorage.getItem('black-whale:hatsu')))
         .toBeNull()
       await expect(page.locator('.interlude')).toHaveCount(0)
+      await leaveImmersiveTour(page)
       const launcher = page.locator('.app-header .nen-toggle')
       await expect(launcher).toBeVisible()
       await launcher.click()

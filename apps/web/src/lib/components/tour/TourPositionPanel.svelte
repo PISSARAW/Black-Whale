@@ -10,6 +10,7 @@
   } from '$lib/tour/cast/positionMode'
   let { cast }: { cast: CastPayload } = $props()
   import { mapReturn } from '$lib/tour/mapReturn'
+  import { withTimeline } from '$lib/reading/timelineLinks'
   const returnToMap = mapReturn()
   const words = $derived(positionWords[$arabicWalk ? 'ar' : $spanishWalk ? 'es' : $locale])
   const mode = $derived(positionMode($page.url))
@@ -47,7 +48,10 @@
     {#if cast.eventId}<a
         class="map"
         href={$link(
-          returnToMap?.(cast.eventId) ?? '/ship?eventId=' + encodeURIComponent(cast.eventId),
+          withTimeline(
+            returnToMap?.(cast.eventId) ?? '/ship?eventId=' + encodeURIComponent(cast.eventId),
+            $page.url,
+          ),
         )}>{words.map} ↗</a
       >{/if}
   </section>

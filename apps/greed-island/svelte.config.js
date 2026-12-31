@@ -5,6 +5,7 @@ export default {
   preprocess: vitePreprocess(),
   kit: {
     adapter: adapter(),
+    paths: { relative: false },
     alias: {
       '$lib/tour': '../web/src/lib/tour',
       '$lib/nen': '../web/src/lib/nen',

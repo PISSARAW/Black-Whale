@@ -14,6 +14,8 @@
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
   import { link as localizedLink, locale, t } from '$lib/i18n'
   import { readingCopy } from '$lib/reading/copy'
+  import { page } from '$app/state'
+  import { returnToTimeline, withTimeline } from '$lib/reading/timelineLinks'
   import { LOCALE_TAGS } from '$lib/i18n/config'
 
   let { data }: { data: PageData } = $props()
@@ -165,13 +167,13 @@
       </section>
 
       <div class="cp-links event-actions">
-        <a href={$localizedLink(`/timeline#event-${event.id}`)}
+        <a href={$localizedLink(returnToTimeline(page.url.searchParams, event.id))}
           ><span class="cp-logo"><AppIcon href="/timeline" /></span>{$t.discovery.event
             .openTimeline}
           <Icon name="arrow" /></a
         >
         {#if data.mapHref}
-          <a href={$localizedLink(data.mapHref)}
+          <a href={$localizedLink(withTimeline(data.mapHref, page.url))}
             ><Icon name="pin" />{$t.discovery.event.openMap} <Icon name="arrow" /></a
           >
         {/if}

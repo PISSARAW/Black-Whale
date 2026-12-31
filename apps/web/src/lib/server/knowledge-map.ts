@@ -23,7 +23,7 @@ export interface KnowledgeEntry {
   state: KnowledgeVisualState
   subject: KnowledgeSubject
   predicate: string
-  /** The value as JSON text: predicates are free-form, so it is shown verbatim. */
+  /** Original JSON value for localized fact and graph labels. */
   value: string
   confidence: number | null
   acquisitionMethod: string | null

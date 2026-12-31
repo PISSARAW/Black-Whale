@@ -26,7 +26,7 @@ describe('NenDex catalogue', () => {
 
   it.each(catalogue)('uses the original model for $id in the scene and reel', (entry) => {
     const { kind, id } = entry
-    expect(initialEntry(id, false)).toBe(entry)
+    expect(initialEntry(id)).toBe(entry)
     expect(search({ ...options, query: entry.number })).toContain(entry)
     expect(search({ ...options, query: entry.name.en, locale: 'en' })).toContain(entry)
     const scene = canonicalModel(kind)
@@ -51,9 +51,9 @@ describe('NenDex catalogue', () => {
     }
   })
   it('respects chapter limits and invalid links', () => {
-    expect(initialEntry(null, false).kind).toBe('cats-name')
-    expect(initialEntry('cats-name', true)).toBe(NEN_ARCHIVE_ENTRIES[0])
-    expect(initialEntry('unknown', false)).toBe(NEN_ARCHIVE_ENTRIES[0])
+    expect(initialEntry(null).kind).toBe('cats-name')
+    expect(initialEntry('cats-name', [NEN_ARCHIVE_ENTRIES[0]])).toBe(NEN_ARCHIVE_ENTRIES[0])
+    expect(initialEntry('unknown')).toBe(NEN_ARCHIVE_ENTRIES[0])
   })
   it('filters by language and category, and accepts accented commands', () => {
     expect(search({ ...options, query: 'flute melody' }).map((e) => e.kind)).toEqual([
@@ -65,7 +65,7 @@ describe('NenDex catalogue', () => {
     expect(commandFor('next')).toBe('next')
     expect(commandFor('fais son cri')).toBe('cry')
     expect(commandFor('activate its ability')).toBe('technique')
-    expect(commandFor('Blinky')).toEqual(initialEntry('blinky', false))
+    expect(commandFor('Blinky')).toEqual(initialEntry('blinky'))
     expect(commandFor('???')).toBeNull()
   })
   it.each([
@@ -73,7 +73,7 @@ describe('NenDex catalogue', () => {
     ['Chaine de divination', 'dowsing-chain'],
     ['Judgment Chain', 'judgment-chain'],
   ])('finds %s by its displayed name or command', (query, id) => {
-    const expected = initialEntry(id, false)
+    const expected = initialEntry(id)
     expect(search({ ...options, query })).toContain(expected)
     expect(commandFor(query)).toBe(expected)
   })

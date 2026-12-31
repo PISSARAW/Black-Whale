@@ -4,7 +4,8 @@ etage: 2
 couvre:
   - apps/web/src/lib/infiltration/**
 depend-de: [07-les-modes]
-revu-le: 2026-11-16
+revu-le: 2026-12-31
+empreinte: 0747f47
 decisions: [adr-002]
 ---
 

@@ -4,8 +4,8 @@ etage: 2
 couvre:
   - packages/canon-compiler/**
 depend-de: [01-le-canon]
-revu-le: 2026-08-20
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: e970527
 decisions: []
 ---
 

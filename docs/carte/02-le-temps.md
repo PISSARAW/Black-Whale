@@ -7,44 +7,49 @@ couvre:
   - packages/canon-engine/src/timeline/**
   - apps/web/src/lib/tour/hour.ts
 depend-de: []
-revu-le: 2026-08-05
+revu-le: 2026-12-31
 empreinte: 6f589fe
 decisions: []
 ---
 
 # Le temps
 
-> `StoryCursor` vs horloge de bord vs heure de la visite : trois temps, un modèle. Ce territoire gère l'écoulement du temps et l'ordonnancement des événements.
+> Le chapitre indique ce que le lecteur connaît. Le rang situe le fait dans l’histoire. L’heure de bord précise ce que la visite peut montrer.
 
-## Le trajet
+## Du récit à la lumière du navire
 
-`packages/domain/src/temporal.ts` → `packages/domain/src/ordering.ts` → `packages/canon-engine/src/timeline/index.ts` → `apps/web/src/lib/tour/hour.ts`
+1. [La déclaration d’un événement](../../data/events/README.md) distingue le couple
+   `chapter` et `sequence` de la date racontée. [Le domaine](../../packages/domain/src/temporal.ts)
+   décrit le chapitre, l’événement et ses participants.
+2. [L’horloge du voyage](../../packages/domain/src/voyage-clock.ts) ordonne les faits
+   puis encadre les dates inconnues. [La compilation](../../packages/canon-compiler/src/timeline/run.ts)
+   écrit les rangs et la provenance des heures.
+3. [Le comparateur](../../packages/domain/src/ordering.ts) départage les faits datés par leur
+   `ordinal`. Un fait placé précède un fait sans rang. L’ordre de publication départage
+   les égalités, ce qui garde la comparaison transitive.
+4. [La chronologie](../../packages/canon-engine/src/timeline/README.md) reconstruit le point demandé.
+   [Le curseur](../../packages/canon-engine/src/world/cursor.ts) porte également la branche.
+   La séquence locale se répète d’un chapitre au suivant.
+5. [L’heure de visite](../../apps/web/src/lib/tour/hour.ts) lit les colonnes compilées.
+   `shipHourOf` conserve le libellé et la provenance. Une fourchette ou un jour sans
+   heure précise donne `hours: null`. Le ciel garde alors son état de référence.
 
-## Les frontières
+## Frontières et pièges
 
-| Ce dossier …     | Règle                                                                                                                                            |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| importe          | Rien d'autre que les définitions de domaine (`packages/domain/`) pour les paquets core. `apps/web/src/lib/tour/hour.ts` importe le moteur canon. |
-| n'importe jamais | L'état global de l'interface utilisateur ou les données de session (le temps est absolu).                                                        |
-| est importé par  | Les modes de jeu, la visite (`apps/web/src/lib/tour/`), et les résolutions d'actions (Nen).                                                      |
+Un retour en arrière peut se situer avant un événement déjà lu tout en restant invisible.
+Vérifier la révélation par chapitre séparément de l’ordre de survenue.
+Pour une présence, `isActiveAt` inclut le début de l’intervalle et exclut sa fin
+lorsqu’elle est connue du lecteur. Une fin non révélée doit rester ouverte.
 
-## Les faits qui ne se lisent pas dans le code
-
-- Le temps du jeu est découplé du temps réel. Le `StoryCursor` est la seule source de vérité temporelle.
-- Les événements sont ordonnés par relations causales (`ordering.ts`), pas seulement par horodatage.
-
-## Les pièges
-
-- Utiliser `Date.now()` au lieu de l'horloge de bord (`voyage-clock.ts`) : brise la reproductibilité des événements et la simulation.
-
-## Par où entrer
-
-| Je veux …                       | J'ouvre                           |
-| ------------------------------- | --------------------------------- |
-| changer l'heure de la visite    | `apps/web/src/lib/tour/hour.ts`   |
-| modifier l'ordre des événements | `packages/domain/src/ordering.ts` |
+[Le test d’ordre](../../packages/domain/test/ordering.spec.ts)
+« keeps mixed flashback and legacy comparisons transitive » protège le tri.
+[Le test de la visite](../../apps/web/src/lib/tour/hour.test.ts)
+« invents no hour for a bracketed event » protège l’éclairage.
 
 ## Vérifier
 
-pnpm --filter @black-whale/domain test temporal
-pnpm --filter @black-whale/canon-engine test timeline
+```sh
+pnpm --filter @black-whale/domain test ordering voyage-clock
+pnpm --filter @black-whale/canon-engine test flashback timeline
+pnpm --filter @black-whale/web test tour/hour
+```

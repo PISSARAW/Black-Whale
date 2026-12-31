@@ -8,43 +8,50 @@ couvre:
   - packages/database/prisma/**
   - packages/canon-engine/src/world/**
 depend-de: [11-les-donnees, 03-l-identite]
-revu-le: 2026-08-05
-empreinte: cc875a3
+revu-le: 2026-12-31
+empreinte: 7d48507
 decisions: [adr-001, adr-006]
 ---
 
 # Le canon
 
-Ce territoire gère le cycle de vie d'un fait : où il est déclaré, ce qu'il devient, et qui peut le réécrire.
+> Pour corriger un fait, identifier sa déclaration, sa projection en base et le moment où le lecteur est autorisé à le voir.
 
-## Promet
+## Du catalogue à l’écran
 
-- `data/**` : L'unique source de vérité où les faits du monde (personnages, lieux, événements) sont déclarés.
-- `packages/canon-compiler` : Le processus de compilation qui lit les données JSON et les projette dans la base de données.
-- `packages/database` : Le stockage persistant des faits, accessible de manière centralisée.
-- `packages/canon-engine/src/world` : Le moteur qui consomme la base de données pour réduire les faits en un état pur du monde, prêt à être exploité par les autres systèmes.
+1. [Les données](../../data/README.md) contiennent les faits et leurs références.
+   [Le chargeur](../../packages/canon-compiler/src/catalogue.ts) appelle le même validateur que `pnpm canon-lint`.
+2. [La publication](../../packages/canon-compiler/src/cli/publish-canon.ts) exécute dans l’ordre
+   la chronologie, la carte, les identités, puis les scènes de chapitre.
+3. [Le schéma Prisma](../../packages/database/prisma/schema.prisma) conserve les projections.
+   Un événement a une clé de stockage et un `sourceId` public. Le titre peut évoluer.
+4. [TimelineEngine](../../packages/canon-engine/src/timeline/README.md) interroge Prisma au point demandé.
+   [Le réducteur](../../packages/canon-engine/src/world/README.md) travaille ensuite sur des états
+   et des transitions en mémoire. Il n’ouvre aucune connexion SQL.
 
-## Refuse
+## Frontières et reprise
 
-- Les fichiers dans `data/**` ne contiennent aucune logique de code, uniquement des déclarations statiques.
-- `packages/database` ne doit pas être altéré directement par des applications clientes ; toutes les écritures (déclarations de faits) se font via le compilateur.
-- Les états générés par `packages/canon-engine/src/world` ne peuvent pas réécrire la source de vérité. Un fait ne se modifie qu'à la racine (`data/**`).
+[Le verrou de publication](../../packages/canon-compiler/src/publication.ts) protège `CANON_REVISION`.
+Le marqueur `publishedAt` reste nul pendant la compilation. Chaque passe peut valider ses propres
+écritures SQL. Une interruption peut donc laisser des lignes déjà modifiées. La présence
+de ces lignes ne prouve pas qu’une révision soit prête.
 
-## Trajet
+En cas d’interruption, examiner le marqueur et la passe en échec avant de reprendre la publication.
+[Le test de reprise](../../packages/canon-compiler/test/publication.spec.ts)
+« keeps the marker unavailable after a partial compilation and permits retry » précise le comportement attendu.
 
-1. **Déclaration** : Un fait est écrit ou modifié dans un fichier JSON sous `data/**`.
-2. **Compilation** : `packages/canon-compiler` s'exécute, valide la structure du fait, et le transforme.
-3. **Persistance** : Le compilateur pousse le fait validé et transformé dans `packages/database`.
-4. **Réduction** : `packages/canon-engine/src/world` lit l'état depuis la base et construit la représentation en mémoire de la scène ou du monde pour le reste de l'application.
+## Par où entrer
 
-## Frontières
+- Pour une scène absente, suivre [Ajouter un événement](../geste/un-evenement.md).
+- Pour un fait visible trop tôt, vérifier [l’ordre de révélation](02-le-temps.md)
+  et [le filtre du lecteur](08-le-spoiler.md).
+- Pour une colonne absente, vérifier [l’historique SQL](../../packages/database/prisma/migrations/README.md).
+  Un changement de schéma relève de [la migration](../geste/une-migration.md).
 
-- **Source -> Compilateur** : La validation stricte assure que le compilateur ne travaille que sur des faits conformes au contrat.
-- **Compilateur -> Base de données** : Le compilateur a des droits d'écriture, ce qui en fait le seul acteur capable d'insérer des faits originaux.
-- **Base de données -> Moteur Canon** : Le moteur n'effectue que des lectures structurées et des réductions d'état, sans altérer la base de faits.
+## Vérifier
 
-## Invariants
-
-- Un fait déclaré dans `data/**` est absolu jusqu'à sa prochaine modification manuelle.
-- La base de données reflète toujours la dernière compilation réussie de `data/**`.
-- Aucun sous-système (comme la simulation ou l'interaction) ne peut modifier un fait du canon de son propre chef.
+```sh
+pnpm canon-lint
+pnpm --filter @black-whale/canon-compiler test publication recent-chapters
+pnpm --filter @black-whale/canon-engine test world-engine world-state
+```

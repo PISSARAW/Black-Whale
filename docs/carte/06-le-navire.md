@@ -7,45 +7,40 @@ couvre:
   - apps/web/src/lib/server/mapPayload.ts
   - apps/web/src/lib/state/mapState.svelte.ts
   - apps/web/src/routes/ship/**
+  - apps/web/src/routes/ship/shipPage.server.ts
+  - apps/web/src/lib/map/mapAssetRegistry.ts
+  - tests/ship-cartography.spec.ts
 depend-de: []
-revu-le: 2026-08-05
-empreinte: 94750ee
+revu-le: 2026-12-31
+empreinte: 551e758
 decisions: []
 ---
 
-# Le navire
+# Le plan du navire
 
-> La carte dessinée : projection, pas rendu 3D. Ce territoire gère les plans SVG 2D et la navigation via la carte.
+Le plan répond à deux questions distinctes. Quel lieu dessiner et quelles présences le lecteur peut-il y voir à l’événement choisi ?
 
-## Le trajet
+## Retrouver la cause
 
-`apps/web/src/lib/assets/maps/tier-1.svelte` → `apps/web/src/lib/server/mapPayload.ts` → `apps/web/src/routes/ship/+page.server.ts` → `apps/web/src/lib/state/mapState.svelte.ts` → `apps/web/src/lib/map/mapAssetRegistry.ts`
+| Symptôme                                       | Premier fichier à ouvrir                      | Vérification                                                                                                                               |
+| ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Événement absent ou sélection inattendue       | `apps/web/src/routes/ship/shipPage.server.ts` | Suivre `loadShipPage`, la limite de lecture, la sélection de l’événement et le point de vue.                                               |
+| Information manquante après le chargement      | `apps/web/src/lib/server/mapPayload.ts`       | Repérer le champ transmis par la projection avant de modifier le composant.                                                                |
+| Niveau ou filtre perdu pendant une interaction | `apps/web/src/lib/state/mapState.svelte.ts`   | Distinguer vue générale, niveau et plan local. Vérifier la cible suivie et les filtres.                                                    |
+| Mauvais dessin pour un lieu                    | `apps/web/src/lib/map/mapAssetRegistry.ts`    | Contrôler l’association entre lieu et composant SVG, puis ouvrir le dessin dans les [plans](../../apps/web/src/lib/assets/maps/README.md). |
 
-## Les frontières
+## Garder les frontières
 
-| Ce dossier …     | Règle                                                                        |
-| ---------------- | ---------------------------------------------------------------------------- |
-| importe          | Les données spatiales statiques et l'état réactif (`svelte.ts`).             |
-| n'importe jamais | Le moteur 3D (`Three.js`), `TourRenderer` ou les géométries de la visite 3D. |
-| est importé par  | Les interfaces utilisateur de navigation et l'écran de carte.                |
+Le [chargement de la carte](../../apps/web/src/routes/ship/README.md) tient compte des chapitres autorisés avant de transmettre les présences. Cacher un repère dans l’interface ne protège pas les données déjà livrées. Tester aussi le lien direct lorsque le chapitre demandé dépasse la limite du lecteur.
 
-## Les faits qui ne se lisent pas dans le code
+Conserver les identifiants et les champs utiles au dessin dans la réponse. Renvoyer le graphe complet des relations pour chaque occurrence d’un personnage dupliquerait les mêmes données dans le HTML et en mémoire sur téléphone.
 
-- Les plans 2D sont des SVG optimisés à la main. Ils ne sont pas générés depuis la 3D pour des raisons de direction artistique (lisibilité).
-- La correspondance entre coordonnées 2D (carte) et 3D (visite) se fait via une matrice de projection stricte.
-
-## Les pièges
-
-- Ajouter une salle dans la 3D sans mettre à jour le SVG : la salle existera mais sera invisible sur la carte 2D.
-- Mutatier `mapState` en dehors des actions prévues : brise la réactivité Svelte 5.
-
-## Par où entrer
-
-| Je veux …                            | J'ouvre                                    |
-| ------------------------------------ | ------------------------------------------ |
-| mettre à jour le tracé d'un pont     | `apps/web/src/lib/assets/maps/`            |
-| résoudre le plan dessiné d'une salle | `apps/web/src/lib/map/mapAssetRegistry.ts` |
+Les dessins SVG et les espaces métriques de [la visite](05-la-visite.md) se vérifient séparément. Changer le contour d’une salle ne déplace ni ses occupants dans le récit ni les collisions de la visite.
 
 ## Vérifier
 
-pnpm --filter @black-whale/web test map
+```sh
+pnpm --filter @black-whale/web test src/lib/map/mapAssetRegistry.test.ts
+```
+
+Pour une modification interactive, compléter avec `tests/ship.spec.ts` et `tests/ship-cartography.spec.ts`. Vérifier le retour depuis un plan local, la place disponible pour la carte sur téléphone et le passage vers la visite.

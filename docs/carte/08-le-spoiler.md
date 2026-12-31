@@ -7,63 +7,45 @@ couvre:
   - apps/web/src/lib/server/httpCache.ts
   - apps/web/src/lib/server/ability-visibility.ts
   - apps/web/src/routes/spoiler-limit/**
+  - apps/web/src/hooks.server.ts
+  - apps/web/src/routes/+layout.server.ts
+  - apps/web/src/lib/server/effectiveLimit.ts
+  - apps/web/src/lib/server/playable-visibility.ts
 depend-de: [01-le-canon, 09-la-facade-web]
-revu-le: 2026-08-05
-empreinte: f84b7c5
+revu-le: 2026-12-31
+empreinte: ff187c7
 decisions: [adr-001, adr-006]
 ---
 
 # Le spoiler
 
-> Ce territoire répond à la question : jusqu'où un lecteur peut-il voir ? Il décrit le cap, sa propagation et la variation du cache. C'est une zone avec des invariants stricts.
+> La limite de lecture s’applique aux données envoyées par le serveur. Elle doit résister à une URL copiée, au retour vers un ancien favori et au partage d’un cache entre lecteurs.
 
-## Promet
+## Du formulaire à la réponse
 
-- Filtrer le monde (événements, personnages) grâce aux prédicats fournis par `packages/canon-engine/src/spoiler/`.
-- Gérer la lecture, l'écriture et le nettoyage du cookie de cap côté serveur via `apps/web/src/lib/server/spoiler.ts`.
-- Imposer la politique de cache partagé avec `Vary: Cookie` sur tout contenu canon via `apps/web/src/lib/server/httpCache.ts`.
-- Dater les Hatsu et contrôler leur visibilité via `apps/web/src/lib/server/ability-visibility.ts`.
-- Exposer un unique point de modification du cap : `apps/web/src/routes/spoiler-limit/+server.ts`.
+1. [Le formulaire commun](../../apps/web/src/routes/spoiler-limit/README.md) envoie le choix à [la route POST](../../apps/web/src/routes/spoiler-limit/+server.ts). La route réserve une révision avant de lire les données du formulaire.
+2. [La gestion du cookie](../../apps/web/src/lib/server/spoiler.ts) retient la révision valide la plus récente. Les anciennes clés restent lisibles jusqu’au prochain enregistrement. L’effacement a sa propre révision, pour qu’une réponse retardée ne rétablisse pas l’ancien choix.
+3. [Le layout](../../apps/web/src/routes/+layout.server.ts) fournit `spoilerFilter` au bandeau et un [catalogue jouable](../../apps/web/src/lib/server/playable-visibility.ts) adapté. Sa présence ne remplace jamais le contrôle d’une ressource demandée directement.
+4. [Le moteur canonique](../../packages/canon-engine/src/spoiler/index.ts) produit des filtres de requête et des prédicats en mémoire. Chaque chargement applique les restrictions avant de sérialiser son résultat.
+5. [Le hook web](../../apps/web/src/hooks.server.ts) vérifie l’accès aux modes concernés et applique [la politique de cache](../../apps/web/src/lib/server/httpCache.ts) aux réponses dépourvues de directive explicite.
 
-## Refuse
+## Décisions à conserver
 
-- Lire ou manipuler le cap côté client (via `document.cookie`).
-- Mettre en cache des pages canon sans inclure l'en-tête `Vary: Cookie`.
-- Élargir le cap via des requêtes malformées ou hors origine.
-- Effectuer des requêtes à la base de données directement depuis les filtres de `packages/canon-engine/src/spoiler/`.
+| Cas rencontré                                                                                                       | Conséquence                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Limite absente                                                                                                      | Accès sans plafond de chapitre. Le layout représente l’absence par `null`, les fonctions serveur par `undefined`.                                                                                                             |
+| Chapitre zéro                                                                                                       | Limite valide, même en dessous du premier chapitre du catalogue. Conserver zéro dans le traitement des valeurs par défaut.                                                                                                    |
+| Saisie manuelle incomplète ou supérieure à la [borne du catalogue](../../apps/web/src/lib/server/effectiveLimit.ts) | Conserver le choix existant. Une synchronisation sans intention et avec une valeur vide signifie un effacement.                                                                                                               |
+| Capacité connue du catalogue mais sans date vérifiable                                                              | [La visibilité des capacités](../../apps/web/src/lib/server/ability-visibility.ts) retient le chapitre déclaré, puis le premier usage daté à défaut. Si les deux manquent, masquer la capacité aux lecteurs ayant une limite. |
+| Présence commencée avant la limite et terminée après                                                                | Conserver le début et masquer la fin. Voir [la projection du film](../../apps/web/src/lib/reconstruction/serverProjection.ts).                                                                                                |
 
-## Trajet
+## Les pièges
 
-Le cap se propage du cookie au filtre de base de données :
+- Un cookie `httpOnly` évite de confier la lecture de la limite au JavaScript du navigateur. Les paramètres d’URL peuvent réduire les résultats d’une [perspective](../../apps/web/src/routes/reconstruction/perspective/+server.ts) sans élargir le droit de lecture.
+- Le cache partagé des pages publiques porte `Vary: Cookie`. Les écritures et les chemins avec état personnel identifiés par la politique utilisent `no-store`. Une route qui définit son propre `Cache-Control` doit assurer elle-même l’isolation. [La stratégie](../../apps/web/src/routes/strategy/+page.server.ts) illustre le cas privé.
+- Le contrôle d’un nom à l’écran ne protège ni les citations d’un chapitre futur ni les données incluses dans le HTML initial. Vérifier également le corps de la réponse et les liens accessibles.
 
-```text
-navigateur (cookie httpOnly)
-  → apps/web/src/routes/+layout.server.ts (readSpoilerLimit)
-  → apps/web/src/lib/server/spoiler.ts
-  → packages/canon-engine/src/spoiler/index.ts (getSpoilerFilter)
-  → Prisma / canon-engine
-  → réponse + Cache-Control: public, s-maxage=600, Vary: Cookie
-```
+## Vérifier
 
-Pour les Hatsu, le chemin vérifie l'autorisation d'affichage :
-
-```text
-data/abilities/abilities.json + chapters.json
-  → apps/web/src/lib/server/ability-visibility.ts (loadAbilityVisibility)
-  → AbilityVisibilityIndex.isVisible(abilityId, maxChapter)
-```
-
-## Frontières
-
-- `packages/canon-engine/src/spoiler/` : Reçoit un profil de spoiler et filtre. Ne sait pas comment le cap est défini.
-- `apps/web/src/lib/server/spoiler.ts` : Spécialiste du cookie, lit et écrit sans effectuer de filtrage du monde.
-- `apps/web/src/lib/server/httpCache.ts` : Décide de la politique de cache HTTP, ne manipule pas le contenu de la réponse.
-- `apps/web/src/lib/server/ability-visibility.ts` : Détermine la date d'apparition des Hatsu. Vit sur le serveur car sa réponse dicte ce qui peut quitter le serveur.
-- `apps/web/src/routes/spoiler-limit/` : Le seul écrivain autorisé du cap. Refuse les valeurs invalides.
-
-## Invariants
-
-- **Cookie sécurisé** : Le cookie est toujours `httpOnly`, `sameSite: 'lax'`, avec un nettoyage systématique (ex: retrait des `NaN`) avant usage avec Prisma.
-- **Isolation du cache** : `Vary: Cookie` est obligatoire. Sans cela, un CDN partagé pourrait mélanger les réponses de deux lecteurs ayant des caps différents.
-- **Traitement des limites** : `undefined` ou une valeur non entière positive équivaut à "pas de limite". `0` signifie "rien du tout".
-- **Filtrage centralisé** : Aucun code client ne doit filtrer les spoilers. Le filtrage doit se faire strictement sur le serveur pour éviter toute fuite de noms.
+- Cookies concurrents, visibilité des capacités et séparation des lecteurs — `pnpm --filter @black-whale/web test src/routes/spoiler-limit src/lib/server/ability-visibility.test.ts src/lib/server/httpCache.test.ts`.
+- Changement de limite et accès directs en anglais et en français — `pnpm test:e2e tests/spoiler-controls.spec.ts tests/spoiler-boundaries.spec.ts`.

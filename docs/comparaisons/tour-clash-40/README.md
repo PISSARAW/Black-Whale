@@ -9,7 +9,8 @@ couvre:
   - apps/web/ui-tests/manga-cast/**
 depend-de:
   - docs/decision/adr-005-la-ressemblance.md
-revu-le: 2026-11-17
+revu-le: 2026-12-31
+empreinte: be137a3
 ---
 
 # Tour et Clash — les 40 personnages

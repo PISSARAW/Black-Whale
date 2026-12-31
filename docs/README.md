@@ -1,6 +1,6 @@
 # Routeur de documentation
 
-Ce dépôt utilise une doc **ancrée** ([ADR-006](decision/adr-006-la-doc-ancree.md)) : chaque page déclare les chemins de code qu'elle couvre, et `pnpm doc-lint` interdit qu'elle pointe dans le vide.
+Les cartes et les fiches déclarent les chemins qu’elles couvrent. La [décision sur la documentation ancrée](decision/adr-006-la-doc-ancree.md) décrit leur rôle et les contrôles de `pnpm doc-lint`.
 
 ## Dossier pour la revue d’architecture
 
@@ -52,12 +52,12 @@ La [cartographie du dépôt au 6 décembre 2026](architecture/README.md) rassemb
 
 ## Généré
 
-- [`.gen/`](.gen/) — routes, tests, symboles, dépendances, données, bornes, hatsu
+Les index générés permettent de retrouver [une route](.gen/routes.md), [un test](.gen/tests.md), [un symbole](.gen/symboles.md) ou [une dépendance](.gen/dependances.md).
 
 ## Vérifier
 
 ```
-pnpm doc-lint     # les liens, les couvertures, les bornes de doc
-pnpm doc:gen      # régénère .gen/
-pnpm test:ratchet # les listes d'exemption de code ne reculent pas
+pnpm doc:gen      # reconstruire les index
+pnpm doc-lint     # contrôler les liens, les chemins et la couverture
+pnpm test:ratchet # vérifier les limites et les dépendances
 ```

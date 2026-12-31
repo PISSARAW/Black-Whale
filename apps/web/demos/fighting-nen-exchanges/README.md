@@ -2,7 +2,8 @@
 titre: Combats du Nen à vitesse normale
 etage: 2
 couvre: [apps/web/demos/fighting-nen-exchanges/**]
-revu-le: 2026-11-18
+revu-le: 2026-12-31
+empreinte: 4177261
 ---
 
 # Combats du Nen à vitesse normale

@@ -8,8 +8,8 @@ couvre:
   - apps/web/i18n-preprocess.mjs
   - apps/web/src/lib/nen/localizedProphecy.ts
 depend-de: [09-la-facade-web]
-revu-le: 2026-11-06
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: b0acc95
 decisions: []
 ---
 

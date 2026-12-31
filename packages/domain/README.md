@@ -4,8 +4,8 @@ etage: 2
 couvre:
   - packages/domain/**
 depend-de: []
-revu-le: 2026-08-20
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: 7d14640
 decisions: []
 ---
 

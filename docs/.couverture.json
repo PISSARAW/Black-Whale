@@ -1,196 +1,671 @@
 {
-  "sealedAt": "2026-08-05",
+  "sealedAt": "2026-12-31",
   "coveredPaths": [
     ".claude/hooks/enforce-limits.mjs",
     ".github/workflows/**",
     "apps/admin/**",
     "apps/admin/src/routes/**",
+    "apps/web/**",
+    "apps/web/demos/fighting-nen-exchanges/**",
+    "apps/web/demos/fighting-showcase/LastContact.svelte",
+    "apps/web/demos/fighting-showcase/last-contact-audio.html",
+    "apps/web/demos/fighting-showcase/last-contact.html",
+    "apps/web/demos/fighting-showcase/lastContact*.ts",
+    "apps/web/i18n-preprocess.mjs",
+    "apps/web/scripts/check-manga-cast.mjs",
+    "apps/web/scripts/compose-last-contact.mjs",
+    "apps/web/scripts/render-last-contact-audio.mjs",
+    "apps/web/scripts/render-last-contact.mjs",
+    "apps/web/src/hooks.server.ts",
+    "apps/web/src/hooks.ts",
     "apps/web/src/lib/arena/**",
     "apps/web/src/lib/assets/maps/**",
+    "apps/web/src/lib/assets/maps/*.json",
+    "apps/web/src/lib/assets/maps/*.svelte",
+    "apps/web/src/lib/assets/maps/*.test.ts",
+    "apps/web/src/lib/assets/maps/local/*.svelte",
     "apps/web/src/lib/audio/**",
     "apps/web/src/lib/audio/hatsu/**",
+    "apps/web/src/lib/audio/hatsu/*.ts",
+    "apps/web/src/lib/cinema/*.svelte",
+    "apps/web/src/lib/cinema/*.ts",
     "apps/web/src/lib/combat/**",
+    "apps/web/src/lib/combat/*.ts",
+    "apps/web/src/lib/components/*.svelte",
+    "apps/web/src/lib/components/*.test.ts",
+    "apps/web/src/lib/components/game/modeKeyboard.ts",
+    "apps/web/src/lib/components/reconstruction/**",
+    "apps/web/src/lib/components/reconstruction/*.svelte",
     "apps/web/src/lib/components/tour/**",
+    "apps/web/src/lib/components/tour/*.svelte",
+    "apps/web/src/lib/components/tour/*.ts",
+    "apps/web/src/lib/components/tour/scene/*.ts",
     "apps/web/src/lib/config/features.ts",
+    "apps/web/src/lib/earth/*.svelte",
+    "apps/web/src/lib/earth/*.ts",
+    "apps/web/src/lib/earth/trails/*.ts",
+    "apps/web/src/lib/fighting/**",
+    "apps/web/src/lib/fighting/*.ts",
+    "apps/web/src/lib/fighting/fightFaceReadability*",
+    "apps/web/src/lib/fighting/fightIdentityPortrait*",
+    "apps/web/src/lib/fighting/fighterFacing*",
+    "apps/web/src/lib/games/*.svelte",
+    "apps/web/src/lib/games/*.ts",
+    "apps/web/src/lib/games/server/*.ts",
     "apps/web/src/lib/hunt/**",
+    "apps/web/src/lib/hunt/*.ts",
+    "apps/web/src/lib/hunt/contracts/*.ts",
+    "apps/web/src/lib/hunt/hunter/*.ts",
     "apps/web/src/lib/i18n/**",
+    "apps/web/src/lib/i18n/config.ts",
     "apps/web/src/lib/identity/**",
+    "apps/web/src/lib/identity/continuity.ts",
     "apps/web/src/lib/infiltration/**",
     "apps/web/src/lib/investigation/**",
+    "apps/web/src/lib/investigation/*.ts",
+    "apps/web/src/lib/investigation/cases/*.ts",
     "apps/web/src/lib/map/**",
+    "apps/web/src/lib/map/mapAssetRegistry.test.ts",
+    "apps/web/src/lib/map/mapAssetRegistry.ts",
     "apps/web/src/lib/nen/**",
+    "apps/web/src/lib/nen/*.svelte",
+    "apps/web/src/lib/nen/*.ts",
+    "apps/web/src/lib/nen/localizedProphecy.ts",
+    "apps/web/src/lib/reading/*.svelte",
+    "apps/web/src/lib/reading/*.ts",
     "apps/web/src/lib/reconstruction/**",
+    "apps/web/src/lib/scenery/**/*.ts",
+    "apps/web/src/lib/search/*.svelte",
+    "apps/web/src/lib/search/*.ts",
     "apps/web/src/lib/seo/**",
+    "apps/web/src/lib/seo/*.ts",
+    "apps/web/src/lib/seo/schema.ts",
     "apps/web/src/lib/server/**",
+    "apps/web/src/lib/server/*.ts",
     "apps/web/src/lib/server/ability-visibility.ts",
+    "apps/web/src/lib/server/effectiveLimit.ts",
     "apps/web/src/lib/server/httpCache.ts",
     "apps/web/src/lib/server/identity-records.ts",
+    "apps/web/src/lib/server/localized-load.ts",
     "apps/web/src/lib/server/mapPayload.ts",
+    "apps/web/src/lib/server/playable-route-limit.ts",
+    "apps/web/src/lib/server/playable-visibility.ts",
+    "apps/web/src/lib/server/public-content.json",
     "apps/web/src/lib/server/spoiler.ts",
     "apps/web/src/lib/state/mapState.svelte.ts",
     "apps/web/src/lib/strategy/**",
+    "apps/web/src/lib/strategy/*.ts",
     "apps/web/src/lib/tour/**",
+    "apps/web/src/lib/tour/blueprint.test.ts",
     "apps/web/src/lib/tour/blueprint.ts",
     "apps/web/src/lib/tour/cast/**",
+    "apps/web/src/lib/tour/cast/*.ts",
     "apps/web/src/lib/tour/cast/report.ts",
+    "apps/web/src/lib/tour/geometry-doors.ts",
     "apps/web/src/lib/tour/geometry.ts",
     "apps/web/src/lib/tour/hour.ts",
+    "apps/web/src/lib/tour/modePaths.ts",
     "apps/web/src/lib/tour/reportSound.ts",
+    "apps/web/src/lib/voyage/*.ts",
+    "apps/web/src/lib/voyage/hatsu/*.ts",
+    "apps/web/src/lib/war/*.ts",
+    "apps/web/src/lib/war/council/*.ts",
     "apps/web/src/routes/**",
+    "apps/web/src/routes/+layout.server.ts",
     "apps/web/src/routes/arena/**",
+    "apps/web/src/routes/fighting/**",
     "apps/web/src/routes/hunt/**",
     "apps/web/src/routes/infiltration/**",
     "apps/web/src/routes/investigation/**",
     "apps/web/src/routes/reconstruction/**",
     "apps/web/src/routes/ship/**",
+    "apps/web/src/routes/ship/shipPage.server.ts",
     "apps/web/src/routes/spoiler-limit/**",
     "apps/web/src/routes/strategy/**",
+    "apps/web/ui-tests/fighting-face-readability/**",
+    "apps/web/ui-tests/manga-cast/**",
     "data/**",
     "data/**/*.json",
     "data/CONVENTIONS.md",
     "data/chapters/**",
+    "data/chapters/chapters.json",
     "data/events/**",
+    "data/events/events.json",
     "data/ship/blueprint.json",
     "eslint.config.js",
     "infrastructure/docker/**",
     "infrastructure/hetzner/**",
+    "infrastructure/hetzner/black-whale-tour-ai.service",
+    "infrastructure/hetzner/configure-tour-ai.py",
+    "infrastructure/hetzner/test_tour_ai_gateway.py",
+    "infrastructure/hetzner/tour-ai-gateway.py",
     "packages/ability-modules/**",
     "packages/ability-sdk/**",
     "packages/canon-compiler/**",
     "packages/canon-engine/**",
     "packages/canon-engine/src/identity/**",
+    "packages/canon-engine/src/identity/*.ts",
     "packages/canon-engine/src/spoiler/**",
+    "packages/canon-engine/src/spoiler/index.ts",
     "packages/canon-engine/src/timeline/**",
+    "packages/canon-engine/src/timeline/*.ts",
     "packages/canon-engine/src/world/**",
+    "packages/canon-engine/src/world/*.ts",
+    "packages/clash/package.json",
+    "packages/clash/src/**/*.ts",
+    "packages/clash/src/lib/fighting/engine.ts",
+    "packages/clash/src/lib/fighting/fighterFigure.ts",
     "packages/contracts/**",
     "packages/database/**",
     "packages/database/prisma/**",
+    "packages/database/prisma/*.ts",
+    "packages/database/prisma/migrations/**",
+    "packages/database/prisma/migrations/*/migration.sql",
+    "packages/database/prisma/migrations/migration_lock.toml",
+    "packages/database/prisma/schema.prisma",
+    "packages/domain/**",
     "packages/domain/src/identity.ts",
     "packages/domain/src/ordering.ts",
     "packages/domain/src/temporal.ts",
+    "packages/island-kit/package.json",
+    "packages/island-kit/src/**/*.ts",
     "packages/nen-engine/**",
-    "scripts/check-ratchet.test.ts"
+    "packages/scene-kit/package.json",
+    "packages/scene-kit/src/**/*.ts",
+    "packages/scene-kit/src/tour/fightFaceReadability.ts",
+    "packages/scene-kit/src/tour/humanFigure.ts",
+    "packages/scene-kit/src/tour/humanModelFinish.ts",
+    "packages/scene-kit/src/tour/princeApartmentPlans.ts",
+    "packages/scene-kit/src/tour/shipLayout.ts",
+    "packages/scene-kit/src/tour/types.ts",
+    "packages/simulation-engine/src/*.ts",
+    "packages/simulation-engine/test/*.ts",
+    "packages/world-model/**",
+    "scripts/architecture.ts",
+    "scripts/check-ratchet.test.ts",
+    "scripts/doc-lint.ts",
+    "scripts/doc-stage-pages.ts",
+    "tests/infiltration.spec.ts",
+    "tests/navigation-focus.spec.ts",
+    "tests/ship-cartography.spec.ts",
+    "tests/spoiler-boundaries.spec.ts",
+    "tests/tour-visit-modes.spec.ts"
   ],
   "snapshots": {
+    ".github/workflows/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "2612211",
+      "codeLines": 1033
+    },
+    "apps/admin/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "588f913",
+      "codeLines": 5364
+    },
+    "apps/admin/src/routes/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "b831060",
+      "codeLines": 2628
+    },
+    "apps/web/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "72107d9",
+      "codeLines": 3163472
+    },
+    "apps/web/demos/fighting-nen-exchanges/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "4177261",
+      "codeLines": 295
+    },
+    "apps/web/demos/fighting-showcase/last-contact.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "86a6c63",
+      "codeLines": 1852
+    },
+    "apps/web/src/lib/arena/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "9c0bae0",
+      "codeLines": 13691
+    },
+    "apps/web/src/lib/assets/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "17fee94",
+      "codeLines": 7437
+    },
+    "apps/web/src/lib/assets/maps/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "a5f2016",
+      "codeLines": 15018
+    },
     "apps/web/src/lib/audio/README.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "f798985",
+      "codeLines": 5230
+    },
+    "apps/web/src/lib/audio/hatsu/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "49f4492",
+      "codeLines": 2144
+    },
+    "apps/web/src/lib/cinema/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "7e4ec61",
+      "codeLines": 6168
+    },
+    "apps/web/src/lib/combat/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "aed1d8b",
+      "codeLines": 5940
+    },
+    "apps/web/src/lib/components/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "23d9187",
+      "codeLines": 3366
+    },
+    "apps/web/src/lib/components/reconstruction/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "898db6b",
+      "codeLines": 2611
+    },
+    "apps/web/src/lib/components/tour/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "5091c50",
+      "codeLines": 21869
+    },
+    "apps/web/src/lib/earth/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "6e0afc8",
+      "codeLines": 5223
+    },
+    "apps/web/src/lib/fighting/FACE_READABILITY.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "b8053b8",
+      "codeLines": 673
+    },
+    "apps/web/src/lib/fighting/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "83ecf1e",
+      "codeLines": 117154
+    },
+    "apps/web/src/lib/games/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "97e44d7",
+      "codeLines": 2693
+    },
+    "apps/web/src/lib/hunt/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "22078c3",
+      "codeLines": 9136
+    },
+    "apps/web/src/lib/i18n/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "b0acc95",
+      "codeLines": 33874
+    },
+    "apps/web/src/lib/identity/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "8722ae9",
+      "codeLines": 63
+    },
+    "apps/web/src/lib/infiltration/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "0747f47",
+      "codeLines": 7299
+    },
+    "apps/web/src/lib/investigation/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "228249f",
+      "codeLines": 5302
+    },
+    "apps/web/src/lib/map/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "3f59f65",
+      "codeLines": 299
+    },
+    "apps/web/src/lib/nen/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "f7f8dac",
+      "codeLines": 11935
+    },
+    "apps/web/src/lib/reading/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "d5ac9ef",
+      "codeLines": 677
+    },
+    "apps/web/src/lib/reconstruction/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "30d0de8",
+      "codeLines": 12863
+    },
+    "apps/web/src/lib/scenery/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "fec1a57",
+      "codeLines": 8414
+    },
+    "apps/web/src/lib/search/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "7c12dee",
+      "codeLines": 1948
+    },
+    "apps/web/src/lib/seo/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "cca21a9",
+      "codeLines": 1854
+    },
+    "apps/web/src/lib/server/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "e728d94",
+      "codeLines": 31461
+    },
+    "apps/web/src/lib/strategy/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "a8024da",
       "codeLines": 3985
     },
     "apps/web/src/lib/tour/README.md": {
-      "revuLe": "2026-11-13",
+      "revuLe": "2026-12-31",
       "empreinte": "7df285c",
-      "codeLines": 123561
+      "codeLines": 152998
+    },
+    "apps/web/src/lib/tour/cast/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "42adf07",
+      "codeLines": 10545
+    },
+    "apps/web/src/lib/voyage/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "a30af8a",
+      "codeLines": 4649
+    },
+    "apps/web/src/lib/war/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "b0268e8",
+      "codeLines": 318
+    },
+    "apps/web/src/routes/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "91b24ac",
+      "codeLines": 192351
+    },
+    "apps/web/src/routes/arena/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "c368091",
+      "codeLines": 8039
+    },
+    "apps/web/src/routes/fighting/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "afe115a",
+      "codeLines": 3016
+    },
+    "apps/web/src/routes/hunt/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "d4500a6",
+      "codeLines": 1148
+    },
+    "apps/web/src/routes/infiltration/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "aa7e167",
+      "codeLines": 593
+    },
+    "apps/web/src/routes/investigation/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "751d57d",
+      "codeLines": 291
+    },
+    "apps/web/src/routes/reconstruction/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "8b5fff6",
+      "codeLines": 1729
+    },
+    "apps/web/src/routes/ship/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "9b09b3d",
+      "codeLines": 4178
+    },
+    "apps/web/src/routes/spoiler-limit/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "353631f",
+      "codeLines": 251
+    },
+    "apps/web/src/routes/strategy/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "a7dbd15",
+      "codeLines": 1655
+    },
+    "apps/web/ui-tests/fighting-face-readability/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "1a58105",
+      "codeLines": 310
+    },
+    "apps/web/ui-tests/manga-cast/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "fd2b8fc",
+      "codeLines": 508
     },
     "data/README.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "713340f",
-      "codeLines": 77839
+      "codeLines": 118267
+    },
+    "data/chapters/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "08d7904",
+      "codeLines": 3474
+    },
+    "data/events/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "8bd6c7f",
+      "codeLines": 3163
     },
     "docs/carte/01-le-canon.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "cc875a3",
-      "codeLines": 87796
+      "revuLe": "2026-12-31",
+      "empreinte": "7d48507",
+      "codeLines": 132447
     },
     "docs/carte/02-le-temps.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "6f589fe",
-      "codeLines": 1349
+      "codeLines": 1503
     },
     "docs/carte/03-l-identite.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "a3c5d2c",
-      "codeLines": 620
+      "codeLines": 696
     },
     "docs/carte/04-le-nen.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "065b440",
-      "codeLines": 36406
+      "codeLines": 55150
     },
     "docs/carte/05-la-visite.md": {
-      "revuLe": "2026-11-13",
-      "empreinte": "56eb2f8",
-      "codeLines": 162996
+      "revuLe": "2026-12-31",
+      "empreinte": "f2bbda7",
+      "codeLines": 193566
     },
     "docs/carte/06-le-navire.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "94750ee",
-      "codeLines": 15083
+      "revuLe": "2026-12-31",
+      "empreinte": "551e758",
+      "codeLines": 20102
     },
     "docs/carte/07-les-modes.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "c3d9574",
-      "codeLines": 32507
+      "revuLe": "2026-12-31",
+      "empreinte": "fa421e5",
+      "codeLines": 265844
     },
     "docs/carte/08-le-spoiler.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "f84b7c5",
-      "codeLines": 440
+      "revuLe": "2026-12-31",
+      "empreinte": "ff187c7",
+      "codeLines": 980
     },
     "docs/carte/09-la-facade-web.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "b129b37",
-      "codeLines": 36731
+      "revuLe": "2026-12-31",
+      "empreinte": "3ebcd9b",
+      "codeLines": 363047
     },
     "docs/carte/10-l-admin.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "588f913",
-      "codeLines": 18450
+      "revuLe": "2026-12-31",
+      "empreinte": "eb98a79",
+      "codeLines": 5364
     },
     "docs/carte/11-les-donnees.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "8f3f6c3",
-      "codeLines": 79018
+      "codeLines": 113465
     },
     "docs/carte/12-l-exploitation.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "5a33bf8",
-      "codeLines": 1570
+      "codeLines": 4020
     },
     "docs/carte/13-les-bornes.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "3985e10",
-      "codeLines": 642
+      "revuLe": "2026-12-31",
+      "empreinte": "ece8c19",
+      "codeLines": 1123
+    },
+    "docs/comparaisons/tour-clash-40/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "be137a3",
+      "codeLines": 1372
     },
     "docs/geste/un-evenement.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "eb1bb54",
-      "codeLines": 6722
+      "codeLines": 11526
     },
     "docs/geste/un-hatsu.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "3561571",
-      "codeLines": 17845
+      "codeLines": 23754
     },
     "docs/geste/un-mode-jouable.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "e7a68da",
-      "codeLines": 38532
+      "revuLe": "2026-12-31",
+      "empreinte": "d6ac68f",
+      "codeLines": 266254
     },
     "docs/geste/une-migration.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "5f1c222",
-      "codeLines": 2947
+      "revuLe": "2026-12-31",
+      "empreinte": "13463d5",
+      "codeLines": 2496
     },
     "docs/geste/une-route.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "c4e1098",
-      "codeLines": 24230
+      "revuLe": "2026-12-31",
+      "empreinte": "b6263ad",
+      "codeLines": 193233
     },
     "docs/geste/une-salle.md": {
-      "revuLe": "2026-08-05",
-      "empreinte": "4c4f798",
-      "codeLines": 26249
+      "revuLe": "2026-12-31",
+      "empreinte": "f09eb67",
+      "codeLines": 36357
+    },
+    "infrastructure/docker/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "bb4dad0",
+      "codeLines": 938
     },
     "infrastructure/hetzner/README.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "06cafe7",
-      "codeLines": 475
+      "codeLines": 2049
+    },
+    "infrastructure/hetzner/tour-ai.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "8dca311",
+      "codeLines": 390
     },
     "packages/ability-modules/README.md": {
-      "revuLe": "2026-08-05",
+      "revuLe": "2026-12-31",
       "empreinte": "9eea243",
-      "codeLines": 14814
+      "codeLines": 20802
+    },
+    "packages/ability-sdk/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "80dd49f",
+      "codeLines": 2076
+    },
+    "packages/canon-compiler/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "e970527",
+      "codeLines": 9084
+    },
+    "packages/canon-engine/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "cb40ac2",
+      "codeLines": 4835
+    },
+    "packages/canon-engine/src/identity/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "1cb6981",
+      "codeLines": 219
+    },
+    "packages/canon-engine/src/spoiler/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "804662e",
+      "codeLines": 77
+    },
+    "packages/canon-engine/src/timeline/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "fd35e4f",
+      "codeLines": 1272
+    },
+    "packages/canon-engine/src/world/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "7a3d619",
+      "codeLines": 951
+    },
+    "packages/clash/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "51bfc1d",
+      "codeLines": 152462
+    },
+    "packages/contracts/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "1d8fba4",
+      "codeLines": 3102
+    },
+    "packages/database/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "700b4fc",
+      "codeLines": 4118
+    },
+    "packages/database/prisma/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "bd4cb2f",
+      "codeLines": 3286
+    },
+    "packages/database/prisma/migrations/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "f4b4387",
+      "codeLines": 1392
+    },
+    "packages/domain/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "7d14640",
+      "codeLines": 1290
+    },
+    "packages/island-kit/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "6e11d3d",
+      "codeLines": 15986
+    },
+    "packages/nen-engine/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "f1ba971",
+      "codeLines": 2781
+    },
+    "packages/scene-kit/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "f24bcca",
+      "codeLines": 41238
+    },
+    "packages/simulation-engine/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "51249d0",
+      "codeLines": 1140
+    },
+    "packages/world-model/README.md": {
+      "revuLe": "2026-12-31",
+      "empreinte": "4df9043",
+      "codeLines": 3404
     }
   }
 }

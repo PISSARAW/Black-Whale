@@ -8,42 +8,49 @@ couvre:
   - apps/web/src/lib/nen/**
   - apps/web/src/lib/tour/cast/**
 depend-de: [11-les-donnees]
-revu-le: 2026-08-05
+revu-le: 2026-12-31
 empreinte: 065b440
 decisions: [adr-001, adr-006]
 ---
 
-# Le nen
+# Le Nen
 
-Ce territoire retrace le voyage d'un hatsu (capacité) depuis sa déclaration originelle jusqu'à son affichage sous forme de pixel à l'écran.
+> Pour comprendre une capacité, séparer sa déclaration, les décisions prises à l’exécution et la restitution propre à chaque mode.
 
-## Promet
+## Du catalogue à l’action
 
-- `packages/ability-sdk` : Fournit les interfaces et les contrats de base pour définir ce qu'est une capacité (hatsu).
-- `packages/ability-modules` : Héberge l'implémentation spécifique des règles et des effets de chaque hatsu (déclarés initialement en données).
-- `packages/nen-engine` : Moteur de résolution central qui calcule l'issue d'une capacité (succès, coûts, effets sur la cible).
-- `apps/web/src/lib/nen` et `apps/web/src/lib/tour/cast` : Gèrent l'interprétation visuelle et l'intégration des hatsus résolus pour les afficher à l'utilisateur, en exploitant les manifestes et profils générés.
+1. [Le catalogue](../../data/abilities/abilities.json) donne l’identité de la capacité,
+   son propriétaire, sa catégorie et ses sources.
+2. [Le SDK](../../packages/ability-sdk/src/define.ts) assemble les conditions, effets
+   et actions. [Le registre des modules](../../packages/ability-modules/README.md)
+   réunit les implémentations et les indications de présentation.
+3. [Le compilateur](../../packages/canon-compiler/src/cli/compile-hatsu.ts)
+   génère ensemble les profils, les manifestes d’interaction, les présentations et les contrats d’arène.
+   [Le registre web](../../apps/web/src/lib/nen/hatsuRegistry.ts) associe au `kind`
+   l’impact de l’action sur la page et sa signature visuelle.
+4. Pour une requête adressée au moteur, [NenRuntime](../../packages/nen-engine/src/runtime.ts)
+   valide l’entrée et orchestre l’exécution. [NenEngine](../../packages/nen-engine/src/engine.ts)
+   gère les capacités du moteur et les actions de base.
+5. Dans la visite, [castInTour](../../apps/web/src/lib/tour/techniques/cast.ts)
+   traite le geste dans la scène. [TourReport](../../apps/web/src/lib/tour/cast/report.ts)
+   décrit le résultat qui permet de choisir [le son](../../apps/web/src/lib/tour/reportSound.ts).
 
-## Refuse
+## Frontières et pièges
 
-- Les `ability-modules` ne contiennent aucun code lié à l'interface utilisateur ou à la présentation visuelle.
-- `packages/nen-engine` ne déclenche pas directement d'animations ou de sons ; il ne produit que des calculs d'état (dégâts, application d'effets).
-- Les composants visuels (`apps/web/src/lib/tour/cast`) ne modifient jamais la logique ou les données de résolution d'un hatsu.
+Pour une action refusée à tort, vérifier les conditions du module et le contexte transmis.
+Pour un effet sonore erroné, vérifier le rapport réellement émis. Un bouton activé
+ne garantit ni la réussite de la technique ni le nombre d’impacts.
+Corriger le fichier généré seul ferait perdre la modification au prochain passage du compilateur.
 
-## Trajet
+[Le test du registre](../../apps/web/src/lib/nen/hatsuRegistry.test.ts)
+« requires a non-visual functional site impact for every Hatsu » contrôle la présence
+d’une action effective. [La recette](../geste/un-hatsu.md) détaille les autres contrôles.
 
-1. **Définition** : Les règles du hatsu sont implémentées dans `packages/ability-modules`, appuyées par les contrats du `ability-sdk`.
-2. **Génération** : Le compilateur canon génère des fichiers de liaison (`hatsuProfiles.gen.ts`, `interactionManifests.gen.ts`) permettant au frontend de connaître les capacités disponibles.
-3. **Résolution** : Lors de l'invocation, `packages/nen-engine` applique la logique du module, évalue les conditions et détermine les résultats de l'action.
-4. **Restitution** : Le frontend lit ces résultats via `apps/web/src/lib/nen` et traduit ces effets en animations, en ciblant le point visuel (pixel) dans `apps/web/src/lib/tour/hatsu.ts`.
+## Vérifier
 
-## Frontières
-
-- **Logique vs Rendu** : Une séparation stricte existe entre le calcul du hatsu (`nen-engine` et `ability-modules`) et sa restitution visuelle (le frontend web).
-- **Compilation vs Exécution** : Les manifestes (`*.gen.ts`) constituent un contrat statique et immuable à l'exécution, évitant au frontend de devoir recalculer les profils.
-
-## Invariants
-
-- Les règles d'un hatsu ne sont évaluées que par le `nen-engine` ; le frontend doit faire confiance à son verdict.
-- Les interfaces générées (`hatsuProfiles.gen.ts`, etc.) doivent toujours correspondre exactement aux modules existants lors du build.
-- L'activation d'un hatsu suit un chemin unidirectionnel strict : de la déclaration (SDK/modules) à la résolution (moteur) puis au rendu visuel (cast/pixels).
+```sh
+pnpm --filter @black-whale/ability-modules test
+pnpm --filter @black-whale/nen-engine test
+pnpm --filter @black-whale/canon-compiler check:hatsu:dev
+pnpm --filter @black-whale/web test hatsuRegistry
+```

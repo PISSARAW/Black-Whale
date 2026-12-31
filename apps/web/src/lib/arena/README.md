@@ -4,13 +4,12 @@ etage: 2
 couvre:
   - apps/web/src/lib/arena/**
 depend-de: [07-les-modes]
-revu-le: 2026-12-16
+revu-le: 2026-12-31
+empreinte: 9c0bae0
 decisions: [adr-002]
 ---
 
 # Arena
-
-Arena is split into three deterministic layers:
 
 - `apps/web/src/lib/combat/` owns exchanges, KOs, ring-outs and environment intervention.
 - `apps/web/src/lib/arena/match.ts` owns formats and boss setup. It may end a running combat, but never replaces a terminal combat verdict.
@@ -22,7 +21,7 @@ startup, reach, recovery, aura cost and strength onto each attacker's local 3D a
 person, the camera wears the player's own fighter model ([selfBody.ts](selfBody.ts)): its head is
 not drawn, the body stands just behind the eyes and turns with them, so looking down shows the
 chest and feet, and a guard or a strike lifts its arms into view
-([tour/humanFirstPerson.ts](../tour/humanFirstPerson.ts)). The opponent uses the same shared
+([tour/humanFirstPerson.ts](../../../../../packages/scene-kit/src/tour/humanFirstPerson.ts)). The opponent uses the same shared
 character rig. Exact named specials are routed through their per-fighter Arena systems rather than
 flattened into generic strikes.
 

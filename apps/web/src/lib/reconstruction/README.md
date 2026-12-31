@@ -5,8 +5,8 @@ couvre:
   - apps/web/src/lib/reconstruction/**
   - apps/web/src/lib/components/reconstruction/**
 depend-de: [01-le-canon, 05-la-visite, 09-la-facade-web]
-revu-le: 2026-11-06
-empreinte: 5f5a977
+revu-le: 2026-12-31
+empreinte: 30d0de8
 decisions: [adr-003, adr-005, adr-006]
 ---
 

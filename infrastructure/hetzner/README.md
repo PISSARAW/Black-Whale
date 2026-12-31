@@ -4,7 +4,7 @@ etage: 2
 couvre:
   - infrastructure/hetzner/**
 depend-de: [12-l-exploitation]
-revu-le: 2026-08-05
+revu-le: 2026-12-31
 empreinte: 06cafe7
 decisions: [adr-006]
 ---
@@ -46,7 +46,9 @@ Generate a different random value for every secret. Use `openssl rand -hex 32` f
 ./infrastructure/hetzner/deploy.sh
 ```
 
-The deployment refuses to run on a dirty checkout (the image tag would not describe its contents), validates the configuration, builds images tagged with the commit, runs `prisma migrate deploy` and the data backfills, waits for application healthchecks, and then exposes the stack through Caddy. Caddy obtains and renews TLS certificates automatically.
+[Continuous delivery](../../.github/workflows/README.md) selects the exact commit validated on main. The deployment requires a clean checkout and tags images with that commit. It installs the crawler logging configuration, validates Caddy and builds the [Compose services](../docker/README.md). On a small Linux host, the build helper can allocate temporary swap and removes it on exit.
+
+The one-off migration service checks the canon, applies Prisma migrations and publishes the catalogue. Once Compose starts the services, the script reloads Caddy from the checked-out file and checks the active crawler configuration. Confirm the image revision, container health, public health endpoint and database status before declaring the release live. A sitemap refresh or IndexNow warning can occur after the applications have started.
 
 The migration and publication step runs before the candidate starts. A failed publication can leave canon temporarily unavailable. Fix the reported problem and retry, or republish the last compatible release.
 

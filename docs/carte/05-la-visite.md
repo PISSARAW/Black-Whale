@@ -6,55 +6,39 @@ couvre:
   - apps/web/src/lib/components/tour/**
   - apps/web/src/lib/audio/**
   - data/ship/blueprint.json
+  - packages/scene-kit/src/tour/shipLayout.ts
+  - packages/scene-kit/src/tour/princeApartmentPlans.ts
+  - packages/scene-kit/src/tour/types.ts
 depend-de: [04-le-nen, 11-les-donnees]
-revu-le: 2026-11-13
-empreinte: 56eb2f8
+revu-le: 2026-12-31
+empreinte: f2bbda7
 decisions: [adr-003, adr-004, adr-005, adr-006]
 ---
 
-# La visite
+# La visite en première personne
 
-> La visite transforme le plan du navire en un espace qu'on traverse en première personne.
-> Elle explique comment la géométrie plate devient une pièce traversable.
+Pour une pièce inaccessible, partir du plan résolu. Pour un déplacement saccadé dans une pièce accessible, partir de la boucle de la scène. Ces deux problèmes ont des causes et des tests différents.
 
-## Promet
+## Du plan à la marche
 
-- Transformer le plan `data/ship/blueprint.json` en une représentation 3D texturée et éclairée.
-- Gérer la boucle de rendu principale, la géométrie, et le mesh via `TourRenderer`.
-- Gérer l'ambiance en injectant lumière, son, poussière et apparitions selon le contexte.
-- Faire évoluer et persister les routines, systèmes, relations et événements du monde simulé.
+1. `packages/scene-kit/src/tour/shipLayout.ts` applique les plans des appartements princiers à `data/ship/blueprint.json`. Le résultat sert aussi aux scènes de combat. Un accès direct au JSON contournerait ces aménagements.
+2. Dans `apps/web/src/lib/tour/blueprint.ts`, `buildShip` indexe les espaces, résout les passages et construit les plans par niveau. `validateBlueprint` vérifie la disposition, les structures et les trajets. La [recette pour ajouter une salle](../geste/une-salle.md) détaille les contrôles.
+3. `apps/web/src/lib/components/tour/TourScene.svelte` relie le canevas à la scène. Suivre `apps/web/src/lib/components/tour/scene/frameLoop.ts` pour retrouver le mouvement, la caméra, les mains et la présentation de l’image.
+4. En cas d’écart entre l’état de la caméra et ce qui apparaît à l’écran, examiner `apps/web/src/lib/components/tour/scene/paint.ts`. Pour le redimensionnement ou la libération des ressources graphiques, ouvrir `apps/web/src/lib/tour/TourRenderer.ts`.
 
-## Refuse
+## Responsabilités
 
-- Décider du canon ou des règles des modes de jeu.
-- Contenir de la logique propre aux modes (les casts sont dans `apps/web/src/lib/tour/cast/`).
-- Court-circuiter `apps/web/src/lib/tour/blueprint.ts` en lisant directement le JSON.
+- La [visite](../../apps/web/src/lib/tour/README.md) interprète un espace en mètres. Le [plan du navire](06-le-navire.md) situe des personnages et des objets à un instant du récit. Un identifiant de lieu peut correspondre à plusieurs espaces parcourables.
+- La [scène](../../apps/web/src/lib/components/tour/README.md) intègre les commandes et les effets. Les objectifs d’un contrat et les décisions du chasseur restent dans le mode Chasse.
+- La [couche audio](../../apps/web/src/lib/audio/README.md) partage le contexte et les bus. Pour une source qui doit suivre la pièce, conserver le trajet spatial de l’émission.
+- La simulation de la visite peut faire évoluer le monde du joueur. Elle ne modifie jamais les faits du catalogue.
 
-## Trajet
+## Vérifier
 
-```text
-data/ship/blueprint.json
-        ↓
-apps/web/src/lib/tour/blueprint.ts       ← validation et indexation
-        ↓
-apps/web/src/lib/tour/geometry.ts → apps/web/src/lib/tour/mesh.ts → apps/web/src/lib/tour/TourRenderer.ts
-        ↓
-apps/web/src/lib/tour/page*.svelte.ts    ← état de /tour, contrôle caméra, heure, audio, apparitions
-        ↓
-apps/web/src/lib/tour/simulation/*.ts    ← monde persisté, routines PNJ, réputation, boucle Tier 5
+Lancer les tests du plan et de l’ordonnancement des images depuis la racine.
+
+```sh
+pnpm --filter @black-whale/web test src/lib/tour/blueprint.test.ts src/lib/components/tour/scene/frameLoop.test.ts
 ```
 
-## Frontières
-
-- `apps/web/src/lib/tour/` : Reçoit les requêtes d'affichage, ne décide pas de l'état du mode. Ne lit pas directement `blueprint.json`.
-- `apps/web/src/lib/audio/` : Fournit tous les sons du site, y compris les Hatsu one-shot via `apps/web/src/lib/audio/hatsu/`.
-- `apps/web/src/lib/components/tour/` : Composants Svelte de la visite uniquement ; n'inclut aucune logique de rendu Three.js.
-- `apps/web/src/lib/tour/simulation/` : État divergent et persistant de la visite ; ne réécrit jamais les faits canoniques de `data/`.
-
-## Invariants
-
-- **Aucune lumière ambiante** : Un couloir sans luminaire est noir. La seule lumière naturelle passe par deux ouvertures.
-- **La marche est à 2,1 m/s** : L'échelle vient de la reconstruction, pas d'un réglage de confort.
-- **Audio commun** : Les effets sont synthétisés. L'enregistrement original du concert de Melody est l'unique asset ; il passe lui aussi par le contexte et les bus Web Audio communs.
-- **Validation stricte** : `validateBlueprint` est le garde-fou contre les salles orphelines.
-- **Deux budgets explicites** : `low` garde les pièces à une porte et `high` à deux ; triangles et appels de dessin sont bornés en E2E sur desktop et mobile.
+Le parcours `tests/tour-casino-stair.spec.ts` couvre les changements de hauteur à l’aller et au retour. Pour les gestes tactiles et le changement d’orientation, utiliser `tests/tour-cinematic.spec.ts`.

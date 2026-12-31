@@ -7,8 +7,8 @@ couvre:
   - infrastructure/hetzner/configure-tour-ai.py
   - infrastructure/hetzner/test_tour_ai_gateway.py
 depend-de: [12-l-exploitation]
-revu-le: 2026-11-15
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: 8dca311
 decisions: []
 ---
 

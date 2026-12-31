@@ -4,8 +4,8 @@ etage: 2
 couvre:
   - packages/contracts/**
 depend-de: [11-les-donnees]
-revu-le: 2026-08-20
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: 1d8fba4
 decisions: []
 ---
 

@@ -4,40 +4,34 @@ etage: 2
 couvre:
   - data/**
 depend-de: [01-le-canon, 11-les-donnees]
-revu-le: 2026-08-05
+revu-le: 2026-12-31
 empreinte: 713340f
 decisions: [adr-001, adr-006]
 ---
 
-# `data/` — données du canon
+# Données du canon
 
-**Promet :** être la seule source de vérité pour les faits du monde (personnages,
-événements, capacités, plan du navire).
-**Refuse :** de contenir du code, du rendu ou des dérivés calculés.
-**Entrée publique :** chaque sous-dossier expose ses fichiers JSON (`data/abilities/*.json`,
-`data/characters/*.json`, etc.).
-**Carte :** [01 le canon](../docs/carte/01-le-canon.md)
+**Promet** de fournir les déclarations éditoriales et les sources des faits publiés.
+**Refuse** de prendre une ligne calculée en base pour une preuve du manga.
+**Entrée publique** — [Conventions](CONVENTIONS.md) et [registre des schémas](../packages/contracts/src/schemas.ts).
+**Carte** — [Les données](../docs/carte/11-les-donnees.md).
 
-## Découpage
+## Où corriger un fait
 
-| Dossier            | Contenu                                           |
-| ------------------ | ------------------------------------------------- |
-| `data/abilities/`  | Déclarations des capacités et Hatsu               |
-| `data/characters/` | Fiches de personnages                             |
-| `data/chapters/`   | Captions et événements par chapitre               |
-| `data/events/`     | Événements narratifs référencés par les chapitres |
-| `data/factions/`   | Groupes et organisations                          |
-| `data/locations/`  | Lieux du monde                                    |
-| `data/ship/`       | Plan du navire (`data/ship/blueprint.json`)       |
-| `data/prophecies/` | Prophéties et divinations                         |
+- Une identité et ses alias se règlent dans [le catalogue des personnages](characters/characters.json).
+  Conserver le même `id` dans les références, notamment le `ownerId` des [capacités](abilities/abilities.json).
+- Pour une scène, distinguer [le journal des événements](events/README.md) et
+  [l’ordre de lecture des chapitres](chapters/README.md). Leur lien stable est `worldEventId`.
+- Pour une position, vérifier [le lieu](locations/locations.json) puis
+  [le plan du navire](ship/README.md). Un pont seul ne décrit pas la pièce où se tient une personne.
 
-## Invariants
+## Contrôle avant compilation
 
-- Tout fait a une source canonique — `data/CONVENTIONS.md`.
-- Aucun JSON ne contient de logique dérivée : il est lu et compilé.
-- `packages/contracts` valide les schémas via `canon-lint`.
+[Le validateur](../packages/contracts/src/lint.ts) lit les fichiers inscrits dans `CATALOGUE_FILES`.
+Il vérifie les schémas avant de croiser les références. Un nouveau fichier JSON isolé
+ne rejoint donc pas automatiquement le catalogue.
 
-## Ajouter quelque chose ici
-
-- Pour un nouveau personnage : ajouter un JSON dans `data/characters/` puis relancer `pnpm canon-lint`.
-- Pour une nouvelle salle : voir `docs/geste/une-salle.md`.
+Lancer `pnpm canon-lint`. Le [test des références](../packages/contracts/test/canon-lint.spec.ts)
+« refuses an ability whose owner is not a character » montre comment reproduire une incohérence.
+Selon la modification, suivre [Ajouter un événement](../docs/geste/un-evenement.md),
+[Ajouter un Hatsu](../docs/geste/un-hatsu.md) ou [Ajouter une salle](../docs/geste/une-salle.md).

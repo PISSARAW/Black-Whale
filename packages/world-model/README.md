@@ -4,8 +4,8 @@ etage: 2
 couvre:
   - packages/world-model/**
 depend-de: [01-le-canon, 02-le-temps]
-revu-le: 2026-12-14
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: 4df9043
 decisions: []
 ---
 

@@ -4,33 +4,22 @@ etage: 2
 couvre:
   - apps/web/**
 depend-de: [09-la-facade-web]
-revu-le: 2026-08-20
-empreinte: pending
+revu-le: 2026-12-31
+empreinte: 72107d9
 decisions: []
 ---
 
-# `apps/web` — Application Web
+# Application publique
 
-**Promet :** L'interface utilisateur, le rendu client (visite, modes) et le serveur SSR frontal.
-**Refuse :** L'administration directe ou la mutation de l'état global du canon.
-**Entrée publique :** `apps/web/src/routes/**`
-**Carte :** [09 la facade web](../../docs/carte/09-la-facade-web.md)
+L’application SvelteKit prépare les pages côté serveur et prend en charge les interactions du lecteur dans le navigateur. Les opérations éditoriales privilégiées appartiennent à [l’administration](../admin/README.md).
 
-## Découpage
+## Suivre une requête
 
-| Groupe | Fichiers                     | Responsabilité                            |
-| ------ | ---------------------------- | ----------------------------------------- |
-| Routes | `apps/web/src/routes/**`     | Pages SvelteKit, load() et actions        |
-| Lib    | `apps/web/src/lib/**`        | Composants, logique partagée, tour, modes |
-| Server | `apps/web/src/lib/server/**` | Frontière serveur, actions sécurisées     |
+1. Repérer le chemin dans [l’index des routes](../../docs/.gen/routes.md), puis consulter la [fiche des routes web](src/routes/README.md) pour le chargement, les actions et les erreurs.
+2. Pour une lecture de données, contrôler les règles de visibilité et les informations transmises au navigateur dans la [couche serveur](src/lib/server/README.md). Valider la session et les limites de lecture avant de construire la réponse.
+3. Pour une interaction, retrouver le [composant](src/lib/components/README.md) et le module propriétaire de la décision. Les règles partagées entre plusieurs interfaces doivent avoir une seule implémentation.
 
-## Invariants
-
-- Le serveur de façade (SvelteKit load/actions) est le seul point de confiance pour valider les données de la session.
-
-## Ajouter quelque chose ici
-
-Consulter [09 la facade web](../../docs/carte/09-la-facade-web.md).
+La [carte de la façade](../../docs/carte/09-la-facade-web.md) relie ces responsabilités aux choix de langue et de rendu.
 
 ## Budget JavaScript de production
 

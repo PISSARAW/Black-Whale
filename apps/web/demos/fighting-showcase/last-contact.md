@@ -10,7 +10,8 @@ couvre:
   - apps/web/scripts/render-last-contact-audio.mjs
   - apps/web/demos/fighting-showcase/last-contact-audio.html
 depend-de: [07-les-modes]
-revu-le: 2026-11-17
+revu-le: 2026-12-31
+empreinte: 86a6c63
 ---
 
 # Le dernier contact

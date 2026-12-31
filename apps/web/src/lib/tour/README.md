@@ -5,81 +5,70 @@ couvre:
   - apps/web/src/lib/tour/**
   - apps/web/src/lib/components/tour/**
 depend-de: [05-la-visite]
-revu-le: 2026-11-16
+revu-le: 2026-12-31
 empreinte: 7df285c
 decisions: [adr-003, adr-005, adr-006]
 ---
 
-# `apps/web/src/lib/tour` — la visite first-person
+# Visite du navire en première personne
 
-**Promet :** transformer `data/ship/blueprint.json` en une scène 3D traversable, avec ses lumières, ses sons et les effets des Hatsu.
-**Refuse :** de décider du canon ou des règles de jeu. Le canon vient de `data/`, les règles des modules Hatsu.
-**Entrées publiques :** `apps/web/src/lib/tour/blueprint.ts`, `apps/web/src/lib/tour/TourRenderer.ts`, `apps/web/src/lib/tour/cast/index.ts`, `apps/web/src/lib/tour/reportSound.ts`.
-**Carte :** [05 la visite](../../../../../docs/carte/05-la-visite.md)
+Pour une salle manquante ou une porte infranchissable, ouvrir `blueprint.ts`.
+Pour une image absente, suivre `TourRenderer.ts`. Les gestes et les panneaux sont
+décrits dans la [fiche de l’interface](../components/tour/README.md).
 
-Le plan courant compte 429 espaces sur 46 niveaux, dont 35 niveaux intérieurs.
+## Du plan à l’image
 
-## Découpage
+La route envoie d’abord une page légère. Elle charge ensuite
+`apps/web/src/routes/tour/TourPageExperience.svelte` à la demande. Importer le plan
+complet dans la page initiale ferait payer ce chargement avant la visite.
+`scripts/tour-lazy-boundary.test.ts` protège cette séparation.
 
-| Groupe      | Fichiers                                                                                                                                                                                                                                                                                 | Responsabilité                                               |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Géométrie   | `apps/web/src/lib/tour/blueprint.ts`, `apps/web/src/lib/tour/geometry.ts`, `apps/web/src/lib/tour/mesh.ts`, `packages/scene-kit/src/tour/types.ts`                                                                                                                                       | Lecture, validation et mesh du plan du navire                |
-| Rendu       | `apps/web/src/lib/tour/TourRenderer.ts`, `apps/web/src/lib/tour/PortalRenderer.ts`, `apps/web/src/lib/tour/TierView.ts`, `apps/web/src/lib/tour/reporting.ts`                                                                                                                            | Boucle Three.js, caméra, portails, étages, seuils de rapport |
-| Ambiance    | `apps/web/src/lib/tour/light.ts`, `packages/scene-kit/src/tour/atmosphere.ts`, `apps/web/src/lib/tour/dust.ts`, `apps/web/src/lib/tour/sky.ts`, `apps/web/src/lib/tour/hour.ts`                                                                                                          | Lumières, brume, ciel, heure du chapitre                     |
-| Dehors      | `packages/scene-kit/src/tour/sea.ts`, `packages/scene-kit/src/tour/byElevation.ts`                                                                                                                                                                                                       | Ligne de flottaison, dosage moteur/mer par pont              |
-| Audio       | `apps/web/src/lib/tour/reportSound.ts`, `apps/web/src/lib/tour/pageHatsuAudio.svelte.ts`                                                                                                                                                                                                 | Sons one-shot Hatsu et boucles d'ambiance                    |
-| Casts       | `apps/web/src/lib/tour/cast/*.ts`                                                                                                                                                                                                                                                        | Présences, postes, routines et perception Nen                |
-| Simulation  | `apps/web/src/lib/tour/simulation/*.ts`                                                                                                                                                                                                                                                  | Monde persistant, routines PNJ, réputation et boucle Tier 5  |
-| Hatsu       | `apps/web/src/lib/tour/hatsu.ts`, `apps/web/src/lib/tour/hatsuArrival.ts`, `apps/web/src/lib/tour/hatsuBook.ts`, `apps/web/src/lib/tour/hatsuPlan.ts`, `apps/web/src/lib/tour/hatsuRecord.ts`, `apps/web/src/lib/tour/hatsuTraversal.ts`, `apps/web/src/lib/tour/hatsuTechniqueGuide.ts` | Effets, seuils, projection, mémoire, déplacements et aide    |
-| État page   | `apps/web/src/lib/tour/page*.svelte.ts`                                                                                                                                                                                                                                                  | État et contrôleurs de la route /tour                        |
-| Apparitions | `apps/web/src/lib/tour/apparitions.ts`, `apps/web/src/lib/tour/apparition*View.ts`                                                                                                                                                                                                       | Entités 3D instanciées dans la scène                         |
-| Composants  | `apps/web/src/lib/components/tour/*`                                                                                                                                                                                                                                                     | Surface Svelte de la visite                                  |
+| Question                      | Où intervenir                               | Frontière                                                                                         |
+| ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Quelles pièces communiquent ? | `blueprint.ts` et `geometry.ts`             | Le plan commun vient de `data/ship/blueprint.json`. La vue utilise sa projection pour la visite.  |
+| Qui occupe la pièce ?         | [Présences et déplacements](cast/README.md) | L’archive détermine les occupants. Leurs postes et trajets dépendent des murs et du mobilier.     |
+| Que voit le visiteur ?        | `quality.ts` et `TourRenderer.ts`           | Le matériel suggère une qualité. Un choix explicite du visiteur prend le dessus.                  |
+| Que fait une technique ?      | `hatsu.ts` et `hatsuTraversal.ts`           | La visite traduit le résultat de la technique en actions sur la scène.                            |
+| Où entend-on le résultat ?    | `reportSound.ts` et `soundPlace.ts`         | Le placement dépend de la scène. La synthèse appartient aux [sons du navire](../audio/README.md). |
 
-## Invariants
+## Garder une seule position de visite
 
-- Toute salle est atteignable — `apps/web/src/lib/tour/blueprint.test.ts › aucune salle orpheline`.
-- Aucune lumière ambiante : un couloir sans luminaire reste noir — `apps/web/src/lib/tour/light.test.ts`.
-- Les sons interactifs sont synthétisés. L'enregistrement original du concert de Melody est l'unique asset audio — `apps/web/src/lib/audio/ambient/melodyConcert.ts`.
-- La visite ne lit pas directement `data/ship/blueprint.json` — elle passe par `apps/web/src/lib/tour/blueprint.ts`.
-- La route rend une coque SSR légère puis charge `TourPageExperience.svelte` par `import()` ; le blueprint et la scène restent hors de son chunk initial — `scripts/tour-lazy-boundary.test.ts`.
-- Le SSAO du palier `high` lit la profondeur du tampon qu'`EffectComposer` vient réellement de rendre, jamais celle de sa cible initiale — `apps/web/src/lib/tour/ambientOcclusion.test.ts`, `tests/tour.spec.ts`.
-- La ligne de flottaison n'est pas un chiffre choisi : c'est l'élévation du pont 4, le premier que le canon ne place pas sous l'eau — `apps/web/src/lib/tour/sea.test.ts`.
-- Le palier `low` limite la visibilité à une porte et la CI joue la visite sur desktop et mobile — `apps/web/src/lib/tour/quality.ts`, `tests/tour.spec.ts`.
+Le sélecteur de plan peut consulter un autre pont sans déplacer le visiteur.
+Seule la sélection d’une pièce déclenche le déplacement. Le repère de position
+appartient au pont parcouru. Quand la destination change, mettre à jour l’écoute
+même si le visiteur n’a fait aucun pas. Le test
+[visitor.test.ts](../components/tour/scene/visitor.test.ts) isole cette transition.
 
-## Ajouter quelque chose ici
+Le niveau de l’eau correspond à l’élévation du pont 4. `sea.test.ts` vérifie que
+seul le pont 5 est immergé. Pour ajouter une salle, suivre
+[le guide des salles](../../../../../docs/geste/une-salle.md), puis contrôler
+la reconstruction des cinq ponts dans `blueprint.test.ts`.
 
-- Pour une nouvelle salle : `docs/geste/une-salle.md`.
-- Pour un nouveau son de Hatsu : `docs/geste/un-hatsu.md` + `apps/web/src/lib/audio/hatsu/`.
-- Pour un nouvel effet visuel : cette fiche + `docs/carte/05-la-visite.md`.
-- Pour faire marcher un personnage : une entrée dans `BEATS` de `apps/web/src/lib/tour/cast/pace.ts`. Le trajet part du poste, s'arrête avant tout mur ou meuble, et le personnage reste immobile si la pièce n'offre pas 1,6 m dégagés.
+## Diagnostiquer un défaut de rendu
 
-## Navigation de la visite
-
-`TourWorkspace.svelte` garde la scène montée sur toute la largeur. La barre propose le
-pont, les plans, la recherche et le plein écran ; le panneau Options regroupe Confort,
-Lieux / Nen, Commandes et Sources. Les outils photo et Gyo restent dans la vue.
-
-Le sélecteur de `TourPlanDialog.svelte` consulte les ponts et les intérieurs sans déplacer
-le visiteur. Seule la sélection d’une pièce déclenche le déplacement. « Ma position »
-revient au niveau parcouru ; le marqueur de position ne figure que sur ce niveau.
-`TourPlanViewport.svelte` porte le zoom et le déplacement du plan, sans sélectionner une
-pièce à la fin d’un glissement. Sur mobile, l’index des pièces se déplie sous le plan.
+- Pour un couloir trop clair, vérifier la disposition des luminaires et les classes
+  d’éclairage dans `light.test.ts` avant de modifier la lumière de toute la scène.
+- Pour un halo qui change de taille selon la fenêtre, `ambientOcclusion.test.ts`
+  vérifie le rayon en mètres et les deux axes de projection. En haute qualité,
+  l’occlusion lit la profondeur du tampon que le compositeur vient de rendre.
+- Pour une scène qui reste active après navigation, `TourRenderer.test.ts` vérifie
+  la libération du contexte, les initialisations interrompues et les notifications
+  de visibilité ou de redimensionnement reçues après la sortie.
 
 ## Modèles humains communs
 
-`humanFigure.ts` construit les personnages de la visite, les aperçus de sélection et
-les combattants de Fighting 2D (`packages/clash/src/lib/fighting/fighterFigure.ts`). Les détails des visages,
-coiffures, mains et vêtements restent dans cette base ; les accessoires et transformations
-de combat se greffent ensuite. Les détails suivent les articulations existantes. Les
-doigts et les traits de vêtements d’un même matériau sont fusionnés et leurs géométries mises en cache ;
-le modèle lointain conserve ses trois masses.
+`packages/scene-kit/src/tour/humanFigure.ts` construit les corps utilisés dans
+la visite et par `packages/clash/src/lib/fighting/fighterFigure.ts`. Rattacher les
+détails aux articulations existantes pour préserver les poses et le partage des
+géométries. Les accessoires propres au combat s’ajoutent ensuite.
 
-`humanModelDetails.test.ts` vérifie le partage des géométries avec Fighting, les attaches
-pendant les poses et les pupilles sous Emperor Time / Parallel Future. La planche de
-contrôle WebGL se génère avec `node apps/web/scripts/check-human-models.mjs` : quatre
-personnages, visite et combat, en pied, portrait, profil et posture de combat.
-`HUMAN_MODELS_BASELINE=1` compare avec les constructeurs du dernier commit ;
+`humanModelDetails.test.ts` couvre les attaches, le partage avec Fighting et les
+pupilles sous Emperor Time et Parallel Future. Pour comparer les modèles en pied,
+de profil, en portrait et au combat, lancer `node apps/web/scripts/check-human-models.mjs`.
+`HUMAN_MODELS_BASELINE=1` ajoute les constructeurs du dernier commit à la comparaison.
 `HUMAN_MODELS_OUTPUT` choisit le dossier des captures.
+
+### Repères pour les modèles propres aux personnages
 
 Kurapika utilise une tête, un carré en mèches et un costume ajusté dédiés dans
 `kurapikaHead.ts`, `kurapikaHair.ts` et `kurapikaSuit.ts`. Ces modules se branchent
@@ -197,3 +186,5 @@ suivent les surfaces courbes. `painPackerRig.ts` garde les manches sur les bras,
 la capuche sur la tête et le manteau au bassin ; il restaure la tenue ordinaire
 à la disparition de l’armure. La variante `@pain-packer` montre cet équipement
 dans la planche de contrôle WebGL.
+
+[Carte de référence · La visite](../../../../../docs/carte/05-la-visite.md)

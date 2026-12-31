@@ -7,7 +7,8 @@ couvre:
   - apps/web/src/lib/fighting/fighterFacing*
   - apps/web/ui-tests/fighting-face-readability/**
 depend-de: [05-la-visite, 07-les-modes]
-revu-le: 2026-11-17
+revu-le: 2026-12-31
+empreinte: b8053b8
 decisions: [adr-002]
 ---
 

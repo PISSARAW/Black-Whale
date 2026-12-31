@@ -215,6 +215,7 @@ test.describe("Morena's negotiation critical path", () => {
     isMobile,
   }) => {
     test.slow()
+    await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
     await context.addInitScript(() => sessionStorage.setItem('black-whale:hatsu', 'emperor-time'))
     await page.reload()
     const action = await enterGame(page, isMobile)

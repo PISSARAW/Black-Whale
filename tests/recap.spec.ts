@@ -1,5 +1,5 @@
 import { expect, test } from 'playwright/test'
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 test('plays the short cut, opens a scene, and keeps reading settings on return', async ({
   page,
 }) => {
@@ -22,7 +22,10 @@ test('plays the short cut, opens a scene, and keeps reading settings on return',
   await expect(panel.locator('.reader')).toHaveClass(/day/)
   await expect(panel.locator('.passage').first()).toHaveCSS('font-size', '19px')
 })
-test('compares chapters, follows a branch, and jumps to an actor from search', async ({ page }) => {
+test('compares chapters, follows a branch, and jumps to an actor from search', async ({
+  page,
+  isMobile,
+}) => {
   await page.goto('/fr/recap?story=all&chapter=410')
   const stage = page.locator('.recap[data-ready=true]')
   const panel = stage.locator('dialog[open]')
@@ -33,6 +36,10 @@ test('compares chapters, follows a branch, and jumps to an actor from search', a
   await panel.getByRole('button', { name: 'Comparer' }).click()
   await expect(stage.locator('.gallery h2')).toContainText('406')
   await expect(stage.locator('.frame').first()).toContainText('407')
+  if (isMobile) {
+    await stage.getByRole('button', { name: 'Rechercher dans le récapitulatif' }).tap()
+    await expect(stage.getByRole('searchbox')).toBeFocused()
+  }
   await stage.getByRole('searchbox').fill('407 morena borksen')
   await stage.locator('.answers button').filter({ hasText: 'propose' }).first().click()
   await stage.locator('.connections').click()

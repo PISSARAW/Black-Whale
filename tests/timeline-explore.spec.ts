@@ -1,4 +1,5 @@
 import { expect, test, type Page } from 'playwright/test'
+import { scrollList, swipeList } from './helpers/reading-gesture'
 
 const pair = '/fr/timeline?compare=kurapika,queen-oito'
 const four = pair + ',prince-benjamin,prince-tserriednich'
@@ -92,32 +93,17 @@ test('scrub the voyage, zoom to a clock and locate its scene on Ship', async ({ 
 
 test('reading down hides the mobile toolbar and a swipe advances to the next day', async ({
   page,
+  isMobile,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await open(page, pair)
   const shell = page.locator('.timeline-page')
-  await page.mouse.move(160, 455)
-  await page.evaluate(() => window.scrollBy(0, 320))
+  await scrollList(page, 320, isMobile)
   await expect(shell).toHaveClass(/reading-down/)
   await expect(page.locator('.track-name').first()).toBeInViewport()
-  await page.evaluate(() => window.scrollBy(0, -125))
+  await scrollList(page, -125, isMobile)
   await expect(shell).not.toHaveClass(/reading-down/)
-  const list = page.locator('.reading-list')
-  await list.evaluate((node) => {
-    for (const [type, x] of [
-      ['touchstart', 295],
-      ['touchend', 65],
-    ] as const) {
-      const point = new Touch({ identifier: 1, target: node, clientX: x, clientY: 460 })
-      node.dispatchEvent(
-        new TouchEvent(type, {
-          bubbles: true,
-          touches: type === 'touchstart' ? [point] : [],
-          changedTouches: [point],
-        }),
-      )
-    }
-  })
+  await swipeList(page, { x: 230, y: 0 })
   await expect(page.locator('.period-nav span')).toHaveText('Jour 2')
   await expect(page.locator(active + ' h3')).toBeInViewport()
 })

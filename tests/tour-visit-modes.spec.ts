@@ -4,6 +4,13 @@ import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour
 
 const start = '/fr/tour?space=tier-1-banquet-hall&at=-3.6,3.9&heading=-0.08&pitch=-0.12'
 const camera = (page: Page) => page.evaluate(() => window.tourCameraCapture.current!)
+
+async function showControls(page: Page) {
+  const wake = page.getByRole('button', { name: 'Afficher les commandes', exact: true })
+  if (await wake.isVisible()) await wake.click()
+  await expect(page.locator('.tour-workspace')).not.toHaveClass(/\bidle\b/)
+}
+
 async function observe(page: Page) {
   const canvas = page.locator('#tour-stage-container canvas[data-engine]').first()
   await canvas.waitFor({ state: 'visible', timeout: 90000 })
@@ -11,6 +18,7 @@ async function observe(page: Page) {
   await page.waitForFunction(
     () => window.tourCameraCapture.current?.spaceId === 'tier-1-banquet-hall',
   )
+  await showControls(page)
   return canvas
 }
 async function choose(page: Page, name: string) {
@@ -64,6 +72,7 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await expect.poll(async () => (await camera(page)).fov).toBeLessThan(original.fov - 3)
   expect((await camera(page)).at).toEqual(original.at)
   await expect(page.locator('.stop')).toHaveCount(0)
+  await showControls(page)
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
   await expect(exit).toHaveCount(0)
   await page.locator('.choose').click()

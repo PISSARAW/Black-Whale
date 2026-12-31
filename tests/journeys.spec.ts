@@ -1,4 +1,4 @@
-import { expect, test, type Page } from 'playwright/test'
+import { expect, test, type Locator, type Page } from 'playwright/test'
 
 async function openFirstStory(page: Page, isMobile: boolean) {
   await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
@@ -15,6 +15,19 @@ async function showSteps(page: Page, isMobile: boolean) {
   await expect(handle).toHaveAttribute('aria-expanded', 'false')
   await handle.click()
   await expect(handle).toHaveAttribute('aria-expanded', 'true')
+}
+
+async function selectStoryAction(action: Locator, isMobile: boolean) {
+  if (!isMobile) return action.click()
+  await expect(action).toBeVisible()
+  // The scene stays pinned over the centre of the screen. Leave one row above the player.
+  await action.evaluate((element) => {
+    const player = document.querySelector('.journey-player')!.getBoundingClientRect()
+    const row = element.getBoundingClientRect()
+    window.scrollBy({ top: row.bottom + row.height - player.top, behavior: 'instant' })
+  })
+  await expect(action).toBeInViewport({ ratio: 1 })
+  await action.tap()
 }
 
 async function showDirectoryAlongsideStory(page: Page, isMobile: boolean) {
@@ -108,7 +121,7 @@ test('follows the twins from the concert hall to the lifeboats', async ({ page, 
     /location=banquet-hall&eventId=ch-383-/,
   )
   await showSteps(page, isMobile)
-  await page.getByRole('link', { name: /La capsule/ }).click()
+  await selectStoryAction(page.getByRole('link', { name: /La capsule/ }), isMobile)
   await expect(page.locator('.on-map')).toHaveAttribute(
     'href',
     /location=lifeboats&eventId=ch-383-/,
@@ -354,7 +367,10 @@ test('keeps Kacho off the stage until the camera joins the twins', async ({ page
   await expect(page.locator('.journey-player')).toContainText('2 / 2')
 })
 
-test('distinguishes changing witnesses from joining a different chapter', async ({ page }) => {
+test('distinguishes changing witnesses from joining a different chapter', async ({
+  page,
+  isMobile,
+}) => {
   await page.goto('/fr/journeys/silent-majority?view=map&follow=kurapika', {
     waitUntil: 'networkidle',
   })
@@ -366,7 +382,7 @@ test('distinguishes changing witnesses from joining a different chapter', async 
     'Longhi',
   )
   await expect(page.locator('.stages [aria-current]')).not.toContainText('poupée')
-  await page.getByRole('button', { name: 'Revoir avec Loberry' }).click()
+  await selectStoryAction(page.getByRole('button', { name: 'Revoir avec Loberry' }), isMobile)
   await expect(page).toHaveURL(/silent-majority\?view=map&follow=loberry$/)
   await expect(page.locator('.stages [aria-current]')).toContainText('poupée')
   await page.getByRole('button', { name: 'Identifier Furykov' }).click()
@@ -387,7 +403,7 @@ test('reveals upcoming answers only when their scene becomes current', async ({
   await expect(list.locator('a')).toHaveCount(4)
   await expect(list).not.toContainText('Two hands go up')
   await expect(list).not.toContainText('Only Furykov and Belerainte')
-  await list.getByRole('link', { name: 'Kurapika’s question' }).click()
+  await selectStoryAction(list.getByRole('link', { name: 'Kurapika’s question' }), isMobile)
   await expect(list).toContainText('Only Furykov and Belerainte')
   await page.locator('.frame').click()
   const modal = page.locator('dialog.journey-photo')

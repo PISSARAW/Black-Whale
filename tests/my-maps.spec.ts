@@ -53,6 +53,7 @@ test('My Maps edits, saves, copies and gates a multi-deck plan', async ({
 
 test('search adds rooms, history restores a crossing and a link can omit notes', async ({
   page,
+  hasTouch,
 }) => {
   test.setTimeout(120000)
   await page.goto('/fr/my-maps')
@@ -66,7 +67,10 @@ test('search adds rooms, history restores a crossing and a link can omit notes',
   await main.getByLabel('Notes').fill('Ne pas publier')
   await button('Déplacer').click()
   await button('3A').click()
-  await button('Placer un repère').click({ position: { x: 260, y: 225 } })
+  const surface = button('Placer un repère')
+  if (hasTouch) await surface.tap()
+  else await surface.click()
+  await expect(button('Annuler le déplacement')).toHaveCount(0)
   await expect(main.locator('.stops li')).toHaveCount(1)
   await button('Annuler').click()
   await expect(button('2')).toHaveAttribute('aria-pressed', 'true')
@@ -122,14 +126,16 @@ test('dragging a pin edits it once and dragging the chart never drops a pin', as
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(main.locator('.landmark').first()).toBeVisible()
   await page.setViewportSize({ width: 1366, height: 840 })
-  const labels = main.locator('#tier-2-zones text')
-  await expect
-    .poll(async () => {
-      const hall = await labels.filter({ hasText: 'Couloir arrière' }).boundingBox()
-      const gate = await labels.filter({ hasText: 'Route C' }).boundingBox()
-      return hall && gate ? gate.x - hall.x - hall.width : -1
+  // WebKit's boundingBox() can return the SVG origin for text. Measure both visible labels together.
+  const labelGap = () =>
+    main.locator('#tier-2-zones text:visible').evaluateAll((texts) => {
+      const [hall, gate] = ['Couloir arrière', 'Route C'].map((name) => {
+        const matches = texts.filter((text) => text.textContent === name)
+        return matches.length === 1 ? matches[0].getBoundingClientRect() : undefined
+      })
+      return hall && gate ? gate.left - hall.right : -1
     })
-    .toBeGreaterThan(0)
+  await expect.poll(labelGap).toBeGreaterThan(0)
 })
 
 test('small screens keep deck selection, search and the editor usable', async ({ page }) => {

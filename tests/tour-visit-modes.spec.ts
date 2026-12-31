@@ -16,7 +16,7 @@ async function observe(page: Page) {
 }
 async function choose(page: Page, name: string) {
   await wakeTour(page)
-  await page.locator('.choose').click()
+  await page.locator('.choose').press('Enter')
   await page.locator('.visit-picker').getByRole('button', { name, exact: true }).click()
   await expect(page.locator('.choose')).toContainText(name)
 }
@@ -71,10 +71,10 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   expect((await camera(page)).at).toEqual(original.at)
   await expect(page.locator('.stop')).toHaveCount(0)
   await wakeTour(page)
-  await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
+  await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).press('Enter')
   await expect(exit).toHaveCount(0)
   await wakeTour(page)
-  await page.locator('.choose').click()
+  await page.locator('.choose').press('Enter')
   await page.getByRole('button', { name: 'Réinitialiser le zoom' }).click()
   await page.locator('.visit-picker').getByRole('button', { name: 'Street View' }).click()
   await expect.poll(async () => (await camera(page)).fov).toBeCloseTo(original.fov, 0)
@@ -86,10 +86,10 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await expect(page.locator('.choose')).toContainText('Street View')
   await expect(page.locator('.directions')).toHaveCount(0)
   await wakeTour(page)
-  await page.getByRole('button', { name: 'Afficher les flèches', exact: true }).click()
+  await page.getByRole('button', { name: 'Afficher les flèches', exact: true }).press('Enter')
   await expect(exit).toBeVisible()
   await wakeTour(page)
-  await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
+  await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).press('Enter')
   await choose(page, 'Épuré')
   await expect(page.locator('.locator')).toBeHidden()
   // The dialog returns focus to its opener. Keyboard focus keeps the toolbar open.
@@ -111,7 +111,7 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   const full = (await canvas.boundingBox())!
   await choose(page, 'Street View')
   await wakeTour(page)
-  await page.locator('.nearby').click()
+  await page.locator('.nearby').press('Enter')
   const places = page.locator('.nearby-dialog .place')
   await expect(places.first()).toContainText(/\d+ m/)
   await places.first().click()
@@ -137,7 +137,7 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   await expect(bar).toBeVisible()
   await expect(page.locator('.directions')).toHaveCount(0)
   const before = await camera(page)
-  await bar.locator('.next').click()
+  await bar.locator('.next').press('Enter')
   await expect.poll(async () => (await camera(page)).spaceId).not.toBe(before.spaceId)
   await expect(bar.locator('small')).toContainText(/Ch(?:ap)?\.\s*\d+/)
   await bar.locator('.notice').click()

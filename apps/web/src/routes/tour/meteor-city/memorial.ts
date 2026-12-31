@@ -1,5 +1,5 @@
 import { Vector3, type PerspectiveCamera } from 'three'
-import { type Point, type Start } from './walking'
+import type { Point, Start } from './walking'
 
 // Local grave (2.56, -0.55), transformed by the cemetery's quarter turn.
 const stone = new Vector3(-21.55, 1, -23.56)

@@ -298,7 +298,6 @@ export function createApparitions(
     convertGesture: null as ConvertHandsGesture | null,
     galleryGesture: null as GalleryFakeGesture | null,
     gallerySequence: -1,
-    galleryStart: 0,
     galleryResolved: false,
     galleryCopied: false,
     heldProp: null as SkillHunterPropView | null,

@@ -16,6 +16,7 @@ import {
   GALLERY_FAKE_TOUCH_SECONDS,
   GALLERY_FAKE_END_SECONDS,
   galleryFakeTouch,
+  type GalleryFakeCast,
 } from '$lib/tour/galleryFake'
 import { ROYAL_SALON } from '$lib/tour/royalSalonView'
 import { BlackVoiceView, blackVoiceGesture } from '$lib/tour/BlackVoiceView'
@@ -93,11 +94,8 @@ export function createHandPose(
     }
     return { converting, convertAge }
   }
-  function startGallery(clock: number) {
-    if (
-      host.options.galleryFakeCast &&
-      host.options.galleryFakeCast.sequence !== actors.gallerySequence
-    ) {
+  function startGallery(cast: GalleryFakeCast) {
+    if (!actors.galleryGesture || cast.sequence !== actors.gallerySequence) {
       actors.galleryGesture?.dispose()
       actors.galleryGesture = new GalleryFakeGesture(host.THREE, view.scene, {
         glow: actors.glow,
@@ -105,11 +103,11 @@ export function createHandPose(
           host.options.world.body.convertedWith ??
           (host.options.world.holding === 'clone' ? 'kortopi' : 'chrollo-lucilfer'),
       })
-      actors.gallerySequence = host.options.galleryFakeCast.sequence
-      actors.galleryStart = clock
+      actors.gallerySequence = cast.sequence
       actors.galleryResolved = false
       actors.galleryCopied = false
     }
+    return actors.galleryGesture
   }
   function gallerySource(id: string) {
     const source = solidById(host.options.ship, host.options.world, id)
@@ -151,20 +149,23 @@ export function createHandPose(
     }
   }
   function gallery(clock: number, motion: Motion, cameraPullback: number) {
-    startGallery(clock)
-    const galleryAge = clock - actors.galleryStart
-    const galleryActive = Boolean(
-      host.options.galleryFakeCast && galleryAge < GALLERY_FAKE_END_SECONDS,
-    )
+    const cast = host.options.galleryFakeCast
+    if (!cast) {
+      actors.galleryGesture?.hide()
+      return { galleryActive: false, galleryAge: 0, closeForGallery: 0 }
+    }
+    const gesture = startGallery(cast)
+    const galleryAge = gesture.advance(clock)
+    const galleryActive = galleryAge < GALLERY_FAKE_END_SECONDS
     const closeForGallery = galleryActive
       ? galleryFakeEase(galleryAge / GALLERY_FAKE_CLOSE_SECONDS) *
         (1 - galleryFakeEase((galleryAge - 2.34) / 0.4))
       : 0
-    if (host.options.galleryFakeCast && galleryActive && actors.galleryGesture) {
+    if (galleryActive) {
       copy(motion, cameraPullback, galleryAge)
     } else {
-      actors.galleryGesture?.hide()
-      if (host.options.galleryFakeCast) host.options.onGalleryFakeEnd?.(actors.gallerySequence)
+      gesture.hide()
+      host.options.onGalleryFakeEnd?.(cast.sequence)
     }
     return { galleryActive, galleryAge, closeForGallery }
   }

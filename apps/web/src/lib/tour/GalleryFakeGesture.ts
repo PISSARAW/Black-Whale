@@ -3,6 +3,8 @@ import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
 import { GALLERY_FAKE_CLOSE_SECONDS, GALLERY_FAKE_TOUCH_SECONDS } from './galleryFake'
 import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
+const CONTACT_HOLD_SECONDS = 0.43
+
 export function galleryFakeEase(value: number) {
   const t = Math.max(0, Math.min(1, value))
   return t * t * (3 - 2 * t)
@@ -10,6 +12,8 @@ export function galleryFakeEase(value: number) {
 
 /** Reach with the left hand and offer the right palm as the copy comes into being. */
 export class GalleryFakeGesture {
+  private previousClock?: number
+  private elapsed = 0
   private readonly root: Three.Group
   private readonly arms: ChrolloViewArms
   private readonly light: Three.PointLight
@@ -29,6 +33,15 @@ export class GalleryFakeGesture {
     scene.add(this.root)
   }
 
+  // A slow frame must not skip the open palm between reaching and lowering.
+  // This clock belongs to one cast. It never advances the rest of the scene.
+  advance(clock: number) {
+    const delta = clock - (this.previousClock ?? clock)
+    this.previousClock = clock
+    this.elapsed += Math.min(CONTACT_HOLD_SECONDS, Math.max(0, delta))
+    return this.elapsed
+  }
+
   update(
     camera: Three.PerspectiveCamera,
     target: Three.Vector3 | null,
@@ -39,7 +52,9 @@ export class GalleryFakeGesture {
       (seconds - GALLERY_FAKE_CLOSE_SECONDS) /
         (GALLERY_FAKE_TOUCH_SECONDS - GALLERY_FAKE_CLOSE_SECONDS),
     )
-    const lower = galleryFakeEase((seconds - GALLERY_FAKE_TOUCH_SECONDS - 0.43) / 0.47)
+    const lower = galleryFakeEase(
+      (seconds - GALLERY_FAKE_TOUCH_SECONDS - CONTACT_HOLD_SECONDS) / 0.47,
+    )
     const direction = camera.getWorldDirection(new Vector3()).setY(0).normalize()
     this.root.visible = seconds > 0.42
     this.root.position.copy(camera.position).addScaledVector(direction, reach * 0.11)
@@ -76,7 +91,7 @@ export class GalleryFakeGesture {
     const rightPalm = this.arms.right.end.localToWorld(new Vector3(0, -0.04, 0))
     this.light.position.copy(this.root.worldToLocal(rightPalm))
     this.light.intensity = copied
-      ? 1.8 * (1 - galleryFakeEase((seconds - GALLERY_FAKE_TOUCH_SECONDS) / 0.43))
+      ? 1.8 * (1 - galleryFakeEase((seconds - GALLERY_FAKE_TOUCH_SECONDS) / CONTACT_HOLD_SECONDS))
       : 0
     // The wrist stops short of the surface, then the open fingers meet it.
     const leftPalm = this.arms.left.end.localToWorld(new Vector3(0, -0.053, 0))

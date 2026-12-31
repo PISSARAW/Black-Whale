@@ -46,11 +46,18 @@ describe('Architecture', () => {
       import { type State } from './state'
       import { type Payload, send } from './actions'
       import './side-effect'
+      export type { Handler } from './types'
       export { type Command } from './commands'
       export * from './entry'
       const lazy = () => import('./viewer')
     `
-    expect(runtimeImports(source)).toEqual(['./actions', './side-effect', './entry'])
+    expect(runtimeImports(source)).toEqual([
+      './state',
+      './actions',
+      './side-effect',
+      './commands',
+      './entry',
+    ])
   })
 
   it('counts a destructured tuple as the positions its caller must supply', async () => {

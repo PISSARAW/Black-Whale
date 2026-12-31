@@ -11,6 +11,18 @@ async function showControls(page: Page) {
   await expect(page.locator('.tour-workspace')).not.toHaveClass(/\bidle\b/)
 }
 
+async function activateVisitControl(button: Locator, touch: boolean) {
+  if (touch) {
+    await showControls(button.page())
+    await button.tap()
+    return
+  }
+  // Focus wakes the controls even if the idle timer fired while Chrome rendered a frame.
+  await button.focus()
+  await expect(button).toBeFocused()
+  await button.press('Enter')
+}
+
 async function observe(page: Page) {
   const canvas = page.locator('#tour-stage-container canvas[data-engine]').first()
   await canvas.waitFor({ state: 'visible', timeout: 90000 })
@@ -114,10 +126,9 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   const canvas = await observe(page)
   const full = (await canvas.boundingBox())!
   await choose(page, 'Street View')
-  await showControls(page)
   const nearby = page.locator('.nearby')
-  if (isMobile) await nearby.tap()
-  else await nearby.click()
+  await activateVisitControl(nearby, isMobile)
+  await expect(page.locator('.tour-workspace')).not.toHaveClass(/\bidle\b/)
   const places = page.locator('.nearby-dialog .place')
   await expect(places.first()).toContainText(/\d+ m/)
   await page.keyboard.press('Escape')
@@ -127,7 +138,7 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   await expect(page.locator('button.stop b')).toBeVisible()
   await expect.poll(async () => Math.abs((await camera(page)).yaw + 0.08)).toBeGreaterThan(0.03)
   await page.locator('button.stop').click()
-  await page.locator('.share-map').click()
+  await activateVisitControl(page.locator('.share-map'), isMobile)
   const split = page.locator('.split-panel')
   await expect(split).toBeVisible()
   const box = (await canvas.boundingBox())!
@@ -149,7 +160,7 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   await bar.locator('.next').press('Enter')
   await expect.poll(async () => (await camera(page)).spaceId).not.toBe(before.spaceId)
   await expect(bar.locator('small')).toContainText(/Ch(?:ap)?\.\s*\d+/)
-  await bar.locator('.notice').click()
+  await activateVisitControl(bar.locator('.notice'), isMobile)
   await expect(page.locator('#evidence-heading')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.locator('#evidence-heading')).toBeHidden()

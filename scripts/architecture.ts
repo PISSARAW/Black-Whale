@@ -5,14 +5,11 @@ import {
   createSourceFile,
   isExportDeclaration,
   isImportDeclaration,
-  isNamedExports,
-  isNamedImports,
   isStringLiteral,
   preProcessFile,
   ScriptKind,
   ScriptTarget,
   type ExportDeclaration,
-  type ImportClause,
   type ImportDeclaration,
 } from 'typescript'
 
@@ -123,23 +120,10 @@ export function cycles(graph: Map<string, Set<string>>) {
   return paths
 }
 
-// Deferred imports and type references do not run during module initialization.
+// With verbatimModuleSyntax, individual type specifiers still leave a runtime
+// import or re-export. Only a declaration marked as type-only disappears.
 function typeBindings(statement: ImportDeclaration | ExportDeclaration) {
-  if (isExportDeclaration(statement)) {
-    const bindings = statement.exportClause
-    return statement.isTypeOnly || (bindings && isNamedExports(bindings) && onlyTypes(bindings))
-  }
-  return importTypeOnly(statement.importClause)
-}
-
-function importTypeOnly(clause: ImportClause | undefined) {
-  if (!clause || clause.name) return clause?.isTypeOnly
-  const bindings = clause.namedBindings
-  return clause.isTypeOnly || (bindings && isNamedImports(bindings) && onlyTypes(bindings))
-}
-
-function onlyTypes(bindings: { elements: readonly { isTypeOnly: boolean }[] }) {
-  return bindings.elements.length > 0 && bindings.elements.every((item) => item.isTypeOnly)
+  return isExportDeclaration(statement) ? statement.isTypeOnly : statement.importClause?.isTypeOnly
 }
 
 export function runtimeImports(source: string) {

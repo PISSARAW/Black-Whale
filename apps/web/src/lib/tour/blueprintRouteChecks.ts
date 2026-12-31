@@ -1,7 +1,7 @@
-import { type TierPlan, type Ship } from './blueprint'
+import type { TierPlan, Ship } from './blueprint'
 import { doorwaySurfaceRise } from './standingSurface'
 import { EPSILON, STEP_UP, pointInPolygon, blocksTheFloor, structureFootprint } from './geometry'
-import { type Doorway, type Structure, type Vec2 } from '@black-whale/scene-kit/tour/types'
+import type { Doorway, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 function checkDoorway(plan: TierPlan, doorway: Doorway, issues: string[]) {
   const middle: Vec2 = [

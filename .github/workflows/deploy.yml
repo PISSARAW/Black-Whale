@@ -24,8 +24,9 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          # Building the production images from scratch can exceed ten minutes.
-          command_timeout: 20m
+          # Cold Vite builds on the 4 GiB host use swap and can exceed 20 minutes.
+          # Keep SSH attached through the migration and health checks.
+          command_timeout: 60m
           script: |
             set -eu
             cd /opt/black-whale

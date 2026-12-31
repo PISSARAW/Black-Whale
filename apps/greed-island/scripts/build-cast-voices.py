@@ -50,7 +50,7 @@ def load_catalogue():
     result = subprocess.run(
         [
             "pnpm", "exec", "tsx", "--eval",
-            'import { islandCast } from "./apps/greed-island/src/lib/cast/catalogue.ts";'
+            'import { islandCast } from "./packages/island-kit/src/cast/catalogue.ts";'
             'import { reactTo } from "./apps/greed-island/src/lib/cast/encounter.ts";'
             'console.log(JSON.stringify(islandCast.map(character => ({...character,'
             'address: reactTo(character, "address").line, test: reactTo(character, "test").line'

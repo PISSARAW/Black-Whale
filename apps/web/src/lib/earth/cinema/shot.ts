@@ -22,27 +22,14 @@ export type Shot = {
 }
 export function timeline(atlas: Atlas, ids: string[], options: Options) {
   const { style, zoom, duration, hold } = options
-  if (
-    ![zoom, duration, hold].every(Number.isFinite) ||
-    zoom < 1 ||
-    zoom > 32 ||
-    duration < 2 ||
-    duration > 120
-  )
-    return
-  const pins = new Map(atlas.pins.map((p) => [p.id, p.at]))
-  const points: XY[] = []
-  for (const id of ids) {
-    const p = pins.get(id)
-    if (!p) return
-    points.push(p)
-  }
+  if (invalidOptions(options)) return
+  const points = waypoints(atlas, ids)
+  if (!points) return
   const a = points[0],
     b = points[1]
   const ship = voyage(atlas, zoom, options.rough)
   if (style === 'voyage' ? !ship : !a) return
   if ((style === 'flight' || style === 'tour') && !b) return
-  if (points.length > 32) return
   const path = b ? tour(points, zoom, hold) : undefined
   const fly = b ? flight(a!, b, zoom) : undefined
   function camera(t: number) {
@@ -69,4 +56,28 @@ export function timeline(atlas: Atlas, ids: string[], options: Options) {
       overlay: style === 'voyage' ? ship!(t, t * duration).overlay : undefined,
     }
   }
+}
+
+function invalidOptions({ zoom, duration, hold }: Options) {
+  if (
+    ![zoom, duration, hold].every(Number.isFinite) ||
+    zoom < 1 ||
+    zoom > 32 ||
+    duration < 2 ||
+    duration > 120
+  )
+    return true
+  return false
+}
+
+function waypoints(atlas: Atlas, ids: string[]) {
+  if (ids.length > 32) return
+  const pins = new Map(atlas.pins.map((p) => [p.id, p.at]))
+  const points: XY[] = []
+  for (const id of ids) {
+    const p = pins.get(id)
+    if (!p) return
+    points.push(p)
+  }
+  return points
 }

@@ -22,11 +22,12 @@ export function review(
     history.flatMap((m) => m.stays ?? []),
   ))
     findings.push({ reason: 'stay', from: index, to: index })
-  for (const { index, scene, stop } of rows) {
+  function checkLocation({ index, scene, stop }: (typeof rows)[number]) {
     if (stop.event && !scene) findings.push({ reason: 'missing', from: index, to: index })
     else if (scene && disjoint(scene.site, stop.id))
       findings.push({ reason: 'location', from: index, to: index })
   }
+  rows.forEach(checkLocation)
   for (const [i, a] of rows.entries()) {
     for (const b of rows.slice(i + 1)) {
       const reason = timing(a, b) ?? (excluded(a, b, network) ? 'transfer' : undefined)

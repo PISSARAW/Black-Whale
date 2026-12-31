@@ -28,6 +28,10 @@ function filtered(
 function outside(p: readonly [number, number]) {
   return p[0] < 0 || p[0] >= 1 || p[1] < 0 || p[1] >= 1
 }
+function resize(canvas: HTMLCanvasElement, width: number, height: number) {
+  if (canvas.width !== width) canvas.width = width
+  if (canvas.height !== height) canvas.height = height
+}
 export function preview(world: Layers) {
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
@@ -36,8 +40,7 @@ export function preview(world: Layers) {
     const ratio = Math.min(1, Math.sqrt(44000 / (size.width * size.height)))
     const width = Math.max(1, Math.round(size.width * ratio))
     const height = Math.max(1, Math.round(size.height * ratio))
-    if (canvas.width !== width) canvas.width = width
-    if (canvas.height !== height) canvas.height = height
+    resize(canvas, width, height)
     const image = ctx.createImageData(width, height)
     const scratch = new Uint8ClampedArray(4)
     const project = inverse({ width, height }, pose)

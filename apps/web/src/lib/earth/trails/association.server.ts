@@ -31,13 +31,11 @@ export const association = [
     [
       beyondHistory,
       announcement,
-      archive(
-        104,
-        'ch-341-beyond-surrenders-to-the-zodiacs',
-        'Beyond surrenders to the Zodiacs. Headquarters is a reference, not a confirmed cell.',
-        'Beyond se rend aux Zodiaques. Le siège sert de repère, le lieu de détention reste inconnu.',
-        'context',
-      ),
+      archive(104, 'ch-341-beyond-surrenders-to-the-zodiacs', {
+        en: 'Beyond surrenders to the Zodiacs. Headquarters is a reference, not a confirmed cell.',
+        fr: 'Beyond se rend aux Zodiaques. Le siège sert de repère, le lieu de détention reste inconnu.',
+        kind: 'context',
+      }),
       event(p(115, 412), 'ch-412-beyond-meets-judge-cleapatro'),
       p(110, 412, 'planned'),
     ],

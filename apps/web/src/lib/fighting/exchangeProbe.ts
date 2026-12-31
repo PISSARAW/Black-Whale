@@ -67,8 +67,12 @@ function observeProbe(
   const impact = options.state.impact
   if (!impact || impact.sequence === options.previous || impact.attacker !== options.side) return
   if (impact.blocked || impact.parried) sample.guardAt ??= options.state.frame
-  else sample.hits++
+  else if (!impact.invulnerable && !impact.avoided) sample.hits++
   sample.maxCombo = Math.max(sample.maxCombo, impact.comboHits ?? 0)
+}
+
+function lowGuard(slot: MoveSlot, height: number) {
+  return slot.startsWith('low') || height > 0
 }
 
 export function probeGroundedExchange(options: ExchangeProbeOptions) {
@@ -86,7 +90,11 @@ export function probeGroundedExchange(options: ExchangeProbeOptions) {
       input: combatRouteInput(slot, state[side].facing),
     })
     const previous = state.impact?.sequence
-    const guard = { ...EMPTY_INPUT, guard: sample.hits >= 3, down: slot.startsWith('low') }
+    const guard = {
+      ...EMPTY_INPUT,
+      guard: sample.hits >= 3,
+      down: lowGuard(slot, state[target].y),
+    }
     state = tickExchange(state, target, guard)
     observeProbe(sample, { state, side, previous })
     if (sample.hits && actionable(state, target)) actionableFrames++

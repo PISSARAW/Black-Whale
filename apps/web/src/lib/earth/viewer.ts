@@ -134,19 +134,81 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   const simulation = live(atlas, () => {
     queue.refresh()
   })
+  function borderColor(patch: Atlas['patches'][number]) {
+    const border = ['nation', 'member'].includes(patch.band)
+    ctx.strokeStyle = border ? '#ead6a4bb' : world.image ? '#b3e1d04d' : '#93c4b1'
+    if (style === 'manga') ctx.strokeStyle = '#1a1b20'
+    return border
+  }
+  function background(r: number, project: ReturnType<typeof camera>) {
+    ctx.clearRect(0, 0, size.width, size.height)
+    ctx.save()
+    sea(ctx, size, { pose, outer: atlas.outer, r })
+    if (style === 'manga') {
+      ctx.fillStyle = '#41444a'
+      ctx.fillRect(0, 0, size.width, size.height)
+    }
+    world.draw(ctx, pose, size)
+    if (world.image) tint(ctx, size, style)
+    drawZones(r, project)
+    roads(ctx, project, pose.zoom)
+  }
+  function expedition(project: ReturnType<typeof camera>) {
+    if (style === 'expedition' && !layer?.route && !synced && !shot) chart(ctx, project, crossing)
+  }
+  function drawNames(project: ReturnType<typeof camera>, city?: Approach) {
+    ctx.font = '500 13px system-ui'
+    labels = layout(atlas, {
+      size,
+      pose,
+      project,
+      selected: chosen?.id,
+      measure: (s) => ctx.measureText(s).width,
+    })
+    ctx.globalAlpha = city ? 1 - smooth(23, 30, city.zoom) : 1
+    if (!shot || shot.labels) drawLabels(ctx, labels, shot ? undefined : chosen?.id)
+    ctx.globalAlpha = 1
+  }
+  function tools(project: ReturnType<typeof camera>) {
+    if (shot) return
+    ruler(ctx, points, project)
+    if (comparison) compare(ctx, project, comparison)
+    if (transit && !synced && !measuring && !sketch && !layer) paintTransport(ctx, project, transit)
+    if (sketch) diagram(ctx, project, sketch)
+  }
+  function journeyLayer(project: ReturnType<typeof camera>) {
+    const active = shot
+      ? shot.journeys
+        ? (shot.overlay ?? layer)
+        : undefined
+      : synced
+        ? synced.overlay
+        : layer
+    if (active) overlay(ctx, active, { project, pose, atlas })
+    if (shot?.coordinates) slate(ctx, size, pose)
+  }
+  function worldLayers(project: ReturnType<typeof camera>) {
+    if (style !== 'manga' && style !== 'political') simulation.paint(ctx, project, { pose, size })
+    if ((!world.image && style !== 'manga') || style === 'expedition') grid(ctx, project)
+  }
+  function measurePoint(p: XY) {
+    const at = inverse(size, pose)(p[0], p[1])
+    if (!at) return
+    points = points.length === 1 ? [...points, at] : [at]
+    events.distance(points.length === 2 ? distanceKm(points[0]!, at, atlas.outer) : null)
+    paint()
+  }
   function paintRegion(path: Path2D, patch: Atlas['patches'][number]) {
     const active = !shot && chosen?.id === patch.id && patch.band !== 'ocean'
     if (!world.image || active) {
       ctx.fillStyle = active ? (world.image ? '#ffcd6044' : '#b99654') : fill(patch)
       ctx.fill(path)
     }
-    const border = ['nation', 'member'].includes(patch.band)
-    ctx.strokeStyle = border ? '#ead6a4bb' : world.image ? '#b3e1d04d' : '#93c4b1'
-    if (style === 'manga') ctx.strokeStyle = '#1a1b20'
+    const border = borderColor(patch)
     ctx.lineWidth = active ? 1.6 : 0.85
-    if (border) ctx.setLineDash([5, 3])
+    ctx.setLineDash(border ? [5, 3] : [])
     ctx.stroke(path)
-    if (border) ctx.setLineDash([])
+    ctx.setLineDash([])
   }
   function drawZones(r: number, project: ReturnType<typeof camera>) {
     targets = []
@@ -170,49 +232,16 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     const r = radius(size, pose),
       project = camera(size, pose)
     const city =
-      shot || measuring || sketch?.pick ? undefined : approachCity(project, { pose, size })
+      shot || measuring || sketch?.pick ? undefined : approachCity(project, { pose, size, chosen })
     if (insideCity(city)) return
-    ctx.clearRect(0, 0, size.width, size.height)
-    ctx.save()
-    sea(ctx, size, { pose, outer: atlas.outer, r })
-    if (style === 'manga') {
-      ctx.fillStyle = '#41444a'
-      ctx.fillRect(0, 0, size.width, size.height)
-    }
-    world.draw(ctx, pose, size)
-    if (world.image) tint(ctx, size, style)
-    drawZones(r, project)
-    roads(ctx, project, pose.zoom)
-    if (style !== 'manga' && style !== 'political') simulation.paint(ctx, project, { pose, size })
-    if ((!world.image && style !== 'manga') || style === 'expedition') grid(ctx, project)
-    if (style === 'expedition' && !layer?.route && !synced && !shot) chart(ctx, project, crossing)
+    background(r, project)
+    worldLayers(project)
+    expedition(project)
     if (!pose.flat && style !== 'manga') shade(ctx, size, r)
     ctx.restore()
-    ctx.font = '500 13px system-ui'
-    labels = layout(atlas, {
-      size,
-      pose,
-      project,
-      selected: chosen?.id,
-      measure: (s) => ctx.measureText(s).width,
-    })
-    ctx.globalAlpha = city ? 1 - smooth(23, 30, city.zoom) : 1
-    if (!shot || shot.labels) drawLabels(ctx, labels, shot ? undefined : chosen?.id)
-    ctx.globalAlpha = 1
-    if (!shot) ruler(ctx, points, project)
-    if (!shot && comparison) compare(ctx, project, comparison)
-    if (transit && !shot && !synced && !measuring && !sketch && !layer)
-      paintTransport(ctx, project, transit)
-    if (!shot && sketch) diagram(ctx, project, sketch)
-    const active = shot
-      ? shot.journeys
-        ? (shot.overlay ?? layer)
-        : undefined
-      : synced
-        ? synced.overlay
-        : layer
-    if (active) overlay(ctx, active, { project, pose, atlas })
-    if (shot?.coordinates) slate(ctx, size, pose)
+    drawNames(project, city)
+    tools(project)
+    journeyLayer(project)
   }
   function update(p: Pose) {
     pose = { ...p, outer: atlas.outer }
@@ -262,14 +291,10 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       return
     }
     if (local) return events.target?.(p, true)
-    if (measuring) {
-      const at = inverse(size, pose)(p[0], p[1])
-      if (!at) return
-      points = points.length === 1 ? [...points, at] : [at]
-      events.distance(points.length === 2 ? distanceKm(points[0]!, at, atlas.outer) : null)
-      paint()
-      return
-    }
+    if (measuring) return measurePoint(p)
+    selectAt(p)
+  }
+  function selectAt(p: XY) {
     const d = ctx.getTransform().a
     const hit = [...targets].reverse().find((t) => ctx.isPointInPath(t.path, p[0] * d, p[1] * d))
     choose(selectLabel(labels, p) ?? hit?.pin ?? null)

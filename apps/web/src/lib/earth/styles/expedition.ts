@@ -25,26 +25,10 @@ export function chart(
   c.setLineDash([2, 5])
   c.lineWidth = 1.5
   c.strokeStyle = '#8fd7ef'
-  let drawing = false
-  for (const at of route.boundary) {
-    const p = project(at)
-    if (p.z > 0) {
-      if (drawing) c.lineTo(p.x, p.y)
-      else c.moveTo(p.x, p.y)
-    }
-    drawing = p.z > 0
-  }
+  trace(c, project, route.boundary)
   c.stroke()
   c.beginPath()
-  let active = false
-  for (const at of route.points) {
-    const p = project(at)
-    if (p.z > 0) {
-      if (active) c.lineTo(p.x, p.y)
-      else c.moveTo(p.x, p.y)
-    }
-    active = p.z > 0
-  }
+  trace(c, project, route.points)
   c.strokeStyle = '#ffcf79'
   c.lineWidth = 2
   c.setLineDash([6, 5])
@@ -53,15 +37,7 @@ export function chart(
   c.beginPath()
   c.strokeStyle = '#c2aaff'
   c.setLineDash([3, 5])
-  let visible = false
-  for (const at of route.continuation) {
-    const p = project(at)
-    if (p.z > 0) {
-      if (visible) c.lineTo(p.x, p.y)
-      else c.moveTo(p.x, p.y)
-    }
-    visible = p.z > 0
-  }
+  trace(c, project, route.continuation)
   c.stroke()
   c.setLineDash([])
   const marker = project(route.ship)
@@ -74,4 +50,20 @@ export function chart(
     c.stroke()
   }
   c.restore()
+}
+
+function trace(
+  c: CanvasRenderingContext2D,
+  project: Project,
+  points: readonly import('../types').XY[],
+) {
+  let drawing = false
+  for (const at of points) {
+    const p = project(at)
+    if (p.z > 0) {
+      if (drawing) c.lineTo(p.x, p.y)
+      else c.moveTo(p.x, p.y)
+    }
+    drawing = p.z > 0
+  }
 }

@@ -19,7 +19,7 @@ export function navigatorZoom(atlas: Atlas, read: () => Frame, update: (p: Pose)
     const { pose, size, measuring, chosen } = read()
     if (!measuring && chosen && Math.hypot(pose.x - chosen.at[0], pose.y - chosen.at[1]) < 1e-8)
       return { ...pose, zoom: value }
-    const city = measuring ? undefined : near(camera(size, pose), { pose, size })
+    const city = measuring ? undefined : near(camera(size, pose), { pose, size, chosen })
     const factor = value / pose.zoom
     const next = anchor
       ? zoomAt(pose, size, { at: anchor, factor })

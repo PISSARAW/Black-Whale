@@ -1,4 +1,6 @@
 <script lang="ts">
+  import WalkFooter from './WalkFooter.svelte'
+  import MeteorLink from './MeteorLink.svelte'
   import { flyby } from './flyby'
   import { returnPoint } from './geography'
   let resume: ReturnType<typeof returnPoint> | undefined
@@ -134,8 +136,7 @@
     else nav?.level(key === 'PageUp' ? -1 : 1)
   }
   function key(e: KeyboardEvent, down: boolean) {
-    if (e.target instanceof Element && e.target.closest('dialog')) return
-    if (!active || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)
+    if (!active || (e.target instanceof Element && e.target.closest('dialog, input, select')))
       return
     if (nav && ['PageUp', 'PageDown', 'e', 'E'].includes(e.key)) {
       e.preventDefault()
@@ -172,6 +173,18 @@
       ? flyby(view, approachZoom, zoom - approachZoom)
       : { ...view, roll: 0, offset: 0 }
   }
+  function updateInterior() {
+    if (extent && shops.length) {
+      const shop = shopAt(shops, v)
+      if (currentShop !== shop) currentShop = shop
+      inside = !!shop
+      cabin = shop ? trades[shop.trade]![fr ? 1 : 0] : fr ? 'Marché simulé' : 'Simulated market'
+    } else {
+      inside = extent
+        ? inRing || indoor(city.s.seed, room, v)
+        : homes.some((h) => contains(h.box, v))
+    }
+  }
   function step(dt: number, seconds: number, calm: boolean) {
     const old = { ...v }
     if (keys.size) nav?.manual()
@@ -192,14 +205,7 @@
       enabled: !calm,
     })
     height = easeWalkingGround(height, space.floor(v), dt)
-    if (extent && shops.length) {
-      const shop = shopAt(shops, v)
-      if (currentShop !== shop) currentShop = shop
-      inside = !!shop
-      cabin = shop ? trades[shop.trade]![fr ? 1 : 0] : fr ? 'Marché simulé' : 'Simulated market'
-    } else {
-      inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
-    }
+    updateInterior()
     metres = Math.floor(v.walked)
     const { rise, lag, pitch, yaw, roll, offset } = flightView(dt, seconds, calm)
     const weather = localWeather(city, { seconds, dt }, $controls)
@@ -348,7 +354,7 @@
     >{/if}
 </div>
 {#if failed}<p>{fr ? 'Rendu indisponible' : 'Rendering unavailable'}</p>{/if}
-{#if active}<footer class:arena>
+{#if active}<WalkFooter {arena}>
     <button on:click={fly}
       >{above ? (fr ? 'Descendre' : 'Land') : fr ? 'Survol 3D' : '3D flyover'}</button
     >
@@ -357,7 +363,12 @@
         >{stops[index]?.label[fr ? 1 : 0]}</button
       >{/if}
     {#if shops.length && !above && extent}
-      <Guide {shops} {fr} visitor={v} current={currentShop} city={city.s.seed}
+      <Guide
+        {shops}
+        {fr}
+        visitor={v}
+        current={currentShop}
+        city={city.s.seed}
         clearKeys={() => keys.clear()}
         go={(i) => {
           const stop = stops[i]
@@ -371,7 +382,14 @@
     {/if}
     {#if switchMarket && !above && extent}
       <button on:click={() => switchMarket?.(!shops.length)}
-        >{shops.length ? (fr ? 'Retour au quartier' : 'Return to district') : (fr ? 'Marché simulé' : 'Simulated market')}</button>
+        >{shops.length
+          ? fr
+            ? 'Retour au quartier'
+            : 'Return to district'
+          : fr
+            ? 'Marché simulé'
+            : 'Simulated market'}</button
+      >
     {/if}
     {#if arena && switchArena && extent}
       <button on:click={() => switchArena?.(inRing ? 'outside' : 'ring')}
@@ -411,12 +429,7 @@
             : '?deck=tier-1')}>{fr ? 'Visite complète' : 'Full tour'} ↗</a
       >
     {:else if !shops.length && extent && city.s.seed >= 60 && city.s.seed <= 62}
-      <a
-        href={(fr ? '/fr' : '') +
-          '/tour/meteor-city?lieu=' +
-          (room || ['quartier', 'abords', 'decharge'][city.s.seed - 60])}
-        >{fr ? 'Visite complète' : 'Full tour'} ↗</a
-      >
+      <MeteorLink {fr} {room} seed={city.s.seed} />
     {:else if !shops.length && extent && city.s.seed >= 66 && city.s.seed <= 81}
       <a href={(fr ? '/fr' : '') + '/greed-island'}>Greed Island ↗</a>
     {:else if canPlan && !extent}<button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button
@@ -435,7 +448,7 @@
     <button aria-pressed={run} on:click={() => (run = !run)}>{fr ? 'Courir' : 'Sprint'}</button>
     <WeatherPanel {fr} {controls} />
     <button aria-pressed={!!audio} on:click={sound}>{fr ? 'Son' : 'Sound'}</button>
-  </footer>
+  </WalkFooter>
   {#if !integrated}<p>
       {fr
         ? 'Flèches pour marcher et tourner. Maj pour courir. Avance dans l’ouverture pour entrer.'
@@ -469,40 +482,6 @@
     color: white;
     border-radius: 8px;
   }
-  footer {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-    position: absolute;
-    bottom: 46px;
-    left: 10px;
-    right: 10px;
-    padding: 6px;
-    border-radius: 14px;
-    background: #08121bd9;
-    width: fit-content;
-    max-width: calc(100% - 20px);
-  }
-  footer a {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-  }
-  footer a,
-  footer :global(button) {
-    color: #f2e5b7;
-    background: #162933;
-    border: 1px solid #38505c;
-    padding: 6px;
-    min-width: 44px;
-    min-height: 44px;
-    border-radius: 8px;
-    touch-action: none;
-    cursor: pointer;
-  }
-  footer :global(button[aria-pressed='true']) {
-    border-color: #edc56e;
-  }
   p {
     font-size: 13px;
     color: #e4ecef;
@@ -513,17 +492,5 @@
     background: #08121bd9;
     border-radius: 8px;
     margin: 0;
-  }
-  @media (max-width: 700px) {
-    footer.arena {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      max-width: calc(100% - 88px);
-      bottom: 50px;
-    }
-    footer.arena :global(button) {
-      white-space: nowrap;
-      flex: none;
-    }
   }
 </style>

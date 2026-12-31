@@ -38,7 +38,7 @@ export function luiniPose(context: VictoryContext) {
   victim.root.rotation.y = track.victimFacing
   const handle = luiniHandle(layout, track.angle)
   const swing = ease((age - 342) / 24) * (1 - ease((age - 366) / 24))
-  victim.root.position.x += (handle.x - 0.26 - victim.root.position.x) * swing
+  victim.root.position.x += (handle.x - 0.24 - victim.root.position.x) * swing
   victim.root.position.z = (handle.z - victim.width * 0.25) * swing
   stride(
     hero,

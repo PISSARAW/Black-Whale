@@ -11,8 +11,8 @@ it('rejects a reviewed note assigned to a different person or pin', () => {
     chapter: 65,
     speaker: 'Mito',
   }
-  expect(() => account(line, 'gon', 14, ['', ''])).toThrow('return')
-  expect(() => account(line, 'ging', 15, ['', ''])).toThrow('return')
+  expect(() => account(line, { actor: 'gon', site: 14, note: ['', ''] })).toThrow('return')
+  expect(() => account(line, { actor: 'ging', site: 15, note: ['', ''] })).toThrow('return')
 })
 it.each([true, false])('keeps the two Ging testimonies separate fr=%s', (fr) => {
   const paths = (cap: number) => edition(cap, fr).journey.trails.find((r) => r.key === 'ging')

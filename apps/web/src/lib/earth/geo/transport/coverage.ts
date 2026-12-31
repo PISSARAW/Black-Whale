@@ -14,6 +14,14 @@ export function coverage(atlas: Atlas, graph: Graph, options: Options) {
     neighbours.set(edge.from, [...(neighbours.get(edge.from) ?? []), edge.to])
     neighbours.set(edge.to, [...(neighbours.get(edge.to) ?? []), edge.from])
   }
+  return {
+    total,
+    ...components(graph, unseen, neighbours),
+    possible: (total * (total - 1)) / 2,
+    links,
+  }
+}
+function components(graph: Graph, unseen: Set<number>, neighbours: Map<number, number[]>) {
   let pairs = 0,
     served = 0
   for (const id of unseen) {
@@ -28,5 +36,5 @@ export function coverage(atlas: Atlas, graph: Graph, options: Options) {
     if (count > 1) served += count
     pairs += (count * (count - 1)) / 2
   }
-  return { total, served, pairs, possible: (total * (total - 1)) / 2, links }
+  return { served, pairs }
 }

@@ -63,7 +63,7 @@ export function lessons(locale: Locale) {
             'Select the room in Tour. Move with the arrow keys. On mobile, use the left stick and swipe on the right to look around.',
           ),
           path: '/tour',
-          label: 'Tour',
+          label: tr('Visite virtuelle', 'Virtual Tour'),
         },
         {
           title: tr('Vérifier la reconstitution', 'Check the reconstruction'),
@@ -107,7 +107,7 @@ export function lessons(locale: Locale) {
             'In Tour, aim at a target with the reticle. Tap H briefly or click to trigger the Hatsu. Controls depend on the active technique.',
           ),
           path: '/tour',
-          label: 'Tour',
+          label: tr('Visite virtuelle', 'Virtual Tour'),
         },
       ],
     },

@@ -24,13 +24,13 @@ const times = samples
   .map((s) => s.value)
   .sort((a, b) => a - b)
 const percentile = (p) => Math.round(times[Math.ceil(times.length * p) - 1])
-console.log(
+process.stdout.write(
   JSON.stringify({
     requests: samples.length,
     success: times.length,
     concurrency: 8,
     medianMs: percentile(0.5),
     p95Ms: percentile(0.95),
-  }),
+  }) + '\n',
 )
 if (times.length !== samples.length) process.exitCode = 1

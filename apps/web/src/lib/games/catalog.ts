@@ -1,6 +1,6 @@
 import type { Locale, Messages } from '$lib/i18n'
 import { gamePaths, type GameId } from '$lib/games/library'
-import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
+import { modeVisible } from '$lib/tour/modePaths'
 
 const genres = {
   island: 'explore',
@@ -48,7 +48,7 @@ export function catalogue(
       : 'Explore Antokiba and Masadora, enter contests and collect spell cards. This demo is in French.',
   }
   return (Object.keys(genres) as GameId[])
-    .filter((id) => id !== 'morena' || limit === null || limit >= MORENA_MODE_CHAPTER)
+    .filter((id) => modeVisible(id, limit))
     .map((id) => {
       const copy = id === 'island' ? island : modes[id]
       return {

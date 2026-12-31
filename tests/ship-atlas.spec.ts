@@ -1,4 +1,7 @@
+import { keepTourControls, revealTourControls } from './helpers/tour-toolbar'
 import { expect, test } from 'playwright/test'
+
+test.beforeEach(keepTourControls)
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -118,7 +121,8 @@ test('a map point and viewing direction survive a return link', async ({ page })
   target.searchParams.set('heading', '1.75')
   await page.goto(target.href)
   await expect(page.locator('#tour-stage-container canvas').first()).toBeVisible({ timeout: 30000 })
-  await page.locator('.toolbar-actions button[aria-haspopup=dialog]').click()
+  await revealTourControls(page)
+  await page.locator('.tour-toolbar button[aria-label$="Options"]').click()
   const back = page.locator('.tour-options a.map')
   await expect(back).toHaveAttribute('href', /at=/, { timeout: 30000 })
   await back.click()

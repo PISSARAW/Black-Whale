@@ -1,7 +1,10 @@
+import { keepTourControls } from './helpers/tour-toolbar'
 import { expect, test } from 'playwright/test'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 import { BUDGETS } from '../apps/web/src/lib/tour/frameBudget'
 import { installTourCameraCapture } from './helpers/tour-camera'
+
+test.beforeEach(keepTourControls)
 
 /**
  * The walk, exercised on both projects.
@@ -61,7 +64,7 @@ test.describe('the walk', () => {
     await ready(page)
     // The location read-out is written from the blueprint, so a deck that
     // reached the screen is a deck that named itself.
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('#tour-stage-container .location')).toBeVisible()
   })
 
   test('shows room photos in the plans after the 3D walk has started', async ({ page }) => {
@@ -169,7 +172,7 @@ test.describe('the walk', () => {
     const response = await page.goto('/tour?eventId=no-such-event')
     expect(response?.status()).toBeLessThan(400)
     await ready(page)
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('#tour-stage-container .location')).toBeVisible()
   })
 
   /**

@@ -5,6 +5,9 @@ import { sail } from '../journey/sail'
 import { windowOf } from './windows'
 import type { Overlay } from '../journey/overlay'
 export type Frame = { hours?: number; overlay?: Overlay; target?: XY }
+function position(pin?: Atlas['pins'][number]) {
+  return pin?.survey?.precision === 'unknown' ? undefined : pin?.at
+}
 export function frame(atlas: Atlas, row: Moment): Frame {
   const stamp = windowOf(row)
   const pin = atlas.pins.find((p) => p.id === row.site)
@@ -18,6 +21,6 @@ export function frame(atlas: Atlas, row: Moment): Frame {
         target: sail(route, stamp.start).at,
       }
   }
-  const at = pin?.survey?.precision === 'unknown' ? undefined : pin?.at
+  const at = position(pin)
   return { hours: stamp?.start, overlay: at ? { ...base, at } : undefined, target: at }
 }

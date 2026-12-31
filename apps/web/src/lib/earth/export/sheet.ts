@@ -18,10 +18,7 @@ export function sheet(a: Atlas, s: Selection) {
     case 'favorites':
       return lookup(s.favorites ?? [])
     case 'trail':
-      if (s.trail?.work && a.limit != null) return []
-      return lookup(
-        s.trail?.stops.filter((t) => t.ch <= (a.limit ?? Infinity)).map((t) => t.id) ?? [],
-      )
+      return lookup(trailIds(a, s.trail))
     default:
       return allowed
   }
@@ -41,4 +38,8 @@ export function projection(a: Atlas, s: Selection, pins: Pin[]) {
     800 + ((x - left - w / 2) * 1500) / span,
     445 + ((y - top - h / 2) * 770) / span,
   ]
+}
+function trailIds(a: Atlas, trail?: Trail) {
+  if (!trail || (trail.work && a.limit != null)) return []
+  return trail.stops.filter((t) => t.ch <= (a.limit ?? Infinity)).map((t) => t.id)
 }

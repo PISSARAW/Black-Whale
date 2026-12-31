@@ -60,9 +60,9 @@ test('day 12 offers time windows without treating their centres as observed hour
   await expect(page.locator('.ruler .cell.other, .ruler .cursor')).toHaveCount(0)
   const group = windows.getByRole('button', { name: /14:15 – 14:35/ })
   await group.click()
-  await expect(group).toContainText('1/14')
+  await expect(group).toContainText('1/13')
   await group.click()
-  await expect(group).toContainText('2/14')
+  await expect(group).toContainText('2/13')
   await expect(page.locator('article[aria-current=step] .event-time')).toContainText(
     '14:15 – 14:35',
   )

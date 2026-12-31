@@ -69,7 +69,7 @@ describe('Black Whale voyage dossiers', () => {
     expect((await voyageIndex({ ...en, limit: 359 })).chapters.map((c) => c.number)).toEqual([359])
     expect(JSON.stringify(await voyageIndex({ ...en, limit: 411 }))).not.toContain('fake-woble')
   })
-  it.each(['358', '421', '359x', '0359', '+359', '359.0', '360'])(
+  it.each(['339', '421', '359x', '0359', '+359', '359.0', '360'])(
     'rejects invalid or over-limit slug %s',
     async (number) => {
       const event = {

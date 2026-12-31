@@ -1,16 +1,14 @@
 <script lang="ts">
-  import { earthTheoryLink } from '../earthTheory'
-  import Model from './Model.svelte'
+  import AtlasPanel from './AtlasPanel.svelte'
   import Navigation from './Navigation.svelte'
   import { setContext } from 'svelte'
   import Evidence from './Evidence.svelte'
   import type { evidence } from './evidence.server'
-  import Stories from './history/Stories.svelte'
   export let refs: ReturnType<typeof evidence> = {}
   import Results from './access/Results.svelte'
   let resultList: Results | undefined
+  import Finder from './Finder.svelte'
   let finder: HTMLInputElement
-  import Explorer from './journey/Explorer.svelte'
   export let journey: Bundle
   let plansOpen = false
   let storyOpen = !!journey.start
@@ -71,7 +69,8 @@
   function showPlan() {
     if (city) opened = entryFor(city.pin.id)
   }
-  import { coordinates, scaleBar } from './navigation'
+  import Readout from './Readout.svelte'
+  import StaticAtlas from './StaticAtlas.svelte'
   let immersive = true,
     menu = false,
     searching = false,
@@ -79,7 +78,6 @@
   let distance: number | null = null
   let width = 1,
     height = 1
-  $: bar = scaleBar(pose, { width, height })
   function measure() {
     measuring = !measuring
     viewer?.measure(measuring)
@@ -119,8 +117,6 @@
 
   import { pickPlace } from './bridge/selection'
   import type { Bundle } from './journey/bundle.server'
-  import { panelFocus } from './access/focus'
-  import Tools from './access/Tools.svelte'
   export let edition: number | null = null
   const cityModule = () => import('./urban/City.svelte')
   import type { Entry } from './urban/powers.server'
@@ -130,7 +126,6 @@
   import type { Viewer } from './viewer'
   export let atlas: Atlas
   const fr = atlas.fr
-  $: theoryLink = earthTheoryLink(fr, cap)
   setContext('earth-evidence', { fr, refs })
   const paths = journey.trails ?? []
   const york = atlas.directory?.find(
@@ -195,6 +190,16 @@
     viewer?.choose(p)
     query = ''
   }
+  function selectInitialPlace() {
+    const target = pickPlace(new URLSearchParams(location.search).get('place'), atlas, journey)
+    if (chosen) viewer?.choose(chosen)
+    else if (target.record) selectRecord(target.record)
+    else if (target.pin) choose(target.pin)
+    else if (target.region >= 0) {
+      const focus = atlas.pins.find((p) => p.id === journey.places[target.region]?.focus)
+      if (focus) choose(focus)
+    } else if (!storyOpen) viewer?.reveal()
+  }
   onMount(() => {
     const params = new URLSearchParams(location.search)
     menu = storyOpen || ['scene', 'eventId', 'lab'].some((k) => params.has(k))
@@ -211,32 +216,24 @@
     }
     import('./viewer')
       .then(({ attach }) => {
-        if (active)
-          viewer = attach(canvas, atlas, {
-            distance: (n) => (distance = n),
-            proximity: (p) => (city = p),
-            turn: (delta) => walker?.turn(delta),
-            target: (p, tap) => walker?.targetShip(p, tap),
-            unavailable: () => {
-              unavailable = true
-              layer = 'political'
-            },
-            pick: (p) => {
-              searching = false
-              chosen = p
-              record = p ? entryFor(p.id) : undefined
-            },
-            state: (p) => (pose = p),
-          })
         if (!active) return
-        const target = pickPlace(new URLSearchParams(location.search).get('place'), atlas, journey)
-        if (chosen) viewer?.choose(chosen)
-        else if (target.record) selectRecord(target.record)
-        else if (target.pin) choose(target.pin)
-        else if (target.region >= 0) {
-          const focus = atlas.pins.find((p) => p.id === journey.places[target.region]?.focus)
-          if (focus) choose(focus)
-        } else if (!storyOpen) viewer?.reveal()
+        viewer = attach(canvas, atlas, {
+          distance: (n) => (distance = n),
+          proximity: (p) => (city = p),
+          turn: (delta) => walker?.turn(delta),
+          target: (p, tap) => walker?.targetShip(p, tap),
+          unavailable: () => {
+            unavailable = true
+            layer = 'political'
+          },
+          pick: (p) => {
+            searching = false
+            chosen = p
+            record = p ? entryFor(p.id) : undefined
+          },
+          state: (p) => (pose = p),
+        })
+        selectInitialPlace()
       })
       .catch(() => {
         if (active) failed = true
@@ -246,9 +243,6 @@
       viewer?.destroy()
     }
   })
-  function points(ring: Atlas['patches'][number]['ring']) {
-    return ring.map(([x, y]) => [x * 1000, y * 600].join(',')).join(' ')
-  }
 </script>
 
 <svelte:window
@@ -269,19 +263,7 @@
 >
   <div class="stage">
     {#if !viewer}
-      <svg viewBox="0 0 1000 600" role="img" aria-label={tr('Map', 'Carte')}>
-        {#each atlas.patches as a (a.ring)}<polygon
-            points={points(a.ring)}
-            fill={a.band === 'ocean' ? '#123748' : '#46796c'}
-            stroke="#add4c5"
-          />{/each}
-        {#each atlas.pins as pin (pin.id)}<circle
-            cx={pin.at[0] * 1000}
-            cy={pin.at[1] * 600}
-            r={chosen?.id === pin.id ? 9 : 4}
-            fill={chosen?.id === pin.id ? 'white' : '#edc56e'}
-          />{/each}
-      </svg>
+      <StaticAtlas {atlas} {chosen} />
     {/if}
     <canvas
       bind:this={canvas}
@@ -333,31 +315,17 @@
         </div>
       {/key}
     {/if}
-    {#if viewer}
-      <span class="meter">
-        {local ? '3D' : pose.flat ? tr('Map', 'Carte') : tr('Globe', 'Globe')} ×{pose.zoom.toFixed(
-          1,
-        )}
-      </span>
-      <div
-        class="readout"
-        class:muted={local}
-        title={tr(
-          'Simulated latitude, longitude and model scale',
-          'Latitude, longitude et échelle kilométrique simulées',
-        )}
-      >
-        <span style:width={bar.width + 'px'}>≈ {bar.value} km</span> ≈ {coordinates(
-          pose,
-          atlas.centre,
-        )}
-      </div>
-      {#if measuring}<div class="notice" role="status">
-          {distance == null
-            ? tr('Select two points · model km', 'Choisis deux points · km simulés')
-            : '≈ ' + distance.toFixed(2) + ' km'}
-        </div>{/if}
-    {:else if failed}<span class="meter">{tr('Static map', 'Carte statique')}</span>{/if}
+    <Readout
+      {atlas}
+      {pose}
+      {width}
+      {height}
+      {local}
+      {distance}
+      {measuring}
+      {failed}
+      ready={!!viewer}
+    />
   </div>
 
   {#if canExplore && fauna && faunaModule && !menu && !searching && !local && !chosen && !record && !measuring && !opened}
@@ -392,52 +360,20 @@
       Ch. {edition} · {tr('Restore atlas', 'Restaurer l’atlas')} ×
     </a>
   {/if}
-  <div class="finder">
-    <button
-      aria-label={tr('Atlas menu', 'Menu de l’atlas')}
-      aria-expanded={menu}
-      aria-controls="earth-panel"
-      on:click={() => {
-        menu = !menu
-        storyOpen = plansOpen = false
-        searching = false
-      }}
-      title={tr('Atlas menu', 'Menu de l’atlas')}
-    >
-      <span class="atlas-menu"></span>
-    </button>
-    <input
-      bind:this={finder}
-      type="search"
-      aria-controls={searching ? 'earth-results' : undefined}
-      bind:value={query}
-      on:focus={() => {
-        searching = true
-        menu = false
-      }}
-      on:input={() => (searching = true)}
-      on:keydown={(e) => {
-        if (e.isComposing) return
-        if (e.key === 'ArrowDown' && searching) {
-          e.preventDefault()
-          resultList?.first()
-        }
-        if (e.key === 'Enter') {
-          if (results[0]) visit(results[0].id)
-        }
-      }}
-      placeholder={width < 380
-        ? tr('Search', 'Chercher')
-        : tr('Search Hunter Earth', 'Rechercher un lieu')}
-      aria-label={tr('Find a place', 'Rechercher un lieu')}
-    />
-    {#if searching || record || chosen}<button
-        aria-label={tr('Close', 'Fermer')}
-        on:click={dismiss}
-      >
-        ×
-      </button>{/if}
-  </div>
+  <Finder
+    {fr}
+    {width}
+    bind:finder
+    bind:query
+    bind:searching
+    bind:menu
+    bind:storyOpen
+    bind:plansOpen
+    hasSelection={!!(chosen || record)}
+    {dismiss}
+    first={() => resultList?.first()}
+    submit={() => results[0] && visit(results[0].id)}
+  />
   <Navigation
     {viewer}
     {fr}
@@ -478,53 +414,24 @@
         </button>{/if}
     </nav>
   {/if}
-  <div class="panel" bind:this={panel} hidden={!menu} use:panelFocus={menu} id="earth-panel">
-    <div class="bar">
-      <h1>
-        {storyOpen
-          ? tr('Journeys and arcs', 'Parcours et arcs')
-          : plansOpen
-            ? tr('Local maps', 'Plans locaux')
-            : 'Hunter Earth'}
-      </h1>
-      <button aria-label={tr('Close panel', 'Fermer le panneau')} on:click={() => (menu = false)}>
-        ×
-      </button>
-      <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
-    </div>
-    {#if canExplore && !storyOpen && !plansOpen}
-      <button class="earth-theory" on:click={exploreFauna}>
-        {tr('Megafauna', 'Mégafaune')} · {faunaLimit >= 359 &&
-        journey.sectors.some((s) => s.id === 'sea')
-          ? tr('From the Black Whale resupply point', 'Depuis le ravitaillement du Black Whale')
-          : 'Mobius'}
-      </button>
-    {/if}
-    {#if !storyOpen && !plansOpen}<Model {atlas} {pose} {cap} />{/if}
-    {#if theoryLink && !storyOpen && !plansOpen}
-      <a class="earth-theory" data-sveltekit-reload href={theoryLink}>
-        {tr('How we reconstructed the world', 'Sur quoi repose la reconstruction du monde ?')} ↗
-      </a>
-    {/if}
-    {#if storyOpen}
-      <Stories {paths} {viewer} {atlas} active={menu} {cap} {journey} />
-    {:else if plansOpen}
-      <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
-    {:else}<Tools
-        active={menu}
-        props={{
-          atlas,
-          journey,
-          viewer,
-          unavailable,
-          locate,
-          enter,
-          closePanel: () => (menu = false),
-        }}
-        bind:layer
-      />
-    {/if}
-  </div>
+  <AtlasPanel
+    {atlas}
+    {pose}
+    {journey}
+    {viewer}
+    {unavailable}
+    {locate}
+    {enter}
+    {cap}
+    {canExplore}
+    {faunaLimit}
+    {exploreFauna}
+    {storyOpen}
+    {plansOpen}
+    bind:panel
+    bind:menu
+    bind:layer
+  />
   {#if showViews && local && city}
     <div class="panel">
       <div class="bar">

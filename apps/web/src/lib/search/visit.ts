@@ -44,7 +44,8 @@ export function recordPage(url: URL) {
   rememberVisit(navigationKey(url))
   if (path === '/earth') {
     const place = url.searchParams.get('place')
-    if (place && /^(?:he-\d{3}|sector-[a-z]+)$/.test(place)) remember('place:earth:' + place)
+    if (place && /^(?:he-\d{3}|sector-[a-z]+(?:-[a-z]+)*)$/.test(place))
+      return remember('place:earth:' + place)
   }
   const localizedMap = 'page:' + url.pathname
   if (pageIds.has(localizedMap) && path === '/black-whale/map') return remember(localizedMap)

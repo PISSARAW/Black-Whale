@@ -78,7 +78,7 @@ export function start(canvas: HTMLCanvasElement, decks: Deck[], events: Events) 
     renderer.render(scene, camera)
     canvas.dataset.camera = camera.position
       .toArray()
-      .map((n) => n.toFixed(2))
+      .map((n) => (Math.abs(n) < 0.005 ? '0.00' : n.toFixed(2)))
       .join(',')
     canvas.dataset.walking = String(pilot.walking)
     canvas.dataset.deckCount = String(decks.length)

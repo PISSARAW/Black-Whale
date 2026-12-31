@@ -17,6 +17,10 @@ export function drive({ pins, graph }: ReturnType<typeof network>, start: XY, en
   const a = id(start),
     b = id(end)
   if (a === undefined || b === undefined) return
-  const path = findRoute(graph, a, b, { modes: ['road'], priority: 'distance', island: false })
+  const path = findRoute(graph, {
+    start: a,
+    end: b,
+    options: { modes: ['road'], priority: 'distance', island: false },
+  })
   if (path) return [start, ...path.stages.flatMap((edge) => edge.points.slice(1))]
 }

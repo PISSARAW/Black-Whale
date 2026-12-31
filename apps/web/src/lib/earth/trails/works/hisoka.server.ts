@@ -33,12 +33,11 @@ export const past: Story = {
 }
 
 export const circus = [
-  follow(past, 'hisoka', ['Hisoka', 'Hisoka'], past.beats),
-  follow(
-    past,
-    'moritonio',
-    ['Moritonio', 'Moritonio'],
-    past.beats.map((b, i) =>
+  follow(past, { character: 'hisoka', name: ['Hisoka', 'Hisoka'], beats: past.beats }),
+  follow(past, {
+    character: 'moritonio',
+    name: ['Moritonio', 'Moritonio'],
+    beats: past.beats.map((b, i) =>
       i === 0
         ? {
             ...b,
@@ -49,5 +48,5 @@ export const circus = [
           }
         : b,
     ),
-  ),
+  }),
 ]

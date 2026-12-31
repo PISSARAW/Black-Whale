@@ -11,6 +11,7 @@
   import { locale, t } from '$lib/i18n'
   import type { Answer } from '$lib/tour/cast'
   import { ASK_QUERY_MAX } from '$lib/tour/cast/askRouting'
+  import BusyNotice from './BusyNotice.svelte'
   import { AddressAsk } from '$lib/tour/pageAddressAsk.svelte'
 
   interface Props {
@@ -44,6 +45,7 @@
       id="address-ask"
       type="text"
       bind:value={draft}
+      oninput={() => asking.clear()}
       maxlength={ASK_QUERY_MAX}
       autocomplete="off"
       placeholder={$t.tour.address.ask.placeholder}
@@ -63,6 +65,8 @@
     <p class="text-[11px] italic text-[#FFFFF0]/60">« {asking.asked} »</p>
     {#if asking.pending}
       <p class="mt-1 text-[#FFFFF0]/45">{$t.tour.address.ask.pending}</p>
+    {:else if asking.busy}
+      <BusyNotice locale={$locale} retry={() => asking.ask(draft, $locale)} />
     {:else if answer}
       <p class="mt-1 text-[10px] uppercase tracking-widest text-[#FFFFF0]/40">
         {$t.tour.address.ask.answeredBy(answer.question)}

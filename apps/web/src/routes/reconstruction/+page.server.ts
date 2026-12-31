@@ -25,17 +25,19 @@ export const load: PageServerLoad = localizedLoad(
   async ({ cookies }: Parameters<PageServerLoad>[0]) => {
     const maxChapter = readSpoilerLimit(cookies)
 
+    // Chapter anchors created for references have no narrative ordinal or cast.
+    const scene = { occursOnBlackWhale: true, ordinal: { not: null } }
     try {
       const characterWhere = await publicCharacterWhere(maxChapter)
       const chapters = await prisma.chapter.findMany({
         where: {
           ...(maxChapter !== undefined ? { number: { lte: maxChapter } } : {}),
-          events: { some: { occursOnBlackWhale: true } },
+          events: { some: scene },
         },
         orderBy: { number: 'asc' },
         include: {
           events: {
-            where: { occursOnBlackWhale: true },
+            where: scene,
             orderBy: { sequence: 'asc' },
           },
         },

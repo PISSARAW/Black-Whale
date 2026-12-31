@@ -1,11 +1,11 @@
 import type { GameId } from './library'
-import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
+import { modeVisible } from '$lib/tour/modePaths'
 
 // The investigation landing page exists before the first case becomes playable.
 export function achievementsVisible(game: GameId, limit: number | null) {
   if (limit === null) return true
   if (game === 'investigation') return limit >= 370
-  return game !== 'morena' || limit >= MORENA_MODE_CHAPTER
+  return modeVisible(game, limit)
 }
 export type Metric = Record<string, number | null>
 export type Stamp = { badge: string; game: GameId; earned: string }

@@ -7,7 +7,7 @@ it.each([true, false])(
   (fr) => {
     const { atlas } = edition(null, fr)
     const rows = register(atlas, { scope: 'world' })
-    expect(rows.filter((r) => r.origin === 'simulation')).toHaveLength(11)
+    expect(rows.filter((r) => r.origin === 'simulation')).toHaveLength(12)
     expect(rows.filter((r) => r.origin === 'game')).toHaveLength(8)
     const html = documentBody(atlas, { scope: 'world' }, false)
     expect(html).toContain(fr ? 'Jeu vidéo' : 'Video game')

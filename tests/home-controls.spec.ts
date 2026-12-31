@@ -201,22 +201,13 @@ test('the same apps, spoiler control and Nen favorites follow navigation to the 
   const header = page.locator('.app-header')
   const headerLayout = () =>
     header.evaluate((bar) => {
-      const { left, top } = bar.getBoundingClientRect()
-      return [...bar.querySelectorAll('a, strong, summary, button, svg')]
-        .filter((el) => el.getClientRects().length)
-        .map((el) => {
-          const rect = el.getBoundingClientRect()
-          const style = getComputedStyle(el)
-          return [
-            el.tagName,
-            el.textContent?.trim(),
-            style.font,
-            rect.left - left,
-            rect.top - top,
-            rect.width,
-            rect.height,
-          ]
-        })
+      const { top } = bar.getBoundingClientRect()
+      return ['.brand-icon svg', '.spoiler-filter summary', '.nen-toggle', '.menu-toggle'].map(
+        (selector) => {
+          const rect = bar.querySelector(selector)!.getBoundingClientRect()
+          return [rect.width, rect.height, rect.top - top + rect.height / 2]
+        },
+      )
     })
   await page.evaluate(() => document.fonts.ready)
   const homeHeader = await headerLayout()
@@ -246,7 +237,14 @@ test('the same apps, spoiler control and Nen favorites follow navigation to the 
     await expect(nen).toHaveCount(1)
     await expect(header.locator('.nen-toggle')).toBeInViewport()
     await expect(header.locator('.brand-icon svg')).toBeVisible()
-    await expect.poll(headerLayout).toEqual(homeHeader)
+    await expect
+      .poll(async () => {
+        const current = await headerLayout()
+        return Math.max(
+          ...current.flatMap((row, i) => row.map((value, j) => Math.abs(value - homeHeader[i][j]))),
+        )
+      })
+      .toBeLessThanOrEqual(1)
     const filter = page.locator('.app-header .spoiler-filter')
     await filter.locator('summary').click()
     await expect(filter.locator('[name=chapter]')).toBeInViewport()

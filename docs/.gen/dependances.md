@@ -2,7 +2,7 @@
 
 # Graphe des dépendances
 
-Nœuds : 36 · Arêtes uniques : 111
+Nœuds : 37 · Arêtes uniques : 116
 
 ## Arêtes
 
@@ -23,30 +23,34 @@ Nœuds : 36 · Arêtes uniques : 111
 | `lib:audio` | `package:@black-whale/nen-engine` | 4 |
 | `lib:cinema` | `lib:components` | 2 |
 | `lib:cinema` | `lib:fighting` | 1 |
-| `lib:combat` | `lib:arena` | 16 |
-| `lib:combat` | `lib:fighting` | 21 |
+| `lib:combat` | `lib:arena` | 19 |
+| `lib:combat` | `lib:fighting` | 25 |
 | `lib:combat` | `lib:nen` | 2 |
-| `lib:combat` | `lib:tour` | 20 |
+| `lib:combat` | `lib:tour` | 22 |
 | `lib:combat` | `package:@black-whale/nen-engine` | 2 |
 | `lib:components` | `lib:audio` | 21 |
 | `lib:components` | `lib:cinema` | 1 |
 | `lib:components` | `lib:fighting` | 2 |
 | `lib:components` | `lib:seo` | 2 |
 | `lib:components` | `lib:tour` | 42 |
-| `lib:components` | `package:@black-whale/domain` | 11 |
+| `lib:components` | `package:@black-whale/domain` | 12 |
 | `lib:components` | `package:@black-whale/nen-engine` | 5 |
-| `lib:components` | `package:@black-whale/world-model` | 1 |
+| `lib:components` | `package:@black-whale/world-model` | 2 |
 | `lib:earth` | `lib:i18n` | 3 |
+| `lib:earth` | `lib:reading` | 2 |
 | `lib:earth` | `lib:server` | 9 |
-| `lib:earth` | `lib:walking` | 2 |
-| `lib:earth` | `package:@black-whale/canon-compiler` | 7 |
+| `lib:earth` | `lib:tour` | 37 |
+| `lib:earth` | `lib:voyage` | 4 |
+| `lib:earth` | `lib:walking` | 4 |
+| `lib:earth` | `package:@black-whale/canon-compiler` | 47 |
 | `lib:earth` | `package:@black-whale/domain` | 2 |
-| `lib:earth` | `package:@black-whale/world-model` | 1 |
+| `lib:earth` | `package:@black-whale/world-model` | 2 |
 | `lib:fighting` | `lib:arena` | 2 |
 | `lib:fighting` | `lib:components` | 8 |
-| `lib:fighting` | `lib:tour` | 89 |
+| `lib:fighting` | `lib:tour` | 87 |
 | `lib:fighting` | `package:@black-whale/domain` | 1 |
 | `lib:fighting` | `package:@black-whale/nen-engine` | 29 |
+| `lib:games` | `package:@black-whale/database` | 1 |
 | `lib:hunt` | `lib:arena` | 5 |
 | `lib:hunt` | `lib:combat` | 1 |
 | `lib:hunt` | `lib:nen` | 2 |
@@ -74,15 +78,16 @@ Nœuds : 36 · Arêtes uniques : 111
 | `lib:reconstruction` | `package:@black-whale/database` | 1 |
 | `lib:seo` | `lib:cinema` | 1 |
 | `lib:seo` | `lib:components` | 3 |
-| `lib:seo` | `lib:i18n` | 7 |
+| `lib:seo` | `lib:i18n` | 9 |
 | `lib:seo` | `lib:reading` | 1 |
 | `lib:seo` | `lib:server` | 7 |
 | `lib:seo` | `lib:tour` | 2 |
 | `lib:server` | `lib:components` | 1 |
-| `lib:server` | `lib:i18n` | 6 |
-| `lib:server` | `lib:search` | 3 |
-| `lib:server` | `lib:seo` | 38 |
+| `lib:server` | `lib:i18n` | 12 |
+| `lib:server` | `lib:search` | 5 |
+| `lib:server` | `lib:seo` | 43 |
 | `lib:server` | `package:@black-whale/ability-modules` | 4 |
+| `lib:server` | `package:@black-whale/canon-compiler` | 1 |
 | `lib:server` | `package:@black-whale/canon-engine` | 14 |
 | `lib:server` | `package:@black-whale/contracts` | 1 |
 | `lib:server` | `package:@black-whale/database` | 2 |

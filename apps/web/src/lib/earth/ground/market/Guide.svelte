@@ -42,7 +42,13 @@
   }
 </script>
 
-<button on:click={open}>{seller ? (fr ? 'Parler à ' : 'Talk to ') + seller.name : fr ? 'Guide du marché' : 'Market guide'}</button>
+<button on:click={open}
+  >{seller
+    ? (fr ? 'Parler à ' : 'Talk to ') + seller.name
+    : fr
+      ? 'Guide du marché'
+      : 'Market guide'}</button
+>
 <dialog bind:this={panel} aria-label={fr ? 'Marché simulé' : 'Simulated market'}>
   <header>
     <strong>{fr ? 'Marché simulé' : 'Simulated market'}</strong>
@@ -50,7 +56,9 @@
   </header>
   {#if seller && product}
     <p><strong>{seller.name}</strong> · {seller.welcome}</p>
-    <button aria-expanded={story} on:click={() => (story = !story)}>{product.item} {story ? '−' : '+'}</button>
+    <button aria-expanded={story} on:click={() => (story = !story)}
+      >{product.item} {story ? '−' : '+'}</button
+    >
     {#if story}<p>{product.story}</p>{/if}
     {#if neighbour}
       <p>{neighbour.text}</p>
@@ -60,14 +68,18 @@
   <p>{fr ? 'Boutiques visitées' : 'Shops visited'} · {seen.length}/{shops.length}</p>
   {#if !saved}<p>{fr ? 'Suivi temporaire uniquement' : 'Temporary progress only'}</p>{/if}
   {#if next}
-    <button on:click={() => next && jump(next)}>{fr ? 'À découvrir' : 'Try next'} · {trades[next.trade]?.[fr ? 1 : 0]} →</button>
+    <button on:click={() => next && jump(next)}
+      >{fr ? 'À découvrir' : 'Try next'} · {trades[next.trade]?.[fr ? 1 : 0]} →</button
+    >
   {:else}
     <strong>{fr ? 'Marché entièrement visité' : 'All shops visited'}</strong>
   {/if}
   <p>{fr ? 'Rejoindre une devanture' : 'Go to a storefront'}</p>
   <div class="grid">
-    {#each shops as shop}
-      <button on:click={() => jump(shop)}>{seen.includes(shop.trade) ? '✓ ' : ''}{trades[shop.trade]?.[fr ? 1 : 0]}</button>
+    {#each shops as shop (shop.trade)}
+      <button on:click={() => jump(shop)}
+        >{seen.includes(shop.trade) ? '✓ ' : ''}{trades[shop.trade]?.[fr ? 1 : 0]}</button
+      >
     {/each}
   </div>
 </dialog>
@@ -84,10 +96,23 @@
     border-radius: 14px;
     padding: 16px;
   }
-  dialog::backdrop { background: #04101c99; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  strong { color: #f3cf86; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  dialog::backdrop {
+    background: #04101c99;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  strong {
+    color: #f3cf86;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
   dialog button {
     color: #f2e5b7;
     background: #162933;
@@ -98,5 +123,7 @@
     cursor: pointer;
     overflow-wrap: anywhere;
   }
-  dialog button:focus-visible { outline: 2px solid #edc56e; }
+  dialog button:focus-visible {
+    outline: 2px solid #edc56e;
+  }
 </style>

@@ -35,15 +35,20 @@ const sectorNames = Object.keys(sectors)
 export function sectorName(seed: number) {
   return sectorNames[seed - sectorBase]
 }
+// The two charts locate the same island differently. Keep the atlas coordinates
+// distinct while sharing the port scene already assigned to both destinations.
+function sectorScene(id: string) {
+  return id === 'sector-passenger-chart' ? 'landing' : id.slice(7)
+}
 export function terrain(id: string): GroundKind {
-  if (id.startsWith('sector-')) return sectors[id.slice(7)] ?? 'woods'
+  if (id.startsWith('sector-')) return sectors[sectorScene(id)] ?? 'woods'
   if (id.startsWith('free-')) return id.split('-')[1] as GroundKind
   const n = Number(id.slice(3))
   for (const [key, ids] of Object.entries(themes)) if (ids.includes(n)) return key as GroundKind
   return 'town'
 }
 export function seedId(id: string) {
-  const sector = sectorNames.indexOf(id.slice(7))
+  const sector = sectorNames.indexOf(sectorScene(id))
   if (id.startsWith('sector-') && sector !== -1) return 'he-' + (sectorBase + sector)
   if (id.startsWith('he-')) return id
   let hash = 0

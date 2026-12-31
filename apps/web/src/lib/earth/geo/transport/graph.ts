@@ -38,14 +38,24 @@ export function builder(atlas: Atlas) {
     if (!place) return
     const label = (atlas.fr ? 'Quai simulé · ' : 'Model dock · ') + place.label
     nodes.set(id, { id, label, at: pixel(point), approximate: true, city: false })
-    connect('road', anchor, id)
+    connect('road', { from: anchor, to: id })
   }
-  function connect(mode: Mode, from: number, to: number, via: XY[] = [], restricted = false) {
+  function connect(
+    mode: Mode,
+    {
+      from,
+      to,
+      via = [],
+      restricted = false,
+    }: { from: number; to: number; via?: XY[]; restricted?: boolean },
+  ) {
     const a = stop(from),
       b = stop(to)
     if (!a || !b || from === to) return
     const points =
-      mode === 'air' ? leg(a.at, b.at, 32, atlas.outer) : [a.at, ...via.map(pixel), b.at]
+      mode === 'air'
+        ? leg(a.at, b.at, { count: 32, outer: atlas.outer })
+        : [a.at, ...via.map(pixel), b.at]
     const km = points
       .slice(1)
       .reduce((sum, p, i) => sum + distanceKm(points[i]!, p, atlas.outer), 0)
@@ -55,7 +65,7 @@ export function builder(atlas: Atlas) {
     edges.push({ from, to, mode, points, km, restricted })
   }
   function line(mode: Mode, ...ids: number[]) {
-    for (let i = 1; i < ids.length; i++) connect(mode, ids[i - 1]!, ids[i]!)
+    for (let i = 1; i < ids.length; i++) connect(mode, { from: ids[i - 1]!, to: ids[i]! })
   }
   return { nodes, edges, connect, line, stop, pixel, dock }
 }

@@ -58,3 +58,10 @@ apps/web/src/fonts.css
 # Frozen measurement captures retain their original serialized evidence.
 apps/web/ui-tests/**/reference/**/*.json
 apps/web/ui-tests/**/reference.json
+
+# Standalone art and print exports. The cover includes an embedded minified renderer.
+Black-Whale-0.html
+docs/storyboards/the-underboss/scene-*/index.html
+docs/storyboards/the-underboss/scene-06/v2/index.html
+# The source article is offered for download verbatim as an attachment.
+apps/web/src/lib/server/theories/earth/original.html

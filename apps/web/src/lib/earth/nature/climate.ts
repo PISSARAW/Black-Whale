@@ -4,7 +4,11 @@ import { unit, noise, type Field } from './field'
 import type { Coast } from './coast'
 import type { Drainage } from './drainage'
 // Relative wetness and temperature, not observed climate or terrestrial degrees.
-export function climate(f: Field, c: Coast, rivers: Drainage, outer = false, centre = 30) {
+export function climate(
+  f: Field,
+  c: Coast,
+  { rivers, outer = false, centre = 30 }: { rivers: Drainage; outer?: boolean; centre?: number },
+) {
   const heat = new Float32Array(f.mask.length),
     moisture = new Float32Array(f.mask.length)
   for (let i = 0; i < f.mask.length; i++) {

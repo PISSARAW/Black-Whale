@@ -65,7 +65,7 @@ export function createFightImpactScene(options: {
     scene.add(light)
   }
   function limitParticles() {
-    const budget = comfort().graphics === 'performance' ? 12 : 28
+    const budget = comfort().graphics === 'performance' ? 11 : 27
     while (sparks.length > budget) scene.remove(sparks.shift()!.mesh)
   }
   let last = options.initial.impact?.sequence ?? 0

@@ -49,8 +49,11 @@ type Controls = {
   reset: () => void
 }
 const dist = ([a, b]: XY, [x, y]: XY) => Math.hypot(x - a, y - b)
+function reserved(e: KeyboardEvent) {
+  return e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.defaultPrevented
+}
 function keyboard(e: KeyboardEvent, c: Controls, size: Size) {
-  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.defaultPrevented) return
+  if (reserved(e)) return
   const delta: Record<string, XY> = {
     ArrowLeft: [50, 0],
     ArrowRight: [-50, 0],

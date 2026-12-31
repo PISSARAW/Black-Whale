@@ -164,12 +164,26 @@ function attempt(
   if (isLotStep(step)) return lotAttempt(cursor, step)
   if (isLot2Step(step)) return lot2Attempt(cursor, step)
   const state = cursor.state
+  if (approachThrow(state, step)) {
+    const right = state.opponent.x > state.player.x
+    return { cursor, input: { ...EMPTY_INPUT, right, left: !right } }
+  }
   const after = commandStep(state, step)
   const done = 'emperor' in step ? Boolean(after.player.kurapika?.emperorTime) : after !== state
   return {
     cursor: { ...cursor, state: after, index: cursor.index + Number(done) },
     input: EMPTY_INPUT,
   }
+}
+
+// A heavy riposte can push Feitan outside the reach of the capture.
+function approachThrow(state: FightState, step: SignaturePreparationStep) {
+  return (
+    'move' in step &&
+    step.move === 'throw' &&
+    state.player.hatsuEffects.painPacker?.armour &&
+    Math.abs(state.opponent.x - state.player.x) > 9
+  )
 }
 
 /** One command attempt; the unchanged state when the engine refuses it this frame. */

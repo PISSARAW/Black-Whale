@@ -37,9 +37,10 @@ describe('contacts show actual public outcomes', () => {
       glow: (color) => new THREE.MeshBasicMaterial({ color }),
     })
     effect.emit(state, 100)
-    expect(scene.getObjectByName(`fight-contact-${kind}`)).toBeDefined()
-    expect(scene.children[0].position.y).toBeGreaterThanOrEqual(kind === 'hit' ? 1.68 : 1.08)
-    const type = (scene.children[0] as THREE.Mesh).geometry.type
+    const contactMesh = scene.getObjectByName(`fight-contact-${kind}`) as THREE.Mesh
+    expect(contactMesh).toBeDefined()
+    expect(contactMesh.position.y).toBeGreaterThanOrEqual(kind === 'hit' ? 1.68 : 1.08)
+    const type = contactMesh.geometry.type
     expect(type).toBe({ hit: 'SphereGeometry', guard: 'BoxGeometry', parry: 'TorusGeometry' }[kind])
     const count = scene.children.length
     effect.emit(state, 100)

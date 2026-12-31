@@ -20,8 +20,12 @@ export function regionalZoom(pin?: ZoomPin) {
 export function streetZoom(pin: ZoomPin, zoom: number) {
   return regionalZoom(pin) ? 20 + (zoom - 36) * 1.25 : zoom
 }
+function selected(pin: Pin, radius: number, chosen?: Pin | null) {
+  return radius < 1e-6 && chosen?.id === pin.id
+}
 export function approach(atlas: Atlas) {
-  return (project: Project, view: { pose: Pose; size: Size }) => {
+  const canRoam = (zoom: number) => zoom >= 34 && atlas.roam
+  return (project: Project, view: { pose: Pose; size: Size; chosen?: Pin | null }) => {
     const { pose, size } = view
     if (pose.zoom < 15) return
     let nearest: { pin: Pin; dx: number; dy: number; zoom: number } | undefined
@@ -35,8 +39,10 @@ export function approach(atlas: Atlas) {
       if (p.z <= 0 || Math.hypot(dx, dy) > radius) continue
       radius = Math.hypot(dx, dy)
       nearest = { pin, dx, dy, zoom }
+      // A ship and its rooms, or two editions of the same site, can share one point.
+      if (selected(pin, radius, view.chosen)) break
     }
-    if (!nearest && pose.zoom >= 34 && atlas.roam) {
+    if (!nearest && canRoam(pose.zoom)) {
       return {
         pin: everywhere(atlas, pose),
         dx: 0,

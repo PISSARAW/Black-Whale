@@ -146,3 +146,18 @@ describe('createInterpreter', () => {
     })
   })
 })
+
+it.each([
+  ['fr', 'où peut-on prendre un repas'],
+  ['en', 'where can I get a meal'],
+] as const)(
+  'finds dining rooms immediately from the ship vocabulary in %s',
+  async (locale, query) => {
+    const ask = vi.fn(async () => null)
+    const result = await createInterpreter(ask)(query, locale)
+    expect(result.status).toBe('ok')
+    if (result.status === 'ok')
+      expect(result.keywords).toContain(locale === 'fr' ? 'réfectoire' : 'dining')
+    expect(ask).not.toHaveBeenCalled()
+  },
+)

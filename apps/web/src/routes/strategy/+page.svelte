@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { canContinue, loadCampaign } from './campaign'
   import { bindNenLoadout } from '$lib/nen/loadout'
   import ModeCommand from '$lib/components/game/ModeCommand.svelte'
   import { modeShortcut, runModeCommand } from '$lib/components/game/modeKeyboard'
@@ -17,17 +18,11 @@
   import { calculatePresencePosition } from '$lib/components/map/markerProjection'
   import { hatsuById } from '$lib/nen/hatsuRegistry'
   import { isPlayableScenarioFaction } from '$lib/strategy/scenario'
-  import {
-    completeCampaignScenario,
-    createStrategyCampaign,
-    currentCampaignScenario,
-  } from '$lib/strategy/campaign/engine'
+  import { completeCampaignScenario, currentCampaignScenario } from '$lib/strategy/campaign/engine'
   import {
     STRATEGY_CAMPAIGN_KEY,
     createCampaignSave,
-    decodeCampaignSave,
     encodeCampaignSave,
-    migrateStrategySaveV2,
     type StrategyCampaignSaveV3,
   } from '$lib/strategy/campaign/persistence'
   import {
@@ -212,16 +207,7 @@
       const saved = decodeStrategySave(
         localStorage.getItem(STRATEGY_SAVE_KEY) ?? localStorage.getItem(LEGACY_STRATEGY_SAVE_KEY),
       )
-      campaignSave = decodeCampaignSave(localStorage.getItem(STRATEGY_CAMPAIGN_KEY))
-      if (!campaignSave) {
-        campaignSave = saved
-          ? migrateStrategySaveV2(saved)
-          : createCampaignSave(
-              createStrategyCampaign(`${data.cutoff?.eventId ?? 'strategy'}:campaign`, $locale),
-              new Date().toISOString(),
-            )
-        localStorage.setItem(STRATEGY_CAMPAIGN_KEY, encodeCampaignSave(campaignSave))
-      }
+      campaignSave = loadCampaign(data, saved, $locale)
       if (
         saved &&
         saved.baseEventId === data.cutoff?.eventId &&
@@ -290,7 +276,8 @@
     campaignSave = createCampaignSave(campaign, new Date().toISOString())
     localStorage.setItem(STRATEGY_CAMPAIGN_KEY, encodeCampaignSave(campaignSave))
     const next = currentCampaignScenario(campaign)
-    if (next) window.location.assign($link(`/strategy?scenario=${next.id}`))
+    if (next && data.scenarios.some((s) => s.id === next.id))
+      window.location.assign($link(`/strategy?scenario=${next.id}`))
   }
 
   function currentLocation(characterId: string): string {
@@ -724,10 +711,7 @@
             victoryPoints={simStore.victoryPoints}
             reports={simStore.turnReports}
             onrestart={restartScenario}
-            oncontinue={campaignSave &&
-            currentCampaignScenario(campaignSave.campaign)?.id === data.scenario?.id
-              ? continueCampaign
-              : undefined}
+            oncontinue={canContinue(campaignSave, data) ? continueCampaign : undefined}
           />
         {/if}
         <div

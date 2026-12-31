@@ -188,7 +188,10 @@ function choiceCount(
   // A single extra edit is significant for a longer complete name. On
   // short fragments and aliases, one extra edit can hide the intended name.
   const full = titleDistance(query, localTitle(best.doc, locale), Math.floor(best.score / 2))
-  const narrow = query.length > 7 && full * 2 === best.score
+  // The repeated title of a series can hide a short, noisy fighter name.
+  const distinctive = query.split(' ').at(-1) ?? ''
+  const shortVariant = sectionOf(best.doc) === 'game' && distinctive.length <= 7 && full >= 2
+  const narrow = !shortVariant && query.length > 7 && full * 2 === best.score
   const limit = best.score + (narrow || best.score < 2 ? 0 : 2)
   return rows.filter((row) => row.score <= limit).length
 }

@@ -1187,7 +1187,11 @@
 
   <DuelTarget
     state={pov}
-    visible={opponentVisible && !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
+    visible={opponentVisible &&
+      !briefingOpen &&
+      !manualOpen &&
+      !arenaPanel &&
+      game.outcome === 'playing'}
     near={inRange}
     aimed={aimedZone}
     reading={hideOpponentIntent ? null : reading}

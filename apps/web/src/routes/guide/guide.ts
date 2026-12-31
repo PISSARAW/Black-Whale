@@ -19,7 +19,13 @@ export function directory(locale: Locale) {
       text: c.summary,
     },
     { id: 'ship', label: 'Ship', title: c.map, path: '/ship', text: c.mapText },
-    { id: 'tour', label: 'Tour', title: c.tour, path: '/tour', text: c.tourText },
+    {
+      id: 'tour',
+      label: fr ? 'Visite virtuelle' : 'Virtual Tour',
+      title: c.tour,
+      path: '/tour',
+      text: c.tourText,
+    },
     {
       id: 'tour-modes',
       label: c.modes,
@@ -158,7 +164,7 @@ export function guideContent(data: PageData, locale: Locale, t: Messages) {
       kind: 'commands' as const,
       id: 'tour-controls',
       title: c.controls,
-      group: 'Tour',
+      group: t.nav.virtualTour,
       rows: tourControls,
       text: tourControls.flat().join(' '),
     },

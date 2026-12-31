@@ -14,7 +14,7 @@
     ['/earth', 'Hunter Earth', 'Hunter Earth'],
     ['/ship', 'Map', 'Carte'],
     ['/my-maps', 'Hunter My Maps', 'Mes cartes'],
-    ['/tour', 'Tour', 'Visite'],
+    ['/tour', 'Virtual Tour', 'Visite'],
     ['/characters', 'Characters', 'Personnages'],
     ['/timeline', 'Timeline', 'Chronologie'],
     ['/relationships', 'Factions', 'Factions'],

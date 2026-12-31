@@ -2,48 +2,36 @@ import { scene } from '../audit/scene.server'
 import { archive } from '../audit/archive.server'
 import { trip } from '../define.server'
 import { fourthDay } from './manifest.server'
-const york = scene(
-  47,
-  71,
-  'The Troupe regroups in Yorknew for the auction.',
-  'La Brigade se rassemble à York Shin pour les enchères.',
-)
+const york = scene(47, 71, {
+  en: 'The Troupe regroups in Yorknew for the auction.',
+  fr: 'La Brigade se rassemble à York Shin pour les enchères.',
+})
 const nest = [
-  scene(
-    60,
-    224,
-    'A detachment investigates the colony in Meteor City.',
-    'Un détachement enquête sur la colonie à Meteor City.',
-  ),
-  scene(
-    162,
-    225,
-    'The detachment splits up in Zazan’s nest.',
-    'Le groupe se sépare dans le repaire de Zazan.',
-  ),
+  scene(60, 224, {
+    en: 'A detachment investigates the colony in Meteor City.',
+    fr: 'Un détachement enquête sur la colonie à Meteor City.',
+  }),
+  scene(162, 225, {
+    en: 'The detachment splits up in Zazan’s nest.',
+    fr: 'Le groupe se sépare dans le repaire de Zazan.',
+  }),
 ]
-const interrogation = archive(
-  115,
-  'ch-371-the-phantom-troupe-subdues-the-buor-men',
-  'Four Spiders question the mafia aboard the ship.',
-  'Quatre membres de la Brigade interrogent les mafieux à bord.',
-)
+const interrogation = archive(115, 'ch-371-the-phantom-troupe-subdues-the-buor-men', {
+  en: 'Four Spiders question the mafia aboard the ship.',
+  fr: 'Quatre membres de la Brigade interrogent les mafieux à bord.',
+})
 const office = fourthDay(
   'In the Cha-R office with Ken’i Wang.',
   'Dans le bureau des Cha-R avec Ken’i Wang.',
 )
-const room = archive(
-  115,
-  'ch-395-the-phantom-troupe-probes-room-3101',
-  'The trio investigates room 3101.',
-  'Le trio enquête sur la chambre 3101.',
-)
-const pair = archive(
-  115,
-  'ch-377-the-phantom-troupe-divides-the-search-for-hisoka',
-  'Shizuku and Bonolenov join Chrollo.',
-  'Shizuku et Bonolenov rejoignent Chrollo.',
-)
+const room = archive(115, 'ch-395-the-phantom-troupe-probes-room-3101', {
+  en: 'The trio investigates room 3101.',
+  fr: 'Le trio enquête sur la chambre 3101.',
+})
+const pair = archive(115, 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka', {
+  en: 'Shizuku and Bonolenov join Chrollo.',
+  fr: 'Shizuku et Bonolenov rejoignent Chrollo.',
+})
 const passage = fourthDay(
   'In the central passage with Chrollo.',
   'Dans le passage central avec Chrollo.',
@@ -57,19 +45,15 @@ export const spiders = [
     'machi',
     ['Machi', 'Machi'],
     [
-      scene(
-        44,
-        55,
-        'Machi treats Hisoka after the Kastro fight.',
-        'Machi soigne Hisoka après le combat contre Kastro.',
-      ),
+      scene(44, 55, {
+        en: 'Machi treats Hisoka after the Kastro fight.',
+        fr: 'Machi soigne Hisoka après le combat contre Kastro.',
+      }),
       york,
-      archive(
-        44,
-        'ch-357-hisoka-resurrects-and-changes-the-hunt',
-        'Machi witnesses Hisoka’s revival.',
-        'Machi assiste au retour à la vie d’Hisoka.',
-      ),
+      archive(44, 'ch-357-hisoka-resurrects-and-changes-the-hunt', {
+        en: 'Machi witnesses Hisoka’s revival.',
+        fr: 'Machi assiste au retour à la vie d’Hisoka.',
+      }),
       fourthDay('In the fifth-class cabins.', 'Dans les cabines de cinquième classe.'),
     ],
   ),
@@ -101,12 +85,10 @@ export const spiders = [
       interrogation,
       office,
       room,
-      archive(
-        115,
-        'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout',
-        'Nobunaga enters the hideout with Hinrigh.',
-        'Nobunaga entre dans la cachette avec Hinrigh.',
-      ),
+      archive(115, 'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout', {
+        en: 'Nobunaga enters the hideout with Hinrigh.',
+        fr: 'Nobunaga entre dans la cachette avec Hinrigh.',
+      }),
     ],
   ),
 ]

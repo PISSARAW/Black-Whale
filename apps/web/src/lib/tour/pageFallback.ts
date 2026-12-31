@@ -1,4 +1,5 @@
 import { deckOf, type Ship } from './blueprint'
+import { withTimeline } from '$lib/reading/timelineLinks'
 import { interiorPoint } from './geometry-features'
 import type { TourNavigationState } from './pageNavigationState.svelte'
 
@@ -6,10 +7,12 @@ export function tourFallback({
   ship,
   navigation,
   eventId,
+  url,
 }: {
   ship: Ship
   navigation: TourNavigationState
   eventId: string | null
+  url: URL
 }) {
   const space = ship.spaces.get(navigation.jumpTo ?? '') ?? navigation.currentSpace
   const tierId = space?.tierId ?? navigation.tierId
@@ -17,12 +20,15 @@ export function tourFallback({
     tierId,
     spaceId: space?.id ?? null,
     position: space ? interiorPoint(space.footprint) : null,
-    mapHref: shipMapHref({
-      ship,
-      tierId,
-      location: space?.locationId ?? parentLocation(ship, tierId),
-      eventId,
-    }),
+    mapHref: withTimeline(
+      shipMapHref({
+        ship,
+        tierId,
+        location: space?.locationId ?? parentLocation(ship, tierId),
+        eventId,
+      }),
+      url,
+    ),
   }
 }
 

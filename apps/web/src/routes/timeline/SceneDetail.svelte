@@ -6,6 +6,7 @@
   import { clockLabel, clockNote } from './clock'
   import { mapPath } from './sceneIndex'
   import { readingSearch } from './readingPosition'
+  import { timelineEvent } from '$lib/reading/timelineLinks'
   let {
     scene,
     follow,
@@ -29,7 +30,7 @@
           ? 'Référence'
           : 'Reference'} ·
       {#if event.publicId}
-        <a data-hatsu-pass href={$link('/events/' + event.publicId)}
+        <a data-hatsu-pass href={$link(timelineEvent(event.publicId, readingSearch()))}
           >{$t.timeline.chapterLabel(scene.chapter.number)} ↗</a
         >
       {:else}{$t.timeline.chapterLabel(scene.chapter.number)}{/if}

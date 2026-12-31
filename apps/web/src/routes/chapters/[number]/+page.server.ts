@@ -12,10 +12,10 @@ export const load: PageServerLoad = async ({ params, cookies, url, setHeaders })
   const limit = archiveLimit(readSpoilerLimit(cookies), url)
   const { locale } = parsePathname(url.pathname)
   const chapter = await voyageChapter(params.number, { locale, limit })
-  // The deck map and cinema guides cite two chapters covered only by the timeline.
+  // The pre-voyage chapters have timeline anchors but no separate reading notes.
   if (
     !chapter &&
-    (params.number === '348' || params.number === '351') &&
+    /^3(?:4\d|5[0-8])$/.test(params.number) &&
     Number(params.number) <= (limit ?? Infinity)
   ) {
     redirect(307, localizePath('/timeline', locale) + url.search + '#chapter-' + params.number)

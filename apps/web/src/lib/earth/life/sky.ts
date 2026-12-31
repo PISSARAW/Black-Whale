@@ -2,11 +2,14 @@ import type { Pose, Size } from '../types'
 import { inverse } from '../nature/render'
 import { climate } from '../ground/daylight'
 import type { Region } from '../nature/region'
+function hasWeather(region: Region) {
+  return region.auto || region.night || region.rain || region.voyage != null
+}
 export function sky(region: Region) {
   const buffer = document.createElement('canvas')
   const c = buffer.getContext('2d')
   return (ctx: CanvasRenderingContext2D, view: { pose: Pose; size: Size }, time: number) => {
-    if (!c || !(region.auto || region.night || region.rain || region.voyage != null)) return
+    if (!c || !hasWeather(region)) return
     const { size, pose } = view
     const scale = 64 / Math.max(1, size.width, size.height)
     const width = Math.max(1, Math.round(size.width * scale)),

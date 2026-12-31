@@ -1,7 +1,9 @@
-import { revealTourControls } from './helpers/tour-toolbar'
+import { keepTourControls, revealTourControls } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
+
+test.beforeEach(keepTourControls)
 
 async function observe(page: Page) {
   const canvas = page.locator('#tour-stage-container canvas[data-engine]').first()

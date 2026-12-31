@@ -7,11 +7,16 @@ test('Les raccourcis mobiles ouvrent les récits, les plans et la recherche', as
   const earth = page.locator('.earth')
   await expect(earth.locator('canvas.ready')).toBeVisible()
   await expect(earth.getByRole('button', { name: /Explorer York Shin/ })).toBeVisible()
-  await earth.getByRole('button', { name: 'Suivre un personnage' }).click()
+  await earth
+    .getByRole('button', { name: /^(Récits|Parcours et arcs)$/ })
+    .first()
+    .click()
   const panel = earth.locator('.panel:visible')
-  await panel.getByRole('combobox', { name: 'Personnage' }).selectOption({ label: 'Kirua' })
+  await panel
+    .getByRole('combobox', { name: 'Choisir un parcours' })
+    .selectOption({ label: 'Kirua' })
   await panel.getByRole('button', { name: /Suivant/ }).click()
-  await expect(panel.getByRole('heading', { level: 2 })).toContainText('Marais de Numelle')
+  await expect(panel.getByRole('heading', { level: 2 })).toContainText('2 / 60 · Tunnel')
   await earth.getByRole('button', { name: 'Plans', exact: true }).click()
   await panel.getByLabel('Région', { exact: true }).selectOption({ label: 'York Shin' })
   await panel.locator('summary').click()
@@ -24,8 +29,11 @@ test('Les raccourcis mobiles ouvrent les récits, les plans et la recherche', as
     .locator('.list')
     .getByRole('button', { name: /York Shin/ })
     .click()
-  await earth.locator('.card summary').click()
-  await expect(earth.locator('.card details')).toContainText('Aucune page contrôlée')
+  const evidence = earth
+    .locator('.card details')
+    .filter({ has: page.locator('summary', { hasText: '· Sources' }) })
+  await evidence.locator('summary').click()
+  await expect(evidence).toContainText('Aucune page contrôlée')
 })
 
 test('Les raccourcis respectent le chapitre choisi', async ({ page }) => {
@@ -33,8 +41,11 @@ test('Les raccourcis respectent le chapitre choisi', async ({ page }) => {
   const earth = page.locator('.earth')
   await expect(earth.locator('canvas.ready')).toBeVisible()
   await expect(earth.getByRole('button', { name: /Explorer York Shin/ })).toHaveCount(0)
-  await earth.getByRole('button', { name: 'Suivre un personnage' }).click()
-  await expect(earth.getByRole('combobox', { name: 'Personnage' })).toBeVisible()
+  await earth
+    .getByRole('button', { name: /^(Récits|Parcours et arcs)$/ })
+    .first()
+    .click()
+  await expect(earth.getByRole('combobox', { name: 'Choisir un parcours' })).toBeVisible()
   await expect(earth.locator('.panel:visible option').filter({ hasText: 'York Shin' })).toHaveCount(
     0,
   )

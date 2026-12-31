@@ -23,8 +23,13 @@ export function along(a: XY, b: XY, t: number): XY {
   ])
 }
 export function track(points: XY[]) {
+  const subdivisions = Math.max(16, Math.ceil(100 / Math.max(1, points.length - 1)))
   return points.flatMap((p, i) =>
-    i === 0 ? [p] : Array.from({ length: 16 }, (_, j) => along(points[i - 1]!, p, (j + 1) / 16)),
+    i === 0
+      ? [p]
+      : Array.from({ length: subdivisions }, (_, j) =>
+          along(points[i - 1]!, p, (j + 1) / subdivisions),
+        ),
   )
 }
 export function sail(route: XY[], hours: number) {

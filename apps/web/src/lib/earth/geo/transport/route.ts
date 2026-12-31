@@ -5,13 +5,9 @@ export type Journey = { stages: Stage[]; km: number; hours: number; changes: num
 type State = Journey & { node: number; last?: Mode; visited: boolean }
 export function findRoute(
   graph: Graph,
-  start: number,
-  end: number,
-  options: Options,
-  via?: number,
+  { start, end, options, via }: { start: number; end: number; options: Options; via?: number },
 ): Journey | undefined {
-  if (via !== undefined && !graph.nodes.has(via)) return
-  if (!graph.nodes.has(start) || !graph.nodes.has(end)) return
+  if (![start, end, via].every((id) => id === undefined || graph.nodes.has(id))) return
   const byTime = options.priority === 'time'
   const compare = (a: State, b: State) =>
     byTime ? a.hours - b.hours || a.km - b.km : a.km - b.km || a.hours - b.hours
@@ -26,17 +22,7 @@ export function findRoute(
     },
   ]
   const done = new Set<string>()
-  const adjacent = new Map<number, Link[]>()
-  function add(edge: Link) {
-    const links = adjacent.get(edge.from) ?? []
-    links.push(edge)
-    adjacent.set(edge.from, links)
-  }
-  for (const edge of graph.edges) {
-    if (!allowed(edge, options)) continue
-    add(edge)
-    add({ ...edge, from: edge.to, to: edge.from, points: edge.points.slice().reverse() })
-  }
+  const adjacent = adjacency(graph, options)
   while (queue.length) {
     queue.sort(compare)
     const current = queue.shift()!
@@ -45,7 +31,7 @@ export function findRoute(
     if (done.has(key)) continue
     done.add(key)
     for (const edge of adjacent.get(current.node) ?? []) {
-      const visited = current.visited || edge.to === via
+      const visited = hasVisited(current, edge, via)
       if (done.has(edge.to + '/' + edge.mode + '/' + visited)) continue
       const times = timing(edge, current.last)
       queue.push({
@@ -59,4 +45,22 @@ export function findRoute(
       })
     }
   }
+}
+
+function adjacency(graph: Graph, options: Options) {
+  const adjacent = new Map<number, Link[]>()
+  function add(edge: Link) {
+    const links = adjacent.get(edge.from) ?? []
+    links.push(edge)
+    adjacent.set(edge.from, links)
+  }
+  for (const edge of graph.edges) {
+    if (!allowed(edge, options)) continue
+    add(edge)
+    add({ ...edge, from: edge.to, to: edge.from, points: edge.points.slice().reverse() })
+  }
+  return adjacent
+}
+function hasVisited(current: State, edge: Link, via?: number) {
+  return current.visited || edge.to === via
 }

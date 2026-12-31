@@ -31,11 +31,10 @@ export const shipwreck: Story = {
 }
 const arrival = shipwreck.beats.slice(0, 2)
 export const applicants = [
-  follow(
-    shipwreck,
-    'gon',
-    ['Gon', 'Gon'],
-    [
+  follow(shipwreck, {
+    character: 'gon',
+    name: ['Gon', 'Gon'],
+    beats: [
       ...arrival,
       episode(20, 171, [
         'Gon helps Leorio underwater off the island. Hisoka then saves Gon.',
@@ -46,12 +45,11 @@ export const applicants = [
         'Gon s’entraîne à la canne à pêche pour prendre le badge d’Hisoka.',
       ]),
     ],
-  ),
-  follow(
-    shipwreck,
-    'kurapika',
-    ['Kurapika', 'Kurapika'],
-    [
+  }),
+  follow(shipwreck, {
+    character: 'kurapika',
+    name: ['Kurapika', 'Kurapika'],
+    beats: [
       ...arrival,
       episode(19, 171, [
         'Kurapika and Hanzo lead the remaining applicants.',
@@ -62,5 +60,5 @@ export const applicants = [
         'Kurapika perd connaissance pendant la fuite.',
       ]),
     ],
-  ),
+  }),
 ]

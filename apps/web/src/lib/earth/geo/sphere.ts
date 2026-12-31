@@ -12,7 +12,11 @@ export function vector(point: XY, outer = true): Vector {
 export function length(points: XY[], outer = true) {
   return points.slice(1).reduce((sum, p, i) => sum + angle(points[i]!, p, outer), 0)
 }
-export function leg(a: XY, b: XY, count = 64, outer = true): XY[] {
+export function leg(
+  a: XY,
+  b: XY,
+  { count = 64, outer = true }: { count?: number; outer?: boolean } = {},
+): XY[] {
   if (!Number.isInteger(count) || count < 1 || count > 512) throw Error('Invalid subdivision')
   const u = vector(a, outer),
     v = vector(b, outer),

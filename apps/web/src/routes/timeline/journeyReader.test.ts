@@ -1,5 +1,10 @@
 import { expect, it } from 'vitest'
-import { returnToTimeline, timelineContext } from '$lib/reading/timelineLinks'
+import {
+  returnToTimeline,
+  timelineContext,
+  timelineEvent,
+  withTimeline,
+} from '$lib/reading/timelineLinks'
 import { clockLabel, clockNote, precision } from './clock'
 import { chapterScale } from './chapterScale'
 import { journeyStops } from './journeyStops'
@@ -52,6 +57,17 @@ it('restores a comparison on its scene, drops unrecognized parameters and never 
   )
   expect(returnToTimeline(params, 'scene-2')).toBe('/timeline#event-scene-2')
   expect(timelineContext('?unexpected=secret', 'scene-1')).toBe('')
+})
+it('keeps the original scene and filters through a visit without copying unrelated parameters', () => {
+  const scene = new URL(timelineEvent('abc', ''), 'https://example.test')
+  const map = new URL(withTimeline('/ship?eventId=123', scene), scene)
+  expect(withTimeline('/tour?eventId=123', map)).toBe('/tour?eventId=123&from=timeline')
+  map.searchParams.set('timeline', 'scene=abc&q=Tea+%26+coffee&other=2')
+  const visit = new URL(withTimeline('/fr/tour?eventId=123', map), map)
+  const back = new URL(withTimeline('/fr/ship?eventId=123', visit), visit)
+  expect(back.href).not.toContain('other')
+  expect(returnToTimeline(back.searchParams, 'abc')).toBe('/timeline?q=Tea+%26+coffee#event-abc')
+  expect(withTimeline('/ship', new URL('https://example.test/tour'))).toBe('/ship')
 })
 it('preserves place, follow and text searches, even with special characters', () => {
   for (const search of ['?follow=kurapika&filter=place%3Aroom-1014', '?q=Nen+%26+Oito']) {

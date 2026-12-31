@@ -43,7 +43,7 @@ describe('Synthetic landscapes', () => {
   })
   it('keeps climate normalized and shelves shallower than open water', () => {
     const { f, c, r } = sample()
-    const weather = climate(f, c, r)
+    const weather = climate(f, c, { rivers: r })
     for (const v of [weather.heat, weather.moisture])
       expect(v.every((x) => x >= 0 && x <= 1)).toBe(true)
     expect(f.elevation.every((x, i) => (f.mask[i] ? x >= 0 && x <= 1 : x < 0 && x >= -1))).toBe(

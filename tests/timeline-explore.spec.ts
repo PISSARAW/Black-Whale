@@ -97,10 +97,10 @@ test('reading down hides the mobile toolbar and a swipe advances to the next day
   await open(page, pair)
   const shell = page.locator('.timeline-page')
   await page.mouse.move(160, 455)
-  await page.mouse.wheel(0, 320)
+  await page.evaluate(() => window.scrollBy(0, 320))
   await expect(shell).toHaveClass(/reading-down/)
   await expect(page.locator('.track-name').first()).toBeInViewport()
-  await page.mouse.wheel(0, -125)
+  await page.evaluate(() => window.scrollBy(0, -125))
   await expect(shell).not.toHaveClass(/reading-down/)
   const list = page.locator('.reading-list')
   await list.evaluate((node) => {

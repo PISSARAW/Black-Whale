@@ -90,9 +90,7 @@ test.describe('smoke — spoiler cap', () => {
     const uncapped = await total()
     expect(uncapped).toBeGreaterThan(0)
 
-    await page
-      .context()
-      .addCookies([{ name: 'userSpoilerLimit', value: '0', domain: '127.0.0.1', path: '/' }])
+    await page.context().addCookies([{ name: 'userSpoilerLimit', value: '0', url: page.url() }])
     // Reloaded rather than navigated again: the client router treats a second
     // `goto` to the page it is already on as a navigation to interrupt.
     await page.reload()

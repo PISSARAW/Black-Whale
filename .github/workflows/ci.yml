@@ -317,6 +317,7 @@ jobs:
         run: |
           pnpm --filter "@black-whale/database" migrate:deploy
           pnpm --filter "@black-whale/canon-compiler" publish:canon
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/fixtures/knowledge.sql
 
       - name: Install Playwright browsers
         # WebKit needs native libraries that are not present on every runner.

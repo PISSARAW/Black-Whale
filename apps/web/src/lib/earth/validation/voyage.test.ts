@@ -19,7 +19,7 @@ it.each([344, 358, 359, 360, 374, 390, 400, 410, 420, null])(
     const route = corridors(atlas)[0]!
     expect(trip.points[0]).toEqual(route[0])
     expect(trip.points.at(-1)).toEqual(route.at(-1))
-    const hours = Math.max(1, journey.log.at(-1)?.from ?? 0)
+    const hours = journey.log.at(-1)?.from ?? 0
     expect(trip.ship).toEqual(sail(route, hours).at)
     expect(trip.ship).toEqual(ship!.at)
     expect(

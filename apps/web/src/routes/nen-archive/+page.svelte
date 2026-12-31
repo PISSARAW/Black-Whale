@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, tick } from 'svelte'
+  import { onDestroy, onMount, tick } from 'svelte'
   import { page } from '$app/stores'
   import { locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
@@ -26,11 +26,17 @@
   import './archive-details.css'
   import './archive-responsive.css'
 
+  import type { PageData } from './$types'
+  export let data: PageData
+  let mounted = false
+  onMount(() => {
+    mounted = true
+  })
   let width = 0
   let filter: Category = 'all'
   let query = ''
   let sort: Sort = 'featured'
-  let selected = catalogue[0]
+  let selected: NenArchiveEntry
   let grid = false
   let expanded = false
   let studio = false
@@ -53,18 +59,19 @@
 
   $: fr = $locale === 'fr'
   $: entryId = $page.url.searchParams.get('entry')
-  $: limited = $page.data.spoilerFilter?.limit != null
-  $: selected = initialEntry(entryId, limited)
-  $: visible = search({ query, filter, sort, locale: $locale })
+  $: entries =
+    data.entryIds === null ? catalogue : catalogue.filter((e) => data.entryIds?.includes(e.id))
+  $: selected = initialEntry(entryId, entries)
+  $: visible = search({ query, filter, sort, locale: $locale }, entries)
   $: if (visible.length && !visible.includes(selected)) selected = visible[0]
   $: index = visible.indexOf(selected)
-  $: name = selected.name[$locale]
+  $: name = selected?.name[$locale]
   $: if (selected) stopEffects()
   $: size = pageSize(width, grid)
   $: left = Math.max(0, Math.min(Math.floor(index / size) * size, visible.length - size))
   $: strip = visible.slice(left, left + size)
   $: empty = visible.length === 0
-  $: preset = selected.kind === 'cats-name' ? ('cat' as const) : selected.category
+  $: preset = selected?.kind === 'cats-name' ? ('cat' as const) : selected?.category
   function preview(node: HTMLImageElement, kind: NenArchiveKind) {
     previews ??= previewQueue()
     return { destroy: previews.enqueue(node, kind) }
@@ -132,7 +139,7 @@
     sound(false)
   }
   async function run(value: string) {
-    const action = commandFor(value)
+    const action = commandFor(value, entries)
     if (!action) {
       notify(
         fr
@@ -172,195 +179,207 @@
   class:technique-active={techniqueActive}
   style:color-scheme={lightMenus ? 'light' : 'dark'}
 >
-  <div class="nd-shell" class:expanded class:plain={studio}>
-    <Toolbar
-      bind:filter
-      bind:query
-      bind:studio
-      bind:lightMenus
-      bind:expanded
-      {grid}
-      {empty}
-      selectedId={selected.id}
-      {run}
-      {notify}
-      {toggleGrid}
-    />
-    <div class="nd-main" hidden={grid || empty}>
-      <section bind:this={stage} class="nd-studio" aria-label={fr ? 'Visionneuse 3D' : '3D viewer'}>
-        <canvas id="nd-air" aria-hidden="true" use:backdrop={{ preset, full: expanded }}></canvas>
-        <div class="nd-model">
-          <NenArchiveScene
-            bind:this={scene}
-            kind={selected.kind}
-            {studio}
-            bind:zoom
-            bind:spin
-            {techniqueSignal}
-            {crySignal}
-            label={fr
-              ? 'Modèle 3D de ' + name + '. Glissez ou utilisez les flèches pour tourner.'
-              : '3D model of ' + name + '. Drag or use the arrow keys to rotate.'}
-            loadingLabel={fr ? 'Construction du modèle…' : 'Loading model…'}
-          />
-          {#if techniqueActive}<span id="nd-fx" role="status">{selected.technique[$locale]}</span
-            >{/if}
-        </div>
-        <div class="nd-adjust">
-          <button
-            id="nd-spin"
-            aria-pressed={spin}
-            aria-label={fr ? 'Rotation automatique' : 'Auto-rotate'}
-            onclick={() => scene.rotate()}><Icon name={spin ? 'pause' : 'spin'} /></button
-          >
-          <button
-            aria-label={fr ? 'Réinitialiser la vue' : 'Reset view'}
-            onclick={() => scene.reset()}><Icon name="reset" /></button
-          >
-          <div>
+  {#if !selected}
+    <p class="nd-noresult" role="status">
+      {fr ? 'Aucune fiche disponible à ce chapitre.' : 'No entries available at this chapter.'}
+    </p>
+  {:else}
+    <div class="nd-shell" class:expanded class:plain={studio}>
+      <Toolbar
+        total={entries.length}
+        bind:filter
+        bind:query
+        bind:studio
+        bind:lightMenus
+        bind:expanded
+        {grid}
+        {empty}
+        selectedId={selected.id}
+        {run}
+        {notify}
+        {toggleGrid}
+      />
+      <div class="nd-main" hidden={grid || empty}>
+        <section
+          bind:this={stage}
+          class="nd-studio"
+          aria-label={fr ? 'Visionneuse 3D' : '3D viewer'}
+        >
+          <canvas id="nd-air" aria-hidden="true" use:backdrop={{ preset, full: expanded }}></canvas>
+          <div class="nd-model">
+            <NenArchiveScene
+              bind:this={scene}
+              kind={selected.kind}
+              {studio}
+              bind:zoom
+              bind:spin
+              {techniqueSignal}
+              {crySignal}
+              label={fr
+                ? 'Modèle 3D de ' + name + '. Glissez ou utilisez les flèches pour tourner.'
+                : '3D model of ' + name + '. Drag or use the arrow keys to rotate.'}
+              loadingLabel={fr ? 'Construction du modèle…' : 'Loading model…'}
+            />
+            {#if techniqueActive}<span id="nd-fx" role="status">{selected.technique[$locale]}</span
+              >{/if}
+          </div>
+          <div class="nd-adjust">
             <button
-              id="nd-less"
-              aria-label={fr ? 'Dézoomer' : 'Zoom out'}
-              disabled={zoom <= 0.56}
-              onclick={() => scene.magnify(1 / 1.2)}><Icon name="minus" /></button
+              id="nd-spin"
+              aria-pressed={spin}
+              aria-label={fr ? 'Rotation automatique' : 'Auto-rotate'}
+              onclick={() => scene.rotate()}><Icon name={spin ? 'pause' : 'spin'} /></button
             >
             <button
-              id="nd-more"
-              aria-label={fr ? 'Zoomer' : 'Zoom in'}
-              disabled={zoom >= 2.4}
-              onclick={() => scene.magnify(1.2)}><Icon name="plus" /></button
+              aria-label={fr ? 'Réinitialiser la vue' : 'Reset view'}
+              onclick={() => scene.reset()}><Icon name="reset" /></button
+            >
+            <div>
+              <button
+                id="nd-less"
+                aria-label={fr ? 'Dézoomer' : 'Zoom out'}
+                disabled={zoom <= 0.56}
+                onclick={() => scene.magnify(1 / 1.2)}><Icon name="minus" /></button
+              >
+              <button
+                id="nd-more"
+                aria-label={fr ? 'Zoomer' : 'Zoom in'}
+                disabled={zoom >= 2.4}
+                onclick={() => scene.magnify(1.2)}><Icon name="plus" /></button
+              >
+            </div>
+          </div>
+          <small id="nd-scale">3D ×{zoom.toFixed(1)}</small>
+        </section>
+        <section class="nd-details" aria-labelledby="specimen-name">
+          <div class="nd-meta">
+            <span>{selected.number}</span><span class="nd-rule"></span>
+            <span
+              >{selected.category === 'beast'
+                ? fr
+                  ? 'Bête de Nen'
+                  : 'Nen beast'
+                : names[$locale][selected.category]}</span
             >
           </div>
-        </div>
-        <small id="nd-scale">3D ×{zoom.toFixed(1)}</small>
-      </section>
-      <section class="nd-details" aria-labelledby="specimen-name">
-        <div class="nd-meta">
-          <span>{selected.number}</span><span class="nd-rule"></span>
-          <span
-            >{selected.category === 'beast'
-              ? fr
-                ? 'Bête de Nen'
-                : 'Nen beast'
-              : names[$locale][selected.category]}</span
+          <h2
+            id="specimen-name"
+            class:medium={name.length > 12}
+            class:long={name.length > 23}
+            aria-live="polite"
           >
-        </div>
-        <h2
-          id="specimen-name"
-          class:medium={name.length > 12}
-          class:long={name.length > 23}
-          aria-live="polite"
-        >
-          {name}
-        </h2>
-        <p id="nd-alias">{selected.alias[$locale]}</p>
-        <p id="nd-desc">{selected.description[$locale]}</p>
-        <div class="nd-cta">
-          <div class="technique-card">
+            {name}
+          </h2>
+          <p id="nd-alias">{selected.alias[$locale]}</p>
+          <p id="nd-desc">{selected.description[$locale]}</p>
+          <div class="nd-cta">
+            <div class="technique-card">
+              <button
+                id="nd-go"
+                aria-label={fr ? 'Activer la technique' : 'Activate ability'}
+                onclick={activate}
+              >
+                <Icon name="play" />{techniqueActive
+                  ? fr
+                    ? 'Rejouer'
+                    : 'Replay'
+                  : fr
+                    ? 'Activer'
+                    : 'Activate'}
+              </button>
+            </div>
             <button
-              id="nd-go"
-              aria-label={fr ? 'Activer la technique' : 'Activate ability'}
-              onclick={activate}
+              id="nd-cry"
+              aria-label={fr ? 'Écouter la signature sonore' : 'Play sound signature'}
+              onclick={cry}
             >
-              <Icon name="play" />{techniqueActive
-                ? fr
-                  ? 'Rejouer'
-                  : 'Replay'
-                : fr
-                  ? 'Activer'
-                  : 'Activate'}
+              <span
+                class="nd-aura"
+                class:humming={crying}
+                role="img"
+                aria-label={fr ? 'Signature d’aura' : 'Aura signature'}
+                style:--wave={selected.color}
+              >
+                {#each Array(9) as _, i (i)}<b></b>{/each}
+              </span>{fr ? 'Écouter' : 'Listen'}
             </button>
           </div>
           <button
-            id="nd-cry"
-            aria-label={fr ? 'Écouter la signature sonore' : 'Play sound signature'}
-            onclick={cry}
+            id="nd-info"
+            aria-expanded={details}
+            aria-controls="nd-extra"
+            onclick={() => (details = !details)}
           >
-            <span
-              class="nd-aura"
-              class:humming={crying}
-              role="img"
-              aria-label={fr ? 'Signature d’aura' : 'Aura signature'}
-              style:--wave={selected.color}
-            >
-              {#each Array(9) as _, i (i)}<b></b>{/each}
-            </span>{fr ? 'Écouter' : 'Listen'}
+            {details
+              ? fr
+                ? 'Réduire la fiche'
+                : 'Less information'
+              : fr
+                ? 'Fiche détaillée'
+                : 'More information'}<Icon name="down" />
           </button>
-        </div>
-        <button
-          id="nd-info"
-          aria-expanded={details}
-          aria-controls="nd-extra"
-          onclick={() => (details = !details)}
-        >
-          {details
-            ? fr
-              ? 'Réduire la fiche'
-              : 'Less information'
-            : fr
-              ? 'Fiche détaillée'
-              : 'More information'}<Icon name="down" />
-        </button>
-        <div class="nd-extra" id="nd-extra" hidden={!details}>
-          <div class="nd-label">{fr ? 'Technique observée' : 'Observed ability'}</div>
-          <h3>{selected.technique[$locale]}</h3>
-          <p>{selected.techniqueDescription[$locale]}</p>
-          <p id="nd-place">{selected.environment[$locale]}</p>
-          <div id="nd-traits" role="group" aria-label={fr ? 'Propriétés' : 'Traits'}>
-            {#each selected.traits[$locale] as trait (trait)}<span>{trait}</span>{/each}
+          <div class="nd-extra" id="nd-extra" hidden={!details}>
+            <div class="nd-label">{fr ? 'Technique observée' : 'Observed ability'}</div>
+            <h3>{selected.technique[$locale]}</h3>
+            <p>{selected.techniqueDescription[$locale]}</p>
+            <p id="nd-place">{selected.environment[$locale]}</p>
+            <div id="nd-traits" role="group" aria-label={fr ? 'Propriétés' : 'Traits'}>
+              {#each selected.traits[$locale] as trait (trait)}<span>{trait}</span>{/each}
+            </div>
           </div>
-        </div>
-      </section>
-      <div class="nd-bottom">
-        <h1 id="nd-brand">
-          <button
-            aria-label="NenDex"
-            title={fr ? 'Voir la collection' : 'View collection'}
-            onclick={toggleGrid}><VoyageIcon name="ship" size={37} /><span>NenDex</span></button
-          >
-        </h1>
-        <div class="nd-reel">
-          <button
-            aria-label={fr ? 'Spécimen précédent' : 'Previous specimen'}
-            disabled={visible.length < 2}
-            onclick={() => step(-1)}><Icon name="left" /></button
-          >
-          <div id="nd-strip" class="entry-list">
-            {#each strip as entry (entry.kind)}
-              <button
-                class="nd-frame"
-                aria-label={entry.name[$locale]}
-                title={entry.name[$locale]}
-                aria-pressed={entry.id === selected.id}
-                onclick={() => choose(entry)}
-              >
-                <img use:preview={entry.kind} alt="" draggable="false" />
-              </button>
-            {/each}
+        </section>
+        <div class="nd-bottom">
+          <h1 id="nd-brand">
+            <button
+              aria-label="NenDex"
+              title={fr ? 'Voir la collection' : 'View collection'}
+              onclick={toggleGrid}><VoyageIcon name="ship" size={37} /><span>NenDex</span></button
+            >
+          </h1>
+          <div class="nd-reel">
+            <button
+              aria-label={fr ? 'Spécimen précédent' : 'Previous specimen'}
+              disabled={visible.length < 2}
+              onclick={() => step(-1)}><Icon name="left" /></button
+            >
+            <div id="nd-strip" class="entry-list">
+              {#each strip as entry (entry.kind)}
+                <button
+                  class="nd-frame"
+                  aria-label={entry.name[$locale]}
+                  title={entry.name[$locale]}
+                  aria-pressed={entry.id === selected.id}
+                  onclick={() => choose(entry)}
+                >
+                  {#if mounted}<img use:preview={entry.kind} alt="" draggable="false" />{/if}
+                </button>
+              {/each}
+            </div>
+            <button
+              aria-label={fr ? 'Spécimen suivant' : 'Next specimen'}
+              disabled={visible.length < 2}
+              onclick={() => step(1)}><Icon name="right" /></button
+            >
           </div>
-          <button
-            aria-label={fr ? 'Spécimen suivant' : 'Next specimen'}
-            disabled={visible.length < 2}
-            onclick={() => step(1)}><Icon name="right" /></button
-          >
-        </div>
-        <div class="nd-caption">
-          <span id="nd-position">{index + 1} {fr ? 'sur' : 'of'} {visible.length}</span><span
-            id="nd-drag">{fr ? 'Glisser pour tourner' : 'Drag to rotate'}</span
-          >
+          <div class="nd-caption">
+            <span id="nd-position">{index + 1} {fr ? 'sur' : 'of'} {visible.length}</span><span
+              id="nd-drag">{fr ? 'Glisser pour tourner' : 'Drag to rotate'}</span
+            >
+          </div>
         </div>
       </div>
+      {#if empty}
+        <div class="nd-noresult" role="status">
+          <Icon name="search" />
+          <h2>{fr ? 'Aucune entrée ne correspond.' : 'No matching entries.'}</h2>
+          <button onclick={resetSearch}
+            >{fr ? 'Voir toute la collection' : 'Show all entries'}</button
+          >
+        </div>
+      {:else if grid}
+        <Gallery {visible} {selected} {choose} {preview} bind:sort {size} />
+      {/if}
+      {#if status}<div class="nd-signal" role="status">{status}</div>{/if}
     </div>
-    {#if empty}
-      <div class="nd-noresult" role="status">
-        <Icon name="search" />
-        <h2>{fr ? 'Aucune entrée ne correspond.' : 'No matching entries.'}</h2>
-        <button onclick={resetSearch}>{fr ? 'Voir toute la collection' : 'Show all entries'}</button
-        >
-      </div>
-    {:else if grid}
-      <Gallery {visible} {selected} {choose} {preview} bind:sort {size} />
-    {/if}
-    {#if status}<div class="nd-signal" role="status">{status}</div>{/if}
-  </div>
+  {/if}
 </div>

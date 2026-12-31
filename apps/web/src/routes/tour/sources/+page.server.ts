@@ -17,5 +17,5 @@ export const load: PageServerLoad = async ({ url, cookies, setHeaders }) => {
         return [r.number, { name: fr && note ? note.titleFr : r.title, readable: !!note }]
       }),
   )
-  return { chapters }
+  return { chapters, limit: rows.some((r) => r.number > limit) ? limit : null }
 }

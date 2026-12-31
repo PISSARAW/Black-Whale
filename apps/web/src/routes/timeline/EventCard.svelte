@@ -6,6 +6,7 @@
   import type { Snippet } from 'svelte'
   import type { Scene } from './navigation'
   import { readingSearch } from './readingPosition'
+  import { timelineEvent } from '$lib/reading/timelineLinks'
   import { mapPath } from './sceneIndex'
 
   let {
@@ -125,7 +126,7 @@
     class="permalink"
     data-hatsu-pass
     href={event.publicId
-      ? $link('/events/' + event.publicId)
+      ? $link(timelineEvent(event.publicId, readingSearch()))
       : $link(mapPath(event, readingSearch()))}
     aria-label={(fr ? 'Ouvrir la fiche' : 'Open event') + ' · ' + event.title}>↗</a
   >

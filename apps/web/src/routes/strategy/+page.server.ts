@@ -1,7 +1,8 @@
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { timeline } from '$lib/server/nen'
-import { listStrategyScenarios, requireStrategyScenario } from '$lib/strategy/scenario/registry'
+import { operations, factionName } from './operations'
+import { readSpoilerLimit } from '$lib/server/spoiler'
 import { STRATEGY_ABILITY_IDS_BY_CHARACTER } from '$lib/strategy/hatsu'
 import { messagesFor } from '$lib/i18n'
 import { parsePathname } from '$lib/i18n/config'
@@ -9,11 +10,14 @@ import type { PageServerLoad } from './$types'
 import { log, describeError } from '$lib/server/log'
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ url }: Parameters<PageServerLoad>[0]) => {
+  async ({ url, cookies, setHeaders }: Parameters<PageServerLoad>[0]) => {
     const locale = parsePathname(url.pathname).locale
-    const scenarios = listStrategyScenarios()
+    setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
+    const { scenarios, scenario } = operations(
+      url.searchParams.get('scenario'),
+      readSpoilerLimit(cookies),
+    )
     try {
-      const scenario = requireStrategyScenario(url.searchParams.get('scenario') ?? undefined)
       const cutoff = await prisma.narrativeEvent.findFirst({
         where: {
           occursOnBlackWhale: true,
@@ -92,7 +96,7 @@ export const load: PageServerLoad = localizedLoad(
         })
         return {
           id: entry.factionId,
-          name: factionById.get(entry.factionId)?.name ?? entry.factionId,
+          name: factionName(entry.factionId, factionById.get(entry.factionId)?.name),
           members,
         }
       })

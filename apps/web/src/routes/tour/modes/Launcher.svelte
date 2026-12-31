@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { move, reveal, revealSelection } from './gameShelf'
   import { tick } from 'svelte'
   import { link, locale, t } from '$lib/i18n'
   import { filters, matches, type Game, type Genre } from '$lib/games/catalog'
@@ -64,32 +65,17 @@
     left = shelf.scrollLeft > 2
     right = shelf.scrollWidth - shelf.clientWidth - shelf.scrollLeft > 3
   }
-  function move(direction: number) {
-    if (!shelf) return
-    const gap = parseFloat(getComputedStyle(shelf).columnGap)
-    const pitch = (shelf.firstElementChild?.getBoundingClientRect().width ?? 0) + gap
-    const count = Math.max(1, Math.floor(shelf.clientWidth / pitch) - 1)
-    shelf.scrollBy({
-      left: direction * count * pitch,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    })
-  }
-  function reveal(id: GameId) {
-    const button = shelf?.querySelector<HTMLButtonElement>('[data-cover="' + id + '"]')
-    if (!button || !shelf || expanded) return
-    const outer = shelf.getBoundingClientRect()
-    const item = button.getBoundingClientRect()
-    const gutter = parseFloat(getComputedStyle(shelf).paddingLeft)
-    if (item.left < outer.left + gutter - 1) shelf.scrollLeft += item.left - outer.left - gutter
-    else if (item.right > outer.right - gutter + 1)
-      shelf.scrollLeft += item.right - outer.right + gutter
+  async function toggleLayout() {
+    expanded = !expanded
+    await tick()
+    if (!expanded) revealSelection(shelf)
   }
   $effect(() => {
     const id = current?.id
     const list = shelf
     if (!list || !id) return
     const observer = new ResizeObserver(() => {
-      reveal(id)
+      reveal(shelf, id, expanded)
       measure()
     })
     observer.observe(list)
@@ -99,10 +85,10 @@
   async function select(id: GameId) {
     selected = id
     await tick()
-    reveal(id)
+    reveal(shelf, id, expanded)
     const feature = panel?.querySelector<HTMLElement>('.feature')
     if (feature && feature.getBoundingClientRect().top < 0) {
-      feature.scrollIntoView({ block: 'start' })
+      feature.scrollIntoView({ block: 'start', behavior: 'instant' })
       feature.focus({ preventScroll: true })
     }
   }
@@ -126,7 +112,7 @@
     button?.focus({ preventScroll: true })
     if (expanded) button?.scrollIntoView({ block: 'nearest' })
     selected = results[next].id
-    reveal(selected)
+    reveal(shelf, selected, expanded)
   }
 </script>
 
@@ -170,7 +156,7 @@
         class="view"
         aria-label={layoutLabel}
         title={layoutLabel}
-        onclick={() => (expanded = !expanded)}
+        onclick={toggleLayout}
       >
         <Icon name={expanded ? 'row' : 'grid'} size={18} />
       </button>
@@ -180,13 +166,13 @@
             type="button"
             aria-label={fr ? 'Jeux précédents' : 'Previous games'}
             disabled={!left}
-            onclick={() => move(-1)}><Icon name="back" size={20} /></button
+            onclick={() => move(shelf, -1)}><Icon name="back" size={20} /></button
           >
           <button
             type="button"
             aria-label={fr ? 'Jeux suivants' : 'Next games'}
             disabled={!right}
-            onclick={() => move(1)}><Icon name="next" size={20} /></button
+            onclick={() => move(shelf, 1)}><Icon name="next" size={20} /></button
           >
         </div>
       {/if}

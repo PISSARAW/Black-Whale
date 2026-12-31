@@ -44,7 +44,7 @@ for (const [language, copy] of Object.entries(languages)) {
 
     test('home entries and cinema boundary', async ({ page }) => {
       const destinations = ['/timeline', '/ship', '/tour/modes', '/cinema']
-      const response = await page.goto(copy.prefix || '/')
+      const response = await page.goto(copy.prefix || '/', { waitUntil: 'networkidle' })
       expect(response?.status()).toBe(200)
       await expect(page.getByRole('main').getByText(/^359 · /)).toBeVisible()
       for (const [index, title] of copy.entrances.entries()) {

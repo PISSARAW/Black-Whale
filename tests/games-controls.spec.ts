@@ -1,3 +1,4 @@
+import { offlineOrigin } from './helpers/offline-origin'
 import { test, expect } from 'playwright/test'
 const hub = '/fr/tour/modes'
 test('a standard gamepad moves between tabs and preserves the selected Clash queue', async ({
@@ -35,15 +36,16 @@ test('a standard gamepad moves between tabs and preserves the selected Clash que
 })
 test('offline pairs works across reload without network and saves a personal best', async ({
   page,
-  context,
+  baseURL,
 }) => {
-  await page.goto(hub + '?view=library')
-  await page.getByRole('button', { name: 'Télécharger le jeu de paires' }).click()
-  await page.getByRole('link', { name: 'Jouer hors ligne' }).click()
-  await expect(page.locator('#board button')).toHaveCount(12)
-  await context.setOffline(true)
+  const origin = await offlineOrigin(baseURL!)
   try {
-    await page.reload()
+    await page.goto(origin.url + hub + '?view=library')
+    await page.getByRole('button', { name: 'Télécharger le jeu de paires' }).click()
+    await page.getByRole('link', { name: 'Jouer hors ligne' }).click()
+    await expect(page.locator('#board button')).toHaveCount(12)
+    origin.disconnect()
+    expect((await page.reload())?.fromServiceWorker()).toBe(true)
     const cards = page.locator('#board button')
     await expect(cards).toHaveCount(12)
     const names = await cards.evaluateAll((items) => [
@@ -63,10 +65,10 @@ test('offline pairs works across reload without network and saves a personal bes
       await pair.last().click()
     }
     await expect(page.locator('#score')).toContainText('Gagné')
-    await page.reload()
+    expect((await page.reload())?.fromServiceWorker()).toBe(true)
     await expect(page.locator('#score')).toContainText('Record 6')
   } finally {
-    await context.setOffline(false)
+    origin.disconnect()
   }
 })
 test('the in-game overlay adds a favorite and opens the game-specific achievement list', async ({

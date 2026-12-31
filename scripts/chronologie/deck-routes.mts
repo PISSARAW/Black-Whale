@@ -1,8 +1,11 @@
 // Run from the repository root with tsx. Distances are schematic, not canonical.
 import { theShip } from '../../apps/web/src/lib/tour/blueprint'
 import { gangwayPaths } from '../../apps/web/src/lib/tour/gangwayNavigation'
-import { pointInPolygon, closestPointOnSegment } from '../../apps/web/src/lib/tour/geometry-math'
-import type { Vec2 } from '../../apps/web/src/lib/tour/types'
+import {
+  pointInPolygon,
+  closestPointOnSegment,
+} from '../../packages/scene-kit/src/tour/geometry-math'
+import type { Vec2 } from '../../packages/scene-kit/src/tour/types'
 import { automaticWindows } from './deck-automatic.mjs'
 import { counterWindows } from './deck-counter.mjs'
 import { offenseWindows } from './deck-offense.mjs'

@@ -1,3 +1,4 @@
+import { openArenaMode } from './helpers/arena-menu'
 import { expect, test } from 'playwright/test'
 
 test('casino pursuit crosses a doorway in the same live duel', async ({ page, isMobile }) => {
@@ -5,7 +6,7 @@ test('casino pursuit crosses a doorway in the same live duel', async ({ page, is
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/fr/arena', { waitUntil: 'networkidle' })
-  await page.getByRole('button', { name: 'Combat libre' }).click()
+  await openArenaMode(page, 'Combat libre')
   await page.getByRole('radio', { name: 'Poursuite · Casino VIP' }).check()
   const launch = page.getByRole('link', { name: 'Lancer le duel' })
   await expect(launch).toHaveAttribute('href', /terrain=tier-1-vip-casino-pursuit/)

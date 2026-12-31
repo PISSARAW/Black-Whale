@@ -1,3 +1,4 @@
+import { openArenaMode } from './helpers/arena-menu'
 import { keepTourControls } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
 
@@ -150,7 +151,7 @@ for (const [language, copy] of Object.entries(languages)) {
       await expect(page.getByRole('main').getByText('Lynch', { exact: true })).toHaveCount(0)
 
       await page.goto(copy.prefix + '/arena', { waitUntil: 'networkidle' })
-      await page.getByRole('button', { name: copy.arena }).click()
+      await openArenaMode(page, copy.arena)
       await expect(page.locator('main option[value=kurapika]').first()).toBeAttached()
       await expect(page.locator('main option[value=lynch]')).toHaveCount(0)
       await page.goto(copy.prefix + '/arena?play=1&fighter=lynch&enemy=lynch', {

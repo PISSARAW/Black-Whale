@@ -51,12 +51,12 @@ test('applies the reading limit to both HTML and navigation data on direct links
     )
   }
 
-  await page.goto('/fr/timeline/parallel?chapter=420')
+  await page.goto('/fr/timeline/parallel?chapter=420', { waitUntil: 'networkidle' })
   await expect(page.getByRole('combobox', { name: 'Dernier chapitre lu' })).toHaveValue('406')
   await expect(page.locator('#parallel-chapter-407')).toHaveCount(0)
 
   await context.addCookies([{ name: 'userSpoilerLimit', value: '407', url: baseURL! }])
-  await page.goto('/fr/timeline/parallel?chapter=420')
+  await page.goto('/fr/timeline/parallel?chapter=420', { waitUntil: 'networkidle' })
   await expect(page.getByText('Croisement documenté', { exact: true })).toHaveCount(1)
   await expect(page.locator('#parallel-chapter-410')).toHaveCount(0)
 })

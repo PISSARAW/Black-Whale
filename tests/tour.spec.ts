@@ -345,7 +345,7 @@ test.describe('the walk', () => {
     await page.addInitScript(() => {
       localStorage.setItem('black-whale:tour-comfort', JSON.stringify({ quality: 'low' }))
     })
-    await page.goto('/')
+    await page.goto('/', { waitUntil: 'networkidle' })
     // This checks storage and mode boundaries, not the separately tested aura
     // economy. Pause the simulation beat before opening the royal scene so
     // software rendering cannot exhaust Ten/Ren between two pointer actions.

@@ -326,6 +326,9 @@ jobs:
           exit 1
 
       - name: Run end-to-end tests
+        # Each shard owns the disposable PostgreSQL service declared above.
+        env:
+          HUNTER_MAPS_TEST_DB: '1'
         run: pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}
 
       - uses: actions/upload-artifact@v4

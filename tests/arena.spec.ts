@@ -191,7 +191,6 @@ test.describe('Arena playable journey', () => {
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'configuration semantics only need one browser viewport')
     test.slow()
     await page.addLocatorHandler(
       page.getByRole('alertdialog', { name: 'Duel paused' }),
@@ -204,7 +203,7 @@ test.describe('Arena playable journey', () => {
     await page.getByRole('button', { name: 'Status and opponent Hatsu', exact: true }).click()
     await expect(page.locator('.opponent-card strong')).toHaveText('Chrollo')
 
-    await activate(page.getByRole('button', { name: 'Map' }), false)
+    await activate(page.getByRole('button', { name: 'Map' }), isMobile)
     await expect(page.locator('.arena-map-panel')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.locator('.arena-map-panel')).toHaveCount(0)
@@ -231,8 +230,6 @@ test.describe('Arena playable journey', () => {
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'one desktop project covers the two independent browser contexts')
-
     await page.goto('/arena/pvp')
     await page.getByRole('button', { name: 'Create duel' }).click()
     await expect(page).toHaveURL(/\/arena\/pvp\/[0-9a-f-]+$/)
@@ -249,9 +246,16 @@ test.describe('Arena playable journey', () => {
       await expect(page.getByText(/You · player/i)).toBeVisible()
       await expect(guest.getByText(/You · opponent/i)).toBeVisible()
 
+      await page.bringToFront()
       const openingGap = await pvpGap(page)
-      await page.getByRole('button', { name: /Advance/i }).click()
+      const [acknowledgement] = await Promise.all([
+        page.waitForResponse('**/arena/pvp/api/matches/*/commands'),
+        activate(page.getByRole('button', { name: /Advance/i }), isMobile),
+      ])
+      expect(acknowledgement.status()).toBe(200)
+      await expect(page.getByText('Rollback · 0 pending')).toBeVisible()
       await expect.poll(() => pvpGap(page), { timeout: 10_000 }).toBeLessThan(openingGap)
+      await guest.bringToFront()
       await expect.poll(() => pvpGap(guest), { timeout: 10_000 }).toBeLessThan(openingGap)
     } finally {
       await guestContext.close()

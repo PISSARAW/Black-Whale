@@ -1,4 +1,5 @@
 import { expect, test, type Page } from 'playwright/test'
+import { keepTourControls, revealTourControls } from './helpers/tour-toolbar'
 
 const BODY_FAMILIES = [
   ['illumi-needle-people', 'plant-needle'],
@@ -19,6 +20,7 @@ async function openNenPanel(page: Page) {
     })
     .toBeGreaterThan(0)
 
+  await revealTourControls(page)
   await page.getByRole('button', { name: /Options$/ }).click()
   const options = page.getByRole('dialog', { name: 'Options', exact: true })
   await expect(options).toBeVisible()
@@ -27,12 +29,10 @@ async function openNenPanel(page: Page) {
 }
 
 test.describe('tour Hatsu deep links', () => {
+  test.beforeEach(keepTourControls)
+
   for (const [abilityId, actionId] of BODY_FAMILIES) {
-    test(`opens ${abilityId} on its first representable use`, async ({ page, isMobile }) => {
-      test.skip(
-        isMobile,
-        'The same responsive wheel is exercised once; Morena covers touch actions.',
-      )
+    test(`opens ${abilityId} on its first representable use`, async ({ page }) => {
       test.slow()
 
       const response = await page.goto(`/tour?hatsu=${abilityId}`)

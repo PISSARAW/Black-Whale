@@ -17,7 +17,7 @@ const code = /\.(?:[cm]?[jt]sx?|svelte|css|html|glsl)$/
 const site =
   /^(?:packages|tests|scripts)\/|^apps\/[^/]+\/(?:[^/]+$|(?:src|static|ui-tests|scripts|bench|build-tools)\/)/
 const filmFixtures =
-  /^apps\/web\/demos\/(?:fighting-showcase|fighting-camera-showcase|fighting-combo-edit)\//
+  /^apps\/web\/demos\/(?:cover-0|fighting-showcase|fighting-camera-showcase|fighting-combo-edit)\//
 
 function isSource(path: string) {
   return code.test(path) && (site.test(path) || filmFixtures.test(path))

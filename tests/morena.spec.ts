@@ -132,7 +132,6 @@ test.describe("Morena's negotiation critical path", () => {
   })
 
   test('remains fully playable when WebGL is unavailable', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'The no-WebGL contract only needs one browser project.')
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext
       HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type, ...args) {
@@ -142,15 +141,14 @@ test.describe("Morena's negotiation critical path", () => {
     })
     await page.reload()
     await expect(page.getByText(/This table needs WebGL/)).toBeVisible({ timeout: 20_000 })
-    await enterGame(page, false)
-    await expect(await finishGame(page, false)).toBeVisible()
+    await enterGame(page, isMobile)
+    await expect(await finishGame(page, isMobile)).toBeVisible()
   })
 
   test('releases the Hatsu gate after navigation', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'Global lifecycle cleanup is covered once in Chromium.')
     await page.addInitScript(() => sessionStorage.setItem('black-whale:hatsu', 'emperor-time'))
     await page.reload()
-    await enterGame(page, false)
+    await enterGame(page, isMobile)
 
     await page.getByRole('button', { name: 'Change Hatsu' }).click()
     await page.getByRole('textbox', { name: 'Search Hatsu' }).fill('Bungee Gum')
@@ -170,8 +168,7 @@ test.describe("Morena's negotiation critical path", () => {
     await expect(page.getByRole('button', { name: /Bungee Gum/ })).toBeEnabled()
   })
 
-  test('stops the Emperor Time clock after navigation', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'Global lifecycle cleanup is covered once in Chromium.')
+  test('stops the Emperor Time clock after navigation', async ({ page }) => {
     await page.addInitScript(() => {
       sessionStorage.setItem('black-whale:morena-lab', 'true')
       sessionStorage.setItem('black-whale:hatsu', 'emperor-time')
@@ -184,14 +181,14 @@ test.describe("Morena's negotiation critical path", () => {
     await page.getByTestId('morena-analysis').locator('summary').click()
     const emperorTime = page.getByTestId('morena-hatsu-seat')
     await expect(emperorTime).toContainText('Emperor Time')
+    const spentHours = () =>
+      page.evaluate(() => Number(sessionStorage.getItem('black-whale:emperor-time-hours')))
+    const initial = await spentHours()
     const readHand = emperorTime.getByRole('button')
     await readHand.focus()
     await readHand.press('Enter')
-    await expect
-      .poll(() =>
-        page.evaluate(() => Number(sessionStorage.getItem('black-whale:emperor-time-hours'))),
-      )
-      .toBeGreaterThan(0)
+    // A single hour could come from the global clock. Verify a full table tick.
+    await expect.poll(spentHours).toBeGreaterThanOrEqual(initial + 48)
 
     await page.getByRole('button', { name: 'Open navigation menu' }).click()
     await page
@@ -199,17 +196,11 @@ test.describe("Morena's negotiation critical path", () => {
       .getByRole('link', { name: 'Map', exact: true })
       .click()
     await expect(page).toHaveURL(/\/ship$/)
-    await page.waitForTimeout(100)
-    const spent = await page.evaluate(() =>
-      Number(sessionStorage.getItem('black-whale:emperor-time-hours')),
-    )
-    await page.waitForTimeout(1_200)
-    const after = await page.evaluate(() =>
-      Number(sessionStorage.getItem('black-whale:emperor-time-hours')),
-    )
-    // The global Hatsu clock intentionally keeps charging one hour per second.
-    // Morena's table must stop adding its separate 48-hour tick after unmount.
-    expect(after - spent).toBeLessThan(10)
+    await expect(emperorTime).toHaveCount(0)
+    const spent = await spentHours()
+    // The global clock keeps charging one hour per second after unmount.
+    await expect.poll(spentHours).toBeGreaterThanOrEqual(spent + 2)
+    expect((await spentHours()) - spent).toBeLessThan(10)
   })
 
   test('resumes across reload and tab closure with a playable canonical Hatsu', async ({

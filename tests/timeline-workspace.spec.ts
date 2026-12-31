@@ -150,9 +150,8 @@ test('Nen references attached to a whole chapter open its heading', async ({ pag
 
 test('collapsing the player keeps the selected scene near the end of the page', async ({
   page,
-  isMobile,
 }) => {
-  test.skip(isMobile, 'Requires enough vertical space for the last two scenes to fit together')
+  // Exercise the same large reading area in both engines.
   await page.setViewportSize({ width: 1800, height: 1200 })
   await read(page)
   const cards = page.locator('article[data-scene]')

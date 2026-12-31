@@ -191,7 +191,7 @@ export default tseslint.config(
     files: [
       'apps/*/*.{ts,js,mjs,cjs,mts,cts,svelte}',
       'apps/*/{src,static,ui-tests,scripts,bench,build-tools}/**/*.{ts,js,mjs,cjs,mts,cts,svelte}',
-      'apps/web/demos/{fighting-showcase,fighting-camera-showcase,fighting-combo-edit}/**/*.{ts,js,mjs,cjs,svelte}',
+      'apps/web/demos/{cover-0,fighting-showcase,fighting-camera-showcase,fighting-combo-edit}/**/*.{ts,js,mjs,cjs,svelte}',
       '{packages,scripts,tests}/**/*.{ts,js,mjs,cjs,mts,cts,svelte}',
     ],
     plugins: { architecture: { rules: { 'fixed-parameters': fixedParameters } } },

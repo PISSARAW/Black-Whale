@@ -15,7 +15,7 @@ test('NenDex drops a previously open model from search, commands and deep links'
     if (/content security policy|inline event handler/i.test(message.text()))
       violations.push(message.text())
   })
-  await page.goto('/fr/nen-archive?entry=cats-name')
+  await openPage(page, '/fr/nen-archive?entry=cats-name')
   const title = page.locator('#specimen-name')
   await expect(title).toHaveText('Cat’s Name')
   await cap(page, 359)

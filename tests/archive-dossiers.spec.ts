@@ -1,4 +1,5 @@
 import { expect, test, type Page } from 'playwright/test'
+import { openPage } from './helpers/open-page'
 
 const event = 'ch-415-martial-law-reaches-camilla-and-rooms-1003-through-1006'
 
@@ -100,18 +101,21 @@ for (const prefix of ['', '/fr']) {
 
     test('off-ship links reach their source without changing the voyage', async ({ page }) => {
       const slug = 'ch-345-tserriednich-is-revealed-as-a-serial-killer'
-      await page.goto(prefix + '/events/' + slug)
+      await openPage(page, prefix + '/events/' + slug)
       await expect(page.locator('.cp-refs .cp-text')).toBeEnabled()
       await page.locator('.cp-breadcrumb a').first().click()
-      await expect(page.locator('#event-' + slug)).toBeInViewport()
+      // CSS :target can reveal the server HTML before the timeline has read the fragment.
+      await expect(page.locator('.reference.linked > #event-' + slug)).toBeInViewport()
       await expect(page.locator('#event-' + slug + ' a')).toHaveAttribute(
         'href',
         prefix + '/events/' + slug,
       )
       // Wait for the sheet's data-ready flag below, independently of other page assets.
-      await page.goto(prefix + '/abilities/bungee-gum', { waitUntil: 'domcontentloaded' })
+      await page.goto(prefix + '/abilities/bungee-gum', { waitUntil: 'commit' })
       await page
-        .locator('[data-ability-detail][data-ready=true] .sources a[href$="#chapter-357"]')
+        .locator(
+          '[data-ability-detail=bungee-gum][data-ready=true] .sources a[href$="#chapter-357"]',
+        )
         .click()
       await expect(page.locator('#chapter-357')).toBeInViewport()
       await expect(page.locator('#event-' + slug)).toBeHidden()

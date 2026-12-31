@@ -40,8 +40,7 @@ test('friendship, groups, private duel invitations and chapter-filtered reviews'
   baseURL,
   page,
   context,
-}, info) => {
-  test.skip(info.project.name === 'mobile', 'Covered by the desktop service test')
+}) => {
   const contexts = [
     context,
     await browser.newContext({ baseURL }),
@@ -214,8 +213,7 @@ test('Hunter ID awards persist, respect sharing, and never raise competitive XP'
   context,
   baseURL,
   page,
-}, info) => {
-  test.skip(info.project.name === 'mobile', 'Account boundary covered on desktop')
+}) => {
   const other = await browser.newContext({ baseURL })
   const users: Awaited<ReturnType<typeof create>>[] = []
   try {

@@ -10,7 +10,10 @@ async function enterTheApartment(page: Page, touch: boolean) {
   if (touch) await begin.tap()
   else await begin.click()
   await expect(page.getByRole('navigation', { name: 'Hunt actions' })).toBeVisible()
-  await expect(page.locator('canvas').first()).toBeVisible({ timeout: 30_000 })
+  // The loading interlude can mount a second canvas before the playable scene.
+  const scene = page.locator('.hunt-render canvas[tabindex]')
+  await expect(scene).toBeVisible({ timeout: 30_000 })
+  return scene
 }
 
 test.describe('Hunt V3 critical path', () => {
@@ -23,7 +26,7 @@ test.describe('Hunt V3 critical path', () => {
     await expect(page.getByRole('button', { name: /Royal apartments/i })).toBeVisible({
       timeout: 20_000,
     })
-    await expect(page.locator('canvas')).toHaveCount(0)
+    await expect(page.locator('.hunt-render canvas')).toHaveCount(0)
   })
 
   test('starts the selected contract with its configured loadout', async ({ page, isMobile }) => {
@@ -107,8 +110,8 @@ test('crossing into Tubeppa moves the first-person scene to the new apartment', 
     'aria-pressed',
     'true',
   )
-  await enterTheApartment(page, false)
-  await engageTourCamera(page, page.locator('canvas').first())
+  const scene = await enterTheApartment(page, false)
+  await engageTourCamera(page, scene)
   try {
     await walkTour(page, [
       { label: 'Line up with the servants’ doorway', at: [-2.7, -5.57] },

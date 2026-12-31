@@ -60,6 +60,11 @@ describe('Architecture', () => {
     ])
   })
 
+  it('checks the cover renderers alongside the site', () => {
+    expect(scripts).toContain('apps/web/demos/cover-0/prise.ts')
+    expect(scripts).toContain('apps/web/demos/cover-0/render.mjs')
+  })
+
   it('counts a destructured tuple as the positions its caller must supply', async () => {
     const lint = new ESLint()
     const [report] = await lint.lintText(

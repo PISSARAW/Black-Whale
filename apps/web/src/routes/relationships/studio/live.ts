@@ -123,3 +123,21 @@ export class Live {
     }
   }
 }
+
+// A browser may cache the document without unmounting the Svelte component.
+// Release its streaming request while away and rejoin on a history restore.
+export function observeBoardPage(edit: Editor) {
+  function leave() {
+    edit.live.stop()
+  }
+  function restore(event: PageTransitionEvent) {
+    if (!event.persisted || !edit.active?.access || edit.status === 'denied') return
+    edit.live.start(edit.active.access)
+  }
+  window.addEventListener('pagehide', leave)
+  window.addEventListener('pageshow', restore)
+  return () => {
+    window.removeEventListener('pagehide', leave)
+    window.removeEventListener('pageshow', restore)
+  }
+}

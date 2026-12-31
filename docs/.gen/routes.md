@@ -149,7 +149,7 @@
 | `relationships/chronology` | `+server.ts`, `History.svelte`, `Panel.svelte`, `changes.ts` |
 | `relationships/rooms` | `+server.ts`, `live.server.ts`, `presence.server.ts`, `store.server.ts`, `store.test.ts` |
 | `relationships/rooms/live` | `+server.ts` |
-| `relationships/studio` | `Drawing.svelte`, `Glyph.svelte`, `Overlays.svelte`, `Presence.svelte`, `Scenes.svelte`, `Selection.svelte`, `Sharing.svelte`, `Studio.svelte`, `Tool.svelte`, `connectors.ts`, `document.ts`, `editor.svelte.ts`, `gestures.svelte.ts`, `labels.ts`, `live.ts`, `media.ts`, `placement.test.ts`, `placement.ts`, `reconcile.test.ts`, `reconcile.ts`, `scenes.ts`, `storage.ts`, `studio.css` |
+| `relationships/studio` | `Drawing.svelte`, `Glyph.svelte`, `Overlays.svelte`, `Presence.svelte`, `Scenes.svelte`, `Selection.svelte`, `Sharing.svelte`, `Studio.svelte`, `Tool.svelte`, `connectors.ts`, `document.ts`, `editor.svelte.ts`, `gestures.svelte.ts`, `labels.ts`, `live.test.ts`, `live.ts`, `media.ts`, `placement.test.ts`, `placement.ts`, `reconcile.test.ts`, `reconcile.ts`, `scenes.ts`, `storage.ts`, `studio.css` |
 | `results` | `+page.server.ts`, `+page.svelte`, `Message.svelte`, `Saloon.svelte`, `Search.svelte`, `Stage.svelte`, `Voice.svelte`, `dialogue.ts`, `journal.ts`, `mobile.css`, `page.server.test.ts`, `style.css` |
 | `results/conversation` | `+server.ts`, `plan.server.ts`, `reader.server.ts`, `reader.test.ts`, `saloon.ts` |
 | `results/room` | `arms.ts`, `decor.ts`, `engine.ts`, `face.ts`, `host.ts`, `model.ts`, `motion.test.ts`, `motion.ts`, `table.ts` |

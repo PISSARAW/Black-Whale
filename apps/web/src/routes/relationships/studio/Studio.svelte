@@ -4,6 +4,7 @@
   import type { RecordNode } from '../atlas/graph'
   import { findNodes, indexGraph, type Graph } from '../atlas/graph'
   import { Editor } from './editor.svelte'
+  import { observeBoardPage } from './live'
   import { Gestures } from './gestures.svelte'
   import { tools, evidence, piece, type Tool as Mode, type Piece, type Snapshot } from './document'
   import { messages, toolsText } from './labels'
@@ -64,6 +65,7 @@
   const matches = $derived(graph ? findNodes(graph, draft).slice(0, 35) : [])
   let exportBusy = $state(false)
   onMount(() => {
+    const stopObserving = observeBoardPage(e)
     void e.start(pins).then(consumed)
     let step = 0
     const poll = setInterval(() => {
@@ -71,6 +73,7 @@
         void e.sync()
     }, 1500)
     return () => {
+      stopObserving()
       clearInterval(poll)
       e.stop()
     }

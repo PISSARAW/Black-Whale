@@ -24,6 +24,11 @@ export function performCyclotronAction(options: AuraAttackOptions): FightState |
   if (intent === 'punch' && cyclotronComboRelease(fighter)) return releaseCyclotron(options, true)
   if (!cyclotronCanAct(fighter)) return state
   if (intent === 'punch') return releaseCyclotron(options)
+  return toggleWindup(options)
+}
+
+function toggleWindup({ state, side }: AuraAttackOptions): FightState {
+  const fighter = state[side]
   if (fighter.cyclotronWindup) return { ...state, [side]: pauseCyclotron(fighter) }
   if (fighter.aura < CYCLOTRON_ROTATION_AURA) return state
   const witnessed = witnessPreparedHatsu({

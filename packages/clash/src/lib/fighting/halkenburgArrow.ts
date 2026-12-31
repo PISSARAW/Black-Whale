@@ -5,7 +5,7 @@ import { readyCohort } from './preparationWorld'
 import { applyHalkenburgSoulArrow } from './halkenburgSouls'
 import { controlledSoulKey, halkenburgMode, soulBodyKey } from './halkenburgSoulTypes'
 import { halkenburgRosterVariant } from './halkenburgVariant'
-import type { ArcadeFighter, FightProjectile, FightSide, FightState } from './types'
+import type { FightProjectile, FightSide, FightState } from './types'
 
 declare module './types' {
   interface FightProjectile {

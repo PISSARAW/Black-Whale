@@ -1,6 +1,5 @@
 import {
   type ProjectileProfile,
-  projectile,
   projectileProfile,
   physicalRangedUnavailable,
 } from './rangedAttack'

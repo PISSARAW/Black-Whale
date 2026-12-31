@@ -1,13 +1,42 @@
-import { expect, test } from 'playwright/test'
+import { expect, test, type Page } from 'playwright/test'
 
-test('filters journeys, shares the selected step and opens its evidence', async ({ page }) => {
+async function openFirstStory(page: Page, isMobile: boolean) {
+  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+  if (!isMobile) return
+  await expect(page.locator('.reader')).toBeHidden()
+  await page.getByRole('link', { name: /Commencer la traversée/ }).click()
+  await expect(page).toHaveURL(/\/fr\/journeys\/suite-1014$/)
+  await expect(page.locator('.reader')).toBeVisible()
+}
+
+async function showSteps(page: Page, isMobile: boolean) {
+  if (!isMobile) return
+  const handle = page.locator('.sheet-handle')
+  await expect(handle).toHaveAttribute('aria-expanded', 'false')
+  await handle.click()
+  await expect(handle).toHaveAttribute('aria-expanded', 'true')
+}
+
+async function showDirectoryAlongsideStory(page: Page, isMobile: boolean) {
+  if (!isMobile) return
+  await expect(page.locator('.directory')).toBeHidden()
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(page.locator('.directory')).toBeVisible()
+}
+
+test('filters journeys, shares the selected step and opens its evidence', async ({
+  page,
+  isMobile,
+}) => {
   await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
   const rows = page.locator('.directory li a')
   await expect(rows).toHaveCount(13)
   const search = page.getByRole('searchbox', { name: 'Rechercher un parcours' })
   await search.pressSequentially('Morena 410')
   await expect(search).toHaveValue('Morena 410')
-  await page.getByRole('button', { name: 'Jeux', exact: true }).click()
+  const games = page.getByRole('button', { name: 'Jeux', exact: true })
+  await games.click()
+  await expect(games).toHaveAttribute('aria-pressed', 'true')
   await expect(rows).toHaveCount(1)
   await rows.first().click()
   await expect(page).toHaveURL(/\/fr\/journeys\/morena\?q=Morena\+410&format=game$/)
@@ -17,7 +46,9 @@ test('filters journeys, shares the selected step and opens its evidence', async 
   await expect(page.locator('.stages [aria-current="step"]')).toContainText(
     'Deux réponses possibles',
   )
-  await expect(search).toHaveValue('Morena 410')
+  await expect(page).toHaveURL(/\/fr\/journeys\/morena\?q=Morena\+410&format=game&step=2$/)
+  if (isMobile) await expect(page.locator('#journey-catalogue')).toBeHidden()
+  else await expect(search).toHaveValue('Morena 410')
   await expect(page.locator('.on-map')).toHaveAttribute(
     'href',
     '/fr/ship?tier=tier-2&location=t2-vip&eventId=ch-410-borksen-accepts-morena-s-offer',
@@ -32,7 +63,11 @@ test('filters journeys, shares the selected step and opens its evidence', async 
   await expect(page.locator('.evidence p')).toBeVisible()
   await expect(page.locator('.evidence a')).toHaveAttribute('href', '/fr/questions/morena#q9')
   await page.locator('.shelf .back').click()
+  await expect(page).toHaveURL(/\/fr\/journeys\?q=Morena\+410&format=game$/)
   await expect(page.locator('.shelf h1')).toHaveText('Parcours du Black Whale')
+  await expect(search).toBeVisible()
+  await expect(search).toHaveValue('Morena 410')
+  await expect(games).toHaveAttribute('aria-pressed', 'true')
   await expect(rows).toHaveCount(1)
   await search.fill('xyzxyz')
   await expect(page.locator('.no-results')).toBeVisible()
@@ -61,16 +96,18 @@ test('keeps the filtered list when returning from a step on a phone', async ({ p
   )
   await expect(page.locator('.journey-desk')).toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
-  await page.locator('.back').first().click()
+  await page.locator('.shelf .back').click()
+  await expect(page).toHaveURL(/\/fr\/journeys\?q=1014$/)
   await expect(page.getByRole('searchbox', { name: 'Rechercher un parcours' })).toHaveValue('1014')
 })
 
-test('follows the twins from the concert hall to the lifeboats', async ({ page }) => {
+test('follows the twins from the concert hall to the lifeboats', async ({ page, isMobile }) => {
   await page.goto('/fr/journeys/melody', { waitUntil: 'networkidle' })
   await expect(page.locator('.on-map')).toHaveAttribute(
     'href',
     /location=banquet-hall&eventId=ch-383-/,
   )
+  await showSteps(page, isMobile)
   await page.getByRole('link', { name: /La capsule/ }).click()
   await expect(page.locator('.on-map')).toHaveAttribute(
     'href',
@@ -81,6 +118,7 @@ test('follows the twins from the concert hall to the lifeboats', async ({ page }
   await expect(page.locator('.on-map')).toContainText('Salle du banquet')
   await page.getByRole('link', { name: 'Parcours suivant' }).click()
   await expect(page).toHaveURL(/\/fr\/journeys\/theta$/)
+  await showDirectoryAlongsideStory(page, isMobile)
   await expect(page.locator('.directory [aria-current="page"]')).toBeInViewport()
 })
 
@@ -106,8 +144,11 @@ test('restricts the English list and direct entry on the server', async ({
   await expect(page.locator('.frame')).toHaveCount(0)
 })
 
-test('follows a character to another chapter and restores the map on reload', async ({ page }) => {
-  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+test('follows a character to another chapter and restores the map on reload', async ({
+  page,
+  isMobile,
+}) => {
+  await openFirstStory(page, isMobile)
   const viewer = page.locator('.viewport')
   await page.getByLabel('Suivre un personnage').selectOption('kurapika')
   await expect(page).toHaveURL(/suite-1014\?step=2&follow=kurapika$/)
@@ -159,8 +200,8 @@ test('turns the 3D camera, changes rooms and opens a scene in the large viewer',
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
 
-test('plays from the preview through the last step and stops', async ({ page }) => {
-  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+test('plays from the preview through the last step and stops', async ({ page, isMobile }) => {
+  await openFirstStory(page, isMobile)
   await page.getByRole('button', { name: 'Lecture automatique' }).click()
   await expect(page.locator('.directory')).toBeHidden()
   await expect(page).toHaveURL(/suite-1014\?step=2$/, { timeout: 16000 })
@@ -169,8 +210,11 @@ test('plays from the preview through the last step and stops', async ({ page }) 
   await expect(page.getByRole('button', { name: 'Revoir le parcours' })).toBeVisible()
 })
 
-test('keeps the expanded story open when leaving the directory preview', async ({ page }) => {
-  await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
+test('keeps the expanded story open when leaving the directory preview', async ({
+  page,
+  isMobile,
+}) => {
+  await openFirstStory(page, isMobile)
   await page.locator('.frame').click()
   const modal = page.locator('dialog.journey-photo')
   await modal.getByRole('link', { name: 'Étape suivante' }).click()
@@ -204,6 +248,7 @@ test('keeps the unknown destination off the map until the reveal', async ({
 
 test('starts with a character and keeps all appearances while filtering the directory', async ({
   page,
+  isMobile,
 }) => {
   await page.goto('/fr/journeys', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Personnages', exact: true }).click()
@@ -216,6 +261,7 @@ test('starts with a character and keeps all appearances while filtering the dire
   await expect(bar).toContainText('1 / 17')
   await page.getByRole('link', { name: 'Parcours suivant' }).click()
   await expect(page).toHaveURL(/nen-lessons\?follow=kurapika$/)
+  await showDirectoryAlongsideStory(page, isMobile)
   await page.getByRole('button', { name: 'Vues manga' }).click()
   await expect(bar).toContainText('3 / 17')
   await bar.locator('.timeline-toggle').click()
@@ -230,11 +276,13 @@ test('starts with a character and keeps all appearances while filtering the dire
 
 test('expands the viewport and keeps navigation available above the mobile story', async ({
   page,
+  isMobile,
 }) => {
   await page.goto('/fr/journeys/nen-lessons?step=3&view=map&follow=kurapika', {
     waitUntil: 'networkidle',
   })
   const viewer = page.locator('.viewport')
+  await showDirectoryAlongsideStory(page, isMobile)
   const width = await viewer.evaluate((e) => e.clientWidth)
   await page.getByRole('button', { name: 'Masquer le catalogue' }).click()
   await expect(page.locator('.directory')).toBeHidden()
@@ -272,6 +320,7 @@ test('identifies a delegate on the map, follows him and restores the reading pos
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('link', { name: /Reprendre.*Deux mains levées/ }).click()
   await expect(page).toHaveURL(/nen-lessons\?step=3&follow=furykov$/)
+  await expect(page.locator('.journey-player')).toContainText('Furykov')
 })
 
 test('keeps the active chapter, transition and saved scene within the spoiler limit', async ({
@@ -328,9 +377,13 @@ test('distinguishes changing witnesses from joining a different chapter', async 
   await expect(page.locator('.source')).toContainText('Chapitre 376')
 })
 
-test('reveals upcoming answers only when their scene becomes current', async ({ page }) => {
+test('reveals upcoming answers only when their scene becomes current', async ({
+  page,
+  isMobile,
+}) => {
   await page.goto('/journeys/nen-lessons?follow=kurapika', { waitUntil: 'networkidle' })
   const list = page.locator('.stages')
+  await showSteps(page, isMobile)
   await expect(list.locator('a')).toHaveCount(4)
   await expect(list).not.toContainText('Two hands go up')
   await expect(list).not.toContainText('Only Furykov and Belerainte')

@@ -27,5 +27,5 @@ export async function offlineOrigin(baseURL: string) {
     server.close()
     server.closeAllConnections()
   }
-  return { origin: 'http://127.0.0.1:' + port, disconnect }
+  return { origin: 'http://localhost:' + port, disconnect }
 }

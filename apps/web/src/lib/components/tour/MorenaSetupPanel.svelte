@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { link, t } from '$lib/i18n'
   import { HIDEOUT_OFFICE } from '$lib/tour/morena'
 
@@ -11,6 +12,11 @@
 
   let { mode, onDeal, onRules, onBack }: Props = $props()
   const copy = $derived($t.tour.morena)
+  let mounted = $state(false)
+
+  onMount(() => {
+    mounted = true
+  })
 </script>
 
 {#if mode === 'menu'}
@@ -19,10 +25,12 @@
   <div class="mt-4 flex flex-wrap gap-2">
     <button
       class="rounded bg-[#d94f68] px-4 py-2 text-sm font-semibold text-[#0b0b0d] hover:bg-[#e8697f]"
+      disabled={!mounted}
       onclick={onDeal}>{copy.menu.play}</button
     >
     <button
       class="rounded border border-[#444] px-4 py-2 text-sm text-[#FFFFF0] hover:border-[#FFD700]"
+      disabled={!mounted}
       onclick={onRules}>{copy.menu.rules}</button
     >
   </div>
@@ -44,6 +52,7 @@
   <div class="mt-5">
     <button
       class="rounded border border-[#444] px-4 py-2 text-sm text-[#FFFFF0] hover:border-[#FFD700]"
+      disabled={!mounted}
       onclick={onBack}>{copy.menu.back}</button
     >
   </div>

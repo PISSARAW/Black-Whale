@@ -23,7 +23,7 @@ for (const locale of ['en', 'fr'] as const) {
     baseURL,
   }) => {
     await context.addCookies([{ name: 'userSpoilerLimit', value: '359', url: baseURL! }])
-    await page.goto(prefix + '/fighting')
+    await page.goto(prefix + '/fighting', { waitUntil: 'networkidle' })
     for (const section of ['pvp', 'academy', 'replays']) {
       await expect(
         page.locator(`#main-content a[href="${prefix}/fighting/${section}"]`).first(),

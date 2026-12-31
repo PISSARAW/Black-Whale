@@ -108,7 +108,8 @@ for (const prefix of ['', '/fr']) {
         'href',
         prefix + '/events/' + slug,
       )
-      await page.goto(prefix + '/abilities/bungee-gum')
+      // Wait for the sheet's data-ready flag below, independently of other page assets.
+      await page.goto(prefix + '/abilities/bungee-gum', { waitUntil: 'domcontentloaded' })
       await page
         .locator('[data-ability-detail][data-ready=true] .sources a[href$="#chapter-357"]')
         .click()

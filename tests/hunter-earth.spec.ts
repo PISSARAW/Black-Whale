@@ -121,7 +121,8 @@ test('the mobile descent also works without WebGL', async ({ page }) => {
 
 test('free zoom reaches open water and returns without a dialog', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/earth')
+  // The walker and globe are imported independently on mount.
+  await page.goto('/earth', { waitUntil: 'networkidle' })
   const panel = page.locator('.earth'),
     globe = panel.locator('.stage > canvas')
   await expect(globe).toHaveClass(/ready/)

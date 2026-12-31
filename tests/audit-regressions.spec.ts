@@ -145,6 +145,7 @@ test('the knowledge card and its graph describe the same fact in each language',
     ['', 'is the 1st Prince of the Hui Guo Rou family'],
   ]) {
     await page.goto(prefix + '/knowledge/kurapika')
+    await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
     await expect(page.locator('.entries')).toContainText(statement)
     await expect(page.locator('.predicate').first()).toHaveText(statement)
   }

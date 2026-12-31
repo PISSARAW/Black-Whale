@@ -1,5 +1,6 @@
 import { test, expect, type Page } from 'playwright/test'
 async function bridge(page: Page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/fr/alerts', { waitUntil: 'domcontentloaded' })
   const main = page.locator('.hunter-alerts')
   await expect(main.locator('canvas')).toHaveAttribute('data-view', '-1', { timeout: 45000 })
@@ -46,7 +47,7 @@ test('creates a deck watch from the 3D projection, edits it and keeps delivery s
 }) => {
   const { main, canvas } = await bridge(page)
   const b = await canvas.boundingBox()
-  await canvas.click({ position: { x: b!.width * 0.5, y: b!.height * (isMobile ? 0.388 : 0.412) } })
+  await canvas.click({ position: { x: b!.width * 0.5, y: b!.height * (isMobile ? 0.35 : 0.412) } })
   const filters = main.locator('.options')
   await expect(filters).toBeVisible()
   await expect(filters.locator('.levels button[aria-pressed=true]')).toHaveText('3')
@@ -115,6 +116,7 @@ test('opens only unread matches from a lit deck and clears its signal after read
     }))
     await route.fulfill({ json: { chapter: 405, items, offline: false } })
   })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/fr/alerts', { waitUntil: 'domcontentloaded' })
   const main = page.locator('.hunter-alerts')
   await expect(main.locator('article')).toHaveCount(2)
@@ -123,7 +125,7 @@ test('opens only unread matches from a lit deck and clears its signal after read
   const canvas = main.locator('canvas')
   await expect(canvas).toHaveAttribute('data-deck-count', '5', { timeout: 45000 })
   const b = await canvas.boundingBox()
-  await canvas.click({ position: { x: b!.width * 0.5, y: b!.height * (isMobile ? 0.388 : 0.412) } })
+  await canvas.click({ position: { x: b!.width * 0.5, y: b!.height * (isMobile ? 0.35 : 0.412) } })
   await expect(main.locator('article')).toHaveCount(1)
   await expect(main.locator('article')).toContainText('pont 3')
   await main.getByRole('button', { name: 'Tout marquer comme lu' }).click()
@@ -135,6 +137,7 @@ test('opens only unread matches from a lit deck and clears its signal after read
 test('dives from open water into a deck, follows a recorded walk and watches its passenger', async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/fr/alerts', { waitUntil: 'domcontentloaded' })
   const main = page.locator('.hunter-alerts')
   const canvas = main.locator('canvas')

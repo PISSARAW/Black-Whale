@@ -1,6 +1,7 @@
 .journey-desk {
   & .scene-sticky {
     min-width: 0;
+    overflow-x: clip;
   }
   & .narration {
     min-width: 0;
@@ -238,6 +239,10 @@
     }
     & .narration .sheet-handle {
       width: 100%;
+    }
+    &:has(.narration.raised, .revisit) .scene-sticky {
+      position: relative;
+      top: auto;
     }
     & .scene-sticky {
       box-shadow: 0 3px 8px #03060724;

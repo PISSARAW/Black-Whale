@@ -1,3 +1,4 @@
+import { passageGap } from './helpers/deck-labels'
 import { expect, test } from 'playwright/test'
 
 test.beforeEach(async ({ page }) => {
@@ -21,13 +22,7 @@ test('schematic seating, group portraits and route lettering remain distinct', a
   const passage = labels.filter({ hasText: 'Route C' })
   await expect(corridor).toBeVisible()
   await expect(passage).toBeVisible()
-  await expect
-    .poll(async () => {
-      const a = await corridor.boundingBox()
-      const b = await passage.boundingBox()
-      return b!.x - a!.x - a!.width
-    })
-    .toBeGreaterThan(3)
+  await expect.poll(() => passageGap(labels)).toBeGreaterThan(3)
 })
 
 test('the mobile inset fits the whole hull and restores the closer view', async ({

@@ -88,7 +88,13 @@ test('opens a 3D marker, orbits the camera and restores the room after fullscree
   const world = page.locator('.world')
   await expect(world).toHaveAttribute('data-state', 'ready', { timeout: 35000 })
   const canvas = world.locator('canvas')
-  await world.locator('.pin').filter({ hasText: 'Cinéma' }).click()
+  const cinema = world.locator('.pin').filter({ hasText: 'Cinéma' })
+  if (await cinema.isVisible()) await cinema.click()
+  else
+    await world
+      .getByRole('navigation', { name: 'Salons' })
+      .getByRole('button', { name: 'Cinéma' })
+      .click()
   await expect(page.locator('.pane h2')).toHaveText('Cinéma')
   await expect(canvas).toHaveAttribute('data-z', '-7.60')
   await expect(page.locator('.pane a[href$="#watch"]').first()).toBeVisible()

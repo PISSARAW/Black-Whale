@@ -1,3 +1,4 @@
+import { scrollTimeline } from './helpers/timeline'
 import { expect, test, type Page } from 'playwright/test'
 
 const pair = '/fr/timeline?compare=kurapika,queen-oito'
@@ -97,10 +98,10 @@ test('reading down hides the mobile toolbar and a swipe advances to the next day
   await open(page, pair)
   const shell = page.locator('.timeline-page')
   await page.mouse.move(160, 455)
-  await page.evaluate(() => window.scrollBy(0, 320))
+  await scrollTimeline(page, 320)
   await expect(shell).toHaveClass(/reading-down/)
   await expect(page.locator('.track-name').first()).toBeInViewport()
-  await page.evaluate(() => window.scrollBy(0, -125))
+  await scrollTimeline(page, -125)
   await expect(shell).not.toHaveClass(/reading-down/)
   const list = page.locator('.reading-list')
   await list.evaluate((node) => {
@@ -108,10 +109,9 @@ test('reading down hides the mobile toolbar and a swipe advances to the next day
       ['touchstart', 295],
       ['touchend', 65],
     ] as const) {
-      const point = new Touch({ identifier: 1, target: node, clientX: x, clientY: 460 })
+      const point = { identifier: 1, target: node, clientX: x, clientY: 460 }
       node.dispatchEvent(
-        new TouchEvent(type, {
-          bubbles: true,
+        Object.assign(new Event(type, { bubbles: true }), {
           touches: type === 'touchstart' ? [point] : [],
           changedTouches: [point],
         }),

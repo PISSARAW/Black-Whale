@@ -1,10 +1,6 @@
+import { searchInvestigation as search } from './helpers/investigation'
 import { test, expect, type Page } from 'playwright/test'
 
-async function search(page: Page, text: string) {
-  const input = page.locator('.investigation form input')
-  await input.fill(text)
-  await input.press('Enter')
-}
 async function note(page: Page, text: string) {
   await page.locator('.palette [aria-label="Note"]').click()
   await page.locator('.studio-pop[open] textarea').fill(text)
@@ -14,11 +10,7 @@ async function capture(page: Page, title: string) {
   await page.locator('.scenes-toggle').click()
   await page.locator('.scene-list input').fill(title)
   await page.locator('.scene-list form button').click()
-  await page
-    .locator('.dismiss')
-    .filter({ visible: true })
-    .last()
-    .click({ position: { x: 40, y: 350 } })
+  await page.locator('.scenes-toggle').press('Enter')
 }
 test('only explicit ignorance is returned and common scenes honor chapter boundaries', async ({
   page,

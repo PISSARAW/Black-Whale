@@ -1,6 +1,6 @@
 import { expect, test, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
-import { revealTourControls } from './helpers/tour-toolbar'
+import { revealTourControls, wakeTour } from './helpers/tour-toolbar'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 
 const banquet = '/fr/tour?space=tier-1-banquet-hall&at=-3.6,3.9&heading=-0.08&pitch=-0.12'
@@ -42,8 +42,10 @@ test('first visit, automatic pan, next room, user takeover and saved mode', asyn
   if (isMobile) await canvas.tap({ position })
   else await canvas.click({ position })
   await expect(bar.locator('.toggle')).toHaveAccessibleName('Lancer le voyage')
+  await wakeTour(page)
   await bar.locator('.next').click()
   await expect.poll(async () => (await frame(page)).spaceId).not.toBe(destination.spaceId)
+  await wakeTour(page)
   await bar.locator('.previous').click()
   await expect.poll(async () => (await frame(page)).spaceId).toBe(destination.spaceId)
   await open(page, '/fr/tour')
@@ -67,6 +69,7 @@ test('walkable distances, contextual exit, share and restore camera zoom', async
   await open(page, banquet + '&zoom=1.8')
   await expect(page.locator('.welcome')).toHaveCount(0)
   await expect(page.locator('.directions .exit')).toHaveCount(1)
+  await wakeTour(page)
   await page.locator('.nearby').click()
   const stops = page.locator('.nearby-dialog .place')
   await expect(stops.first()).toContainText('18 m')

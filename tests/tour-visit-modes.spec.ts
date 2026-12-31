@@ -1,3 +1,4 @@
+import { wakeTour } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
@@ -14,21 +15,38 @@ async function observe(page: Page) {
   return canvas
 }
 async function choose(page: Page, name: string) {
+  await wakeTour(page)
   await page.locator('.choose').click()
   await page.locator('.visit-picker').getByRole('button', { name, exact: true }).click()
   await expect(page.locator('.choose')).toContainText(name)
 }
 
 async function pinch(page: Page) {
-  const session = await page.context().newCDPSession(page)
-  const points = (gap: number) => [
-    { x: 195 - gap, y: 448, id: 0 },
-    { x: 195 + gap, y: 448, id: 1 },
-  ]
-  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points(42) })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(80) })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await session.detach()
+  await page
+    .locator('#tour-stage-container canvas[data-engine]')
+    .first()
+    .evaluate((canvas) => {
+      for (const [type, gap] of [
+        ['touchstart', 42],
+        ['touchmove', 80],
+        ['touchend', 0],
+      ] as const) {
+        const touches = gap
+          ? [-gap, gap].map((x, identifier) => ({
+              identifier,
+              target: canvas,
+              clientX: 195 + x,
+              clientY: 448,
+            }))
+          : []
+        canvas.dispatchEvent(
+          Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+            touches,
+            changedTouches: touches,
+          }),
+        )
+      }
+    })
 }
 
 test.beforeEach(async ({ page }) => {
@@ -52,8 +70,10 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await expect.poll(async () => (await camera(page)).fov).toBeLessThan(original.fov - 3)
   expect((await camera(page)).at).toEqual(original.at)
   await expect(page.locator('.stop')).toHaveCount(0)
+  await wakeTour(page)
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
   await expect(exit).toHaveCount(0)
+  await wakeTour(page)
   await page.locator('.choose').click()
   await page.getByRole('button', { name: 'Réinitialiser le zoom' }).click()
   await page.locator('.visit-picker').getByRole('button', { name: 'Street View' }).click()
@@ -65,8 +85,10 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await observe(page)
   await expect(page.locator('.choose')).toContainText('Street View')
   await expect(page.locator('.directions')).toHaveCount(0)
+  await wakeTour(page)
   await page.getByRole('button', { name: 'Afficher les flèches', exact: true }).click()
   await expect(exit).toBeVisible()
+  await wakeTour(page)
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
   await choose(page, 'Épuré')
   await expect(page.locator('.locator')).toBeHidden()
@@ -86,6 +108,7 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   const canvas = await observe(page)
   const full = (await canvas.boundingBox())!
   await choose(page, 'Street View')
+  await wakeTour(page)
   await page.locator('.nearby').click()
   const places = page.locator('.nearby-dialog .place')
   await expect(places.first()).toContainText(/\d+ m/)

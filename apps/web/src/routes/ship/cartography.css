@@ -40,6 +40,10 @@ body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.pan
   bottom: max(5.5rem, calc(5rem + env(safe-area-inset-bottom)));
 }
 @media (max-width: 600px) {
+  /* The floating Nen launcher must clear the zoom buttons in fullscreen. */
+  body:has(.ship-workspace.expanded) .hatsu-dock.on-ship:has(.launcher) {
+    bottom: max(11.75rem, calc(11.25rem + env(safe-area-inset-bottom)));
+  }
   body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.panel-open)
     .hatsu-dock.on-ship:has(.launcher) {
     bottom: max(8.5rem, calc(8rem + env(safe-area-inset-bottom)));

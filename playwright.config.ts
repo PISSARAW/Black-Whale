@@ -53,9 +53,10 @@ export default defineConfig({
   webServer: [
     {
       command: `BLACK_WHALE_WEB_OUTPUT=${JSON.stringify(WEB_OUTPUT)} BLACK_WHALE_SVELTE_OUTPUT=${JSON.stringify(SVELTE_OUTPUT)} pnpm --filter @black-whale/web build && pnpm --filter @black-whale/web exec node ${JSON.stringify(`${WEB_OUTPUT}/index.js`)}`,
-      url: `http://localhost:${WEB_PORT}/health`,
+      url: `http://127.0.0.1:${WEB_PORT}/health`,
       reuseExistingServer: !process.env.CI,
-      timeout: 300_000,
+      // Include the production build on cold runners in the startup budget.
+      timeout: process.env.CI ? 600_000 : 300_000,
       env: {
         PORT: String(WEB_PORT),
         HOST: '127.0.0.1',

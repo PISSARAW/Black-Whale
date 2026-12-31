@@ -1,3 +1,4 @@
+import { searchInvestigation } from './helpers/investigation'
 import { test, expect, type Page } from 'playwright/test'
 import { readFile } from 'node:fs/promises'
 async function open(page: Page, view: string) {
@@ -23,6 +24,8 @@ test('compare two organisations, fold the chain of command and find a direct rep
   await expect(page.locator('.board')).toHaveAttribute('aria-busy', 'false')
   await page.locator('.org').filter({ hasText: 'Tajao' }).click()
   await expect(page.locator('.chain-info')).toContainText('Équipe directe')
+  const dismiss = page.getByRole('button', { name: 'Masquer la fiche' }).first()
+  if (await dismiss.isVisible()) await dismiss.click()
   await page.locator('.fold').first().click()
   await expect(page.locator('.org')).toHaveCount(1)
   await page.locator('.unfold').click()
@@ -37,17 +40,14 @@ test('follow a question through the evidence graph and turn the path into a boar
   page,
 }) => {
   await open(page, 'view=atlas')
-  const search = page.locator('.investigation form input')
-  await search.fill('Que sait Borksen ?')
-  await search.press('Enter')
+  await searchInvestigation(page, 'Que sait Borksen ?')
   await expect(page.locator('.subject h2')).toContainText('Borksen')
   await expect(page.locator('.tabs [aria-pressed=true]')).toContainText('Savoirs')
   await expect(page.locator('.evidence a').first()).toHaveAttribute(
     'href',
     /chapters|events|timeline/,
   )
-  await search.fill('Quel lien entre Kurapika et Morena ?')
-  await search.press('Enter')
+  await searchInvestigation(page, 'Quel lien entre Kurapika et Morena ?')
   await expect(page.locator('.path-summary')).toContainText('Morena Prudo')
   await page.locator('.path-summary input').check()
   await expect(page.locator('.chain article').last()).toContainText('Morena Prudo')
@@ -60,6 +60,7 @@ test('follow a question through the evidence graph and turn the path into a boar
 test('edit and export the whole board, persist the drawing, and bound it to a chapter', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1024, height: 768 })
   await open(page, 'view=studio')
   await writeNote(page, 'Comparer les témoignages')
   await sketch(page, 'Rectangle', 0)
@@ -96,6 +97,7 @@ test('synchronise a board with a second session and revoke its editing link', as
   page,
   browser,
 }) => {
+  await page.setViewportSize({ width: 1024, height: 768 })
   await open(page, 'view=studio')
   await writeNote(page, 'Première hypothèse')
   await page.locator('.collab').click()

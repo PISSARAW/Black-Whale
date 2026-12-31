@@ -33,6 +33,8 @@ test('compares chapters, follows a branch, and jumps to an actor from search', a
   await panel.getByRole('button', { name: 'Comparer' }).click()
   await expect(stage.locator('.gallery h2')).toContainText('406')
   await expect(stage.locator('.frame').first()).toContainText('407')
+  const launch = stage.locator('.tools .launch')
+  if (await launch.isVisible()) await launch.click()
   await stage.getByRole('searchbox').fill('407 morena borksen')
   await stage.locator('.answers button').filter({ hasText: 'propose' }).first().click()
   await stage.locator('.connections').click()

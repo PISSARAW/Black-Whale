@@ -1,5 +1,5 @@
 @media (max-width: 1240px) {
-  .bw-feed {
+  div.bw-feed {
     --gutter: 3.5vw;
     & .df-stream {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -30,7 +30,7 @@
   }
 }
 @media (max-width: 1100px) {
-  .bw-feed {
+  div.bw-feed {
     & .df-head {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -73,7 +73,7 @@
   }
 }
 @media (max-width: 950px) {
-  .bw-feed {
+  div.bw-feed {
     & .df-feature {
       grid-template-columns: 1fr;
       gap: 22px;
@@ -139,7 +139,7 @@
   }
 }
 @media (max-width: 760px) {
-  .bw-feed {
+  div.bw-feed {
     --gutter: clamp(15px, 4.35vw, 27px);
     & .df-head {
       gap: 9px 4px;
@@ -262,7 +262,7 @@
   }
 }
 @media (max-width: 600px) {
-  .bw-feed {
+  div.bw-feed {
     & .df-lead {
       min-height: 427px;
       --pad: 19px;
@@ -461,7 +461,7 @@
   }
 }
 @media (max-width: 370px) {
-  .bw-feed {
+  div.bw-feed {
     & .df-head nav button {
       font-size: 11px;
     }

@@ -15,3 +15,8 @@ export async function keepTourControls({ page }: { page: Page }) {
       localStorage.setItem(key, JSON.stringify({ mode: 'open', autoHide: false }))
   })
 }
+
+export async function wakeTour(page: Page) {
+  const wake = page.locator('.wake')
+  if (await wake.isVisible()) await wake.click()
+}

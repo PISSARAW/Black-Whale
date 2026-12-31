@@ -49,6 +49,19 @@ describe('portrait reading frame', () => {
     expect(area.width).toBeCloseTo(box.width / 1.55)
     expect(area.width).toBeGreaterThan(box.width / 2)
   })
+  it('keeps a readable deck when mobile browser controls shorten the map', () => {
+    const viewport = { width: 390, height: 329 }
+    const frame = readingFrame(viewport, box)
+    const { scale } = fittedMapTransform({
+      viewport,
+      drawing: frame,
+      viewBox: { x: 0, y: 0, width: 1000, height: 600 },
+    })
+    const unit = (viewport.width / 1000) * scale
+    expect(box.width * unit).toBeGreaterThan(viewport.width * 1.25)
+    expect(box.height * unit).toBeLessThan(viewport.height)
+  })
+
   it('keeps the original framing for landscape, compact decks and tablets', () => {
     expect(readingFrame({ width: 390, height: 280 }, box)).toBe(box)
     expect(readingFrame({ width: 800, height: 960 }, box)).toBe(box)

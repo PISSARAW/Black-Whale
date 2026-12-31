@@ -304,7 +304,13 @@
     data-hatsu-pass
   >
     {#if p.trip}<TripStrip player={p} {fr} edit={() => open('branch')} />{:else}
-      <button class="event-strip" aria-label={$w.details} onclick={() => open('event')}
+      <button
+        class="event-strip"
+        aria-label={$w.details}
+        onclick={(event) => {
+          event.currentTarget.focus({ preventScroll: true })
+          open('event')
+        }}
         ><small
           >{$t.common.chapterShort(frame.chapter)}{#if time}
             · {time}{/if}</small

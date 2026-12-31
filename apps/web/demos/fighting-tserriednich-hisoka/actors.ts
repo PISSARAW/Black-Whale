@@ -1,13 +1,20 @@
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanAnimationRig, type HumanMotion, type HumanPose } from '$lib/tour/humanAnimation'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { improveFightFace } from '$lib/fighting/fightFaceReadability'
-import { improveFightBodyReadability } from '$lib/fighting/fightBodyReadability'
-import { addFightRosterFinish } from '$lib/fighting/fightRosterFinish'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import {
+  humanAnimationRig,
+  type HumanMotion,
+  type HumanPose,
+} from '@black-whale/scene-kit/tour/humanAnimation'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { improveFightFace } from '@black-whale/scene-kit/tour/fightFaceReadability'
+import { improveFightBodyReadability } from '@black-whale/scene-kit/tour/fightBodyReadability'
+import { addFightRosterFinish } from '@black-whale/clash/fightRosterFinish'
 import { createVictoryCard } from '$lib/fighting/victory/card'
-import { EXPRESSION_REST, type ExpressionPose } from '$lib/tour/expressions/types'
-import { createExpressionFace, drawExpressionFace } from '$lib/tour/expressions/faceRig'
+import { EXPRESSION_REST, type ExpressionPose } from '@black-whale/scene-kit/tour/expressions/types'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
 import { point } from './stage'
 import { propGun } from './props'
 

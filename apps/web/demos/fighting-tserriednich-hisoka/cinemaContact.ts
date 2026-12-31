@@ -10,7 +10,7 @@ import {
   type Scene,
   type Vector3,
 } from 'three'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { ease, type Actor } from './actors'
 import { point } from './stage'
 

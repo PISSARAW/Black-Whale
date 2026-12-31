@@ -4,7 +4,7 @@ import { get } from 'svelte/store'
 import { writeFileSync } from 'node:fs'
 import { clearRecent, recent, remember, rememberSearch, withRecent } from '$lib/search/recent'
 import { sectionOf, tabs } from '$lib/search/sections'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { verifyHistory, visit } from './catalogueHistoryFixtures'
 import { loadSearchCatalog } from './siteSearchCatalog'
 import { createSiteSearch } from './siteSearch'
@@ -26,6 +26,26 @@ it('recognizes every distinct catalogue destination, including localized links',
   expect(missing).toEqual([])
 })
 
+function searchPrefixes(docs: Awaited<ReturnType<typeof loadSearchCatalog>>['documents']) {
+  const inputs = new Set<string>()
+  for (const doc of docs) {
+    for (const text of [
+      doc.titleEn,
+      doc.titleFr,
+      ...(doc.chapterTitles ?? []),
+      ...(doc.aliases ?? []),
+      ...(doc.uncappedAliases ?? []),
+    ]) {
+      const label = foldSearch(text)
+      if (label.length < 2 || label.length > 160) continue
+      inputs.add(label)
+      inputs.add(label.slice(0, 3).trim())
+      inputs.add(label.slice(0, 2).trim())
+    }
+  }
+  return inputs
+}
+
 it('tests exact titles, aliases and shared prefixes in both languages and every section', async () => {
   const { documents } = await loadSearchCatalog()
   const rows = []
@@ -33,22 +53,7 @@ it('tests exact titles, aliases and shared prefixes in both languages and every 
   const shared = new Set<string>()
   for (const section of tabs.filter((tab) => tab !== 'all')) {
     const docs = documents.filter((doc) => sectionOf(doc) === section)
-    const inputs = new Set<string>()
-    for (const doc of docs) {
-      for (const text of [
-        doc.titleEn,
-        doc.titleFr,
-        ...(doc.chapterTitles ?? []),
-        ...(doc.aliases ?? []),
-        ...(doc.uncappedAliases ?? []),
-      ]) {
-        const label = foldSearch(text)
-        if (label.length < 2 || label.length > 160) continue
-        inputs.add(label)
-        inputs.add(label.slice(0, 3).trim())
-        inputs.add(label.slice(0, 2).trim())
-      }
-    }
+    const inputs = searchPrefixes(docs)
     for (const query of inputs) {
       if (previous.has(query)) shared.add(query)
       previous.add(query)

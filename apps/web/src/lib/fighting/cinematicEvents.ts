@@ -1,15 +1,15 @@
 import { phinksImpactEvents } from './phinksCameraPresentation'
 import { needleFaceCamera } from './illumiNeedleCamera'
-import { moveById } from './movesets'
+import { moveById } from '@black-whale/clash/movesets'
 import { ALL_CINEMATIC_RULES } from './cinematicCatalogue'
 import { actorContext, point, rig, ruleChanged, ruleEvent } from './cinematicRules'
 import { cameraSnapshot, type CameraSnapshot } from './cinematicSnapshot'
 import { cinematicWorldEvents } from './cinematicWorldEvents'
 import { castCameraDetail } from './cinematicMoveLenses'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 export { cameraSnapshot } from './cinematicSnapshot'
-export type { CameraEvent } from './cinematicTypes'
+export type { CameraEvent } from '@black-whale/clash/cinematicTypes'
 
 function personalEvents(
   state: FightState,

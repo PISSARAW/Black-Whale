@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { fighterSelectionLine, previewSelectionVoice } from '$lib/fighting/audio/selectionVoice'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   import { rivalExchange } from '$lib/fighting/presentation/rivals'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
 
   export let fighter: FighterId
   export let other: FighterId

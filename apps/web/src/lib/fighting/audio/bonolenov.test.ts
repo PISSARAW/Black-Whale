@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from '../engine'
-import { EMPTY_INPUT } from '../types'
-import { bonolenovInstrumentExposed } from '../bonolenovInstrument'
-import type { FightMix } from './mixer'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { bonolenovInstrumentExposed } from '@black-whale/clash/bonolenovInstrument'
+import type { FightMix } from '@black-whale/clash/audio/mixer'
 
 const audio = vi.hoisted(() => ({
   continuous: vi.fn(() => ({
@@ -12,7 +12,7 @@ const audio = vi.hoisted(() => ({
     stop: vi.fn(),
   })),
 }))
-vi.mock('./mixer', () => ({ continuousVoice: audio.continuous }))
+vi.mock('@black-whale/clash/audio/mixer', () => ({ continuousVoice: audio.continuous }))
 import { bonolenovMusicPhrase, createBonolenovVoices } from './bonolenov'
 
 const tick = (state: ReturnType<typeof createFight>) =>

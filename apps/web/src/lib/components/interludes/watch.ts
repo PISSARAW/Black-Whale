@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { buildRoyalBeastApparition } from '../../tour/apparitionRoyalBeastView'
+import { buildRoyalBeastApparition } from '@black-whale/scene-kit/tour/apparitionRoyalBeastView'
 import { buildInsectApparition } from '../../tour/apparitionInsectView'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'

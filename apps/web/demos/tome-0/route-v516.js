@@ -5,7 +5,7 @@ import { roadside } from './route-v516-roadside.js'
 import { roadCamera } from './route-v516-roadCamera.js'
 import { footPath, plantBird } from './appuis-v523.js'
 import { convoy } from './convoi-v522.js'
-import { SetBuilder } from './scenery.ts'
+import { SetBuilder } from '../../src/lib/scenery/kurta/scenery.ts'
 import { mount } from './mounts.ts'
 import { actor } from './cast.ts'
 import { elder } from './returnCast.ts'
@@ -35,7 +35,7 @@ function cliff(w) {
 }
 import { castGroup } from './crowd.ts'
 import { car, bazaar } from './district.ts'
-import { addTree, grassTuft } from '../sarasa/meteor-city/searchForest'
+import { addTree, grassTuft } from '../../src/lib/scenery/meteor-city/searchForest'
 const { sin, cos, PI } = Math,
   cache = (globalThis.__route516 ??= new WeakMap()),
   tau = 2 * PI

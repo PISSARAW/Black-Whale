@@ -1,6 +1,6 @@
 import type { Group, Material, Mesh } from 'three'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 /** Only a real diverging forecast supplies the position of this remembered body. */
 export function createThrowFuture(options: EffectSceneOptions) {

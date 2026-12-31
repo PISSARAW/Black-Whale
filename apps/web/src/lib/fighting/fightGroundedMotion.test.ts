@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { advanceFighterAttack } from './fighterAttacks'
-import { attackData } from './frameData'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT } from './types'
-import { bodyPlan } from './fightBodyMotion'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import { shuffleSupport } from './fightShuffleStep'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { advanceFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { attackData } from '@black-whale/clash/frameData'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import { shuffleSupport } from '@black-whale/clash/fightShuffleStep'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s carries the whole stance and advances through startup, not at input',

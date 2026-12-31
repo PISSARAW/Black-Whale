@@ -13,7 +13,7 @@
  * and one journal, and the duel is a phase of the same game rather than a
  * second game handed the first one's numbers.
  */
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { fullPool, type AuraPool } from './aura'
 import { noEchoes, quietFeedback, ring, type Echoes, type HuntFeedback } from './feedback'
 import { initialHunterState, type HunterState } from './hunter/patrol'
@@ -171,34 +171,7 @@ export function huntReducer(state: HuntState, action: HuntAction): HuntState {
 function reduceHuntAction(state: HuntState, action: HuntAction): HuntState {
   switch (action.type) {
     case 'WALKED':
-      return {
-        ...state,
-        player: { ...state.player, ...action.player },
-        log:
-          action.player.spaceId && action.player.spaceId !== state.player.spaceId
-            ? record(state.log, state.clock, {
-                actor: 'player',
-                kind: 'enteredRoom',
-                where: action.player.spaceId,
-              })
-            : state.log,
-        ...(action.player.spaceId && action.player.spaceId !== state.player.spaceId
-          ? traceState(state, {
-              kind: 'footstep',
-              actor: 'player',
-              terrain: state.terrain,
-              spaceId: action.player.spaceId,
-              position: action.player.position ?? state.player.position,
-              createdAt: state.clock,
-              strength: state.player.atRest ? 0.4 : 1,
-              falseTrail: false,
-            })
-          : { traces: state.traces, social: state.social }),
-        hatsu:
-          action.player.atRest === false && state.hatsu.probableBearing
-            ? { ...state.hatsu, probableBearing: null }
-            : state.hatsu,
-      }
+      return walked(state, action.player)
     case 'SWEEP':
       return sweep(state, action.radius)
     case 'ZETSU':
@@ -208,23 +181,66 @@ function reduceHuntAction(state: HuntState, action: HuntAction): HuntState {
     case 'TAKE':
       return take(state)
     case 'DUEL':
-      if (action.action.type === 'ZETSU' && !capabilitiesOf(state.advancedNen).canBreakAway) {
-        return state
-      }
-      if (
-        action.action.type === 'KO' &&
-        action.action.side === 'player' &&
-        !capabilitiesOf(state.advancedNen).canUseTwoHands
-      ) {
-        return state
-      }
-      return performDuelAction(state, action.action)
+      return duelAction(state, action.action)
     case 'TAKE_IN_DUEL':
       return takeInDuel(state)
     case 'HATSU':
       return useHatsu(state)
     case 'DIVERT':
       return prepareDiversion(state)
+
+    default:
+      return reduceNenAction(state, action)
+  }
+}
+
+function walked(state: HuntState, player: Partial<PlayerState>): HuntState {
+  const entered = player.spaceId !== state.player.spaceId ? player.spaceId : null
+  return {
+    ...state,
+    player: { ...state.player, ...player },
+    log: entered
+      ? record(state.log, state.clock, {
+          actor: 'player',
+          kind: 'enteredRoom',
+          where: entered,
+        })
+      : state.log,
+    ...(entered
+      ? traceState(state, {
+          kind: 'footstep',
+          actor: 'player',
+          terrain: state.terrain,
+          spaceId: entered,
+          position: player.position ?? state.player.position,
+          createdAt: state.clock,
+          strength: state.player.atRest ? 0.4 : 1,
+          falseTrail: false,
+        })
+      : { traces: state.traces, social: state.social }),
+    hatsu:
+      player.atRest === false && state.hatsu.probableBearing
+        ? { ...state.hatsu, probableBearing: null }
+        : state.hatsu,
+  }
+}
+
+function duelAction(state: HuntState, action: DuelAction): HuntState {
+  if (action.type === 'ZETSU' && !capabilitiesOf(state.advancedNen).canBreakAway) {
+    return state
+  }
+  if (
+    action.type === 'KO' &&
+    action.side === 'player' &&
+    !capabilitiesOf(state.advancedNen).canUseTwoHands
+  ) {
+    return state
+  }
+  return performDuelAction(state, action)
+}
+
+function reduceNenAction(state: HuntState, action: HuntAction): HuntState {
+  switch (action.type) {
     case 'REN':
       return state.player.nen === 'ten'
         ? { ...state, advancedNen: toggleRen(state.advancedNen) }
@@ -243,6 +259,14 @@ function reduceHuntAction(state: HuntState, action: HuntAction): HuntState {
         ledger: { ...state.ledger, pool: result.pool },
       }
     }
+
+    default:
+      return recordHuntOutcome(state, action)
+  }
+}
+
+function recordHuntOutcome(state: HuntState, action: HuntAction): HuntState {
+  switch (action.type) {
     case 'VOW':
       return { ...state, advancedNen: acceptVow(state.advancedNen, action.vow, state.clock) }
     case 'WOUND':

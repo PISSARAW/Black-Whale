@@ -1,7 +1,7 @@
 import { pursuitCameraActive, pursuitSleeperEdge } from './pursuitCamera'
-import { sleepingBody } from './hanzoProjection'
-import type { ArcadeFighter, FightSide, FightState } from './types'
-import type { HumanPose, HumanAnimationLayer } from '$lib/tour/humanAnimation'
+import { sleepingBody } from '@black-whale/clash/hanzoProjection'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import type { HumanPose, HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
 
 interface ProjectionModel {
   root: import('three').Group

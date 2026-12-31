@@ -15,7 +15,7 @@ import {
   dressPoliceSafetyOffice,
   dressPoliceSafetyDesk,
 } from './policeStationFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const POLICE_ATRIUM = 'tier-3-central-police-station-atrium'
 export const POLICE_ENTRANCE = 'tier-3-central-police-station-entrance'

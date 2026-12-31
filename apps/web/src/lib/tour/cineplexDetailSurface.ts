@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const CINE_CARPET = 0x241218
 export const CINE_HALL_CARPET = 0x5a2738

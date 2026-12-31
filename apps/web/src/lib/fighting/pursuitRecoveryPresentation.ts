@@ -1,5 +1,5 @@
-import { airRecoveryAvailable } from './airRecovery'
-import type { FightImpact, FightSide, FightState } from './types'
+import { airRecoveryAvailable } from '@black-whale/clash/airRecovery'
+import type { FightImpact, FightSide, FightState } from '@black-whale/clash/types'
 
 export const PURSUIT_RECOVERY_SIDES = ['player', 'opponent'] as const
 const DISPLAY_FRAMES = 24

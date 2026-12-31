@@ -1,4 +1,4 @@
-import { aspect as mapAspect, type Point } from '../geography'
+import { aspect as mapAspect, type Point } from '@black-whale/island-kit/geography'
 import { islandShelter } from '../islandShelter'
 import { walkingPace } from '../islandWalk'
 import type { effectMotion } from './cardEffects'

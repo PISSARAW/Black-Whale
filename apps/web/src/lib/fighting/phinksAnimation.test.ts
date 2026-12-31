@@ -1,25 +1,29 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createPhinksAnimationClock } from './phinksAnimationClock'
-import { createPhinksAccentScene } from './phinksAccentScene'
-import { createPhinksAnchors } from './phinksAnchors'
+import { createPhinksAnimationClock } from '@black-whale/clash/phinksAnimationClock'
+import { createPhinksAccentScene } from '@black-whale/clash/phinksAccentScene'
+import { createPhinksAnchors } from '@black-whale/clash/phinksAnchors'
 import { createCinematicDirector } from './cinematicDirector'
-import { PHINKS_IMPACT_EVENT, phinksChargedHit, phinksAttackSnapshot } from './phinksAnimation'
+import {
+  PHINKS_IMPACT_EVENT,
+  phinksChargedHit,
+  phinksAttackSnapshot,
+} from '@black-whale/clash/phinksAnimation'
 import { phinksCameraEvent } from './phinksCameraPresentation'
 import { cameraSnapshot } from './cinematicSnapshot'
 import { cinematicEvents } from './cinematicEvents'
-import { performAttack, performMove, createFight } from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData, otherSide } from './frameData'
-import { encodeReplay, decodeReplay } from './clashReplayCodec'
-import { defaultFightComfort } from './fightComfort'
+import { performAttack, performMove, createFight } from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData, otherSide } from '@black-whale/clash/frameData'
+import { encodeReplay, decodeReplay } from '@black-whale/clash/clashReplayCodec'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import {
   actPhinks,
   advancePhinks,
   createPhinksScenario,
 } from '../../../ui-tests/fighting-phinks-cinematics/scenarios'
 import type { PhinksScenario } from '../../../ui-tests/fighting-phinks-cinematics/scenarios'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function contact(owner: FightSide = 'player', mode: PhinksScenario = 'hit') {
   const before = createPhinksScenario(mode, owner),

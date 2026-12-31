@@ -1,7 +1,7 @@
 import type { PrincelyWallContext } from './princelyWallPanels'
 import { wallPoint, type BanquetWallRun } from './banquetWallLayout'
 import { ceilingOf, floorOf } from './blueprint'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface Bay {
   along: number

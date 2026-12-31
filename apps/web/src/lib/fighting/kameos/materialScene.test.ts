@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight } from '../engine'
-import { withKameos } from './state'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import { createKameoScene } from './scene'
-import { buildFightFigure } from '../fighterFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 
 describe('support scene material changes follow the actual body geometry', () => {
   it('rebuilds the face when physical pins appear or end, while movement alone keeps the existing rig', () => {

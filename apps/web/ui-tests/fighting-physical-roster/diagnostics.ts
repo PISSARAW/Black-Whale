@@ -1,11 +1,11 @@
 import { Vector3, type Camera, type Object3D } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { fightRigOf, captureFootPlant } from '$lib/fighting/fightRig'
-import { lowestFootHeight } from '$lib/fighting/fightFootContact'
-import { coreBoxes } from '$lib/fighting/fightBodySeparation'
-import { surfaceContactAt } from '$lib/fighting/fightSurfaceContact'
-import { presentedStrikePoint } from '$lib/fighting/fightContactAlignment'
-import type { FightState, FightSide } from '$lib/fighting/types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightRigOf, captureFootPlant } from '@black-whale/clash/fightRig'
+import { lowestFootHeight } from '@black-whale/clash/fightFootContact'
+import { coreBoxes } from '@black-whale/clash/fightBodySeparation'
+import { surfaceContactAt } from '@black-whale/clash/fightSurfaceContact'
+import { presentedStrikePoint } from '@black-whale/clash/fightContactAlignment'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 function sample(figure: Object3D, camera: Camera) {
   const rig = fightRigOf(humanAnimationRig(figure)!)
@@ -42,6 +42,19 @@ export function diagnostics(camera: Camera) {
   const contacts: { frame: number; gap: number | null }[] = []
   let sequence = -1
   function measure(state: FightState, side: FightSide, figure: Object3D) {
+    recordMotion(state, side, figure)
+    const impact = state.impact
+    if (!impact || impact.blocked || impact.attacker !== side || sequence === impact.sequence)
+      return
+    sequence = impact.sequence
+    const target = surfaceContactAt(figure, state.frame, sequence)
+    const rig = fightRigOf(humanAnimationRig(figure)!)
+    contacts.push({
+      frame: state.frame,
+      gap: target ? (presentedStrikePoint(rig, state[side])?.distanceTo(target) ?? null) : null,
+    })
+  }
+  function recordMotion(state: FightState, side: FightSide, figure: Object3D) {
     const before = previous.get(side),
       now = sample(figure, camera)
     const slide =
@@ -57,16 +70,6 @@ export function diagnostics(camera: Camera) {
       extent: now.extent,
     })
     previous.set(side, now)
-    const impact = state.impact
-    if (!impact || impact.blocked || impact.attacker !== side || sequence === impact.sequence)
-      return
-    sequence = impact.sequence
-    const target = surfaceContactAt(figure, state.frame, sequence)
-    const rig = fightRigOf(humanAnimationRig(figure)!)
-    contacts.push({
-      frame: state.frame,
-      gap: target ? (presentedStrikePoint(rig, state[side])?.distanceTo(target) ?? null) : null,
-    })
   }
   return { measure, frames, contacts }
 }

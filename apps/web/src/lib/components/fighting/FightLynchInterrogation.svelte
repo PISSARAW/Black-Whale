@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { hasBodyAndSoul, canAskLynchQuestion } from '$lib/fighting/lynchRules'
-  import { privateLynchReplies } from '$lib/fighting/lynchInterrogation'
+  import { hasBodyAndSoul, canAskLynchQuestion } from '@black-whale/clash/lynchRules'
+  import { privateLynchReplies } from '@black-whale/clash/lynchInterrogation'
   import { lynchReplyText } from '$lib/fighting/lynchPresentation'
-  import { LYNCH_QUESTIONS, type LynchQuestionId } from '$lib/fighting/lynchTypes'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { LYNCH_QUESTIONS, type LynchQuestionId } from '@black-whale/clash/lynchTypes'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

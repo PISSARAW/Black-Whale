@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { etaRoom } from '../visitLayout'
-import { buildEtaPassage } from './atlasPlaces/salle-eta'
-import { box } from './props'
+import { etaRoom } from '@black-whale/island-kit/visitLayout'
+import { buildEtaPassage } from '@black-whale/island-kit/three/atlasPlaces/salle-eta'
+import { box } from '@black-whale/island-kit/three/props'
 
 export function buildEtaStair() {
   const root = new THREE.Group()

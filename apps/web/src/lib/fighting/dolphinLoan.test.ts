@@ -1,11 +1,26 @@
-import { dolphinLoanAi } from './dolphinAi'
+import { dolphinLoanAi } from '@black-whale/clash/dolphinAi'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight, nextRound } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { performArsenalCommand, validArsenalCommand, arsenalOptions } from './retrospectiveArsenal'
-import { toggleEmperorTime, advanceEmperorClock } from './kurapikaActions'
-import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from './types'
-import { EMPEROR_BLACKOUT_THRESHOLD, EMPEROR_BLACKOUT_FRAMES } from './kurapika'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  tickFight,
+  nextRound,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import {
+  performArsenalCommand,
+  validArsenalCommand,
+  arsenalOptions,
+} from '@black-whale/clash/retrospectiveArsenal'
+import { toggleEmperorTime, advanceEmperorClock } from '@black-whale/clash/kurapikaActions'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FighterId,
+} from '@black-whale/clash/types'
+import { EMPEROR_BLACKOUT_THRESHOLD, EMPEROR_BLACKOUT_FRAMES } from '@black-whale/clash/kurapika'
 
 function frames(state: FightState, count: number): FightState {
   for (let i = 0; i < count; i++)

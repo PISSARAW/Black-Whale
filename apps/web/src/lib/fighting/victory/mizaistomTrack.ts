@@ -1,4 +1,4 @@
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const MIZAISTOM_TIMING = {
   warnings: [42, 258],

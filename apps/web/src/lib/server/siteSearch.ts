@@ -4,7 +4,7 @@ import { parseQuestion } from './question'
 import { effectiveLimit } from './effectiveLimit'
 import type { Section } from '$lib/search/sections'
 import type { Locale } from '$lib/i18n/config'
-import { foldSearch, searchWords } from '$lib/search/text'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 import type { SearchIntent, SearchResponse } from '$lib/search/types'
 import { normalizeSearchIntent } from './siteSearchFacets'
 import {

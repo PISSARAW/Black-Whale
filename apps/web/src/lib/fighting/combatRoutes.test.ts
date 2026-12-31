@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { combatRoute, COMBAT_ROUTES } from './combatRoutes'
+import { combatRoute, COMBAT_ROUTES } from '@black-whale/clash/combatRoutes'
 import {
   COMBAT_ROUTE_AIR_OPENING_FRAME,
   createCombatRouteFight,
   combatRouteAction,
   combatRouteInput,
   relocatePreparedPaper,
-} from './combatRouteFight'
-import { tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightState } from './types'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
+} from '@black-whale/clash/combatRouteFight'
+import { tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import {
   combatRouteContactId,
   combatRouteContacts,
@@ -61,7 +61,7 @@ function runRoute(id: string, options: { mirrored: boolean; corner: boolean; gap
   const contacts: Array<{ move: string | undefined; combo: number }> = []
   let index = 0
   let lastImpact = 0
-  for (let tick = 0; tick < 240 && contacts.length < combatRouteContacts(route).length; tick++) {
+  function attemptMove() {
     const move = moveForSlot(route.fighter, route.moves[index])
     if (
       move &&
@@ -83,20 +83,16 @@ function runRoute(id: string, options: { mirrored: boolean; corner: boolean; gap
         index++
       state = after
     }
+  }
+  for (let tick = 0; tick < 240 && contacts.length < combatRouteContacts(route).length; tick++) {
+    attemptMove()
     state = step(state, contacts.length > 0)
     if (state.impact && state.impact.sequence !== lastImpact) {
       const gained = state.impact.sequence - lastImpact
       lastImpact = state.impact.sequence
       if (state.impact.attacker === 'player') {
         if (route.recoveryFinish && index === route.moves.length) return { state, contacts }
-        if (state.impact.blocked)
-          throw Error(
-            `Guard escaped at ${state.frame}: ${JSON.stringify(contacts)}; ${state.player.attack?.moveId}`,
-          )
-        const total = state.impact.comboHits ?? 0
-        expect(total - contacts.length).toBe(gained)
-        for (let combo = total - gained + 1; combo <= total; combo++)
-          contacts.push({ move: combatRouteContactId(state.player.attack?.moveId), combo })
+        recordContacts(state, gained, contacts)
       }
     }
   }
@@ -118,3 +114,18 @@ describe('all forty fighters’ combat routes against guard after the first hit'
           expect(contacts.map((hit) => hit.combo)).toEqual(expected.map((_, index) => index + 1))
         })
 })
+
+function recordContacts(
+  state: FightState,
+  gained: number,
+  contacts: Array<{ move: string | undefined; combo: number }>,
+) {
+  if (state.impact!.blocked)
+    throw Error(
+      `Guard escaped at ${state.frame}: ${JSON.stringify(contacts)}; ${state.player.attack?.moveId}`,
+    )
+  const total = state.impact!.comboHits ?? 0
+  expect(total - contacts.length).toBe(gained)
+  for (let combo = total - gained + 1; combo <= total; combo++)
+    contacts.push({ move: combatRouteContactId(state.player.attack?.moveId), combo })
+}

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 /** A solid, local set piece makes phasing visible in every arena without changing collisions. */
 export function createHanzoPartition() {

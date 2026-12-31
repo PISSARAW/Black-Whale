@@ -3,12 +3,12 @@ import {
   fullFightReading,
   type FightReadingLimit,
 } from '$lib/fighting/readingLimit'
-import { beginFight, createFight, nextRound } from '$lib/fighting/engine'
-import { withKameos } from '$lib/fighting/kameos/state'
+import { beginFight, createFight, nextRound } from '@black-whale/clash/engine'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import { pvpConfigHash } from '$lib/fighting/pvp/config'
-import { fightReplayHash } from '$lib/fighting/fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { AuthoritativeClashMatch } from '$lib/fighting/pvp/serverMatch'
-import { pvpSnapshot } from '$lib/fighting/pvp/view'
+import { pvpSnapshot } from '@black-whale/clash/pvp/view'
 import { PVP_GRACE_MS, PVP_HEARTBEAT_MS, PVP_RULESET } from '$lib/fighting/pvp/types'
 import type {
   PvpInputPacket,
@@ -17,9 +17,9 @@ import type {
   PvpStatus,
   PvpView,
 } from '$lib/fighting/pvp/types'
-import type { FightSide } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 import { clashSeasons, type ClashSeasons, type RankedProfile } from './clashSeasons'
-import { spectatorSnapshot } from '$lib/fighting/pvp/spectator'
+import { spectatorSnapshot } from '@black-whale/clash/pvp/spectator'
 import type { ClashPvpTerminal } from './clashPvpTerminal'
 import { ClashRollbackRound } from './clashRollbackRound'
 import type { FrameMessage } from '$lib/fighting/pvp/rollback/session'

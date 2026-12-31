@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GUM_RESUSCITATION_STATUS } from '$lib/fighting/gumResuscitationPresentation'
+  import { GUM_RESUSCITATION_STATUS } from '@black-whale/clash/gumResuscitationPresentation'
   import FightDolphinPeople from './FightDolphinPeople.svelte'
   import FightJudgmentInterview from './FightJudgmentInterview.svelte'
   import FightDowsingInterview from './FightDowsingInterview.svelte'
@@ -10,11 +10,11 @@
     implantedJudgmentLabel,
     preparedJudgmentLabel,
   } from '$lib/fighting/judgmentPresentation'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { phoneGuidance } from '$lib/fighting/retrospectivePresentation'
-  import { arsenalOptions } from '$lib/fighting/retrospectiveArsenal'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { phoneGuidance } from '@black-whale/clash/retrospectivePresentation'
+  import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import FightMultiCombatStatus from './FightMultiCombatStatus.svelte'
   import FightPriorityStatus from './FightPriorityStatus.svelte'
   import FightGumNetwork from './FightGumNetwork.svelte'

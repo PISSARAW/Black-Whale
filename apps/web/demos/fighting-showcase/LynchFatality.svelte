@@ -5,8 +5,8 @@
   import { createLynchFilm } from './lynchFatalityFilm'
   import { LYNCH_DURATION, LYNCH_TIMING as T } from '../../src/lib/fighting/victory/lynchTiming'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   const query = new URLSearchParams(location.search)
   const target = FIGHTING_ROSTER.find((f) => f.id === query.get('target'))?.id ?? 'hisoka'
   const stageId = FIGHT_STAGES.find((stage) => stage.id === query.get('stage'))?.id ?? 'vip-casino'

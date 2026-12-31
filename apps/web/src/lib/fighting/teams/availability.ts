@@ -1,7 +1,7 @@
-import { atTeamGate, teamRelayBlock } from '../teamRelayRules'
-import type { FightSide, FightState } from '../types'
-import type { TeamSeat } from '../teamTypes'
-import { teamMemberAlive } from '../teamTypes'
+import { atTeamGate, teamRelayBlock } from '@black-whale/clash/teamRelayRules'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import type { TeamSeat } from '@black-whale/clash/teamTypes'
+import { teamMemberAlive } from '@black-whale/clash/teamTypes'
 export type TeamAssistBlock =
   'phase' | 'used' | 'relay' | 'reserve' | 'gate' | 'body' | 'commitment'
 export function teamAssistBlock(

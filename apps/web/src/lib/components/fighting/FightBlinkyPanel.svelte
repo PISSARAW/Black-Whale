@@ -5,8 +5,8 @@
     exposedBlinkyWounds,
     type BlinkyTarget,
     type BlinkyCommand,
-  } from '$lib/fighting/blinky'
-  import type { FightInput, FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/blinky'
+  import type { FightInput, FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let onTarget: (side: FightSide, target: BlinkyTarget) => void

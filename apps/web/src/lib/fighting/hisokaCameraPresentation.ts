@@ -1,7 +1,7 @@
-import { HISOKA_ACCENT_FRAMES } from './hisokaPresentation'
-import { gyoSight } from './nenPerception'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import { HISOKA_ACCENT_FRAMES } from '@black-whale/clash/hisokaPresentation'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function elasticEvent(detail: CameraDetail, state: FightState) {
   if (detail.eventId?.startsWith('hisoka.')) return true

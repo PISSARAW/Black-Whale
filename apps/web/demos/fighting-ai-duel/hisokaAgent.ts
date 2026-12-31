@@ -1,13 +1,13 @@
 import { hisokaInput } from './hisokaSenses'
-import { seesCombatBody } from '../../src/lib/fighting/fightCounterplay'
-import { canAct } from '../../src/lib/fighting/fightActorState'
-import { moveById, moveForSlot, canUseMovesetMove } from '../../src/lib/fighting/movesets'
-import { selectedGumLink } from '../../src/lib/fighting/bungeeNetwork'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
-import type { FighterMove } from '../../src/lib/fighting/movesetTypes'
-import type { ArsenalCommand } from '../../src/lib/fighting/retrospectiveTypes'
-import type { ReplayCommand } from '../../src/lib/fighting/fightReplayTypes'
-import type { FightInput, FightState, MoveAction, MoveSlot } from '../../src/lib/fighting/types'
+import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+import { canAct } from '@black-whale/clash/fightActorState'
+import { moveById, moveForSlot, canUseMovesetMove } from '@black-whale/clash/movesets'
+import { selectedGumLink } from '@black-whale/clash/bungeeNetwork'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import type { FightInput, FightState, MoveAction, MoveSlot } from '@black-whale/clash/types'
 
 export interface HisokaDecision {
   input: FightInput

@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove } from './engine'
-import { commandMary } from './bloodyMaryAction'
-import { advanceBloodyMary } from './bloodyMaryFrame'
-import { MARY_CAPACITY, maryState, type MaryCommand, type MaryDrop } from './bloodyMary'
-import { MARY_DISPERSAL_FRAMES } from './bloodyMaryReserve'
-import { vacuumMaryDrops } from './bloodyMaryVacuum'
-import { activeHitbox, attackData } from './frameData'
-import { projectileProfile } from './projectiles'
-import { EMPTY_INPUT, type FightProjectile, type FighterId, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, performMove } from '@black-whale/clash/engine'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { advanceBloodyMary } from '@black-whale/clash/bloodyMaryFrame'
+import {
+  MARY_CAPACITY,
+  maryState,
+  type MaryCommand,
+  type MaryDrop,
+} from '@black-whale/clash/bloodyMary'
+import { MARY_DISPERSAL_FRAMES } from '@black-whale/clash/bloodyMaryReserve'
+import { vacuumMaryDrops } from '@black-whale/clash/bloodyMaryVacuum'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { projectileProfile } from '@black-whale/clash/projectiles'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FighterId,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(rival: FighterId = 'hisoka'): FightState {
   const base = beginFight(

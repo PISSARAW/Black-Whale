@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { crabPatrol, gullPatrol, shoalPatrol, shorePoint, swimmingPoint } from '../soufrabiWildlife'
 import { distance } from '../terrain'
 import { coastalFish, harbourGull, shoreCrab } from './coastalAnimals'

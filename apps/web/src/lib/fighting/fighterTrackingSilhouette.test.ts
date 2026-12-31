@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Group, Mesh, MeshBasicMaterial, BoxGeometry } from 'three'
 import { createFighterTrackingSilhouettes } from './fighterTrackingSilhouette'
-import { createFight } from './engine'
+import { createFight } from '@black-whale/clash/engine'
 
 describe('optional fighter tracking silhouettes', () => {
   it('keeps an absorbed actor visible as a translucent marker without changing the engine snapshot', () => {

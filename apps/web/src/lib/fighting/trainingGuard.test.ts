@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { combatRoute } from './combatRoutes'
-import { createCombatRouteFight } from './combatRouteFight'
-import { tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { setTrainingDummy } from './trainingSession'
-import { prepareTrainingGuard } from './trainingGuard'
-import { EMPTY_INPUT } from './types'
+import { combatRoute } from '@black-whale/clash/combatRoutes'
+import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+import { tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { prepareTrainingGuard } from '@black-whale/clash/trainingGuard'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('training guard trials', () => {
   it('takes the first hit, then guards even after a dropped combo has reset its counter', () => {

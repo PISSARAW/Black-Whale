@@ -1,11 +1,11 @@
-import type { FightState } from './types'
-import { withRecoveryObservations } from './recoveryObservation'
-import { styleReactionFrames } from './styleMobility'
+import type { FightState } from '@black-whale/clash/types'
+import { withRecoveryObservations } from '@black-whale/clash/recoveryObservation'
+import { styleReactionFrames } from '@black-whale/clash/styleMobility'
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { hasRecoveryCancel, recoveryPunishOptions } from './recoveryPunish'
-import { attackData } from './frameData'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { hasRecoveryCancel, recoveryPunishOptions } from '@black-whale/clash/recoveryPunish'
+import { attackData } from '@black-whale/clash/frameData'
 function recovery(id: (typeof FIGHTING_ROSTER)[number]['id']): FightState {
   let s = beginFight(createFight('phinks', id, { mode: 'versus-local' }))
   s = {

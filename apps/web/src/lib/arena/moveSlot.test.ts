@@ -3,8 +3,8 @@ import { arenaMoveSlot, createHeldDirection } from './moveSlot'
 import { aiOpeningSlot, continueAiCombo } from './aiCombo'
 import { combatReducer, initialCombatState } from '../combat/reducer'
 import type { CombatState } from '../combat/types'
-import { FIGHTING_ROSTER } from '../fighting/roster'
-import { moveForSlot } from '../fighting/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 describe('Clash commands in first person', () => {
   it('reads direction and aim like Clash reads its stick', () => {

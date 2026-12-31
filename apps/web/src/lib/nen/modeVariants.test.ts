@@ -155,11 +155,14 @@ it.each(INFILTRATION_HATSU)(
       witnessId: guard.id,
       spaceId: id === 'bungee-gum' ? door.spaceId : guard.spaceId,
     })
-    if (role === 'theft') {
-      state = infiltrationReducer(state, { type: 'TARGET_HATSU', abilityId: 'secret-window' })
-      for (let i = 0; i < (id === 'skill-hunter' ? 4 : 3); i++) state = castHatsu(state)
-      expect(state.social?.borrowed?.abilityId).toBe('secret-window')
+    const prepareBorrowedPower = () => {
+      if (role === 'theft') {
+        state = infiltrationReducer(state, { type: 'TARGET_HATSU', abilityId: 'secret-window' })
+        for (let i = 0; i < (id === 'skill-hunter' ? 4 : 3); i++) state = castHatsu(state)
+        expect(state.social?.borrowed?.abilityId).toBe('secret-window')
+      }
     }
+    prepareBorrowedPower()
     expect(planHatsu(state).available).toBe(true)
     const next = castHatsu(state)
     expect(next.hatsu.aura).toBeLessThan(state.hatsu.aura)

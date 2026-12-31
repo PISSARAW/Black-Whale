@@ -1,7 +1,7 @@
 import { getContext, setContext } from 'svelte'
 import type { PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three'
 import { floorOf, spaceAt, type TierPlan } from './blueprint'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { BuiltTierView } from './TierView'
 import type { WalkExit } from './walkExits'
 import { distance, floorRoute } from './floorRoute'
@@ -10,7 +10,7 @@ import { pathLength } from './visitDirections'
 import { VisitCinema } from './visitCinema.svelte'
 import { VisitLens } from './visitLens.svelte'
 import { angleGap } from './reporting'
-import { TAP_SLOP } from './sceneOptics'
+import { TAP_SLOP } from '@black-whale/scene-kit/tour/sceneOptics'
 import { pointInPolygon, structureFootprint } from './geometry'
 
 export interface ViewPose {

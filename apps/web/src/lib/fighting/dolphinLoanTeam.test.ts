@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, performAuraAttack, tickFight } from './engine'
+import { beginFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { performArsenalAction } from './arsenalExecution'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { toggleEmperorTime, advanceEmperorClock } from './kurapikaActions'
-import { teamRelayReady } from './teamRelayRules'
-import { EMPTY_INPUT, type FightState } from './types'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { toggleEmperorTime, advanceEmperorClock } from '@black-whale/clash/kurapikaActions'
+import { teamRelayReady } from '@black-whale/clash/teamRelayRules'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function cast(state: FightState): FightState {
   return performAuraAttack({

@@ -1,8 +1,8 @@
-import { isAirPursuit } from './directionalChain'
-import type { CinematicDirection } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
-import { fightImpactPunctuation } from './fightImpactPunctuation'
-import { FEITAN_FINAL_REVERSAL } from './feitanSignatureImpact'
+import { isAirPursuit } from '@black-whale/clash/directionalChain'
+import type { CinematicDirection } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import { fightImpactPunctuation } from '@black-whale/clash/fightImpactPunctuation'
+import { FEITAN_FINAL_REVERSAL } from '@black-whale/clash/feitanSignatureImpact'
 
 export interface CombatCameraAccent {
   push: number

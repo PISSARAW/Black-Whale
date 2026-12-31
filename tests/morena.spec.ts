@@ -69,11 +69,13 @@ test.describe("Morena's negotiation critical path", () => {
     const start = page.getByRole('button', { name: 'Sit down opposite Morena', exact: true })
     await expect(start).toBeVisible()
     await expect(page.getByTestId('morena-lab')).toHaveCount(0)
-    if (isMobile) {
-      const box = await start.boundingBox()
-      const viewport = page.viewportSize()
-      expect(box && viewport && box.y + box.height).toBeLessThanOrEqual(viewport?.height ?? 0)
-    }
+    await test.step('Check the start button fits on mobile', async () => {
+      if (isMobile) {
+        const box = await start.boundingBox()
+        const viewport = page.viewportSize()
+        expect(box && viewport && box.y + box.height).toBeLessThanOrEqual(viewport?.height ?? 0)
+      }
+    })
 
     const action = await enterGame(page, isMobile)
     const heading = action.getByRole('heading', { level: 2 })

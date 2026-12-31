@@ -7,8 +7,8 @@
   import FightKameoCall from '$lib/components/fighting/FightKameoCall.svelte'
   import { createCombatSchool, advanceCombatSchool } from '$lib/fighting/combatSchool'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { EMPTY_INPUT, type FightState } from '$lib/fighting/types'
-  import { KAMEO_COMBO_LESSONS } from '$lib/fighting/kameos/comboLessons'
+  import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+  import { KAMEO_COMBO_LESSONS } from '@black-whale/clash/kameos/comboLessons'
   import { runKameoComboScenario } from '$lib/fighting/kameos/comboScenarios'
   const school = createCombatSchool()
   const match = createFightMatchRuntime(undefined, { record: false })

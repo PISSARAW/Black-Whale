@@ -7,12 +7,12 @@ import {
 } from './illumiCorpseTestSetup'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { applyAuraContext } from './nen'
-import { arsenalOptions } from './retrospectiveArsenal'
-import { privatePvpState } from './pvp/view'
-import { nextRound } from './engine'
-import { EMPTY_INPUT, type FightSide } from './types'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { nextRound } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
 
 describe('corpse control owns actual embedded metal and its original Nen source', () => {
   it('enforces an existing Judgment clause before paying or inserting metal', () => {

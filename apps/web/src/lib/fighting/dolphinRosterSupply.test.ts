@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { captureDolphinAura } from './dolphinAura'
-import { performDolphinLoan, advanceLoanGuest } from './dolphinLoan'
-import { advanceRosterGuestActors } from './rosterGuestActors'
-import { createKurapika } from './kurapika'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { fightReplayHash } from './fightReplayHash'
-import { toggleEmperorTime } from './kurapikaActions'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { performDolphinLoan, advanceLoanGuest } from '@black-whale/clash/dolphinLoan'
+import { advanceRosterGuestActors } from '@black-whale/clash/rosterGuestActors'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function loan(side: FightSide, amount = 80): FightState {
   const state = beginFight(

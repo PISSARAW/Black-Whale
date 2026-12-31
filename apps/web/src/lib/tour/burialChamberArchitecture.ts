@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { floorOf, ceilingOf, type TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export const BURIAL_SPACE = 'tier-1-princes-burial-chamber-rotunda'
 

@@ -1,4 +1,4 @@
-import type { ActorCue, Point, Shot } from './types'
+import type { ActorCue, Point, Shot } from '../../src/lib/scenery/arena/types'
 
 const cameras: Record<string, Shot['camera']> = {
   '353.04': {

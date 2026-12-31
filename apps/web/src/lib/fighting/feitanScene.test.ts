@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFeitanScene } from './feitanScene'
-import { createPainPacker } from './feitanPain'
-import { createRisingSun } from './feitanSun'
-import { createFightState } from './fightState'
+import { createFeitanScene } from '@black-whale/clash/feitanScene'
+import { createPainPacker } from '@black-whale/clash/feitanPain'
+import { createRisingSun } from '@black-whale/clash/feitanSun'
+import { createFightState } from '@black-whale/clash/fightState'
 
 describe('Pain Packer presentation', () => {
   it('attaches the outfit to the current rig and keeps the heat boundary fixed in world space', () => {

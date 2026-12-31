@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { performAuraAttack } from './engine'
+import { performAuraAttack } from '@black-whale/clash/engine'
 import {
   maskPaper,
   paperSetup,
@@ -9,10 +9,10 @@ import {
   note,
   paperId,
 } from './paperDocumentTestSetup'
-import { createPaperDocumentScene } from './paperDocumentScene'
-import { paperTextureAi } from './paperTextureAi'
-import { privatePvpState } from './pvp/view'
-import { canReadDocument } from './paperDocumentReading'
+import { createPaperDocumentScene } from '@black-whale/clash/paperDocumentScene'
+import { paperTextureAi } from '@black-whale/clash/paperTextureAi'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { canReadDocument } from '@black-whale/clash/paperDocumentReading'
 
 describe('document contact, sight, AI and posed physical presentation', () => {
   it('delivers a silent visual message through Judgment’s actual recipient rule', () => {

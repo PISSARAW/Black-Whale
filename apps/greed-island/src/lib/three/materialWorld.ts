@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { CardCue } from '../cards/effects/stage'
 import type { MaterialMotion, MaterialPresentation } from '../cards/effects/materialPresentation'
-import { disposeMeshes } from './disposeMeshes'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 import { gestureFor } from './materialGestures'
 import { builders, type Frame } from './materialAnimations'
 

@@ -3,7 +3,7 @@ import * as T from 'three'
 import type { VictoryContext } from './types'
 import type { ThetaVictoryPose } from './thetaPose'
 import { THETA_TIMING } from './thetaPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 const slideTravel = (since: number) => (since >= 0 ? Math.max(0, 1 - since / 10) * 0.035 : 0)
 

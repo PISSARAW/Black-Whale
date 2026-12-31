@@ -5,14 +5,14 @@ import {
   towerStairRails,
   towerSteps,
   towerWalls,
-} from '../harborInteriors'
-import { offset } from '../placeLayout'
+} from '@black-whale/island-kit/harborInteriors'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { Building } from '../worldBuildings'
-import { buildElenaTerminal } from './atlasPlaces/bureau-quai-tour-elena'
-import { atlasKit } from './atlasKit'
+import { buildElenaTerminal } from '@black-whale/island-kit/three/atlasPlaces/bureau-quai-tour-elena'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { markAtlasModel } from './atlasPlacement'
 import { interiorPortal } from './interiorPortals'
-import { guideSign } from './props'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import { foundationHeight, groundHeight, worldPoint } from './terrainSurface'
 
 type Kit = ReturnType<typeof atlasKit>

@@ -1,5 +1,5 @@
 import { applyGrade, LENS_DEFAULTS, LENS_OFF } from '$lib/tour/postGrade'
-import { refractionAmount } from '$lib/tour/auraRefraction'
+import { refractionAmount } from '@black-whale/scene-kit/tour/auraRefraction'
 import type { SceneRuntime } from '$lib/tour/TourRenderer'
 import type { TourRenderContext } from './TourRenderContext'
 

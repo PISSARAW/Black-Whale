@@ -1,6 +1,6 @@
 import type { PerspectiveCamera, WebGLRenderer } from 'three'
 import type { StagePost } from './stagePost'
-import { fightPixelRatio, type FightGraphics } from './fightGraphics'
+import { fightPixelRatio, type FightGraphics } from '@black-whale/clash/fightGraphics'
 
 /** Canvas resize is independent of poses and input prediction. */
 export function resizeFightCanvas(options: {

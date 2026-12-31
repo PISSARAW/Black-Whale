@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove } from './engine'
-import { moveById, moveForAction, moveForSlot, movesetFor } from './movesets'
-import { REPLAY_RULESET } from './fightReplayTypes'
-import { EMPTY_INPUT, type FighterId } from './types'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { moveById, moveForAction, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
+import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
 
 describe('priority signature moves and contextual follow-ups', () => {
   it('uses the current replay ruleset', () => {

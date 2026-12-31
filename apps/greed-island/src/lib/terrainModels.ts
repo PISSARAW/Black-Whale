@@ -6,13 +6,13 @@ import {
   rubicuta,
   soufrabi,
   type Point,
-} from './geography'
+} from '@black-whale/island-kit/geography'
 import { atlasDistrictObstacle } from './three/atlasDistrictCollisions'
 import { shelterObstacle } from './conicalShelters'
 export { shelterSites } from './conicalShelters'
-import { offset } from './placeLayout'
-import { nickes } from './narrativeInteriors'
-import { localLandmarks } from './localLandmarks'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { nickes } from '@black-whale/island-kit/narrativeInteriors'
+import { localLandmarks } from '@black-whale/island-kit/localLandmarks'
 import { bunzenVergeTrees } from './bunzenApproach'
 import { limeiroTrailCart } from './limeiroApproach'
 import { masadoraTrailTrees } from './masadoraApproach'

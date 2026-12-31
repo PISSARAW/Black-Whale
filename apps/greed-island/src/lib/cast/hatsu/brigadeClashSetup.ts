@@ -1,6 +1,6 @@
-import { designateBlinkyTarget } from '../../../../../web/src/lib/fighting/blinky'
-import { createChrolloBook } from '../../../../../web/src/lib/fighting/chrolloBook'
-import type { FightProjectile, FightState } from '../../../../../web/src/lib/fighting/types'
+import { designateBlinkyTarget } from '@black-whale/clash/blinky'
+import { createChrolloBook } from '@black-whale/clash/chrolloBook'
+import type { FightProjectile, FightState } from '@black-whale/clash/types'
 
 export function withBlinkyDebris(state: FightState): FightState {
   const start = designateBlinkyTarget(state, 'player', 'stone')

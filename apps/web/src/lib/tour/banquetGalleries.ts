@@ -4,7 +4,7 @@ import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { galleryFront, galleryParapetStart } from './banquetWallLayout'
 import { banquetRails, stairRailSides } from './banquetWalkLayout'
 export { galleryParapetStart } from './banquetWallLayout'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const STONE = 0xc9c4b2
 const EDGE = 0xe2dac4

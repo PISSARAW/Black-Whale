@@ -8,7 +8,7 @@ import type { Ship } from './blueprint'
 import { paceOf } from './cast/pain'
 import type { Heading, Stood, TourWorld } from './cast/types'
 import { distanceTo, pointInPolygon } from './geometry'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** A room as the walk should name it after soul or sign exchanges. */
 export function identityOf(ship: Ship, world: TourWorld, space: Space): Space {

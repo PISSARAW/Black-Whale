@@ -1,10 +1,10 @@
-import { airPursuitTechnique } from '$lib/fighting/airPursuitTechniques'
-import { prepareCombatRoute, type CombatRouteSetup } from '$lib/fighting/combatRouteSetup'
-import { beginFight, createFight, performMove } from '$lib/fighting/engine'
-import { moveById } from '$lib/fighting/movesets'
-import { FIGHTING_ROSTER, fighterDefinition } from '$lib/fighting/roster'
-import { performHunterInterview } from '$lib/fighting/skillHunterAcquisition'
-import { EMPTY_INPUT, type FightState, type FighterId } from '$lib/fighting/types'
+import { airPursuitTechnique } from '@black-whale/clash/airPursuitTechniques'
+import { prepareCombatRoute, type CombatRouteSetup } from '@black-whale/clash/combatRouteSetup'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { moveById } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER, fighterDefinition } from '@black-whale/clash/roster'
+import { performHunterInterview } from '@black-whale/clash/skillHunterAcquisition'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 import { followPursuit, launch, prepare, step } from './scenarios'
 
 export const rosterPursuitIds = [
@@ -102,10 +102,7 @@ function attempt(id: FighterId, options: RouteOptions) {
   const result = followPursuit(states, offset, special ? 'special' : 'light')
   if (!result) return null
   const contact = states[result.contact]
-  const move = states
-    .slice(launchFrame)
-    .find((state) => state.player.attack?.directionalChain?.startsWith('pursuit'))?.player.attack
-  const moveId = move?.moveId ?? null
+  const { move, moveId } = pursuitMove(states, launchFrame)
   const hits = contact.impact?.comboHits ?? 0
   const impacts = contactLog(states)
   for (let f = 0; f < 18; f++) states.push(step(states.at(-1)!))
@@ -120,7 +117,7 @@ function attempt(id: FighterId, options: RouteOptions) {
     impacts,
     moveId,
     name: fighterDefinition(id).name,
-    technique: moveById(moveId ?? undefined)?.nameFr ?? 'Poursuite légère',
+    technique: pursuitLabel(moveId),
     condition: special ? PREMISES[id] : 'Léger aérien',
     special: move?.directionalChain === 'pursuit-technique',
   }
@@ -167,4 +164,16 @@ function contactLog(states: FightState[]) {
     if (!state.impact || state.impact.sequence === states[index - 1]?.impact?.sequence) return []
     return [{ index, side: state.impact.attacker, hits: state.impact.comboHits }]
   })
+}
+
+function pursuitLabel(moveId: string | null) {
+  return moveById(moveId ?? undefined)?.nameFr ?? 'Poursuite légère'
+}
+
+function pursuitMove(states: FightState[], launchFrame: number) {
+  const move = states
+    .slice(launchFrame)
+    .find((state) => state.player.attack?.directionalChain?.startsWith('pursuit'))?.player.attack
+  const moveId = move?.moveId ?? null
+  return { move, moveId }
 }

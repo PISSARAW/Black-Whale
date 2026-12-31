@@ -1,6 +1,6 @@
 import * as T from 'three'
-import type { HumanAnimationLayer } from '$lib/tour/humanAnimation'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { createCreatureModel } from '../../bestiary/models'
 import { createCreatureMotion } from '../../bestiary/motion'
 import {

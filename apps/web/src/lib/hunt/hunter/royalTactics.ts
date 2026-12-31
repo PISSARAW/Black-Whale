@@ -1,4 +1,4 @@
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { EN_COST } from '../nen/en'
 import { spend } from '../aura'
 import type { NavGraph } from '../navmesh'

@@ -1,9 +1,14 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT } from './types'
-import { readNenBudget, withNenBudgets, nenBodyOutput, nenOutputAllows } from './nenBudget'
-import { nenDamageFactor } from './nen'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import {
+  readNenBudget,
+  withNenBudgets,
+  nenBodyOutput,
+  nenOutputAllows,
+} from '@black-whale/clash/nenBudget'
+import { nenDamageFactor } from '@black-whale/clash/nen'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s has independent reserve, output and current commitments',

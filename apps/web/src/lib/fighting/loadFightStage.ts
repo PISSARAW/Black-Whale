@@ -1,7 +1,7 @@
 import { createFightPost, createFightRenderResources } from './fightRenderer'
-import type { FightGraphics } from './fightGraphics'
-import type { FightStageId } from './stages'
-import type { FightState } from './types'
+import type { FightGraphics } from '@black-whale/clash/fightGraphics'
+import type { FightStageId } from '@black-whale/clash/stages'
+import type { FightState } from '@black-whale/clash/types'
 
 interface StageOptions {
   canvas: HTMLCanvasElement

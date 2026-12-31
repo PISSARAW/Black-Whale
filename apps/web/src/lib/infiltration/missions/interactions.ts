@@ -1,5 +1,5 @@
 import type { InfiltrationState, WitnessId } from '../state'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { createTrace } from '../traces'
 import { ACTION_BY_KIND, objectivesPermitExtraction, setObjective } from './objectives'
 import type { MissionObjectiveAction } from './objectives'

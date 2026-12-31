@@ -1,7 +1,10 @@
 import { expect, it } from 'vitest'
 import { Group } from 'three'
-import { beginHumanJointFrame, endHumanJointFrame } from './humanJointMotion'
-import { keepHumanJoint } from './humanJointLimits'
+import {
+  beginHumanJointFrame,
+  endHumanJointFrame,
+} from '@black-whale/scene-kit/tour/humanJointMotion'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
 
 it('bounds a phase cut once per displayed frame, freezes in pause and releases its reference', () => {
   const shoulder = new Group()

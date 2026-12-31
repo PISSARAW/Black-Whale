@@ -2,7 +2,7 @@ import { readDataFile } from './data-files'
 import { readIdentityRevealChapter, readCharacterCatalogue } from './character-visibility'
 import { relations } from './warRelations'
 import { royalApartments, royalHouseholds, royalNote } from './royalRegister'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { Locale } from '$lib/i18n/config'
 
 type Stop = { location: string; fromChapterId: string; certainty?: string; outsideDoorOf?: string }

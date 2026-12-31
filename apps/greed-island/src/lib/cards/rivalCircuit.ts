@@ -1,4 +1,11 @@
-import { aiai, antokiba, dorias, masadora, rubicuta, shiso } from '../geography'
+import {
+  aiai,
+  antokiba,
+  dorias,
+  masadora,
+  rubicuta,
+  shiso,
+} from '@black-whale/island-kit/geography'
 
 export const roamingRivals = [
   {

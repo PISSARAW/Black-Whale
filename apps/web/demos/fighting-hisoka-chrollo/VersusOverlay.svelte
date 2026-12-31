@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Shot } from '../fighting-chrollo-intro/timeline'
   import type { BuiltSegment, HeroConfig } from '../fighting-chrollo-intro/hero'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
 
   /**
    * Tournament HUD for a duel: life with a damage trail, aura, timer, combo counters,

@@ -1,6 +1,6 @@
 import { createExtraBodyScenes } from '../rosterGuestScene'
 import type { ProjectionSceneOptions } from '../hanzoProjectionScene'
-import type { FightState } from '../types'
+import type { FightState } from '@black-whale/clash/types'
 import { createKameoScene } from './scene'
 
 /**

@@ -1,8 +1,8 @@
-import { FIGHT_FPS } from '../fightClock'
-import type { FightSide, FightState } from '../types'
-import { KAMEO_CATALOGUE } from './catalogue'
-import type { KameoRole } from './catalogue'
-import type { KameoId, KameoSlot } from './types'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import { KAMEO_CATALOGUE } from '@black-whale/clash/kameos/catalogue'
+import type { KameoRole } from '@black-whale/clash/kameos/catalogue'
+import type { KameoId, KameoSlot } from '@black-whale/clash/kameos/types'
 
 type Language = 'fr' | 'en'
 

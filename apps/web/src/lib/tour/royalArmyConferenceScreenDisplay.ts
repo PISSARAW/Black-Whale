@@ -4,7 +4,7 @@ import {
   ARMY_SCREEN,
   RoyalArmyConferenceSurface,
 } from './royalArmyConferenceDetailSurface'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 /** Blank framed surfaces; no tactical imagery or legible annotations appear in the inspected panels. */
 function blankBoard(into: BanquetDetailBuilder, structure: Structure, floor: number): void {

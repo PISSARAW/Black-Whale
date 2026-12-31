@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import {
   advanceCausalObjectLedger,
   beginCausalObjectLedger,
   recordObjectTouch,
-} from './causalObjectLedger'
+} from '@black-whale/clash/causalObjectLedger'
 
 describe('causal object ledger', () => {
   it('keeps origin, motion, touch and destruction as a bounded causal history', () => {

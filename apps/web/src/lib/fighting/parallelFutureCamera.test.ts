@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createSolarShowcase } from '../../../demos/fighting-showcase/solarChoreography'
-import { tickFight } from './engine'
-import { EMPTY_INPUT } from './types'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { parallelFutureCamera } from './parallelFutureCamera'
 
 describe('Laplace Demon prediction inset', () => {

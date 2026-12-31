@@ -1,16 +1,21 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { moveForSlot } from './movesets'
-import { attackData } from './frameData'
-import { blinkyStrikeArc } from './shizukuStrikeMotion'
-import { shizukuCombatSlots } from './shizukuCombatAi'
-import { moveShizukuOpponent } from './shizukuFootwork'
-import { supportBlinkyGrip } from './shizukuGrip'
-import { blinkyBloodReady } from './blinky'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { EMPTY_INPUT, type FightProjectile, type FightState, type MoveSlot } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import { blinkyStrikeArc } from '@black-whale/clash/shizukuStrikeMotion'
+import { shizukuCombatSlots } from '@black-whale/clash/shizukuCombatAi'
+import { moveShizukuOpponent } from '@black-whale/clash/shizukuFootwork'
+import { supportBlinkyGrip } from '@black-whale/clash/shizukuGrip'
+import { blinkyBloodReady } from '@black-whale/clash/blinky'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 const STRIKES: MoveSlot[] = [
   'standingLight',

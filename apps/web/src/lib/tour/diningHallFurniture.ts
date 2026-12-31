@@ -1,6 +1,6 @@
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
 import { DINING_TABLE_SOURCE } from './diningVisit'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const TABLE_TOP = 0x4d3f2e
 export const TABLE_EDGE = 0x362c20

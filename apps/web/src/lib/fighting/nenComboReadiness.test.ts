@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest'
-import { createFight, beginFight, performAuraAttack } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { moveForSlot, canUseMovesetMove } from './movesets'
-import { nenFollowupReadiness } from './nenComboReadiness'
-import { focusNenZone } from './nenAdvanced'
-import { advanceNenTransfer } from './nenTransfer'
-import { canCancel } from './duelMoves'
-import { usesVoluntaryNen } from './nenActionRules'
+import { createFight, beginFight, performAuraAttack } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { moveForSlot, canUseMovesetMove } from '@black-whale/clash/movesets'
+import { nenFollowupReadiness } from '@black-whale/clash/nenComboReadiness'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { advanceNenTransfer } from '@black-whale/clash/nenTransfer'
+import { canCancel } from '@black-whale/clash/duelMoves'
+import { usesVoluntaryNen } from '@black-whale/clash/nenActionRules'
 
 it.each(FIGHTING_ROSTER.map(({ id }) => id))(
   '%s keeps physical continuations while Nen waits for a real transfer',

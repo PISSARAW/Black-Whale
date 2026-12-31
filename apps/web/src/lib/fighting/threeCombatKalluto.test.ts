@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { advanceKallutoPaper } from './kallutoFrames'
-import { launchKallutoPaper, travelKallutoPaper } from './kallutoFlight'
-import { attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { paperAvailable } from './kallutoPaper'
-import type { FightState } from './types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { advanceKallutoPaper } from '@black-whale/clash/kallutoFrames'
+import { launchKallutoPaper, travelKallutoPaper } from '@black-whale/clash/kallutoFlight'
+import { attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { paperAvailable } from '@black-whale/clash/kallutoPaper'
+import type { FightState } from '@black-whale/clash/types'
 
 function ready(): FightState {
   const s = beginFight(

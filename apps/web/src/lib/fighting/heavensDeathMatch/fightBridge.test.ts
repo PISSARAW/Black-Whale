@@ -1,17 +1,22 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, opponentAttack, tickFight } from '../engine'
-import { FIXED_STEP } from '../fightClock'
-import { createFightEnvironment } from '../fightEnvironment'
-import { EMPTY_INPUT, type FightState } from '../types'
-import { withKameos } from '../kameos/state'
-import { chrolloInStands, deathMatchBodyPosition, hallToLane, laneToHall } from './fightBridge'
+import { beginFight, createFight, opponentAttack, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import {
+  chrolloInStands,
+  deathMatchBodyPosition,
+  hallToLane,
+  laneToHall,
+} from '@black-whale/clash/heavensDeathMatch/fightBridge'
 import { duelFormat, historicalEnvironment, historicalSeats } from './historicalSetup'
-import { DEATH_MATCH_FORMAT } from './loadout'
+import { DEATH_MATCH_FORMAT } from '@black-whale/clash/heavensDeathMatch/loadout'
 import { parseDeathMatchOptions } from './optionsCodec'
 import { buildCrowdScene } from './render/crowdScene'
-import { createCrowd } from './crowd/create'
-import { decapitate } from './crowd/heads'
+import { createCrowd } from '@black-whale/clash/heavensDeathMatch/crowd/create'
+import { decapitate } from '@black-whale/clash/heavensDeathMatch/crowd/heads'
 
 function historicalFight(chrolloSide: 'player' | 'opponent' = 'opponent'): FightState {
   const seats = historicalSeats(chrolloSide)

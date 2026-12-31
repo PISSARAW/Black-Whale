@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove } from '../engine'
-import { advanceRematchVow, applyRematchVow } from './rematchVow'
-import { emptyCareer } from './types'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { advanceRematchVow, applyRematchVow } from '@black-whale/clash/career/rematchVow'
+import { emptyCareer } from '@black-whale/clash/career/types'
 
 describe('career rematch vows', () => {
   it('activates only against the pledged opponent and punishes a retreat', () => {

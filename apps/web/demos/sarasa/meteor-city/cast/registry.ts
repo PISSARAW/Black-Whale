@@ -1,8 +1,8 @@
-import { foundersKuroro } from './foundersKuroro'
-import { foundersUvo } from './foundersUvo'
-import { foundersMachi } from './foundersMachi'
+import { foundersKuroro } from '../../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
+import { foundersUvo } from '../../../../src/lib/scenery/meteor-city/cast/foundersUvo'
+import { foundersMachi } from '../../../../src/lib/scenery/meteor-city/cast/foundersMachi'
 import { namedSupporting } from './namedSupporting'
-import { ensembleSupporting } from './ensembleSupporting'
+import { ensembleSupporting } from '../../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
 import { cleanRangers } from './cleanRangers'
 
 export const founders = [...foundersKuroro, ...foundersUvo, ...foundersMachi]

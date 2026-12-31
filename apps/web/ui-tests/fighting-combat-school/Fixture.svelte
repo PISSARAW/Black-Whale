@@ -4,13 +4,17 @@
   import * as THREE from 'three'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { COMBAT_ROUTES, combatRoutesFor, type CombatFighter } from '$lib/fighting/combatRoutes'
-  import { createCombatRouteFight } from '$lib/fighting/combatRouteFight'
+  import {
+    COMBAT_ROUTES,
+    combatRoutesFor,
+    type CombatFighter,
+  } from '@black-whale/clash/combatRoutes'
+  import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
   import { createCombatSchool, advanceCombatSchool } from '$lib/fighting/combatSchool'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT } from '$lib/fighting/types'
-  import { fightWorldX, fightWorldY } from '$lib/fighting/fightCoordinates'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT } from '@black-whale/clash/types'
+  import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
   import { benchmarkCombat, benchmarkCamera, distribution } from './performance'
   let state = createCombatRouteFight(COMBAT_ROUTES[0])
   let comfort = defaultFightComfort()

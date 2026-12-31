@@ -1,21 +1,28 @@
-import { performAuraAttack } from '../engine'
-import { performArsenalAction } from '../arsenalExecution'
-import { performTrainingAction } from '../trainingAction'
-import { unpackReplayInput } from '../fightReplayInput'
-import { fightAcceptsCommands } from '../fightOutcome'
-import { toggleEmperorTime } from '../kurapikaActions'
-import { performEasterEgg, runOutsideEasterEgg } from '../easterEggs'
-import { callHanzoBody } from '../hanzoBodyCall'
-import { speakBattleWords } from '../battleConversation'
-import { designateBlinkyTarget, selectBlinkyCommand } from '../blinky'
-import { paperAvailable, selectPaperCommand, selectPaperTarget } from '../kallutoPaper'
-import { composeBashoPoem } from '../bashoAction'
-import { commandMary } from '../bloodyMaryAction'
-import { offerMoonlightContract, respondMoonlightContract } from '../moonlightContract'
-import { askLynchQuestion } from '../lynchAction'
-import { BATTLE_MOVES } from '../battleCantabileTypes'
-import { observeFightCommand } from '../commandFeedback'
-import type { FightSide, FightState } from '../types'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import { fightAcceptsCommands } from '@black-whale/clash/fightOutcome'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { performEasterEgg, runOutsideEasterEgg } from '@black-whale/clash/easterEggs'
+import { callHanzoBody } from '@black-whale/clash/hanzoBodyCall'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { designateBlinkyTarget, selectBlinkyCommand } from '@black-whale/clash/blinky'
+import {
+  paperAvailable,
+  selectPaperCommand,
+  selectPaperTarget,
+} from '@black-whale/clash/kallutoPaper'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import {
+  offerMoonlightContract,
+  respondMoonlightContract,
+} from '@black-whale/clash/moonlightContract'
+import { askLynchQuestion } from '@black-whale/clash/lynchAction'
+import { BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+import { observeFightCommand } from '@black-whale/clash/commandFeedback'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { PvpCommand } from './types'
 
 export function applyPvpCommand(

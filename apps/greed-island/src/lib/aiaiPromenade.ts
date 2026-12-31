@@ -1,4 +1,4 @@
-import { aiaiPromenadeGate, type Point } from './geography'
+import { aiaiPromenadeGate, type Point } from '@black-whale/island-kit/geography'
 
 export const aiaiTrailTrees = [
   { center: { x: 120.5, y: 481.8 }, height: 3.8 },

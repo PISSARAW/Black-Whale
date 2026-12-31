@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
 export const CONVERT_CONTACT_SECONDS = 1.93
 export const CONVERT_END_SECONDS = 2.79

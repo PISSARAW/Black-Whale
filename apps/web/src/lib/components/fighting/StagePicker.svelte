@@ -1,7 +1,7 @@
 <script lang="ts">
   import { preloadFightStage } from '$lib/fighting/stageScenery'
-  import { FIGHT_STAGES, type FightStageId } from '$lib/fighting/stages'
-  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
+  import { FIGHT_STAGES, type FightStageId } from '@black-whale/clash/stages'
+  import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
   import FightLsdfSetup from './FightLsdfSetup.svelte'
 
   export let environment: FightEnvironment

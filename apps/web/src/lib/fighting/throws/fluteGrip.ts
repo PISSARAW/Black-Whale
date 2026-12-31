@@ -1,12 +1,12 @@
 import { Vector3 } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { hasMelodyFlute, melodyNenActive, canHear } from '../melodyRules'
-import { createVisitHatsuModel } from '../visitHatsuModel'
-import { fightRigOf } from '../fightRig'
-import { reachLimb } from '../fightLimbReach'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState, FightSide } from '../types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { hasMelodyFlute, melodyNenActive, canHear } from '@black-whale/clash/melodyRules'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { reachLimb } from '@black-whale/clash/fightLimbReach'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 /** A scene-owned representation of the equipped flute leaves the native concert rig intact. */
 export function createThrowFluteGrip(options: EffectSceneOptions) {

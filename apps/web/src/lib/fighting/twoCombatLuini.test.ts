@@ -6,20 +6,25 @@ import {
   performAuraAttack,
   tickFight,
   nextRound,
-} from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { arsenalOptions, validArsenalCommand } from './retrospectiveArsenal'
-import { createFightEnvironment } from './fightEnvironment'
-import { updateEntity } from './preparationWorld'
-import { luiniAnchor, advanceLuiniAnchors } from './luiniSpatial'
-import { luiniArsenalAi } from './luiniArsenal'
-import { hurtboxes, attackData, boxesOverlap } from './frameData'
-import { canMove } from './fightActorState'
-import { resolveFightImpacts } from './combatImpact'
-import { privatePvpState } from './pvp/view'
-import { speakPaperWords } from './kallutoListening'
-import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { arsenalOptions, validArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import { luiniAnchor, advanceLuiniAnchors } from '@black-whale/clash/luiniSpatial'
+import { luiniArsenalAi } from '@black-whale/clash/luiniArsenal'
+import { hurtboxes, attackData, boxesOverlap } from '@black-whale/clash/frameData'
+import { canMove } from '@black-whale/clash/fightActorState'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FighterId,
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function duel(id: FighterId = 'luini'): FightState {
   const environment = createFightEnvironment({

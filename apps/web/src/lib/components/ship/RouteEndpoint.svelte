@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import { locale } from '$lib/i18n'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import type { RoutePlace } from '$lib/shipRoutes'
   import { deckName } from '../map/guidance'
   import { findEntries, type ShipEntry } from './voyageSearch'

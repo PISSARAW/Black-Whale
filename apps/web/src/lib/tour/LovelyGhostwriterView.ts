@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { buildGhostwriterApparition } from './ghostwriterApparition'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
 export interface GhostwriterCue {
   sequence: number

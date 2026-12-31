@@ -1,4 +1,4 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { clearActorRoute, makeLocalPatrol, openGround } from './localPatrol'
 import { shisoPoints } from './shisoTraffic'
 import { distance } from './terrain'

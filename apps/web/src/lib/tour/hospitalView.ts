@@ -6,7 +6,7 @@ import { dressHospitalHallArchitecture } from './hospitalHallArchitecture'
 import { dressHospitalResearch } from './hospitalResearchArchitecture'
 import { dressHospitalStaff } from './hospitalStaffArchitecture'
 import { dressHospitalSupplies } from './hospitalSuppliesArchitecture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const HOSPITAL_CLINIC = 'tier-3-central-hospital-clinic'
 export const HOSPITAL_SUPPLIES = 'tier-3-central-hospital-supplies'

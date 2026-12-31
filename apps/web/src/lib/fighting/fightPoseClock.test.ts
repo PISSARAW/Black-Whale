@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { createFightPoseClock } from './fightPoseClock'
-import { createStrideClocks } from './sceneMotion'
-import { createFightState } from './fightState'
-import { keyedMove } from './keyPoseMoves'
-import { keyFrameOf, sampleTimeline, type MoveTimeline, type PhaseFrames } from './keyPoseTimeline'
-import { bodyPlan } from './fightBodyMotion'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import { FIGHT_JOINTS, type FightPose } from './fightPose'
-import { performAuraAttack } from './engine'
-import { moveForSlot } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
-import type { FighterId, MoveSlot } from './types'
+import { createFightPoseClock } from '@black-whale/clash/fightPoseClock'
+import { createStrideClocks } from '@black-whale/clash/sceneMotion'
+import { createFightState } from '@black-whale/clash/fightState'
+import { keyedMove } from '@black-whale/clash/keyPoseMoves'
+import {
+  keyFrameOf,
+  sampleTimeline,
+  type MoveTimeline,
+  type PhaseFrames,
+} from '@black-whale/clash/keyPoseTimeline'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import { FIGHT_JOINTS, type FightPose } from '@black-whale/clash/fightPose'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 
 const who = createFightState('kurapika', 'hisoka').player
 

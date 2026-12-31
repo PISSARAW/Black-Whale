@@ -187,11 +187,7 @@ async function stampVoyageClock(
       return prisma.narrativeEvent.update({
         where: { id: event.id },
         data: {
-          occurredAtBasis: time?.basis ?? null,
-          occurredAtHours: time?.hours ?? null,
-          occurredAtEarliest: time?.earliest ?? null,
-          occurredAtLatest: time?.latest ?? null,
-          occurredAtSource: time?.source ?? null,
+          ...clockFields(time),
           // Off the clock, the log's own label is all there is — chapter 415
           // dates its flashback two months before a departure that has no hour.
           occurredAtLabel: time
@@ -253,4 +249,22 @@ export async function compileTimeline({
   const clock = await stampVoyageClock(prisma, declared)
 
   return { created, updated, ...clock }
+}
+
+function clockFields(time: ReturnType<typeof bracket>[number]) {
+  if (!time)
+    return {
+      occurredAtBasis: null,
+      occurredAtHours: null,
+      occurredAtEarliest: null,
+      occurredAtLatest: null,
+      occurredAtSource: null,
+    }
+  return {
+    occurredAtBasis: time.basis ?? null,
+    occurredAtHours: time.hours ?? null,
+    occurredAtEarliest: time.earliest ?? null,
+    occurredAtLatest: time.latest ?? null,
+    occurredAtSource: time.source ?? null,
+  }
 }

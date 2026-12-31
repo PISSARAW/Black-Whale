@@ -4,20 +4,13 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from '../../../../../web/src/lib/fighting/engine'
-import {
-  combatRouteAction,
-  combatRouteInput,
-} from '../../../../../web/src/lib/fighting/combatRouteFight'
-import { performArsenalAction } from '../../../../../web/src/lib/fighting/arsenalExecution'
-import { toggleEmperorTime } from '../../../../../web/src/lib/fighting/kurapikaActions'
-import { recordFightInjuries } from '../../../../../web/src/lib/fighting/feitanPain'
-import { applyAuraContext } from '../../../../../web/src/lib/fighting/nen'
-import {
-  EMPTY_INPUT,
-  type FighterId,
-  type FightState,
-} from '../../../../../web/src/lib/fighting/types'
+} from '@black-whale/clash/engine'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 import type { ClashAction, ClashCue } from './clashCues'
 import {
   machiReattachment,

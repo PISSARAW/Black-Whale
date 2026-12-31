@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { FIXED_STEP } from './frameData'
-import { motionOf, PREJUMP_FRAMES, steerFighter } from './fighterMovement'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/frameData'
+import { motionOf, PREJUMP_FRAMES, steerFighter } from '@black-whale/clash/fighterMovement'
 import {
   FEITAN_DASH_BRAKE_FRAME,
   KO_FAST_DROP_SPEED,
@@ -10,8 +10,13 @@ import {
   WALL_JUMP_VY,
   ZETSU_STEALTH_DELAY,
   zetsuStealthDelay,
-} from './advancedMovementTech'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
+} from '@black-whale/clash/advancedMovementTech'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 const step = (state: FightState, input: Partial<FightInput> = {}) =>
   tickFight(state, { ...EMPTY_INPUT, ...input }, FIXED_STEP + 1e-9)

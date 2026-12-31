@@ -1,4 +1,4 @@
-import { humanHandRig } from '$lib/tour/humanHandRig.ts'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 
 // Wait for the cue, acknowledge it, then break away. Preserve both edit boundaries.
 export function blocking(a, { K: _K, P, L, B, R }, keys) {

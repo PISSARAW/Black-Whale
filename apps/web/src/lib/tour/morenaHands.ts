@@ -79,20 +79,23 @@ export function gesturesAt(game: MorenaGame): Record<string, TableGesture> {
 
   if (game.phase !== 'settling') return hands
 
-  const settlement = needsAChoice(game)
-  if (settlement === 'joker') {
-    hands[AIM_AT.yes] = { kind: 'point', side: 'yes' }
-    hands[AIM_AT.no] = { kind: 'point', side: 'no' }
+  const settle = () => {
+    const settlement = needsAChoice(game)
+    if (settlement === 'joker') {
+      hands[AIM_AT.yes] = { kind: 'point', side: 'yes' }
+      hands[AIM_AT.no] = { kind: 'point', side: 'no' }
+      return hands
+    }
+    if (settlement === 'back') {
+      for (const card of game.graveyard) hands[`buried-${card}`] = { kind: 'reach', card }
+      return hands
+    }
+    // Everything else answers for itself: the card in your hand is the answer,
+    // and laying it down is the game.
+    for (const card of game.hand) hands[`hand-${card}`] = { kind: 'play', card }
     return hands
   }
-  if (settlement === 'back') {
-    for (const card of game.graveyard) hands[`buried-${card}`] = { kind: 'reach', card }
-    return hands
-  }
-  // Everything else answers for itself: the card in your hand is the answer,
-  // and laying it down is the game.
-  for (const card of game.hand) hands[`hand-${card}`] = { kind: 'play', card }
-  return hands
+  return settle()
 }
 
 /** The same table, as the set the scene wants: what may be taken hold of. */

@@ -1,5 +1,5 @@
 import { expeditionCastAppearance } from '../cast/expeditionLook'
-import { buildCastHuman } from '../cast/tourModel'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
 import type { PedestrianLook } from './tourPedestrian'
 
 export function castPedestrianLook(id: string, castId: string): PedestrianLook {

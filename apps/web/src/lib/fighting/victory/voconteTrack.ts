@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 import type { VictoryContext } from './types'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const VOCONTE_TRANSITS = [90, 156, 246] as const
 export const VOCONTE_FALL = 186

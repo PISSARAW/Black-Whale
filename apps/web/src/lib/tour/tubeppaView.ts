@@ -7,7 +7,7 @@ import { dressApartmentFurniture } from './apartmentFurniture'
 import { dressTubeppaArchitecture } from './tubeppaArchitecture'
 import { dressTubeppaWorkstation } from './tubeppaWorkstation'
 import { dressTubeppaBoard } from './tubeppaBoards'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const TUBEPPA_PREFIX = 'tier-1-royal-residential-sector-room-1005'
 export const TUBEPPA_LIVING = `${TUBEPPA_PREFIX}-living`

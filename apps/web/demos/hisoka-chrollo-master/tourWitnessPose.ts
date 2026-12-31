@@ -2,7 +2,7 @@ import * as T from 'three'
 import type { AnimatedHuman } from '$film/tour/humanAnimation'
 import { reachHumanLimb } from '$film/tour/humanLimbReach'
 import { stage, box, type Build } from './tourArchitecture'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 export function hand(rig: AnimatedHuman, index: number) {
   return rig.arms[index].getObjectByName(index === 0 ? 'hand-left' : 'hand-right')!

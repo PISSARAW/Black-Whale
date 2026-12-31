@@ -3,7 +3,7 @@ import type { VictoryActor, VictoryContext } from './types'
 import { groundVictoryActor } from './actors'
 import { guardHand, lowerGuardForProp } from './personalGuardStaging'
 import { localToHead } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { nativeVictoryFall } from './nativeFall'
 
 export const THETA_TIMING = { magazine: 84, parry: 180, stock: 252, shot: 372, fall: 408 }

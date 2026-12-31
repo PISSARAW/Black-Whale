@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound, performMove, tickFight } from './engine'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { activeHitbox, attackData, FIXED_STEP, hurtboxes } from './frameData'
-import { hatsuDamageFactor, hatsuDefenceFactor } from './hatsu'
-import { bungeeVisible } from './hisokaTechnique'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { TEXTURE_SURPRISE_COST } from './textureSurpriseMask'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { activeHitbox, attackData, FIXED_STEP, hurtboxes } from '@black-whale/clash/frameData'
+import { hatsuDamageFactor, hatsuDefenceFactor } from '@black-whale/clash/hatsu'
+import { bungeeVisible } from '@black-whale/clash/hisokaTechnique'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { TEXTURE_SURPRISE_COST } from '@black-whale/clash/textureSurpriseMask'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 const ready = () => {
   const state = beginFight(

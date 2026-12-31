@@ -2,9 +2,9 @@
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightRetrospectiveArsenal from '$lib/components/fighting/FightRetrospectiveArsenal.svelte'
-  import { beginFight, createFight, tickFight, performAuraAttack } from '$lib/fighting/engine'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { EMPTY_INPUT, type FightSide } from '$lib/fighting/types'
+  import { beginFight, createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
   let side: FightSide = 'player'
   let state = beginFight(createFight('chrollo', 'theta', { mode: 'versus-local' }))
   export async function prepare(nextSide: FightSide, moon = false) {

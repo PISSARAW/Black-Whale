@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { MeshBasicMaterial } from 'three'
 import appearanceFile from '../../../../../data/characters/appearance.json'
 import type { Apparition } from './apparitions'
-import { buildHumanFigure } from './humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 
 /**
  * The reference grid — ADR-005 §4-P4, in the form this repository can check.

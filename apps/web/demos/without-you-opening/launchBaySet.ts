@@ -6,7 +6,7 @@ import { createDeckMaterials } from '../../src/lib/tour/deckMaterials'
 import { buildLaunchPod, LIFEBOAT_BAY } from '../../src/lib/tour/lifeboatBayView'
 import { qualityProfile } from '../../src/lib/tour/quality'
 import { TierView } from '../../src/lib/tour/TierView'
-import type { Structure, WallSegment } from '../../src/lib/tour/types'
+import type { Structure, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { ease } from './cast'
 import { movingHatch } from './podFarewellSet'
 

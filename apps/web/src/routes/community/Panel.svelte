@@ -4,7 +4,7 @@
   import { link, locale, t } from '$lib/i18n'
   import { SOCIAL_PROFILES } from '$lib/seo/social'
   import { catalogue } from '$lib/games/catalog'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import { favorites } from '../theories/favorites'
   import type { PageData } from './$types'
   import type { Write } from './types'

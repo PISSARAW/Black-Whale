@@ -1,10 +1,10 @@
 import { Group } from 'three'
 import { describe, expect, it } from 'vitest'
 import { ceremonyText, victoryMotion, winnerForCeremony } from './presentation'
-import { createFight } from '../engine'
-import { FIGHTING_ROSTER } from '../roster'
-import { fightReplayHash } from '../fightReplayHash'
-import type { AnimatedHuman } from '../../tour/humanAnimation'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 
 function rig(): AnimatedHuman {
   return {

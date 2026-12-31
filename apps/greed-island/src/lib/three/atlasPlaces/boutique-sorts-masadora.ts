@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
-import { spellShop } from '../../shopInteriors'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
+import { spellShop } from '@black-whale/island-kit/shopInteriors'
 
 const facadeWidth = 3.5
 const facadeHeight = 4.12

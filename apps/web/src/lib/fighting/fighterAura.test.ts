@@ -6,12 +6,12 @@ import {
   onVertexShader,
   renFragmentShader,
   renVertexShader,
-} from '$lib/tour/auraShaders'
-import { buildHumanFigure, type HumanFigureBuild } from '$lib/tour/humanFigure'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
+} from '@black-whale/scene-kit/tour/auraShaders'
+import { buildHumanFigure, type HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
 import { renExpression, syncRenExpression } from './nenRenPresentation'
-import type { ArcadeFighter, FighterId } from './types'
+import type { ArcadeFighter, FighterId } from '@black-whale/clash/types'
 
 const glow: HumanFigureBuild['glow'] = (color, opacity) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

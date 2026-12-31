@@ -57,21 +57,8 @@ export function propagateKnowledge(
 
   const traces: KnowledgeTransferTrace[] = []
   for (const receiverId of [...new Set(transfer.receiverIds)]) {
-    const confidence = transmittedConfidence(senderRecord?.confidence ?? 1, transfer.reliability)
-    const record: BranchKnowledgeRecord = {
-      factId: transfer.factId,
-      state: transfer.deceptive
-        ? 'BELIEVED'
-        : confidence >= 0.75
-          ? 'KNOWN'
-          : confidence >= 0.4
-            ? 'BELIEVED'
-            : 'SUSPECTED',
-      confidence,
-      acquiredAtDecisionId: transfer.id,
-      sourceCharacterId: transfer.senderId,
-      transmissionPath: [...(senderRecord?.transmissionPath ?? [transfer.senderId]), receiverId],
-    }
+    const record = transmittedRecord(transfer, senderRecord, receiverId)
+    const { confidence } = record
     const observer = state.byObserver[receiverId] ?? {}
     observer[transfer.factId] = strongerRecord(observer[transfer.factId], record)
     state.byObserver[receiverId] = observer
@@ -128,5 +115,27 @@ function cloneKnowledge(value: BranchKnowledgeState): BranchKnowledgeState {
         ),
       ]),
     ),
+  }
+}
+
+function transmittedRecord(
+  transfer: BranchInformationTransfer,
+  senderRecord: BranchKnowledgeRecord | undefined,
+  receiverId: string,
+): BranchKnowledgeRecord {
+  const confidence = transmittedConfidence(senderRecord?.confidence ?? 1, transfer.reliability)
+  return {
+    factId: transfer.factId,
+    state: transfer.deceptive
+      ? 'BELIEVED'
+      : confidence >= 0.75
+        ? 'KNOWN'
+        : confidence >= 0.4
+          ? 'BELIEVED'
+          : 'SUSPECTED',
+    confidence,
+    acquiredAtDecisionId: transfer.id,
+    sourceCharacterId: transfer.senderId,
+    transmissionPath: [...(senderRecord?.transmissionPath ?? [transfer.senderId]), receiverId],
   }
 }

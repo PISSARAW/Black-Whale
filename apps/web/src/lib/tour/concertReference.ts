@@ -1,5 +1,5 @@
 import type { ConcertLandscapeSpec } from './concertLandscapeWalk'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /**
  * Ch. 383 reference composition: Melody is centred beyond a low flowered

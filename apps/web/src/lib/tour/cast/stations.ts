@@ -18,7 +18,7 @@
  * the body somewhere a visitor can find them twice.
  */
 import { distanceToBoundary, interiorPoint, pointInPolygon } from '../geometry'
-import type { Space, Vec2 } from '../types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** How far from a wall a standing body has to be, in metres. */
 const CLEARANCE = 0.75

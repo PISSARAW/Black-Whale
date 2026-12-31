@@ -11,7 +11,7 @@ import {
 import type { VictoryContext } from './types'
 import type { kallutoVictoryPose } from './kallutoPose'
 import { KALLUTO_ATTACH, KALLUTO_STORM } from './kallutoPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export const KALLUTO_PAPERS = 12288
 const random = (i: number) => {

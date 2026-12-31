@@ -1,5 +1,5 @@
 import type { Vector3 } from 'three'
-import { captureFootPlant, type FightRig } from './fightRig'
+import { captureFootPlant, type FightRig } from '@black-whale/clash/fightRig'
 
 export type MotionPoint = readonly [x: number, y: number, z: number]
 

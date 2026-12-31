@@ -1,8 +1,8 @@
-import { REPLAY_RULESET } from '../fightReplayTypes'
-import type { FightState } from '../types'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
 import { createMatchPractice } from './practice'
-import type { CareerMatch } from './types'
-import { isCareerDuel } from './eligibility'
+import type { CareerMatch } from '@black-whale/clash/career/types'
+import { isCareerDuel } from '@black-whale/clash/career/eligibility'
 
 export function createCareerTracker(record: (match: CareerMatch) => void, now = Date.now) {
   let id = '',

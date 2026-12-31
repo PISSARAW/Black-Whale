@@ -1,6 +1,6 @@
-import { MAX_PITCH } from './sceneOptics'
-import { strictlyInside } from './geometry-math'
-import type { Vec2, Polygon } from './types'
+import { MAX_PITCH } from '@black-whale/scene-kit/tour/sceneOptics'
+import { strictlyInside } from '@black-whale/scene-kit/tour/geometry-math'
+import type { Vec2, Polygon } from '@black-whale/scene-kit/tour/types'
 
 export type MapPosition = { space: string; at: Vec2; heading: number; pitch?: number }
 function readPitch(url: URL) {

@@ -1,6 +1,6 @@
 import { base } from '$app/paths'
 import { envelope } from '../audio/envelope'
-import type { CastGroup, CastSilhouette } from './types'
+import type { CastGroup, CastSilhouette } from '@black-whale/island-kit/cast/types'
 import elevenIndex from './voiceElevenV3.json'
 import interactionIndex from './voiceInteractions.json'
 import islandPreviewIndex from './voicePreviewsOnIsland.json'

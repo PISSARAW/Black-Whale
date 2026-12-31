@@ -1,8 +1,8 @@
-import { FIXED_STEP } from '../../fightClock'
-import { decodeFightSnapshot } from '../../fightReplaySnapshot'
-import type { FightState } from '../../types'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import type { FightState } from '@black-whale/clash/types'
 import type { PvpCommand, PvpView } from '../types'
-import { privatePvpState } from '../view'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import {
   CLASH_SOCKET_PATH,
   CLASH_SOCKET_PROTOCOL,

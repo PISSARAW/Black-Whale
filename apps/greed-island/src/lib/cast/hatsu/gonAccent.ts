@@ -1,7 +1,7 @@
 import { AdditiveBlending, Mesh, MeshBasicMaterial, SphereGeometry, Vector3 } from 'three'
 import type { Object3D, Scene } from 'three'
-import { attackData, attackPhase } from '../../../../../web/src/lib/fighting/frameData'
-import type { ArcadeFighter } from '../../../../../web/src/lib/fighting/types'
+import { attackData, attackPhase } from '@black-whale/clash/frameData'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 import type { HatsuShot } from './sequences'
 
 export const gonPaperWindup = 49

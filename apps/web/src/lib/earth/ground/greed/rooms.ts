@@ -2,7 +2,7 @@ import { Group, Mesh, BoxGeometry, MeshStandardMaterial } from 'three'
 import {
   buildReceptionHall,
   buildDwunRoom,
-} from '../../../../../../greed-island/src/lib/three/atlasPlaces/chateau-limeiro'
+} from '@black-whale/island-kit/three/atlasPlaces/chateau-limeiro'
 import type { ViewStop } from '../originals'
 import { surface } from './surface'
 

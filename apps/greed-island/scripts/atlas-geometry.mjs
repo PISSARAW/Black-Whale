@@ -20,15 +20,17 @@ function signature(object) {
   return hash.digest('hex')
 }
 
+function hasPositions(object) {
+  return (
+    (object.isMesh || object.isLine || object.isPoints) &&
+    object.geometry.attributes.position?.count
+  )
+}
+
 export function atlasGeometry(root, seen = new Set()) {
   const parts = new Map()
   root.traverseVisible((object) => {
-    if (
-      (!object.isMesh && !object.isLine && !object.isPoints) ||
-      !object.geometry.attributes.position?.count ||
-      seen.has(object)
-    )
-      return
+    if (!hasPositions(object) || seen.has(object)) return
     seen.add(object)
     const key = signature(object)
     const instances = object.isInstancedMesh ? object.count : 1

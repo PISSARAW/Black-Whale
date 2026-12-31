@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { doriasCasino as plan } from '../grandInteriors'
-import { atlasKit } from './atlasKit'
+import { doriasCasino as plan } from '@black-whale/island-kit/grandInteriors'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { buildCasinoFinishes, buildCasinoFixtures, casinoSeat } from './atlasPlaces/casino-dorias'
 import { interiorPortal } from './interiorPortals'
 

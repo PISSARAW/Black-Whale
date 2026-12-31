@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { guideSign } from '../props'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import type { Ground, Space } from './space'
 
 type RoomType =

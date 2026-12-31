@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 export function build(): THREE.Group {
   const { root, mesh, box, tube } = atlasKit()

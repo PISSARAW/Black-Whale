@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import {
   avEncounterCamera,
   encounterEnd,
@@ -13,7 +13,7 @@ import {
 import { buildKeptTape } from './openingSecondTape'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 import { box } from './openingSet'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 
 export const councilReturn = 153.48
 const intro = 140.57

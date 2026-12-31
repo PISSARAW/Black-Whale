@@ -37,12 +37,12 @@ import {
   soufrabiRazorTrail,
   wolfForestCrossing,
   type Point,
-} from './geography'
-import { caveEntrance, caveRoom } from './relativeTerrain'
+} from '@black-whale/island-kit/geography'
+import { caveEntrance, caveRoom } from '@black-whale/island-kit/relativeTerrain'
 import { distance, routeThroughStreets, routeWithClearance } from './terrain'
 import { cityArrivalByName } from './townRoads'
 import { visitRoomAt } from './worldBuildings'
-import { worldSites } from './worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 
 type Walk = Parameters<typeof routeWithClearance>[0]
 

@@ -1,9 +1,15 @@
-import { commandMary } from './bloodyMaryAction'
-import { performAuraAttack } from './engine'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { recordFightInjuries } from './feitanPain'
-import { EMPTY_INPUT } from './types'
-import type { FightSide, FightState, FighterId } from './types'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { FightSide, FightState, FighterId } from '@black-whale/clash/types'
 
 /** Engine-driven presentation fixtures: resources are declared before combat, never fabricated hits. */
 export function cinematicDuel(

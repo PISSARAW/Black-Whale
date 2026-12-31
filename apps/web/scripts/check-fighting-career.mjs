@@ -31,9 +31,7 @@ const server = await createServer({
 })
 const { clashSeasons } = await server.ssrLoadModule('/src/lib/server/clashSeasons.ts')
 const { clashPvpRegistry } = await server.ssrLoadModule('/src/lib/server/clashPvp.ts')
-const { createFightEnvironment } = await server.ssrLoadModule(
-  '/src/lib/fighting/fightEnvironment.ts',
-)
+const { createFightEnvironment } = await server.ssrLoadModule('@black-whale/clash/fightEnvironment')
 async function serve(req, res, next) {
   if (!req.url?.startsWith('/__')) return next()
   let body = ''

@@ -8,21 +8,21 @@ import {
   performMove,
   performThrow,
   tickFight,
-} from './engine'
-import { beginFutureDivergence, stopParallelFuture } from './parallelFutureAbility'
+} from '@black-whale/clash/engine'
+import { beginFutureDivergence, stopParallelFuture } from '@black-whale/clash/parallelFutureAbility'
 import { parallelFutureCamera } from './parallelFutureCamera'
-import { futureVisibleState } from './parallelFuturePresentation'
-import { showFuturePanel } from './futurePerception'
-import { performFutureField, endFutureField } from './futureIllusion'
-import { fightReplayHash } from './fightReplayHash'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import { showFuturePanel } from '@black-whale/clash/futurePerception'
+import { performFutureField, endFutureField } from '@black-whale/clash/futureIllusion'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { applyReplayCommand, executeReplayPacket } from './fightReplayCommands'
 import { decodeFightReplay } from './fightReplayCodec'
 import { createVictoryPlayback } from './victory/playback'
-import type { ReplayPacket } from './fightReplayTypes'
-import { fightSoundEvents } from './audio/events'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import { fightSoundEvents } from '@black-whale/clash/audio/events'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function advance(state: FightState, frames: number, input: Partial<FightInput> = {}) {
   for (let frame = 0; frame < frames; frame++)

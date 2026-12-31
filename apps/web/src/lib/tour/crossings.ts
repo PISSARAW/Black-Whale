@@ -1,5 +1,5 @@
 import type { Ship } from './blueprint'
-import type { Link, Space, Vec2 } from './types'
+import type { Link, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /**
  * A vertical join as it appears on one level: where it is in that level's

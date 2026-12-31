@@ -7,31 +7,36 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { battleCanStart, stopBattleCantabile } from './battleCantabileAction'
-import { reconcileBattleCantabile } from './battleCantabileFrame'
-import { battleAppearance } from './battleCantabileRules'
+} from '@black-whale/clash/engine'
+import { battleCanStart, stopBattleCantabile } from '@black-whale/clash/battleCantabileAction'
+import { reconcileBattleCantabile } from '@black-whale/clash/battleCantabileFrame'
+import { battleAppearance } from '@black-whale/clash/battleCantabileRules'
 import {
   BATTLE_DANCE_FRAMES,
   BATTLE_MOVES,
   BATTLE_SOUND_RANGE,
   emptyBattleCantabile,
-} from './battleCantabileTypes'
-import { speakBattleWords } from './battleConversation'
-import { activeHitbox } from './frameData'
-import { hatsuAvoidsImpact, hatsuDamageFactor, hatsuDefenceFactor, hatsuFor } from './hatsu'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { createProjectileScene } from './projectileScene'
-import { advanceJupiter } from './jupiterFlight'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinCanUse } from './kurapikaDolphin'
+} from '@black-whale/clash/battleCantabileTypes'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import {
+  hatsuAvoidsImpact,
+  hatsuDamageFactor,
+  hatsuDefenceFactor,
+  hatsuFor,
+} from '@black-whale/clash/hatsu'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
+import { advanceJupiter } from '@black-whale/clash/jupiterFlight'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { dolphinCanUse } from '@black-whale/clash/kurapikaDolphin'
 import {
   EMPTY_INPUT,
   type ArcadeFighter,
   type FightInput,
   type FightSide,
   type FightState,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(owner: FightSide = 'player'): FightState {
   const state = beginFight(

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { assessClaim, assessTheory, type Effect, type Evidence } from './plausibility'
+import {
+  assessClaim,
+  assessTheory,
+  type Effect,
+  type Evidence,
+} from '@black-whale/archive/theories/plausibility'
 import { evaluateEntry, proximityEffect } from './evidence'
 import { registryAt } from './registry'
 import { theories } from './catalog'

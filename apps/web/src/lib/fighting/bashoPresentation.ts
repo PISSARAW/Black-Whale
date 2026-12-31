@@ -1,5 +1,5 @@
-import { bashoCanWrite, bashoWriting } from './bashoPoem'
-import type { FightState } from './types'
+import { bashoCanWrite, bashoWriting } from '@black-whale/clash/bashoPoem'
+import type { FightState } from '@black-whale/clash/types'
 
 export function bashoPresentation(state: FightState, language: 'fr' | 'en') {
   return {

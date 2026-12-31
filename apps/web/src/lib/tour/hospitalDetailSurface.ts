@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 // Clinical and hospital colour palette
 export const CLINICAL_WHITE = 0xf5f8f9

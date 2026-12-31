@@ -1,10 +1,10 @@
 import { distanceToBoundary } from '$lib/tour/geometry'
-import type { Space, Vec2 } from '$lib/tour/types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
-import { listenerNow, setFacing, setListener } from '../space'
-import { orientEnvironment } from './environment'
-import { orientRoomAmbience } from './roomAmbience'
-import { currentGraph, setCurrentFacing } from './graph'
+import { listenerNow, setFacing, setListener } from '@black-whale/scene-kit/audio/space'
+import { orientEnvironment } from '@black-whale/scene-kit/audio/steps/environment'
+import { orientRoomAmbience } from '@black-whale/scene-kit/audio/steps/roomAmbience'
+import { currentGraph, setCurrentFacing } from '@black-whale/scene-kit/audio/steps/graph'
 import { nearWall } from './rooms'
 
 /**

@@ -1,5 +1,5 @@
 import { RingGeometry, Mesh, MeshBasicMaterial } from 'three'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 function cormorantWing(side: number) {
   const wing = atlasKit()

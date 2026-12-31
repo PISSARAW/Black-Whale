@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { createFightEnvironment } from './fightEnvironment'
-import { advanceProjectiles } from './projectiles'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { advanceProjectiles } from '@black-whale/clash/projectiles'
 import { parsePvpSetup } from './pvp/protocol'
 import {
   DEFAULT_DOOR_PICK,
@@ -10,11 +10,11 @@ import {
   doorPickSites,
   doorSitesFor,
   parseDoorFramePicks,
-} from './voconteDoorSites'
-import { passProjectileThroughDoor } from './voconteDoorProjectiles'
-import { doorBodyPositions, transportDoorBodies } from './voconteDoors'
-import type { DoorFramePick } from './voconteDoorTypes'
-import type { FightProjectile, FightSide, FightState } from './types'
+} from '@black-whale/clash/voconteDoorSites'
+import { passProjectileThroughDoor } from '@black-whale/clash/voconteDoorProjectiles'
+import { doorBodyPositions, transportDoorBodies } from '@black-whale/clash/voconteDoors'
+import type { DoorFramePick } from '@black-whale/clash/voconteDoorTypes'
+import type { FightProjectile, FightSide, FightState } from '@black-whale/clash/types'
 
 function linked(pick?: DoorFramePick, stageId: 'whale-hold' | 'heavens-arena' = 'whale-hold') {
   const fight = createFight('voconte', 'hisoka', {

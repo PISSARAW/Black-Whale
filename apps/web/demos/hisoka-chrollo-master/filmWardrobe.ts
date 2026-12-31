@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { humanAnimationRig } from '$film/tour/humanAnimation'
 import type { buildHumanFigure } from '$film/tour/humanFigure'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 
 type Figure = ReturnType<typeof buildHumanFigure>
 

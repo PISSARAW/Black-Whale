@@ -1,11 +1,11 @@
 import * as THREE from 'three'
-import { amandine, wigAndPen } from '../antokibaInteriors'
-import { offset } from '../placeLayout'
+import { amandine, wigAndPen } from '@black-whale/island-kit/antokibaInteriors'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { Building } from '../worldBuildings'
 import { buildAmandineFront } from './atlasPlaces/amandine'
 import { buildWigAndPenFront } from './atlasPlaces/wig-and-pen'
 import { buildingFoundationHeight, groundHeight } from './terrainSurface'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 type Kit = ReturnType<typeof atlasKit>
 type At = [number, number, number]

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { fogDensityOf } from '../tour/atmosphere'
+import { fogDensityOf } from '@black-whale/scene-kit/tour/atmosphere'
 import { theShip } from '../tour/blueprint'
 import { buildShipRoomScenery } from './stageShipRoom'
 import { FIGHT_BODY_HALF_WIDTH } from './stageRoomCut'

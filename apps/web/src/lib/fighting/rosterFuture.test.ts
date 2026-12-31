@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { privatePvpState } from './pvp/view'
-import { FUTURE_PREPARATION_FRAMES } from './parallelFutureTypes'
-import { EMPTY_INPUT, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { FUTURE_PREPARATION_FRAMES } from '@black-whale/clash/parallelFutureTypes'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 describe('roster calls remain deterministic across Parallel Future', () => {
   it('forecasts and then replays Black Voice against the same physically implanted body', () => {

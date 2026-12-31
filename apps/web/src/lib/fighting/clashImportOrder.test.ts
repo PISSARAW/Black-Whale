@@ -6,7 +6,7 @@ describe('live Nen admission across AI and replay imports', () => {
     async (entry) => {
       vi.resetModules()
       await import(entry)
-      const engine = await import('./engine')
+      const engine = await import('@black-whale/clash/engine')
       const { investigatePredator } = await import('./predatorFixtures')
       let state = engine.beginFight(
         engine.createFight('rihan', 'hisoka', { mode: 'versus-local', formatId: 'knockout' }),

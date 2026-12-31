@@ -1,4 +1,4 @@
-import type { SecretWindowObservation } from './secretWindow'
+import type { SecretWindowObservation } from '@black-whale/clash/secretWindow'
 
 export const WINDOW_ACTION_LABELS: Record<
   SecretWindowObservation['action'],

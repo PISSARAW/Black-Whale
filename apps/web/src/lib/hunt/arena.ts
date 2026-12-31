@@ -15,7 +15,7 @@
  */
 import { theShip, type Ship, type TierPlan } from '../tour/blueprint'
 import { blocksTheFloor, structureFootprint } from '../tour/geometry'
-import type { Doorway, Space, Vec2, WallSegment } from '../tour/types'
+import type { Doorway, Space, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 export type HuntTerrainId = 'tserriednich' | 'tubeppa' | 'woble'
 

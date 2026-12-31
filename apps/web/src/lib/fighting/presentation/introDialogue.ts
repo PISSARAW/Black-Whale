@@ -1,7 +1,7 @@
-import { COMBAT_VOICE_RATES } from '../audio/settings'
+import { COMBAT_VOICE_RATES } from '@black-whale/clash/audio/settings'
 import { rivalExchange, rivalKey } from './rivals'
 import atlas from './rivalVoiceAtlas.json'
-import type { FightSide, FightState } from '../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { VoiceLocale } from '../audio/speechSamples'
 
 type PairSpans = readonly [readonly [number, number], readonly [number, number]]

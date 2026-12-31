@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { blueprint } from '../../tour/blueprint'
 import { resolveRegionLocationSlug } from '../../map/mapAssetRegistry'
 import locations from '../../../../../../data/locations/locations.json'
-import type { Polygon, Space, Tier } from '../../tour/types'
+import type { Polygon, Space, Tier } from '@black-whale/scene-kit/tour/types'
 
 /**
  * The deck maps of `/ship` and the walk of `/tour` are the same ship.
@@ -45,28 +45,11 @@ interface Region {
   inferred: boolean
 }
 
-// Read the way prettier leaves the file rather than the way the generator
-// writes it: a name with an apostrophe in it — the queens' corridor, the King's
-// quarters — comes back in double quotes, and a long run of points comes back
-// on a line of its own.
-const ENTRY =
-  /\{\s*id:\s*'([^']+)',\s*region:\s*(null|'[^']+'),\s*points:\s*'([^']+)',\s*label:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)"),\s*size:\s*(\d+),\s*at:\s*\[[^\]]*\],\s*turned:\s*(true|false),\s*through:\s*(true|false),\s*inferred:\s*(true|false),\s*\}/g
-
 function readMap(tierId: string) {
   const source = readFileSync(new URL(`./${tierId}.svelte`, import.meta.url), 'utf8')
-  const regions: Region[] = []
-  for (const match of source.matchAll(ENTRY)) {
-    regions.push({
-      id: match[1],
-      region: match[2] === 'null' ? null : match[2].slice(1, -1),
-      points: match[3],
-      label: (match[4] ?? match[5]).replace(/\\'/g, "'"),
-      size: Number(match[6]),
-      turned: match[7] === 'true',
-      through: match[8] === 'true',
-      inferred: match[9] === 'true',
-    })
-  }
+  const file = `./${tierId}.regions.json`
+  expect(source).toContain(`import regions from '${file}'`)
+  const regions = JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')) as Region[]
   const hull = source.match(/class="hull"[\s\S]*?points="([^"]+)"/)
   return { regions, hull: hull?.[1] ?? null }
 }

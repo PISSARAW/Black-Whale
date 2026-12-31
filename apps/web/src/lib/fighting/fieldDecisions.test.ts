@@ -1,12 +1,16 @@
 import { expect, it } from 'vitest'
 import { duel, checkOpenings } from './openingTestCases'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { encounterTiming } from './encounterRhythm'
-import { encounterChoices, encounterNen, encounterStep } from './encounterDecisions'
-import { missionSway } from './missionDecisions'
-import { motionOf } from './fighterMovement'
-import { doorFramesFor } from './voconteDoorSites'
-import { chooseMovesetAttack } from './movesetAi'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import {
+  encounterChoices,
+  encounterNen,
+  encounterStep,
+} from '@black-whale/clash/encounterDecisions'
+import { missionSway } from '@black-whale/clash/missionDecisions'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { doorFramesFor } from '@black-whale/clash/voconteDoorSites'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
 const group = ['padaille', 'sayird', 'terebellum', 'voconte', 'yokotani'] as const
 checkOpenings(group)
 

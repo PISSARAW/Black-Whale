@@ -1,13 +1,13 @@
 import { secondaryCitySites } from './secondaryCitySites'
-import { atlasDistricts, districtPoint } from './atlasDistricts'
-import { rubicuta, type Point } from './geography'
-import { offset } from './placeLayout'
+import { atlasDistricts, districtPoint } from '@black-whale/island-kit/atlasDistricts'
+import { rubicuta, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { dock } from './portDock'
 import { antokibaTowerCenter, antokibaTowerScale, rubicutaScale } from './terrainModels'
 import { atlasDistrictSources } from './three/atlasDistrictSources'
-import { atlasHouses, type AtlasHouse } from './three/atlasHouseRegistry'
-import { portFrontage } from './three/atlasPlaces/port-de-sortie'
-import { build as buildRubicuta } from './three/atlasPlaces/rubicuta'
+import { atlasHouses, type AtlasHouse } from '@black-whale/island-kit/three/atlasHouseRegistry'
+import { portFrontage } from '@black-whale/island-kit/three/atlasPlaces/port-de-sortie'
+import { build as buildRubicuta } from '@black-whale/island-kit/three/atlasPlaces/rubicuta'
 
 export type HomeSite = AtlasHouse & {
   point: Point

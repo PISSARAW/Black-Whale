@@ -6,19 +6,19 @@ import {
   nextTeamRound,
   requestTeamAssist,
 } from '../teamMatch'
-import { performMove, performAuraAttack } from '../engine'
-import { toggleEmperorTime } from '../kurapikaActions'
-import { performArenaAction, arenaObjects } from '../arenaActions'
-import { damageArenaObject } from '../arenaSimulation'
-import { interactWithPreparation } from '../preparationSimulation'
-import { teamRelayReady } from '../teamRelayRules'
-import { fightReplayHash } from '../fightReplayHash'
-import { FIGHTING_ROSTER } from '../roster'
+import { performMove, performAuraAttack } from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { performArenaAction, arenaObjects } from '@black-whale/clash/arenaActions'
+import { damageArenaObject } from '@black-whale/clash/arenaSimulation'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+import { teamRelayReady } from '@black-whale/clash/teamRelayRules'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { teamAssistBlock, teamAssistOptions } from './availability'
-import { teamWorldEngaged } from './commitments'
+import { teamWorldEngaged } from '@black-whale/clash/teams/commitments'
 import { createTeamRuntime } from './runtime'
 import { teamLivingForView } from './status'
-import { carryTeamTerrain } from './terrain'
+import { carryTeamTerrain } from '@black-whale/clash/teams/terrain'
 import {
   defaultTeamDraft,
   moveTeamSlot,
@@ -27,7 +27,12 @@ import {
   TEAM_DRAFT_KEY,
   validTeamDraft,
 } from './draft'
-import { EMPTY_INPUT, type FightState, type FighterId, type FightInput } from '../types'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type FightInput,
+} from '@black-whale/clash/types'
 const idle = { player: EMPTY_INPUT, opponent: EMPTY_INPUT }
 function duel(id: FighterId = 'hisoka', interactive = true) {
   const player = [

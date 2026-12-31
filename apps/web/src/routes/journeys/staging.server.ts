@@ -1,5 +1,5 @@
 import type { MangaCastStaging } from '$lib/tour/mangaViews'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { theShip } from '$lib/tour/blueprint'
 import {
   blocksTheFloor,

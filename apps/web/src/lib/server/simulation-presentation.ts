@@ -1,5 +1,5 @@
 import { calculatePresencePosition } from '$lib/components/map/markerProjection'
-import { describeError, log } from '$lib/server/log'
+import { describeError, log } from '@black-whale/archive/server/log'
 import { nenRuntime } from '$lib/server/nen'
 import {
   canUseMorenaTechnique,

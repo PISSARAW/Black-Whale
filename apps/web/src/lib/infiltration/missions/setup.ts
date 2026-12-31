@@ -1,4 +1,4 @@
-import type { Space } from '../../tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { spawnPoint, theShip } from '../../tour/blueprint'
 import { buildArena, type Arena } from '../../hunt/arena'
 import { buildNavGraph, shortestPath, type NavGraph } from '../../hunt/navmesh'

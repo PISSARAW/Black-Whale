@@ -4,7 +4,7 @@ import {
   type NenTechniqueAction,
 } from '@black-whale/nen-engine'
 import { describe, expect, it } from 'vitest'
-import { auraLayersFor, auraSightOf, seesConcealed } from './auraSight'
+import { auraLayersFor, auraSightOf, seesConcealed } from '@black-whale/scene-kit/tour/auraSight'
 
 const state = (...actions: NenTechniqueAction[]) =>
   actions.reduce((nen, action) => transitionNen(nen, action).state, createNenTechniqueState())

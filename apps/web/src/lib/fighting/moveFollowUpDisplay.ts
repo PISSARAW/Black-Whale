@@ -1,6 +1,10 @@
-import type { MoveFollowUp, MoveFollowUpCondition, MoveFollowUpInput } from './movesetTypes'
-import { moveById } from './movesets'
-import { followUpPhysicsFor } from './moveFollowUpPhysics'
+import type {
+  MoveFollowUp,
+  MoveFollowUpCondition,
+  MoveFollowUpInput,
+} from '@black-whale/clash/movesetTypes'
+import { moveById } from '@black-whale/clash/movesets'
+import { followUpPhysicsFor } from '@black-whale/clash/moveFollowUpPhysics'
 
 const CONDITION_LABELS: Record<MoveFollowUpCondition, readonly [string, string]> = {
   'on-hit': ['Sur touche', 'On hit'],

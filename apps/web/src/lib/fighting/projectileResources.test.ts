@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createFight } from './engine'
-import { createProjectileScene } from './projectileScene'
-import type { FightProjectile } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
+import type { FightProjectile } from '@black-whale/clash/types'
 
 const shot: FightProjectile = {
   id: 1,

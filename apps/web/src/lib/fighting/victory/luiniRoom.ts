@@ -1,8 +1,8 @@
 import * as T from 'three'
 import type { VictoryContext } from './types'
 import type { LuiniPose } from './luiniPose'
-import { disposeVictoryObject } from './resources'
-import { fightStage } from '../stages'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
+import { fightStage } from '@black-whale/clash/stages'
 
 function box(size: [number, number, number], material: T.Material) {
   return new T.Mesh(new T.BoxGeometry(...size), material)

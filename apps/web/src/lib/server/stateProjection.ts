@@ -14,7 +14,7 @@ import { socialEvidence, socialLabels } from './stateSocial'
 import { worldInformation, type WorldInformationRow } from './worldInformation'
 import { visiblePeople } from './warPeople'
 import { readDataFile } from './data-files'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { synchronizedPositions } from './synchronizedPositions'
 import { roomNumber, sourceData } from './worldScenes'
 

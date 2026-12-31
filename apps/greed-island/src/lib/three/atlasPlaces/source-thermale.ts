@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 const waterY = 0.12
 const origin = [0, 0, 0] as const

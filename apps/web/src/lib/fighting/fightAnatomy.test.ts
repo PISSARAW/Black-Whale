@@ -1,14 +1,14 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { FIGHTING_ROSTER } from './roster'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightRigOf } from './fightRig'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { reachLimb } from './fightLimbReach'
-import { COMBAT_JOINT_RANGES, constrainFightRig } from './fightAnatomy'
-import { fightReplayHash } from './fightReplayHash'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { reachLimb } from '@black-whale/clash/fightLimbReach'
+import { COMBAT_JOINT_RANGES, constrainFightRig } from '@black-whale/clash/fightAnatomy'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s retains fixed-length limbs and anatomical hinges after contact correction',

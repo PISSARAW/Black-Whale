@@ -1,5 +1,5 @@
-import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 export function showcaseStageName(stageId: FightStageId, ballroom = false) {
   return ballroom

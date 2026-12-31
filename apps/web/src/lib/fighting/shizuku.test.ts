@@ -1,4 +1,4 @@
-import { routedFightMove } from './fightMoveSelection'
+import { routedFightMove } from '@black-whale/clash/fightMoveSelection'
 import { describe, expect, it } from 'vitest'
 import {
   beginFight,
@@ -7,9 +7,9 @@ import {
   performAuraAttack,
   tickFight,
   nextRound,
-} from './engine'
-import { hatsuFor } from './hatsu'
-import { activeHitbox, attackData } from './frameData'
+} from '@black-whale/clash/engine'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
 import {
   blinkyAvailable,
   blinkyState,
@@ -17,12 +17,17 @@ import {
   exposedBlinkyWounds,
   selectBlinkyCommand,
   plugWoundsInput,
-} from './blinky'
-import { addChrolloPage, CHROLLO_USE } from './chrolloBook'
-import { finisherReady, moveForSlot } from './movesets'
-import { buildFightFigure } from './fighterFigure'
+} from '@black-whale/clash/blinky'
+import { addChrolloPage, CHROLLO_USE } from '@black-whale/clash/chrolloBook'
+import { finisherReady, moveForSlot } from '@black-whale/clash/movesets'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import * as THREE from 'three'
-import { EMPTY_INPUT, type FightProjectile, type FightSide, type FightState } from './types'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const state = beginFight(
@@ -41,8 +46,10 @@ function duel(side: FightSide = 'player'): FightState {
 function advance(
   state: FightState,
   frames: number,
-  player = EMPTY_INPUT,
-  opponent = EMPTY_INPUT,
+  {
+    player = EMPTY_INPUT,
+    opponent = EMPTY_INPUT,
+  }: { player?: typeof EMPTY_INPUT; opponent?: typeof EMPTY_INPUT } = {},
 ): FightState {
   for (let i = 0; i < frames; i++)
     state = tickFight(state, player, { dt: 1 / 60, opponentInput: opponent })
@@ -200,13 +207,14 @@ describe('Blinky: named matter, last object and exposed wounds', () => {
     state.opponent.x = 37
     const hit = advance(performMove({ state, side: 'player', action: 'light' }), 45)
     expect(hit.opponent.openWounds).toBe(1)
-    const guarding = advance(state, 12, EMPTY_INPUT, { ...EMPTY_INPUT, guard: true })
-    const blocked = advance(
-      performMove({ state: guarding, side: 'player', action: 'light' }),
-      45,
-      EMPTY_INPUT,
-      { ...EMPTY_INPUT, guard: true },
-    )
+    const guarding = advance(state, 12, {
+      player: EMPTY_INPUT,
+      opponent: { ...EMPTY_INPUT, guard: true },
+    })
+    const blocked = advance(performMove({ state: guarding, side: 'player', action: 'light' }), 45, {
+      player: EMPTY_INPUT,
+      opponent: { ...EMPTY_INPUT, guard: true },
+    })
     expect(blocked.opponent.openWounds ?? 0).toBe(0)
     const suction = advance(performMove({ state, side: 'player', action: 'special' }), 70)
     expect(suction.opponent.openWounds ?? 0).toBe(0)
@@ -243,10 +251,13 @@ describe('Blinky: named matter, last object and exposed wounds', () => {
     const state = duel()
     state.opponent.openWounds = 2
     const begun = performMove({ state, side: 'player', action: 'finisher' })
-    const covered = advance(begun, 35, EMPTY_INPUT, {
-      ...EMPTY_INPUT,
-      plugWounds: true,
-      guard: true,
+    const covered = advance(begun, 35, {
+      player: EMPTY_INPUT,
+      opponent: {
+        ...EMPTY_INPUT,
+        plugWounds: true,
+        guard: true,
+      },
     })
     expect(covered.opponent.pluggingWounds).toBe(true)
     expect(covered.opponent.blocking).toBe(false)

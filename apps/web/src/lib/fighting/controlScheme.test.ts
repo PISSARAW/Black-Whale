@@ -1,20 +1,34 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { SIMPLIFIED_SUPER_DAMAGE, controlSchemeOf, refusedByScheme } from './controlScheme'
-import { moveForAction } from './movesets'
-import { MOTION_LOG_FRAMES, numpadDirection, quarterCircleForward } from './motionInput'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import {
+  SIMPLIFIED_SUPER_DAMAGE,
+  controlSchemeOf,
+  refusedByScheme,
+} from '@black-whale/clash/controlScheme'
+import { moveForAction } from '@black-whale/clash/movesets'
+import {
+  MOTION_LOG_FRAMES,
+  numpadDirection,
+  quarterCircleForward,
+} from '@black-whale/clash/motionInput'
 import { initialReplayState } from './fightReplayCommands'
 import { replaySetup } from './fightReplayRecorder'
-import { setTrainingResources } from './trainingSession'
-import type { ControlScheme } from './controlScheme'
+import { setTrainingResources } from '@black-whale/clash/trainingSession'
+import type { ControlScheme } from '@black-whale/clash/controlScheme'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 type Direction = 'down' | 'downForward' | 'forward' | 'back' | 'neutral'
 

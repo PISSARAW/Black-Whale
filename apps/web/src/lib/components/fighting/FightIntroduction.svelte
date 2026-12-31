@@ -6,9 +6,9 @@
   import { introduction } from '$lib/fighting/presentation/ceremony'
   import { introDialogue } from '$lib/fighting/presentation/introDialogue'
   import { createIntroSpeech } from '$lib/fighting/audio/introSpeech'
-  import { COMBAT_VOICE_RATES, type FightAudioSettings } from '$lib/fighting/audio/settings'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState } from '$lib/fighting/types'
+  import { COMBAT_VOICE_RATES, type FightAudioSettings } from '@black-whale/clash/audio/settings'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState } from '@black-whale/clash/types'
   export let playback: IntroPlayback
   export let state: FightState
   export let language: 'fr' | 'en'

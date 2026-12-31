@@ -3,7 +3,7 @@ import { get } from 'svelte/store'
 import { createCombatSchool, advanceCombatSchool } from './combatSchool'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { ACADEMY_SIGNATURES } from './signatureSchool'
-import { EMPTY_INPUT, type FightState } from './types'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function lesson(id: string, demo: boolean) {
   const school = createCombatSchool()

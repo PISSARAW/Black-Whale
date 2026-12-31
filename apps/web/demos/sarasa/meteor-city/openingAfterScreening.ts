@@ -1,10 +1,14 @@
 import * as THREE from 'three'
-import { addHumanHandRig, humanHandRig, smoothHumanHand } from '../../../src/lib/tour/humanHandRig'
+import {
+  addHumanHandRig,
+  humanHandRig,
+  smoothHumanHand,
+} from '@black-whale/scene-kit/tour/humanHandRig'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { buildFounder, buildSupporting } from './cast/castModel'
-import { foundersKuroro } from './cast/foundersKuroro'
-import { foundersMachi } from './cast/foundersMachi'
-import { foundersUvo } from './cast/foundersUvo'
+import { buildFounder, buildSupporting } from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { foundersKuroro } from '../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
+import { foundersMachi } from '../../../src/lib/scenery/meteor-city/cast/foundersMachi'
+import { foundersUvo } from '../../../src/lib/scenery/meteor-city/cast/foundersUvo'
 import { namedSupporting } from './cast/namedSupporting'
 import { afterScreeningCamera, type AfterCast } from './openingAfterScreeningCamera'
 import { accent, pacePaku } from './openingInvitationMotion'

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { CostumeContext } from './castModel'
+import type { CostumeContext } from '../../../../src/lib/scenery/meteor-city/cast/castModel'
 
 type Point = readonly [number, number, number]
 type XY = readonly [number, number]

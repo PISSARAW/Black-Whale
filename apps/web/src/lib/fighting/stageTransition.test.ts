@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { theShip } from '../tour/blueprint'
-import { finishFight } from './combatVerdict'
-import { createFightState } from './fightState'
-import { adjacentStageRoom } from './stageTransition'
+import { finishFight } from '@black-whale/clash/combatVerdict'
+import { createFightState } from '@black-whale/clash/fightState'
+import { adjacentStageRoom } from '@black-whale/clash/stageTransition'
 import { buildShipRoomScenery } from './stageShipRoom'
-import { FIGHT_STAGES } from './stages'
-import type { FightImpact, FightState } from './types'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import type { FightImpact, FightState } from '@black-whale/clash/types'
 
 const impact = (wallSplat: boolean): FightImpact => ({
   sequence: 1,

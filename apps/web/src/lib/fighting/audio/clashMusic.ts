@@ -1,5 +1,9 @@
-import type { FightStageId } from '../stages'
-import { readTrackChoice, type ClashTrack, type ClashTrackChoice } from './jukebox'
+import type { FightStageId } from '@black-whale/clash/stages'
+import {
+  readTrackChoice,
+  type ClashTrack,
+  type ClashTrackChoice,
+} from '@black-whale/clash/audio/jukebox'
 
 export function clashTrackUrl(track: ClashTrackChoice, automatic?: ClashTrack): string | undefined {
   const selected = track === 'auto' ? automatic : track

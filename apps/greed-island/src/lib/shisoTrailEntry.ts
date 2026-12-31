@@ -1,5 +1,5 @@
-import { shisoMarketGate } from './geography'
-import { offset } from './placeLayout'
+import { shisoMarketGate } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 
 export const shisoMarketPosts = [-1.12, 1.12].map((side) => offset(shisoMarketGate, side, 0))
 

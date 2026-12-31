@@ -1,12 +1,12 @@
 import * as THREE from 'three'
-import { buildFightFigure } from '$lib/fighting/fighterFigure'
-import { createFighter } from '$lib/fighting/fightState'
-import { fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { trackFightOpponent } from '$lib/fighting/fighterFacing'
-import { createKurapikaChainModel } from '$lib/fighting/kurapikaChainModel'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFighter } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { trackFightOpponent } from '@black-whale/clash/fighterFacing'
+import { createKurapikaChainModel } from '@black-whale/clash/kurapikaChainModel'
 import { transitionNen } from '@black-whale/nen-engine'
-import { castHumanProfile, castHumanLook } from '../../../../greed-island/src/lib/cast/humanLook'
-import { finishCastAppearance } from '../../../../greed-island/src/lib/cast/tourModel'
+import { castHumanProfile, castHumanLook } from '@black-whale/island-kit/cast/humanLook'
+import { finishCastAppearance } from '@black-whale/island-kit/cast/tourModel'
 
 const island = { gon: 'gon-freecss', hisoka: 'hisoka-morow', biscuit: 'biscuit-krueger-bisky' }
 const materials = new Map()

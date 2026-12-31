@@ -1,10 +1,14 @@
-import { equippedDolphin } from './dolphinBorrowing'
-import { stolenAuraActor } from './dolphinSupply'
+import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
+import { stolenAuraActor } from '@black-whale/clash/dolphinSupply'
 import { luiniPhasePresentation } from './luiniPresentation'
-import { preparationCheck } from './preparationRequirements'
-import { preparedSource, preparedActionReady, controlledEntities } from './preparationActions'
-import type { HatsuRequirement } from './preparationTypes'
-import type { FightSide, FightState } from './types'
+import { preparationCheck } from '@black-whale/clash/preparationRequirements'
+import {
+  preparedSource,
+  preparedActionReady,
+  controlledEntities,
+} from '@black-whale/clash/preparationActions'
+import type { HatsuRequirement } from '@black-whale/clash/preparationTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export const REQUIREMENT_LABELS: Record<'fr' | 'en', Record<HatsuRequirement, string>> = {
   fr: {
@@ -44,7 +48,7 @@ export const REQUIREMENT_LABELS: Record<'fr' | 'en', Record<HatsuRequirement, st
     'visited-destination': 'Destination visited by this user',
   },
 }
-export { ENTITY_LABELS } from './preparationEntityLabels'
+export { ENTITY_LABELS } from '@black-whale/clash/preparationEntityLabels'
 
 export function visiblePreparationCheck(state: FightState, side: FightSide) {
   const fighter = state[side]

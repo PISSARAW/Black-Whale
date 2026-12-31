@@ -1,8 +1,12 @@
 import * as THREE from 'three'
-import { atlasDistricts, districtPoint, type AtlasDistrict } from '../atlasDistricts'
-import { groundPoint } from '../geography'
-import { offset } from '../placeLayout'
-import { worldSites } from '../worldPassages'
+import {
+  atlasDistricts,
+  districtPoint,
+  type AtlasDistrict,
+} from '@black-whale/island-kit/atlasDistricts'
+import { groundPoint } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 import { atlasDistrictSources } from './atlasDistrictSources'
 import { markAtlasModel } from './atlasPlacement'
 import { districtFoundation, groundHeight, worldPoint } from './terrainSurface'

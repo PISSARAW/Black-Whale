@@ -1,8 +1,8 @@
-import { PHINKS_IMPACT_EVENT, PHINKS_IMPACT_FRAMES } from './phinksAnimation'
+import { PHINKS_IMPACT_EVENT, PHINKS_IMPACT_FRAMES } from '@black-whale/clash/phinksAnimation'
 import { ALL_CINEMATIC_RULES } from './cinematicCatalogue'
 import { actorContext, ruleValue, rig } from './cinematicRules'
-import type { CameraAnchor, CameraDetail, CameraPacing } from './cinematicTypes'
-import type { FightState } from './types'
+import type { CameraAnchor, CameraDetail, CameraPacing } from '@black-whale/clash/cinematicTypes'
+import type { FightState } from '@black-whale/clash/types'
 import { kurapikaCameraDuration } from './kurapikaCameraPresentation'
 import { chrolloCameraDuration } from './chrolloCameraPresentation'
 

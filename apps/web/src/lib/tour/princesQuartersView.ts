@@ -5,7 +5,7 @@ import { dressPrincesGateArchitecture } from './princesGateArchitecture'
 import { dressGateDesk, dressWeaponRack } from './princesGateFurniture'
 import { dressApartmentEntrance } from './princesApartmentEntrances'
 import { dressCorridorArchitecture } from './princesCorridorArchitecture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const PRINCES_GATE_SPACE = 'tier-1-princes-quarters-gate'
 

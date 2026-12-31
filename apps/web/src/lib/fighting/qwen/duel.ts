@@ -1,10 +1,19 @@
 import { writable } from 'svelte/store'
-import { EMPTY_INPUT, type FightSide, type FightState } from '../types'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 import { observeCombat, supportsQwenDuel } from './observation'
 import { createFastController } from './execution'
-import { FALLBACK_PLAN, parseTacticalPlan, QWEN_DEADLINE_MS, QWEN_PLAN_TTL_MS } from './protocol'
+import {
+  FALLBACK_PLAN,
+  parseTacticalPlan,
+  QWEN_DEADLINE_MS,
+  QWEN_PLAN_TTL_MS,
+} from '@black-whale/clash/qwen/protocol'
 import { createPerceptionHistory } from './perceptionHistory'
-import type { CombatObservation, TacticalPlan, TacticalReply } from './protocol'
+import type {
+  CombatObservation,
+  TacticalPlan,
+  TacticalReply,
+} from '@black-whale/clash/qwen/protocol'
 import { allowedNen } from './catalogue'
 
 export interface QwenStatus {

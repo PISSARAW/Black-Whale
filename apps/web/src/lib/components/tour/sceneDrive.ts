@@ -1,6 +1,6 @@
 import { walkInput, type walkStep } from '$lib/tour/navigation'
 import type { Scene, PerspectiveCamera } from 'three'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface SceneFrame {
   scene: Scene

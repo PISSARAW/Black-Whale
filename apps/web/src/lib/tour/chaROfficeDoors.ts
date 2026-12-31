@@ -16,7 +16,7 @@ import {
   WHITE_FRAME,
   WOOD_TRIM,
 } from './chaROfficeDetailSurface'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface DoorPlacement {
   into: BanquetDetailBuilder

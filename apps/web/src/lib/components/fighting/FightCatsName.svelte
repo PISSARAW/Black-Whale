@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { catsNamePhase, CATS_NAME_FRAMES } from '$lib/fighting/camillaCat'
-  import type { FightState } from '$lib/fighting/types'
+  import { catsNamePhase, CATS_NAME_FRAMES } from '@black-whale/clash/camillaCat'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   const phases = {

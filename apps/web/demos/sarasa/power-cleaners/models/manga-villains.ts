@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { buildSupporting } from '../../meteor-city/cast/castModel'
+import { buildSupporting } from '../../../../src/lib/scenery/meteor-city/cast/castModel'
 import { cleanRangers } from '../../meteor-city/cast/cleanRangers'
 import { cleaners, makeCleaner } from './heroes'
 import { box, cable, group, oval, panel, torus, tube } from './geometry'

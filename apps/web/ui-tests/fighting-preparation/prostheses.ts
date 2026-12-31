@@ -1,6 +1,6 @@
-import { beginFight, createFight } from '../../src/lib/fighting/engine'
-import type { FightSide, FightState } from '../../src/lib/fighting/types'
-import type { InjuryPreset } from '../../src/lib/fighting/injuryPreparation'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import type { InjuryPreset } from '@black-whale/clash/injuryPreparation'
 
 export function prosthesisScenario(
   side: FightSide,

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { evaluateEntries } from './evidence'
 import { registryAt } from './registry'
 import { archiveAt, perspectives } from './international'
-import { videos, channels } from './internationalVideos'
-import { internationalTheories } from './fans/international'
+import { videos, channels } from '@black-whale/archive/theories/internationalVideos'
+import { internationalTheories } from '@black-whale/archive/theories/fans/international'
 
 describe('International video archive', () => {
   it('indexes distinct publications with stable channel links', () => {

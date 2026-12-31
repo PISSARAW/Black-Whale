@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressHalkenburgArchitecture } from './halkenburgArchitecture'
 import { dressHalkenburgFurniture } from './halkenburgFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const HALKENBURG_PREFIX = 'tier-1-royal-residential-sector-room-1009'
 export const HALKENBURG_LIVING = `${HALKENBURG_PREFIX}-living`

@@ -3,8 +3,8 @@ import { decodeFightReplay } from './fightReplayCodec'
 import { coachSupported } from './replayCoachPerception'
 import { createReplayCoachObserver } from './replayCoachObserver'
 import { COACH_MAX_PACKETS, COACH_MAX_FRAMES, type ReplayCoachReport } from './replayCoachTypes'
-import type { FightReplay } from './fightReplayTypes'
-import type { FightSide } from './types'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
+import type { FightSide } from '@black-whale/clash/types'
 
 /** Independent verification: analysis never moves the displayed cursor or saves a result. */
 export function createReplayCoachScan(source: FightReplay, side: FightSide = 'player') {

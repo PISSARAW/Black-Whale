@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { fightFigureKey } from './fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightFigureKey } from '@black-whale/clash/fighterFigure'
 
 describe('figure invalidation', () => {
   it.each(['kurapika', 'hisoka', 'chrollo', 'benjamin'] as const)(

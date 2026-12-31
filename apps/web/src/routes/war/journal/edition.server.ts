@@ -1,6 +1,6 @@
 import { loadIllustrator } from '../../timeline/timelineArt.server'
 import { readDataFile, type CatalogCharacter } from '$lib/server/data-files'
-import { eventRevealChapter } from '$lib/server/eventReveals'
+import { eventRevealChapter } from '@black-whale/archive/server/eventReveals'
 import { knowledge } from '$lib/server/warKnowledge'
 import { warCases } from '$lib/server/warCases'
 import { catalogue } from '$lib/earth/catalogue.server'

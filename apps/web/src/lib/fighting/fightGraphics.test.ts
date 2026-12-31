@@ -1,9 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fightGraphics, fightPixelRatio, FIGHT_GRAPHICS } from './fightGraphics'
+import { fightGraphics, fightPixelRatio, FIGHT_GRAPHICS } from '@black-whale/clash/fightGraphics'
 import { createFightPost } from './fightRenderer'
 import { createFightRenderResources } from './fightRenderer'
 import * as THREE from 'three'
-import { readFightComfort, saveFightComfort, defaultFightComfort } from './fightComfort'
+import {
+  readFightComfort,
+  saveFightComfort,
+  defaultFightComfort,
+} from '@black-whale/clash/fightComfort'
 import { resizeFightCanvas } from './fightSceneResize'
 
 describe('graphics profiles leave gameplay information intact', () => {

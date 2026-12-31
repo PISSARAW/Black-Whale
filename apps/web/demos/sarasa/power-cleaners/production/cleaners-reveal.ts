@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { aerosol, makePossessedPink, makeMaskedVillain } from '../models/manga-villains'
 import { cable, group } from '../models/geometry'
 import { canyonX, summitY, summitZ } from './cleaners-cliff-set'

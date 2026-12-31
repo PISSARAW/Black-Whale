@@ -8,7 +8,7 @@ import { distance, passengerFloorRoute } from '$lib/tour/floorRoute'
 import { pointInPolygon } from '$lib/tour/geometry'
 import { rankedJourneys } from '$lib/shipRouting'
 import { deckPoint, mapJourney, routeOnDeck } from '$lib/components/map/journey'
-import type { Vec2, Polygon } from '$lib/tour/types'
+import type { Vec2, Polygon } from '@black-whale/scene-kit/tour/types'
 import { movements, type WindowFilters } from './warPeople'
 
 type Row = Awaited<ReturnType<typeof movements>>['hits'][number]

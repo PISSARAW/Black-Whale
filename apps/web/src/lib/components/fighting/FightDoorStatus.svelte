@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { doorNetworkBusy } from '$lib/fighting/voconteDoorState'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { doorNetworkBusy } from '@black-whale/clash/voconteDoorState'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

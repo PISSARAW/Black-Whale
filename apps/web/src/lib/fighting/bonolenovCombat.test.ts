@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { emptyBattleCantabile, BATTLE_MOVES } from './battleCantabileTypes'
-import { bonolenovDancePlan } from './bonolenovPoses'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { buildFightFigure } from './fighterFigure'
-import { attackData } from './frameData'
-import { moveBonolenovOpponent } from './bonolenovAi'
-import { styleReactionFrames } from './styleMobility'
-import { battleMusicEvents } from './audio/battleCantabile'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { emptyBattleCantabile, BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+import { bonolenovDancePlan } from '@black-whale/clash/bonolenovPoses'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveBonolenovOpponent } from '@black-whale/clash/bonolenovAi'
+import { styleReactionFrames } from '@black-whale/clash/styleMobility'
+import { battleMusicEvents } from '@black-whale/clash/audio/battleCantabile'
+import { EMPTY_INPUT, type ArcadeFighter, type FightState } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity = 1) => new THREE.MeshBasicMaterial({ color, opacity })
 function duel(): FightState {

@@ -76,21 +76,30 @@ const pictureFilters = [
 async function stageFrame(page, shot) {
   if (shot.forecast) await page.addStyleTag({ content: laplaceStyle })
   await page.evaluate(({ kicker, line, title, revealAt, vision, forecast }) => {
-    const stage = document.querySelector('#tour-stage-container')
-    const canvas = stage?.querySelector('canvas')
-    const visual = canvas?.parentElement
-    if (!stage || !canvas || !visual) throw new Error('Tour canvas unavailable')
-    for (const child of visual.children) if (child !== canvas) child.style.display = 'none'
-    for (const child of stage.children) if (child !== visual) child.style.display = 'none'
-    Object.assign(stage.style, {
-      position: 'fixed',
-      inset: '0',
-      width: '100vw',
-      height: '100vh',
-      background: '#090a0b',
-      zIndex: '99999',
-    })
-    Object.assign(visual.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' })
+    function setupStage() {
+      const stage = document.querySelector('#tour-stage-container')
+      const canvas = stage?.querySelector('canvas')
+      const visual = canvas?.parentElement
+      if (!stage || !canvas || !visual) throw new Error('Tour canvas unavailable')
+      for (const child of visual.children) if (child !== canvas) child.style.display = 'none'
+      for (const child of stage.children) if (child !== visual) child.style.display = 'none'
+      Object.assign(stage.style, {
+        position: 'fixed',
+        inset: '0',
+        width: '100vw',
+        height: '100vh',
+        background: '#090a0b',
+        zIndex: '99999',
+      })
+      Object.assign(visual.style, {
+        position: 'absolute',
+        inset: '0',
+        width: '100%',
+        height: '100%',
+      })
+      return { stage, canvas }
+    }
+    const { stage, canvas } = setupStage()
     if (vision)
       canvas.style.filter =
         'grayscale(1) sepia(.65) hue-rotate(301deg) saturate(2.4) contrast(1.23)'
@@ -159,33 +168,37 @@ async function captureTourFrame(cdp) {
   return Buffer.from(data, 'base64')
 }
 
+async function openShot(page, shot) {
+  const viteHost = new URL(base).host
+  await page.routeWebSocket(
+    (url) => url.host === viteHost,
+    (socket) => socket.close(),
+  )
+  await page.addInitScript(
+    (comfort) => {
+      localStorage.setItem('black-whale:tour-comfort', JSON.stringify(comfort))
+    },
+    episodeFive
+      ? { exposure: 1.6, restingAura: false }
+      : episodeFour
+        ? { exposure: 1.4, restingAura: false }
+        : { exposure: 1.4 },
+  )
+  const url = new URL(casinoDuel ? '/fr/tour' : '/tour', base)
+  url.searchParams.set('mangaView', shot.view)
+  const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 90_000 })
+  assert.ok(response?.ok(), `Could not open ${shot.view}`)
+  if (shot.spaceId) await waitForShotCamera(page, shot.spaceId)
+  else {
+    await page.locator('#tour-stage-container canvas').first().waitFor({ timeout: 120_000 })
+    await page.waitForTimeout(2_500)
+  }
+}
+
 async function filmShot(browser, shot, send) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 })
   try {
-    const viteHost = new URL(base).host
-    await page.routeWebSocket(
-      (url) => url.host === viteHost,
-      (socket) => socket.close(),
-    )
-    await page.addInitScript(
-      (comfort) => {
-        localStorage.setItem('black-whale:tour-comfort', JSON.stringify(comfort))
-      },
-      episodeFive
-        ? { exposure: 1.6, restingAura: false }
-        : episodeFour
-          ? { exposure: 1.4, restingAura: false }
-          : { exposure: 1.4 },
-    )
-    const url = new URL(casinoDuel ? '/fr/tour' : '/tour', base)
-    url.searchParams.set('mangaView', shot.view)
-    const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 90_000 })
-    assert.ok(response?.ok(), `Could not open ${shot.view}`)
-    if (shot.spaceId) await waitForShotCamera(page, shot.spaceId)
-    else {
-      await page.locator('#tour-stage-container canvas').first().waitFor({ timeout: 120_000 })
-      await page.waitForTimeout(2_500)
-    }
+    await openShot(page, shot)
     await stageFrame(page, shot)
     await page.waitForTimeout(1_000)
     const cdp = await page.context().newCDPSession(page)

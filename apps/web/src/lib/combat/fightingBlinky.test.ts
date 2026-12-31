@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { moveForSlot } from '../fighting/movesets'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { combatReducer } from './reducer'
 import { strike } from './exchange'
 import { initialCombatState, type CombatAction, type CombatState } from './types'

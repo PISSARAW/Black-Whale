@@ -1,8 +1,12 @@
 import { get, writable } from 'svelte/store'
 import { browserCareerStorage } from '../career/storage'
 import { loadSoloSave } from '../solo/storage'
-import { defaultPreferences, validatePreferences, type PresentationPreferences } from './collection'
-import type { SoloRouteId } from '../solo/types'
+import {
+  defaultPreferences,
+  validatePreferences,
+  type PresentationPreferences,
+} from '@black-whale/clash/presentation/collection'
+import type { SoloRouteId } from '@black-whale/clash/solo/types'
 export const PRESENTATION_STORAGE = 'black-whale:clash:presentation:1'
 type StorageAccess = () => Pick<Storage, 'getItem' | 'setItem'> | undefined
 export function createPresentationProfile(storage: StorageAccess = browserCareerStorage) {

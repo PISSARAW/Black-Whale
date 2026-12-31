@@ -1,7 +1,7 @@
 import type { Locale } from '$lib/i18n/config'
 import { prisma } from '$lib/server/db'
 import { cachePolicyFor } from '$lib/server/httpCache'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 import { withTimelineGeneration } from '$lib/server/timeline'
 
 const UNAVAILABLE: Record<Locale, string> = {

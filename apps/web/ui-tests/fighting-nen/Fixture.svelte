@@ -1,12 +1,12 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightResources from '$lib/components/fighting/FightResources.svelte'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-  import { toggleEmperorTime } from '$lib/fighting/kurapikaActions'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+  import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
   import { movementKeys, opponentMovementKeys } from '../../src/routes/fighting/fightingKeys'
-  import { EMPTY_INPUT, type FightInput, type FighterId } from '$lib/fighting/types'
+  import { EMPTY_INPUT, type FightInput, type FighterId } from '@black-whale/clash/types'
 
   let state = fresh('hinrigh')
   let input = { ...EMPTY_INPUT }

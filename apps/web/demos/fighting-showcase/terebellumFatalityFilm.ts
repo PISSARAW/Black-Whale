@@ -1,10 +1,11 @@
-import { tickFight } from '../../src/lib/fighting/engine'
-import { EMPTY_INPUT } from '../../src/lib/fighting/types'
+import { showcaseDuel } from './showcaseDuel'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { ContinuousDirector } from './continuousDirector'
-import { attackData } from '../../src/lib/fighting/frameData'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function counter(f: ContinuousDirector, side: FightSide) {
   const loser = side === 'player' ? 'opponent' : 'player'
@@ -32,14 +33,14 @@ function counter(f: ContinuousDirector, side: FightSide) {
 export function createTerebellumFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const loser = side === 'player' ? 'opponent' : 'player'
-  const target = options.target ?? 'hinrigh',
-    stageId = options.stageId ?? 'whale-hold'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('terebellum', options, {
+    target: 'hinrigh',
+    stageId: 'whale-hold',
+  })
   f.cut({
-    player: side === 'player' ? 'terebellum' : target,
-    opponent: side === 'player' ? target : 'terebellum',
+    player,
+    opponent,
     stageId,
     gap: 5,
     title: 'TEREBELLUM — RETOUR À L’ENVOYEUR',
@@ -50,11 +51,14 @@ export function createTerebellumFatalityFilm(
   f.advance()
   const first = counter(f, side)
   const transferred = first.transferred
-  for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 32 && i < 100; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, f.state[loser].health > 65 ? 'standingHeavy' : 'standingLight')
+  function prepareCounter() {
+    for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 32 && i < 100; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      f.close(side, 4)
+      f.hit(side, f.state[loser].health > 65 ? 'standingHeavy' : 'standingLight')
+    }
   }
+  prepareCounter()
   let final = counter(f, side)
   if (final.transferred && f.state.phase === 'fighting') final = counter(f, side)
   const reflectedKnockout = final.reflectedKnockout

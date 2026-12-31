@@ -1,4 +1,4 @@
-import type { FightState, FighterId } from '../types'
+import type { FightState, FighterId } from '@black-whale/clash/types'
 
 export const BEYOND_CURSE_CARRIERS = ['furykov', 'longhi'] as const
 export const BEYOND_CURSE_PRINCES = ['benjamin', 'camilla', 'tserriednich', 'halkenburg'] as const

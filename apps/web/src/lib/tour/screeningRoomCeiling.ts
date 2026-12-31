@@ -4,7 +4,7 @@ import {
   SCREENING_RECESS,
   type ScreeningRoomSurface,
 } from './screeningRoomDetailSurface'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 /** The reference shows recessed framed squares, with a smaller square inside each. */
 export function dressScreeningRoomCeiling(options: {

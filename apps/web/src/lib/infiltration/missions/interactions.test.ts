@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { shortestPath } from '../../hunt/navmesh'
-import { pointInPolygon } from '../../tour/geometry-math'
+import { pointInPolygon } from '@black-whale/scene-kit/tour/geometry-math'
 import { patrolWitness } from '../patrol'
 import {
   initialInfiltrationState,
@@ -195,19 +195,7 @@ describe('mission interactions', () => {
         const setup = missionSetup(ground)
         expect(selection.variant.id).toBe(variant.id)
         expect(setup.cover?.role).toBe(variant.authority)
-        for (const rooms of Object.values(setup.missionProgress?.objectiveSpaces ?? {})) {
-          for (const room of rooms) {
-            expect(shortestPath(ground.graph, setup.extractionSpaceId, room)).not.toBeNull()
-          }
-        }
-        for (const [room, point] of Object.entries(setup.missionProgress?.placementPoints ?? {})) {
-          expect(
-            pointInPolygon(
-              point,
-              ground.arena.spaces.find((space) => space.id === room)!.footprint,
-            ),
-          ).toBe(true)
-        }
+        checkObjectives(ground, setup)
         for (const witness of setup.witnesses) {
           for (const room of witness.route) {
             expect(shortestPath(ground.graph, witness.spaceId, room)).not.toBeNull()
@@ -217,3 +205,19 @@ describe('mission interactions', () => {
     }
   })
 })
+
+function checkObjectives(
+  ground: ReturnType<typeof groundForMission>,
+  setup: ReturnType<typeof missionSetup>,
+) {
+  for (const rooms of Object.values(setup.missionProgress?.objectiveSpaces ?? {})) {
+    for (const room of rooms) {
+      expect(shortestPath(ground.graph, setup.extractionSpaceId, room)).not.toBeNull()
+    }
+  }
+  for (const [room, point] of Object.entries(setup.missionProgress?.placementPoints ?? {})) {
+    expect(
+      pointInPolygon(point, ground.arena.spaces.find((space) => space.id === room)!.footprint),
+    ).toBe(true)
+  }
+}

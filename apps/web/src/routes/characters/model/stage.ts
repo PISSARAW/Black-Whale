@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { disposeMeshes } from '../../../../../greed-island/src/lib/three/disposeMeshes'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 import type { Outfit } from './wardrobe'
 
 export { outfits, supportsClash } from './wardrobe'

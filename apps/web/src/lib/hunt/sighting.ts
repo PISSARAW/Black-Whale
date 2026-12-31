@@ -105,14 +105,7 @@ export function hunterFigure(sighting: Sighting): Apparition | null {
       role: 'hunter',
       identity: hunter.profileId,
       alert: hunter.mode === 'search',
-      pose:
-        hunter.held > 0
-          ? 'held'
-          : hunter.mode === 'listen'
-            ? 'listen'
-            : hunter.mode === 'search'
-              ? 'search'
-              : 'walk',
+      pose: poseOf(hunter),
       aura: hunter.pool.available <= 0 ? 'zetsu' : sighting.duel?.hunter.ken ? 'ren' : 'ten',
       nen,
     },
@@ -125,4 +118,10 @@ export function hunterFigure(sighting: Sighting): Apparition | null {
 export function sightings(sighting: Sighting): Apparition[] {
   const figure = hunterFigure(sighting)
   return figure ? [figure] : []
+}
+
+function poseOf(hunter: HunterState) {
+  if (hunter.held > 0) return 'held'
+  if (hunter.mode === 'listen' || hunter.mode === 'search') return hunter.mode
+  return 'walk'
 }

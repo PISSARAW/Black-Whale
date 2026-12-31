@@ -9,7 +9,7 @@ import { editorialReviewAt } from './editorialReviews'
 import { withWrittenPassages } from './writtenPassages'
 import { withRedditPassages } from './redditPassages'
 import { theories } from './catalog'
-import { fanTheory } from './fans/entry'
+import { fanTheory } from '@black-whale/archive/theories/fans/entry'
 import { registryAt, validateRegistry } from './registry'
 import type { SourceArgument } from './sourceArguments'
 

@@ -1,17 +1,13 @@
+import { characterCatalogue } from '$lib/server/characterCatalogue'
 import type { Cookies } from '@sveltejs/kit'
 import { archiveLimit } from '$lib/server/theories/connections'
 import { characterAnswers } from '$lib/server/characterAnswers'
 import { parsePathname, type Locale } from '$lib/i18n/config'
 import { visibleLineage, type BeyondLineage } from '$lib/beyondLineage'
-import {
-  isVisibleAtSpoilerLimit,
-  type AbilityRecord,
-  type NenRecord,
-} from '$lib/server/character-profile'
-import { readDataFile, type CatalogCharacter } from '$lib/server/data-files'
+import { type AbilityRecord, type NenRecord } from '$lib/server/character-profile'
+import { type CatalogCharacter } from '$lib/server/data-files'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { relations } from '$lib/server/warRelations'
-import type { CatalogChapter } from '$lib/server/character-timeline'
 import { registryDecks } from './locations'
 import { connections } from './connections.server'
 
@@ -71,20 +67,20 @@ function directoryCard(p: Entry, view: Visibility): Card {
 }
 
 export async function registry(cookies: Cookies, url: URL) {
-  const [catalog, chapters, places, abilities] = await Promise.all([
-    readDataFile<Entry[]>('characters/characters.json'),
-    readDataFile<CatalogChapter[]>('chapters/chapters.json'),
-    readDataFile<{ name: string; deck: number | null }[]>('locations/locations.json'),
-    readDataFile<AbilityRecord[]>('abilities/abilities.json'),
-  ])
   const { locale } = parsePathname(url.pathname)
   const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url)
+  const {
+    characters: catalog,
+    chapters,
+    locations: places,
+    abilities,
+  } = await characterCatalogue(spoilerLimit)
   const latestChapter = Math.max(...chapters.map((c) => c.number))
   const restricted = spoilerLimit !== undefined && spoilerLimit < latestChapter
   const decks = registryDecks(chapters, places, spoilerLimit ?? Infinity)
-  const characters = catalog
-    .filter((p) => isVisibleAtSpoilerLimit(p, spoilerLimit))
-    .map((p) => directoryCard(p, { spoilerLimit, restricted, decks, locale, abilities }))
+  const characters = catalog.map((p) =>
+    directoryCard(p, { spoilerLimit, restricted, decks, locale, abilities }),
+  )
   const visible = new Set(characters.map((p) => p.id))
   const dated = relations(locale).filter((r) => r.chapter <= (spoilerLimit ?? Infinity))
   return {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildLsdfApparition } from './apparitionLsdfView'
+import { buildLsdfApparition } from '@black-whale/scene-kit/tour/apparitionLsdfView'
 import type { Apparition } from './apparitions'
 
 function context() {

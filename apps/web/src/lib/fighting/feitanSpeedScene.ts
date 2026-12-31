@@ -1,8 +1,8 @@
 import { retainSpeedFigure } from './fightSpeedVisibility'
-import { motionOf } from './fighterMovement'
-import { feitanSpeedActive, feitanSpeedBodyVisible } from './feitanIdentity'
-import type { FightComfort } from './fightComfort'
-import type { FightSide, FightState } from './types'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { feitanSpeedActive, feitanSpeedBodyVisible } from '@black-whale/clash/feitanIdentity'
+import type { FightComfort } from '@black-whale/clash/fightComfort'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 interface Echo {
   root: import('three').Object3D

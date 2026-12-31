@@ -55,6 +55,15 @@ export const h264 = [
   'h264',
 ]
 
+async function dialogueCues() {
+  const loadDialogue = (name) =>
+    readFile(path.join(output, name), 'utf8').catch((error) => {
+      if (error.code !== 'ENOENT') throw error
+    })
+  const data =
+    (await loadDialogue('dialogue-lips.json')) ?? (await loadDialogue('dialogue.json')) ?? '[]'
+  return JSON.parse(data)
+}
 async function loadShots() {
   const picture =
     edition === '-v8' || edition === '-v9'
@@ -66,13 +75,7 @@ async function loadShots() {
       ? JSON.parse(await readFile(path.join(web, demo, 'shots-v7.json'), 'utf8'))
       : []
   const originalLengths = new Map(originals.map((shot) => [shot.id, shot.frames]))
-  const loadDialogue = (name) =>
-    readFile(path.join(output, name), 'utf8').catch((error) => {
-      if (error.code !== 'ENOENT') throw error
-    })
-  const data =
-    (await loadDialogue('dialogue-lips.json')) ?? (await loadDialogue('dialogue.json')) ?? '[]'
-  const cues = JSON.parse(data)
+  const cues = await dialogueCues()
   let offset = 0
   for (const shot of authored) {
     const originalFrames = originalLengths.get(shot.id)

@@ -1,26 +1,30 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 import { prepareBonolenovThrow, tick } from '../../../../ui-tests/bonolenov-throws/state'
-import { confirmedThrow, createThrowCinematic, throwVictoryDelay } from '../throwCinematic'
+import {
+  confirmedThrow,
+  createThrowCinematic,
+  throwVictoryDelay,
+} from '@black-whale/clash/throwCinematic'
 import { createVictoryPlayback } from '../victory/playback'
-import { buildFightFigure } from '../fighterFigure'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { fightGroundContact, lowestBodyHeight } from '../fightGroundContact'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { fightGroundContact, lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import { introBodyMotion } from '../presentation/introMotion'
 import { throwBodyPosition, thrownVisualFighter } from '../throwCinematicMotion'
 import { applyThrowCamera } from '../throwCinematicCamera'
-import { createBonolenovThrowScene } from './bonolenovScene'
-import { beginFight, createFight, performThrow } from '../engine'
-import { attackData } from '../frameData'
-import { SUPER_THROW_COST } from '../superThrow'
-import { performTrainingAction } from '../trainingAction'
+import { createBonolenovThrowScene } from '@black-whale/clash/throws/bonolenovScene'
+import { beginFight, createFight, performThrow } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { SUPER_THROW_COST } from '@black-whale/clash/superThrow'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
 import { applyReplayCommand } from '../fightReplayCommands'
 import { applyPvpCommand } from '../pvp/commands'
-import { packReplayInput } from '../fightReplayInput'
-import { fightReplayHash } from '../fightReplayHash'
-import { EMPTY_INPUT, type FightSide, type FightState } from '../types'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 const contact = (options: Parameters<typeof prepareBonolenovThrow>[0] = {}) => {
   const run = prepareBonolenovThrow(options)

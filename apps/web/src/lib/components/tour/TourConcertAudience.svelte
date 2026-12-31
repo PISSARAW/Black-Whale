@@ -23,7 +23,7 @@
   onMount(() => {
     let disposed = false
     let cleanup = () => {}
-    void Promise.all([import('three'), import('$lib/tour/humanFigure')]).then(
+    void Promise.all([import('three'), import('@black-whale/scene-kit/tour/humanFigure')]).then(
       ([THREE, { buildHumanFigure }]) => {
         if (disposed) return
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })

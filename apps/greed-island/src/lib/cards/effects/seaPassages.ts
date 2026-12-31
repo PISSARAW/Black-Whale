@@ -1,6 +1,6 @@
 import type { Book } from '../book'
-import { offset } from '../../placeLayout'
-import { caveRoom } from '../../relativeTerrain'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { caveRoom } from '@black-whale/island-kit/relativeTerrain'
 import type { FieldProp } from './state'
 
 export const seaPassages = ['galerie ouest', 'puits central', 'arches de l’est']

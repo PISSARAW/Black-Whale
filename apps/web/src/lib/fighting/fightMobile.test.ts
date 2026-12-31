@@ -4,7 +4,7 @@ import { enterFightFullscreen, exitFightFullscreen, mountFightViewport } from '.
 import { createHeldFightControl } from './heldFightControl'
 import { fightTouchBindings } from './fightTouchHints'
 import { moveInputHint, rangedHint } from './fightControlHints'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 afterEach(() => vi.unstubAllGlobals())
 

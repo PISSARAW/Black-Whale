@@ -3,10 +3,15 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-  import { commandMary } from '$lib/fighting/bloodyMaryAction'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from '$lib/fighting/types'
+  import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+  import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import {
+    EMPTY_INPUT,
+    type FightState,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
   const names = {
     thread: 'Machi · Fils de Nen',
     bind: 'Machi · Ligature',

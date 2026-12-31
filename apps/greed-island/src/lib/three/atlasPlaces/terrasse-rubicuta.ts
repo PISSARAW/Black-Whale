@@ -1,6 +1,6 @@
-import { storeAtlasHouse } from '../atlasHouseRegistry'
+import { storeAtlasHouse } from '@black-whale/island-kit/three/atlasHouseRegistry'
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 type Kit = ReturnType<typeof atlasKit>
 type Point = THREE.Vector2

@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { onDestroy, onMount, untrack } from 'svelte'
-  import { SvelteURLSearchParams } from 'svelte/reactivity'
   import Seo from '$lib/components/Seo.svelte'
   import TourScene from '$lib/components/tour/TourScene.svelte'
   import TourModeFullscreen from '$lib/components/tour/TourModeFullscreen.svelte'
@@ -8,1062 +6,54 @@
   import ReplayPanel from '$lib/components/arena/ReplayPanel.svelte'
   import ArenaV3Panel from '$lib/components/arena/ArenaV3Panel.svelte'
   import ArenaHatsuFx from '$lib/components/arena/ArenaHatsuFx.svelte'
-  import ArenaOpponentStatus from './ArenaOpponentStatus.svelte'
-  import type { Sighting } from '$lib/arena/intel'
-  import { emptyNotebook, observe } from '$lib/arena/notebook'
   import ArenaTools from './ArenaTools.svelte'
-  import { CAMERA_KEY, CAMERA_DEFAULTS, cameraSettings } from '$lib/arena/drive'
   import ArenaRematch from './ArenaRematch.svelte'
-  import { saveBout, type SoloVerdict } from '$lib/arena/solo'
   import ArenaResult from './ArenaResult.svelte'
   import ArenaBriefing from '$lib/components/arena/ArenaBriefing.svelte'
   import ArenaSetupPanel from '$lib/components/arena/ArenaSetupPanel.svelte'
-  import ArenaFightingControls from '$lib/components/arena/ArenaFightingControls.svelte'
   import ArenaNenReadout from '$lib/components/arena/ArenaNenReadout.svelte'
-  import { createPlayerNen } from '$lib/arena/nenPerception'
   import ArenaNenDock from '$lib/components/arena/ArenaNenDock.svelte'
   import ArenaGyoSight from '$lib/components/arena/ArenaGyoSight.svelte'
   import ArenaDuelPresence from '$lib/components/arena/ArenaDuelPresence.svelte'
   import ArenaFootwork from './ArenaFootwork.svelte'
   import ArenaScore from './ArenaScore.svelte'
   import DuelTarget from './DuelTarget.svelte'
-  import { contactTempo, directionalGuard } from '$lib/arena/duel/timing'
   import ArenaGoal from './ArenaGoal.svelte'
   import ArenaRecovery from './ArenaRecovery.svelte'
-  import { DuelView } from '$lib/arena/duel/drive'
   import ArenaSkillHunterBook from '$lib/components/arena/ArenaSkillHunterBook.svelte'
   import ArenaWoundStatus from '$lib/components/arena/ArenaWoundStatus.svelte'
-  import { advanceArena, type ArenaDifficulty, type OpponentDoctrine } from '$lib/arena/ai'
-  import { arenaHatsuEffect } from '$lib/arena/hatsu'
-  import { needsPreparation } from '$lib/combat/hatsuRules'
-  import { hatsuFeedback } from '$lib/arena/hatsu/feedback'
-  import { arenaDefinition } from '$lib/arena/hatsu/contract'
-  import { zoneFromPitch } from '$lib/arena/targeting'
-  import { ArenaSoundtrack, enterArenaSound } from '$lib/arena/soundtrack'
-  import { playArenaHatsu, playArenaImpact, playArenaTechnique } from '$lib/arena/audio'
-  import { EMPTY_STATS, gradeArena, recordEvent, type ArenaStats } from '$lib/arena/progression'
-  import { pursuitShip } from '$lib/arena/pursuitMap'
+  import { enterArenaSound } from '$lib/arena/soundtrack'
   import ArenaPursuit from './ArenaPursuit.svelte'
-  import { WAREHOUSE_SECTOR_ID, buildCombatTerrain, arenaSetup } from '$lib/arena/terrain'
-  import {
-    ARENA_SECTOR_STORAGE_KEY,
-    captureArenaSector,
-    connectArenaSectorToTour,
-    createArenaSectorSnapshot,
-    parseArenaSector,
-    restoreArenaSector,
-    serializeArenaSector,
-  } from '$lib/arena/sectorPersistence'
-  import { arenaSectorSituation } from '$lib/arena/sectorTour'
-  import { ARENA_CHALLENGES } from '$lib/arena/challenges/catalogue'
-  import { evaluateChallenge, evaluateChallengeProgress } from '$lib/arena/challenges/evaluate'
-  import { arenaObjective } from '$lib/arena/challenges/label'
-  import type { ChallengeObjective } from '$lib/arena/challenges/types'
-  import { ArenaRecorder } from '$lib/arena/replay/recorder'
-  import type { ArenaReplay } from '$lib/arena/replay/types'
-  import { serializeReplay } from '$lib/arena/replay/codec'
-  import { replayFromUrl } from '$lib/arena/replay/share'
-  import { eventsFromReplay, replayWithNotebook } from '$lib/arena/replay/player'
-  import { forkReplayAtTick } from '$lib/arena/replay/branch'
-  import { replayArenaHref } from '$lib/arena/replay/navigation'
-  import { auraPercent } from '$lib/arena/controls'
-  import { arenaFighter, arenaFighterColour, arenaFightingMove } from '$lib/arena/fighting'
-  import { arenaBlinkyWorld } from '$lib/arena/blinkyWorld'
-  import { handleArenaKey } from '$lib/arena/keyboard'
   import { briefing } from '$lib/arena/objectiveCopy'
   import { arenaFormatGoal } from '$lib/arena/presentation'
-  import { exchangeMotion, visibleExchange } from '$lib/arena/exchangeMotion'
   import { reducedMotion } from '$lib/tour/comfort'
-  import { resolveArenaExperience, type ArenaOpponentId } from '$lib/arena/experience'
-  import { ARENA_CAMPAIGN } from '$lib/arena/campaign'
-  import { ARENA_FORMATS, type ArenaFormatId } from '$lib/arena/formats'
-  import { V3_OPPONENTS } from '$lib/arena/adaptation'
-  import {
-    applyArenaMatchRules,
-    countArenaAction,
-    initialArenaMatchState,
-    type ArenaActionCounts,
-  } from '$lib/arena/match'
-  import { DEFAULT_REPLAY_MATCH, type ArenaReplayMatch } from '$lib/arena/replay/types'
-  import { loadReplayLibrary } from '$lib/arena/replay/library'
   import { ARENA_MANUAL_CONTROLS } from '$lib/arena/manual'
-  import { safeStorageGet, safeStorageSet } from '$lib/arena/storage'
-  import { arenaPov } from '$lib/arena/pov'
-  import { readAura } from '$lib/combat/perception'
   import ArenaSector from './ArenaSector.svelte'
   import { seesAcrossSector } from '$lib/combat/sector'
-  import { lineOfSightClear, STRIKE_RANGE } from '$lib/combat/resolve'
-  import { combatReducer } from '$lib/combat/reducer'
-  import { BODY_ZONES, type BodyZone, type CombatAction, type CombatEvent } from '$lib/combat/types'
-  import { floorOf, theShip, crossingsOn, spaceAt } from '$lib/tour/blueprint'
-  import { TIER5_PARCEL_ACTIVITY } from '$lib/tour/simulation/tier5Loop'
-  import { loadTourSimulation, saveTourSimulation } from '$lib/tour/simulation/persistence'
-  import { localizeHatsu } from '$lib/i18n/hatsu'
   import TourMinimapPanel from '$lib/components/tour/TourMinimapPanel.svelte'
-  import { activeHatsu, hatsuPanelOpen } from '$lib/nen/hatsuState'
-  import { ModeNenState } from '$lib/nen/modeState.svelte'
-  import type { Apparition } from '$lib/tour/apparitions'
-  import type { Space, Structure, Vec2 } from '$lib/tour/types'
-  import { reconcileWalk, acceptedCommand } from '$lib/arena/walkSync'
-  import { blockerAt, distance, facing, isMovement, solidCentre } from '$lib/arena/sceneGeometry'
+  import { activeHatsu } from '$lib/nen/hatsuState'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import './arena.css'
   import './nen-layout.css'
   import './arenaMovement.css'
   import type { PageData } from './$types'
-  import { arenaNen } from '$lib/nen/tourAdapters'
-  import { isNenControlCode } from '$lib/nen/controls'
-  import { detectWithEn } from '@black-whale/nen-engine'
-  import type { NenTechniqueAction } from '@black-whale/nen-engine'
-  import type { FighterId, MoveAction } from '$lib/fighting/types'
-  import {
-    createKeyboardMapper,
-    controlKeyLabel,
-    defaultBindings,
-    readBindings,
-    type ControlCommand,
-  } from '$lib/fighting/fightInputBindings'
-  import { arenaMoveSlot, createHeldDirection, type ArenaDirection } from '$lib/arena/moveSlot'
-  import {
-    commandGroup,
-    enCommand,
-    shuCommand,
-    standardNenCommand,
-    type CommandAnimation,
-  } from '$lib/arena/nenCommands'
-  import { comboCount } from '$lib/combat/moveChain'
-  import { arenaSelfBody } from '$lib/arena/selfBody'
-  import { arenaOpponentActor } from '$lib/arena/combatActors'
-  import { arenaDuelPresence } from '$lib/arena/duelPresence'
-  import { advanceArenaLesson } from '$lib/arena/training'
-  import { arenaJumpAction } from '$lib/arena/jump'
-  import {
-    arenaFootworkAvailable,
-    arenaRushStep,
-    RUSH_DURATION,
-    RUSH_STOP_DISTANCE,
-  } from '$lib/arena/rush'
+  import { commandGroup } from '$lib/arena/nenCommands'
+  import { arenaFootworkAvailable } from '$lib/arena/rush'
   import { arenaImpactCamera } from '$lib/arena/impactCamera'
-  import { ryuDistribution } from '$lib/combat/ryu'
-  import {
-    applyArenaHandoff,
-    arenaReturnHref,
-    consumeArenaHandoff,
-    saveArenaHandoffResult,
-    type ArenaHandoff,
-  } from '$lib/arena/bridge'
+  import { createArenaSession } from './ArenaSession.svelte'
+  import { createArenaControls } from './ArenaControls'
+  import { createArenaMatch } from './ArenaMatch'
+  import ArenaConsole from './ArenaConsole.svelte'
 
   let { data }: { data: PageData } = $props()
-
-  const DT = 1 / 60
-  const terrain = untrack(() => buildCombatTerrain(data.terrainId, data.quickPlay))
-  const ship = pursuitShip(theShip(), terrain)
-  const persistentSector = terrain.id === WAREHOUSE_SECTOR_ID
-  let plan = $state(ship.plans.get(terrain.tierId)!)
-  let ground = $derived(floorOf(terrain.space, plan.tier))
-
-  const soundtrack = new ArenaSoundtrack()
-  let game = $state.raw(freshGame())
-  let book = $state.raw(emptyNotebook())
-  function onSighting(sighting: Sighting) {
-    book = observe(book, sighting)
-    if (audibleOpponent) playArenaHatsu('impact', null, audibleOpponent)
-  }
-  let started = $state(false)
-  let briefingOpen = $state(untrack(() => !data.quickPlay))
-  let manualOpen = $state(false)
-  type ArenaPanel = 'map' | 'status' | 'ryu' | 'keys' | 'match' | 'camera'
-  let arenaPanel = $state<ArenaPanel | null>(null)
-  let position = $state<Vec2>(terrain.spawns[0])
-  let heading = $state(0)
-  let lookPitch = $state(0)
-  let aimedSolidAt = $state<Structure | null>(null)
-  let currentSpace = $state<Space | null>(null)
-  const view = new DuelView()
-  let tierId = $state(terrain.tierId)
-  let sectorSnapshot = $state(createArenaSectorSnapshot())
-
-  const nameOf = (entity: Space | { name: string; nameFr: string } | undefined) => {
-    if (!entity) return ''
-    return $locale === 'fr' ? entity.nameFr : entity.name
-  }
-
-  function selectTier(id: string) {
-    if (id !== terrain.tierId) return
-    tierId = id
-    const newPlan = ship.plans.get(id)
-    if (newPlan) plan = newPlan
-  }
-
-  const crossings = $derived(crossingsOn(ship, tierId))
-  const decks = $derived(
-    ship.decks.map((tier) => ({
-      id: tier.id,
-      label: nameOf(tier),
-      active: tier.id === tierId,
-    })),
-  )
-  let jumpTo = $state<string | null>(terrain.space.id)
-  let jumpAt = $state<Vec2 | null>(terrain.spawns[0])
-  let jumpHeading = $state<number | null>(facing(terrain.spawns[0], terrain.spawns[1]))
-  let jumpPitch = $state<number | null>(null)
-  let agreed: Vec2 = terrain.spawns[0]
-  let frame = 0
-  let owed = 0
-  let last = 0
-  let commandAnimation = $state<CommandAnimation | null>(null)
-  let camera = $state({ ...CAMERA_DEFAULTS })
-  const heldDirection = createHeldDirection()
-  function onStick(value: Vec2 | null) {
-    heldDirection.setStick(value)
-    moveDirection = heldDirection.current()
-  }
-  const clashKeyboard = createKeyboardMapper()
-  let clashBindings = $state(defaultBindings())
-  let clashAuraHeld = false
-  let clashGuardHeld = false
-  let touchGuardHeld = false
-  let rushTime = $state(0)
-  let rushAttack = false
-  let moveDirection = $state<ArenaDirection>(null)
-  let hatsuNote = $state<{ feedback: string[]; until: number } | null>(null)
-  let commandAnimationSeq = $state(0)
-  let hatsuAnimationSeq = $state(0)
-  let lesson = $state(0)
-
-  const initial = untrack(() => data)
-  let opponentDoctrine = $state<OpponentDoctrine>(initial.doctrine)
-  let difficulty = $state<ArenaDifficulty>(initial.difficulty)
-  let formatId = $state<ArenaFormatId>(initial.formatId)
-  let opponentId = $state<ArenaOpponentId>(initial.opponentId)
-  let fighterId = $state<FighterId>(initial.fighterId)
-  let opponentFighterId = $state<FighterId>(initial.opponentFighterId)
-  let recorder: ArenaRecorder
-  let objective = $state(untrack(() => data.objective))
-  let arcade = $state(untrack(() => data.arcade))
-  let solo = $state<SoloVerdict | null>(null)
-  let practice = false
-  let lastReplay = $state.raw<ArenaReplay | null>(null)
-  let stats = $state<ArenaStats>({ ...EMPTY_STATS })
-  let actionCounts = $state<ArenaActionCounts>({})
-  let bestGrade = $state<string | null>(null)
-  let graded = $state(false)
-  let selectedChallengeId = $state<string | null>(initial.challengeId)
-  let sourceHandoff = $state<ArenaHandoff | null>(null)
-  let returnHref = $derived(arenaReturnHref(sourceHandoff))
-  let missionId = $state<string | null>(initial.missionId)
-
-  function toggleArenaPanel(panel: ArenaPanel) {
-    releaseControls()
-    arenaPanel = arenaPanel === panel ? null : panel
-    window.setTimeout(() => document.exitPointerLock?.(), 0)
-  }
-
-  function returnLabel(): string {
-    if (sourceHandoff?.sourceMode === 'INFILTRATION')
-      return $locale === 'fr' ? "Retourner à l'infiltration" : 'Return to infiltration'
-    if (sourceHandoff?.sourceMode === 'INVESTIGATION')
-      return $locale === 'fr' ? "Retourner à l'enquête" : 'Return to investigation'
-    return $locale === 'fr' ? 'Retourner à la traque' : 'Return to the hunt'
-  }
-  let commandTimer: number | undefined
-
-  let hideOpponentIntent = $derived(replayMatch().bossRule === 'no-visible-intent')
-  let pov = $derived(visibleExchange(arenaPov(game, 'player'), hideOpponentIntent))
-  let reading = $derived(readAura(pov.player, pov.opponent))
-  let carriedHatsu = $derived($activeHatsu ? localizeHatsu($activeHatsu, $locale) : null)
-  let hatsuEffect = $derived(arenaHatsuEffect($activeHatsu))
-  let hatsuDefinition = $derived(arenaDefinition($activeHatsu))
-  const playerAt = $derived(game.player.position)
-  const opponentAt = $derived(game.opponent.position)
-  const visibleOpponentAt = $derived(
-    seesAcrossSector(game, 'player') && lineOfSightClear(game.terrain.walls, playerAt, opponentAt)
-      ? opponentAt
-      : null,
-  )
-  const opponentVisible = $derived(visibleOpponentAt !== null)
-  const opponentGap = $derived(distance(playerAt, opponentAt))
-  const inRange = $derived(opponentVisible && opponentGap <= STRIKE_RANGE)
-  const rushAvailable = $derived(
-    opponentGap > RUSH_STOP_DISTANCE && arenaFootworkAvailable(game.player),
-  )
-  let aimedZone = $derived(zoneFromPitch(lookPitch))
-  const extendedNen = new ModeNenState()
-  const projectNen = createPlayerNen()
-  let playerNen = $derived(projectNen(game.player, extendedNen.value.on))
-  let opponentNen = $derived(arenaNen(pov.opponent))
-  let sensedOpponent = $derived(
-    (!opponentVisible || reading.concealed) &&
-      playerNen.en !== null &&
-      detectWithEn({ at: playerAt, nen: playerNen }, [
-        { id: 'arena-opponent', at: game.opponent.position },
-      ]).length > 0,
-  )
-  let playerFighter = $derived(arenaFighter(fighterId))
-  let opponentFighter = $derived(arenaFighter(opponentFighterId))
-  let playerSpaceId = $derived(spaceAt(plan, game.player.position)?.id ?? terrain.space.id)
-  let opponentSpaceId = $derived(spaceAt(plan, game.opponent.position)?.id ?? terrain.space.id)
-  let sectorReturnHref = $derived(
-    persistentSector
-      ? $link(
-          `/tour?world=${sectorSnapshot.simulation.mode === 'FREE_LIFE' ? 'free' : 'alternative'}&space=${playerSpaceId}`,
-        )
-      : null,
-  )
-  let playerBeat = $derived(exchangeMotion(pov, 'player'))
-  let opponentBeat = $derived(exchangeMotion(pov, 'opponent'))
-  let playerMotion = $derived(playerBeat.motion)
-  const audibleOpponent = $derived(
-    opponentVisible && !reading.concealed ? { at: opponentAt, spaceId: opponentSpaceId } : null,
-  )
-  let opponentPresence = $derived(
-    arenaDuelPresence({
-      state: pov,
-      subject: 'opponent',
-      fighterId: opponentFighterId,
-      motion: opponentBeat.motion,
-    }),
-  )
-  let opponentActor = $derived<Apparition[]>([
-    arenaOpponentActor({
-      fighter: opponentFighter,
-      state: game.opponent,
-      motion: opponentBeat.motion,
-      contact: $reducedMotion ? undefined : opponentBeat.contact,
-      intentVisible: Boolean(pov.opponent.intent),
-      ground,
-      spaceId: opponentSpaceId,
-      tierId: terrain.tierId,
-      colour: arenaFighterColour(opponentFighterId),
-      nen: opponentNen,
-      expression: opponentPresence.expression,
-      heading: facing(game.opponent.position, game.player.position) + Math.PI,
-    }),
-  ])
-  let selfActor = $derived(
-    arenaSelfBody({
-      fighter: playerFighter,
-      state: game.player,
-      motion: playerMotion,
-      contact: $reducedMotion ? undefined : playerBeat.contact,
-      at: position,
-      heading,
-      place: {
-        spaceId: playerSpaceId,
-        tierId: terrain.tierId,
-        ground: ground + game.player.height,
-      },
-      perspective: camera.free ? 'first-person' : 'third-person',
-      nen: playerNen,
-    }),
-  )
-  let opponentWalls = $derived(blockerAt(game.opponent.position, opponentSpaceId))
-  let selectedChallenge = $derived(
-    ARENA_CHALLENGES.find((challenge) => challenge.id === selectedChallengeId) ?? null,
-  )
-  let activeFormat = $derived(ARENA_FORMATS.find(({ id }) => id === formatId) ?? ARENA_FORMATS[0])
-  let activeOpponentProfile = $derived(V3_OPPONENTS.find(({ id }) => id === opponentId) ?? null)
-  let opponentDisplayName = $derived(opponentFighter.name)
-  let remainingSeconds = $derived(
-    activeFormat.timeLimit === null ? null : Math.max(0, activeFormat.timeLimit - game.clock),
-  )
-  let waitingForRequiredAction = $derived(
-    Boolean(
-      activeFormat.requiredAction &&
-      game.player.score >= activeFormat.scoreToWin &&
-      !actionCounts[activeFormat.requiredAction],
-    ),
-  )
-  let challengeResult = $derived(
-    selectedChallenge && lastReplay ? evaluateChallenge(selectedChallenge, lastReplay) : null,
-  )
-  let challengeProgress = $derived(
-    selectedChallenge
-      ? evaluateChallengeProgress(selectedChallenge, { state: game, actions: actionCounts, stats })
-      : null,
-  )
-  let detailedRyu = $derived(ryuDistribution(game.player))
-  let sceneWorld = $derived(arenaBlinkyWorld(game))
-  let sectorLead = $derived(
-    sectorSnapshot.simulation.activities[TIER5_PARCEL_ACTIVITY]?.stage ?? 'UNNOTICED',
-  )
-  let sectorSituation = $derived(arenaSectorSituation(sectorSnapshot))
-
-  function objectiveLabel(objective: ChallengeObjective) {
-    return arenaObjective(objective, $t.arena.ui.objective)
-  }
-
-  function sectorResolutionLabel(): string {
-    const resolution = sectorSnapshot.lastResolution
-    if (resolution === 'controlled')
-      return $locale === 'fr' ? 'Secteur sous contrôle' : 'Sector under control'
-    if (resolution === 'exposed')
-      return $locale === 'fr' ? 'Victoire, mais couverture perdue' : 'Victory, but cover blown'
-    if (resolution === 'intercepted')
-      return $locale === 'fr' ? 'Interception de la sécurité' : 'Security intervention'
-    return $locale === 'fr' ? 'Hisoka conserve le secteur' : 'Hisoka holds the sector'
-  }
-
-  function freshGame(
-    match: ArenaReplayMatch = {
-      ...DEFAULT_REPLAY_MATCH,
-      formatId: data.formatId,
-      objective: data.objective,
-      opponentId: data.opponentId,
-      challengeId: data.challengeId,
-      missionId: data.missionId,
-      fighterId: data.fighterId,
-      opponentFighterId: data.opponentFighterId,
-    },
-  ) {
-    return initialArenaMatchState(arenaSetup(terrain), match)
-  }
-
-  function replayMatch(): ArenaReplayMatch {
-    return {
-      formatId,
-      opponentId,
-      challengeId: selectedChallengeId,
-      missionId,
-      bossRule: activeOpponentProfile?.bossRule ?? null,
-      fighterId,
-      opponentFighterId,
-      objective,
-      arcade,
-      nenRules: 'clash',
-    }
-  }
-
-  function send(action: CombatAction): boolean {
-    if (view.problem || briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing')
-      return false
-    const previousGame = game
-    const previous = game.lastEvent
-    const reduced = combatReducer(game, action)
-    if (!acceptedCommand(previousGame, reduced, action)) return false
-    if (!started && action.type !== 'FACE') {
-      started = true
-      if (data.quickPlay) enterArenaSound()
-    }
-    if (action.type === 'PURSUE') cancelRush()
-    if (action.type !== 'TICK') {
-      actionCounts = countArenaAction(actionCounts, action)
-      recorder.record(action)
-    }
-    game = applyArenaMatchRules(reduced, replayMatch(), actionCounts)
-    lesson = advanceArenaLesson({ lesson, action, before: previousGame, after: game })
-    if (game.lastEvent !== previous && game.lastEvent) animateExchange(game.lastEvent)
-    finishRun()
-    return true
-  }
-
-  function command(action: CombatAction, animation: CommandAnimation): boolean {
-    const before = game
-    send(action)
-    const feedback = hatsuFeedback(before, action, game)
-    if (feedback) hatsuNote = { feedback, until: game.clock + 2 }
-    const accepted = game.player !== before.player
-    if (accepted) {
-      animateCommand(animation)
-      playArenaTechnique(action)
-    }
-    return accepted
-  }
-
-  function useStandardNen(action: NenTechniqueAction) {
-    const nen = standardNenCommand(action, game.player)
-    if (nen === 'extended') return extendedNen.use(action)
-    return nen ? command(nen.action, nen.animation) : undefined
-  }
-
-  function setZone(zone: BodyZone) {
-    if (arenaPanel === 'ryu') arenaPanel = null
-    command({ type: 'RYU', side: 'player', guard: zone }, `zone-${zone}`)
-  }
-
-  function strike() {
-    fightingMove('light')
-  }
-
-  function fightingMove(action: MoveAction) {
-    if (action === 'light' && (rushTime > 0 || beginAttackApproach())) {
-      rushAttack = true
-      return
-    }
-    cancelRush()
-    const slot = arenaMoveSlot({
-      fighterId,
-      action,
-      direction: heldDirection.current(),
-      aimed: aimedZone,
-      airborne: game.player.height > 0,
-    })
-    command(
-      arenaFightingMove({
-        side: 'player',
-        fighterId,
-        slot,
-        position: game.player.position,
-        heading: opponentVisible && !camera.free ? facing(playerAt, opponentAt) : heading,
-        targetObject: aimedSolidAt
-          ? { id: aimedSolidAt.id, position: solidCentre(aimedSolidAt) }
-          : undefined,
-      }),
-      'strike',
-    )
-  }
-
-  function jump() {
-    cancelRush()
-    send(arenaJumpAction(heldDirection.vector(heading)))
-  }
-
-  function gatherKo() {
-    const zone = aimedZone === 'legs' ? 'legs' : 'arms'
-    command({ type: 'KO', side: 'player', zone }, 'ko')
-  }
-
-  function guard() {
-    cancelRush()
-    directionalGuard(game.player, heldDirection.vector(0), setZone)
-    send({ type: 'GUARD', side: 'player' })
-  }
-
-  function feint() {
-    send({ type: 'FEINT', side: 'player', zone: game.player.guard })
-  }
-
-  function evade(side: -1 | 1) {
-    const vector: Vec2 = [Math.cos(heading) * side, -Math.sin(heading) * side]
-    send({ type: 'EVADE', side: 'player', vector })
-  }
-
-  function spatialEvade() {
-    cancelRush()
-    send({ type: 'EVADE', side: 'player', vector: heldDirection.vector(heading, 'back') })
-  }
-
-  function cancelRush() {
-    rushTime = 0
-    rushAttack = false
-  }
-
-  function rush(): boolean {
-    if (view.problem || briefingOpen || manualOpen || arenaPanel || !rushAvailable || rushTime > 0)
-      return false
-    if (game.outcome !== 'playing' || game.hitstop > 0) return false
-    if (!started && data.quickPlay) enterArenaSound()
-    rushTime = RUSH_DURATION
-    started = true
-    return true
-  }
-
-  function beginAttackApproach(): boolean {
-    return (
-      !camera.free &&
-      opponentVisible &&
-      !aimedSolidAt &&
-      opponentGap > STRIKE_RANGE &&
-      opponentGap <= 6 &&
-      rush()
-    )
-  }
-
-  function advanceRush() {
-    if (rushTime <= 0) return
-    if (opponentGap <= RUSH_STOP_DISTANCE + 0.001) {
-      const attack = rushAttack
-      cancelRush()
-      if (attack) strike()
-      return
-    }
-    const next = arenaRushStep(game, DT)
-    if (!next || !send({ type: 'SYNC_POSITION', side: 'player', position: next })) {
-      cancelRush()
-      return
-    }
-    rushTime = Math.max(0, rushTime - DT)
-    if (rushTime === 0) cancelRush()
-  }
-
-  function togglePause() {
-    arenaPanel = null
-    manualOpen = !manualOpen
-    document.exitPointerLock?.()
-  }
-
-  function castHatsu() {
-    if (!hatsuEffect) return hatsuPanelOpen.set(true)
-    if (carriedHatsu && needsPreparation(game, carriedHatsu.id)) {
-      command({ type: 'PREPARE_HATSU', side: 'player', hatsuId: carriedHatsu.id }, 'hatsu')
-      return
-    }
-    const accepted = command(
-      {
-        type: 'HATSU',
-        side: 'player',
-        effect: hatsuEffect,
-        zone: aimedZone,
-        hatsuId: carriedHatsu?.id,
-        cost: hatsuDefinition?.cost,
-        anchorId: aimedSolidAt?.id,
-        targetAt:
-          carriedHatsu?.id === 'bungee-gum' && aimedSolidAt ? solidCentre(aimedSolidAt) : undefined,
-      },
-      'hatsu',
-    )
-    if (!accepted) return
-    hatsuAnimationSeq += 1
-    playArenaHatsu(hatsuEffect, $activeHatsu, null)
-  }
-
-  function toggleOn() {
-    useStandardNen({
-      type: 'ON',
-      on: !playerNen.on,
-      distribution: { hands: 0.45, torso: 0.35, feet: 0.2 },
-    })
-  }
-
-  function useClashCommand(event: KeyboardEvent, active: boolean): boolean {
-    const control = clashKeyboard.key(event, active, clashBindings)
-    if (control === 'p') {
-      if (active && !event.repeat && !briefingOpen) togglePause()
-      return true
-    }
-    if (!control?.startsWith('direct:')) return false
-    if (
-      [
-        'direct:playerLeft',
-        'direct:playerRight',
-        'direct:playerJump',
-        'direct:playerDown',
-      ].includes(control)
-    )
-      return false
-    if (!active) {
-      if (control === 'direct:playerAura') {
-        clashAuraHeld = false
-        useStandardNen({ type: 'TEN' })
-      } else if (control === 'direct:playerGuard') clashGuardHeld = false
-      return true
-    }
-    if (manualOpen || briefingOpen || arenaPanel || game.outcome !== 'playing') return true
-    if (event.repeat) return true
-
-    if (control === 'direct:playerGuard') {
-      clashGuardHeld = true
-      if (clashAuraHeld) gatherKo()
-      else guard()
-    } else if (control === 'direct:playerLight') fightingMove('light')
-    else if (control === 'direct:playerHeavy') fightingMove('heavy')
-    else if (control === 'direct:playerSpecial') fightingMove('special')
-    else if (control === 'direct:playerThrow') fightingMove('throw')
-    else if (control === 'direct:playerFinisher') fightingMove('finisher')
-    else if (control === 'direct:playerAura') {
-      clashAuraHeld = true
-      if (clashGuardHeld) gatherKo()
-      else useStandardNen({ type: 'REN' })
-    } else if (control === 'direct:playerContext') castHatsu()
-    else if (control === 'direct:playerOn') toggleOn()
-    else if (control === 'direct:nen:playerLight') command(enCommand(game.player.en).action, 'en')
-    else if (control === 'direct:nen:playerHeavy')
-      useStandardNen({ type: 'IN', on: !game.player.in })
-    else if (control === 'direct:nen:playerSpecial') {
-      const shu = shuCommand(game.player.shuObjectId, aimedSolidAt?.id ?? null)
-      if (shu) command(shu.action, shu.animation)
-    } else if (control === 'direct:nen:playerFinisher')
-      useStandardNen({ type: 'GYO', on: !game.player.gyo })
-    else if (control === 'direct:nen:playerContext')
-      useStandardNen({ type: 'KEN', on: !game.player.ken })
-    else if (control === 'direct:nen:playerAura') useStandardNen({ type: 'ZETSU' })
-    else if (control === 'direct:nen:playerKameo') setZone('head')
-    else if (control === 'direct:nen:playerProjectile') setZone('torso')
-    else if (control === 'direct:nen:playerThrow') setZone('arms')
-    else if (control === 'direct:nen:playerBurst') setZone('legs')
-    return true
-  }
-
-  function useArenaSpatialCommand(event: KeyboardEvent, active: boolean): boolean {
-    if (!['KeyX', 'KeyR', 'KeyF'].includes(event.code)) return false
-    if (!active || event.repeat) return true
-    if (manualOpen || briefingOpen || arenaPanel || game.outcome !== 'playing') return true
-    if (event.code === 'KeyX') jump()
-    else if (event.code === 'KeyR') spatialEvade()
-    else rush()
-    return true
-  }
-
-  function clashKey(command: ControlCommand): string {
-    return controlKeyLabel(clashBindings[command], $locale)
-  }
-
-  function recenter() {
-    releaseControls()
-    camera.free = false
-    position = agreed = game.player.position
-    jumpAt = position
-    jumpHeading = facing(position, game.opponent.position)
-    jumpPitch = 0
-    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
-    view.recover()
-    last = owed = 0
-    document.exitPointerLock?.()
-  }
-  function inSiteMenu(event: KeyboardEvent) {
-    return (
-      event.target instanceof Element && event.target.closest('dialog:modal, .spoiler-filter[open]')
-    )
-  }
-
-  function onKeyDown(event: KeyboardEvent) {
-    if (view.problem || inSiteMenu(event)) return
-    if (
-      event.key === 'Escape' &&
-      !arenaPanel &&
-      !briefingOpen &&
-      !manualOpen &&
-      game.outcome === 'playing'
-    ) {
-      releaseControls()
-      view.problem = 'pause'
-      document.exitPointerLock?.()
-      return
-    }
-    if (arenaPanel === 'camera') return
-    heldDirection.down(event.code)
-    moveDirection = heldDirection.current()
-    if (useArenaSpatialCommand(event, true) || useClashCommand(event, true)) {
-      event.preventDefault()
-      event.stopPropagation()
-      return
-    }
-    handleArenaKey(event, {
-      blocked: () => manualOpen || briefingOpen || Boolean(arenaPanel),
-      panelOpen: () => Boolean(arenaPanel),
-      closePanel: () => (arenaPanel = null),
-      toggleManual: () => {
-        arenaPanel = null
-        manualOpen = !manualOpen
-      },
-      start: () => (started = true),
-      nenKey: isNenControlCode,
-      movementKey: isMovement,
-    })
-  }
-
-  function releaseControls() {
-    heldDirection.clear()
-    moveDirection = null
-    clashKeyboard.clear()
-    clashAuraHeld = false
-    clashGuardHeld = false
-    touchGuardHeld = false
-  }
-
-  function onKeyUp(event: KeyboardEvent | FocusEvent) {
-    if ('code' in event) {
-      heldDirection.up(event.code)
-      if (inSiteMenu(event)) return releaseControls()
-      if (useArenaSpatialCommand(event, false) || useClashCommand(event, false)) {
-        event.preventDefault()
-        event.stopPropagation()
-      }
-    } else {
-      releaseControls()
-    }
-    moveDirection = heldDirection.current()
-  }
-
-  function reportWalk() {
-    if (view.problem || briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing')
-      return
-    const frame = { camera: [position[0], position[1]] as Vec2, heading, state: game, agreed }
-    const correction = reconcileWalk(frame, (action) => {
-      send(action)
-      return game
-    })
-    agreed = [game.player.position[0], game.player.position[1]]
-    if (!correction) return
-    position = [correction[0], correction[1]]
-    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
-    jumpAt = position
-    jumpHeading = heading
-    jumpPitch = lookPitch
-  }
-
-  function tick(now: number) {
-    frame = requestAnimationFrame(tick)
-    const elapsed = last === 0 ? 0 : (now - last) / 1000
-    last = now
-    owed = Math.min(owed + elapsed * contactTempo(game, $reducedMotion || camera.steady), 0.2)
-    const paused =
-      briefingOpen ||
-      manualOpen ||
-      arenaPanel !== null ||
-      view.blocked(now) ||
-      document.hidden ||
-      (selectedChallenge?.id === 'ryu' && lesson === 0)
-    if (view.problem && document.pointerLockElement) document.exitPointerLock?.()
-    soundtrack.update(started && !paused ? pov : null, audibleOpponent)
-    if (paused) {
-      if (rushTime > 0 && (view.problem || manualOpen || arenaPanel || document.hidden))
-        cancelRush()
-      owed = 0
-      return
-    }
-    if (game.pursuit?.run.length && moveDirection)
-      send({ type: 'PURSUE', side: 'player', destination: null })
-    reportWalk()
-    if (!started) {
-      owed = 0
-      return
-    }
-    while (owed >= DT && game.outcome === 'playing') {
-      owed -= DT
-      advanceRush()
-      if ((touchGuardHeld || (clashGuardHeld && !clashAuraHeld)) && game.player.guardWindow <= DT) {
-        guard()
-      }
-      const previous = game.lastEvent
-      game = advanceArena(game, DT, {
-        onSighting,
-        doctrine: opponentDoctrine,
-        difficulty,
-        fighterId: opponentFighterId,
-      })
-      game = applyArenaMatchRules(game, replayMatch(), actionCounts)
-      recorder.advance()
-      if (game.lastEvent !== previous && game.lastEvent) animateExchange(game.lastEvent)
-      finishRun()
-    }
-  }
-
-  function restart() {
-    book = emptyNotebook()
-    game = freshGame(replayMatch())
-    if (persistentSector) game = restoreArenaSector(game, sectorSnapshot)
-    if (sourceHandoff) game = applyArenaHandoff(game, sourceHandoff)
-    extendedNen.reset()
-    cancelRush()
-    touchGuardHeld = false
-    tierId = terrain.tierId
-    plan = ship.plans.get(terrain.tierId)!
-    position = terrain.spawns[0]
-    agreed = terrain.spawns[0]
-    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
-    jumpAt = terrain.spawns[0]
-    jumpHeading = facing(terrain.spawns[0], terrain.spawns[1])
-    jumpPitch = 0
-    started = false
-    hatsuNote = null
-    commandAnimation = null
-    lesson = 0
-    stats = { ...EMPTY_STATS }
-    actionCounts = {}
-    graded = false
-    lastReplay = null
-    solo = null
-    practice = false
-    recorder = new ArenaRecorder({
-      setup: arenaSetup(terrain),
-      doctrine: opponentDoctrine,
-      difficulty,
-      match: replayMatch(),
-      initialState: sourceHandoff || persistentSector ? game : undefined,
-    })
-    owed = 0
-    last = 0
-  }
-
-  function resumeReplay(tick: number) {
-    if (!lastReplay) return
-    const branch = forkReplayAtTick(lastReplay, tick)
-    book = branch.book
-    game = branch.state
-    cancelRush()
-    recorder = branch.recorder
-    position = game.player.position
-    agreed = game.player.position
-    lastReplay = null
-    solo = null
-    practice = true
-    graded = false
-    started = false
-    briefingOpen = false
-    stats = { ...EMPTY_STATS }
-    actionCounts = branch.actions
-    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
-    jumpAt = game.player.position
-    jumpHeading = game.player.facing
-    heading = game.player.facing
-    jumpPitch = 0
-  }
-
-  function animateExchange(event: CombatEvent) {
-    stats = recordEvent(stats, event)
-    playArenaImpact(event.impact, audibleOpponent)
-  }
-
-  function finishRun() {
-    if (graded || game.outcome === 'playing') return
-    arenaPanel = null
-    graded = true
-    lastReplay = recorder.finish(game)
-    if (!practice) solo = saveBout(lastReplay, challengeResult, $locale === 'fr')
-    if (persistentSector) {
-      sectorSnapshot = captureArenaSector(game, sectorSnapshot, playerSpaceId)
-      safeStorageSet(localStorage, ARENA_SECTOR_STORAGE_KEY, serializeArenaSector(sectorSnapshot))
-      saveTourSimulation(localStorage, sectorSnapshot.simulation)
-    }
-    if (sourceHandoff) saveArenaHandoffResult(sessionStorage, sourceHandoff.id, game)
-    safeStorageSet(sessionStorage, 'black-whale:arena-last-replay', serializeReplay(lastReplay))
-    const grade = gradeArena(stats, game.outcome === 'won', game.player.aura)
-    const order = ['C', 'B', 'A', 'S']
-    if (!bestGrade || order.indexOf(grade) > order.indexOf(bestGrade)) {
-      bestGrade = grade
-      safeStorageSet(localStorage, 'black-whale:arena-best-grade', grade)
-    }
-  }
-
-  function animateCommand(animation: CommandAnimation) {
-    const sequence = ++commandAnimationSeq
-    commandAnimation = animation
-    window.clearTimeout(commandTimer)
-    commandTimer = window.setTimeout(
-      () => {
-        if (sequence === commandAnimationSeq) commandAnimation = null
-      },
-      animation === 'ko' ? 850 : 620,
-    )
-  }
-
-  function arenaHref(terrainId: string): string {
-    const search = new SvelteURLSearchParams({ terrain: terrainId })
-    if (selectedChallengeId) search.set('challenge', selectedChallengeId)
-    if (missionId && terrainId === terrain.id) search.set('mission', missionId)
-    search.set('doctrine', opponentDoctrine)
-    search.set('difficulty', difficulty)
-    search.set('format', formatId)
-    search.set('opponent', opponentId)
-    search.set('fighter', fighterId)
-    search.set('enemy', opponentFighterId)
-    return `?${search}`
-  }
-
-  function persistOptions() {
-    window.history.replaceState(window.history.state, '', arenaHref(terrain.id))
-  }
-
-  function applyOptions() {
-    objective = undefined
-    arcade = undefined
-    missionId = null
-    const experience = resolveArenaExperience({
-      formatId,
-      opponentId,
-      doctrine: opponentDoctrine,
-      difficulty,
-      history: typeof localStorage === 'undefined' ? [] : loadReplayLibrary(localStorage),
-    })
-    opponentDoctrine = experience.doctrine
-    difficulty = experience.difficulty
-    restart()
-    persistOptions()
-  }
-
-  onMount(() => {
-    if (!data.quickPlay) camera = cameraSettings(safeStorageGet(localStorage, CAMERA_KEY))
-    const campaignPreset = ARENA_CAMPAIGN.find(({ id }) => id === missionId)
-    const experience = resolveArenaExperience({
-      formatId,
-      opponentId,
-      doctrine: opponentDoctrine,
-      difficulty,
-      history: loadReplayLibrary(localStorage),
-      matchPreset: campaignPreset,
-    })
-    opponentDoctrine = experience.doctrine
-    difficulty = experience.difficulty
-    if (persistentSector) {
-      sectorSnapshot = parseArenaSector(safeStorageGet(localStorage, ARENA_SECTOR_STORAGE_KEY))
-      const tourSimulation = loadTourSimulation(localStorage)
-      if (tourSimulation) {
-        sectorSnapshot = connectArenaSectorToTour(sectorSnapshot, tourSimulation)
-      }
-    }
-    game = freshGame(replayMatch())
-    if (persistentSector) game = restoreArenaSector(game, sectorSnapshot)
-    recorder = new ArenaRecorder({
-      setup: arenaSetup(terrain),
-      doctrine: opponentDoctrine,
-      difficulty,
-      match: replayMatch(),
-      initialState: persistentSector ? game : undefined,
-    })
-    sourceHandoff = objective || arcade || missionId ? null : consumeArenaHandoff(sessionStorage)
-    if (sourceHandoff) {
-      game = applyArenaHandoff(game, sourceHandoff)
-      recorder = new ArenaRecorder({
-        setup: arenaSetup(terrain),
-        doctrine: opponentDoctrine,
-        difficulty,
-        match: replayMatch(),
-        initialState: game,
-      })
-    }
-    const sharedReplay = replayFromUrl(window.location.href, {
-      chapter: data.spoilerFilter.limit,
-      ...data.playable,
-    })
-    if (sharedReplay) {
-      if (sharedReplay.setup.terrain.id !== terrain.id) {
-        window.location.replace(replayArenaHref(window.location.href, sharedReplay))
-        return
-      }
-      lastReplay = sharedReplay
-      const restored = replayWithNotebook(sharedReplay)
-      book = restored.book
-      game = restored.state
-      agreed = game.player.position
-      position = game.player.position
-      opponentDoctrine = sharedReplay.doctrine
-      difficulty = sharedReplay.difficulty
-      formatId = sharedReplay.match.formatId
-      opponentId = sharedReplay.match.opponentId
-      selectedChallengeId = sharedReplay.match.challengeId
-      missionId = sharedReplay.match.missionId
-      fighterId = sharedReplay.match.fighterId ?? fighterId
-      opponentFighterId = sharedReplay.match.opponentFighterId ?? opponentFighterId
-      stats = eventsFromReplay(sharedReplay).reduce(recordEvent, { ...EMPTY_STATS })
-      graded = true
-      practice = true
-      objective = sharedReplay.match.objective
-      arcade = sharedReplay.match.arcade
-    }
-    bestGrade = safeStorageGet(localStorage, 'black-whale:arena-best-grade')
-    clashBindings = readBindings(localStorage)
-    document.addEventListener('keydown', onKeyDown, true)
-    document.addEventListener('keyup', onKeyUp, true)
-    window.addEventListener('blur', onKeyUp)
-    frame = requestAnimationFrame(tick)
-  })
-
-  onDestroy(() => {
-    if (typeof window === 'undefined') return
-    document.removeEventListener('keydown', onKeyDown, true)
-    document.removeEventListener('keyup', onKeyUp, true)
-    window.removeEventListener('blur', onKeyUp)
-    view.detach()
-    soundtrack.reset()
-    cancelAnimationFrame(frame)
-    window.clearTimeout(commandTimer)
-  })
+  const session = createArenaSession(() => data)
+  const controls = createArenaControls(session)
+  const match = createArenaMatch(session, controls)
 </script>
 
 <Seo
-  title={`${$t.arena.title} — ${nameOf(terrain.space)}`}
+  title={`${$t.arena.title} — ${session.nameOf(session.terrain.space)}`}
   description={$t.arena.seoDescription}
   jsonLd={breadcrumbSchema([
     { name: $t.common.home, path: $link('/') },
@@ -1073,11 +63,11 @@
 
 <div
   class="arena-world"
-  class:player-empowered={game.player.empowered > 0}
-  class:opponent-bound={opponentVisible && game.opponent.bound > 0}
+  class:player-empowered={session.game.player.empowered > 0}
+  class:opponent-bound={session.opponentVisible && session.game.opponent.bound > 0}
 >
   <TourModeFullscreen />
-  {#if arenaPanel === 'map'}
+  {#if session.arenaPanel === 'map'}
     <div
       class="arena-map-panel"
       role="dialog"
@@ -1085,95 +75,106 @@
     >
       <header>
         <strong>{$locale === 'fr' ? 'Plan du navire' : 'Ship map'}</strong>
-        <button type="button" onclick={() => (arenaPanel = null)} aria-label={$t.tour.plan.close}
-          >×</button
+        <button
+          type="button"
+          onclick={() => (session.arenaPanel = null)}
+          aria-label={$t.tour.plan.close}>×</button
         >
       </header>
       <TourMinimapPanel
-        {plan}
-        {position}
-        {heading}
-        currentSpaceId={currentSpace?.id ?? null}
-        {decks}
-        {crossings}
-        {nameOf}
-        marker={visibleOpponentAt
-          ? { at: visibleOpponentAt, label: opponentDisplayName }
+        plan={session.plan}
+        position={session.position}
+        heading={session.heading}
+        currentSpaceId={session.currentSpace?.id ?? null}
+        decks={session.decks}
+        crossings={session.crossings}
+        nameOf={session.nameOf}
+        marker={session.visibleOpponentAt
+          ? { at: session.visibleOpponentAt, label: session.opponentDisplayName }
           : undefined}
-        onSelectDeck={selectTier}
+        onSelectDeck={session.selectTier}
       />
     </div>
   {/if}
   <h1 class="sr-only">{$t.arena.title}</h1>
 
-  {#if briefingOpen}
+  {#if session.briefingOpen}
     <ArenaBriefing
-      objectiveTitle={objective
+      objectiveTitle={session.objective
         ? $locale === 'fr'
           ? 'Objectif alternatif'
           : 'Alternative objective'
         : undefined}
-      challenge={selectedChallenge}
-      {clashKey}
-      {objectiveLabel}
-      goal={objective
-        ? briefing(objective, $locale === 'fr')
-        : (arcade ? 'Arcade ' + arcade + '/5 · ' + opponentDisplayName + ' · ' : '') +
-          arenaFormatGoal(activeFormat, $locale === 'fr')}
-      sector={persistentSector ? sectorSituation : null}
+      challenge={session.selectedChallenge}
+      clashKey={controls.clashKey}
+      objectiveLabel={session.objectiveLabel}
+      goal={session.objective
+        ? briefing(session.objective, $locale === 'fr')
+        : (session.arcade
+            ? 'Arcade ' + session.arcade + '/5 · ' + session.opponentDisplayName + ' · '
+            : '') + arenaFormatGoal(session.activeFormat, $locale === 'fr')}
+      sector={session.persistentSector ? session.sectorSituation : null}
       french={$locale === 'fr'}
       onStart={() => {
-        briefingOpen = false
+        session.briefingOpen = false
         enterArenaSound()
       }}
     />
   {/if}
-  {#key view.generation}
+  {#key session.view.generation}
     <TourScene
-      {ship}
-      bind:tierId
-      bind:position
-      bind:heading
-      bind:lookPitch
-      bind:aimedSolidAt
-      bind:currentSpace
-      bind:jumpTo
-      bind:jumpAt
-      bind:jumpHeading
-      bind:jumpPitch
-      world={sceneWorld}
-      nen={playerNen}
+      ship={session.ship}
+      bind:tierId={session.tierId}
+      bind:position={session.position}
+      bind:heading={session.heading}
+      bind:lookPitch={session.lookPitch}
+      bind:aimedSolidAt={session.aimedSolidAt}
+      bind:currentSpace={session.currentSpace}
+      bind:jumpTo={session.jumpTo}
+      bind:jumpAt={session.jumpAt}
+      bind:jumpHeading={session.jumpHeading}
+      bind:jumpPitch={session.jumpPitch}
+      world={session.sceneWorld}
+      nen={session.playerNen}
       keyboardNen={false}
       paceMultiplier={1.55}
-      movementDisabled={rushTime > 0 || game.hitstop > 0 || !arenaFootworkAvailable(game.player)}
-      {...view.setup({
-        camera,
-        state: pov,
-        fighter: fighterId,
-        enemy: opponentFighterId,
-        visible: opponentVisible,
-        heading,
+      movementDisabled={session.rushTime > 0 ||
+        session.game.hitstop > 0 ||
+        !arenaFootworkAvailable(session.game.player)}
+      {...session.view.setup({
+        camera: session.camera,
+        state: session.pov,
+        fighter: session.fighterId,
+        enemy: session.opponentFighterId,
+        visible: session.opponentVisible,
+        heading: session.heading,
         reduced: $reducedMotion,
-        pause: !!view.problem || briefingOpen || manualOpen || arenaPanel !== null,
-        rush: rushTime > 0,
-        pursuit: game.pursuit?.run[0],
-        onStick,
+        pause:
+          !!session.view.problem ||
+          session.briefingOpen ||
+          session.manualOpen ||
+          session.arenaPanel !== null,
+        rush: session.rushTime > 0,
+        pursuit: session.game.pursuit?.run[0],
+        onStick: session.onStick,
       })}
-      inputDisabled={!!view.problem ||
-        briefingOpen ||
-        manualOpen ||
-        arenaPanel !== null ||
-        game.outcome !== 'playing'}
-      eyeHeightOffset={game.player.height}
-      cameraImpulse={arenaImpactCamera(game)}
-      onNenChange={useStandardNen}
-      onPhysicalNenAction={strike}
-      extras={seesAcrossSector(game, 'player') ? [...opponentActor, selfActor] : [selfActor]}
-      collisionWalls={[...game.terrain.walls, ...opponentWalls]}
+      inputDisabled={!!session.view.problem ||
+        session.briefingOpen ||
+        session.manualOpen ||
+        session.arenaPanel !== null ||
+        session.game.outcome !== 'playing'}
+      eyeHeightOffset={session.game.player.height}
+      cameraImpulse={arenaImpactCamera(session.game)}
+      onNenChange={controls.useStandardNen}
+      onPhysicalNenAction={controls.strike}
+      extras={seesAcrossSector(session.game, 'player')
+        ? [...session.opponentActor, session.selfActor]
+        : [session.selfActor]}
+      collisionWalls={[...session.game.terrain.walls, ...session.opponentWalls]}
       aiming={true}
       castOnClick={true}
-      onCast={strike}
-      onHatsu={() => castHatsu()}
+      onCast={controls.strike}
+      onHatsu={() => controls.castHatsu()}
       touchLabels={{ move: $t.tour.touch.move, cast: $t.arena.action.strike }}
       soundLabels={{ silence: $t.tour.sound.silence, restore: $t.tour.sound.restore }}
       loadingLabel={$t.tour.loading}
@@ -1181,354 +182,276 @@
     />
   {/key}
 
-  {#if opponentVisible && !briefingOpen && !manualOpen}
-    <ArenaDuelPresence presence={opponentPresence} french={$locale === 'fr'} />
+  {#if session.opponentVisible && !session.briefingOpen && !session.manualOpen}
+    <ArenaDuelPresence presence={session.opponentPresence} french={$locale === 'fr'} />
   {/if}
 
   <DuelTarget
-    state={pov}
-    visible={opponentVisible &&
-      !briefingOpen &&
-      !manualOpen &&
-      !arenaPanel &&
-      game.outcome === 'playing'}
-    near={inRange}
-    aimed={aimedZone}
-    reading={hideOpponentIntent ? null : reading}
-    guardKey={clashKey('playerGuard')}
-    lightKey={clashKey('playerLight')}
+    state={session.pov}
+    visible={session.opponentVisible &&
+      !session.briefingOpen &&
+      !session.manualOpen &&
+      !session.arenaPanel &&
+      session.game.outcome === 'playing'}
+    near={session.inRange}
+    aimed={session.aimedZone}
+    reading={session.hideOpponentIntent ? null : session.reading}
+    guardKey={controls.clashKey('playerGuard')}
+    lightKey={controls.clashKey('playerLight')}
   />
 
-  {#if sensedOpponent && !briefingOpen && !manualOpen && game.outcome === 'playing'}
+  {#if session.sensedOpponent && !session.briefingOpen && !session.manualOpen && session.game.outcome === 'playing'}
     <div class="arena-en-presence" role="status">
       {$locale === 'fr' ? 'Présence dans En' : 'Presence within En'}
     </div>
   {/if}
 
-  {#if pov.tethers.length > 0 && (opponentVisible || pov.tethers[0].anchor)}
+  {#if session.pov.tethers.length > 0 && (session.opponentVisible || session.pov.tethers[0].anchor)}
     <div class="elastic-readout" aria-live="polite">
-      {pov.tethers[0].owner === 'player' ? 'BUNGEE GUM' : $locale === 'fr' ? 'Lien' : 'Link'} · {pov
-        .tethers[0].anchor
+      {session.pov.tethers[0].owner === 'player'
+        ? 'BUNGEE GUM'
+        : $locale === 'fr'
+          ? 'Lien'
+          : 'Link'} · {session.pov.tethers[0].anchor
         ? $t.arena.ui.scenery
-        : opponentDisplayName}
-      · {pov.tethers[0].remaining.toFixed(1)}s
+        : session.opponentDisplayName}
+      · {session.pov.tethers[0].remaining.toFixed(1)}s
     </div>
   {/if}
 
-  {#if !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
+  {#if !session.briefingOpen && !session.manualOpen && !session.arenaPanel && session.game.outcome === 'playing'}
     <ArenaNenReadout
-      player={game.player}
-      guard={opponentVisible ? reading.guard : null}
-      note={hatsuNote && game.clock < hatsuNote.until ? hatsuNote.feedback : null}
-      command={commandAnimation}
-      clash={game.nenRules === 'clash'}
-      sequence={commandAnimationSeq}
+      player={session.game.player}
+      guard={session.opponentVisible ? session.reading.guard : null}
+      note={session.hatsuNote && session.game.clock < session.hatsuNote.until
+        ? session.hatsuNote.feedback
+        : null}
+      command={session.commandAnimation}
+      clash={session.game.nenRules === 'clash'}
+      sequence={session.commandAnimationSeq}
     />
   {/if}
 
-  {#if hatsuAnimationSeq > 0 && $activeHatsu}
-    <ArenaHatsuFx profile={$activeHatsu} sequence={hatsuAnimationSeq} />
+  {#if session.hatsuAnimationSeq > 0 && $activeHatsu}
+    <ArenaHatsuFx profile={$activeHatsu} sequence={session.hatsuAnimationSeq} />
   {/if}
 
-  <ArenaGyoSight active={game.player.gyo} />
+  <ArenaGyoSight active={session.game.player.gyo} />
 
-  {#if playerMotion === 'hit' || playerMotion === 'down'}
+  {#if session.playerMotion === 'hit' || session.playerMotion === 'down'}
     <div class="impact-wash hit" aria-hidden="true"></div>
-  {:else if playerMotion === 'guard'}
+  {:else if session.playerMotion === 'guard'}
     <div class="impact-wash blocked" aria-hidden="true"></div>
   {/if}
 
   <ArenaScore
-    {game}
-    {terrain}
-    {activeFormat}
-    {opponentGap}
-    {remainingSeconds}
-    {waitingForRequiredAction}
-    visible={opponentVisible}
+    game={session.game}
+    terrain={session.terrain}
+    activeFormat={session.activeFormat}
+    opponentGap={session.opponentGap}
+    remainingSeconds={session.remainingSeconds}
+    waitingForRequiredAction={session.waitingForRequiredAction}
+    visible={session.opponentVisible}
   />
-  {#if persistentSector}
+  {#if session.persistentSector}
     <ArenaSector
-      {game}
-      {sectorLead}
-      {send}
-      active={!briefingOpen &&
-        !manualOpen &&
-        !arenaPanel &&
-        !view.problem &&
-        game.outcome === 'playing'}
+      game={session.game}
+      sectorLead={session.sectorLead}
+      send={controls.send}
+      active={!session.briefingOpen &&
+        !session.manualOpen &&
+        !session.arenaPanel &&
+        !session.view.problem &&
+        session.game.outcome === 'playing'}
     />
   {/if}
 
-  {#if game.player.openWounds > 0 || (opponentVisible && game.opponent.openWounds > 0)}
+  {#if session.game.player.openWounds > 0 || (session.opponentVisible && session.game.opponent.openWounds > 0)}
     <ArenaWoundStatus
-      player={game.player}
-      opponent={opponentVisible ? game.opponent : undefined}
+      player={session.game.player}
+      opponent={session.opponentVisible ? session.game.opponent : undefined}
       french={$locale === 'fr'}
-      onToggle={(on) => send({ type: 'PLUG_WOUNDS', side: 'player', on })}
+      onToggle={(on) => controls.send({ type: 'PLUG_WOUNDS', side: 'player', on })}
     />
   {/if}
 
-  {#if game.outcome === 'playing'}
+  {#if session.game.outcome === 'playing'}
     <ArenaTools
-      bind:book
-      panel={arenaPanel}
-      {clashKey}
-      activeGroup={commandGroup(commandAnimation)}
-      toggle={toggleArenaPanel}
+      bind:book={session.book}
+      panel={session.arenaPanel}
+      clashKey={controls.clashKey}
+      activeGroup={commandGroup(session.commandAnimation)}
+      toggle={controls.toggleArenaPanel}
       french={$locale === 'fr'}
-      bind:settings={camera}
+      bind:settings={session.camera}
       help={() => {
-        arenaPanel = null
-        manualOpen = true
+        session.arenaPanel = null
+        session.manualOpen = true
       }}
     />
   {/if}
 
   <ArenaSetupPanel
-    terrainId={terrain.id}
-    hrefFor={arenaHref}
-    bind:selectedChallengeId
-    bind:difficulty
-    bind:opponentDoctrine
-    bind:formatId
-    bind:opponentId
-    progress={challengeProgress}
-    {objectiveLabel}
-    onChange={applyOptions}
-    open={arenaPanel === 'match'}
+    terrainId={session.terrain.id}
+    hrefFor={match.arenaHref}
+    bind:selectedChallengeId={session.selectedChallengeId}
+    bind:difficulty={session.difficulty}
+    bind:opponentDoctrine={session.opponentDoctrine}
+    bind:formatId={session.formatId}
+    bind:opponentId={session.opponentId}
+    progress={session.challengeProgress}
+    objectiveLabel={session.objectiveLabel}
+    onChange={match.applyOptions}
+    open={session.arenaPanel === 'match'}
     onOpenChange={(open) => {
       if (open) {
         document.exitPointerLock?.()
-        arenaPanel = 'match'
-      } else if (arenaPanel === 'match') arenaPanel = null
+        session.arenaPanel = 'match'
+      } else if (session.arenaPanel === 'match') session.arenaPanel = null
     }}
   />
 
-  {#if game.outcome === 'playing'}
+  {#if session.game.outcome === 'playing'}
     <ArenaNenDock
-      player={game.player}
-      aimed={aimedZone}
-      objectId={aimedSolidAt?.id ?? null}
-      ryuOpen={arenaPanel === 'ryu'}
-      hatsuName={carriedHatsu?.name ?? 'Hatsu'}
-      onActive={playerNen.on}
+      player={session.game.player}
+      aimed={session.aimedZone}
+      objectId={session.aimedSolidAt?.id ?? null}
+      ryuOpen={session.arenaPanel === 'ryu'}
+      hatsuName={session.carriedHatsu?.name ?? 'Hatsu'}
+      onActive={session.playerNen.on}
       onCommand={(nen) => {
-        arenaPanel = null
-        command(nen.action, nen.animation)
+        session.arenaPanel = null
+        controls.command(nen.action, nen.animation)
       }}
       onGuard={(held) => {
-        touchGuardHeld = held
+        session.touchGuardHeld = held
         if (held) {
-          arenaPanel = null
-          guard()
+          session.arenaPanel = null
+          controls.guard()
         }
       }}
-      onRyu={() => toggleArenaPanel('ryu')}
+      onRyu={() => controls.toggleArenaPanel('ryu')}
       onOn={() => {
-        arenaPanel = null
-        toggleOn()
+        session.arenaPanel = null
+        controls.toggleOn()
       }}
       onHatsu={() => {
-        arenaPanel = null
-        castHatsu()
+        session.arenaPanel = null
+        controls.castHatsu()
       }}
     />
   {/if}
 
-  {#if !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
-    <ArenaRecovery {view} {recenter} />
-    {#if view.ready && !view.problem}
-      {#if terrain.pursuit}<ArenaPursuit
-          {game}
-          {send}
-          {nameOf}
-          {ship}
-        />{:else if !objective && (!selectedChallenge || selectedChallenge.id === 'ryu')}<ArenaGoal
-          {lesson}
-          training={selectedChallenge?.id === 'ryu'}
-          hits={stats.hits}
-          {started}
-          {clashKey}
+  {#if !session.briefingOpen && !session.manualOpen && !session.arenaPanel && session.game.outcome === 'playing'}
+    <ArenaRecovery view={session.view} recenter={controls.recenter} />
+    {#if session.view.ready && !session.view.problem}
+      {#if session.terrain.pursuit}<ArenaPursuit
+          game={session.game}
+          send={controls.send}
+          nameOf={session.nameOf}
+          ship={session.ship}
+        />{:else if !session.objective && (!session.selectedChallenge || session.selectedChallenge.id === 'ryu')}<ArenaGoal
+          lesson={session.lesson}
+          training={session.selectedChallenge?.id === 'ryu'}
+          hits={session.stats.hits}
+          started={session.started}
+          clashKey={controls.clashKey}
         />{/if}
-      <ArenaFootwork {rushAvailable} {rushTime} {rush} {spatialEvade} />
-    {/if}
-  {/if}
-
-  <section class="combat-console">
-    <ArenaFightingControls
-      playerFighterId={fighterId}
-      {opponentFighterId}
-      french={$locale === 'fr'}
-      disabled={briefingOpen || manualOpen || arenaPanel !== null || game.outcome !== 'playing'}
-      direction={moveDirection}
-      aimed={aimedZone}
-      airborne={game.player.height > 0}
-      combo={comboCount(game.player, game.clock)}
-      onPlayerChange={(selected) => {
-        fighterId = selected
-        applyOptions()
-      }}
-      onOpponentChange={(selected) => {
-        opponentFighterId = selected
-        applyOptions()
-      }}
-      onMove={fightingMove}
-      onJump={jump}
-    />
-    <article class="status-card" class:expanded={arenaPanel === 'status'}>
-      <header>
-        <strong>{playerFighter.name}</strong><span class:nen-on={playerNen.on}
-          >{$t.arena.mode[game.player.mode]}{playerNen.on ? ' · ON' : ''}</span
-        >
-      </header>
-      <div class="meter">
-        <i style:width={`${auraPercent(game.player.aura, game.player.capacity)}%`}></i>
-      </div>
-      <p>{$t.arena.aura} · {Math.ceil(game.player.aura)} / {game.player.capacity}</p>
-      <div class="tags">
-        {#if playerNen.on}<span>On</span>{/if}
-        {#if game.player.gyo}<span>{$t.arena.state.gyo}</span>{/if}
-        {#if game.player.in}<span>{$t.arena.state.in}</span>{/if}
-        {#if game.player.ken}<span>{$t.arena.state.ken}</span>{/if}
-        {#if game.player.ko}<span>{$t.arena.state.ko}</span>{/if}
-      </div>
-    </article>
-
-    {#if arenaPanel === 'ryu'}
-      <article class="ryu-card" class:commanding={commandGroup(commandAnimation) === 'ryu'}>
-        <header>
-          <strong>Ryu</strong><span>{Math.round(game.player.attackShare * 100)}%</span>
-        </header>
-        <div class="flow" class:shifting={game.player.ryuShift}>
-          <i style:width="{game.player.attackShare * 100}%"></i>
-        </div>
-        <div class="aura-body" aria-label={$t.arena.auraDistribution}>
-          {#each BODY_ZONES as zone (zone)}
-            <i
-              class:guarded={game.player.guard === zone}
-              class:incoming={game.player.ryuShift?.guard === zone}
-              data-zone={$t.arena.zone[zone]}
-              title={`${$t.arena.zone[zone]} · ${Math.round(detailedRyu.defence[zone] * 100)}%`}
-              style:opacity={0.35 + detailedRyu.defence[zone] * 2}
-            ></i>
-          {/each}
-        </div>
-        <div class="zones">
-          {#each BODY_ZONES as zone, index (zone)}
-            <button
-              class:active={game.player.guard === zone}
-              class:pulsing={commandAnimation === `zone-${zone}`}
-              aria-pressed={game.player.guard === zone}
-              aria-label={`${$t.arena.ui.protect} ${$t.arena.zone[zone]}`}
-              onclick={() => setZone(zone)}
-            >
-              <kbd>{index + 1}</kbd>{$t.arena.zone[zone]}
-            </button>
-          {/each}
-        </div>
-        <div class="actions">
-          <button onclick={feint} disabled={game.outcome !== 'playing'}
-            >{$t.arena.action.feint}</button
-          >
-          <button onclick={() => evade(-1)} disabled={game.outcome !== 'playing'}>↙</button>
-          <button onclick={() => evade(1)} disabled={game.outcome !== 'playing'}>↘</button>
-          <button class="ko-action" onclick={gatherKo} disabled={game.outcome !== 'playing'}>
-            {$t.arena.action.ko}
-          </button>
-          <button
-            class="hatsu-action"
-            onclick={castHatsu}
-            disabled={game.outcome !== 'playing'}
-            title={carriedHatsu?.rule ?? ''}
-          >
-            {carriedHatsu?.name ?? 'Hatsu'}
-          </button>
-        </div>
-      </article>
-    {/if}
-
-    {#if opponentVisible}
-      <ArenaOpponentStatus
-        expanded={arenaPanel === 'status'}
-        opponent={pov.opponent}
-        {opponentDisplayName}
-        {reading}
-        gyo={game.player.gyo}
-        {hideOpponentIntent}
+      <ArenaFootwork
+        rushAvailable={session.rushAvailable}
+        rushTime={session.rushTime}
+        rush={controls.rush}
+        spatialEvade={controls.spatialEvade}
       />
     {/if}
-  </section>
+  {/if}
 
-  {#if game.outcome !== 'playing'}
+  <ArenaConsole {session} {controls} {match} />
+
+  {#if session.game.outcome !== 'playing'}
     <div class="verdict">
-      <ArenaResult {solo} {game} {restart} {book} {stats} {bestGrade} />
-      {#if persistentSector && sectorSnapshot.lastResolution}
-        <section class="sector-resolution" data-resolution={sectorSnapshot.lastResolution}>
-          <strong>{sectorResolutionLabel()}</strong>
+      <ArenaResult
+        solo={session.solo}
+        game={session.game}
+        restart={match.restart}
+        book={session.book}
+        stats={session.stats}
+        bestGrade={session.bestGrade}
+      />
+      {#if session.persistentSector && session.sectorSnapshot.lastResolution}
+        <section class="sector-resolution" data-resolution={session.sectorSnapshot.lastResolution}>
+          <strong>{session.sectorResolutionLabel()}</strong>
           <span>
             {$locale === 'fr' ? 'Hisoka a mémorisé' : 'Hisoka remembers'}
-            {sectorSituation.opponentReads}
+            {session.sectorSituation.opponentReads}
             {$locale === 'fr' ? 'attaques lisibles' : 'readable attacks'}
           </span>
         </section>
       {/if}
-      {#if selectedChallenge && challengeResult}
-        <section class="challenge-result" class:complete={challengeResult.complete}>
-          <b>{challengeResult.grade}</b>
+      {#if session.selectedChallenge && session.challengeResult}
+        <section class="challenge-result" class:complete={session.challengeResult.complete}>
+          <b>{session.challengeResult.grade}</b>
           <div>
             <strong
-              >{$locale === 'fr' ? selectedChallenge.titleFr : selectedChallenge.titleEn}</strong
+              >{$locale === 'fr'
+                ? session.selectedChallenge.titleFr
+                : session.selectedChallenge.titleEn}</strong
             >
-            {#each selectedChallenge.objectives as objective, index (index)}
-              <span>{challengeResult.satisfied[index] ? '✓' : '○'} {objectiveLabel(objective)}</span
+            {#each session.selectedChallenge.objectives as objective, index (index)}
+              <span
+                >{session.challengeResult.satisfied[index] ? '✓' : '○'}
+                {session.objectiveLabel(objective)}</span
               >
             {/each}
           </div>
         </section>
       {/if}
-      {#if lastReplay}<details class="match-replay">
+      {#if session.lastReplay}<details class="match-replay">
           <summary>{$locale === 'fr' ? 'Rediffusion et analyse' : 'Replay and analysis'}</summary
-          ><ReplayPanel replay={lastReplay} locale={$locale} onResume={resumeReplay} />
+          ><ReplayPanel
+            replay={session.lastReplay}
+            locale={$locale}
+            onResume={match.resumeReplay}
+          />
         </details>{/if}
       <details class="match-replay">
         <summary>{$locale === 'fr' ? 'Progression' : 'Progress'}</summary><ArenaV3Panel
-          replay={lastReplay}
+          replay={session.lastReplay}
           locale={$locale}
         />
       </details>
-      {#if returnHref}
-        <a class="handoff-return" href={returnHref}>
-          {returnLabel()}
+      {#if session.returnHref}
+        <a class="handoff-return" href={session.returnHref}>
+          {session.returnLabel()}
         </a>
-      {:else if sectorReturnHref}
-        <a class="handoff-return" href={sectorReturnHref}>
+      {:else if session.sectorReturnHref}
+        <a class="handoff-return" href={session.sectorReturnHref}>
           {$locale === 'fr' ? 'Retourner dans la Tour' : 'Return to the Tour'}
         </a>
       {/if}
-      {#if !arcade && !objective}<ArenaRematch
-          bind:difficulty
-          bind:opponentDoctrine
+      {#if !session.arcade && !session.objective}<ArenaRematch
+          bind:difficulty={session.difficulty}
+          bind:opponentDoctrine={session.opponentDoctrine}
           change={() => {
-            opponentId = 'custom'
-            missionId = null
-            restart()
-            persistOptions()
+            session.opponentId = 'custom'
+            session.missionId = null
+            match.restart()
+            match.persistOptions()
           }}
         />{/if}
     </div>
   {/if}
 
   <GameManualOverlay
-    open={manualOpen}
+    open={session.manualOpen}
     title="Arena Mode"
     titleFr="Mode Arena"
     objective="Defeat your opponent in direct combat. Manage your aura, use Nen techniques like Ryu and Gyo, and strike when they drop their guard."
     objectiveFr="Battez votre adversaire en combat direct. Gérez votre aura, utilisez des techniques de Nen comme Ryu et Gyo, et frappez quand il baisse sa garde."
     controls={ARENA_MANUAL_CONTROLS}
-    onClose={() => (manualOpen = false)}
+    onClose={() => (session.manualOpen = false)}
   />
-  {#if game.player.skillHunterBook}
-    <ArenaSkillHunterBook book={game.player.skillHunterBook} />
+  {#if session.game.player.skillHunterBook}
+    <ArenaSkillHunterBook book={session.game.player.skillHunterBook} />
   {/if}
 </div>

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { theShip } from '../tour/blueprint'
 import { pointInPolygon, polygonsOverlap, structureFootprint } from '../tour/geometry'
-import type { Polygon } from '../tour/types'
+import type { Polygon } from '@black-whale/scene-kit/tour/types'
 import { buildTierMesh } from '../tour/mesh'
 import { COURT_BAR_RUNS, COURT_BAR_X } from '../tour/supremeCourtFurniture'
 import { findFightLane, laneBackdrop } from './stageLane'
 import { roomBarriers } from './stageRoomDetails'
 import { roomPlan } from './stageShipRoom'
-import { DEFAULT_FIGHT_STAGE, FIGHT_STAGES, fightStage } from './stages'
+import { DEFAULT_FIGHT_STAGE, FIGHT_STAGES, fightStage } from '@black-whale/clash/stages'
 import { FIGHT_BODY_HALF_WIDTH, roomCutDepth } from './stageRoomCut'
 
 const ship = theShip()

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createFight, nextRound } from './engine'
-import { strikeDefender } from './combatDamage'
-import { auraFlowRate, nenAttackFactor } from './nen'
-import { BODY_MEMORY_ATTACK_FACTOR, BODY_MEMORY_HIT_THRESHOLD } from './bodyMemory'
-import type { ArcadeFighter, FightNenZone } from './types'
+import { createFight, nextRound } from '@black-whale/clash/engine'
+import { strikeDefender } from '@black-whale/clash/combatDamage'
+import { auraFlowRate, nenAttackFactor } from '@black-whale/clash/nen'
+import { BODY_MEMORY_ATTACK_FACTOR, BODY_MEMORY_HIT_THRESHOLD } from '@black-whale/clash/bodyMemory'
+import type { ArcadeFighter, FightNenZone } from '@black-whale/clash/types'
 
 function hit(fighter: ArcadeFighter, zone: FightNenZone, blocked = false): ArcadeFighter {
   const attacker = createFight('phinks', 'hisoka').player

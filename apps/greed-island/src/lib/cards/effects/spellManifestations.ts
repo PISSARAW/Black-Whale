@@ -8,10 +8,10 @@ import {
   type SpellContext,
 } from '../spellContext'
 import { distance } from '../../terrain'
-import type { Point } from '../../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import type { Placement } from './stage'
 import { sectorEntry } from '../../sectorAtlas'
-import { worldSites } from '../../worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 import { participantPosition } from './worldActors'
 
 export type SpellForm =

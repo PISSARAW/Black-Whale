@@ -3,11 +3,16 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performAttack, tickFight } from '$lib/fighting/engine'
+  import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
   import { cinematicStep } from '$lib/fighting/cinematicFixtures'
-  import { PREDATOR_ANALYSIS_FRAMES } from '$lib/fighting/predatorTuning'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from '$lib/fighting/types'
+  import { PREDATOR_ANALYSIS_FRAMES } from '@black-whale/clash/predatorTuning'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import {
+    EMPTY_INPUT,
+    type FightState,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
   const names = {
     music: 'Melody · Interprétation',
     writing: 'Basho · Écriture',
@@ -44,23 +49,31 @@
       music = this.getObjectByName(`melody-phrasing:${side}`)
     const poem = this.getObjectByName(`basho-poem:${side}`),
       pen = this.getObjectByName(`basho-pen:${side}`)
-    audit = {
-      events: root.userData.events,
-      observedFrames: root.userData.observedFrames,
-      ornament: root.visible,
-      focus: root.visible && focus?.visible,
-      music: root.visible && music?.visible,
-      paper: poem?.visible,
-      pen: poem?.visible && pen?.visible,
-      progress: poem?.userData.inkProgress ?? 0,
-      poses: [
+    function poemProgress() {
+      return {
+        paper: poem?.visible,
+        pen: poem?.visible && pen?.visible,
+        progress: poem?.userData.inkProgress ?? 0,
+      }
+    }
+    function positions() {
+      return [
         focus?.position.toArray(),
         focus?.scale.toArray(),
         music?.position.toArray(),
         music?.children.map((n) => n.scale.toArray()),
         poem?.visible ? poem.position.toArray() : [],
         pen?.visible ? pen.position.toArray() : [],
-      ],
+      ]
+    }
+    audit = {
+      events: root.userData.events,
+      observedFrames: root.userData.observedFrames,
+      ornament: root.visible,
+      focus: root.visible && focus?.visible,
+      music: root.visible && music?.visible,
+      ...poemProgress(),
+      poses: positions(),
     }
   }
   function frames(s: FightState, n: number) {

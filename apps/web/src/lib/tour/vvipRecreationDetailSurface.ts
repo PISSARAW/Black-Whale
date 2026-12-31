@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const PALETTE = {
   mahogany: 0x3d2012,

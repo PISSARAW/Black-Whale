@@ -1,6 +1,6 @@
 import { deckOf, type Ship } from './blueprint'
 import { withTimeline } from '$lib/reading/timelineLinks'
-import { interiorPoint } from './geometry-features'
+import { interiorPoint } from '@black-whale/scene-kit/tour/geometry-features'
 import type { TourNavigationState } from './pageNavigationState.svelte'
 
 export function tourFallback({

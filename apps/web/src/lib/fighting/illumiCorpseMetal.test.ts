@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { controlledCorpse, corpseEntry } from './illumiCorpseTestSetup'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import { interactWithPreparation } from './preparationSimulation'
-import type { FightState } from './types'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+import type { FightState } from '@black-whale/clash/types'
 
 function gallery(state: FightState): FightState {
   return {

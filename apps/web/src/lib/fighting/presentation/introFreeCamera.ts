@@ -1,6 +1,6 @@
 import { Vector3, type PerspectiveCamera, type Object3D } from 'three'
-import type { ArcadeFighter } from '../types'
-import { fightWorldX } from '../fightCoordinates'
+import type { ArcadeFighter } from '@black-whale/clash/types'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 import { introPerformance } from './introPerformances'
 import { sampleIntroCamera } from './introPerformanceSample'
 import { introLandmarkBounds, type IntroLandmarkBounds } from './introLandmarks'

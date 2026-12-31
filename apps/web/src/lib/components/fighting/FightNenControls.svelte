@@ -4,10 +4,10 @@
   import { bodyGyoCopy } from '$lib/fighting/nenCombat/copy'
   import { advancedNenCopy } from '$lib/fighting/nenTacticalCopy'
   import FightNenTactics from './FightNenTactics.svelte'
-  import type { FightInput } from '$lib/fighting/types'
-  import { KO_COST, nenStatus, nenTacticalState, type FightNenTactic } from '$lib/fighting/nen'
-  import type { ArcadeFighter, FightNenZone } from '$lib/fighting/types'
-  import { FIGHT_NEN_ZONES } from '$lib/fighting/nen'
+  import type { FightInput } from '@black-whale/clash/types'
+  import { KO_COST, nenStatus, nenTacticalState, type FightNenTactic } from '@black-whale/clash/nen'
+  import type { ArcadeFighter, FightNenZone } from '@black-whale/clash/types'
+  import { FIGHT_NEN_ZONES } from '@black-whale/clash/nen'
   import { onFlowLabel, onTacticalCopy } from '$lib/fighting/onCopy'
 
   export let fighter: ArcadeFighter

@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { filmActor } from '../fighting-tserriednich-hisoka/actors'
-import { humanHandRig, type HumanHandPose } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { actor, flat, receiveLight } from './stage'
-import type { Actor } from '../kakin-princes/shots'
+import type { Actor } from '../../src/lib/scenery/princes/shots'
 
 type OpeningActor = ReturnType<typeof actor>
 export const ease = T.MathUtils.smoothstep

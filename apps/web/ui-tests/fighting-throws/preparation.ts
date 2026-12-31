@@ -5,13 +5,18 @@ import {
   performThrow,
   tickFight,
   performAuraAttack,
-} from '$lib/fighting/engine'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
-import { commandMary } from '$lib/fighting/bloodyMaryAction'
-import { COHORT_WILL_FRAMES } from '$lib/fighting/preparationTuning'
-import { THROW_TECH_FRAMES } from '$lib/fighting/throwRules'
-import { CHROLLO_BOOKMARK } from '$lib/fighting/chrolloBook'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from '$lib/fighting/types'
+} from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { THROW_TECH_FRAMES } from '@black-whale/clash/throwRules'
+import { CHROLLO_BOOKMARK } from '@black-whale/clash/chrolloBook'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 import { prepareEighth, type EighthPreparation } from './eighthPreparation'
 import { prepareSeventh } from './seventhPreparation'
 

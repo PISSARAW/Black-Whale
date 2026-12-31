@@ -3,7 +3,7 @@
   import { SvelteSet } from 'svelte/reactivity'
   import LocationMap from './LocationMap.svelte'
   import { guidedMapArrival, planIslandWalk, walkingPace, walkingPlace } from './islandWalk'
-  import { islandWidth, islandDepth } from './geography'
+  import { islandWidth, islandDepth } from '@black-whale/island-kit/geography'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type PlaceId } from './island'
   import { distance, stepToward, walk, walkable, type Point } from './terrain'

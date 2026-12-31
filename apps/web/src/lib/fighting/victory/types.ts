@@ -1,6 +1,6 @@
 import type { Material, Mesh, Object3D, PerspectiveCamera, Scene, Vector3 } from 'three'
-import type { FightComfort } from '../fightComfort'
-import type { FightSide, FightState } from '../types'
+import type { FightComfort } from '@black-whale/clash/fightComfort'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { VictoryFrame } from './playback'
 
 export interface VictoryActor {

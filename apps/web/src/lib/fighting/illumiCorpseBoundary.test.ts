@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight } from './engine'
+import { beginFight } from '@black-whale/clash/engine'
 import { createTeamFight } from './teamMatch'
 import { controlledCorpse, corpseSetup, corpseEntry } from './illumiCorpseTestSetup'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { privatePvpState } from './pvp/view'
-import type { FightState } from './types'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { FightState } from '@black-whale/clash/types'
 
 describe('corpse controls retain their actual body through PvP and replacement', () => {
   it('keeps canonical pin IDs and the same book source when P2 predicts the real application', () => {

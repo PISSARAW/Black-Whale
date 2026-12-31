@@ -1,6 +1,6 @@
 import { arenaPov } from '../pov'
-import { moveFrameAdvantage } from '../../fighting/moveFrameAdvantage'
-import { moveById, moveForSlot } from '../../fighting/movesets'
+import { moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
+import { moveById, moveForSlot } from '@black-whale/clash/movesets'
 import type { ReplayCoachFinding } from '../../fighting/replayCoachTypes'
 import type { CombatEvent, CombatState } from '../../combat/types'
 import { scanReplayFrames, type ArenaReplayFrame } from './player'

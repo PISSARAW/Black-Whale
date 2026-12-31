@@ -1,10 +1,10 @@
-import { GUARD_LABELS } from './combatProperties'
+import { GUARD_LABELS } from '@black-whale/clash/combatProperties'
 import { COUNTERPLAY_TEXT } from './counterplayText'
-import { followUpPhysicsFor } from './moveFollowUpPhysics'
-import { moveFrameAdvantage } from './moveFrameAdvantage'
+import { followUpPhysicsFor } from '@black-whale/clash/moveFollowUpPhysics'
+import { moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
 import { techniqueResponse } from './techniqueResponses'
-import type { FighterMove } from './movesetTypes'
-import type { FighterId } from './types'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import type { FighterId } from '@black-whale/clash/types'
 
 export function moveResponse(id: FighterId, move: FighterMove) {
   const special = move.category === 'special' || move.category === 'finisher'

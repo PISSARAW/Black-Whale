@@ -1,5 +1,5 @@
 import type { PerspectiveCamera } from 'three'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { LaplaceTrace } from '$lib/tour/laplaceFigures'
 import type { AmbushTrace } from '$lib/tour/laplaceAmbush'
 import type { HanzoContactPhase } from '$lib/tour/HanzoContactScene'

@@ -26,7 +26,7 @@ import {
   STEEL_GRAPHITE,
   TIE_DOWN_BRASS,
 } from './podCabinDetailSurface'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface EquipmentPlacement {
   into: BanquetDetailBuilder

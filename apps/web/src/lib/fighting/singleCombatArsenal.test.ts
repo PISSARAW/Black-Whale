@@ -1,4 +1,4 @@
-import { captureDolphinAura } from './dolphinAura'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
 import { describe, expect, it } from 'vitest'
 import {
   beginFight,
@@ -7,22 +7,31 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { arsenalOptions, validArsenalCommand, performArsenalCommand } from './retrospectiveArsenal'
-import { speakPaperWords } from './kallutoListening'
-import { privatePvpState } from './pvp/view'
-import { BASHO_TRIAL_POEMS } from './bashoPoem'
-import { resolveBashoPoemImpact } from './bashoFire'
-import { resolveSweetHomeImpact } from './sweetHomeImpact'
-import { advanceLsdf } from './lsdf'
-import { attackData } from './frameData'
-import { canUseRangedAttack } from './projectiles'
-import { canAskBasho } from './bashoInterrogation'
-import { singleCombatArsenalAi } from './singleCombatAi'
-import { encodeFightSnapshot, decodeFightSnapshot } from './fightReplaySnapshot'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import { EMPTY_INPUT, type FightState, type FighterId, type FightSide } from './types'
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import {
+  arsenalOptions,
+  validArsenalCommand,
+  performArsenalCommand,
+} from '@black-whale/clash/retrospectiveArsenal'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { BASHO_TRIAL_POEMS } from '@black-whale/clash/bashoPoem'
+import { resolveBashoPoemImpact } from '@black-whale/clash/bashoFire'
+import { resolveSweetHomeImpact } from '@black-whale/clash/sweetHomeImpact'
+import { advanceLsdf } from '@black-whale/clash/lsdf'
+import { attackData } from '@black-whale/clash/frameData'
+import { canUseRangedAttack } from '@black-whale/clash/projectiles'
+import { canAskBasho } from '@black-whale/clash/bashoInterrogation'
+import { singleCombatArsenalAi } from '@black-whale/clash/singleCombatAi'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type FightSide,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId = 'musse'): FightState {
   let state = beginFight(

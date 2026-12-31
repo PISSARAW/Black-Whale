@@ -1,6 +1,6 @@
 <script lang="ts">
   import FightFullscreenButton from './FightFullscreenButton.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import type { FightHudModePreference } from '$lib/fighting/perception/hudMode'
   import FightComfortSettings from './FightComfortSettings.svelte'
   export let language: 'fr' | 'en'

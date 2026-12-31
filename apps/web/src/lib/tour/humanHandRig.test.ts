@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
 import { geometryMetrics, EXTREMITY_QUALITY_TARGET } from './humanExtremityBudget'
-import { humanHandRig, smoothHumanHand } from './humanHandRig'
+import { humanHandRig, smoothHumanHand } from '@black-whale/scene-kit/tour/humanHandRig'
 import catalogue from '../../../../../data/characters/appearance.json'
 
 const glow = (color: number, opacity: number) =>

@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { dismissDolphinGum, dolphinIsBusy, withDolphinIdentity } from './kurapikaDolphin'
-import { applyAuraContext } from './nen'
-import { settleDolphinLoans } from './dolphinLoanFrame'
-import { captureDolphinAura } from './dolphinAura'
-import { createKurapika } from './kurapika'
-import { advanceGumNetwork } from './bungeeMotion'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { gumSourceBusy } from './bungeeScoped'
-import { privatePvpState } from './pvp/view'
-import { CHROLLO_TURN, chrolloHasActivePage } from './chrolloBook'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import {
+  dismissDolphinGum,
+  dolphinIsBusy,
+  withDolphinIdentity,
+} from '@black-whale/clash/kurapikaDolphin'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { settleDolphinLoans } from '@black-whale/clash/dolphinLoanFrame'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { advanceGumNetwork } from '@black-whale/clash/bungeeMotion'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { gumSourceBusy } from '@black-whale/clash/bungeeScoped'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { CHROLLO_TURN, chrolloHasActivePage } from '@black-whale/clash/chrolloBook'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(side: FightSide): FightState {
   const lender = side === 'player' ? 'opponent' : 'player'

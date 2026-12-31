@@ -32,13 +32,11 @@ function trunk(p: SetPiece) {
     const a = (i * tau) / 29,
       r = 118 + hash(i, 0) * 45
     if (Math.cos(a) < -0.965) continue
-    p.beam(
-      [Math.sin(a) * 48, 89, Math.cos(a) * 48],
-      [Math.sin(a) * r, -6, Math.cos(a) * r],
-      18,
-      0x64503b,
-      0,
-    )
+    p.beam([Math.sin(a) * 48, 89, Math.cos(a) * 48], [Math.sin(a) * r, -6, Math.cos(a) * r], {
+      radius: 18,
+      color: 0x64503b,
+      tip: 0,
+    })
   }
 }
 function branches(p: SetPiece, y: number, r: number) {
@@ -48,18 +46,20 @@ function branches(p: SetPiece, y: number, r: number) {
       x = Math.sin(a) * l,
       z = Math.cos(a) * l,
       h = y + r * (0.29 + hash(j, y) * 0.22)
-    p.beam([0, y, 0], [x * 0.45, y + r * 0.24, z * 0.45], r * 0.055, bark)
-    p.beam([x * 0.45, y + r * 0.24, z * 0.45], [x, h, z], r * 0.054, bark, 0)
+    p.beam([0, y, 0], [x * 0.45, y + r * 0.24, z * 0.45], { radius: r * 0.055, color: bark })
+    p.beam([x * 0.45, y + r * 0.24, z * 0.45], [x, h, z], {
+      radius: r * 0.054,
+      color: bark,
+      tip: 0,
+    })
     for (let k = 0; k < 11; k++) {
       const b = k * 2.4,
         d = r * 0.26 * hash(j, k)
-      p.add(
-        'leaf',
-        [x + Math.sin(b) * d, h + hash(k, j) * r * 0.092, z + Math.cos(b) * d],
-        [r * 0.24, r * (0.09 + hash(j, k) * 0.09), r * 0.23],
-        [0x295747, 0x437956, 0x719649, 0x5a8952][k % 4]!,
-        [0, b, 0],
-      )
+      p.add('leaf', [x + Math.sin(b) * d, h + hash(k, j) * r * 0.092, z + Math.cos(b) * d], {
+        size: [r * 0.24, r * (0.09 + hash(j, k) * 0.09), r * 0.23],
+        color: [0x295747, 0x437956, 0x719649, 0x5a8952][k % 4]!,
+        rotation: [0, b, 0],
+      })
     }
   }
 }
@@ -102,12 +102,10 @@ function landscape(p: SetPiece) {
   for (let i = 0; i < 870; i++) {
     const a = i * 2.4,
       r = 225 + hash(i, 6) * 1760
-    p.add(
-      'leaf',
-      [r * Math.sin(a), 0, r * Math.cos(a)],
-      [75, 20 + hash(i, 4) * 62, 67],
-      i % 2 ? 0x40755a : 0x61955d,
-    )
+    p.add('leaf', [r * Math.sin(a), 0, r * Math.cos(a)], {
+      size: [75, 20 + hash(i, 4) * 62, 67],
+      color: i % 2 ? 0x40755a : 0x61955d,
+    })
   }
   for (let i = 0; i < 190; i++) {
     const a = i * 2.4,
@@ -115,11 +113,11 @@ function landscape(p: SetPiece) {
       x = Math.cos(a) * r,
       z = Math.sin(a) * r
     if (Math.abs(x) < 430 && z < 0) continue
-    p.add('leaf', [x, -85, z], [430, 150 + hash(i, 4) * 400, 420], i % 2 ? 0x48796e : 0x52847a, [
-      0,
-      a,
-      0,
-    ])
+    p.add('leaf', [x, -85, z], {
+      size: [430, 150 + hash(i, 4) * 400, 420],
+      color: i % 2 ? 0x48796e : 0x52847a,
+      rotation: [0, a, 0],
+    })
   }
   cloudLayer(p, 740)
   cloudLayer(p, 1110)
@@ -127,16 +125,14 @@ function landscape(p: SetPiece) {
 }
 function overlook(p: SetPiece) {
   p.box([0, 285, -1838], [180, 50, 100], 0x526653)
-  p.add('round', [0, -18, -1845], [485, 326, 376], 0x46745a)
+  p.add('round', [0, -18, -1845], { size: [485, 326, 376], color: 0x46745a })
   for (let j = 0; j < 90; j++) {
     const a = j * 2.4,
       r = 170 + hash(j, 5) * 190
-    p.add(
-      'leaf',
-      [r * Math.sin(a), 134, -1845 + r * Math.cos(a)],
-      [96, 50 + hash(j, 4) * 92, 86],
-      j % 2 ? 0x48744c : 0x598750,
-    )
+    p.add('leaf', [r * Math.sin(a), 134, -1845 + r * Math.cos(a)], {
+      size: [96, 50 + hash(j, 4) * 92, 86],
+      color: j % 2 ? 0x48744c : 0x598750,
+    })
   }
   for (let i = 0; i < 70; i++) {
     const x = (i % 2 ? 1 : -1) * (29 + hash(i, 7) * 59)
@@ -146,38 +142,41 @@ function overlook(p: SetPiece) {
 function lift(p: SetPiece) {
   p.box([0, 5, -96], [13, 10, 12], 0x384843)
   for (const s of [-1, 1]) p.box([s * 2.32, 3.8, -102.1], [4.5, 7.6, 0.38], 0xa6c1bd)
-  p.block(0, -100, 7, 2.7)
+  p.block([0, -100], [7, 2.7])
   p.box([0, 250, -68], [12, 500, 10], 0x595c5e)
   for (let i = -2; i <= 2; i++) p.box([i * 2.37, 250, -73.23], [1.68, 500, 0.6], 0x8db2bf)
   for (let j = -12; j <= 12; j++)
     p.box([j * 2, 500.01, -68], [1.97, 0.048, 43], j % 2 ? 0x976441 : 0xa2724b)
   p.box([0, 499, -68], [52, 2, 43], wood)
-  for (let i = -8; i <= 8; i++) p.add('pole', [i * 3, 500.6, -89], [0.12, 1.2, 0.12], iron)
+  for (let i = -8; i <= 8; i++)
+    p.add('pole', [i * 3, 500.6, -89], { size: [0.12, 1.2, 0.12], color: iron })
   p.box([0, 501.2, -89], [51, 0.13, 0.14], iron)
   for (const s of [-1, 1]) {
     p.box([s * 25, 500.65, -68], [0.14, 1.3, 42], iron)
     for (let j = 0; j < 9; j++)
       tree(p, [s * (18 + hash(s, j) * 12), 0, -108 - j * 13], 9 + hash(j, s) * 11)
     p.box([s * 9, 3.8, -106], [1.1, 7.6, 1.1], wood)
-    p.block(s * 9, -106, 0.8, 0.8)
+    p.block([s * 9, -106], [0.8, 0.8])
   }
   p.box([0, 7.94, -106], [21, 1.17, 2], bark)
-  p.sign([0, 7.97, -107.06], 'WORLD TREE   •   1 784 m', 18, '#224439', '#fff1c8')
+  p.sign([0, 7.97, -107.06], 'WORLD TREE   •   1 784 m', {
+    width: 18,
+    bg: '#224439',
+    fg: '#fff1c8',
+  })
   p.box([0, 0.025, -159], [14, 0.06, 159], 0xd0b98b)
 }
 function nest(p: SetPiece) {
-  p.add('pole', [0, summit - 0.64, 0], [19, 1.28, 19], 0x967547)
+  p.add('pole', [0, summit - 0.64, 0], { size: [19, 1.28, 19], color: 0x967547 })
   for (let i = 0; i < 120; i++) {
     const a = i * 2.4,
       b = a + 0.46,
       r = 17.1 + hash(i, 8) * 1.6,
       y = summit + hash(i, 6) * 1.86
-    p.beam(
-      [Math.sin(a) * r, y, Math.cos(a) * r],
-      [Math.sin(b) * r, y + 0.5, Math.cos(b) * r],
-      0.36,
-      i % 2 ? bark : wood,
-    )
+    p.beam([Math.sin(a) * r, y, Math.cos(a) * r], [Math.sin(b) * r, y + 0.5, Math.cos(b) * r], {
+      radius: 0.36,
+      color: i % 2 ? bark : wood,
+    })
   }
   for (let i = 0; i < 100; i++) {
     const a = i * 2.4,
@@ -187,18 +186,15 @@ function nest(p: SetPiece) {
     p.beam(
       [Math.sin(a) * r, y, 4 + Math.cos(a) * r],
       [Math.sin(b) * r, y + 0.42, 4 + Math.cos(b) * r],
-      0.31,
-      i % 2 ? 0x80603c : 0x543b2e,
+      { radius: 0.31, color: i % 2 ? 0x80603c : 0x543b2e },
     )
   }
   for (let i = -1; i <= 1; i++)
-    p.add(
-      'leaf',
-      [i * 3.19, summit + 2.75, 4 + Math.abs(i) * 1.4],
-      [1.87, 2.91, 1.9],
-      i === 0 ? cream : 0xc9cf9c,
-      [0.17, 0, -i * 0.23],
-    )
+    p.add('leaf', [i * 3.19, summit + 2.75, 4 + Math.abs(i) * 1.4], {
+      size: [1.87, 2.91, 1.9],
+      color: i === 0 ? cream : 0xc9cf9c,
+      rotation: [0.17, 0, -i * 0.23],
+    })
 }
 function walkable(x: number, z: number) {
   if (z < -1000) return Math.abs(x) < 76 && z > -1884 && z < -1792

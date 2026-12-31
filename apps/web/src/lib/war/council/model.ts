@@ -1,5 +1,5 @@
 import type { council } from '$lib/server/warPeople'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 export type Prince = Awaited<ReturnType<typeof council>>[number]
 export type Queen = NonNullable<Prince['queen']>

@@ -1,7 +1,7 @@
-import type { Graph } from '$lib/audio/ambient/mixer'
-import { rush, startsAt, swept } from '$lib/audio/hatsu/synth'
-import type { ProjectileShape } from '../types'
-import type { FightSoundEvent } from './events'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
+import type { ProjectileShape } from '@black-whale/clash/types'
+import type { FightSoundEvent } from '@black-whale/clash/audio/events'
 import { weaponMovement } from './physicalFoley'
 
 const TRAVEL: Record<

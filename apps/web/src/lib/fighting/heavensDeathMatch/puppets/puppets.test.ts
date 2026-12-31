@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { ChrolloBookState } from '../../chrolloBook'
-import { createCrowd } from '../crowd/create'
-import type { CrowdState } from '../crowd/types'
-import { apparentNature, puppetCensus } from './census'
+import type { ChrolloBookState } from '@black-whale/clash/chrolloBook'
+import { createCrowd } from '@black-whale/clash/heavensDeathMatch/crowd/create'
+import type { CrowdState } from '@black-whale/clash/heavensDeathMatch/crowd/types'
+import { apparentNature, puppetCensus } from '@black-whale/clash/heavensDeathMatch/puppets/census'
 import {
   FULL_SUN_CHARGE,
   chargeSun,
@@ -18,7 +18,7 @@ import {
   steerPuppets,
   sunPower,
   triggerBombs,
-} from './pipeline'
+} from '@black-whale/clash/heavensDeathMatch/puppets/pipeline'
 
 const PAGES = [
   'sun-and-moon',

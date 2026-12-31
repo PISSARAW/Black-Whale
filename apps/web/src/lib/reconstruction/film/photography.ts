@@ -1,7 +1,7 @@
 import { inlay, textile } from './decor'
 import * as T from 'three'
 import { lampsOf, lamplightOf } from '$lib/tour/light'
-import type { Space, Tier, Vec2 } from '$lib/tour/types'
+import type { Space, Tier, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { clamp } from './model'
 
 // A fixed set of practicals keeps the cost the same in a cabin and a concert hall.

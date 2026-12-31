@@ -74,18 +74,22 @@ export const revision4 = {
   ],
 }
 
+function matchesShot(range, name, start) {
+  return range.name === name && range.start === start
+}
+
 export const finishedV4 = {
   ...revision4,
   ranges: revision4.ranges.flatMap((range) => {
-    if (range.name === 'reveal' && range.start === 97)
+    if (matchesShot(range, 'reveal', 97))
       return [shot('reveal', 97, { end: 103.5, from: 1.59, to: 8.22 }), plot(103.5, 106.8)]
-    if (range.name === 'return' && range.start === 106.8)
+    if (matchesShot(range, 'return', 106.8))
       return [shot('return', 106.8, { end: 112, from: 7.08, to: 13.95 })]
-    if (range.name === 'plot' && range.start === 112)
+    if (matchesShot(range, 'plot', 112))
       return [plot(112, 133.25), shot('action', 133.25, { end: 137.25, from: 131.82, to: 134.07 })]
-    if (range.name === 'return' && range.start === 137.25)
+    if (matchesShot(range, 'return', 137.25))
       return [shot('return', 137.25, { end: 139.08, from: 17.75, to: 19.19 })]
-    if (range.name === 'plot' && range.start === 141.58)
+    if (matchesShot(range, 'plot', 141.58))
       return [shot('action', 141.58, { end: 147, from: 134.7, to: 136.965 })]
     if (range.name === 'fusion')
       return [

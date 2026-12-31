@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from '../engine'
-import { EMPTY_INPUT } from '../types'
-import type { ArcadeFighter, FightInput, FightMode, FightState } from '../types'
-import { KAMEO_CATALOGUE } from './catalogue'
-import { kameoCall } from './runtime'
-import { withKameos } from './state'
-import type { KameoId, KameoSlot } from './types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { ArcadeFighter, FightInput, FightMode, FightState } from '@black-whale/clash/types'
+import { KAMEO_CATALOGUE } from '@black-whale/clash/kameos/catalogue'
+import { kameoCall } from '@black-whale/clash/kameos/runtime'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import type { KameoId, KameoSlot } from '@black-whale/clash/kameos/types'
 
 const CALL: FightInput = { ...EMPTY_INPUT, kameo: true }
 const slotOf = (state: FightState, side: 'player' | 'opponent' = 'player') =>

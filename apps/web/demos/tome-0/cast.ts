@@ -3,9 +3,12 @@ import { tourHands } from './hands'
 import { dressChild } from './children'
 import { supporting } from './supporting'
 import * as T from 'three'
-import { buildSupporting, type SupportingDesign } from '../sarasa/meteor-city/cast/castModel'
+import {
+  buildSupporting,
+  type SupportingDesign,
+} from '../../src/lib/scenery/meteor-city/cast/castModel'
 import { namedSupporting } from '../sarasa/meteor-city/cast/namedSupporting'
-import { ensembleSupporting } from '../sarasa/meteor-city/cast/ensembleSupporting'
+import { ensembleSupporting } from '../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
 import { settleOn } from '../succession-opening/onirique/contact'
 
 const traveller = namedSupporting.find((d) => d.id === 'sheila')!

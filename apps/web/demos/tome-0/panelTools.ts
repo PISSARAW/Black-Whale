@@ -1,7 +1,7 @@
 import * as T from 'three'
 import layout from './boards.txt?raw'
 import { part, pos } from './returnCast'
-import { type XYZ } from './forms'
+import { type XYZ } from '../../src/lib/scenery/kurta/forms'
 
 export type O = T.Object3D
 export const roles: Record<string, string> = {

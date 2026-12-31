@@ -8,7 +8,7 @@ import {
   type SectorEntry,
 } from '../../sectorAtlas'
 import { buildTower } from '../atlasPlaces/shiso'
-import { guideSign } from '../props'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import { buildEtaRoom } from './etaRoom'
 import { buildRoom } from './rooms'
 import { paintGround, tree } from './sectorGround'

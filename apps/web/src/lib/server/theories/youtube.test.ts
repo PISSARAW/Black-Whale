@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { theories } from './catalog'
 import { evaluateEntries } from './evidence'
-import { youtubeTheories } from './fans/youtube'
+import { youtubeTheories } from '@black-whale/archive/theories/fans/youtube'
 import { registryAt } from './registry'
 
 it('indexes each video claim by channel only at its spoiler threshold', async () => {

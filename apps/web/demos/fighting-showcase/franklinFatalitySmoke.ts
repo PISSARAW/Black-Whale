@@ -29,12 +29,7 @@ export function createFranklinSmoke() {
       puffs.forEach((puff, i) => {
         const handSmoke = i < 6
         const elapsed = (age - (handSmoke ? 156 : 215)) / 60 - (i % 6) * 0.15
-        const cycle =
-          handSmoke && age < 350
-            ? Math.max(0, elapsed) % 1.4
-            : handSmoke
-              ? (age - 350) / 60 + (i % 3) * 0.15
-              : Math.max(0, elapsed) % 2.1
+        const cycle = smokeCycle(i, age, elapsed)
         puff.visible = elapsed >= 0 && cycle < 2.5 && (handSmoke || age < 420)
         puff.material.uniforms.time.value = cycle
         const anchor = handSmoke
@@ -49,4 +44,15 @@ export function createFranklinSmoke() {
       })
     },
   }
+}
+
+function smokeCycle(i: number, age: number, elapsed: number) {
+  const handSmoke = i < 6
+  const cycle =
+    handSmoke && age < 350
+      ? Math.max(0, elapsed) % 1.4
+      : handSmoke
+        ? (age - 350) / 60 + (i % 3) * 0.15
+        : Math.max(0, elapsed) % 2.1
+  return cycle
 }

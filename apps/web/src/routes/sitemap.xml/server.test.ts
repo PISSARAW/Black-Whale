@@ -1,5 +1,5 @@
 import { comparisons, comparisonPath } from '$lib/server/theories/comparisons'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { describe, expect, it } from 'vitest'
 import abilities from '../../../../../data/abilities/abilities.json'
 import events from '../../../../../data/events/events.json'

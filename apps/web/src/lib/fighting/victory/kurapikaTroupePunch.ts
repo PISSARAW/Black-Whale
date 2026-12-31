@@ -1,10 +1,10 @@
 import { Quaternion, Vector3 } from 'three'
-import { keepHumanJoint } from '$lib/tour/humanJointLimits'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
 import type { VictoryContext } from './types'
 import { localToHead, reachVictoryHand } from './pose'
 import { groundVictoryActor } from './actors'
 import { visibleVictoryBounds } from './bodyBounds'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const TROUPE_PUNCHES = [
   { frame: 84, side: 'left', zone: 'torso' },

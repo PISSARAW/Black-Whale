@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { COMBAT_FIGHTERS } from './combatRoutes'
-import { hasCancelGrammar } from './duelComboProfiles'
-import { beginFight, createFight, tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { cornerPushbackTransfer } from './combatDamage'
-import { linkWindow, moveFrameAdvantage } from './moveFrameAdvantage'
-import { moveForSlot } from './movesets'
-import type { FighterMove } from './movesetTypes'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import { hasCancelGrammar } from '@black-whale/clash/duelComboProfiles'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { cornerPushbackTransfer } from '@black-whale/clash/combatDamage'
+import { linkWindow, moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 const GROUND: readonly MoveSlot[] = [
   'standingLight',
@@ -83,7 +83,7 @@ function playRoute(slots: readonly MoveSlot[], start: FightState = feitanFight()
   let hits = 0
   let blocked = 0
   let last = state.impact?.sequence ?? 0
-  for (let frame = 0; frame < 240; frame++) {
+  function startNextMove() {
     const move = index < slots.length ? moveForSlot('feitan', slots[index]) : null
     if (move && (index === 0 || hits + blocked >= index)) {
       if (canStartFighterAttack(state.player, move.kind, move.id)) {
@@ -96,6 +96,9 @@ function playRoute(slots: readonly MoveSlot[], start: FightState = feitanFight()
         index++
       }
     }
+  }
+  for (let frame = 0; frame < 240; frame++) {
+    startNextMove()
     state = tickFight(state, EMPTY_INPUT, {
       dt: 1 / 60,
       ai: false,

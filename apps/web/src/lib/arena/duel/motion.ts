@@ -1,5 +1,5 @@
 import type { BodyZone, CombatSide, CombatState } from '$lib/combat/types'
-import { moveById } from '$lib/fighting/movesets'
+import { moveById } from '@black-whale/clash/movesets'
 import { exchangeMotion } from '../exchangeMotion'
 import { clamp, ease } from './curves'
 

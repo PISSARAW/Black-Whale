@@ -24,32 +24,35 @@ export function stageFeitanFatality(scene: Scene, age: number) {
       node.visible = v
     })
   }
-  for (const root of [hero, victim]) {
-    save(root)
-    root.rotation.set(0, root === hero ? -0.12 : -0.4, 0)
-    const chest = root.getObjectByName('fight-chest')!
-    const figure = chest.parent!
-    const resting = rest.get(figure) ?? figure.position.clone()
-    rest.set(figure, resting)
-    for (const node of [figure, chest, root === hero ? head : enemyHead]) {
-      save(node)
-      node.rotation.set(0, 0, 0)
+  function resetPoses() {
+    for (const root of [hero, victim]) {
+      save(root)
+      root.rotation.set(0, root === hero ? -0.12 : -0.4, 0)
+      const chest = root.getObjectByName('fight-chest')!
+      const figure = chest.parent!
+      const resting = rest.get(figure) ?? figure.position.clone()
+      rest.set(figure, resting)
+      for (const node of [figure, chest, root === hero ? head : enemyHead]) {
+        save(node)
+        node.rotation.set(0, 0, 0)
+      }
+      figure.position.copy(resting)
+      chest.position.set(0, 0, 0)
+      for (const side of ['left', 'right'])
+        for (const name of ['shoulder', 'elbow', 'hand', 'hip', 'knee']) {
+          const joint = root.getObjectByName(`${name}-${side}`)!
+          save(joint)
+          joint.rotation.set(0, 0, 0)
+        }
+      root.traverse((n) => {
+        if (n.name.startsWith('nen-')) {
+          save(n)
+          n.visible = false
+        }
+      })
     }
-    figure.position.copy(resting)
-    chest.position.set(0, 0, 0)
-    for (const side of ['left', 'right'])
-      for (const name of ['shoulder', 'elbow', 'hand', 'hip', 'knee']) {
-        const joint = root.getObjectByName(`${name}-${side}`)!
-        save(joint)
-        joint.rotation.set(0, 0, 0)
-      }
-    root.traverse((n) => {
-      if (n.name.startsWith('nen-')) {
-        save(n)
-        n.visible = false
-      }
-    })
   }
+  resetPoses()
   hero.position.y = 0
   victim.position.set(hero.position.x + 2.6, 0, 0)
   victim.getObjectByName('fight-chest')!.rotation.x = -solarEase((age - 270) / 90) * 0.24

@@ -1,5 +1,7 @@
 import type { AbilityContext } from '@black-whale/nen-engine'
-import type { EntityRef, StoryCursor } from '@black-whale/canon-engine'
+import type { EntityRef, ProposedWorldEvent, StoryCursor } from '@black-whale/canon-engine'
+
+export type EffectBuilder = (ctx: AbilityContext) => ProposedWorldEvent[]
 
 /** A value a module either fixes at definition time or reads from the activation. */
 export type Resolvable<T> = T | ((ctx: AbilityContext) => T)

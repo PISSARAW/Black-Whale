@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 function illuminate(mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>) {
   mesh.material.emissive.copy(mesh.material.color)

@@ -1,22 +1,27 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { NEN_CANON } from './nenCanon'
-import { FIGHT_ABILITY_CATEGORIES } from './nenCatalogue.gen'
-import { movesetFor } from './movesets'
-import { fightAbility } from './nenAbility'
-import { forceZetsu } from './nen'
-import { benjaminNenActive } from './benjaminBaton'
-import { lynchNenAvailable } from './lynchRules'
-import { sweetHomeAvailable } from './sweetHomeContacts'
-import { doorNenAvailable, advanceVoconteDoors } from './voconteDoors'
-import { hasMoonlightAuthority, offerMoonlightContract } from './moonlightContract'
-import { gyoSight, insideEn } from './nenPerception'
-import { witnessedHatsu } from './nenWitness'
-import { createKurapika } from './kurapika'
-import { createPainPacker } from './feitanPain'
-import { canUseFightHatsu, hatsuFor } from './hatsu'
-import { type ArcadeFighter, type FighterId, type FightSide, type FightState } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { NEN_CANON } from '@black-whale/clash/nenCanon'
+import { FIGHT_ABILITY_CATEGORIES } from '@black-whale/clash/nenCatalogue.gen'
+import { movesetFor } from '@black-whale/clash/movesets'
+import { fightAbility } from '@black-whale/clash/nenAbility'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { benjaminNenActive } from '@black-whale/clash/benjaminBaton'
+import { lynchNenAvailable } from '@black-whale/clash/lynchRules'
+import { sweetHomeAvailable } from '@black-whale/clash/sweetHomeContacts'
+import { doorNenAvailable, advanceVoconteDoors } from '@black-whale/clash/voconteDoors'
+import { hasMoonlightAuthority, offerMoonlightContract } from '@black-whale/clash/moonlightContract'
+import { gyoSight, insideEn } from '@black-whale/clash/nenPerception'
+import { witnessedHatsu } from '@black-whale/clash/nenWitness'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { createPainPacker } from '@black-whale/clash/feitanPain'
+import { canUseFightHatsu, hatsuFor } from '@black-whale/clash/hatsu'
+import {
+  type ArcadeFighter,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide = 'player'): FightState {
   const state = beginFight(

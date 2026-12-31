@@ -1,11 +1,14 @@
 <script lang="ts">
-  import { judgmentQuestionReady, judgmentAnswerReady } from '$lib/fighting/judgmentInquiryRules'
+  import {
+    judgmentQuestionReady,
+    judgmentAnswerReady,
+  } from '@black-whale/clash/judgmentInquiryRules'
   import {
     JUDGMENT_QUESTION_LENGTH,
     JUDGMENT_REPLY_LENGTH,
-  } from '$lib/fighting/judgmentInquiryTypes'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/judgmentInquiryTypes'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

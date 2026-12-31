@@ -12,7 +12,7 @@ import {
   type TourWorld,
 } from './hatsu'
 import { pointInPolygon, structureFootprint } from './geometry'
-import type { Space, Vec2, Structure } from './types'
+import type { Space, Vec2, Structure } from '@black-whale/scene-kit/tour/types'
 
 /** A planar ray: where it starts and the unit direction it travels along. */
 export interface AimRay {

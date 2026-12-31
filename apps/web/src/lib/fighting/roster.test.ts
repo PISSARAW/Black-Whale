@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import appearanceFile from '../../../../../data/characters/appearance.json'
 import characters from '../../../../../data/characters/characters.json'
-import { FIGHTING_ROSTER } from './roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 const PASSIVE_GUARDIAN_USERS = [
   'prince-marayam',

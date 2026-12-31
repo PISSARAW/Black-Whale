@@ -116,10 +116,7 @@ const clockJobs = new Map([
   ['099', 1],
 ])
 
-export function cardFixture(test, id, { inventory, activities, hour, day }) {
-  const { book, context, now } = test
-  const [target, detail] = values[id] ?? []
-  const spec = { target, detail, equip: equip.has(id), equipOnly: id === '095' }
+function planCardEffect(spec, id, { book, day }) {
   if (Number(id) >= 37 && Number(id) <= 45) {
     spec.target = 'Intense · 1 an'
     spec.finish = 366 * day
@@ -138,6 +135,9 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
     spec.after = (after) => assert.ok(after.field.props.some(({ name }) => name === 'Bloc déposé'))
   if (id === '036')
     spec.after = (after) => assert.equal(after.field.fields[`repair:${spec.targetKeys[0]}`], 'prêt')
+}
+
+function populateBook({ book, context, now }, id, { day, hour, activities, inventory }) {
   if (id === '102') {
     book.rivals.mot = []
     context.site = '50'
@@ -155,6 +155,9 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
   if (id === '013') book.luck = 'star'
   if (id === '089') book.specified.push(inventory.allocate(book, '023'))
   if (id === '21132') book.equipped.push('086')
+}
+
+function setCardTargets(spec, id, { book, context, activities, inventory }) {
   if (actors.has(id)) spec.targetKeys = [-520]
   if (id === '074') {
     activities.meet(book, 'gor')
@@ -173,6 +176,9 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
     spec.present = [card]
     spec.targetKeys = [card.key]
   }
+}
+
+function setPropTargets(spec, id, { book, context, now, inventory, day }) {
   if (['036', '060', '097', '13332', '711'].includes(id)) {
     const props = ['Bloc déposé', 'Deuxième bloc'].map((name) => {
       const item = { ...inventory.allocate(book, '25003'), placement: context.stage.locate(2) }
@@ -191,15 +197,20 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
     spec.targetKeys = props.slice(0, id === '13332' ? 2 : 1).map(({ key }) => key)
     if (id === '036') book.field.fields[`repair:${spec.targetKeys[0]}`] = 'cassé'
   }
+}
+
+export function cardFixture(test, id, { inventory, activities, hour, day }) {
+  const { book, context, now } = test
+  const [target, detail] = values[id] ?? []
+  const spec = { target, detail, equip: equip.has(id), equipOnly: id === '095' }
+  planCardEffect(spec, id, { book, day })
+  populateBook(test, id, { day, hour, activities, inventory })
+  setCardTargets(spec, id, { book, context, activities, inventory })
+  setPropTargets(spec, id, { book, context, now, inventory, day })
   return spec
 }
 
-export function verifyOutcome({ book, context, cues }, id, material) {
-  const result = cues.at(-1)
-  assert.ok(
-    result.item || ['gem', 'angel', 'dice', 'spell'].includes(result.kind),
-    'Retour générique au lieu d’un effet',
-  )
+function verifyFieldEffect(book, id) {
   const rule = affected[id]
   if (rule) {
     const [where, key] = rule
@@ -211,13 +222,9 @@ export function verifyOutcome({ book, context, cues }, id, material) {
         )
     assert.ok(observed, `L’effet attendu ${where}/${key} manque`)
   }
-  if (id === '002') assert.equal(context.site, '95')
-  if (id === '003') assert.equal(book.field.stock.water, 5)
-  if (id === '017') assert.equal(book.field.fields.santé, 'Rétablie')
-  if (id === '025') assert.ok(['star', 'skull'].includes(book.luck))
-  if (id === '065') assert.equal(book.field.fields.age, '19')
-  if (id === '066') assert.equal(book.field.fields.weight, '59')
-  if (id === '067') assert.equal(book.field.fields.height, '166')
+}
+
+function verifyInventoryEffect(book, id, material) {
   if (id === '083') assert.equal(book.field.fields[`repair:${material.key}`], 'cassé')
   if (id === '086') assert.equal(material.uses, 1)
   if (id === '089') assert.equal(book.specified.length, 0)
@@ -228,79 +235,137 @@ export function verifyOutcome({ book, context, cues }, id, material) {
   if (id === '266') assert.ok(book.outside)
 }
 
+export function verifyOutcome({ book, context, cues }, id, material) {
+  const result = cues.at(-1)
+  assert.ok(
+    result.item || ['gem', 'angel', 'dice', 'spell'].includes(result.kind),
+    'Retour générique au lieu d’un effet',
+  )
+  verifyFieldEffect(book, id)
+  if (id === '002') assert.equal(context.site, '95')
+  if (id === '003') assert.equal(book.field.stock.water, 5)
+  if (id === '017') assert.equal(book.field.fields.santé, 'Rétablie')
+  if (id === '025') assert.ok(['star', 'skull'].includes(book.luck))
+  if (id === '065') assert.equal(book.field.fields.age, '19')
+  if (id === '066') assert.equal(book.field.fields.weight, '59')
+  if (id === '067') assert.equal(book.field.fields.height, '166')
+  verifyInventoryEffect(book, id, material)
+}
+
 export function verifyNextStep({ book, now }, { id, material }, run) {
-  switch (id) {
-    case '000':
-      run({ target: 'Protéger la place du château' }, true)
-      assert.equal(book.field.fields.loi, 'Protéger la place du château')
-      break
-    case '013':
-      run({}, true)
-      assert.equal(book.field.stock.chance, 0)
-      assert.equal(book.jenny, 120_500)
-      break
-    case '019':
-      run({})
-      assert.equal(book.field.conditions.astral, undefined)
-      break
-    case '021': {
-      const current = book.field.conditions.rayons.value
-      assert.match(run({ target: 'Paquet de sorts', detail: 'Profonde' }, true), /opaque/)
-      assert.equal(book.field.conditions.rayons.value, current)
-      break
-    }
-    case '023':
-      run({}, true)
-      assert.equal(book.field.fields[`marque-page:${material.key}`], 'posé')
-      break
-    case '024':
-      assert.match(run({}, true), /Enregistrement/)
-      break
-    case '035':
-      run({ target: 'Petit éléphant' })
-      assert.ok(book.field.props.some(({ name }) => name === 'Petit éléphant'))
-      break
-    case '049':
-      run({})
-      assert.ok(book.field.conditions.chant)
-      break
-    case '051':
-      run({})
-      run({})
-      assert.match(run({}, true), /Je peux parler maintenant/)
-      break
-    case '056': {
-      const before = book.field.stock.photos
-      assert.match(run({ detail: 'Séquence' }, true), /3 tirage/)
-      assert.equal(book.field.stock.photos, before + 3)
-      break
-    }
-    case '059':
-      run({ target: 'français' }, true)
-      assert.equal(book.field.conditions.langue.value, 'français')
-      assert.ok(book.field.conditions.langue.until >= now + 60 * 60_000)
-      break
-    case '076':
-    case '078': {
-      const reserve = id === '076' ? 'fortune errante' : 'fortune solitaire'
-      const balance = book.jenny
-      const amount = book.field.stock[reserve]
-      run({}, true)
-      assert.equal(book.jenny, balance + 10_000)
-      assert.equal(book.field.stock[reserve], amount - 10_000)
-      break
-    }
-    case '080':
-      run({})
-      assert.equal(book.field.conditions.levitation, undefined)
-      break
-    case '091':
-      run({})
-      assert.equal(book.field.conditions.conduite.value, 'Automobile')
-      assert.equal(book.field.stock.fuel, 0)
-      break
-    case '12458':
-      assert.match(run({}), /Temps écoulé/)
-      break
+  function collectFortune() {
+    const reserve = id === '076' ? 'fortune errante' : 'fortune solitaire'
+    const balance = book.jenny
+    const amount = book.field.stock[reserve]
+    run({}, true)
+    assert.equal(book.jenny, balance + 10_000)
+    assert.equal(book.field.stock[reserve], amount - 10_000)
   }
+  const followUp = new Map([
+    [
+      '000',
+      () => {
+        run({ target: 'Protéger la place du château' }, true)
+        assert.equal(book.field.fields.loi, 'Protéger la place du château')
+      },
+    ],
+    [
+      '013',
+      () => {
+        run({}, true)
+        assert.equal(book.field.stock.chance, 0)
+        assert.equal(book.jenny, 120_500)
+      },
+    ],
+    [
+      '019',
+      () => {
+        run({})
+        assert.equal(book.field.conditions.astral, undefined)
+      },
+    ],
+    [
+      '021',
+      () => {
+        const current = book.field.conditions.rayons.value
+        assert.match(run({ target: 'Paquet de sorts', detail: 'Profonde' }, true), /opaque/)
+        assert.equal(book.field.conditions.rayons.value, current)
+      },
+    ],
+    [
+      '023',
+      () => {
+        run({}, true)
+        assert.equal(book.field.fields[`marque-page:${material.key}`], 'posé')
+      },
+    ],
+    [
+      '024',
+      () => {
+        assert.match(run({}, true), /Enregistrement/)
+      },
+    ],
+    [
+      '035',
+      () => {
+        run({ target: 'Petit éléphant' })
+        assert.ok(book.field.props.some(({ name }) => name === 'Petit éléphant'))
+      },
+    ],
+    [
+      '049',
+      () => {
+        run({})
+        assert.ok(book.field.conditions.chant)
+      },
+    ],
+    [
+      '051',
+      () => {
+        run({})
+        run({})
+        assert.match(run({}, true), /Je peux parler maintenant/)
+      },
+    ],
+    [
+      '056',
+      () => {
+        const before = book.field.stock.photos
+        assert.match(run({ detail: 'Séquence' }, true), /3 tirage/)
+        assert.equal(book.field.stock.photos, before + 3)
+      },
+    ],
+    [
+      '059',
+      () => {
+        run({ target: 'français' }, true)
+        assert.equal(book.field.conditions.langue.value, 'français')
+        assert.ok(book.field.conditions.langue.until >= now + 60 * 60_000)
+      },
+    ],
+    [
+      '080',
+      () => {
+        run({})
+        assert.equal(book.field.conditions.levitation, undefined)
+      },
+    ],
+    [
+      '091',
+      () => {
+        run({})
+        assert.equal(book.field.conditions.conduite.value, 'Automobile')
+        assert.equal(book.field.stock.fuel, 0)
+      },
+    ],
+    [
+      '12458',
+      () => {
+        assert.match(run({}), /Temps écoulé/)
+      },
+    ],
+    ['076', collectFortune],
+    ['078', collectFortune],
+  ])
+  followUp.get(id)?.()
 }

@@ -1,5 +1,10 @@
-import type { FightState, FighterId } from '../types'
-import { encounterIds, soloEncounter, SURVIVAL_FIGHTERS, SOLO_ROUTES } from './catalogue'
+import type { FightState, FighterId } from '@black-whale/clash/types'
+import {
+  encounterIds,
+  soloEncounter,
+  SURVIVAL_FIGHTERS,
+  SOLO_ROUTES,
+} from '@black-whale/clash/solo/catalogue'
 import {
   initialSoloObjective,
   validSoloFrame,
@@ -10,7 +15,7 @@ import {
   freshImpact,
 } from './objectives'
 import { createSoloFight, soloCarry } from './setup'
-import type { SoloRun, SoloMode, SoloRouteId } from './types'
+import type { SoloRun, SoloMode, SoloRouteId } from '@black-whale/clash/solo/types'
 export function newSoloRun(options: {
   mode: SoloMode
   route: SoloRouteId

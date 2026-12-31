@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { canAttachGumObject, gumObjectAnchors } from './gumObjectAnchors'
-import { advanceGumObjectAnchors } from './gumObjectAnchorFrames'
-import { damageArenaObject } from './arenaSimulation'
-import { createGumObjectAnchorScene } from './gumObjectAnchorScene'
-import { privatePvpState } from './pvp/view'
-import { teamRelayReady } from './teamRelayRules'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { canAttachGumObject, gumObjectAnchors } from '@black-whale/clash/gumObjectAnchors'
+import { advanceGumObjectAnchors } from '@black-whale/clash/gumObjectAnchorFrames'
+import { damageArenaObject } from '@black-whale/clash/arenaSimulation'
+import { createGumObjectAnchorScene } from '@black-whale/clash/gumObjectAnchorScene'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { teamRelayReady } from '@black-whale/clash/teamRelayRules'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const base = beginFight(

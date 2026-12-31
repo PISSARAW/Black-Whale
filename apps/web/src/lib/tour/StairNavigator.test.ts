@@ -3,7 +3,7 @@ import { theShip } from './blueprint'
 import { StairNavigator } from './StairNavigator'
 import { isCasinoSpiralLink } from './casinoSpiralLayout'
 import { SurfaceWalker } from './SurfaceWalker'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const stairs = new StairNavigator(ship)

@@ -1,4 +1,4 @@
-import { aspect } from '../geography'
+import { aspect } from '@black-whale/island-kit/geography'
 import type { Point } from '../terrain'
 import type { Control } from './exploration'
 

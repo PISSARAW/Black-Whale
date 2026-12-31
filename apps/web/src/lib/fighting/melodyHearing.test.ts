@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { advanceMelodyHearing, melodyParryBonus } from './melodyHearing'
-import { MELODY_LISTEN_FRAMES } from './melodyRules'
-import { FIXED_STEP } from './fightClock'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { advanceMelodyHearing, melodyParryBonus } from '@black-whale/clash/melodyHearing'
+import { MELODY_LISTEN_FRAMES } from '@black-whale/clash/melodyRules'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { attackData } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function ready(): FightState {
   const state = beginFight(

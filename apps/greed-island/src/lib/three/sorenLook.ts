@@ -1,4 +1,4 @@
-import type { HumanProfile } from '$lib/tour/humanProfiles'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 
 export const sorenProfile = {
   build: 'average',

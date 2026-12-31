@@ -4,8 +4,8 @@ import { concertStairStage, poseConcertStair } from '../concertRun'
 import { stairSurface } from '../concertRunSet'
 import { launchBayStage, positionCast, launchBayFrame, podTalk } from '../launchBay'
 import { arc } from '../passage'
-import { humanJointSlots } from '../../../src/lib/tour/humanAnimation'
-import { contactShadow } from '../../../src/lib/tour/contactShadow'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import { contactShadow } from '@black-whale/scene-kit/tour/contactShadow'
 
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 const quiet = () => undefined

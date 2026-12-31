@@ -38,7 +38,7 @@
  *   system of proof intact.
  */
 import type * as Three from 'three'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 
 /**
  * How far a point looks for something in front of it, in metres.

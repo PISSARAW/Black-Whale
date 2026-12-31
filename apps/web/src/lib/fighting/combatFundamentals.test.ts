@@ -1,32 +1,38 @@
 import { describe, expect, it } from 'vitest'
-import { fightSoundEvents } from './audio/events'
-import { beginFight, createFight, performMove, performThrow, tickFight } from './engine'
-import { attackData, attackPhase } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { prepareDefence } from './combatDefence'
-import { canCancel } from './duelMoves'
-import { canStartFighterAttack } from './fighterAttacks'
-import { canAct } from './fightActorState'
-import { moveById, movesetFor } from './movesets'
-import { cancelGrammarFor } from './duelComboProfiles'
-import { FIGHTING_ROSTER } from './roster'
-import { FIXED_STEP, INPUT_BUFFER_FRAMES } from './fightClock'
+import { fightSoundEvents } from '@black-whale/clash/audio/events'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performThrow,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { attackData, attackPhase } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { prepareDefence } from '@black-whale/clash/combatDefence'
+import { canCancel } from '@black-whale/clash/duelMoves'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { canAct } from '@black-whale/clash/fightActorState'
+import { moveById, movesetFor } from '@black-whale/clash/movesets'
+import { cancelGrammarFor } from '@black-whale/clash/duelComboProfiles'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FIXED_STEP, INPUT_BUFFER_FRAMES } from '@black-whale/clash/fightClock'
 import {
   THROW_TECH_FRAMES,
   THROW_TECH_RECOVERY_FRAMES,
   REVERSAL_WINDOW_FRAMES,
   WAKEUP_INVULNERABLE_FRAMES,
-} from './throwRules'
-import { isThrowTech } from './reactionMotion'
-import { advanceAttackBuffer } from './attackBuffer'
-import type { ProjectileHit } from './projectiles'
+} from '@black-whale/clash/throwRules'
+import { isThrowTech } from '@black-whale/clash/reactionMotion'
+import { advanceAttackBuffer } from '@black-whale/clash/attackBuffer'
+import type { ProjectileHit } from '@black-whale/clash/projectiles'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(player: FighterId = 'kurapika', opponent: FighterId = 'hisoka'): FightState {
   const state = beginFight(

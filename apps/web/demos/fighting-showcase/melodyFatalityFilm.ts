@@ -1,19 +1,20 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** A real decision victory preserves the music's nonlethal nature. */
 export function createMelodyFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'chrollo',
-    stageId = options.stageId ?? 'banquet-hall'
-  const loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('melody', options, {
+    target: 'chrollo',
+    stageId: 'banquet-hall',
+  })
   f.cut({
-    player: side === 'player' ? 'melody' : target,
-    opponent: side === 'player' ? target : 'melody',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'MELODY — UN CHAMP AU PRINTEMPS',

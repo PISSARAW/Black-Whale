@@ -1,13 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { createBenjaminEffectScene } from './benjaminEffectScene'
-import { benjaminHand } from './benjaminAccentScene'
-import { buildFightFigure } from './fighterFigure'
-import { defaultFightComfort } from './fightComfort'
-import { EMPTY_INPUT, type FightProjectile, type FightSide, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { createBenjaminEffectScene } from '@black-whale/clash/benjaminEffectScene'
+import { benjaminHand } from '@black-whale/clash/benjaminAccentScene'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function setup(facing: 1 | -1 = 1) {
   let state = beginFight(createFight('benjamin', 'franklin', { mode: 'versus-local' }))

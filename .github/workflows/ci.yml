@@ -37,9 +37,6 @@ jobs:
           --health-retries 5
 
     steps:
-      # Full history, not the single commit a default checkout brings: the
-      # ADR-002 ratchet is a comparison against where this branch left `main`,
-      # and with no merge base to read it has nothing to compare.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -76,10 +73,7 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # `pnpm lint` is green whether the legacy exemption list holds twenty-two
-      # files or two hundred. This is what makes it a ratchet: the list may
-      # shrink and may not grow, and no file may silence the rule in place.
-      - name: Length and complexity ratchet
+      - name: Check architecture and source limits
         run: pnpm test:ratchet
 
       - name: Check formatting
@@ -91,8 +85,7 @@ jobs:
           git diff
           exit 1
 
-      # Greed Island reads shared source outside its package graph. Compile
-      # the workspace declarations before running its Svelte type check.
+      # Both clients consume the shared scene and combat packages.
       - name: Build packages
         run: pnpm build --filter "./packages/*"
 

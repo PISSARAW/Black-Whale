@@ -11,6 +11,10 @@ export function validateMission(definition: MissionDefinition, roomCount: number
   if (!definition.objectives.some((objective) => objective.kind === 'extract')) {
     throw new Error(`${definition.id}: missing extraction objective`)
   }
+  validateRooms(definition, roomCount)
+}
+
+function validateRooms(definition: MissionDefinition, roomCount: number) {
   for (const variant of definition.variants) {
     const rooms = [
       variant.objectiveIndex,

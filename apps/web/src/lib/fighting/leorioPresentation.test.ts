@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure } from '$lib/tour/humanFigure'
-import { beginFight, createFight, performAttack } from './engine'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightRigOf, footHeight } from './fightRig'
-import { attackData } from './frameData'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightRigOf, footHeight } from '@black-whale/clash/fightRig'
+import { attackData } from '@black-whale/clash/frameData'
 
 describe('Leorio’s floor strike animation', () => {
   it.each([1, -1] as const)('reaches the floor with planted feet while facing %s', (facing) => {

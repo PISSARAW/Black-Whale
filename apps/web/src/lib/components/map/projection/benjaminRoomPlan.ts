@@ -1,6 +1,6 @@
 import { theShip } from '$lib/tour/blueprint'
 import { structureFootprint } from '$lib/tour/geometry'
-import type { Polygon, Vec2, Structure } from '$lib/tour/types'
+import type { Polygon, Vec2, Structure } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const plan = ship.plans.get('interior-room-1001')!

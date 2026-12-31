@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ArenaMap } from '$lib/fighting/arenaMap'
+  import type { ArenaMap } from '@black-whale/clash/arenaMap'
   export let map: ArenaMap
   export let point: { x: number; y: number } | undefined = undefined
   export let language: 'fr' | 'en'

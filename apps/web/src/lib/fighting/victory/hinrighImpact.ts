@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { HinrighVictoryPose } from './hinrighPose'
 import { HINRIGH_SHOT } from './hinrighPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createHinrighImpact() {
   const root = new THREE.Group()

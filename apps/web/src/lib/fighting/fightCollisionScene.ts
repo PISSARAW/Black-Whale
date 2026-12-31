@@ -1,7 +1,12 @@
 import type * as Three from 'three'
 import { fightCollisionBoxes, type FightCollisionBox } from './fightCollisionBoxes'
-import { fightWorldX, fightWorldY, FIGHT_WORLD_X, FIGHT_WORLD_Y } from './fightCoordinates'
-import type { FightState } from './types'
+import {
+  fightWorldX,
+  fightWorldY,
+  FIGHT_WORLD_X,
+  FIGHT_WORLD_Y,
+} from '@black-whale/clash/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
 
 type ThreeApi = typeof Three
 interface CollisionTile {

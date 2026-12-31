@@ -1,17 +1,21 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import Panel from '$lib/components/fighting/FightMoonlightPanel.svelte'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
 import {
   moonlightAiWaiting,
   offerMoonlightContract,
   respondMoonlightContract,
-} from './moonlightContract'
-import { MOONLIGHT_CLAUSES, moonlightClause, type MoonlightClauseId } from './moonlightClauses'
-import { rewardMoonlightParty } from './moonlightParties'
+} from '@black-whale/clash/moonlightContract'
+import {
+  MOONLIGHT_CLAUSES,
+  moonlightClause,
+  type MoonlightClauseId,
+} from '@black-whale/clash/moonlightClauses'
+import { rewardMoonlightParty } from '@black-whale/clash/moonlightParties'
 import { parsePvpPacket } from './pvp/protocol'
 import { applyPvpCommand } from './pvp/commands'
-import { EMPTY_INPUT, type FightState } from './types'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

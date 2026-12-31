@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera } from 'three'
 import { directedThrowShot, fitThrowShot } from './camera'
-import { THROW_PERFORMANCES } from './catalogue'
+import { THROW_PERFORMANCES } from '@black-whale/clash/throws/catalogue'
 import { introInFrame } from '../presentation/introFreeCamera'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 const bounds = { left: -0.9, right: 1.4, bottom: 0.02, top: 3.2, near: -0.45, far: 0.65 }
 describe('directed throw camera safety', () => {

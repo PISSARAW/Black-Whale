@@ -11,13 +11,13 @@ import {
   type SignatureDummy,
 } from './signatureComboRunner'
 import { riposteStep } from './signatureComboSteps'
-import { createRisingSun } from './feitanSun'
-import { throwKnockback } from './comboCapture'
-import { canCancel } from './duelMoves'
-import { hurtboxes } from './frameData'
-import { moveForSlot } from './movesets'
-import { tickFight } from './engine'
-import { EMPTY_INPUT, type FightState } from './types'
+import { createRisingSun } from '@black-whale/clash/feitanSun'
+import { throwKnockback } from '@black-whale/clash/comboCapture'
+import { canCancel } from '@black-whale/clash/duelMoves'
+import { hurtboxes } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const tick = (state: FightState, guard = true) =>
   tickFight(state, EMPTY_INPUT, { dt: 1 / 60, ai: false, opponentInput: { ...EMPTY_INPUT, guard } })

@@ -1,5 +1,5 @@
 import { laterMissions } from './chapters'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 import type { ArenaDifficulty, OpponentDoctrine } from './ai'
 import type { ArenaProfile, NenMastery } from './profile'
 import type { ArenaTerrainId } from './terrain'

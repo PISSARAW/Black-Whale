@@ -1,4 +1,4 @@
-import { atlasDistricts, districtPoint } from './atlasDistricts'
+import { atlasDistricts, districtPoint } from '@black-whale/island-kit/atlasDistricts'
 import { cityAvenues } from './cityAvenues'
 import {
   aiaiPromenadeGate,
@@ -7,18 +7,18 @@ import {
   limeiroLowerTownArrival,
   soufrabiCoastalArrival,
   type Point,
-} from './geography'
+} from '@black-whale/island-kit/geography'
 import { places } from './island'
 import { outerCities } from './outerCities'
 import { outerCityNetwork } from './outerCityNetwork'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { sectorEntries } from './sectorAtlas'
 import { distance, routeTo, walkable } from './terrain'
 import { cityArrivalRoads, townLoopRoad, townRoadPoints } from './townRoads'
 import { urbanDoor } from './urbanFootprints'
 import { urbanLots } from './urbanLayout'
 import { townPlans, urbanWards } from './urbanPlans'
-import { visitDestination, worldSites } from './worldPassages'
+import { visitDestination, worldSites } from '@black-whale/island-kit/worldPassages'
 
 const landmarks: Record<string, readonly string[]> = {
   '12': ['33', '34', '35', '36', '39'],

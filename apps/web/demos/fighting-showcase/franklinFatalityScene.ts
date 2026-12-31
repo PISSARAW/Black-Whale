@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Scene } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import type { createFranklinFatalityFilm } from './franklinFatalityFilm'
 import { stageFranklin } from './franklinFatalityPose'
 import { franklinCamera } from './franklinFatalityCamera'

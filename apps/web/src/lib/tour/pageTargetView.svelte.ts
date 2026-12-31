@@ -2,7 +2,7 @@ import type { HatsuProfile } from '$lib/nen/hatsuRegistry'
 import type { Ship } from '$lib/tour/blueprint'
 import { aimsAtSolids, worksOnTheBody, type TourWorld } from '$lib/tour/hatsu'
 import { groupSolidTargets, groupSpaceTargets } from '$lib/tour/pageTargets'
-import type { Space } from '$lib/tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export type TourTargetMode = 'body' | 'solid' | 'relay' | 'space' | 'jump'
 

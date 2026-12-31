@@ -1,18 +1,18 @@
-import { attackData } from './frameData'
+import { attackData } from '@black-whale/clash/frameData'
 
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack } from './engine'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
 import {
   consumeHatsuAvoidance,
   hatsuAvoidsImpact,
   hatsuDamageFactor,
   hatsuDefenceFactor,
   hatsuSourceFor,
-} from './hatsu'
-import { COHORT_WILL_FRAMES } from './hatsu/halkenburg'
-import { hatsuFor } from './hatsu/registry'
-import { createBattlefield } from './preparationWorld'
-import { type FightProjectile, type FightState } from './types'
+} from '@black-whale/clash/hatsu'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/hatsu/halkenburg'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { createBattlefield } from '@black-whale/clash/preparationWorld'
+import { type FightProjectile, type FightState } from '@black-whale/clash/types'
 
 import { advance, closeFight, SAMPLE_PROJECTILE } from './hatsuRegistryTestSetup'
 

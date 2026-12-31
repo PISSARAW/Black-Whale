@@ -1,3 +1,4 @@
+import type { EffectEvent, RecordEvent } from './events.js'
 import { assertCursorProgression } from './cursor.js'
 import type { WorldEvent } from './events.js'
 import { cloneWorld, type EffectInstance, type WorldState } from './state.js'
@@ -59,11 +60,15 @@ function applyInheritanceInvariant(state: WorldState, bodyId: string): void {
     if (typeof heir !== 'string' || !Array.isArray(members)) continue
     if (!members.includes(deceased) && !members.includes(bodyId)) continue
 
-    const inherited = state.abilitiesByOwner[deceased] ?? []
-    const owned = state.abilitiesByOwner[heir] ?? []
-    for (const abilityId of inherited) if (!owned.includes(abilityId)) owned.push(abilityId)
-    state.abilitiesByOwner[heir] = owned
+    inheritAbilities(state, deceased, heir)
   }
+}
+
+function inheritAbilities(state: WorldState, deceased: string, heir: string) {
+  const inherited = state.abilitiesByOwner[deceased] ?? []
+  const owned = state.abilitiesByOwner[heir] ?? []
+  for (const abilityId of inherited) if (!owned.includes(abilityId)) owned.push(abilityId)
+  state.abilitiesByOwner[heir] = owned
 }
 
 /**
@@ -138,7 +143,14 @@ function changeEffectAttributes(state: WorldState, payload: PayloadOf<'EFFECT_AT
     effect.attributes[key] = (current ?? 0) + amount
   }
 
-  for (const [key, values] of Object.entries(payload.append ?? {})) {
+  appendAttributes(effect, payload.append)
+}
+
+function appendAttributes(
+  effect: EffectInstance,
+  append: PayloadOf<'EFFECT_ATTRIBUTE_CHANGED'>['append'],
+) {
+  for (const [key, values] of Object.entries(append ?? {})) {
     const current = effect.attributes[key]
     if (current !== undefined && !Array.isArray(current)) {
       throw new Error(`Attribute ${key} of effect ${effect.id} is not a list`)
@@ -192,6 +204,13 @@ export function reduceWorld(previous: WorldState, event: WorldEvent): WorldState
       transferConsciousness(next, event.payload)
       return next
     }
+    default:
+      return applyEffectOrRecord(next, event)
+  }
+}
+
+function applyEffectOrRecord(next: WorldState, event: EffectEvent | RecordEvent): WorldState {
+  switch (event.type) {
     case 'EFFECT_CREATED': {
       const effect = event.payload.effect
       requireEntity(next, effect.source.id)
@@ -220,6 +239,13 @@ export function reduceWorld(previous: WorldState, event: WorldEvent): WorldState
       changeEffectAttributes(next, event.payload)
       return next
     }
+    default:
+      return applyRecord(next, event)
+  }
+}
+
+function applyRecord(next: WorldState, event: RecordEvent): WorldState {
+  switch (event.type) {
     case 'KNOWLEDGE_GRANTED': {
       const observer = next.knowledgeByObserver[event.payload.observerId] ?? {}
       observer[event.payload.record.factId] = event.payload.record

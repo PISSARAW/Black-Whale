@@ -1,10 +1,10 @@
 import { aimCinematicFocus } from './cinematicFocus'
 import { PerspectiveCamera, Quaternion, Vector3, Vector4 } from 'three'
 import type { Object3D, Scene, WebGLRenderer } from 'three'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 import type { CameraDetail } from './cinematicDirector'
 import type { CameraDetailRect } from './cinematicDetailLayout'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 interface DetailOptions {
   scene: Scene

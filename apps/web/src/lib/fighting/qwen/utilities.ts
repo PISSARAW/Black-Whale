@@ -1,7 +1,7 @@
-import { arsenalOptions } from '../retrospectiveArsenal'
-import type { ArsenalCommand } from '../retrospectiveTypes'
-import type { FightState, FightSide } from '../types'
-import type { TacticalPlan, UtilityObservation } from './protocol'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { FightState, FightSide } from '@black-whale/clash/types'
+import type { TacticalPlan, UtilityObservation } from '@black-whale/clash/qwen/protocol'
 
 export function utilityKey(command: ArsenalCommand): `utility:${string}` {
   return `utility:${command.action}:${JSON.stringify(command.target ?? null)}`

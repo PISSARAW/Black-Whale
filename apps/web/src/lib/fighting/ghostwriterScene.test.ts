@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { ghostwriterSetup, fortuneFrames, fortuneSheet } from './ghostwriterTestSetup'
-import { performAuraAttack } from './engine'
-import { createRetrospectiveScene } from './retrospectiveScene'
-import { buildFightFigure } from './fighterFigure'
-import { paintDocumentCanvas } from './paperDocumentPrint'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { createRetrospectiveScene } from '@black-whale/clash/retrospectiveScene'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { paintDocumentCanvas } from '@black-whale/clash/paperDocumentPrint'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 describe('the known ghostwriter and all written quatrains are visible through the real renderer', () => {

@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import {
   CART_RED,
   CHROME,

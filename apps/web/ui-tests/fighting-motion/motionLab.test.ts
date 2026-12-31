@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import {
   clampMotionFrame,
   motionReviewCases,

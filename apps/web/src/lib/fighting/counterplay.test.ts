@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { readCounterplay } from './fightCounterplay'
-import { moveCounterplayOpponent } from './counterplayOpponent'
-import { styleReactionFrames } from './styleMobility'
-import { createRisingSun, inSolarHeat } from './feitanSun'
-import { callHanzoBody } from './hanzoBodyCall'
-import { melodyRestrictsCombat } from './melodyRules'
-import { canStartFighterAttack } from './fighterAttacks'
-import { counterplayAttackSlots } from './styleCounterAttack'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { readCounterplay } from '@black-whale/clash/fightCounterplay'
+import { moveCounterplayOpponent } from '@black-whale/clash/counterplayOpponent'
+import { styleReactionFrames } from '@black-whale/clash/styleMobility'
+import { createRisingSun, inSolarHeat } from '@black-whale/clash/feitanSun'
+import { callHanzoBody } from '@black-whale/clash/hanzoBodyCall'
+import { melodyRestrictsCombat } from '@black-whale/clash/melodyRules'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { counterplayAttackSlots } from '@black-whale/clash/styleCounterAttack'
 import {
   EMPTY_INPUT,
   type ArcadeFighter,
   type FightProjectile,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(player: FighterId = 'franklin', opponent: FighterId = 'hisoka'): FightState {
   const state = beginFight(

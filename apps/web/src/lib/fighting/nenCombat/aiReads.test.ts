@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack } from '../engine'
-import { applyAuraContext, isCriticalAuraStrike, nenDamageFactor } from '../nen'
-import { planOpponentNen } from '../opponentNenPlan'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
+import { applyAuraContext, isCriticalAuraStrike, nenDamageFactor } from '@black-whale/clash/nen'
+import { planOpponentNen } from '@black-whale/clash/opponentNenPlan'
 import { reflexInput } from '../qwen/reflexes'
-import { EMPTY_INPUT, type ArcadeFighter, type FightInput, type FightState } from '../types'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightInput,
+  type FightState,
+} from '@black-whale/clash/types'
 import {
   AI_REACTION_FRAMES,
   incomingTargetZone,
   perceivesAttack,
   preferOpenZones,
   readDefensiveKo,
-} from './aiReads'
+} from '@black-whale/clash/nenCombat/aiReads'
 
 function duel(gap = 10): FightState {
   const state = beginFight(

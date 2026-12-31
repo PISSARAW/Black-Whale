@@ -5,16 +5,16 @@ import { createFightMatchRuntime } from './fightMatchRuntime'
 import { DEFAULT_WAKEUP, type WakeupSettings } from './combatWakeupPractice'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { selectedGumLink } from './bungeeNetwork'
-import { WAKEUP_LESSONS } from './wakeupLessons'
-import { COMBAT_FIGHTERS } from './combatRoutes'
-import { canStartFighterAttack } from './fighterAttacks'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { packReplayInput } from './fightReplayInput'
-import { moveForSlot } from './movesets'
-import { EMPTY_INPUT } from './types'
-import type { MoveSlot } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { selectedGumLink } from '@black-whale/clash/bungeeNetwork'
+import { WAKEUP_LESSONS } from '@black-whale/clash/wakeupLessons'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { MoveSlot } from '@black-whale/clash/types'
 
 function run(
   id: string,
@@ -153,7 +153,7 @@ it('lets the player perform the combo and choose a throw in practice mode', () =
   })
   match.begin(state)
   let sent = -1
-  for (let i = 0; i < 250 && !get(school)?.wakeup?.result; i++) {
+  function tryWakeup() {
     const step = get(school)!.step
     const slot: MoveSlot = route.moves[step] ?? 'throw'
     const move = moveForSlot(route.fighter, slot)!
@@ -175,6 +175,9 @@ it('lets the player perform the combo and choose a throw in practice mode', () =
       })
       sent = step
     }
+  }
+  for (let i = 0; i < 250 && !get(school)?.wakeup?.result; i++) {
+    tryWakeup()
     state = advanceCombatSchool({
       school,
       match,

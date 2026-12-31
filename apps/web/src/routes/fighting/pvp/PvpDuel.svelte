@@ -5,7 +5,7 @@
     defaultFightComfort,
     readFightComfort,
     type FightComfort,
-  } from '$lib/fighting/fightComfort'
+  } from '@black-whale/clash/fightComfort'
   import { mountPvpDuelLoop } from '$lib/fighting/pvp/duelLoop'
   import { FIGHT_VISUAL_PREDICTION } from '$lib/fighting/fightVisualPrediction'
   import { onMount, setContext } from 'svelte'
@@ -18,8 +18,8 @@
   import { listenFightEvents } from '../fightingEvents'
   import { FIGHT_CONTROLS_CONTEXT } from '$lib/fighting/fightControlHints'
   import { defaultEasterEggPreferences } from '$lib/fighting/easterEggPreferences'
-  import { packReplayInput } from '$lib/fighting/fightReplayInput'
-  import { EMPTY_INPUT, type FightInput, type MoveAction } from '$lib/fighting/types'
+  import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+  import { EMPTY_INPUT, type FightInput, type MoveAction } from '@black-whale/clash/types'
   import type { PvpClient } from '$lib/fighting/pvp/client'
   import type { PvpCommand } from '$lib/fighting/pvp/types'
   export let client: PvpClient

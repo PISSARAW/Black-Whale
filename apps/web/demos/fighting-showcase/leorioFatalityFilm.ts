@@ -1,19 +1,20 @@
+import { showcaseDuel, weakenWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** The real surface punch must award the victory before the ceiling choreography. */
 export function createLeorioFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'vip-casino'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('leorio', options, {
+    target: 'hisoka',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'leorio' : target,
-    opponent: side === 'player' ? target : 'leorio',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'LEORIO — L’ÉTAGE SUPÉRIEUR',
@@ -22,11 +23,7 @@ export function createLeorioFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let i = 0; f.state[loser].health > 65 && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  weakenWithHeavy(f, side, 65)
   for (let i = 0; f.state.phase === 'fighting' && i < 12; i++) {
     f.until(() => f.free(side) && f.free(loser))
     if (f.state[side].aura < 45) {

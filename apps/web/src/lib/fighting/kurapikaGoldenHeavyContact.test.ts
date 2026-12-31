@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { Vector3 } from 'three'
-import { createFightState } from './fightState'
-import { fightStrikeLimb } from './fightStrikeLimb'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightStrikeLimb } from '@black-whale/clash/fightStrikeLimb'
 import {
   boundedGoldenHeavyContact,
   GOLDEN_HEAVY_CONTACT_CORRECTION,
-} from './kurapikaGoldenHeavyContact'
+} from '@black-whale/clash/kurapikaGoldenHeavyContact'
 
 function attacking() {
   const fighter = createFightState('kurapika', 'hisoka').player

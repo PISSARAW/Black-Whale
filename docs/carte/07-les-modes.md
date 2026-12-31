@@ -50,7 +50,7 @@ decisions:
 Le patron Morena est le même pour tous : les règles vivent dans le module, le rendu dans la route.
 
 - **Arena** : `apps/web/src/routes/arena/+page.ts` lit les paramètres → `apps/web/src/lib/arena/ai.ts` pilote → `apps/web/src/lib/combat/reducer.ts` → `apps/web/src/routes/arena/+page.svelte` rend le duel.
-- **Fighting** : `apps/web/src/lib/fighting/engine.ts` résout le duel arcade 2D → `apps/web/src/routes/fighting/+page.svelte` rend la sélection, la scène et les contrôles.
+- **Fighting** : `packages/clash/src/lib/fighting/engine.ts` résout le duel arcade 2D → `apps/web/src/routes/fighting/+page.svelte` rend la sélection, la scène et les contrôles.
 - **Hunt** : Le joueur navigue via `TourScene` → Contact initié → `apps/web/src/lib/hunt/state.ts` → `apps/web/src/lib/hunt/duel/reducer.ts`.
 - **Infiltration** : Missions posées → `apps/web/src/lib/infiltration/loop.ts` fait avancer les témoins et l'alerte.
 - **Investigation** : Dossiers de `apps/web/src/lib/investigation/catalog.ts` listés → résolus dans `apps/web/src/lib/investigation/case.ts`.

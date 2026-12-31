@@ -1,4 +1,4 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 export const limeiroTrailCart = {
   center: { x: 186.15, y: 196.2 },

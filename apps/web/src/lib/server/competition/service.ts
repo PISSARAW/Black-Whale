@@ -2,7 +2,7 @@ import { TournamentBroadcast } from './broadcast'
 import type { FightReadingLimit } from '$lib/fighting/readingLimit'
 import { latencyWindow } from '$lib/fighting/pvp/latency'
 import { admitsFighters, type ReadableFighters } from '$lib/fighting/readingLimit'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { PVP_RULESET, type PvpSession } from '$lib/fighting/pvp/types'
 import type {
   OnlinePlayer,

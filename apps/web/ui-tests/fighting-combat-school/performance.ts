@@ -1,10 +1,10 @@
 import { createCombatSchool, advanceCombatSchool } from '../../src/lib/fighting/combatSchool'
-import { COMBAT_ROUTES } from '../../src/lib/fighting/combatRoutes'
+import { COMBAT_ROUTES } from '@black-whale/clash/combatRoutes'
 import { createFightMatchRuntime } from '../../src/lib/fighting/fightMatchRuntime'
 import { createCombatCamera } from '../../src/lib/fighting/combatCamera'
-import { createCombatRouteFight } from '../../src/lib/fighting/combatRouteFight'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-import { EMPTY_INPUT } from '../../src/lib/fighting/types'
+import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { get } from 'svelte/store'
 
 export function distribution(values: number[]) {
@@ -24,31 +24,7 @@ export function benchmarkCombat() {
   const results = []
   for (const route of COMBAT_ROUTES)
     for (const recording of [false, true]) {
-      const school = createCombatSchool()
-      const match = createFightMatchRuntime(undefined, { record: recording })
-      match.observeFrames(school.observe)
-      let state = school.start(route.id, true)
-      match.begin(state)
-      const values = []
-      for (let i = 0; i < 200 && !get(school)?.complete && !get(school)?.failed; i++) {
-        const started = performance.now()
-        state = advanceCombatSchool({
-          school,
-          match,
-          state,
-          dt: 1 / 60,
-          input: EMPTY_INPUT,
-          opponentInput: EMPTY_INPUT,
-        })
-        values.push(performance.now() - started)
-      }
-      if (!get(school)?.complete) throw Error(`Incomplete benchmark route: ${route.id}`)
-      results.push({
-        route: route.id,
-        recording,
-        milliseconds: distribution(values),
-        hash: fightReplayHash(state),
-      })
+      results.push(runBenchmark(route, recording))
     }
   for (const route of COMBAT_ROUTES) {
     const pair = results.filter((result) => result.route === route.id)
@@ -74,4 +50,32 @@ export function benchmarkCamera() {
     if (batch >= 10) batches.push(performance.now() - started)
   }
   return { callsPerBatch: 250, measuredCalls: 10000, batchMilliseconds: distribution(batches) }
+}
+
+function runBenchmark(route: (typeof COMBAT_ROUTES)[number], recording: boolean) {
+  const school = createCombatSchool()
+  const match = createFightMatchRuntime(undefined, { record: recording })
+  match.observeFrames(school.observe)
+  let state = school.start(route.id, true)
+  match.begin(state)
+  const values = []
+  for (let i = 0; i < 200 && !get(school)?.complete && !get(school)?.failed; i++) {
+    const started = performance.now()
+    state = advanceCombatSchool({
+      school,
+      match,
+      state,
+      dt: 1 / 60,
+      input: EMPTY_INPUT,
+      opponentInput: EMPTY_INPUT,
+    })
+    values.push(performance.now() - started)
+  }
+  if (!get(school)?.complete) throw Error(`Incomplete benchmark route: ${route.id}`)
+  return {
+    route: route.id,
+    recording,
+    milliseconds: distribution(values),
+    hash: fightReplayHash(state),
+  }
 }

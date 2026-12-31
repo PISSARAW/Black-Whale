@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { buildConcertLandscape } from '../../src/lib/tour/concertLandscape'
 import { ease, face, performer, type Performer } from './cast'
 import { frame, v, type Coverage } from './escapeCamera'

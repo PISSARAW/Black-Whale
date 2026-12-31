@@ -32,9 +32,9 @@
 
   import { type Point } from '$lib/terrain'
 
-  import { sectorArrival } from '$lib/sectorEntrances'
+  import { sectorArrival } from '@black-whale/island-kit/sectorEntrances'
 
-  import { portOffice } from '$lib/civicInteriors'
+  import { portOffice } from '@black-whale/island-kit/civicInteriors'
   import { recoverExpedition, persistExpedition } from '$lib/expeditionStorage'
   import { outerCity } from '$lib/outerCities'
 
@@ -42,6 +42,8 @@
   import { ignoreGameKey, isEditing } from '$lib/gameKeys'
   import './island.css'
   import './interface.css'
+  import './game-controls.css'
+  import './responsive.css'
 
   import { ExpeditionState } from './expeditionState.svelte'
   const game = new ExpeditionState()

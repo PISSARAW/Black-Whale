@@ -3,14 +3,19 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightRetrospectiveArsenal from '$lib/components/fighting/FightRetrospectiveArsenal.svelte'
-  import { beginFight, createFight, tickFight, performAuraAttack } from '$lib/fighting/engine'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { COHORT_WILL_FRAMES } from '$lib/fighting/preparationTuning'
-  import { emptyBattleCantabile } from '$lib/fighting/battleCantabileTypes'
-  import { createKurapika } from '$lib/fighting/kurapika'
-  import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from '$lib/fighting/types'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
+  import { beginFight, createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+  import { emptyBattleCantabile } from '@black-whale/clash/battleCantabileTypes'
+  import { createKurapika } from '@black-whale/clash/kurapika'
+  import {
+    EMPTY_INPUT,
+    type FightState,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
   let state = fresh('hinrigh'),
     generation = 0
@@ -88,19 +93,42 @@
       name === 'illumi-mask' ? 'illumi' : name,
       name === 'hinrigh' ? 'theta' : name === 'kurapika' ? 'franklin' : 'hisoka',
     )
-    if (name === 'feitan') {
+    prepareScenario[name]()
+    generation++
+    await tick()
+  }
+  export function snapshot() {
+    return state
+  }
+  export function diagnostics() {
+    return audit
+  }
+  export async function command(action: ArsenalCommand['action'], target?: string) {
+    use('player', { action, target })
+    await tick()
+  }
+  export async function advance(count: number) {
+    frames(count)
+    await tick()
+  }
+  export async function reduced() {
+    comfort = { ...comfort, camera: 0, flashes: false }
+    await tick()
+  }
+  const prepareScenario = {
+    feitan() {
       use('player', { action: 'umbrella-feint' })
       frames(8)
-    }
-    if (name === 'leorio') {
+    },
+    leorio() {
       use('player', { action: 'weapon-ready' })
       frames(12)
-    }
-    if (name === 'illumi-mask') {
+    },
+    'illumi-mask'() {
       use('player', { action: 'illumi-mask', target: 'hisoka' })
       frames(60)
-    }
-    if (name === 'bonolenov') {
+    },
+    bonolenov() {
       state = {
         ...state,
         player: {
@@ -124,16 +152,16 @@
         auraCharged: false,
       })
       frames(45)
-    }
-    if (name === 'illumi') {
+    },
+    illumi() {
       state = { ...state, player: { ...state.player, x: 20 } }
       use('player', { action: 'illumi-corpse', target: 'player:corpse' })
       frames(60)
       use('player', { action: 'illumi-corpse-order', target: 'player:corpse|retreat' })
       frames(10)
       use('player', { action: 'illumi-corpse-speak', target: 'player:corpse' })
-    }
-    if (name === 'hinrigh') {
+    },
+    hinrigh() {
       state = { ...state, opponent: { ...state.opponent, x: 45 } }
       use('player', { action: 'bio-transform', target: 'kit:camera' })
       frames(20)
@@ -142,8 +170,8 @@
       use('player', { action: 'bio-oyster-hide' })
       use('player', { action: 'bio-transform', target: 'weapon:opponent' })
       frames(20)
-    }
-    if (name === 'chrollo') {
+    },
+    chrollo() {
       state = {
         ...state,
         player: {
@@ -153,8 +181,8 @@
       }
       use('player', { action: 'black-roster' })
       frames(65)
-    }
-    if (name === 'halkenburg') {
+    },
+    halkenburg() {
       state = {
         ...state,
         player: {
@@ -163,8 +191,8 @@
         },
       }
       use('player', { action: 'halkenburg-transfer' })
-    }
-    if (name === 'kurapika') {
+    },
+    kurapika() {
       state = {
         ...state,
         player: {
@@ -185,8 +213,8 @@
       }
       use('player', { action: 'dolphin-loan' })
       frames(24)
-    }
-    if (name === 'machi') {
+    },
+    machi() {
       state = {
         ...state,
         player: { ...state.player, health: 60, openWounds: 2 },
@@ -203,8 +231,8 @@
       use('player', { action: 'machi-length', target: '8' })
       use('player', { action: 'machi-suture', target: 'player' })
       frames(12)
-    }
-    if (name === 'luini') {
+    },
+    luini() {
       state = { ...state, player: { ...state.player, x: 20 } }
       state = performAuraAttack({
         state,
@@ -217,27 +245,7 @@
       use('player', { action: 'luini-select', target: 'ceiling:player:destination' })
       use('player', { action: 'luini-travel' })
       frames(20)
-    }
-    generation++
-    await tick()
-  }
-  export function snapshot() {
-    return state
-  }
-  export function diagnostics() {
-    return audit
-  }
-  export async function command(action: ArsenalCommand['action'], target?: string) {
-    use('player', { action, target })
-    await tick()
-  }
-  export async function advance(count: number) {
-    frames(count)
-    await tick()
-  }
-  export async function reduced() {
-    comfort = { ...comfort, camera: 0, flashes: false }
-    await tick()
+    },
   }
 </script>
 

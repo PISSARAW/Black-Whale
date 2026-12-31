@@ -1,9 +1,9 @@
-import type { Graph } from '$lib/audio/ambient/mixer'
-import { rush, startsAt, swept } from '$lib/audio/hatsu/synth'
-import type { FightImpact } from '../types'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
+import type { FightImpact } from '@black-whale/clash/types'
 import { playFightHatsu } from './hatsu'
-import type { FightSoundEvent } from './events'
-import type { TacticalSoundKind } from './tacticalEvents'
+import type { FightSoundEvent } from '@black-whale/clash/audio/events'
+import type { TacticalSoundKind } from '@black-whale/clash/audio/tacticalEvents'
 import { materialStrike } from './voices'
 
 type Cue = (graph: Graph, event: FightSoundEvent) => void

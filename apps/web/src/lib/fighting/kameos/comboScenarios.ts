@@ -1,13 +1,21 @@
-import { createCombatRouteFight, combatRouteAction, combatRouteInput } from '../combatRouteFight'
+import {
+  createCombatRouteFight,
+  combatRouteAction,
+  combatRouteInput,
+} from '@black-whale/clash/combatRouteFight'
 import { combatRouteContacts, routeHitsBefore } from '../combatRouteContacts'
-import type { CombatRoute } from '../combatRoutes'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
 import { createFightMatchRuntime } from '../fightMatchRuntime'
-import { canStartFighterAttack } from '../fighterAttacks'
-import { canAct } from '../fightActorState'
-import { packReplayInput } from '../fightReplayInput'
-import { moveForSlot } from '../movesets'
-import { EMPTY_INPUT, type FightState } from '../types'
-import { comboSupportInput, comboSupportLanded, waitingForComboSupport } from './comboLessons'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { canAct } from '@black-whale/clash/fightActorState'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import {
+  comboSupportInput,
+  comboSupportLanded,
+  waitingForComboSupport,
+} from '@black-whale/clash/kameos/comboLessons'
 
 export interface KameoComboScenario {
   corner?: boolean

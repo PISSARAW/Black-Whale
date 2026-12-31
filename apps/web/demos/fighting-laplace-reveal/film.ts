@@ -1,6 +1,6 @@
-import { beginFight, createFight, performAttack, tickFight } from '../../src/lib/fighting/engine'
-import { futureVisibleState } from '../../src/lib/fighting/parallelFuturePresentation'
-import { EMPTY_INPUT, type FightInput, type FightState } from '../../src/lib/fighting/types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 /** A late-round setup. After setup every movement, shot and verdict uses native commands. */
 export function createLaplaceRevealFilm(

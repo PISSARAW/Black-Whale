@@ -63,17 +63,28 @@ it.each(HATSU_PROFILES.filter(worksInTour))(
             const ctx = { ...base, ...scene, activeKind: kind, world }
             const ui = panel(ctx)
             const report = ui.controller.castHand(hand)
+            const targets = () => ({
+              standingIn: scene.currentSpace?.id ?? null,
+              targetId: scene.aimedAt?.id ?? scene.currentSpace?.id ?? null,
+              targetSolidId: scene.aimedSolidAt?.id ?? null,
+            })
+            const gesture = () => ({
+              mark:
+                kind === 'polarity'
+                  ? hand === 'second'
+                    ? ('moon' as const)
+                    : ('sun' as const)
+                  : undefined,
+              tune: kind === 'melody' ? AIR_KEYS[hand] : undefined,
+              rules: kind === 'heart-vow' ? rules : undefined,
+            })
             const expected = castInTour(world, kind, {
               ship,
               at: ctx.position,
               heading: 0,
               now: 1000,
-              standingIn: scene.currentSpace?.id ?? null,
-              targetId: scene.aimedAt?.id ?? scene.currentSpace?.id ?? null,
-              targetSolidId: scene.aimedSolidAt?.id ?? null,
-              mark: kind === 'polarity' ? (hand === 'second' ? 'moon' : 'sun') : undefined,
-              tune: kind === 'melody' ? AIR_KEYS[hand] : undefined,
-              rules: kind === 'heart-vow' ? rules : undefined,
+              ...targets(),
+              ...gesture(),
             })
             expect(report).toEqual(expected.report)
             expect(ui.show).toHaveBeenCalledWith(expected.report)

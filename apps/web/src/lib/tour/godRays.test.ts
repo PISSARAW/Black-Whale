@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { theShip } from './blueprint'
 import { SHAFT_PEAK, SHAFT_THRESHOLD, shaftAnchorOf, shaftAnchors, shaftStrength } from './godRays'
 import { WINDOW_GLOW } from './mesh'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const luminance = ([red, green, blue]: readonly [number, number, number]) =>

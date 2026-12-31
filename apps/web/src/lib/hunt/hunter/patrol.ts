@@ -13,7 +13,7 @@
  * the player is stays one layer above him and cannot leak down by accident.
  *
  */
-import type { Vec2, WallSegment } from '../../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { pointInPolygon } from '../../tour/geometry'
 import { resolveMovement, wallsNear, WALK_SPEED } from '../../tour/navigation'
 import type { Arena } from '../arena'

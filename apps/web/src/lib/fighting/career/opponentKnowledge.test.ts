@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { addCareerMatch } from './totals'
-import { emptyCareer, type CareerMatch } from './types'
+import { emptyCareer, type CareerMatch } from '@black-whale/clash/career/types'
 
 function match(id: string): CareerMatch {
   return {

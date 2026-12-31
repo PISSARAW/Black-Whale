@@ -1,9 +1,13 @@
-import { sharedAudioContext } from '$lib/audio/context'
-import { outputBus } from '$lib/audio/output'
+import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+import { outputBus } from '@black-whale/scene-kit/audio/output'
 import type { Action } from 'svelte/action'
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 import { rivalExchange, rivalKey } from '../presentation/rivals'
-import { COMBAT_VOICE_RATES, fightAudioChanges, readFightAudioSettings } from './settings'
+import {
+  COMBAT_VOICE_RATES,
+  fightAudioChanges,
+  readFightAudioSettings,
+} from '@black-whale/clash/audio/settings'
 import { loadVoiceAsset, type VoiceLocale } from './speechSamples'
 import lines from './selectionLines.json'
 

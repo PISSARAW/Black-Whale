@@ -4,6 +4,15 @@ import { writeFileSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const server = new URL('../../apps/web/src/lib/server/', import.meta.url)
 const read = (path) => JSON.parse(readFileSync(new URL(path, server), 'utf8'))
+function positionLink(link, scene) {
+  return {
+    event: link?.event,
+    location: link?.location ?? scene.locationId,
+    only: link?.only,
+    hint: link?.hint || scene.certainty === 'PROBABLE',
+  }
+}
+
 // Same source as the timeline viewer. Never parse rendered HTML or infer links by title similarity.
 export function writePositionFeed(list, edges, graph) {
   const timing = deckTiming(graph)
@@ -44,10 +53,7 @@ export function writePositionFeed(list, edges, graph) {
       basis,
       source: scene.eventId ?? 'scene-' + chapter + '-' + i,
       ref: r.ref,
-      event: link?.event,
-      location: link?.location ?? scene.locationId,
-      only: link?.only,
-      hint: link?.hint || scene.certainty === 'PROBABLE',
+      ...positionLink(link, scene),
       model: model && { day: model.day, lo: model.lo, hi: model.hi },
       alternative,
       book: reading?.source,

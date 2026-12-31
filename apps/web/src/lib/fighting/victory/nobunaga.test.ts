@@ -4,7 +4,7 @@ import { createNobunagaFatalityActors } from '../../../../demos/fighting-showcas
 import { createNobunagaVictory } from './nobunaga'
 import { resetVictoryActor, groundVictoryActor } from './actors'
 import { victoryTransaction } from './transaction'
-import { defaultFightComfort } from '../fightComfort'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { hasVictoryCinematic } from './catalogue'
 import { physicalJoints, physicalViolations, boneSnapshot } from '../physicalAuditTestKit'
 
@@ -45,6 +45,15 @@ it.each(['hisoka', 'franklin', 'biscuit', 'nobunaga'] as const)(
     const joints = physicalJoints(scene),
       bones = boneSnapshot(joints)
     const previous = new Map<THREE.Object3D, THREE.Quaternion>()
+    function expectContinuousMotion(age: number) {
+      if (target === 'franklin')
+        for (const { node } of joints) {
+          const last = previous.get(node)
+          if (last)
+            expect(node.quaternion.angleTo(last), `age ${age}, ${node.name}`).toBeLessThan(0.65)
+          previous.set(node, node.quaternion.clone())
+        }
+    }
     try {
       const frames =
         target === 'franklin'
@@ -91,13 +100,7 @@ it.each(['hisoka', 'franklin', 'biscuit', 'nobunaga'] as const)(
         )
         expect(physicalViolations(physicalJoints(scene)), `age ${age}`).toEqual([])
         expect(boneSnapshot(joints), `age ${age}`).toEqual(bones)
-        if (target === 'franklin')
-          for (const { node } of joints) {
-            const last = previous.get(node)
-            if (last)
-              expect(node.quaternion.angleTo(last), `age ${age}, ${node.name}`).toBeLessThan(0.65)
-            previous.set(node, node.quaternion.clone())
-          }
+        expectContinuousMotion(age)
         tx.restore()
         expect(snapshot(scene)).toEqual(before)
       }

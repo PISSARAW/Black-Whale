@@ -1,5 +1,9 @@
-import { EASTER_EGGS, type EasterEggFighter, type EasterEggSlot } from './easterEggCatalogue'
-import type { FightInput, FightSide, FightState } from './types'
+import {
+  EASTER_EGGS,
+  type EasterEggFighter,
+  type EasterEggSlot,
+} from '@black-whale/clash/easterEggCatalogue'
+import type { FightInput, FightSide, FightState } from '@black-whale/clash/types'
 
 const STORAGE_KEY = 'black-whale.clash.easter-eggs.v1'
 const KEYBOARD_DEFAULTS_VERSION = 2

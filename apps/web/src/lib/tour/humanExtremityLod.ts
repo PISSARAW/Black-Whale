@@ -1,7 +1,7 @@
 import type { Object3D } from 'three'
 import { EXTREMITY_QUALITY_TARGET } from './humanExtremityBudget'
-import { humanFootRig } from './humanFootRig'
-import { humanHandRig } from './humanHandRig'
+import { humanFootRig } from '@black-whale/scene-kit/tour/humanFootRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 
 const DETAIL = new WeakMap<Object3D, boolean>()
 

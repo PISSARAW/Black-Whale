@@ -15,17 +15,23 @@ function park(p: District, at: [number, number], c: Profile) {
         v = z + (i - 1) * 5
       const h = 3 + hash(i + z, u) * 4
       if (c.style === 'scrap') {
-        p.box([u, 1, v], [3, 2, 4.6], i % 2 ? 0x864531 : 0x776b5a, [0, side * 0.18, 0.12])
-        p.add('pole', [u, 2.3, v], [1.13, 3, 1.13], 0x594a44, [0, 0, 1.57])
+        p.add('box', [u, 1, v], {
+          size: [3, 2, 4.6],
+          color: i % 2 ? 0x864531 : 0x776b5a,
+          rotation: [0, side * 0.18, 0.12],
+        })
+        p.add('pole', [u, 2.3, v], {
+          size: [1.13, 3, 1.13],
+          color: 0x594a44,
+          rotation: [0, 0, 1.57],
+        })
       } else {
-        p.add('pole', [u, h / 2, v], [0.17, h, 0.17], 0x584232)
-        p.add('leaf', [u, h, v], [2.5, 3.1, 2.5], i % 2 ? 0x426444 : 0x739451)
-        p.add(
-          'leaf',
-          [u + 0.9, h + 0.45, v - 0.8],
-          [1.9, 2.6, 1.9],
-          c.style === 'garden' ? 0xe0a1a0 : 0x75914a,
-        )
+        p.add('pole', [u, h / 2, v], { size: [0.17, h, 0.17], color: 0x584232 })
+        p.add('leaf', [u, h, v], { size: [2.5, 3.1, 2.5], color: i % 2 ? 0x426444 : 0x739451 })
+        p.add('leaf', [u + 0.9, h + 0.45, v - 0.8], {
+          size: [1.9, 2.6, 1.9],
+          color: c.style === 'garden' ? 0xe0a1a0 : 0x75914a,
+        })
       }
     }
 }
@@ -39,8 +45,8 @@ function lot(p: District, at: [number, number], c: Profile) {
   p.box([x, 0.03, z], [18, 0.14, 17], 0xada597)
   building(p, { x, z, w, h, seed: hash(x - c.id, z * 3) }, c)
   if (seed > 0.78) {
-    p.add('pole', [x + 8.4, 2.3, z + 7.7], [0.085, 4.6, 0.085], 0x454947)
-    p.add('round', [x + 8.4, 4.7, z + 7.7], [0.33, 0.46, 0.33], 0xffdea3)
+    p.add('pole', [x + 8.4, 2.3, z + 7.7], { size: [0.085, 4.6, 0.085], color: 0x454947 })
+    p.add('round', [x + 8.4, 4.7, z + 7.7], { size: [0.33, 0.46, 0.33], color: 0xffdea3 })
   }
 }
 function pavement(c: Profile) {
@@ -79,7 +85,7 @@ function harbour(p: District, c: Profile) {
     const front = -27 - 13 * hash(i, 76)
     const span = 52 + front
     p.box([x, -1.15, -52 + span / 2], [7.02, 2.4, span], 0x93806a)
-    p.add('leaf', [x, 0.16, front], [4, 2 + hash(i, 96) * 4, 4], 0x657858)
+    p.add('leaf', [x, 0.16, front], { size: [4, 2 + hash(i, 96) * 4, 4], color: 0x657858 })
   }
   for (let j = 0; j < 4; j++)
     for (let i = -4; i <= 4; i++) {
@@ -94,7 +100,7 @@ function harbour(p: District, c: Profile) {
     p.box([x, 0.12, z], [2.46, 0.21, 7.5], 0xdfd5c1)
     p.box([x, 0.86, z - 1], [2, 1.5, 2.9], 0xf3eddf)
     p.box([x, 1.16, z - 1], [2.06, 0.53, 2.95], 0x435762)
-    p.add('pole', [x, 3.14, z + 1], [0.08, 6.1, 0.08], 0x56493a)
+    p.add('pole', [x, 3.14, z + 1], { size: [0.08, 6.1, 0.08], color: 0x56493a })
   }
 }
 function reserved(c: Profile, x: number, z: number) {

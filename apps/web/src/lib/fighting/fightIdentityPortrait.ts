@@ -1,6 +1,6 @@
 import type { LivingPortraitMood } from './perception/opponentHudView'
 import { livingPortraitPose } from './perception/livingPortraitPose'
-import type { FighterId } from './types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export type LivingPortraitSet = Record<LivingPortraitMood, string | null>
 
@@ -29,9 +29,9 @@ async function renderLivingPortraits(id: FighterId): Promise<LivingPortraitSet> 
   const [THREE, { buildFightFigure }, { createFightState }, { drawFightFace, fightFaceRig }] =
     await Promise.all([
       import('three'),
-      import('./fighterFigure'),
-      import('./fightState'),
-      import('./fightExpressionRig'),
+      import('@black-whale/clash/fighterFigure'),
+      import('@black-whale/clash/fightState'),
+      import('@black-whale/clash/fightExpressionRig'),
     ])
   const canvas = document.createElement('canvas')
   const renderer = new THREE.WebGLRenderer({

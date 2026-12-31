@@ -26,7 +26,11 @@ const arena: Arena = {
 }
 const world = (dt: number) => ({ dt, graph, arena })
 
-const witness = (id: 'steward' | 'nenGuard', spaceId: string, usesEn: boolean, social = true) => ({
+const witness = (
+  id: 'steward' | 'nenGuard',
+  spaceId: string,
+  { usesEn, social = true }: { usesEn: boolean; social?: boolean },
+) => ({
   id,
   position: [0, 1] as [number, number],
   heading: Math.PI,
@@ -55,7 +59,9 @@ const run = (state: ReturnType<typeof initialInfiltrationState>, seconds: number
 describe('infiltration perception', () => {
   it('does not raise the alarm on an aide seen doing nothing wrong', () => {
     const state = run(
-      initialInfiltrationState(setup([witness('steward', 'entry', false, false)])),
+      initialInfiltrationState(
+        setup([witness('steward', 'entry', { usesEn: false, social: false })]),
+      ),
       30,
     )
     expect(state.witnesses[0].belief.identity).toBe('maintenance')
@@ -65,7 +71,10 @@ describe('infiltration perception', () => {
   })
 
   it('ends the mission once the visitor is identified', () => {
-    const state = run(initialInfiltrationState(setup([witness('nenGuard', 'entry', true)])), 30)
+    const state = run(
+      initialInfiltrationState(setup([witness('nenGuard', 'entry', { usesEn: true })])),
+      30,
+    )
     expect(state.outcome).toBe('identified')
   })
 })
@@ -73,7 +82,10 @@ describe('infiltration perception', () => {
 describe('cover checks', () => {
   it('answers each witness as it expects without contradicting itself', () => {
     let state = initialInfiltrationState(
-      setup([witness('steward', 'entry', false), witness('nenGuard', 'entry', true)]),
+      setup([
+        witness('steward', 'entry', { usesEn: false }),
+        witness('nenGuard', 'entry', { usesEn: true }),
+      ]),
     )
     state = { ...state, challenge: { witnessId: 'steward', left: 7 } }
     state = infiltrationReducer(state, { type: 'ANSWER', answer: 'workOrder' })
@@ -88,7 +100,10 @@ describe('cover checks', () => {
 
   it('holds the visitor to a story a reporting witness passed on', () => {
     let state = initialInfiltrationState(
-      setup([witness('steward', 'entry', false), witness('nenGuard', 'entry', true)]),
+      setup([
+        witness('steward', 'entry', { usesEn: false }),
+        witness('nenGuard', 'entry', { usesEn: true }),
+      ]),
     )
     state = { ...state, challenge: { witnessId: 'steward', left: 7 } }
     state = infiltrationReducer(state, { type: 'ANSWER', answer: 'workOrder' })

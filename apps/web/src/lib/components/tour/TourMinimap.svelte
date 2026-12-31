@@ -19,7 +19,7 @@
    * deck and in a bedroom.
    */
   import type { Crossing, TierPlan } from '$lib/tour/blueprint'
-  import type { Space, Tier, Vec2 } from '$lib/tour/types'
+  import type { Space, Tier, Vec2 } from '@black-whale/scene-kit/tour/types'
 
   interface Props {
     plan: TierPlan
@@ -144,6 +144,10 @@
    * on its side. A room too small for 9-point type goes unnamed rather than
    * spilling over its neighbours — the walk names it in the panel anyway.
    */
+  function captionSize(length: number, width: number, height: number) {
+    if (width > length * 6.5 && height > 16) return 12
+    return width > length * 5 && height > 12 ? 9 : 0
+  }
   const captions = $derived.by(() =>
     plan.spaces.reduce<Caption[]>((named, space) => {
       const text = nameOf(space)
@@ -152,12 +156,10 @@
       const width = Math.max(...xs) - Math.min(...xs)
       const height = Math.max(...zs) - Math.min(...zs)
 
-      let size = width > text.length * 6.5 && height > 16 ? 12 : 0
-      if (!size && width > text.length * 5 && height > 12) size = 9
+      let size = captionSize(text.length, width, height)
       let turned = false
       if (!size && height > width) {
-        size = height > text.length * 6.5 && width > 16 ? 12 : 0
-        if (!size && height > text.length * 5 && width > 12) size = 9
+        size = captionSize(text.length, height, width)
         turned = Boolean(size)
       }
       if (!size) return named

@@ -1,5 +1,5 @@
 import { floorOf, type Ship } from './blueprint'
-import type { Link, Vec2 } from './types'
+import type { Link, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const GANGWAY_WIDTH = 3.6
 const SHOULDER_CLEARANCE = GANGWAY_WIDTH / 2 - 0.4

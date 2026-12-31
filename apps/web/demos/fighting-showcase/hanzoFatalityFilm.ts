@@ -1,20 +1,21 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { performMove } from '../../src/lib/fighting/engine'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { performMove } from '@black-whale/clash/engine'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Actual Skill 4 activation, freely controlled double, rejected remote recall and projected choke. */
 export function createHanzoFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const loser = side === 'player' ? 'opponent' : 'player'
-  const target = options.target ?? 'benjamin',
-    stageId = options.stageId ?? 'whale-hold'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('hanzo', options, {
+    target: 'benjamin',
+    stageId: 'whale-hold',
+  })
   f.cut({
-    player: side === 'player' ? 'hanzo' : target,
-    opponent: side === 'player' ? target : 'hanzo',
+    player,
+    opponent,
     stageId,
     gap: 5,
     title: 'HANZO — DERRIÈRE TOI',
@@ -23,31 +24,39 @@ export function createHanzoFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 25 && i < 50; i++) {
+  function prepareProjection() {
+    for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 25 && i < 50; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      f.close(side, 3)
+      f.hit(side, f.state[loser].health > 70 ? 'standingHeavy' : 'standingLight')
+    }
     f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 3)
-    f.hit(side, f.state[loser].health > 70 ? 'standingHeavy' : 'standingLight')
+    f.retreat(side, 180)
+    const targetX = side === 'player' ? 55 : 45
+    f.held[loser] = { [f.state[loser].x > targetX ? 'left' : 'right']: true }
+    f.until(() => Math.abs(f.state[loser].x - targetX) < 0.5, 240)
+    f.held[loser] = {}
   }
-  f.until(() => f.free(side) && f.free(loser))
-  f.retreat(side, 180)
-  const targetX = side === 'player' ? 55 : 45
-  f.held[loser] = { [f.state[loser].x > targetX ? 'left' : 'right']: true }
-  f.until(() => Math.abs(f.state[loser].x - targetX) < 0.5, 240)
-  f.held[loser] = {}
+  prepareProjection()
   f.hit(side, 'neutralSpecial')
   f.advance(24)
-  const bodyX = f.state[side].hanzoProjection?.bodyX
-  const direction = f.state[side].x < f.state[loser].x ? 1 : -1
-  f.held[side] = { [direction === 1 ? 'right' : 'left']: true, jump: true }
-  f.advance(8)
-  const hovered = f.state[side].y > 0
-  f.held[side] = { [direction === 1 ? 'right' : 'left']: true }
-  f.until(() => (f.state[side].x - f.state[loser].x) * direction > 2.5, 240)
-  f.held[side] = { down: true }
-  f.until(() => f.state[side].y === 0)
-  f.held[side] = {}
-  const crossed = (f.state[side].x - f.state[loser].x) * direction > 0
-  const sleepingBodyFixed = bodyX !== undefined && f.state[side].hanzoProjection?.bodyX === bodyX
+  function crossWithProjection() {
+    const bodyX = f.state[side].hanzoProjection?.bodyX
+    const direction = f.state[side].x < f.state[loser].x ? 1 : -1
+    f.held[side] = { [direction === 1 ? 'right' : 'left']: true, jump: true }
+    f.advance(8)
+    const hovered = f.state[side].y > 0
+    f.held[side] = { [direction === 1 ? 'right' : 'left']: true }
+    f.until(() => (f.state[side].x - f.state[loser].x) * direction > 2.5, 240)
+    f.held[side] = { down: true }
+    f.until(() => f.state[side].y === 0)
+    f.held[side] = {}
+    const crossed = (f.state[side].x - f.state[loser].x) * direction > 0
+    const sleepingBodyFixed = bodyX !== undefined && f.state[side].hanzoProjection?.bodyX === bodyX
+
+    return { hovered, crossed, sleepingBodyFixed }
+  }
+  const { hovered, crossed, sleepingBodyFixed } = crossWithProjection()
   const beforeRecall = f.state
   f.state = performMove({ state: f.state, side, action: 'special' })
   const distantRecallRejected = f.state === beforeRecall

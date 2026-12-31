@@ -15,7 +15,7 @@
  */
 import { ceilingOf, type Ship } from './blueprint'
 import { blocksTheFloor } from './geometry'
-import type { Space, Structure, StructureKind, Vec2 } from './types'
+import type { Space, Structure, StructureKind, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** How the sentence is worded, in the language being read. */
 export interface RoomWords {

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { corpseSetup } from './illumiCorpseTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { advanceHistoricalCopies } from './chrolloHistoricalObjects'
-import { createChrolloBook, toggleChrolloBookmark } from './chrolloBook'
-import { privatePvpState } from './pvp/view'
-import type { PreparedEntityKind } from './preparationTypes'
-import type { FightSide, FightState } from './types'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceHistoricalCopies } from '@black-whale/clash/chrolloHistoricalObjects'
+import { createChrolloBook, toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { PreparedEntityKind } from '@black-whale/clash/preparationTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function setup(side: FightSide, kind: PreparedEntityKind): FightState {
   const base = corpseSetup(side, 'chrollo')

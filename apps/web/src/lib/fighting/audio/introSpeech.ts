@@ -1,9 +1,9 @@
-import { sharedAudioContext } from '$lib/audio/context'
-import { outputBus } from '$lib/audio/output'
+import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+import { outputBus } from '@black-whale/scene-kit/audio/output'
 import type { introDialogue } from '../presentation/introDialogue'
 import { RIVAL_VOICE_SAMPLE_RATE } from '../presentation/introDialogue'
 import { introShot, type IntroFrame } from '../presentation/introPlayback'
-import { readFightAudioSettings } from './settings'
+import { readFightAudioSettings } from '@black-whale/clash/audio/settings'
 import { loadVoiceAsset, playVoiceSlice, type VoiceLocale } from './speechSamples'
 
 type Dialogue = NonNullable<ReturnType<typeof introDialogue>>

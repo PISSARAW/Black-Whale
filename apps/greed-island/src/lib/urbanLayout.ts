@@ -1,12 +1,17 @@
-import { atlasDistricts, districtGap, districtPoint, inDistrictWater } from './atlasDistricts'
+import {
+  atlasDistricts,
+  districtGap,
+  districtPoint,
+  inDistrictWater,
+} from '@black-whale/island-kit/atlasDistricts'
 import { atlasHomeSites } from './atlasHomeSites'
 import { fitCityAvenues } from './cityAvenues'
 import { shelterClearings } from './conicalShelters'
 import { atlasGroundPatches, atlasPatchPoint } from './atlasGroundLayout'
-import { aspect, routes, type Point } from './geography'
-import { localLandmarks } from './localLandmarks'
-import { offset } from './placeLayout'
-import { buildings, parvisPavilionSide } from './settlementLayout'
+import { aspect, routes, type Point } from '@black-whale/island-kit/geography'
+import { localLandmarks } from '@black-whale/island-kit/localLandmarks'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { buildings, parvisPavilionSide } from '@black-whale/island-kit/settlementLayout'
 import { coastDistance, lakeDistance } from './terrainField'
 import { modelPads, nickesModelPad, terrainModelObstacle } from './terrainModels'
 import {
@@ -35,7 +40,7 @@ import { entranceSpace, fitDistrictHouse } from './urbanLotFitting'
 import { urbanWards, type UrbanWard } from './urbanPlans'
 import { conflictsWithStreet, inUrbanStreet } from './urbanStreetGeometry'
 import { outerStreetLots } from './outerStreetLots'
-import { buildingPassage, worldSites } from './worldPassages'
+import { buildingPassage, worldSites } from '@black-whale/island-kit/worldPassages'
 
 const tileSize = 8
 

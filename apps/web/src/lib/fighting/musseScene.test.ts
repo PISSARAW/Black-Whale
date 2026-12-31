@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { attackData } from './frameData'
-import { createSecretWindowScene } from './secretWindowScene'
-import { projectHanzo } from './hanzoProjection'
-import { EMPTY_INPUT, type FightState } from './types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { createSecretWindowScene } from '@black-whale/clash/secretWindowScene'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

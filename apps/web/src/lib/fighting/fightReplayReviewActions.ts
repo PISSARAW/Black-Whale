@@ -1,6 +1,6 @@
 import type { FightMatchRuntime } from './fightMatchRuntime'
 import type { ReplayReviewActions } from './fightReplayReview'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Page callbacks keep the replay controller independent of UI state and input devices. */
 export function createReplayReviewActions(options: {

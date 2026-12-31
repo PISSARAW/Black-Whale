@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
-import { askOllama, ollamaConfig } from './ollama'
+import { askOllama, ollamaConfig } from '@black-whale/archive/server/ollama'
 import { offeredMoves, fighterRules, allowedNen } from '$lib/fighting/qwen/catalogue'
 export { validCombatObservation } from './clashQwenValidation'
-import { parseTacticalPlan, planSchema, QWEN_DEADLINE_MS } from '$lib/fighting/qwen/protocol'
-import type { CombatObservation, TacticalReply } from '$lib/fighting/qwen/protocol'
-import type { FightSide } from '$lib/fighting/types'
+import { parseTacticalPlan, planSchema, QWEN_DEADLINE_MS } from '@black-whale/clash/qwen/protocol'
+import type { CombatObservation, TacticalReply } from '@black-whale/clash/qwen/protocol'
+import type { FightSide } from '@black-whale/clash/types'
 
 const SEAT_SUFFIX: Record<FightSide, string> = { player: 'P1', opponent: 'P2' }
 

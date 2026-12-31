@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { createFight } from './engine'
+import { createFight } from '@black-whale/clash/engine'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { REPLAY_FIGHTERS } from './fightReplayTypes'
-import { EMPTY_INPUT } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { REPLAY_FIGHTERS } from '@black-whale/clash/fightReplayTypes'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe.each(REPLAY_FIGHTERS)('%s complete-match persistence', (id) => {
   it('automatically saves a completed match and replays its winning frame', () => {

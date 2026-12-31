@@ -2,7 +2,7 @@ import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { ceilingOf, type TierPlan } from './blueprint'
 import type { MangaView } from './mangaViewModel'
-import type { Polygon, Space, Structure } from './types'
+import type { Polygon, Space, Structure } from '@black-whale/scene-kit/tour/types'
 import { evidenceInk, modelParts } from './canonEvidence'
 
 interface Options {

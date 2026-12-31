@@ -107,8 +107,7 @@ const server = await createServer({
   logLevel: 'error',
 })
 
-async function picture(page, destination, timing) {
-  const { fps, duration } = timing
+function selectedFrames({ fps, duration }) {
   const maximum = Math.round(duration * fps)
   const partial = options['--frames']
   const [first, last] = partial ? partial.split(':').map(Number) : [0, maximum]
@@ -121,13 +120,20 @@ async function picture(page, destination, timing) {
   ) {
     throw Error('Expected --frames to be a start:end interval within the selected scene.')
   }
+  return { partial, first, last, fps }
+}
+async function movieTracks(partial) {
   const subtitleFile = path.join(work, 'en.srt')
   const hasSubtitles =
     !partial && Boolean((await readFile(subtitleFile, 'utf8').catch(() => '')).trim())
   const sound = partial ? [] : ['-i', path.join(work, 'mix.wav')]
   const streams = partial ? ['-map', '0:v'] : ['-map', '0:v', '-map', '1:a']
   const audio = partial ? [] : ['-c:a', 'aac', '-b:a', '256k', '-metadata:s:a:0', 'language=eng']
-  const encoder = spawn(
+  return { subtitleFile, hasSubtitles, sound, streams, audio }
+}
+async function startMovieEncoder(destination, { partial, first, last, fps }) {
+  const { subtitleFile, hasSubtitles, sound, streams, audio } = await movieTracks(partial)
+  return spawn(
     'ffmpeg',
     [
       '-nostdin',
@@ -167,6 +173,11 @@ async function picture(page, destination, timing) {
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
   )
+}
+async function picture(page, destination, timing) {
+  const selection = selectedFrames(timing)
+  const { first, last, fps } = selection
+  const encoder = await startMovieEncoder(destination, selection)
   const done = once(encoder, 'close')
   encoder.stdin.on('error', () => {})
   try {

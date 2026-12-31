@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { isAntokibaShop } from '../antokibaInteriors'
-import { buildings } from '../settlementLayout'
-import { goreinuRestaurant } from '../narrativeInteriors'
+import { isAntokibaShop } from '@black-whale/island-kit/antokibaInteriors'
+import { buildings } from '@black-whale/island-kit/settlementLayout'
+import { goreinuRestaurant } from '@black-whale/island-kit/narrativeInteriors'
 import { worldPoint } from './terrainSurface'
 
 const affectedScenery: Partial<Record<string, string>> = {

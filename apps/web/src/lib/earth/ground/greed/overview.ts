@@ -27,7 +27,7 @@ import {
   terrainRoutes,
   type Point,
   type MapPoint,
-} from '../../../../../../greed-island/src/lib/geography'
+} from '@black-whale/island-kit/geography'
 import { inside } from '../../journey/coasts'
 import { SetPiece, hash } from '../exam/kit'
 
@@ -56,7 +56,7 @@ function roads(p: SetPiece) {
     for (let i = 1; i < trail.length; i++) {
       const [x, z] = point(trail[i - 1]),
         [u, v] = point(trail[i])
-      p.beam([x, 0.32, z], [u, 0.32, v], 0.065, 0xf1d893)
+      p.beam([x, 0.32, z], [u, 0.32, v], { radius: 0.065, color: 0xf1d893 })
     }
   }
 }
@@ -69,7 +69,7 @@ function forests(p: SetPiece) {
     const x = (u - atlasWidth / 2) * unit,
       z = (v - atlasHeight / 2) * unit
     const h = 0.16 + 0.72 * hash(i, 5)
-    p.add('leaf', [x, 0.25, z], [0.34, h, 0.36], i % 2 ? 0x47754f : 0x64984f)
+    p.add('leaf', [x, 0.25, z], { size: [0.34, h, 0.36], color: i % 2 ? 0x47754f : 0x64984f })
   }
 }
 function settlements(p: SetPiece) {
@@ -85,12 +85,15 @@ function settlements(p: SetPiece) {
     port,
   ]) {
     const [x, z] = point(town)
-    p.add('pole', [x, 0.49, z], [0.68, 0.54, 0.68], 0xe8c491)
+    p.add('pole', [x, 0.49, z], { size: [0.68, 0.54, 0.68], color: 0xe8c491 })
     for (let j = 0; j < 5; j++) {
       const u = x + Math.sin(j * 2.4) * 0.43,
         v = z + Math.cos(j * 2.4) * 0.43
       p.box([u, 0.95, v], [0.32, 0.56, 0.32], 0xffe6bb)
-      p.add('cone', [u, 1.43, v], [0.34, 0.5, 0.34], town === masadora ? 0xcc4283 : 0xad4736)
+      p.add('cone', [u, 1.43, v], {
+        size: [0.34, 0.5, 0.34],
+        color: town === masadora ? 0xcc4283 : 0xad4736,
+      })
     }
   }
 }

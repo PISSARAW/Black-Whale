@@ -1,9 +1,13 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { nenTacticalIntent, withNenTactics, personalTacticalPlan } from './nenTacticalIntent'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { moveOpponent } from './opponentMovement'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  nenTacticalIntent,
+  withNenTactics,
+  personalTacticalPlan,
+} from '@black-whale/clash/nenTacticalIntent'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { moveOpponent } from '@black-whale/clash/opponentMovement'
 
 it.each(FIGHTING_ROSTER.map(({ id }) => id))(
   '%s plans the same owned applications from either seat without inventing resources',

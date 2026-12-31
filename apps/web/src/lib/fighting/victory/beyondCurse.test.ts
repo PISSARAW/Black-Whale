@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createFight } from '../engine'
-import { FIGHTING_ROSTER } from '../roster'
-import { buildFightFigure } from '../fighterFigure'
-import { fightBodyMotion } from '../fightBodyMotion'
-import { defaultFightComfort } from '../fightComfort'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { selectVictory } from './catalogue'
 import { createVictoryPlayback } from './playback'
 import { get } from 'svelte/store'
 import { createVictoryRenderer } from './renderer'
 import { BEYOND_CURSE_CARRIERS, BEYOND_CURSE_PRINCES } from './beyondCurseSelection'
-import type { FighterId, FightSide, FightState } from '../types'
+import type { FighterId, FightSide, FightState } from '@black-whale/clash/types'
 import { createBeyondCurseFilm } from '../../../../demos/fighting-showcase/beyondCurseFilm'
 import { visibleVictoryBounds } from './bodyBounds'
 
@@ -70,9 +70,11 @@ describe('Beyond post-mortem cinematic selection', () => {
           const eligible = (BEYOND_CURSE_PRINCES as readonly string[]).includes(prince.id)
           expect(selected?.variant?.startsWith('beyond-curse-') ?? false).toBe(eligible)
           if (eligible) {
-            expect(selected?.fighter).toBe(prince.id)
-            expect(selected?.winner).toBe(side)
-            expect(selected?.variant).toBe(`beyond-curse-${carrier}`)
+            expect(selected).toMatchObject({
+              fighter: prince.id,
+              winner: side,
+              variant: `beyond-curse-${carrier}`,
+            })
           }
         }
   })
@@ -142,6 +144,24 @@ describe('Beyond post-mortem staging', () => {
         const disposed = [...geometry].map((g) => vi.spyOn(g, 'dispose'))
         const renderer = createVictoryRenderer({ scene, scenery, camera })
         const frame = selectVictory(state)!
+        function expectDeaths(age: number) {
+          const audit = scene.userData.beyondCurseVictory
+          expect(audit.carrierDead).toBe(age >= 72)
+          expect(audit.princeDead).toBe(age >= 432)
+          expect(audit.active).toBe(age >= 234)
+          if (age === 60) expect(audit.impactError, `${prince} / ${carrier}`).toBeLessThan(0.01)
+          audit.errors.forEach((error: number) => expect(error).toBeLessThan(0.06))
+          if (age >= 120) {
+            expect(audit.carrierFall.floor).toBeCloseTo(0.012, 5)
+            expect(Math.abs(audit.carrierFall.upY)).toBeLessThan(0.15)
+            expect(Math.abs(audit.carrierFall.roll)).toBeLessThan(0.05)
+          }
+          if (age >= 480) {
+            expect(audit.princeFall.floor).toBeCloseTo(0.012, 5)
+            expect(Math.abs(audit.princeFall.upY)).toBeLessThan(0.15)
+            expect(Math.abs(audit.princeFall.roll)).toBeLessThan(0.05)
+          }
+        }
         try {
           for (const age of [
             0, 45, 60, 72, 120, 156, 180, 222, 234, 270, 306, 348, 390, 431, 432, 480, 570,
@@ -152,22 +172,7 @@ describe('Beyond post-mortem staging', () => {
               comfort: defaultFightComfort(),
               frame: { ...frame, active: true, elapsed: age / 60 },
             })!
-            const audit = scene.userData.beyondCurseVictory
-            expect(audit.carrierDead).toBe(age >= 72)
-            expect(audit.princeDead).toBe(age >= 432)
-            expect(audit.active).toBe(age >= 234)
-            if (age === 60) expect(audit.impactError, `${prince} / ${carrier}`).toBeLessThan(0.01)
-            audit.errors.forEach((error: number) => expect(error).toBeLessThan(0.06))
-            if (age >= 120) {
-              expect(audit.carrierFall.floor).toBeCloseTo(0.012, 5)
-              expect(Math.abs(audit.carrierFall.upY)).toBeLessThan(0.15)
-              expect(Math.abs(audit.carrierFall.roll)).toBeLessThan(0.05)
-            }
-            if (age >= 480) {
-              expect(audit.princeFall.floor).toBeCloseTo(0.012, 5)
-              expect(Math.abs(audit.princeFall.upY)).toBeLessThan(0.15)
-              expect(Math.abs(audit.princeFall.roll)).toBeLessThan(0.05)
-            }
+            expectDeaths(age)
             expect(models.player.visible && models.opponent.visible).toBe(true)
             if (age < 144 || age >= 432) {
               expectBodyInFrame(models.player, camera)

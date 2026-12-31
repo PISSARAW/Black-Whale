@@ -3,7 +3,7 @@ import type {
   CareerProfile,
   OpponentKnowledgeEntry,
   OpponentKnowledgeFact,
-} from './types'
+} from '@black-whale/clash/career/types'
 
 /** Folds visible match discoveries into a persistent, descriptive dossier. */
 function observedFacts(intel: NonNullable<CareerMatch['intel']>): OpponentKnowledgeFact[] {

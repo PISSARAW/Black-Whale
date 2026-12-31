@@ -1,6 +1,6 @@
 import { MathUtils } from 'three'
-import type { AnimatedHuman, HumanPose } from '$lib/tour/humanAnimation'
-import type { Action, ActorCue } from './types'
+import type { AnimatedHuman, HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { Action, ActorCue } from '../../src/lib/scenery/arena/types'
 
 export const smooth = (t: number) => MathUtils.smoothstep(t, 0, 1)
 const arc = (t: number) => Math.sin(Math.PI * MathUtils.clamp(t, 0, 1))

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { buildDump } from './dump'
+import { buildDump } from '../../../src/lib/scenery/meteor-city/dump'
 
 type Point = readonly [number, number, number]
 

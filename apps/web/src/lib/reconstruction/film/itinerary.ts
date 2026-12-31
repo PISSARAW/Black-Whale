@@ -1,7 +1,7 @@
 import { theShip, type Ship } from '$lib/tour/blueprint'
 import { interiorPoint } from '$lib/tour/geometry'
 import { distance } from '$lib/tour/floorRoute'
-import type { LinkKind, Vec2, Space } from '$lib/tour/types'
+import type { LinkKind, Vec2, Space } from '@black-whale/scene-kit/tour/types'
 import { mainSceneSpace } from '../sceneEntry'
 import type { Actor, Frame, Venue } from './model'
 

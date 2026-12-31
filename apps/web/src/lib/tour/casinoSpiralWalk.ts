@@ -8,7 +8,7 @@ import {
   SPIRAL_SWEEP,
 } from './casinoSpiralLayout'
 import { standingSurface } from './standingSurface'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const CLEARANCE = SPIRAL_GATE_WIDTH / 2 - 0.4
 const APPROACH = 0.44

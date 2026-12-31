@@ -1,9 +1,9 @@
 import { appendFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ROSTER_TECHNIQUES } from '../../rosterTechniqueDirection'
+import { ROSTER_TECHNIQUES } from '@black-whale/clash/rosterTechniqueDirection'
 import { runLoopback } from './loopback'
 import { longDuel, script } from './sessionFixture'
-import type { FighterId } from '../../types'
+import type { FighterId } from '@black-whale/clash/types'
 
 // Lot L2 acceptance (docs/clash-netcode-rollback.md): 10 000 frames per fighter at 0, 100 and
 // 150 ms round trip. Required in CI, opt-in for local runs:

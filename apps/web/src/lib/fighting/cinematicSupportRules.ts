@@ -1,9 +1,9 @@
-import { sheetComplete } from './predatorSheet'
-import { MELODY_LISTEN_FRAMES } from './melodyTuning'
+import { sheetComplete } from '@black-whale/clash/predatorSheet'
+import { MELODY_LISTEN_FRAMES } from '@black-whale/clash/melodyTuning'
 import { rulesFor, selfPart, targetPart, prop, node, rig, point } from './cinematicRules'
 import type { CameraContext } from './cinematicRules'
-import type { CameraAnchor } from './cinematicTypes'
-import type { PreparedEntity } from './preparationTypes'
+import type { CameraAnchor } from '@black-whale/clash/cinematicTypes'
+import type { PreparedEntity } from '@black-whale/clash/preparationTypes'
 export function preparedFocus(
   c: CameraContext,
   predicate: (e: PreparedEntity) => boolean,

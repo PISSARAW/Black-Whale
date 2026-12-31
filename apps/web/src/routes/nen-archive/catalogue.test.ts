@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Box3, Mesh, Vector3, type Object3D } from 'three'
 import { NEN_ARCHIVE_ENTRIES } from '$lib/nen/archive'
-import { CANONICAL_MODELS } from '$lib/nen/archive-models'
+import { CANONICAL_MODELS } from '@black-whale/scene-kit/nen/archive-models'
 import { canonicalModel, disposeModel, views } from '$lib/nen/archive-figure'
 import { catalogue, commandFor, initialEntry, pageSize, search } from './catalogue'
 

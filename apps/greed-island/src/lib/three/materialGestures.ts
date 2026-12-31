@@ -3,7 +3,7 @@ import { cardGold } from './cardMesh'
 import { cardBook, figure } from './cardModels'
 import { cuboid, faceted, ivory, loop, oval, rod } from './materialGeometry'
 import type { MaterialPresentation } from '../cards/effects/materialPresentation'
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 export type Gesture = {
   root: THREE.Group

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { Book } from '../cards/book'
 import type { CardCue, Placement } from '../cards/effects/stage'
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 const y = new THREE.Vector3(0, 1, 0)
 export type Cue = CardCue & { spell: NonNullable<CardCue['spell']> }

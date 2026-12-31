@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { moveById } from './movesets'
-import { crossesBody } from './signatureCrossing'
-import { launchesTarget } from './impactAdmission'
-import { followUpPhysicsFor } from './moveFollowUpPhysics'
-import { EMPTY_INPUT } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { moveById } from '@black-whale/clash/movesets'
+import { crossesBody } from '@black-whale/clash/signatureCrossing'
+import { launchesTarget } from '@black-whale/clash/impactAdmission'
+import { followUpPhysicsFor } from '@black-whale/clash/moveFollowUpPhysics'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('physical tuning of priority contextual follow-ups', () => {
   it('applies authored guard and frame tuning overrides to priority follow-ups', () => {

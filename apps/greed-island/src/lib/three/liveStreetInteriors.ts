@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { offset } from '../placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { Building } from '../worldBuildings'
-import { fishShop, princessHall, princessStepHeight } from '../streetInteriors'
+import { fishShop, princessHall, princessStepHeight } from '@black-whale/island-kit/streetInteriors'
 import { foundationHeight, groundHeight } from './terrainSurface'
 import { pavedApproach } from './pavedApproach'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { buildPrincessReference } from './atlasPlaces/approche-aiai'
 import { buildFishFloorMarks, buildFishFurnishings } from './atlasPlaces/poissonnerie-soufrabi'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { defaultFightComfort, type FightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort, type FightComfort } from '@black-whale/clash/fightComfort'
   import { pursuitReview } from './scenarios'
 
   const hanzo = new URLSearchParams(location.search).has('hanzo')

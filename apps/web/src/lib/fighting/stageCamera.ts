@@ -1,4 +1,4 @@
-import type { FightScenery } from './stageKit'
+import type { FightScenery } from '@black-whale/clash/stageKit'
 
 interface CameraFrame {
   x: number

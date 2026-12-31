@@ -264,12 +264,7 @@ function moveWitness(
   witness: Witness,
   world: InfiltrationWorld,
 ): Witness {
-  const restraint = state.social?.restrained
-  if (
-    witness.id === state.missionProgress?.escortingWitnessId ||
-    (restraint?.witnessId === witness.id && restraint.until > state.clock)
-  )
-    return witness
+  if (stationary(state, witness)) return witness
   if (hasMissionRoute(state, witness)) return moveMissionWitness(state, witness, world)
   const distracted = state.diversion?.spaceId === witness.spaceId && state.diversion.left > 0
   if (distracted) return { ...witness, investigating: state.diversion!.spaceId }
@@ -309,16 +304,7 @@ function challengeFor(
     return { ...state.challenge, left: state.challenge.left - world.dt }
   }
   const challenger = state.witnesses.find((witness) => {
-    const checkpoint = state.security.checkpointSpaces.includes(witness.spaceId)
-    if (
-      (!witness.social && !checkpoint) ||
-      witness.challenged ||
-      hasMissionRoute(state, witness) ||
-      witness.id === state.missionProgress?.escortingWitnessId ||
-      state.social?.restrained?.witnessId === witness.id ||
-      witness.spaceId !== state.player.spaceId
-    )
-      return false
+    if (!eligibleChallenger(state, witness)) return false
     if (disguiseFoolsWitness(state, witness)) return false
     const distance = Math.hypot(
       witness.position[0] - state.player.position[0],
@@ -352,4 +338,24 @@ export function reconstruction(state: InfiltrationState) {
       Math.round(100 - state.alert - state.traces.reduce((n, t) => n + t.strength * 0.1, 0)),
     ),
   }
+}
+
+function stationary(state: InfiltrationState, witness: Witness) {
+  const restraint = state.social?.restrained
+  return (
+    witness.id === state.missionProgress?.escortingWitnessId ||
+    (restraint?.witnessId === witness.id && restraint.until > state.clock)
+  )
+}
+
+function eligibleChallenger(state: InfiltrationState, witness: Witness) {
+  const checkpoint = state.security.checkpointSpaces.includes(witness.spaceId)
+  return !(
+    (!witness.social && !checkpoint) ||
+    witness.challenged ||
+    hasMissionRoute(state, witness) ||
+    witness.id === state.missionProgress?.escortingWitnessId ||
+    state.social?.restrained?.witnessId === witness.id ||
+    witness.spaceId !== state.player.spaceId
+  )
 }

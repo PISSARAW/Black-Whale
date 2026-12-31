@@ -1,3 +1,4 @@
+import { showcaseDuel, weakenWithHeavy } from './showcaseDuel'
 import {
   FUTURE_EYES_OPEN,
   FUTURE_FALL,
@@ -9,21 +10,21 @@ import {
   TSERRIEDNICH_VICTORY_DURATION,
 } from '../../src/lib/fighting/victory/tserriednichTiming'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** A real 600-frame forecast and physical divergence precede a real projectile K.-O. */
 export function createTserriednichFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'vip-casino'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('tserriednich', options, {
+    target: 'hisoka',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'tserriednich' : target,
-    opponent: side === 'player' ? target : 'tserriednich',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'TSERRIEDNICH — DEUX VÉRITÉS',
@@ -32,11 +33,7 @@ export function createTserriednichFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let attempts = 0; f.state[loser].health > 65 && attempts < 65; attempts++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  weakenWithHeavy(f, side, 65)
   f.until(() => f.free(side) && f.free(loser))
   f.held[side] = f.direction(side, true)
   f.until(() => Math.abs(f.state.player.x - f.state.opponent.x) >= 78, 900)
@@ -46,59 +43,80 @@ export function createTserriednichFatalityFilm(
   f.advance()
   f.move(side, 'neutralSpecial')
   f.until(() => f.state.parallelFuture?.phase === 'vision', 90)
-  const enteringVision = f.state.parallelFuture?.phase
-  if (enteringVision !== 'vision')
-    throw new Error(
-      `Native ten-second forecast must be ready: ${JSON.stringify({ phase: f.state.phase, future: f.state.parallelFuture?.phase, x: f.state[side].x, otherX: f.state[loser].x, aura: f.state[side].aura, health: f.state[side].health, nen: f.state[side].nen.mode, audit: f.audit.slice(-5) })}`,
+  function watchForecast() {
+    const enteringVision = f.state.parallelFuture?.phase
+    if (enteringVision !== 'vision')
+      throw new Error(
+        `Native ten-second forecast must be ready: ${JSON.stringify({ phase: f.state.phase, future: f.state.parallelFuture?.phase, x: f.state[side].x, otherX: f.state[loser].x, aura: f.state[side].aura, health: f.state[side].health, nen: f.state[side].nen.mode, audit: f.audit.slice(-5) })}`,
+      )
+    const frozen = {
+      frame: f.state.frame,
+      time: f.state.time,
+      health: f.state[side].health,
+      rng: f.state.rng,
+    }
+    f.until(
+      () => (f.state.parallelFuture?.frames.length ?? 0) === FUTURE_FORECAST_SECONDS * 60,
+      150,
     )
-  const frozen = {
-    frame: f.state.frame,
-    time: f.state.time,
-    health: f.state[side].health,
-    rng: f.state.rng,
+    const vision = f.state.parallelFuture
+    if (vision?.frames.length !== FUTURE_FORECAST_SECONDS * 60)
+      throw new Error('Native ten-second forecast must be fully watched before opening the eyes')
+    const frozenWhileViewing =
+      frozen.frame === f.state.frame &&
+      frozen.time === f.state.time &&
+      frozen.health === f.state[side].health &&
+      frozen.rng === f.state.rng
+    if (!frozenWhileViewing)
+      throw new Error('Reading the native forecast must not advance the real branch')
+
+    return { vision, frozenWhileViewing }
   }
-  f.until(() => (f.state.parallelFuture?.frames.length ?? 0) === FUTURE_FORECAST_SECONDS * 60, 150)
-  const vision = f.state.parallelFuture
-  if (vision?.frames.length !== FUTURE_FORECAST_SECONDS * 60)
-    throw new Error('Native ten-second forecast must be fully watched before opening the eyes')
-  const frozenWhileViewing =
-    frozen.frame === f.state.frame &&
-    frozen.time === f.state.time &&
-    frozen.health === f.state[side].health &&
-    frozen.rng === f.state.rng
-  if (!frozenWhileViewing)
-    throw new Error('Reading the native forecast must not advance the real branch')
-  f.move(side, 'finisher')
-  const diverged = f.state.parallelFuture?.phase === 'diverging'
-  const x = f.state[side].x
-  f.held[side] = { ...f.direction(side, true), jump: true }
-  f.advance(24)
-  f.held[side] = {}
-  const displacement = Math.abs(f.state[side].x - x) + f.state[side].y
-  f.move(side, 'finisher')
-  f.advance()
-  if (f.state.parallelFuture)
-    throw new Error('The real duel must return to a single timeline before the finishing shot')
-  f.held[loser] = f.direction(loser)
-  f.until(() => Math.abs(f.state[loser].x - 50) < 3, 180)
-  f.held[loser] = {}
-  for (let attempts = 0; f.state.phase === 'fighting' && attempts < 45; attempts++) {
-    f.until(() => f.free(side))
-    f.ranged(side)
-    f.advance(48)
+  const { vision, frozenWhileViewing } = watchForecast()
+  function diverge() {
+    f.move(side, 'finisher')
+    const diverged = f.state.parallelFuture?.phase === 'diverging'
+    const x = f.state[side].x
+    f.held[side] = { ...f.direction(side, true), jump: true }
+    f.advance(24)
+    f.held[side] = {}
+    const displacement = Math.abs(f.state[side].x - x) + f.state[side].y
+    f.move(side, 'finisher')
+    f.advance()
+    if (f.state.parallelFuture)
+      throw new Error('The real duel must return to a single timeline before the finishing shot')
+
+    return { diverged, displacement }
   }
-  const impacts = f.audit.filter((event) => event.kind === 'impact'),
-    last = impacts.at(-1)
-  if (
-    !diverged ||
-    displacement <= 0 ||
-    f.state.winner !== side ||
-    f.state[loser].health !== 0 ||
-    last?.attacker !== side ||
-    last.projectileId == null ||
-    f.state.finishingShot !== last.projectileId
-  )
-    throw new Error(`The real branch must win by physical shot: ${JSON.stringify(f.report())}`)
+  const { diverged, displacement } = diverge()
+  function fireShots() {
+    f.held[loser] = f.direction(loser)
+    f.until(() => Math.abs(f.state[loser].x - 50) < 3, 180)
+    f.held[loser] = {}
+    for (let attempts = 0; f.state.phase === 'fighting' && attempts < 45; attempts++) {
+      f.until(() => f.free(side))
+      f.ranged(side)
+      f.advance(48)
+    }
+  }
+  fireShots()
+  function checkFinishingShot() {
+    const impacts = f.audit.filter((event) => event.kind === 'impact'),
+      last = impacts.at(-1)
+    if (
+      !diverged ||
+      displacement <= 0 ||
+      f.state.winner !== side ||
+      f.state[loser].health !== 0 ||
+      last?.attacker !== side ||
+      last.projectileId == null ||
+      f.state.finishingShot !== last.projectileId
+    )
+      throw new Error(`The real branch must win by physical shot: ${JSON.stringify(f.report())}`)
+
+    return last
+  }
+  const last = checkFinishingShot()
   return {
     state: f.state,
     report: {

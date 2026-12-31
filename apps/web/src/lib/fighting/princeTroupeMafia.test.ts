@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { EMPTY_INPUT } from './types'
-import { nenTransferFrames } from './nenTransfer'
-import { nenAttackFactor } from './nen'
-import { resolvedDamage } from './combatDamage'
-import { resolveContextInput } from './contextInput'
-import { SENSE_BITS } from './saiyuSenses'
-import { blinkySwallowNonNen } from './shizukuHanzoKallutoUpgrades'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { nenAttackFactor } from '@black-whale/clash/nen'
+import { resolvedDamage } from '@black-whale/clash/combatDamage'
+import { resolveContextInput } from '@black-whale/clash/contextInput'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
+import { blinkySwallowNonNen } from '@black-whale/clash/shizukuHanzoKallutoUpgrades'
 import {
   activateMetamorphosen,
   applyHalkenburgBodySwap,
@@ -15,7 +15,7 @@ import {
   HALKENBURG_GUARD_TRANSFER_FRAMES,
   JUPITER_TRANSFER_PENALTY,
   recordVocalExchange,
-} from './halkenburgBonolenovUpgrades'
+} from '@black-whale/clash/halkenburgBonolenovUpgrades'
 import {
   advanceHinrighZakuroLuiniUpgrades,
   applyHinrighHandcuffs,
@@ -27,7 +27,7 @@ import {
   placeZakuroBloodDrops,
   ZAKURO_BLEED_REACH_FACTOR,
   zakuroBloodReachFactor,
-} from './hinrighZakuroLuiniUpgrades'
+} from '@black-whale/clash/hinrighZakuroLuiniUpgrades'
 
 describe('5-fighter upgrades: Halkenburg, Bonolenov, Hinrigh, Zakuro, Luini', () => {
   it('Halkenburg arrow pierces Ken/Ko without a temporary body-swap substitute', () => {

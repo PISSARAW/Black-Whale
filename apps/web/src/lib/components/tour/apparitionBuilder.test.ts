@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { describe, expect, it, vi } from 'vitest'
 import type { Apparition } from '$lib/tour/apparitions'
-import { BIRD_TETHER } from '$lib/tour/apparitionBasicView'
+import { BIRD_TETHER } from '@black-whale/scene-kit/tour/apparitionBasicView'
 import { theShip } from '$lib/tour/blueprint'
 import { apparitionBuilder } from './apparitionBuilder'
 import { apparitionMaterials } from './apparitionMaterials'

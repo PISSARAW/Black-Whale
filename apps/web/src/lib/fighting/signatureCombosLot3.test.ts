@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { DUEL_COMBO_FIGHTERS } from './duelComboProfiles'
-import { moveById, movesetFor } from './movesets'
+import { DUEL_COMBO_FIGHTERS } from '@black-whale/clash/duelComboProfiles'
+import { moveById, movesetFor } from '@black-whale/clash/movesets'
 import {
   SIGNATURE_COMBOS,
   signatureCombo,
@@ -9,8 +9,8 @@ import {
   signatureHits,
 } from './signatureCombos'
 import { isSignatureLesson } from './signatureSchool'
-import { ALTERNATE_SIGNATURE_CHOREOGRAPHY } from './alternateSignatureChoreography'
-import { ALTERNATE_SIGNATURE_MOVES } from './alternateSignatureMoves'
+import { ALTERNATE_SIGNATURE_CHOREOGRAPHY } from '@black-whale/clash/alternateSignatureChoreography'
+import { ALTERNATE_SIGNATURE_MOVES } from '@black-whale/clash/alternateSignatureMoves'
 
 describe('Lot 3 signature combos & 40/40 roster coverage (31–40)', () => {
   it('gives all 40 fighters a distinct sequence of three new attacks and an Academy lesson', () => {

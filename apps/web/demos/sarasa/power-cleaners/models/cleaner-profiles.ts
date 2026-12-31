@@ -1,5 +1,5 @@
-import type { HumanFaceFeatures } from '$lib/tour/humanFaceFeatures'
-import type { HumanProfile } from '$lib/tour/humanProfiles'
+import type { HumanFaceFeatures } from '@black-whale/scene-kit/tour/humanFaceFeatures'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 
 type Profile = Partial<HumanProfile>
 export interface Cleaner {

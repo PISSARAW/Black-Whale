@@ -1,4 +1,4 @@
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 import { score, type FighterSoundProfile } from './profileTypes'
 import { CATALOGUE_FIGHTER_SOUNDS } from './catalogueProfiles'
 export type { FighterSoundProfile, HatsuVoice, SoundMaterial } from './profileTypes'

@@ -6,23 +6,27 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { activeHitbox, attackData } from './frameData'
-import { advanceBlinky } from './blinkyFrames'
-import { musseHatsu } from './hatsu/musse'
-import { hatsuDamageFactor, hatsuDefenceFactor } from './hatsu'
-import { moveForAction, moveForSlot, movesetFor, finisherReady } from './movesets'
-import { canUseRangedAttack, projectileProfile, spawnRangedProjectiles } from './projectiles'
-import { resolveFightImpacts } from './combatImpact'
-import { chooseMovesetAttack } from './movesetAi'
-import { observeSecretWindow, secretWindowVisibleTo } from './secretWindow'
-import { projectHanzo } from './hanzoProjection'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { CHROLLO_USE } from './chrolloBook'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { toggleEmperorTime } from './kurapikaActions'
-import { createKurapika } from './kurapika'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { advanceBlinky } from '@black-whale/clash/blinkyFrames'
+import { musseHatsu } from '@black-whale/clash/hatsu/musse'
+import { hatsuDamageFactor, hatsuDefenceFactor } from '@black-whale/clash/hatsu'
+import { moveForAction, moveForSlot, movesetFor, finisherReady } from '@black-whale/clash/movesets'
+import {
+  canUseRangedAttack,
+  projectileProfile,
+  spawnRangedProjectiles,
+} from '@black-whale/clash/projectiles'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { observeSecretWindow, secretWindowVisibleTo } from '@black-whale/clash/secretWindow'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { CHROLLO_USE } from '@black-whale/clash/chrolloBook'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { EMPTY_INPUT, type ArcadeFighter, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

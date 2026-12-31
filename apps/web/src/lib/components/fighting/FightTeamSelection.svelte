@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
   import { selectionVoice } from '$lib/fighting/audio/selectionVoice'
-  import { personalEquipment } from '$lib/fighting/preparationWorld'
-  import { arenaTechnique } from '$lib/fighting/arenaTechnique'
+  import { personalEquipment } from '@black-whale/clash/preparationWorld'
+  import { arenaTechnique } from '@black-whale/clash/arenaTechnique'
   import { moveTeamSlot } from '$lib/fighting/teams/draft'
-  import type { FighterId, FightSide } from '$lib/fighting/types'
+  import type { FighterId, FightSide } from '@black-whale/clash/types'
   export let roster: FighterId[]
   export let side: FightSide
   export let language: 'fr' | 'en'

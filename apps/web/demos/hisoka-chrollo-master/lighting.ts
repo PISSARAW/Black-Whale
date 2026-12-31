@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { groundAt } from './set'
-import type { Shot } from './types'
+import { groundAt } from '../../src/lib/scenery/arena/set'
+import type { Shot } from '../../src/lib/scenery/arena/types'
 
 const details = {
   ring: { gain: 1.02, edge: 0.14, warmth: 0.025, mat: 1.02, haze: 0.005 },

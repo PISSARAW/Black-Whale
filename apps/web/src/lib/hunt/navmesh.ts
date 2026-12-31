@@ -7,7 +7,7 @@
  */
 import type { Arena } from './arena'
 import { interiorPoint } from '../tour/geometry'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface NavGraph {
   nodes: string[]
@@ -70,26 +70,17 @@ export function shortestPath(graph: NavGraph, from: string, to: string): string[
   const fScore = new Map<string, number>([[from, dist(graph.centers.get(from)!, goal)]])
 
   while (open.size > 0) {
-    let current = ''
-    let best = Infinity
-    for (const node of open) {
-      const score = fScore.get(node) ?? Infinity
-      if (score < best) {
-        best = score
-        current = node
-      }
-    }
-
+    const current = closestOpenNode(open, fScore)
     if (current === to) return retrace(cameFrom, current)
 
     open.delete(current)
     const here = graph.centers.get(current)!
-    const walked = gScore.get(current) ?? Infinity
+    const walked = scoreOf(gScore, current)
 
     for (const neighbour of graph.edges.get(current) ?? []) {
       const there = graph.centers.get(neighbour)!
       const tentative = walked + dist(here, there)
-      if (tentative >= (gScore.get(neighbour) ?? Infinity)) continue
+      if (tentative >= scoreOf(gScore, neighbour)) continue
       cameFrom.set(neighbour, current)
       gScore.set(neighbour, tentative)
       fScore.set(neighbour, tentative + dist(there, goal))
@@ -108,4 +99,22 @@ function retrace(cameFrom: Map<string, string>, goal: string): string[] {
     path.unshift(current)
   }
   return path
+}
+
+function closestOpenNode(open: ReadonlySet<string>, fScore: ReadonlyMap<string, number>) {
+  let current = ''
+  let best = Infinity
+  for (const node of open) {
+    const score = scoreOf(fScore, node)
+    if (score < best) {
+      best = score
+      current = node
+    }
+  }
+
+  return current
+}
+
+function scoreOf(scores: ReadonlyMap<string, number>, node: string) {
+  return scores.get(node) ?? Infinity
 }

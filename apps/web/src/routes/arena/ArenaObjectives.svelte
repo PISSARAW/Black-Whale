@@ -3,7 +3,7 @@
   import { readableRoster } from '$lib/fighting/readableRoster'
   import { contracts, objectiveIds } from '$lib/arena/objectives'
   import { link, locale } from '$lib/i18n'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   let { fighterId = $bindable() }: { fighterId: FighterId } = $props()
   const fr = $derived($locale === 'fr')
 </script>

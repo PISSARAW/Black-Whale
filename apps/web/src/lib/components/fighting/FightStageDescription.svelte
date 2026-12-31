@@ -3,8 +3,8 @@
     backgroundParticipants,
     stageBackgroundDescription,
   } from '$lib/fighting/stageBackgroundCatalogue'
-  import type { FightState } from '$lib/fighting/types'
-  import type { FightStageId } from '$lib/fighting/stages'
+  import type { FightState } from '@black-whale/clash/types'
+  import type { FightStageId } from '@black-whale/clash/stages'
   export let state: FightState
   export let stageId: FightStageId
   export let language: 'fr' | 'en'

@@ -1,8 +1,8 @@
 import { combatReducer } from '../combat/reducer'
 import type { BodyZone, CombatState } from '../combat/types'
 import { arenaZone } from '../combat/clashNen'
-import { moveById, moveForSlot, movesetFor } from '../fighting/movesets'
-import type { FighterId, MoveSlot } from '../fighting/types'
+import { moveById, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 import type { ArenaDifficulty } from './ai'
 
 /** How many moves of an authored Clash route each difficulty dares to chain. */

@@ -1,14 +1,14 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { fightStrikeLimb } from './fightStrikeLimb'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { meleeWeaponContact } from './meleeWeaponContact'
-import { animatePadailleWeapon } from './padailleFigure'
-import { animateServiceHandgun } from './serviceHandgun'
-import { EMPTY_INPUT, type ArcadeFighter, type FightSide } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { fightStrikeLimb } from '@black-whale/clash/fightStrikeLimb'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { meleeWeaponContact } from '@black-whale/clash/meleeWeaponContact'
+import { animatePadailleWeapon } from '@black-whale/clash/padailleFigure'
+import { animateServiceHandgun } from '@black-whale/clash/serviceHandgun'
+import { EMPTY_INPUT, type ArcadeFighter, type FightSide } from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 
@@ -55,22 +55,7 @@ describe('eighth wave weapon melee', () => {
         expect(fightStrikeLimb(fighter, 'hands')).toBe('right')
         contacts.add(JSON.stringify(contactPose(fighter)))
 
-        const model = buildFightFigure({ THREE, glow, fighter })
-        animatePadailleWeapon(model.turns, fighter, 1)
-        const contact = meleeWeaponContact(model.turns, fighter)
-        const hand = model.root.getObjectByName('hand-right')
-        expect(hand?.visible).toBe(false)
-        expect(contact?.parent?.name).toBe(`padaille-${tool}-right-hand`)
-        expect(contact?.parent?.parent).toBe(hand?.parent)
-        expect(contact?.parent?.visible).toBe(true)
-
-        const restored = { ...fighter, padailleTool: undefined }
-        animatePadailleWeapon(model.turns, restored, 1)
-        expect(hand?.visible).toBe(true)
-        expect(meleeWeaponContact(model.turns, restored)).toBeUndefined()
-        expect(fighterKeyedMove(restored, 'standingHeavy').timeline).toBe(
-          keyPoseTimeline('padaille', 'standingHeavy'),
-        )
+        expectWeaponSwap(fighter, tool)
       }
       expect(contacts.size).toBe(3)
     },
@@ -105,3 +90,22 @@ describe('eighth wave weapon melee', () => {
     },
   )
 })
+
+function expectWeaponSwap(fighter: ArcadeFighter, tool: string) {
+  const model = buildFightFigure({ THREE, glow, fighter })
+  animatePadailleWeapon(model.turns, fighter, 1)
+  const contact = meleeWeaponContact(model.turns, fighter)
+  const hand = model.root.getObjectByName('hand-right')
+  expect(hand?.visible).toBe(false)
+  const attachment = contact?.parent
+  expect(attachment).toMatchObject({ name: `padaille-${tool}-right-hand`, visible: true })
+  expect(attachment?.parent).toBe(hand?.parent)
+
+  const restored = { ...fighter, padailleTool: undefined }
+  animatePadailleWeapon(model.turns, restored, 1)
+  expect(hand?.visible).toBe(true)
+  expect(meleeWeaponContact(model.turns, restored)).toBeUndefined()
+  expect(fighterKeyedMove(restored, 'standingHeavy').timeline).toBe(
+    keyPoseTimeline('padaille', 'standingHeavy'),
+  )
+}

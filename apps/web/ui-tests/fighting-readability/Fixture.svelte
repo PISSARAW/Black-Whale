@@ -2,12 +2,12 @@
   import { tick } from 'svelte'
   import FightDisplaySettings from '$lib/components/fighting/FightDisplaySettings.svelte'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-  import { performTrainingAction } from '$lib/fighting/trainingAction'
-  import { FIXED_STEP } from '$lib/fighting/fightClock'
-  import { EMPTY_INPUT, type AttackKind, type FightInput } from '$lib/fighting/types'
-  import type { TrainingAction } from '$lib/fighting/trainingTypes'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+  import { performTrainingAction } from '@black-whale/clash/trainingAction'
+  import { FIXED_STEP } from '@black-whale/clash/fightClock'
+  import { EMPTY_INPUT, type AttackKind, type FightInput } from '@black-whale/clash/types'
+  import type { TrainingAction } from '@black-whale/clash/trainingTypes'
   let state = beginFight(createFight('melody', 'hisoka', { mode: 'training' }))
   state.player = { ...state.player, aura: 100, equipment: [] }
   let input: FightInput = { ...EMPTY_INPUT }

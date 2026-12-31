@@ -5,8 +5,8 @@ import {
   fighterAuraColour,
   fighterAuraHex,
   fighterNenCategory,
-} from './auraColours'
-import { FIGHTING_ROSTER } from './roster'
+} from '@black-whale/clash/auraColours'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 describe('fighter aura colours', () => {
   it('uses the colour the manga or the anime showed', () => {

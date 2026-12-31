@@ -1,9 +1,9 @@
 import * as THREE from 'three'
-import { buildFightFigure } from '../fighterFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import type { VictoryContext } from './types'
 import { victoryActor, resetVictoryActor, groundVictoryActor } from './actors'
 import { beginVictoryPose } from './poseContinuity'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const BISCUIT_REVEAL = 210
 export const BISCUIT_IMPACT = 330

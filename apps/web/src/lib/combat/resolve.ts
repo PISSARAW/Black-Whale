@@ -1,4 +1,4 @@
-import type { Vec2, WallSegment } from '../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import type { BodyZone, CombatEvent, CombatSide, FighterState, Impact } from './types'
 import { ryuDistribution } from './ryu'
 

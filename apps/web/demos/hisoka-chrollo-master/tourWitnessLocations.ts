@@ -1,8 +1,8 @@
 import * as T from 'three'
 import { box, stage, type Build } from './tourArchitecture'
 import { panel } from './tourBroadcast'
-import { flat } from './set'
-import type { Point } from './types'
+import { flat } from '../../src/lib/scenery/arena/set'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 function oval(set: Build, at: Point, { size, colour }: { size: Point; colour: number }) {
   const mesh = new T.Mesh(new T.SphereGeometry(1, 20, 12), flat(colour))

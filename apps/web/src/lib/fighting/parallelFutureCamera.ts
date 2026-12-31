@@ -1,13 +1,13 @@
-import { futureVisibleState } from './parallelFuturePresentation'
-import type { FightSide, FightState } from './types'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import {
   FUTURE_WINDOW_FRAMES,
   type FutureFrame,
   type ParallelFutureState,
-} from './parallelFutureTypes'
-import type { CinematicDirection } from './cinematicTypes'
+} from '@black-whale/clash/parallelFutureTypes'
+import type { CinematicDirection } from '@black-whale/clash/cinematicTypes'
 import type { CinematicFrame } from './cinematicTrack'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 
 export interface FutureCameraView {
   state: FightState

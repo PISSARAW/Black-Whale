@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
-import { createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { nenMasteryProfile, meetsNenTraining } from './nenMastery'
-import { fightCategoryEfficiency, categoryPower } from './nenCategories'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { nenMasteryProfile, meetsNenTraining } from '@black-whale/clash/nenMastery'
+import { fightCategoryEfficiency, categoryPower } from '@black-whale/clash/nenCategories'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s has evidence-qualified training without inferred affinity',

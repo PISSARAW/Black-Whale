@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { paperSetup, paperCommand, paperFrames, note } from './paperDocumentTestSetup'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { parsePvpPacket } from './pvp/protocol'
 import { applyPvpCommand } from './pvp/commands'
-import { privatePvpState } from './pvp/view'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { ReplayPacket } from './fightReplayTypes'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 describe('semantic paper commands in PvP and recorded fights', () => {
   it('replays the actual sheet, private text preparation, cast, reading and removal', () => {

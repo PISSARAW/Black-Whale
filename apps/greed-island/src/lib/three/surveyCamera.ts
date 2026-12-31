@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { groundPoint, islandLength, islandWidth } from '../geography'
+import { groundPoint, islandLength, islandWidth } from '@black-whale/island-kit/geography'
 import { outerGroundAt } from '../outerCityWorld'
 
 export function makeSurveyCamera(scene: THREE.Scene) {

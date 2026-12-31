@@ -1,4 +1,4 @@
-import type { CatalogueFightStageId } from './stages'
+import type { CatalogueFightStageId } from '@black-whale/clash/stages'
 import type { StageBackgroundDefinition } from './stageBackgroundTypes'
 import type { BackgroundElement, BackgroundMedium } from './stageBackgroundSceneTypes'
 import { STAGE_BACKGROUND_SCENES } from './stageBackgroundScenes'

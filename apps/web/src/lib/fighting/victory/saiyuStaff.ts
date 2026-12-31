@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { SaiyuVictoryPose } from './saiyuPose'
-import { createVisitHatsuModel } from '../visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { reachVictoryHand } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 /** The visit's actual extensible staff; hands meet its real shaft at two separate grips. */
 export function createSaiyuVictoryStaff() {

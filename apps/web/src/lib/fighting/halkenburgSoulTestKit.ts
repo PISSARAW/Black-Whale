@@ -1,11 +1,11 @@
 import { expect } from 'vitest'
-import { beginFight, createFight, performMove } from './engine'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
 import { multiCommand, multiActive } from './fourCombatTestKit'
-import { hatsuFor } from './hatsu'
-import { COHORT_WILL_FRAMES } from './preparationTuning'
-import { advanceProjectiles } from './projectiles'
-import { resolveFightImpacts } from './combatImpact'
-import type { FightState, FightSide } from './types'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { advanceProjectiles } from '@black-whale/clash/projectiles'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 export function soulDuel(side: FightSide = 'player'): FightState {
   const s = beginFight(

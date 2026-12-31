@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from '../engine'
-import { nenPsychologyOf } from '../nenPsychology'
-import { emptyCareer, type CareerMatch, type CareerProfile } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import { nenPsychologyOf } from '@black-whale/clash/nenPsychology'
+import { emptyCareer, type CareerMatch, type CareerProfile } from '@black-whale/clash/career/types'
 import { applyCareerMorale, careerMoraleFor, careerMoraleLabel } from './morale'
 
 function match(
   id: string,
   winner: 'player' | 'opponent',
-  rounds: CareerMatch['rounds'],
-  player: CareerMatch['player'] = 'kurapika',
-  at = 100,
+  {
+    rounds,
+    player = 'kurapika',
+    at = 100,
+  }: { rounds: CareerMatch['rounds']; player?: CareerMatch['player']; at?: number },
 ): CareerMatch {
   return {
     id,
@@ -40,7 +42,7 @@ describe('career morale between matches', () => {
     const initial = nenPsychologyOf(base.player)
     const apprehensive = applyCareerMorale(
       base,
-      profile(match('loss', 'opponent', { player: 0, opponent: 2 })),
+      profile(match('loss', 'opponent', { rounds: { player: 0, opponent: 2 } })),
     )
     expect(apprehensive.careerMorale).toEqual({
       kind: 'apprehension',
@@ -50,7 +52,7 @@ describe('career morale between matches', () => {
 
     const resolved = applyCareerMorale(
       base,
-      profile(match('win', 'player', { player: 2, opponent: 0 })),
+      profile(match('win', 'player', { rounds: { player: 2, opponent: 0 } })),
     )
     expect(resolved.careerMorale?.kind).toBe('resolve')
     expect(nenPsychologyOf(resolved.player).resolve).toBe(Math.min(10_000, initial.resolve + 1_800))
@@ -58,9 +60,9 @@ describe('career morale between matches', () => {
 
   it('uses the latest result for that fighter and ignores close results, training and other fighters', () => {
     const history = profile(
-      match('other', 'opponent', { player: 0, opponent: 2 }, 'hisoka', 300),
-      match('close', 'player', { player: 2, opponent: 1 }, 'kurapika', 200),
-      match('old', 'opponent', { player: 0, opponent: 2 }, 'kurapika', 100),
+      match('other', 'opponent', { rounds: { player: 0, opponent: 2 }, player: 'hisoka', at: 300 }),
+      match('close', 'player', { rounds: { player: 2, opponent: 1 }, player: 'kurapika', at: 200 }),
+      match('old', 'opponent', { rounds: { player: 0, opponent: 2 }, player: 'kurapika', at: 100 }),
     )
     expect(careerMoraleFor(history, 'kurapika')).toBeNull()
     expect(
@@ -69,7 +71,7 @@ describe('career morale between matches', () => {
   })
 
   it('applies a decisive result to one subsequent career match only', () => {
-    const decisive = match('loss', 'opponent', { player: 0, opponent: 2 })
+    const decisive = match('loss', 'opponent', { rounds: { player: 0, opponent: 2 } })
     expect(careerMoraleFor(profile(decisive), 'kurapika')?.kind).toBe('apprehension')
     expect(
       careerMoraleFor({ ...profile(decisive), moraleSeen: [decisive.id] }, 'kurapika'),

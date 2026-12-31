@@ -1,13 +1,13 @@
 import * as THREE from 'three'
 import type { VictoryContext, VictoryDriver } from './types'
-import { createKurapikaChainModel } from '../kurapikaChainModel'
+import { createKurapikaChainModel } from '@black-whale/clash/kurapikaChainModel'
 import { scarletEyes } from './kurapikaEyes'
 import { kurapikaJudgmentPose, JUDGMENT_IMPLANT, JUDGMENT_BREACH } from './kurapikaJudgmentPose'
 import type { KurapikaJudgmentPose } from './kurapikaJudgmentPose'
 import { createJudgmentHeart } from './kurapikaJudgmentHeart'
 import { victoryPortrait, victoryShot } from './camera'
 import { visibleVictoryBounds } from './bodyBounds'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function judgmentCamera(context: VictoryContext, pose: KurapikaJudgmentPose) {
   const { age, hero, victim } = context

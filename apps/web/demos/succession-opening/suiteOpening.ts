@@ -10,7 +10,7 @@ import {
   stage,
   emperorEyes,
 } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 export const suiteId = 'tier-1-royal-residential-sector-room-1014-living'
 
 const ease = T.MathUtils.smoothstep

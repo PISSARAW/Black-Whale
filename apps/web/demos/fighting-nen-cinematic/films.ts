@@ -1,6 +1,6 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
-import type { FightStageId } from '../../src/lib/fighting/stages'
-import type { FighterId } from '../../src/lib/fighting/types'
+import type { FightStageId } from '@black-whale/clash/stages'
+import type { FighterId } from '@black-whale/clash/types'
 
 /**
  * Victory films as the illustration: every shot is a real KO followed by the engine's own

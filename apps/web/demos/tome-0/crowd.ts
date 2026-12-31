@@ -4,8 +4,8 @@ import {
   buildSupporting,
   type SupportingDesign,
   type CostumeContext,
-} from '../sarasa/meteor-city/cast/castModel'
-import type { HairStyle, Signature } from '../../src/lib/tour/humanProfiles'
+} from '../../src/lib/scenery/meteor-city/cast/castModel'
+import type { HairStyle, Signature } from '@black-whale/scene-kit/tour/humanProfiles'
 import { settleOn } from '../succession-opening/onirique/contact'
 import { clanTunic } from './supporting'
 

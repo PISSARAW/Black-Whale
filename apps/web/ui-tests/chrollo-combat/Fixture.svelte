@@ -8,10 +8,10 @@
     performMove,
     performAuraAttack,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
   type Mode = 'palm' | 'knife' | 'kick' | 'closed' | 'duel'
   const labels: Record<Mode, string> = {

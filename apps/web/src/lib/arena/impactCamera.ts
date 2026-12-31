@@ -1,7 +1,7 @@
-import { impactPresentation } from '../fighting/fightImpactPresentation'
-import { moveById } from '../fighting/movesets'
+import { impactPresentation } from '@black-whale/clash/fightImpactPresentation'
+import { moveById } from '@black-whale/clash/movesets'
 import type { CombatSide, CombatState } from '../combat/types'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const FRAME_RATE = 60
 

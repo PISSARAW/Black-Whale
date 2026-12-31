@@ -1,23 +1,29 @@
-import { decodeFightSnapshot, encodeFightSnapshot } from './fightReplaySnapshot'
+import { decodeFightSnapshot, encodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
 import * as THREE from 'three'
-import { createBlackVoiceScene } from './blackVoiceScene'
+import { createBlackVoiceScene } from '@black-whale/clash/blackVoiceScene'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { privatePvpState } from './pvp/view'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { applyPvpCommand } from './pvp/commands'
-import { blackVoiceAi } from './blackVoiceAi'
-import { advanceBlackVoice } from './blackVoiceFrame'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { resolveFightOutcome } from './fightOutcome'
+import { blackVoiceAi } from '@black-whale/clash/blackVoiceAi'
+import { advanceBlackVoice } from '@black-whale/clash/blackVoiceFrame'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { panelReplayCommand } from './fightReplayPanels'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 function ready(side: FightSide = 'player'): FightState {
   const base = beginFight(

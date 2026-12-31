@@ -1,5 +1,5 @@
 import type * as THREE from 'three'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface TourRenderContext {
   delta: number

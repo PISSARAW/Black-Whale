@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { guardHand, lowerGuardForProp } from './personalGuardStaging'
 import { groundVictoryActor } from './actors'
 import { localToHead } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { nativeVictoryFall, victoryFallTrajectory } from './nativeFall'
 import { mizaistomBeat, MIZAISTOM_TIMING } from './mizaistomTrack'
 

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { placeKuroroFoot } from './kuroroFootPlacement'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils
 

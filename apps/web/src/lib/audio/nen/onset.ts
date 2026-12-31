@@ -1,5 +1,5 @@
 import type { Graph } from '../ambient'
-import { noiseBuffer } from '../hatsu/synth'
+import { noiseBuffer } from '@black-whale/scene-kit/audio/hatsu/synth'
 
 /**
  * The two edges of the veil: the world closing, and the world coming back.

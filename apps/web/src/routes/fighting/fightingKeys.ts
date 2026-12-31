@@ -1,4 +1,4 @@
-import type { AttackKind, FightInput, MoveAction } from '$lib/fighting/types'
+import type { AttackKind, FightInput, MoveAction } from '@black-whale/clash/types'
 
 /**
  * 8-button keyboard layout:

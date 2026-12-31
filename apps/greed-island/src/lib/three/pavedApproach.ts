@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import type { Point } from '../geography'
-import { offset } from '../placeLayout'
+import type { Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { Building } from '../worldBuildings'
 import { buildingFoundationHeight, groundHeight } from './terrainSurface'
 

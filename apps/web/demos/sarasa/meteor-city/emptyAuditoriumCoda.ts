@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { buildAuditorium } from './auditorium'
+import { buildAuditorium } from '../../../src/lib/scenery/meteor-city/auditorium'
 import { box, tape } from './openingSet'
 
 const fps = 24

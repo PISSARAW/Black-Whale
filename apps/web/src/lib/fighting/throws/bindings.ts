@@ -1,13 +1,13 @@
-import { createKurapikaChainModel } from '../kurapikaChainModel'
+import { createKurapikaChainModel } from '@black-whale/clash/kurapikaChainModel'
 import { createBungeeStrand } from '../bungeeStrandScene'
-import { chainFinger } from '../kurapikaChainAnchors'
-import { hisokaHand, hisokaChest } from '../hisokaEffectAnchors'
-import { kurapikaNenVisible } from '../kurapikaAccentScene'
-import { signatureNenAvailable } from './selection'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { FightState } from '../types'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import { chainFinger } from '@black-whale/clash/kurapikaChainAnchors'
+import { hisokaHand, hisokaChest } from '@black-whale/clash/hisokaEffectAnchors'
+import { kurapikaNenVisible } from '@black-whale/clash/kurapikaAccentScene'
+import { signatureNenAvailable } from '@black-whale/clash/throws/selection'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { FightState } from '@black-whale/clash/types'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 export function createThrowBindings(options: EffectSceneOptions) {
   const chain = createKurapikaChainModel(options.THREE)

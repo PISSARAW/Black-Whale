@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import { cityMap, cityPlanLabel } from './cityMap'
-  import { aspect, type Point } from './geography'
+  import { aspect, type Point } from '@black-whale/island-kit/geography'
 
   let {
     town,

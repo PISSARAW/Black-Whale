@@ -1,14 +1,14 @@
-import { createFight } from '../../src/lib/fighting/engine'
+import { createFight } from '@black-whale/clash/engine'
 import { createFightMatchRuntime } from '../../src/lib/fighting/fightMatchRuntime'
 import { executeReplayPacket } from '../../src/lib/fighting/fightReplayCommands'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import {
   REPLAY_FIGHTERS,
   type ReplayFighter,
   type ReplayCommand,
-} from '../../src/lib/fighting/fightReplayTypes'
-import { EMPTY_INPUT } from '../../src/lib/fighting/types'
+} from '@black-whale/clash/fightReplayTypes'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 export function distribution(samples: number[]) {
   const sorted = samples.slice().sort((a, b) => a - b)
@@ -32,8 +32,7 @@ export function benchmarkEngine(count = 1800) {
       let state = fresh(id)
       runtime.begin(state)
       state = runtime.apply(state, { kind: 'start' })
-      const samples: number[] = []
-      for (let i = 0; i < count + 300; i++) {
+      function resumeRound() {
         if (state.phase === 'finished') {
           if (!state.matchWinner) state = runtime.apply(state, { kind: 'round' })
           else {
@@ -42,16 +41,11 @@ export function benchmarkEngine(count = 1800) {
             state = runtime.apply(state, { kind: 'start' })
           }
         }
-        const commands: ReplayCommand[] = []
-        if (i % 40 === 0)
-          commands.push({
-            kind: 'move',
-            side: 'player',
-            action: i % 80 === 0 ? 'heavy' : 'light',
-            input: 0,
-          })
-        if (i % 90 === 0)
-          commands.push({ kind: 'move', side: 'opponent', action: 'ranged', input: 0 })
+      }
+      const samples: number[] = []
+      for (let i = 0; i < count + 300; i++) {
+        resumeRound()
+        const commands = commandsAt(i)
         for (const command of commands) runtime.enqueue(state, command)
         const start = performance.now()
         state = runtime.advance(
@@ -91,4 +85,17 @@ export function referencePacket(state: ReturnType<typeof fresh>, tick: number) {
     packReplayInput({ ...EMPTY_INPUT, left: true }),
     commands,
   ])
+}
+
+function commandsAt(i: number) {
+  const commands: ReplayCommand[] = []
+  if (i % 40 === 0)
+    commands.push({
+      kind: 'move',
+      side: 'player',
+      action: i % 80 === 0 ? 'heavy' : 'light',
+      input: 0,
+    })
+  if (i % 90 === 0) commands.push({ kind: 'move', side: 'opponent', action: 'ranged', input: 0 })
+  return commands
 }

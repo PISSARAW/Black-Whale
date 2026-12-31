@@ -1,7 +1,7 @@
 import { theShip } from '$lib/tour/blueprint'
 import { grilleBars, structureFootprint } from '$lib/tour/geometry'
 import { BEYOND_CELL, BEYOND_SPACES, BEYOND_WATCH } from '$lib/tour/prisonView'
-import type { Polygon, Vec2 } from '$lib/tour/types'
+import type { Polygon, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const PRISON_VIEWBOX = { width: 800, height: 600 }
 export const PRISON_SCALE = 80

@@ -1,8 +1,8 @@
 import { Box3, Vector3 } from 'three'
-import { levelFightFoot } from '../fightFootContact'
-import { reachFightFoot } from '../fightFootReach'
+import { levelFightFoot } from '@black-whale/clash/fightFootContact'
+import { reachFightFoot } from '@black-whale/clash/fightFootReach'
 import { groundVictoryActor } from './actors'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import type { VictoryActor, VictoryContext } from './types'
 
 const UP = new Vector3(0, 1, 0)

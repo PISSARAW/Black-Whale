@@ -6,12 +6,12 @@
   import FightMoveList from '$lib/components/fighting/FightMoveList.svelte'
   import { createCombatSchool, advanceCombatSchool } from '$lib/fighting/combatSchool'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { createCombatRouteFight } from '$lib/fighting/combatRouteFight'
-  import { combatRoute, combatRoutesFor } from '$lib/fighting/combatRoutes'
-  import { DUEL_COMBO_FIGHTERS } from '$lib/fighting/duelComboProfiles'
+  import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+  import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
+  import { DUEL_COMBO_FIGHTERS } from '@black-whale/clash/duelComboProfiles'
   import { FIGHT_CONTROLS_CONTEXT } from '$lib/fighting/fightControlHints'
   import { defaultBindings } from '$lib/fighting/fightInputBindings'
-  import { EMPTY_INPUT, type FightState, type FighterId } from '$lib/fighting/types'
+  import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
   const school = createCombatSchool()
   const match = createFightMatchRuntime(undefined, { record: false })

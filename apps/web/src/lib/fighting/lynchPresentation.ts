@@ -1,7 +1,7 @@
-import { fighterDefinition } from './roster'
-import { canAskLynchQuestion } from './lynchRules'
-import type { LynchReply } from './lynchTypes'
-import type { FightState } from './types'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { canAskLynchQuestion } from '@black-whale/clash/lynchRules'
+import type { LynchReply } from '@black-whale/clash/lynchTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 export function lynchReplyText(reply: LynchReply, language: 'fr' | 'en'): string {
   const fr = language === 'fr'

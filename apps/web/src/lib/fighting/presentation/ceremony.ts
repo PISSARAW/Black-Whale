@@ -1,6 +1,6 @@
 import { characterLine } from './dialogues'
 import { rivalLine } from './rivals'
-import type { FightSide, FightState } from '../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 export function introduction(state: FightState, language: 'fr' | 'en', side: FightSide): string {
   return (
     rivalLine({

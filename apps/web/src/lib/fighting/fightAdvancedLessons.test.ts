@@ -4,11 +4,11 @@ import { createLessonFight, initialLessonProgress, observeLesson } from './fight
 import { FIGHT_LESSONS, FIGHT_CURRICULUM } from './fightLessons'
 import { ADVANCED_FIGHT_LESSONS, type AdvancedLessonId } from './fightAdvancedLessons'
 import { createFightLessons } from './fightLessonController'
-import { performTrainingAction } from './trainingAction'
-import { tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { attackPhase } from './frameData'
-import { EMPTY_INPUT, type FightInput, type MoveAction } from './types'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightInput, type MoveAction } from '@black-whale/clash/types'
 
 function run(id: AdvancedLessonId) {
   let state = createLessonFight(id),

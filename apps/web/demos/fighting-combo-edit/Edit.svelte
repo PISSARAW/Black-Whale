@@ -1,9 +1,9 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { fighterAuraHex } from '$lib/fighting/auraColours'
-  import type { FightStageId } from '$lib/fighting/stages'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { fighterAuraHex } from '@black-whale/clash/auraColours'
+  import type { FightStageId } from '@black-whale/clash/stages'
   import { jCombo, type ComboClip } from './jCombo'
   import { lineup } from './lineup'
   import { buildTimeline, type Shot } from './timeline'

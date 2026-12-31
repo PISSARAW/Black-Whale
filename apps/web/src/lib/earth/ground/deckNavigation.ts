@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { theShip, spaceAt, type TierPlan } from '../../tour/blueprint'
-import type { Space } from '../../tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { XY } from '../types'
 import { smooth } from '../urban/approach'
 import { deckChart, nearestSpace } from './shipPlan'

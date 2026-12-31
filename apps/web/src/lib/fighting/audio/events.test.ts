@@ -1,14 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import { transitionNen, type NenTechniqueAction } from '@black-whale/nen-engine'
-import { beginFight, createFight, nextRound, performAttack, tickFight } from '../engine'
-import { advanceEmperorClock, toggleEmperorTime } from '../kurapikaActions'
-import { FIGHTING_ROSTER } from '../roster'
-import { FIGHT_STAGES } from '../stages'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState, type FightNenZone } from '../types'
-import { fightSoundEvents } from './events'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { advanceEmperorClock, toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightState,
+  type FightNenZone,
+} from '@black-whale/clash/types'
+import { fightSoundEvents } from '@black-whale/clash/audio/events'
 import { HATSU_RECIPES } from './hatsu'
 import { FIGHTER_SOUNDS } from './profiles'
-import { combatPressure, STAGE_SOUNDS } from './stages'
+import { combatPressure, STAGE_SOUNDS } from '@black-whale/clash/audio/stages'
 
 const fighting = () => beginFight(createFight('kurapika', 'hisoka'))
 const kinds = (before: FightState, after: FightState) =>

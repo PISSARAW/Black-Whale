@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { buildFounder } from '../../meteor-city/cast/castModel'
-import { foundersKuroro } from '../../meteor-city/cast/foundersKuroro'
+import { buildFounder } from '../../../../src/lib/scenery/meteor-city/cast/castModel'
+import { foundersKuroro } from '../../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
 import { addInvitationActor } from '../../meteor-city/openingInvitationStreet'
 import { childPortrait } from './projection-portraits'
 

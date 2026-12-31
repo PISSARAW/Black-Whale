@@ -8,19 +8,23 @@ import {
   shellWalls,
   type Building,
 } from '../worldBuildings'
-import type { buildingPassage } from '../worldPassages'
-import { fishShop, princessHall, streetInterior } from '../streetInteriors'
-import { amandine, antokibaInterior, wigAndPen } from '../antokibaInteriors'
-import { antokibaExchange, exchangeInterior, masadoraExchange } from '../exchangeInteriors'
-import { civicInterior, commonHouse, portOffice } from '../civicInteriors'
-import { goreinuRestaurant } from '../narrativeInteriors'
+import type { buildingPassage } from '@black-whale/island-kit/worldPassages'
+import { fishShop, princessHall, streetInterior } from '@black-whale/island-kit/streetInteriors'
+import { amandine, antokibaInterior, wigAndPen } from '@black-whale/island-kit/antokibaInteriors'
+import {
+  antokibaExchange,
+  exchangeInterior,
+  masadoraExchange,
+} from '@black-whale/island-kit/exchangeInteriors'
+import { civicInterior, commonHouse, portOffice } from '@black-whale/island-kit/civicInteriors'
+import { goreinuRestaurant } from '@black-whale/island-kit/narrativeInteriors'
 import { buildLiveGoreinuRestaurant, goreinuTrim, goreinuWall } from './liveGoreinuRestaurant'
-import { caveau, spellShop } from '../shopInteriors'
-import { doriasCasino, grandInterior, limeiroCastle } from '../grandInteriors'
-import { bopoboBar, elenaTower, harborInterior } from '../harborInteriors'
+import { caveau, spellShop } from '@black-whale/island-kit/shopInteriors'
+import { doriasCasino, grandInterior, limeiroCastle } from '@black-whale/island-kit/grandInteriors'
+import { bopoboBar, elenaTower, harborInterior } from '@black-whale/island-kit/harborInteriors'
 import { addAtlasCastleExterior, atlasFurniture, atlasShopfront } from './atlasRoomModels'
 import { markAtlasModel } from './atlasPlacement'
-import { buildPlayableChamber } from './atlasPlaces/salle-eta'
+import { buildPlayableChamber } from '@black-whale/island-kit/three/atlasPlaces/salle-eta'
 import { buildTower, clearEtaPassage } from './atlasPlaces/shiso'
 import { buildEtaStair } from './etaStair'
 import { interiorPortal } from './interiorPortals'
@@ -61,7 +65,7 @@ import {
   officeWall,
 } from './liveCivicInteriors'
 import { buildLiveCaveau, buildLiveSpellShop } from './liveShops'
-import { box, guideSign } from './props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { furnishInterior } from './sectors/rooms'
 import { sectorSpace } from './sectors/space'
 import { buildingFoundationHeight, foundationHeight, worldPoint } from './terrainSurface'

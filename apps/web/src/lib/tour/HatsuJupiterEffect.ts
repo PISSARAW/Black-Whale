@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import type { TourFlash } from './apparitions'
-import { buildMangaPropApparition } from './apparitionMangaPropView'
-import { batchNenModel } from './nenModelBatch'
+import { buildMangaPropApparition } from '@black-whale/scene-kit/tour/apparitionMangaPropView'
+import { batchNenModel } from '@black-whale/scene-kit/tour/nenModelBatch'
 
 /** Jupiter exists during the impact, not as a permanent sphere beside its user. */
 export class HatsuJupiterEffect {

@@ -12,7 +12,7 @@
  * `hunter/inspect.ts` worth having and what stops "lay one in every doorway"
  * from being the whole game.
  */
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { consumeAura, liveOf, type Ledger, type Placement } from './placed'
 
 export const ENTRAVE_COST = 25

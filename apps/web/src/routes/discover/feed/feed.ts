@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 export const kinds = ['chapter', 'film', 'theory'] as const
 export type Kind = (typeof kinds)[number]

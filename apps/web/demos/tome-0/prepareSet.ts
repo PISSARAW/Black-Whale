@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { clone as cloneRig } from 'three/addons/utils/SkeletonUtils.js'
 import { place } from './places'
-import { type XYZ } from './forms'
+import { type XYZ } from '../../src/lib/scenery/kurta/forms'
 import { extra, files, views } from './sets'
 export function prepareSet({
   scene,

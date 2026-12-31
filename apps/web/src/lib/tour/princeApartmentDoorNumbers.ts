@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import type { AnimatedDoorLeaf } from './doorAnimator'
 import { TIER_1_PALETTE, type DoorPlacement } from './doorDetailSurface'
-import type { Doorway } from './types'
+import type { Doorway } from '@black-whale/scene-kit/tour/types'
 
 const FRONT_CORRIDOR = /^tier-1-princes-front-corridor-(port|starboard)$/
 const APPROACH = /^tier-1-royal-residential-approach-10(0[1-9]|1[0-4])$/

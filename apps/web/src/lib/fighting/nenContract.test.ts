@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
-import { judgmentNenContract } from './judgmentRules'
-import { moonlightNenContract, MOONLIGHT_CLAUSES } from './moonlightClauses'
-import { nenContractBreached, validateNenContract } from './nenContract'
-import { seiyakuNenContract, type SeiyakuKind } from './seiyaku'
+import { createFight } from '@black-whale/clash/engine'
+import { judgmentNenContract } from '@black-whale/clash/judgmentRules'
+import { moonlightNenContract, MOONLIGHT_CLAUSES } from '@black-whale/clash/moonlightClauses'
+import { nenContractBreached, validateNenContract } from '@black-whale/clash/nenContract'
+import { seiyakuNenContract, type SeiyakuKind } from '@black-whale/clash/seiyaku'
 
 describe('shared Nen contracts', () => {
   it('validates every shipped Moonlight and Seiyaku definition', () => {

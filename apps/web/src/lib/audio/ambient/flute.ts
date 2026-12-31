@@ -1,4 +1,4 @@
-import { hatsuAudioGraph, midiToHz, voice } from './mixer'
+import { hatsuAudioGraph, midiToHz, voice } from '@black-whale/scene-kit/audio/ambient/mixer'
 
 /**
  * Melody's flute, one degree per solfège syllable: A natural minor, so a score

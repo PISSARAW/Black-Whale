@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const COURT_MAHOGANY = 0x3a2318
 export const COURT_WALNUT = 0x4a3222

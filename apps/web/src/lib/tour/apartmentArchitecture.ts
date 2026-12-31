@@ -3,7 +3,7 @@ import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { floorOf, ceilingOf, type TierPlan } from './blueprint'
 import { clipSegment, plateSeams } from './geometry'
 import { appearanceOf } from './roomAppearance'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 interface Context {
   into: BanquetDetailBuilder

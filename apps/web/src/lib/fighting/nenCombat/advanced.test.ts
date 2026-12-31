@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from '../engine'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
 import {
   applyAuraContext,
   auraFlowRate,
   nenDamageFactor,
   nenAttackFactor,
   isCriticalAuraStrike,
-} from '../nen'
-import { EMPTY_INPUT, type FightProjectile } from '../types'
-import { commitProjectileNen, advanceProjectileNen } from '../nenProjectiles'
-import { gyoSight, perceivesProjectile } from '../nenPerception'
-import { readAura } from './reading'
-import { regionalDefence, shuGuardFactor } from './protection'
+} from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightProjectile } from '@black-whale/clash/types'
+import { commitProjectileNen, advanceProjectileNen } from '@black-whale/clash/nenProjectiles'
+import { gyoSight, perceivesProjectile } from '@black-whale/clash/nenPerception'
+import { readAura } from '@black-whale/clash/nenCombat/reading'
+import { regionalDefence, shuGuardFactor } from '@black-whale/clash/nenCombat/protection'
 import { sampleGamepad, type FightPad } from '../fightGamepad'
 const apply = (f: ReturnType<typeof createFight>['player'], input: Partial<typeof EMPTY_INPUT>) =>
   applyAuraContext(f, { ...EMPTY_INPUT, ...input })

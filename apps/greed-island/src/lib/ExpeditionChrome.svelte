@@ -7,9 +7,9 @@
   import { describePlace, type Expedition, type nearbyPlace } from './island'
   import { distance, type Point } from './terrain'
   import type { IslandEffect } from './interactionEffect'
-  import { localLandmarks } from './localLandmarks'
+  import { localLandmarks } from '@black-whale/island-kit/localLandmarks'
   import { urbanWardAt } from './urbanLayout'
-  import { worldSites } from './worldPassages'
+  import { worldSites } from '@black-whale/island-kit/worldPassages'
   import type { SectorEntry } from './sectorAtlas'
 
   let {

@@ -1,7 +1,7 @@
 import { ceilingOf, floorOf } from './blueprint'
 import { isCineplexHallOpening } from './cineplexHallLayout'
 import { DOOR_HEIGHT } from './geometry'
-import type { Space, Tier, Provenance } from './types'
+import type { Space, Tier, Provenance } from '@black-whale/scene-kit/tour/types'
 
 const banquetZones = new Set(['tier-1-banquet-hall', 'tier-1-banquet-hall-service-end'])
 

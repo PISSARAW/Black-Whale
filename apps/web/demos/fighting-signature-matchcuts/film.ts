@@ -3,14 +3,14 @@ import {
   createSignatureFight,
   playSignatureCombo,
 } from '../../src/lib/fighting/signatureComboRunner'
-import { COMBAT_FIGHTERS } from '../../src/lib/fighting/combatRoutes'
-import { fighterDefinition } from '../../src/lib/fighting/roster'
-import { fighterKeyedMove } from '../../src/lib/fighting/fighterKeyedMove'
-import { attackData } from '../../src/lib/fighting/frameData'
-import { moveById } from '../../src/lib/fighting/movesets'
-import { sampleTimeline } from '../../src/lib/fighting/keyPoseTimeline'
-import type { FightPose } from '../../src/lib/fighting/fightPose'
-import type { FightState } from '../../src/lib/fighting/types'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveById } from '@black-whale/clash/movesets'
+import { sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import type { FightPose } from '@black-whale/clash/fightPose'
+import type { FightState } from '@black-whale/clash/types'
 
 export const FPS = 30
 export const BEAT = 12

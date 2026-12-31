@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { reactTo, canMeet } from './encounter'
-  import type { CastCharacter } from './types'
+  import type { CastCharacter } from '@black-whale/island-kit/cast/types'
   import { castInteractionLine, castPreviewLine, playCastAudio, stopCastAudio } from './voice'
 
   let { character, version }: { character: CastCharacter; version: number } = $props()

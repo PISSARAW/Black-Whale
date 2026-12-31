@@ -1,6 +1,6 @@
 import { hatsuAudioGraph } from '../ambient'
 
-import { rush, startsAt, swept } from './synth'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
 
 // ── The chain ─────────────────────────────────────────────────────────────
 //

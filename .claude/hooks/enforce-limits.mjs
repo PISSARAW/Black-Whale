@@ -13,16 +13,8 @@ const MAX_LINES = 500
 const WARN_LINES = 420
 const ROOT = process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
 
-// Le code applicatif, et lui seul.
-const IN_SCOPE = /^(apps\/[^/]+\/src\/|packages\/[^/]+\/src\/).*\.(ts|js|svelte)$/
-
-// Déclaratif, pas logique : long pour une raison inoffensive (voir eslint.config.js).
-const EXEMPT = [
-  /^apps\/[^/]+\/src\/lib\/i18n\/messages\//,
-  /^apps\/[^/]+\/src\/lib\/assets\/maps\//,
-  /\.(test|spec)\.ts$/,
-  /\.gen\.ts$/,
-]
+const IN_SCOPE =
+  /^(apps\/[^/]+\/src\/|packages\/[^/]+\/src\/|tests\/).*\.(ts|js|svelte|css|glsl|html)$/
 
 const RULES = [
   '≤ 500 lignes brutes par fichier',
@@ -70,7 +62,9 @@ function remind(context) {
 }
 
 function countLines(text) {
-  return text.length === 0 ? 0 : text.split('\n').length
+  if (!text) return 0
+  const lines = text.split(/\r\n|[\n\r]/)
+  return lines.length - Number(lines.at(-1) === '')
 }
 
 let input
@@ -85,7 +79,7 @@ const target = input.tool_input?.file_path
 if (!target || (tool !== 'Write' && tool !== 'Edit')) pass()
 
 const rel = isAbsolute(target) ? relative(ROOT, target) : target
-if (!IN_SCOPE.test(rel) || EXEMPT.some((re) => re.test(rel))) pass()
+if (!IN_SCOPE.test(rel)) pass()
 
 const exists = existsSync(target)
 const current = exists ? countLines(readFileSync(target, 'utf8')) : 0
@@ -118,7 +112,7 @@ if (delta > 0 && projected > MAX_LINES) {
   deny(
     `ADR-002 — ${rel} est à ${current} lignes (borne ${MAX_LINES}) et cet edit en ajoute ` +
       `${delta}. Un fichier hors-borne ne grossit pas. ${HOW} ` +
-      `Si le fichier repasse sous ${MAX_LINES}, retire son entrée du cliquet dans eslint.config.js.`,
+      `Extraire une responsabilité dans un module et conserver le contrat public.`,
   )
 }
 

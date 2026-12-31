@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { displayedDocumentText, advancePaperTextures } from './paperTexture'
+import { displayedDocumentText, advancePaperTextures } from '@black-whale/clash/paperTexture'
 import {
   paperSetup,
   paperCommand,
@@ -9,9 +9,9 @@ import {
   note,
   paperId,
 } from './paperDocumentTestSetup'
-import { privatePvpState } from './pvp/view'
-import { applyAuraContext } from './nen'
-import { EMPTY_INPUT } from './types'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('Texture Surprise on existing paper', () => {
   it('changes visible writing after the real cast while preserving the original ink and body disguise', () => {

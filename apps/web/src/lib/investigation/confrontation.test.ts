@@ -9,8 +9,10 @@ const copy = confrontationCopy('fr')
 const confront = (
   witnessIds: string[],
   discoveredEvidenceIds: string[],
-  confrontations: ConfrontationDefinition[] = rules,
-  locale: 'fr' | 'en' = 'fr',
+  {
+    confrontations = rules,
+    locale = 'fr',
+  }: { confrontations?: ConfrontationDefinition[]; locale?: 'fr' | 'en' } = {},
 ) =>
   confrontWitnesses({
     witnessIds,
@@ -44,32 +46,35 @@ describe('witness confrontation', () => {
         incompleteFinding: 'I',
       },
     ]
-    expect(confront(['b', 'a'], ['x'], other)).toMatchObject({
+    expect(confront(['b', 'a'], ['x'], { confrontations: other })).toMatchObject({
       tone: 'deduction',
       evidenceIds: ['y'],
       title: 'T',
     })
-    expect(confront(['b', 'a'], [], other).finding).toBe('I')
-    expect(confront(['loberry', 'furykov'], ['loberry-vision'], other).tone).toBe('insufficient')
+    expect(confront(['b', 'a'], [], { confrontations: other }).finding).toBe('I')
+    expect(
+      confront(['loberry', 'furykov'], ['loberry-vision'], { confrontations: other }).tone,
+    ).toBe('insufficient')
   })
 
   it('speaks the visitor’s language', () => {
-    const result = confront(
-      ['bill', 'sakata'],
-      ['bill-testimony'],
-      elevenSecondsConfrontations('en'),
-      'en',
-    )
+    const result = confront(['bill', 'sakata'], ['bill-testimony'], {
+      confrontations: elevenSecondsConfrontations('en'),
+      locale: 'en',
+    })
     expect(result).toMatchObject({ tone: 'corroboration', title: 'Corroborated observation' })
   })
 
   it('says why nothing came of it in the visitor’s language', () => {
-    expect(confront(['bill'], [], rules, 'en').title).toBe('Two statements required')
-    expect(confront(['bill', 'belerainte'], [], rules, 'en').title).toBe(
+    expect(confront(['bill'], [], { locale: 'en' }).title).toBe('Two statements required')
+    expect(confront(['bill', 'belerainte'], [], { locale: 'en' }).title).toBe(
       'No exploitable contradiction',
     )
     expect(
-      confront(['loberry', 'furykov'], [], elevenSecondsConfrontations('en'), 'en'),
+      confront(['loberry', 'furykov'], [], {
+        confrontations: elevenSecondsConfrontations('en'),
+        locale: 'en',
+      }),
     ).toMatchObject({
       title: 'Incomplete statements',
       finding: 'First question Loberry about the doll and a witness about the creatures.',

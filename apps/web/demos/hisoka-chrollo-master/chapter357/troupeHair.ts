@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { kurapikaLock, type HairLock } from '$filmTour/tour/kurapikaGeometry'
 import { mergeHumanDetails } from '$filmTour/tour/humanDetailGeometry'
-import { flat } from '../set'
+import { flat } from '../../../src/lib/scenery/arena/set'
 
 interface HairSection extends HairLock {
   shade: number

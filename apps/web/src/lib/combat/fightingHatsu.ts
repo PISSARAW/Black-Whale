@@ -1,5 +1,5 @@
-import { moveForSlot } from '../fighting/movesets'
-import type { FighterId, MoveSlot } from '../fighting/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 import type { ArenaHatsuEffect, BodyZone, CombatAction, CombatState } from './types'
 
 type FightingMoveAction = Extract<CombatAction, { type: 'FIGHTING_MOVE' }>

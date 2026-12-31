@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { modelKit, type Point, INK } from '../../src/lib/tour/nenModelPrimitives'
-import { group } from './forms'
+import { modelKit, type Point, INK } from '@black-whale/scene-kit/tour/nenModelPrimitives'
+import { group } from '../../src/lib/scenery/kurta/forms'
 
 const leather = 0x5c3326,
   edge = 0xa46939,
@@ -47,15 +47,15 @@ function taper(m: T.Mesh, axis: 'y' | 'z') {
 export function mount(
   ...[p, pack, x, z, yaw]: [p: T.Object3D, pack: boolean, x: number, z: number, yaw: number]
 ) {
-  const root = group(p, pack ? 'Monture de bât' : 'Monture de selle', x, 0, z)
+  const root = group(p, pack ? 'Monture de bât' : 'Monture de selle', [x, 0, z])
   root.rotation.y = yaw
   root.userData = { role: pack ? 'bat' : 'selle', rig: 'Tour · oiseau', height: 3.05 }
   const glow = (color: number) => new T.MeshBasicMaterial({ color })
   const kit = modelKit({ THREE: T, root, glow, skin: glow(0xffffff) })
   const shades = new Map<number, T.MeshLambertMaterial>()
-  const body = group(root, 'Bassin', 0, 1.34, 0),
-    neck = group(body, 'Cou', 0, 0.19, 0.53)
-  const head = group(neck, 'Tête', 0, 0.98, 0.275)
+  const body = group(root, 'Bassin', [0, 1.34, 0]),
+    neck = group(body, 'Cou', [0, 0.19, 0.53])
+  const head = group(neck, 'Tête', [0, 0.98, 0.275])
   const pale = pack ? 0xf0dfbb : 0xffedc4,
     base = pack ? 0x9e8067 : 0xd19a58
   const plumage = pack
@@ -112,7 +112,7 @@ export function mount(
     ]),
   )
   oval(head, 'Crâne', pale, [0, 0, 0], [0.27, 0.289, 0.315])
-  const beak = group(head, 'Bec', 0, -0.019, 0.199)
+  const beak = group(head, 'Bec', [0, -0.019, 0.199])
   surface(
     beak,
     'Mandibule supérieure',
@@ -166,7 +166,7 @@ export function mount(
       tuft.rotation.z = s * 0.32
       tuft.rotation.y = s * a
     }
-    const wing = group(body, 'Aile ' + tag, s * 0.467, 0.095, 0.18)
+    const wing = group(body, 'Aile ' + tag, [s * 0.467, 0.095, 0.18])
     oval(wing, 'Couverture', plumage[1], [0, 0, -0.27], [0.202, 0.385, 0.698])
     for (let row = 0; row < 3; row++)
       for (let j = 0; j < 7; j++) {
@@ -186,9 +186,9 @@ export function mount(
         feather.rotation.x = -0.89 + 0.61 * t
         feather.rotation.y = s * (0.22 - 0.57 * t)
       }
-    const leg = group(body, 'Cuisse ' + tag, s * 0.29, -0.22, s * 0.112)
+    const leg = group(body, 'Cuisse ' + tag, [s * 0.29, -0.22, s * 0.112])
     oval(leg, 'Culotte', base, [0, -0.122, 0.023], [0.203, 0.325, 0.219])
-    const hock = group(leg, 'Jarret ' + tag, 0, -0.557, -0.118)
+    const hock = group(leg, 'Jarret ' + tag, [0, -0.557, -0.118])
     cord(leg, 'Tibiotarse', foot, 0.073, [
       [0, -0.13, 0.052],
       [0, -0.32, 0.031],
@@ -200,7 +200,7 @@ export function mount(
       [0, -0.23, 0.041],
       [0, -0.49, 0.112],
     ])
-    const toes = group(hock, 'Pied ' + tag, 0, -0.486, 0.112)
+    const toes = group(hock, 'Pied ' + tag, [0, -0.486, 0.112])
     for (let k = -1; k <= 1; k++) {
       const l = k === 0 ? 0.34 : 0.24
       cord(toes, 'Doigt', foot, 0.047, [
@@ -243,11 +243,11 @@ export function mount(
     ring.position.set(0, y, 0.15)
   }
   oval(neck, 'Médaillon', metal, [0, 0.532, 0.403], [0.072, 0.094, 0.026])
-  const saddle = group(body, 'Harnachement', 0, 0.542, -0.13)
+  const saddle = group(body, 'Harnachement', [0, 0.542, -0.13])
   oval(saddle, 'Tapis tissé', pack ? 0x835045 : 0x25565b, [0, -0.037, 0], [0.533, 0.134, 0.627])
   oval(saddle, 'Selle', leather, [0, 0.041, 0], [0.397, 0.107, 0.547])
-  group(saddle, 'Assise avant', 0, 0.152, 0.206)
-  group(saddle, 'Assise arrière', 0, 0.152, -0.227)
+  group(saddle, 'Assise avant', [0, 0.152, 0.206])
+  group(saddle, 'Assise arrière', [0, 0.152, -0.227])
   for (const s of [-1, 1]) {
     cord(saddle, 'Sangle', leather, 0.031, [
       [s * 0.21, 0.086, 0.12],

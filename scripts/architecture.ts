@@ -1,0 +1,95 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join, normalize } from 'node:path'
+import { preProcessFile } from 'typescript'
+
+const code = /\.(?:[cm]?[jt]sx?|svelte|css|html|glsl)$/
+const site =
+  /^(?:packages|tests|scripts)\/|^apps\/[^/]+\/(?:[^/]+$|(?:src|static|ui-tests|scripts|bench|build-tools)\/)/
+const filmFixtures =
+  /^apps\/web\/demos\/(?:fighting-showcase|fighting-camera-showcase|fighting-combo-edit)\//
+
+function isSource(path: string) {
+  return code.test(path) && (site.test(path) || filmFixtures.test(path))
+}
+
+function trackedFiles() {
+  const listing = execFileSync(
+    'git',
+    ['ls-files', '-co', '--exclude-standard', '-z', '--', 'apps', 'packages', 'tests', 'scripts'],
+    { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+  )
+  return listing.split('\0').filter((file) => file && existsSync(file))
+}
+
+const files = trackedFiles()
+export const sources = files.filter(isSource)
+export const scripts = sources.filter((path) => !/\.(css|glsl|html)$/.test(path))
+const owner = (path: string) => path.split('/').slice(0, 2).join('/')
+const text = (path: string) => readFileSync(path, 'utf8')
+
+const workspaces = new Map<string, string>()
+for (const file of files.filter((p) => /^(apps|packages)\/[^/]+\/package.json$/.test(p))) {
+  const { name } = JSON.parse(text(file)) as { name: string }
+  workspaces.set(name, owner(file))
+}
+
+function workspaceOf(file: string, specifier: string) {
+  if (specifier.startsWith('.'))
+    return owner(normalize(join(dirname(file), specifier)).replaceAll('\\', '/'))
+  if (specifier.startsWith('$lib/'))
+    return owner(file).startsWith('apps/') ? owner(file) : 'apps/$lib'
+  return workspaces.get(owner(specifier))
+}
+
+function imports(file: string) {
+  const source = text(file)
+  const code = file.endsWith('.svelte')
+    ? [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+        .map((match) => match[1])
+        .join('\n')
+    : source
+  return preProcessFile(code, true, true).importedFiles.map((dep) => dep.fileName)
+}
+
+function importsRenderer(file: string, specifier: string) {
+  if (!file.includes('/src/') || /\.(?:test|spec)\./.test(file)) return false
+  return specifier.split('/').includes('demos')
+}
+
+export function workspaceDependencies() {
+  const graph = new Map<string, Set<string>>()
+  const violations: string[] = []
+  for (const file of scripts.filter((p) => /^(apps|packages)\//.test(p))) {
+    const from = owner(file)
+    const edges = graph.get(from) ?? new Set<string>()
+    graph.set(from, edges)
+    for (const specifier of imports(file)) {
+      if (importsRenderer(file, specifier)) violations.push(file + ' → ' + specifier)
+      const to = workspaceOf(file, specifier)
+      if (!to || to === from) continue
+      if (to.startsWith('apps/')) violations.push(file + ' → ' + specifier)
+      if (to.startsWith('packages/')) edges.add(to)
+    }
+  }
+  return { graph, violations }
+}
+
+export function cycles(graph: Map<string, Set<string>>) {
+  const done = new Set<string>()
+  const stack: string[] = []
+  const paths: string[] = []
+  function visit(key: string) {
+    if (stack.includes(key)) {
+      paths.push([...stack.slice(stack.indexOf(key)), key].join(' → '))
+      return
+    }
+    if (done.has(key)) return
+    stack.push(key)
+    for (const dependency of graph.get(key) ?? []) visit(dependency)
+    stack.pop()
+    done.add(key)
+  }
+  for (const key of graph.keys()) visit(key)
+  return paths
+}

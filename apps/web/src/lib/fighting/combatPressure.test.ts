@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { withCombatPressure, wantsObservedGuard } from './combatPressure'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { withCombatPressure, wantsObservedGuard } from '@black-whale/clash/combatPressure'
 import { createFastController } from './qwen/execution'
-import { moveOpponent } from './opponentMovement'
-import { recoveryCounter } from './recoveryCounterAction'
-import { EMPTY_INPUT } from './types'
+import { moveOpponent } from '@black-whale/clash/opponentMovement'
+import { recoveryCounter } from '@black-whale/clash/recoveryCounterAction'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s observes pressure and guards the next string without escaping the current hitstun',

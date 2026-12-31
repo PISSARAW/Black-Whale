@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { readDataFile } from '$lib/server/data-files'
-import { readableEvent } from '$lib/server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { readShipUrlState } from '../ship/shipUrlState'
 import { readingList } from './reader.server'
 import { journeyUrl, matching, readFilters, resources, selectedStage } from './journeyReader'

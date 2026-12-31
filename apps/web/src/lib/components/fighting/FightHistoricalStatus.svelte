@@ -1,10 +1,13 @@
 <script lang="ts">
   import { useFightBindings } from '$lib/fighting/fightControlHints'
-  import { frontierBeat } from '$lib/fighting/heavensDeathMatch/chrolloPlan/phases'
-  import { hisokaPhase, type HisokaPhase } from '$lib/fighting/heavensDeathMatch/hisokaPlan/phases'
+  import { frontierBeat } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/phases'
+  import {
+    hisokaPhase,
+    type HisokaPhase,
+  } from '@black-whale/clash/heavensDeathMatch/hisokaPlan/phases'
   import { deathMatchView, type HisokaDeduction } from '$lib/fighting/heavensDeathMatch/knowledge'
-  import type { DeathMatchBeat } from '$lib/fighting/heavensDeathMatch/acts'
-  import type { DeathMatchState } from '$lib/fighting/heavensDeathMatch/scenario'
+  import type { DeathMatchBeat } from '@black-whale/clash/heavensDeathMatch/acts'
+  import type { DeathMatchState } from '@black-whale/clash/heavensDeathMatch/scenario'
 
   export let scenario: DeathMatchState
   export let language: 'fr' | 'en'

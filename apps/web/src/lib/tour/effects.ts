@@ -9,7 +9,7 @@ import {
 } from './hatsu'
 import { pointInPolygon } from './geometry'
 import { markedAt, POLARITY_PACE } from './targeting'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const MELT_STAGES = [1, 0.62, 0.3, 0.12]
 export function gasStep(world: TourWorld, ship: Ship): TourCastResult | null {

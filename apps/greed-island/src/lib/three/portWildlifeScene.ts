@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import { port, type Point } from '../geography'
+import { port, type Point } from '@black-whale/island-kit/geography'
 import { cormorantSites, portCormorant } from '../portWildlife'
 import { distance } from '../terrain'
 import { cormorantWake, harborCormorant } from './harborCormorant'

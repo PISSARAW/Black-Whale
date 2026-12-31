@@ -19,7 +19,7 @@
   import type { Encounter } from './encounters'
   import PlayerSelect from './PlayerSelect.svelte'
   import Seo from '$lib/components/Seo.svelte'
-  import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+  import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
   import { goto } from '$app/navigation'
   import type { createViewer, Heading } from './viewer'
 

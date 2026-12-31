@@ -1,5 +1,5 @@
-import { profile } from './supportingProfile'
-import type { CastDetails } from './types'
+import { profile } from '@black-whale/island-kit/cast/supportingProfile'
+import type { CastDetails } from '@black-whale/island-kit/cast/types'
 
 export const islandNpcProfiles: Record<string, CastDetails> = {
   'Ange invoqué par la carte de soin': profile('Chapter_182', [

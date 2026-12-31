@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { canBurst } from '$lib/fighting/fightBurst'
+  import { canBurst } from '@black-whale/clash/fightBurst'
   import {
     onOf,
     onRageReady,
     ON_RAGE_GRUDGE,
     ON_RAGE_HEALTH_PERCENT,
-  } from '$lib/fighting/onTechnique'
-  import { bodyMemoryLabel, BODY_MEMORY_HIT_THRESHOLD } from '$lib/fighting/bodyMemory'
+  } from '@black-whale/clash/onTechnique'
+  import { bodyMemoryLabel, BODY_MEMORY_HIT_THRESHOLD } from '@black-whale/clash/bodyMemory'
   import { careerMoraleLabel } from '$lib/fighting/career/morale'
-  import { nenPsychologyOf, MAX_NEN_PSYCHOLOGY } from '$lib/fighting/nenPsychology'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState } from '$lib/fighting/types'
+  import { nenPsychologyOf, MAX_NEN_PSYCHOLOGY } from '@black-whale/clash/nenPsychology'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState } from '@black-whale/clash/types'
   import type { BuiltSegment } from '../fighting-chrollo-intro/hero'
   import type { MeterKind } from './meterKinds'
 

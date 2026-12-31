@@ -1,5 +1,5 @@
 import type { Object3D, Vector3 } from 'three'
-import type { HumanAnimationLayer, HumanPose } from './humanAnimation'
+import type { HumanAnimationLayer, HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
 import type { EncounterScene } from './npcEncounter'
 import { encounterFor, forgetVisitor, presenceMotion, type presenceProfile } from './humanPresence'
 import { createHumanLocomotion } from './humanLocomotion'
@@ -22,7 +22,7 @@ interface SteppedHuman extends CarriedHuman {
   at: readonly [number, number]
   y: number
   humanPose?: HumanPose
-  contact?: import('./humanContact').HumanContact
+  contact?: import('@black-whale/scene-kit/tour/humanContact').HumanContact
   humanHeading?: number
   /** A body worn by the camera: it is where the eyes are, never walking there. */
   presence?: ReturnType<typeof presenceProfile>

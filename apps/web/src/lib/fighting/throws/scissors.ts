@@ -1,10 +1,10 @@
 import { Vector3 } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { fightRigOf } from '../fightRig'
-import { reachLimb } from '../fightLimbReach'
-import { throwSmooth } from './sample'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { reachLimb } from '@black-whale/clash/fightLimbReach'
+import { throwSmooth } from '@black-whale/clash/throws/sample'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 /** The ninja's real feet close around the victim's shoulders without stretching either leg. */
 export function alignThrowScissors(options: EffectSceneOptions, frame: ThrowCinematicFrame) {
@@ -33,7 +33,7 @@ export function alignThrowScissors(options: EffectSceneOptions, frame: ThrowCine
 }
 
 function seatScissors(
-  human: import('$lib/tour/humanAnimation').AnimatedHuman,
+  human: import('@black-whale/scene-kit/tour/humanAnimation').AnimatedHuman,
   options: {
     centre: Vector3
     facing: 1 | -1

@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { MODEL_POSES, avatarPoseProgress } from './fighterAvatarPose'
-import { fightMove } from './fightMoves'
-import type { ArcadeFighter } from './types'
+import { fightMove } from '@black-whale/clash/fightMoves'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 /**
  * Still portraits of fighters, drawn through ONE shared offscreen WebGL context.
@@ -61,9 +61,9 @@ async function draw(request: PreviewSnapshotRequest): Promise<string | null> {
   const THREE = await import('three')
   const [{ buildFightFigure }, { fightBodyMotion }, { disposeMountedVisitHatsu }] =
     await Promise.all([
-      import('./fighterFigure'),
-      import('./fightBodyMotion'),
-      import('./visitHatsuModel'),
+      import('@black-whale/clash/fighterFigure'),
+      import('@black-whale/clash/fightBodyMotion'),
+      import('@black-whale/clash/visitHatsuModel'),
     ])
   if (request.cancelled?.()) return null
 

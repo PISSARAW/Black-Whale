@@ -1,7 +1,11 @@
-import { MAX_NEN_PSYCHOLOGY, nenPsychologyOf, type NenPsychologicalState } from '../nenPsychology'
-import type { FightState, FighterId } from '../types'
-import { isCareerDuel } from './eligibility'
-import type { CareerMatch, CareerProfile } from './types'
+import {
+  MAX_NEN_PSYCHOLOGY,
+  nenPsychologyOf,
+  type NenPsychologicalState,
+} from '@black-whale/clash/nenPsychology'
+import type { FightState, FighterId } from '@black-whale/clash/types'
+import { isCareerDuel } from '@black-whale/clash/career/eligibility'
+import type { CareerMatch, CareerProfile } from '@black-whale/clash/career/types'
 
 export type CareerMoraleKind = 'apprehension' | 'resolve'
 
@@ -10,7 +14,7 @@ export interface CareerMoraleState {
   sourceMatchId: string
 }
 
-declare module '../types' {
+declare module '@black-whale/clash/types' {
   interface FightState {
     /** Residue from this fighter's latest decisive career result. */
     careerMorale?: CareerMoraleState

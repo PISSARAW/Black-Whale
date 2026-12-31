@@ -21,13 +21,12 @@ export const summonedCreatureRecords: Creature[] = [
       'Chaque carte permet à l’Archange d’apparaître une fois pour rendre la santé à une personne. La carte est utilisée après le combat contre Genthru.',
     references: [chapter(182), ref('OAV 91', 'Episode_91_(1999)'), officialEpisode(74), ...cards],
     cues: [
-      actionCue(
-        'healing-breath',
-        'Désigner une personne blessée',
-        'Le souffle de l’Archange soigne ses blessures et disparaît.',
-        'heal',
-        'Respirez doucement. Votre souffle reprend.',
-      ),
+      actionCue('healing-breath', {
+        label: 'Désigner une personne blessée',
+        result: 'Le souffle de l’Archange soigne ses blessures et disparaît.',
+        motion: 'heal',
+        voice: 'Respirez doucement. Votre souffle reprend.',
+      }),
     ],
   },
   {
@@ -41,8 +40,16 @@ export const summonedCreatureRecords: Creature[] = [
       'L’une des spécialités culinaires de l’île. Sa carte est le prix du défi d’Antokiba. Ses œufs sont réputés prolonger la vie.',
     references: [ref('Récompense d’Antokiba · Ch. 129, OAV 74, ép. 61', 'Cat_Diner_NPC'), ...cards],
     cues: [
-      cue('Observer le poisson', 'Aperçu interprété du Galgaida en train de nager.', 'swim'),
-      cue('Terminer le défi du restaurant', 'Le cuisinier remet la carte Galgaida.', 'still'),
+      cue({
+        label: 'Observer le poisson',
+        result: 'Aperçu interprété du Galgaida en train de nager.',
+        motion: 'swim',
+      }),
+      cue({
+        label: 'Terminer le défi du restaurant',
+        result: 'Le cuisinier remet la carte Galgaida.',
+        motion: 'still',
+      }),
     ],
   },
   {
@@ -56,17 +63,17 @@ export const summonedCreatureRecords: Creature[] = [
       'Le génie choisit et réalise trois des mille vœux distincts qui lui sont proposés. Les variantes d’un même montant ne comptent pas.',
     references: cards,
     cues: [
-      cue(
-        'Présenter des variantes du même vœu',
-        'Les variantes ne comptent pas comme des vœux distincts.',
-        'gesture',
-      ),
-      cue(
-        'Proposer mille vœux distincts',
-        'Le génie en choisit trois de son propre chef.',
-        'gesture',
-        'Mille vœux, enfin. Voyons lesquels me plaisent.',
-      ),
+      cue({
+        label: 'Présenter des variantes du même vœu',
+        result: 'Les variantes ne comptent pas comme des vœux distincts.',
+        motion: 'gesture',
+      }),
+      cue({
+        label: 'Proposer mille vœux distincts',
+        result: 'Le génie en choisit trois de son propre chef.',
+        motion: 'gesture',
+        voice: 'Mille vœux, enfin. Voyons lesquels me plaisent.',
+      }),
     ],
   },
   {
@@ -80,12 +87,12 @@ export const summonedCreatureRecords: Creature[] = [
       'Le roi des fées donne des conseils précis sur les lacunes du bénéficiaire et peut intervenir spontanément.',
     references: cards,
     cues: [
-      cue(
-        'Accueillir son intervention',
-        'Le roi des fées indique un point précis à travailler.',
-        'hover',
-        'Reprends ce geste lentement. Tu verras où ton mouvement se brise.',
-      ),
+      cue({
+        label: 'Accueillir son intervention',
+        result: 'Le roi des fées indique un point précis à travailler.',
+        motion: 'hover',
+        voice: 'Reprends ce geste lentement. Tu verras où ton mouvement se brise.',
+      }),
     ],
   },
   {
@@ -99,12 +106,11 @@ export const summonedCreatureRecords: Creature[] = [
       'Le clin d’œil du diablotin provoque une euphorie extrême. L’effet est décrit comme susceptible de créer une dépendance.',
     references: cards,
     cues: [
-      actionCue(
-        'wink',
-        'Croiser son regard',
-        'Le diablotin fait un clin d’œil qui déclenche l’euphorie.',
-        'gesture',
-      ),
+      actionCue('wink', {
+        label: 'Croiser son regard',
+        result: 'Le diablotin fait un clin d’œil qui déclenche l’euphorie.',
+        motion: 'gesture',
+      }),
     ],
   },
   {
@@ -117,8 +123,16 @@ export const summonedCreatureRecords: Creature[] = [
     canon: 'Elle tient dans la main et chante volontiers lorsque le milieu de vie lui convient.',
     references: cards,
     cues: [
-      cue('Laisser le bassin sans aménagement', 'La sirène reste discrète.', 'swim'),
-      cue('Aménager un bassin qui lui convient', 'La sirène se met à chanter.', 'sing'),
+      cue({
+        label: 'Laisser le bassin sans aménagement',
+        result: 'La sirène reste discrète.',
+        motion: 'swim',
+      }),
+      cue({
+        label: 'Aménager un bassin qui lui convient',
+        result: 'La sirène se met à chanter.',
+        motion: 'sing',
+      }),
     ],
   },
   {
@@ -132,12 +146,11 @@ export const summonedCreatureRecords: Creature[] = [
       'Ce dinosaure tient dans la main. Des espèces différentes apparaissent d’une génération à l’autre.',
     references: cards,
     cues: [
-      actionCue(
-        'generation-shift',
-        'Observer une nouvelle génération',
-        'Le nouveau dinosaure présente une morphologie différente.',
-        'hop',
-      ),
+      actionCue('generation-shift', {
+        label: 'Observer une nouvelle génération',
+        result: 'Le nouveau dinosaure présente une morphologie différente.',
+        motion: 'hop',
+      }),
     ],
   },
   {
@@ -151,17 +164,17 @@ export const summonedCreatureRecords: Creature[] = [
       'Ce dragon tient dans la main. Il peut apprendre à obéir et à parler lorsqu’on s’occupe de lui avec attention.',
     references: cards,
     cues: [
-      cue(
-        'Passer du temps avec le dragon',
-        'Le dragon se rapproche et répond à une consigne simple.',
-        'flap',
-      ),
-      cue(
-        'Lui parler après son apprentissage',
-        'Le dragon répond en quelques mots.',
-        'gesture',
-        'J’ai compris. On recommence ?',
-      ),
+      cue({
+        label: 'Passer du temps avec le dragon',
+        result: 'Le dragon se rapproche et répond à une consigne simple.',
+        motion: 'flap',
+      }),
+      cue({
+        label: 'Lui parler après son apprentissage',
+        result: 'Le dragon répond en quelques mots.',
+        motion: 'gesture',
+        voice: 'J’ai compris. On recommence ?',
+      }),
     ],
   },
   {
@@ -175,7 +188,11 @@ export const summonedCreatureRecords: Creature[] = [
       'Chaque criquet porte une perle dans l’abdomen. Les pullulations sont décrites comme revenant environ tous les douze ans.',
     references: cards,
     cues: [
-      cue('Approcher un criquet', 'Il bondit. Une perle est visible dans son abdomen.', 'hop'),
+      cue({
+        label: 'Approcher un criquet',
+        result: 'Il bondit. Une perle est visible dans son abdomen.',
+        motion: 'hop',
+      }),
     ],
   },
   {
@@ -189,11 +206,11 @@ export const summonedCreatureRecords: Creature[] = [
       'La famille de la personne qui le capture est censée prospérer pendant plusieurs générations.',
     references: cards,
     cues: [
-      cue(
-        'Observer avant de le capturer',
-        'Le papillon bat des ailes. Sa capture est associée à la prospérité familiale.',
-        'flap',
-      ),
+      cue({
+        label: 'Observer avant de le capturer',
+        result: 'Le papillon bat des ailes. Sa capture est associée à la prospérité familiale.',
+        motion: 'flap',
+      }),
     ],
   },
   {
@@ -207,11 +224,11 @@ export const summonedCreatureRecords: Creature[] = [
       'Ce chien possède un pelage argenté. Cinq grammes d’or mélangés à sa nourriture lui font produire environ un kilo d’argent.',
     references: cards,
     cues: [
-      cue(
-        'Mélanger 5 g d’or à sa ration',
-        'Cette ration lui fait produire environ un kilo d’argent.',
-        'gesture',
-      ),
+      cue({
+        label: 'Mélanger 5 g d’or à sa ration',
+        result: 'Cette ration lui fait produire environ un kilo d’argent.',
+        motion: 'gesture',
+      }),
     ],
   },
   {
@@ -225,12 +242,16 @@ export const summonedCreatureRecords: Creature[] = [
       'Cet animal menacé sait cuisiner, s’occuper d’une maison et garder les enfants. Selon l’individu, il peut préférer la couture ou le jardinage.',
     references: cards,
     cues: [
-      cue('Lui confier la cuisine', 'Le panda s’occupe de préparer le repas.', 'gesture'),
-      cue(
-        'Observer son passe-temps',
-        'Selon l’individu, le panda coud ou s’occupe du jardin.',
-        'gesture',
-      ),
+      cue({
+        label: 'Lui confier la cuisine',
+        result: 'Le panda s’occupe de préparer le repas.',
+        motion: 'gesture',
+      }),
+      cue({
+        label: 'Observer son passe-temps',
+        result: 'Selon l’individu, le panda coud ou s’occupe du jardin.',
+        motion: 'gesture',
+      }),
     ],
   },
   {
@@ -243,13 +264,16 @@ export const summonedCreatureRecords: Creature[] = [
       'Créée lors du rituel d’Abengane, elle avale la bombe de Nen et s’accroche à lui jusqu’à ce qu’il remplisse la condition qui annule la technique.',
     references: [chapter(147), ref('OAV 80', 'Episode_80_(1999)'), officialEpisode(65)],
     cues: [
-      actionCue(
-        'exorcise',
-        'Observer le rituel',
-        'La bête surgit et dévore la bombe de Nen.',
-        'lunge',
-      ),
-      cue('Suivre Abengane après l’exorcisme', 'La bête reste agrippée à lui.', 'still'),
+      actionCue('exorcise', {
+        label: 'Observer le rituel',
+        result: 'La bête surgit et dévore la bombe de Nen.',
+        motion: 'lunge',
+      }),
+      cue({
+        label: 'Suivre Abengane après l’exorcisme',
+        result: 'La bête reste agrippée à lui.',
+        motion: 'still',
+      }),
     ],
   },
   {
@@ -262,12 +286,11 @@ export const summonedCreatureRecords: Creature[] = [
       'White Goreinu permet à Goreinu d’échanger sa propre position avec celle du gorille blanc.',
     references: [ref('Techniques de Goreinu', 'Goreinu'), ...dodgeball],
     cues: [
-      actionCue(
-        'teleport-self',
-        'Déclencher l’échange de Goreinu',
-        'Goreinu et son gorille blanc échangent leurs positions.',
-        'hide',
-      ),
+      actionCue('teleport-self', {
+        label: 'Déclencher l’échange de Goreinu',
+        result: 'Goreinu et son gorille blanc échangent leurs positions.',
+        motion: 'hide',
+      }),
     ],
   },
   {
@@ -280,12 +303,11 @@ export const summonedCreatureRecords: Creature[] = [
       'Black Goreinu permet à Goreinu d’échanger la position d’une autre cible avec celle du gorille noir.',
     references: [ref('Techniques de Goreinu', 'Goreinu'), ...dodgeball],
     cues: [
-      actionCue(
-        'teleport-target',
-        'Désigner une autre cible',
-        'La cible et le gorille noir échangent leurs positions.',
-        'hide',
-      ),
+      actionCue('teleport-target', {
+        label: 'Désigner une autre cible',
+        result: 'La cible et le gorille noir échangent leurs positions.',
+        motion: 'hide',
+      }),
     ],
   },
   {
@@ -298,18 +320,16 @@ export const summonedCreatureRecords: Creature[] = [
       'Razor émet des silhouettes numérotées pour le match. Elles jouent en équipe et peuvent fusionner pour gagner en puissance.',
     references: [...dodgeball, chapter(163)],
     cues: [
-      actionCue(
-        'dodgeball-throw',
-        'Lancer la balle dans leur zone',
-        'Les diables se placent pour intercepter la balle.',
-        'pack',
-      ),
-      actionCue(
-        'fuse-devils',
-        'Observer une fusion',
-        'Les diables 6 et 7 fusionnent pour former le 13 et retenir la balle.',
-        'gesture',
-      ),
+      actionCue('dodgeball-throw', {
+        label: 'Lancer la balle dans leur zone',
+        result: 'Les diables se placent pour intercepter la balle.',
+        motion: 'pack',
+      }),
+      actionCue('fuse-devils', {
+        label: 'Observer une fusion',
+        result: 'Les diables 6 et 7 fusionnent pour former le 13 et retenir la balle.',
+        motion: 'gesture',
+      }),
     ],
   },
   {
@@ -322,12 +342,11 @@ export const summonedCreatureRecords: Creature[] = [
       'Biscuit invoque cette masseuse. Ses massages et sa lotion de Nen réduisent la fatigue et accélèrent la récupération.',
     references: [chapter(171), ref('OAV 87', 'Episode_87_(1999)'), officialEpisode(72)],
     cues: [
-      actionCue(
-        'massage',
-        'Demander une séance de récupération',
-        'Cookie commence un massage qui allège la fatigue.',
-        'heal',
-      ),
+      actionCue('massage', {
+        label: 'Demander une séance de récupération',
+        result: 'Cookie commence un massage qui allège la fatigue.',
+        motion: 'heal',
+      }),
     ],
   },
 ]

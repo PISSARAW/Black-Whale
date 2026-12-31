@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { nextRound } from './engine'
+import { nextRound } from '@black-whale/clash/engine'
 import {
   needleFaceSetup,
   beginNeedleFace,
   needleFrames,
   needleCommand,
 } from './illumiNeedleFaceTestSetup'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import { recordEquipmentPickup, advanceCopiedInventory } from './copiedInventory'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import type { FightState } from './types'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import { recordEquipmentPickup, advanceCopiedInventory } from '@black-whale/clash/copiedInventory'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import type { FightState } from '@black-whale/clash/types'
 
 function copiedPins(): FightState {
   const base = needleFaceSetup()

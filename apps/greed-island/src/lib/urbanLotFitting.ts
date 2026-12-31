@@ -1,8 +1,8 @@
-import { inDistrictWater } from './atlasDistricts'
+import { inDistrictWater } from '@black-whale/island-kit/atlasDistricts'
 import { approachLength } from './urbanApproach'
-import type { Point } from './geography'
-import { offset } from './placeLayout'
-import { hisokaWaterRadius } from './relativeTerrain'
+import type { Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { hisokaWaterRadius } from '@black-whale/island-kit/relativeTerrain'
 import { coastDistance, lakeDistance } from './terrainField'
 import { terrainModelObstacle } from './terrainModels'
 import {

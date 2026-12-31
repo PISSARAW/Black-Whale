@@ -117,6 +117,10 @@ export function locationCandidates(position: ShipPosition | null | undefined): s
   const room = String(position.room ?? '').trim()
   const deck = position.tier == null ? [] : [`tier-${position.tier}`]
 
+  return roomCandidates(room, deck)
+}
+
+function roomCandidates(room: string, deck: string[]) {
   // The princes' sector numbers its fourteen rooms 1001-1014, and 1000 is the
   // sector itself.
   if (/^10(?:0\d|1[0-4])$/.test(room)) {

@@ -1,17 +1,18 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
 import {
   BASHO_FIRE_FRAMES,
   BASHO_POEMS,
   BASHO_WRITING_FRAMES,
   recognizedBashoPoem,
-} from '../../src/lib/fighting/bashoPoem'
-import { composeBashoPoem } from '../../src/lib/fighting/bashoAction'
-import { performAuraAttack } from '../../src/lib/fighting/engine'
-import { hatsuDefenceFactor } from '../../src/lib/fighting/hatsu'
-import { nenDamageFactor } from '../../src/lib/fighting/nen'
+} from '@black-whale/clash/bashoPoem'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { hatsuDefenceFactor } from '@black-whale/clash/hatsu'
+import { nenDamageFactor } from '@black-whale/clash/nen'
 import { BASHO_DURATION, BASHO_TIMING } from '../../src/lib/fighting/victory/bashoTrack'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function ready(f: ContinuousDirector, side: FightSide) {
   const other = side === 'player' ? 'opponent' : 'player'
@@ -49,14 +50,14 @@ function prepare(f: ContinuousDirector, side: FightSide) {
 export function createBashoFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'yokotani',
-    stageId = options.stageId ?? 'whale-hold',
-    loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('basho', options, {
+    target: 'yokotani',
+    stageId: 'whale-hold',
+  })
   f.cut({
-    player: side === 'player' ? 'basho' : target,
-    opponent: side === 'player' ? target : 'basho',
+    player,
+    opponent,
     stageId,
     gap: 5,
     title: 'BASHO',
@@ -66,30 +67,44 @@ export function createBashoFilm(
   })
   f.advance()
   const damage = prepare(f, side)
-  const health = f.state[loser].health,
-    x = f.state[side].x
-  f.state = composeBashoPoem({ state: f.state, side, text: BASHO_POEMS.fr }, performAuraAttack)
-  f.advance(BASHO_WRITING_FRAMES)
-  const written = f.state[side].bashoPoem?.ready === true
-  const stationary = f.state[side].x === x,
-    harmlessWriting = f.state[loser].health === health
-  f.hit(side, 'standingLight')
-  const ignited = f.state[loser].bashoBurn?.owner === side,
-    aliveOnContact = f.state[loser].health > 0
-  let heatDeath = false
-  for (let i = 0; f.state.phase === 'fighting' && i < BASHO_FIRE_FRAMES + 30; i++) {
-    const before = f.state
-    f.advance()
-    const burn = before[loser].bashoBurn
-    if (before[loser].health > 0 && f.state[loser].health === 0) {
-      heatDeath =
-        burn?.owner === side &&
-        (burn.remainingFrames - 1) % 30 === 0 &&
-        f.state[loser].health === Math.max(0, before[loser].health - damage.tick) &&
-        f.state.impact?.sequence === before.impact?.sequence
-    }
+  function writeAndIgnite() {
+    const health = f.state[loser].health,
+      x = f.state[side].x
+    f.state = composeBashoPoem({ state: f.state, side, text: BASHO_POEMS.fr }, performAuraAttack)
+    f.advance(BASHO_WRITING_FRAMES)
+    const written = f.state[side].bashoPoem?.ready === true
+    const stationary = f.state[side].x === x,
+      harmlessWriting = f.state[loser].health === health
+    f.hit(side, 'standingLight')
+    const ignited = f.state[loser].bashoBurn?.owner === side,
+      aliveOnContact = f.state[loser].health > 0
+
+    return { written, stationary, harmlessWriting, ignited, aliveOnContact }
   }
-  const burnKnockout = f.state.winner === side && f.state[loser].health === 0 && heatDeath
+  const { written, stationary, harmlessWriting, ignited, aliveOnContact } = writeAndIgnite()
+  function isBurnTick(before: typeof f.state) {
+    const burn = before[loser].bashoBurn
+    return (
+      burn?.owner === side &&
+      (burn.remainingFrames - 1) % 30 === 0 &&
+      f.state[loser].health === Math.max(0, before[loser].health - damage.tick) &&
+      f.state.impact?.sequence === before.impact?.sequence
+    )
+  }
+  function advanceFire() {
+    let heatDeath = false
+    for (let i = 0; f.state.phase === 'fighting' && i < BASHO_FIRE_FRAMES + 30; i++) {
+      const before = f.state
+      f.advance()
+      if (before[loser].health > 0 && f.state[loser].health === 0) {
+        heatDeath = isBurnTick(before)
+      }
+    }
+    const burnKnockout = f.state.winner === side && f.state[loser].health === 0 && heatDeath
+
+    return { heatDeath, burnKnockout }
+  }
+  const { heatDeath, burnKnockout } = advanceFire()
   if (!written || !stationary || !harmlessWriting || !ignited || !aliveOnContact || !burnKnockout)
     throw new Error(
       `Basho native fire verdict required: ${JSON.stringify({ written, stationary, harmlessWriting, ignited, aliveOnContact, burnKnockout, health: f.state[loser].health })}`,

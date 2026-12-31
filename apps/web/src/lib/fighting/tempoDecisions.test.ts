@@ -1,13 +1,17 @@
 import { expect, it } from 'vitest'
 import { duel, checkOpenings } from './openingTestCases'
-import { encounterTiming } from './encounterRhythm'
-import { encounterChoices, encounterNen, encounterStep } from './encounterDecisions'
-import { missionSway } from './missionDecisions'
-import { styleReactionFrames } from './styleMobility'
-import { motionOf } from './fighterMovement'
-import { chooseMovesetAttack } from './movesetAi'
-import { createPainPacker } from './feitanPain'
-import type { ArcadeFighter } from './types'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import {
+  encounterChoices,
+  encounterNen,
+  encounterStep,
+} from '@black-whale/clash/encounterDecisions'
+import { missionSway } from '@black-whale/clash/missionDecisions'
+import { styleReactionFrames } from '@black-whale/clash/styleMobility'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { createPainPacker } from '@black-whale/clash/feitanPain'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const group = ['tserriednich', 'feitan', 'theta', 'phinks', 'machi'] as const
 checkOpenings(group)

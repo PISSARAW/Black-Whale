@@ -1,16 +1,16 @@
 import { createInputPipeline } from '$lib/fighting/pvp/inputPipeline'
 import { AuthoritativeClashMatch } from '$lib/fighting/pvp/serverMatch'
 import { applyPvpCommand } from '$lib/fighting/pvp/commands'
-import { tickFight } from '$lib/fighting/engine'
-import { FIXED_STEP } from '$lib/fighting/fightClock'
-import { packReplayInput, unpackReplayInput } from '$lib/fighting/fightReplayInput'
-import { fightReplayHash } from '$lib/fighting/fightReplayHash'
+import { tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { packReplayInput, unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { createReplayRecorder } from '$lib/fighting/fightReplayRecorder'
 import { createReplayPlayer } from '$lib/fighting/fightReplayPlayer'
-import { localPerspective } from '$lib/fighting/pvp/view'
-import { EMPTY_INPUT, type FightSide, type FightState } from '$lib/fighting/types'
+import { localPerspective } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 import type { PvpCommand, PvpInputPacket } from '$lib/fighting/pvp/types'
-import type { ReplayCommand } from '$lib/fighting/fightReplayTypes'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 
 export interface ImpactIntent {
   frame: number

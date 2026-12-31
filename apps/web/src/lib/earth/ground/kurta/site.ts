@@ -1,6 +1,6 @@
 import { Group, Color, DirectionalLight, HemisphereLight, InstancedMesh, type Scene } from 'three'
 import { disposeBanquetDetails } from '../../../tour/banquetDetailBuilder'
-import { SetBuilder } from '../../../../../demos/tome-0/scenery'
+import { SetBuilder } from '$lib/scenery/kurta/scenery'
 import type { Original, ViewStop } from '../originals'
 import { lukso } from './lukso'
 import { village } from './village'
@@ -12,14 +12,17 @@ export type Layout = Pick<Original, 'source' | 'extent' | 'accepts' | 'floor' | 
 
 function canopy(root: Group) {
   const b = new SetBuilder()
-  b.block(0x58613b, 0, -0.92, 0, 400, 0.8, 400)
+  b.block(0x58613b, [0, -0.92, 0], { size: [400, 0.8, 400] })
   for (let i = 0; i < 325; i++) {
     const a = i * 2.4,
       r = 24 + 55 * b.rand(),
       x = r * Math.sin(a),
       z = r * Math.cos(a),
       h = 7 + b.rand() * 12
-    b.stone([0x405637, 0x495d36, 0x667847, 0x394d34][i % 4]!, x, h / 2 - 1, z, 6, h / 2 + 2, 6, 1)
+    b.stone([0x405637, 0x495d36, 0x667847, 0x394d34][i % 4]!, [x, h / 2 - 1, z], {
+      size: [6, h / 2 + 2, 6],
+      detail: 1,
+    })
   }
   b.mount(root, 'Lukso · couvert forestier')
 }

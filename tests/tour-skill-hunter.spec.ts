@@ -6,7 +6,7 @@ import {
   installTourCameraCapture,
   walkTour,
 } from './helpers/tour-camera'
-import { LOOK_SENSITIVITY } from '../apps/web/src/lib/tour/sceneOptics'
+import { LOOK_SENSITIVITY } from '../packages/scene-kit/src/tour/sceneOptics'
 
 test('Skill Hunter opens and Double Face places its ribbon before turning to the second page', async ({
   page,

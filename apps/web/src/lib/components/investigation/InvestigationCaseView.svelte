@@ -20,7 +20,7 @@
   import { subjectSceneAppearance } from '$lib/investigation/appearance'
   import { activeHatsu, closeHatsuGate, hatsuPanelOpen, openHatsuGate } from '$lib/nen/hatsuState'
   import type { Apparition } from '$lib/tour/apparitions'
-  import type { Space, Vec2 } from '$lib/tour/types'
+  import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
   import { ModeNenState } from '$lib/nen/modeState.svelte'
   import GameManualOverlay from '$lib/components/tour/GameManualOverlay.svelte'
 

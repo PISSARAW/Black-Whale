@@ -1,18 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound, performAttack, performMove } from './engine'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+} from '@black-whale/clash/engine'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { musseHatsu } from './hatsu/musse'
-import { benjaminHatsu } from './hatsu/benjamin'
-import { attackData } from './frameData'
-import { createSecretWindowScene } from './secretWindowScene'
-import { secretWindowNenActive, secretWindowVisibleTo } from './secretWindow'
-import { speakPaperWords } from './kallutoListening'
-import { privatePvpState } from './pvp/view'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { EMPTY_INPUT, type FightState } from './types'
+import { musseHatsu } from '@black-whale/clash/hatsu/musse'
+import { benjaminHatsu } from '@black-whale/clash/hatsu/benjamin'
+import { attackData } from '@black-whale/clash/frameData'
+import { createSecretWindowScene } from '@black-whale/clash/secretWindowScene'
+import { secretWindowNenActive, secretWindowVisibleTo } from '@black-whale/clash/secretWindow'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function contact(state: FightState): FightState {
   let cast =

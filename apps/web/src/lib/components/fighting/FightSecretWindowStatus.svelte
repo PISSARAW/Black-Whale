@@ -1,8 +1,8 @@
 <script lang="ts">
   import FightMusseArchive from './FightMusseArchive.svelte'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import { WINDOW_ACTION_LABELS } from '$lib/fighting/secretWindowLabels'
-  import { secretWindowNenActive } from '$lib/fighting/secretWindow'
+  import { secretWindowNenActive } from '@black-whale/clash/secretWindow'
 
   export let state: FightState
   export let side: FightSide

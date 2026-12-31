@@ -3,7 +3,7 @@
   import { opaqueHudSides } from '$lib/fighting/perception/hudLayout'
   import type { FightHudMode } from '$lib/fighting/perception/hudMode'
   export let hudMode: FightHudMode = 'omniscient'
-  import { fightSeatLabel } from '$lib/fighting/pvp/presentation'
+  import { fightSeatLabel } from '@black-whale/clash/pvp/presentation'
   import {
     finisherHint,
     rangedHint,
@@ -24,13 +24,17 @@
   import FightCrossGameStatus from './FightCrossGameStatus.svelte'
   import FightNenReadout from './FightNenReadout.svelte'
   import FightCyclotronStatus from './FightCyclotronStatus.svelte'
-  import type { FightInput } from '$lib/fighting/types'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { bungeeVisible } from '$lib/fighting/hisokaTechnique'
+  import type { FightInput } from '@black-whale/clash/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { bungeeVisible } from '@black-whale/clash/hisokaTechnique'
   import { fightSpecialPresentation } from '$lib/fighting/fightSpecialPresentation'
-  import { finisherReady, moveForSlot, movesetFor } from '$lib/fighting/movesets'
-  import { canUseRangedAttack, projectileProfile, rangedAuraCost } from '$lib/fighting/projectiles'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { finisherReady, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+  import {
+    canUseRangedAttack,
+    projectileProfile,
+    rangedAuraCost,
+  } from '@black-whale/clash/projectiles'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import FightBenjaminStatus from './FightBenjaminStatus.svelte'
   import FightSecretWindowStatus from './FightSecretWindowStatus.svelte'
   import FightChrolloStatus from './FightChrolloStatus.svelte'

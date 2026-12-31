@@ -1,12 +1,12 @@
-import { absorbThrowLanding } from './landing'
-import type { BodyMotionOptions } from '../fightBodyMotion'
-import type { BodyPlan } from '../fightPose'
-import { rightHandedPose } from '../fightHandedPose'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightSide, FightState } from '../types'
-import { throwPerformance } from './catalogue'
+import { absorbThrowLanding } from '@black-whale/clash/throws/landing'
+import type { BodyMotionOptions } from '@black-whale/clash/fightBodyMotion'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
+import { rightHandedPose } from '@black-whale/clash/fightHandedPose'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import { throwPerformance } from '@black-whale/clash/throws/catalogue'
 import { balancedThrowPose } from './balance'
-import { sampleThrowBeat, returningThrowPose } from './sample'
+import { sampleThrowBeat, returningThrowPose } from '@black-whale/clash/throws/sample'
 
 export function signatureThrowPlan(options: {
   motion: BodyMotionOptions

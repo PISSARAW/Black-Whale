@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { admitsSignature } from '$lib/fighting/academyReading'
-  import type { CombatFighter } from '$lib/fighting/combatRoutes'
+  import type { CombatFighter } from '@black-whale/clash/combatRoutes'
   import { ACADEMY_SIGNATURES } from '$lib/fighting/signatureSchool'
   import { signatureRouteText } from '$lib/fighting/signatureLessonText'
   import { useFightBindings } from '$lib/fighting/fightControlHints'

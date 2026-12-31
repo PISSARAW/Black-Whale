@@ -1,8 +1,8 @@
 import { buildFightLsdfFormation } from './lsdfFormation'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { inMorenasHideout } from './fightEnvironment'
-import type { FightSide, FightState } from './types'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { inMorenasHideout } from '@black-whale/clash/fightEnvironment'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 interface LsdfSceneOptions {
   THREE: typeof import('three')

@@ -2,13 +2,13 @@ import { get } from 'svelte/store'
 import { createFightControls, dispatchFightKey } from '../../src/routes/fighting/fightingControls'
 import { createFightMatchRuntime } from '../../src/lib/fighting/fightMatchRuntime'
 import { defaultEasterEggPreferences } from '../../src/lib/fighting/easterEggPreferences'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 import type { PadAction } from '../../src/lib/fighting/fightGamepad'
 import type { DrawnFight } from './renderProbe'
 

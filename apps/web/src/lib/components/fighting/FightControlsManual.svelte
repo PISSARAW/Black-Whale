@@ -7,7 +7,7 @@
     type ControlCommand,
   } from '$lib/fighting/fightInputBindings'
   const bindings = useFightBindings()
-  import type { FightMode, FighterId } from '$lib/fighting/types'
+  import type { FightMode, FighterId } from '@black-whale/clash/types'
   import FightMoveList from './FightMoveList.svelte'
 
   export let language: 'fr' | 'en'

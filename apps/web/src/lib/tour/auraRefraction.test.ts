@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { auraGlassFor, refractionAmount } from './auraRefraction'
+import { auraGlassFor, refractionAmount } from '@black-whale/scene-kit/tour/auraRefraction'
 import type { NenTechniqueState } from '@black-whale/nen-engine'
 
 const state = (over: Partial<NenTechniqueState> = {}): NenTechniqueState => ({

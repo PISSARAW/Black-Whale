@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import type { VictoryJupiter } from './bonolenovJupiter'
 import type { BonolenovVictoryPose } from './bonolenovPose'
 import { victoryShot } from './camera'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import timing from './bonolenovTiming.json'
 
 type Shot = 'dance' | 'pursuit' | 'last-step' | 'impact' | 'floor' | 'dissolve' | 'bow' | 'comfort'

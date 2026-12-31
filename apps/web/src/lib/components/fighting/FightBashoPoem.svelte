@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { hasLoanedBasho, loanedBashoCanWrite } from '$lib/fighting/bashoDolphin'
+  import { hasLoanedBasho, loanedBashoCanWrite } from '@black-whale/clash/bashoDolphin'
   import {
     BASHO_POEMS,
     BASHO_ATTESTED_POEMS,
     bashoCanWrite,
     recognizedBashoPoem,
     hasBashoPoem,
-  } from '$lib/fighting/bashoPoem'
-  import { chrolloHasActivePage } from '$lib/fighting/chrolloBook'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/bashoPoem'
+  import { chrolloHasActivePage } from '@black-whale/clash/chrolloBook'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

@@ -1,13 +1,23 @@
+import {
+  visiblePassengers,
+  voyageEvents,
+  worldAt,
+  type VoyageEvents as TourEvents,
+} from '$lib/server/voyageReader'
+import {
+  characterCatalog,
+  abilityCatalog,
+  abilityUseCatalog,
+  factionCatalog,
+  objectCatalog,
+} from '$lib/server/shipCatalogue'
 import { tourDirections } from '$lib/server/tourDirections'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readSpoilerLimit, readSpoilerProfile } from '$lib/server/spoiler'
 import { loadAbilityVisibility } from '$lib/server/ability-visibility'
-import { publicCharacterWhere } from '$lib/server/character-visibility'
-import { readableEvent } from '$lib/server/eventReveals'
 import { tourPositions } from '$lib/server/tourPositions'
 import { positionMode } from '$lib/tour/cast/positionMode'
-import { timeline } from '$lib/server/timeline'
 import { selectEvent } from '@black-whale/canon-engine'
 import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
 import { TOUR_HATSU_KINDS } from '$lib/tour/hatsu'
@@ -29,15 +39,10 @@ import type { CastMember, CastPayload } from '$lib/tour/cast'
 import { NO_HOUR, shipHourOf, type ShipHour } from '$lib/tour/hour'
 import { mangaViewById } from '$lib/tour/mangaViews'
 import { mangaEventFor } from '$lib/tour/mangaEvent'
-import characterCatalog from '../../../../../data/characters/characters.json'
-import abilityCatalog from '../../../../../data/abilities/abilities.json'
-import abilityUseCatalog from '../../../../../data/abilities/uses.json'
-import factionCatalog from '../../../../../data/factions/factions.json'
 import { voyageLog, voyageChanges, catalogueVoyage } from '$lib/server/tourVoyage'
 import { canBrowseVoyage } from '$lib/tour/voyageLog'
-import objectCatalog from '../../../../../data/objects/objects.json'
 import type { PageServerLoad } from './$types'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 import {
   auraObjectsThrough,
   auraTracesThrough,
@@ -170,37 +175,8 @@ interface Aboard {
   hour: ShipHour
 }
 
-/**
- * The characters the reader has met, or null when they have set no cap.
- *
- * The same cut `/ship` makes: a body whose owner the reader has not met yet is
- * not in the walk either. Applied to characters rather than to presences,
- * because a presence names a body and a body is not a reveal.
- */
-async function metBy(cap: number | null): Promise<Set<string> | null> {
-  if (cap === null) return null
-  const met = await prisma.character.findMany({
-    where: await publicCharacterWhere(cap),
-    select: { slug: true },
-  })
-  return new Set(met.map((character) => character.slug))
-}
-
-async function readableEvents(cap: number | null) {
-  const available = await prisma.narrativeEvent.findMany({
-    where: {
-      occursOnBlackWhale: true,
-      ...(cap !== null ? { chapter: { number: { lte: cap } } } : {}),
-    },
-    orderBy: [{ chapter: { number: 'asc' } }, { sequence: 'asc' }],
-    include: { chapter: true },
-  })
-  return available.filter((e) => readableEvent(e.sourceId, cap ?? undefined))
-}
-
-type TourEvents = Awaited<ReturnType<typeof readableEvents>>
 async function rosterAt(input: {
-  world: Awaited<ReturnType<typeof timeline.getWorldState>>
+  world: Awaited<ReturnType<typeof worldAt>>
   event: TourEvents[number]
   events: TourEvents
   url: URL
@@ -232,9 +208,9 @@ async function rosterAt(input: {
 }
 
 const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promise<Aboard> => {
-  const spoilerProfile = readSpoilerProfile(cookies)
-  const cap = spoilerProfile?.maxChapter ?? null
-  const events = await readableEvents(cap)
+  const limit = readSpoilerProfile(cookies)?.maxChapter
+  const cap = limit ?? null
+  const events = await voyageEvents(limit)
   const mangaView = mangaViewById(url.searchParams.get('mangaView'))
   const mangaEvent = mangaEventFor(events, mangaView)
   if (mangaView && !mangaEvent) return { cast: empty(cap), hour: NO_HOUR }
@@ -243,9 +219,12 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   })
   if (!event) return { cast: empty(cap), hour: NO_HOUR }
 
-  const world = await timeline.getWorldState({ eventId: event.id })
-  const [allowed, visibility] = await Promise.all([metBy(cap), loadAbilityVisibility()])
-  const abilityIsVisible = ({ id }: { id: string }) => visibility.isVisible(id, cap ?? undefined)
+  const world = await worldAt(event)
+  const [allowed, visibility] = await Promise.all([
+    visiblePassengers(limit, 'slug'),
+    loadAbilityVisibility(),
+  ])
+  const abilityIsVisible = ({ id }: { id: string }) => visibility.isVisible(id, limit)
 
   const { locations, members, beasts } = await rosterAt({
     world,

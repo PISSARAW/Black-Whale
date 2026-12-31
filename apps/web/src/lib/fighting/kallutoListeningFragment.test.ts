@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { paperCommandReady, selectPaperTarget } from './kallutoPaper'
-import { bindListeningFragment, paperFragmentRoles } from './kallutoListeningFragment'
-import { paperListening, speakPaperWords } from './kallutoListening'
-import { paperDolls } from './kallutoSurveillance'
-import { EMPTY_INPUT, type FightState } from './types'
-import type { PlantedPaper } from './kallutoPaperTypes'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { paperCommandReady, selectPaperTarget } from '@black-whale/clash/kallutoPaper'
+import {
+  bindListeningFragment,
+  paperFragmentRoles,
+} from '@black-whale/clash/kallutoListeningFragment'
+import { paperListening, speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { paperDolls } from '@black-whale/clash/kallutoSurveillance'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import type { PlantedPaper } from '@black-whale/clash/kallutoPaperTypes'
 
 function setup(): FightState {
   const base = beginFight(

@@ -1,4 +1,4 @@
-import type { FightPose, Turn } from '../fightPose'
+import type { FightPose, Turn } from '@black-whale/clash/fightPose'
 
 /** A grounded throw turns through the legs and hips instead of folding a rigid standing body. */
 export function balancedThrowPose(pose: FightPose): FightPose {

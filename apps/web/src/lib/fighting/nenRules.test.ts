@@ -1,25 +1,31 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { hatsuFor, resolveDeathHatsu, resolveHatsuImpact } from './hatsu'
-import { createChrolloBook, CHROLLO_USE } from './chrolloBook'
-import { moveForSlot } from './movesets'
-import { forceZetsu } from './nen'
-import { advanceHatsuFrames } from './hatsu/registry'
-import { advanceFighterAttack } from './fighterAttacks'
-import { CATS_NAME } from './outsideDuelAbility'
-import { attackAuraCost } from './fightAttackCost'
-import { createKurapika } from './kurapika'
-import { createPainPacker } from './feitanPain'
-import { triggerHatsuAction } from './hatsu'
-import { attackData } from './frameData'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { hatsuFor, resolveDeathHatsu, resolveHatsuImpact } from '@black-whale/clash/hatsu'
+import { createChrolloBook, CHROLLO_USE } from '@black-whale/clash/chrolloBook'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { advanceHatsuFrames } from '@black-whale/clash/hatsu/registry'
+import { advanceFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { CATS_NAME } from '@black-whale/clash/outsideDuelAbility'
+import { attackAuraCost } from '@black-whale/clash/fightAttackCost'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { createPainPacker } from '@black-whale/clash/feitanPain'
+import { triggerHatsuAction } from '@black-whale/clash/hatsu'
+import { attackData } from '@black-whale/clash/frameData'
 import {
   EMPTY_INPUT,
   type ArcadeFighter,
   type FighterId,
   type FightSide,
   type FightState,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide = 'player'): FightState {
   const state = beginFight(

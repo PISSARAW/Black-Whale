@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { aspect, type Point } from '../geography'
-import { offset } from '../placeLayout'
-import { atlasKit } from './atlasKit'
-import { guideSign } from './props'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import { addCityWayfinding } from './cityWayfinding'
 import { worldPoint } from './terrainSurface'
 

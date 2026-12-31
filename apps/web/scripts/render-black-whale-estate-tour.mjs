@@ -212,26 +212,30 @@ const shots = [
 async function cleanFrame(page, shot) {
   await page.evaluate(
     ({ label, title, detail, portrait }) => {
-      const stage = document.querySelector('#tour-stage-container')
-      const canvas = stage?.querySelector('canvas')
-      const visual = canvas?.parentElement
-      if (!stage || !canvas || !visual) throw new Error('Tour stage not available')
-      for (const child of visual.children) if (child !== canvas) child.style.display = 'none'
-      stage.replaceChildren(visual)
-      Object.assign(stage.style, {
-        position: 'fixed',
-        inset: '0',
-        width: '100vw',
-        height: '100vh',
-        zIndex: '99999',
-        background: '#10110f',
-      })
-      Object.assign(visual.style, {
-        position: 'absolute',
-        inset: '0',
-        width: '100%',
-        height: '100%',
-      })
+      function prepareStage() {
+        const stage = document.querySelector('#tour-stage-container')
+        const canvas = stage?.querySelector('canvas')
+        const visual = canvas?.parentElement
+        if (!stage || !canvas || !visual) throw new Error('Tour stage not available')
+        for (const child of visual.children) if (child !== canvas) child.style.display = 'none'
+        stage.replaceChildren(visual)
+        Object.assign(stage.style, {
+          position: 'fixed',
+          inset: '0',
+          width: '100vw',
+          height: '100vh',
+          zIndex: '99999',
+          background: '#10110f',
+        })
+        Object.assign(visual.style, {
+          position: 'absolute',
+          inset: '0',
+          width: '100%',
+          height: '100%',
+        })
+        return stage
+      }
+      const stage = prepareStage()
       if (!label) return
       const card = document.createElement('div')
       Object.assign(card.style, {
@@ -295,6 +299,11 @@ async function capture(browser, shot, image) {
   }
 }
 
+function shadowGrade(index) {
+  const liftShadows = (episode === 4 && (index <= 3 || index >= 7)) || (episode === 5 && index < 6)
+  return liftShadows ? ',eq=gamma=1.5' : ''
+}
+
 async function makeClip(files, shot, index) {
   const { narration, image, clip } = files
   const frames = shot.frames ?? (await narrationFrames(narration))
@@ -303,8 +312,7 @@ async function makeClip(files, shot, index) {
   const motion = `scale=${width * 2}:${height * 2},zoompan=z='1.012+0.061*on/${frames}':x='(iw-iw/zoom)*${left}':y='(ih-ih/zoom)*0.55':d=${frames}:s=${width}x${height}:fps=24,setsar=1`
   const duration = String(frames / 24)
   const fade = index === shots.length - 1 ? `,fade=t=out:st=${frames / 24 - 0.5}:d=0.5` : ''
-  const liftShadows = (episode === 4 && (index <= 3 || index >= 7)) || (episode === 5 && index < 6)
-  const grade = liftShadows ? ',eq=gamma=1.5' : ''
+  const grade = shadowGrade(index)
   const audioInput = musicOnly ? [] : ['-i', narration]
   const audioOutput = musicOnly
     ? ['-an']

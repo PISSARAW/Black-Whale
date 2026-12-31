@@ -1,6 +1,6 @@
 <script lang="ts">
   import { link } from '$lib/i18n'
-  import { historicalSequenceFinished } from '$lib/fighting/heavensDeathMatch/library'
+  import { historicalSequenceFinished } from '@black-whale/clash/heavensDeathMatch/library'
   import FightReplayDirector from './FightReplayDirector.svelte'
   import { createReplayDirector } from '$lib/fighting/replayDirector'
   import { onMount, onDestroy } from 'svelte'
@@ -23,10 +23,10 @@
   import FightReplays from './FightReplays.svelte'
   import FightAudioSettings from './FightAudioSettings.svelte'
   import { useFightBindings } from '$lib/fighting/fightControlHints'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { DEFAULT_FIGHT_AUDIO } from '$lib/fighting/audio/director'
-  import { fightStage } from '$lib/fighting/stages'
-  import { fightFormat } from '$lib/fighting/formats'
+  import { fightStage } from '@black-whale/clash/stages'
+  import { fightFormat } from '@black-whale/clash/formats'
   import { battleStageCallbacks, callFightBody } from '../../../routes/fighting/battleCallbacks'
   import type { FightControls } from '../../../routes/fighting/fightingControls'
   import type { FightBattleActions } from '$lib/fighting/fightBattleActions'
@@ -37,7 +37,7 @@
   import type { CombatSchool } from '$lib/fighting/combatSchool'
   import type { ClashPractice } from '$lib/fighting/clashPractice'
   import type { FightLessonsController } from '$lib/fighting/fightLessonController'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   import {
     readHudModePreference,
     resolveFightHudMode,

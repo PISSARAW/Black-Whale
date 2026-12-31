@@ -28,34 +28,8 @@ export function investigationHatsuUse(
 ): InvestigationHatsuUse {
   const key = `${profile.id}:${subjectId}`
 
-  if (profile.kind === 'dowsing' && (subjectId === 'bill' || subjectId === 'loberry')) {
-    return {
-      key,
-      title: 'Signal cohérent',
-      finding:
-        subjectId === 'loberry'
-          ? "La chaîne ne détecte pas de mensonge volontaire. Loberry rapporte ce qu'elle croit avoir vu; cela ne prouve pas qu'elle comprend la capacité."
-          : "Le témoignage de Bill concorde avec les traces physiques. La chaîne renforce sa fiabilité sans identifier l'utilisateur.",
-      evidenceIds: [subjectId === 'loberry' ? 'loberry-vision' : 'bill-testimony'],
-      lifeHours: 0,
-      auraCost: 8,
-      tone: 'success',
-    }
-  }
-
-  if (profile.kind === 'scarlet' && (subjectId === 'body' || subjectId === 'kurapika')) {
-    return {
-      key,
-      title: 'Analyse à pleine efficacité',
-      finding:
-        'Emperor Time permet de relier la matérialisation, la coordination des quatre créatures et la fenêtre létale. Cette lecture coûte trois heures de vie.',
-      evidenceIds: ['death-window', 'nen-residue'],
-      lifeHours: 3,
-      auraCost: 25,
-      tone: 'success',
-    }
-  }
-
+  const chainReading = readChains(profile, subjectId, key)
+  if (chainReading) return chainReading
   if ((profile.kind === 'scout' || profile.kind === 'surveillance') && subjectId === 'loberry') {
     return {
       key,
@@ -104,5 +78,39 @@ export function investigationHatsuUse(
     lifeHours: 0,
     auraCost: 0,
     tone: 'limited',
+  }
+}
+
+function readChains(
+  profile: HatsuProfile,
+  subjectId: string,
+  key: string,
+): InvestigationHatsuUse | undefined {
+  if (profile.kind === 'dowsing' && (subjectId === 'bill' || subjectId === 'loberry')) {
+    return {
+      key,
+      title: 'Signal cohérent',
+      finding:
+        subjectId === 'loberry'
+          ? "La chaîne ne détecte pas de mensonge volontaire. Loberry rapporte ce qu'elle croit avoir vu; cela ne prouve pas qu'elle comprend la capacité."
+          : "Le témoignage de Bill concorde avec les traces physiques. La chaîne renforce sa fiabilité sans identifier l'utilisateur.",
+      evidenceIds: [subjectId === 'loberry' ? 'loberry-vision' : 'bill-testimony'],
+      lifeHours: 0,
+      auraCost: 8,
+      tone: 'success',
+    }
+  }
+
+  if (profile.kind === 'scarlet' && (subjectId === 'body' || subjectId === 'kurapika')) {
+    return {
+      key,
+      title: 'Analyse à pleine efficacité',
+      finding:
+        'Emperor Time permet de relier la matérialisation, la coordination des quatre créatures et la fenêtre létale. Cette lecture coûte trois heures de vie.',
+      evidenceIds: ['death-window', 'nen-residue'],
+      lifeHours: 3,
+      auraCost: 25,
+      tone: 'success',
+    }
   }
 }

@@ -1,5 +1,5 @@
-import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-import { EMPTY_INPUT, type FightSide, type FightState } from '$lib/fighting/types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 export function mapScenario(side: FightSide): FightState {
   const base = beginFight(

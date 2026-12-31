@@ -5,7 +5,7 @@ import { releaseBufferedMove } from './fightingMove'
 import { clashExchange, settleFightingMove, throwOpening } from './moveChain'
 import { engageClashKo, expireClashKo, spentKo, usesClashNen } from './clashNen'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import {
   applyPush,
   distance,
@@ -174,60 +174,16 @@ export function landReadyKo(state: CombatState): CombatState {
 }
 
 export function strike(request: StrikeRequest): CombatState {
-  const { state, side, zone, technique } = request
+  const { state, side, technique } = request
   const attacker = state[side]
   if (attacker.cooldown > 0 || attacker.condition !== 'ready') return state
   if (technique === 'strike' && attacker.ko && !request.grade) return state
 
   const defenderSide = otherSide(side)
-  const result = applyArenaParry({
-    before: state,
-    result: resolveExchange({
-      attacker: technique === 'ko' ? { ...attacker, ko: null } : attacker,
-      defender: state[defenderSide],
-      attackerSide: side,
-      zone,
-      technique,
-      clock: state.clock,
-      walls: state.terrain.walls,
-      power: request.power ?? (attacker.empowered > 0 ? 1.3 : 1),
-      range: request.range,
-      targetAt: request.targetAt,
-      recovery: request.recovery,
-      ceiling: request.ceiling,
-      grade: request.grade,
-    }),
-  })
-  const owed = Math.max(0, result.event.points - (request.scored ?? 0))
-  const counterBonus = state[defenderSide].recoveryWindow > 0 && owed > 0 ? 1 : 0
-  const contactFreeze = result.event.impact === 'miss' ? 0 : (request.hitstop ?? 0)
-  const event = {
-    ...result.event,
-    points: owed + counterBonus,
-    ...(request.moveId ? { moveId: request.moveId } : {}),
-    ...(contactFreeze > 0 ? { hitstop: contactFreeze } : {}),
-  }
-  const scored = {
-    ...result.attacker,
-    score: result.attacker.score + event.points,
-    recoveryWindow: exchangeRecovery(technique),
-    feint: null,
-  }
-  const connected = result.event.impact !== 'miss' && result.event.impact !== 'blocked'
-  const pushed = applyPush({
-    attacker: result.attacker,
-    defender: result.defender,
-    impact: result.event.impact,
-    walls: state.terrain.walls,
-  })
-  const interrupted = connected
-    ? {
-        ...pushed,
-        intent: null,
-        receivedDamage: (pushed.receivedDamage ?? 0) + Math.max(1, result.event.points),
-      }
-    : pushed
-  const defender = recordArenaWound(interrupted, request.moveId, result.event.impact)
+
+  const result = resolveStrike(request, attacker, defenderSide)
+  const { scored, event, contactFreeze } = scoreStrike(request, result, defenderSide)
+  const defender = struckDefender(request, result)
   const outcome = outcomeOf(side, { attacker: scored, defender }, state)
   return ringOut({
     ...state,
@@ -279,4 +235,68 @@ export function prepareStrike(state: CombatState, side: CombatSide, zone: BodyZo
     movement: [0, 0],
     feint: null,
   })
+}
+
+type StrikeResult = ReturnType<typeof applyArenaParry>
+
+function resolveStrike(request: StrikeRequest, attacker: FighterState, defenderSide: CombatSide) {
+  const { state, side, zone, technique } = request
+  return applyArenaParry({
+    before: state,
+    result: resolveExchange({
+      attacker: technique === 'ko' ? { ...attacker, ko: null } : attacker,
+      defender: state[defenderSide],
+      attackerSide: side,
+      zone,
+      technique,
+      clock: state.clock,
+      walls: state.terrain.walls,
+      power: request.power ?? (attacker.empowered > 0 ? 1.3 : 1),
+      range: request.range,
+      targetAt: request.targetAt,
+      recovery: request.recovery,
+      ceiling: request.ceiling,
+      grade: request.grade,
+    }),
+  })
+}
+
+function scoreStrike(request: StrikeRequest, result: StrikeResult, defenderSide: CombatSide) {
+  const { state, technique } = request
+  const owed = Math.max(0, result.event.points - (request.scored ?? 0))
+  const counterBonus = state[defenderSide].recoveryWindow > 0 && owed > 0 ? 1 : 0
+  const contactFreeze = result.event.impact === 'miss' ? 0 : (request.hitstop ?? 0)
+  const event = {
+    ...result.event,
+    points: owed + counterBonus,
+    ...(request.moveId ? { moveId: request.moveId } : {}),
+    ...(contactFreeze > 0 ? { hitstop: contactFreeze } : {}),
+  }
+  const scored = {
+    ...result.attacker,
+    score: result.attacker.score + event.points,
+    recoveryWindow: exchangeRecovery(technique),
+    feint: null,
+  }
+
+  return { event, contactFreeze, scored }
+}
+
+function struckDefender(request: StrikeRequest, result: StrikeResult) {
+  const { state } = request
+  const connected = result.event.impact !== 'miss' && result.event.impact !== 'blocked'
+  const pushed = applyPush({
+    attacker: result.attacker,
+    defender: result.defender,
+    impact: result.event.impact,
+    walls: state.terrain.walls,
+  })
+  const interrupted = connected
+    ? {
+        ...pushed,
+        intent: null,
+        receivedDamage: (pushed.receivedDamage ?? 0) + Math.max(1, result.event.points),
+      }
+    : pushed
+  return recordArenaWound(interrupted, request.moveId, result.event.impact)
 }

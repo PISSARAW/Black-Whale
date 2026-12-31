@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { offset } from '../placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { wolfTrailTrees } from '../wolfTrailTrees'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { worldPoint } from './terrainSurface'
 
 type Kit = ReturnType<typeof atlasKit>

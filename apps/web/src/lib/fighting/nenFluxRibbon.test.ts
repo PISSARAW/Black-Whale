@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { fluxPathPoint, fluxRibbonGeometry, drawFluxRibbon } from './nenFluxRibbon'
+import { fluxPathPoint, fluxRibbonGeometry, drawFluxRibbon } from '@black-whale/clash/nenFluxRibbon'
 
 it('travels by actual distance along unequal bone segments', () => {
   const path = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(3, 1, 0)]

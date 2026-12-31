@@ -1,16 +1,23 @@
-import { attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { moveForSlot, movesetFor } from './movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { moveForSlot, movesetFor } from '@black-whale/clash/movesets'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { recordFightDeath, type FightDeathCause } from './fightDeaths'
-import { resolveFightOutcome } from './fightOutcome'
-import { CATS_NAME_FRAMES, catsNamePhase } from './camillaCat'
-import { chainRuleDeath } from './kurapikaActions'
-import { resolveSolarHeat, SUN_PULSE_FRAMES } from './feitanSun'
-import { createPainPacker } from './feitanPain'
-import { forceZetsu } from './nen'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { recordFightDeath, type FightDeathCause } from '@black-whale/clash/fightDeaths'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { CATS_NAME_FRAMES, catsNamePhase } from '@black-whale/clash/camillaCat'
+import { chainRuleDeath } from '@black-whale/clash/kurapikaActions'
+import { resolveSolarHeat, SUN_PULSE_FRAMES } from '@black-whale/clash/feitanSun'
+import { createPainPacker } from '@black-whale/clash/feitanPain'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function ready(
   options: { mode?: 'training' | 'versus-local'; formatId?: 'knockout' | 'heavens-arena' } = {},

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { combatRoute } from './combatRoutes'
-import { createCombatRouteFight } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FightState } from './types'
+import { combatRoute } from '@black-whale/clash/combatRoutes'
+import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function step(state: FightState, guard = false) {
   return tickFight(state, EMPTY_INPUT, {

@@ -1,8 +1,8 @@
-import { bodyguardFiring } from './bodyguardFirearms'
-import { projectileProfile } from './projectiles'
+import { bodyguardFiring } from '@black-whale/clash/bodyguardFirearms'
+import { projectileProfile } from '@black-whale/clash/projectiles'
 import { prop } from './cinematicRules'
-import type { CameraDetail } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import type { CameraDetail } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /** A physical shot focuses the held firearm, never the user's Hatsu or chain. */
 export function bodyguardShotDetail(state: FightState, side: FightSide): CameraDetail | null {

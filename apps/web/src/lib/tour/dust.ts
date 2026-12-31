@@ -15,7 +15,7 @@
  */
 import { ceilingOf } from './blueprint'
 import { distanceToBoundary, pointInPolygon, polygonArea } from './geometry'
-import type { Space, Tier } from './types'
+import type { Space, Tier } from '@black-whale/scene-kit/tour/types'
 
 /**
  * The smallest void worth hanging dust in.

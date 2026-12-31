@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { performer } from './cast'
 
 function mountainBackdrop() {

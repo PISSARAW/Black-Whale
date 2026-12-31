@@ -3,21 +3,21 @@
   import FightTrainingTools from '$lib/components/fighting/FightTrainingTools.svelte'
   import FightTrainingOverlay from '$lib/components/fighting/FightTrainingOverlay.svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
   import {
     resetTraining,
     setTrainingResources,
     setTrainingDummy,
-  } from '$lib/fighting/trainingSession'
+  } from '@black-whale/clash/trainingSession'
   import {
     playTrainingRecording,
     toggleTrainingRecording,
     setTrainingLoop,
-  } from '$lib/fighting/trainingRecording'
-  import { performTrainingAction as performMove } from '$lib/fighting/trainingAction'
-  import { FIXED_STEP } from '$lib/fighting/fightClock'
-  import { EMPTY_INPUT, type FightInput, type FightState } from '$lib/fighting/types'
-  import type { TrainingAction } from '$lib/fighting/trainingTypes'
+  } from '@black-whale/clash/trainingRecording'
+  import { performTrainingAction as performMove } from '@black-whale/clash/trainingAction'
+  import { FIXED_STEP } from '@black-whale/clash/fightClock'
+  import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
+  import type { TrainingAction } from '@black-whale/clash/trainingTypes'
   let state = resetTraining(beginFight(createFight('hisoka', 'phinks', { mode: 'training' })))
   let paused = false
   let language: 'fr' | 'en' = 'fr'

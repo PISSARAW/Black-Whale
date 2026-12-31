@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { BanquetDetailBuilder } from '../../../src/lib/tour/banquetDetailBuilder'
-import { buildCemetery } from './cemetery'
-import { buildChurch } from './church'
+import { buildCemetery } from '../../../src/lib/scenery/meteor-city/cemetery'
+import { buildChurch } from '../../../src/lib/scenery/meteor-city/church'
 import { box, overcast } from './openingSet'
 
 export const graveCut = 117.15

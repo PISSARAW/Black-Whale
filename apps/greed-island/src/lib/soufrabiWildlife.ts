@@ -1,6 +1,6 @@
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import { actorHeading, clearActorRoute, makeLocalPatrol, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { soufrabiCoastStones } from './soufrabiApproach'
 import { distance } from './terrain'
 import { coastDistance } from './terrainField'

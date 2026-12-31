@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { CAMILLA_SALON_LAMP } from './camillaLighting'
 import {
   CAMILLA_GOLD as GOLD,

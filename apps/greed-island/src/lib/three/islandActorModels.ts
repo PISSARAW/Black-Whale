@@ -7,7 +7,7 @@ import type { FieldProp } from '../cards/effects/state'
 import { townResident } from '../townResidents'
 import { part } from './cardMesh'
 import { inscription } from './cardStations'
-import { disposeMeshes } from './disposeMeshes'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 import type { IslandActorPose } from './islandActors'
 import { aiaiRivalLooks } from './aiaiPedestrianLooks'
 import {

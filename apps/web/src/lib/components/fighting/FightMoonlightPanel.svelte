@@ -1,9 +1,12 @@
 <script lang="ts">
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { hasMoonlightAuthority, moonlightSigningAvailable } from '$lib/fighting/moonlightContract'
-  import { agreementClause, MOONLIGHT_CLAUSE_IDS } from '$lib/fighting/moonlightClauses'
-  import type { MoonlightClauseId } from '$lib/fighting/moonlightClauses'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import {
+    hasMoonlightAuthority,
+    moonlightSigningAvailable,
+  } from '@black-whale/clash/moonlightContract'
+  import { agreementClause, MOONLIGHT_CLAUSE_IDS } from '@black-whale/clash/moonlightClauses'
+  import type { MoonlightClauseId } from '@black-whale/clash/moonlightClauses'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import FightMoonlightClause from './FightMoonlightClause.svelte'
 
   export let state: FightState

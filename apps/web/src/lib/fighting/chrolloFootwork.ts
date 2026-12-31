@@ -1,11 +1,11 @@
-import { canMove } from './fightActorState'
-import { seesCombatBody } from './fightCounterplay'
-import { attackData } from './frameData'
-import { motionOf, steerFighter } from './fighterMovement'
-import { styleMobility, styleReactionFrames } from './styleMobility'
-import { EMPTY_INPUT, type ArcadeFighter } from './types'
+import { canMove } from '@black-whale/clash/fightActorState'
+import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+import { attackData } from '@black-whale/clash/frameData'
+import { motionOf, steerFighter } from '@black-whale/clash/fighterMovement'
+import { styleMobility, styleReactionFrames } from '@black-whale/clash/styleMobility'
+import { EMPTY_INPUT, type ArcadeFighter } from '@black-whale/clash/types'
 
-declare module './types' {
+declare module '@black-whale/clash/types' {
   interface ArcadeFighter {
     chrolloFootwork?: { lastStep: number; threat: string }
   }

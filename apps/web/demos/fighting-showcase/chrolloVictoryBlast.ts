@@ -6,8 +6,8 @@ import {
   SphereGeometry,
   TorusGeometry,
 } from 'three'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
-import type { FightState } from '../../src/lib/fighting/types'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
 
 export function createChrolloBlast() {
   const group = new Group()

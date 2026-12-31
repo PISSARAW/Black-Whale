@@ -1,16 +1,16 @@
-import { createFightMotionTrailScene } from '$lib/fighting/fightMotionTrailScene'
+import { createFightMotionTrailScene } from '@black-whale/clash/fightMotionTrailScene'
 import { createKurapikaSpeedScene } from '$lib/fighting/kurapikaSpeedScene'
 import { createFeitanSpeedScene } from '$lib/fighting/feitanSpeedScene'
 import { createFightCollisionScene } from '$lib/fighting/fightCollisionScene'
 import { createLsdfScene } from '$lib/fighting/lsdfScene'
 import { createPredatorScene } from '$lib/fighting/predatorScene'
 import { createHanzoProjectionScene } from '$lib/fighting/kameos/stageScene'
-import { createProjectileScene } from '$lib/fighting/projectileScene'
-import { createFighterEffectScene } from '$lib/fighting/fighterEffectScene'
-import { createFeitanScene } from '$lib/fighting/feitanScene'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
+import { createFighterEffectScene } from '@black-whale/clash/fighterEffectScene'
+import { createFeitanScene } from '@black-whale/clash/feitanScene'
 import type { Object3D } from 'three'
-import type { FightSide, FightState } from '$lib/fighting/types'
-import type { FightComfort } from '$lib/fighting/fightComfort'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import type { FightComfort } from '@black-whale/clash/fightComfort'
 
 interface StageEffectSetup extends Pick<
   Parameters<typeof createProjectileScene>[0],

@@ -1,7 +1,7 @@
 /** Browser-owned renderer shell around the tour's Three.js scene. */
 import type * as Three from 'three'
 import { assemblePostChain } from './postChain'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 import type { FrameMeter } from './frameBudget'
 import { frameReading, reportQualityTier, startFrameMeter } from './frameBudgetFeed'
 import {

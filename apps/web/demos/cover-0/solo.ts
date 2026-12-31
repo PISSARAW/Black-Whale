@@ -1,9 +1,9 @@
-import { humanBlink } from '$lib/tour/humanFaceMotion'
-import { SKIN_TIME, wrapInAura } from '$lib/tour/humanAuraSkin'
-import { fighterAuraHex } from '$lib/fighting/auraColours'
+import { humanBlink } from '@black-whale/scene-kit/tour/humanFaceMotion'
+import { SKIN_TIME, wrapInAura } from '@black-whale/scene-kit/tour/humanAuraSkin'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
 import * as T from 'three'
 import { actor } from '../tome-0/cast'
-import { buildHumanFigure } from '$lib/tour/humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import { flat, receiveLight } from '../succession-opening/stage'
 import { paintedText as _paintedText } from '../cover-38/lettering'
 import forest from './forest.png'
@@ -272,5 +272,5 @@ async function draw() {
   }
 }
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import gi from '../../../greed-island/static/kurapika-tour-2011.glb?url'
+import gi from '@black-whale/island-kit/assets/kurapika-tour-2011.glb?url'
 draw()

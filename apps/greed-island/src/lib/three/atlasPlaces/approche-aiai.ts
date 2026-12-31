@@ -1,6 +1,6 @@
-import { storeAtlasHouse } from '../atlasHouseRegistry'
+import { storeAtlasHouse } from '@black-whale/island-kit/three/atlasHouseRegistry'
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { paving, traveller } from '../aiaiPaving'
 import { addMangaBuilding } from '../aiaiPrincessModel'
 

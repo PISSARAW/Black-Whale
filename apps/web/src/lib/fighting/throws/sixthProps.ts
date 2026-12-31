@@ -1,10 +1,10 @@
 import { Vector3 } from 'three'
-import { entitiesFor, readyCohort } from '../preparationWorld'
-import { threadVisible } from '../fineControlAnchors'
-import { throwCohortReady } from './sixthConditions'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import { entitiesFor, readyCohort } from '@black-whale/clash/preparationWorld'
+import { threadVisible } from '@black-whale/clash/fineControlAnchors'
+import { throwCohortReady } from '@black-whale/clash/throws/sixthConditions'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Existing supporters and a grown living seed keep their own simulation. */
 export function createThrowSixthProps(options: EffectSceneOptions) {

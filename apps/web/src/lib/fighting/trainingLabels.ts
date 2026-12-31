@@ -1,4 +1,4 @@
-import type { TrainingHistoryEntry } from './trainingTypes'
+import type { TrainingHistoryEntry } from '@black-whale/clash/trainingTypes'
 
 const LABELS: Record<string, [string, string]> = {
   neutral: ['Neutre', 'Neutral'],

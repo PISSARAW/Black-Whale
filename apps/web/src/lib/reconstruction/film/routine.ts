@@ -1,6 +1,6 @@
 import { offset, type Mark } from './blocking'
 import { clamp, smooth } from './model'
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 
 const phase = (t: number, a: number, b: number) => smooth(clamp((t - a) / (b - a), 0, 1))
 // Each route stays within its own strip reserved by marks(). Face the

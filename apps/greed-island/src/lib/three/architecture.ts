@@ -1,11 +1,15 @@
 import * as THREE from 'three'
-import { buildingPassage } from '../worldPassages'
-import { buildings, parvisPavilionSide, razorGymSite } from '../settlementLayout'
+import { buildingPassage } from '@black-whale/island-kit/worldPassages'
+import {
+  buildings,
+  parvisPavilionSide,
+  razorGymSite,
+} from '@black-whale/island-kit/settlementLayout'
 import { convertedHouse } from '../urbanLayout'
 import { makeLiveBuilding, makeEtaTower } from './liveBuildings'
 import { buildParvisPavilion } from './atlasPlaces/parvis-masadora'
 import { fitAtlasPiece, markAtlasModel } from './atlasPlacement'
-import { box, guideSign } from './props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { makeRazorGym } from './razorGym'
 import { worldPoint } from './terrainSurface'
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, tickFight } from './engine'
+import { beginFight, createFight, nextRound, tickFight } from '@black-whale/clash/engine'
 import { createTeamFight, requestTeamAssist, tickTeamFight } from './teamMatch'
-import { speakPaperWords } from './kallutoListening'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { privatePvpState } from './pvp/view'
-import { musseHatsu } from './hatsu/musse'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { musseHatsu } from '@black-whale/clash/hatsu/musse'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 const HISTORY = {
   preparation: { mode: 'scenario' as const, resources: ['musse-history' as const], cohorts: [] },

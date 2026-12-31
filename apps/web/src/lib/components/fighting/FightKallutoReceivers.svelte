@@ -1,7 +1,11 @@
 <script lang="ts">
-  import { activePaperOwner, paperDollMarked, paperDolls } from '$lib/fighting/kallutoSurveillance'
-  import { paperObserverReady } from '$lib/fighting/kallutoSpeech'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import {
+    activePaperOwner,
+    paperDollMarked,
+    paperDolls,
+  } from '@black-whale/clash/kallutoSurveillance'
+  import { paperObserverReady } from '@black-whale/clash/kallutoSpeech'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

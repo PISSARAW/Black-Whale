@@ -35,6 +35,119 @@ export async function verifyCardQuests(load, server) {
     assert.match(contest.claimSeptemberPrize(book, match, date), /^083/)
   }
 
+  function proveQuestAction(book, quest, index) {
+    const step = quest.steps[index]
+    if (step.proof?.journey) {
+      assert.match(
+        progress.doQuestAction(book, quest, { site: step.site, index, now: date }),
+        /manifeste/,
+      )
+      const flight = step.proof.journey === 'accompanied'
+      const copy = allocate(book, flight ? '1039' : '1009')
+      book.free.push(copy)
+      book.visited = ['12', '18', '13']
+      if (flight) meet(book, 'lat')
+      const spell = {
+        book,
+        copy,
+        target: flight ? '18' : '13',
+        city: flight ? '12' : '18',
+        inSector: true,
+        now: date,
+        travel() {},
+      }
+      assert.match(cast(spell), flight ? /Accompagnement/ : /Arrivée/)
+    } else if (step.proof) {
+      assert.match(
+        progress.doQuestAction(book, quest, { site: step.site, index, now: date }),
+        /^Matérialise/,
+      )
+      book.material.push(allocate(book, step.proof.id))
+      if (step.proof.form === 'equipped') book.equipped.push(step.proof.id)
+    }
+  }
+
+  function verifyQuestAction(book, quest, index) {
+    const step = quest.steps[index]
+    proveQuestAction(book, quest, index)
+    if (step.exercise === 'levitate') {
+      assert.match(
+        progress.doQuestAction(book, quest, {
+          site: step.site,
+          index,
+          now: date + 12 * 3_600_000,
+        }),
+        /soleil/,
+      )
+    }
+    const result = progress.doQuestAction(book, quest, { site: step.site, index, now: date })
+    assert.match(result, /validée|terminée/, `${quest.id}/${index} · ${result}`)
+  }
+
+  function completeQuest(book, quest, site) {
+    assert.equal(progress.beginQuest(book, quest, 'nonexistent'), '')
+    progress.beginQuest(book, quest, site)
+    for (const [index, step] of quest.steps.entries()) {
+      assert.equal(book.quests[quest.id].index, index)
+      book = restoreBook(JSON.parse(JSON.stringify(book)))
+      if (step.kind === 'choice') {
+        const wrong = step.options.findIndex(({ correct }) => !correct)
+        const right = step.options.findIndex(({ correct }) => correct)
+        assert.ok(wrong >= 0 && right >= 0, quest.id)
+        assert.match(
+          progress.solveQuestChoice(book, quest, {
+            site: step.site,
+            index,
+            option: wrong,
+            now: date,
+          }),
+          /reprendre/,
+        )
+        assert.equal(
+          progress.solveQuestChoice(book, quest, {
+            site: 'nonexistent',
+            index,
+            option: right,
+            now: date,
+          }),
+          '',
+        )
+        progress.solveQuestChoice(book, quest, {
+          site: step.site,
+          index,
+          option: right,
+          now: date,
+        })
+      } else if (step.kind === 'action') {
+        verifyQuestAction(book, quest, index)
+      } else if (step.kind === 'wait') {
+        const offset = book.field.offset
+        assert.ok(book.quests[quest.id].due > date + offset)
+        progress.waitForQuest(book, quest, { site: step.site, index, now: date })
+        assert.equal(book.field.offset, offset + step.duration)
+      }
+      assert.equal(book.quests[quest.id].index, index + 1, `${quest.id}/${index}`)
+    }
+    const last = quest.steps.at(-1).site
+    const crowded = restoreBook(book)
+    crowded.pending = Array.from({ length: freeCapacity }, (_, i) => ({
+      id: '607',
+      key: i + 1,
+      expires: date + 100_000,
+    }))
+    assert.match(
+      progress.claimQuest(crowded, quest, { site: last, now: date }),
+      /^Conversion impossible/,
+    )
+    assert.equal(crowded.quests[quest.id].rewardKey, undefined)
+    assert.match(
+      progress.claimQuest(book, quest, { site: last, now: date }),
+      new RegExp(`^${quest.id}`),
+    )
+    assert.match(progress.claimQuest(book, quest, { site: last, now: date }), /déjà/)
+    return book
+  }
+
   for (const quest of quests) {
     let book = createBook()
     book.jenny = 10_000
@@ -46,105 +159,7 @@ export async function verifyCardQuests(load, server) {
       book.luck = 'star'
       assert.match(playSlots(book, date, 'rainbow'), /079/)
     } else {
-      assert.equal(progress.beginQuest(book, quest, 'nonexistent'), '')
-      progress.beginQuest(book, quest, site)
-      for (const [index, step] of quest.steps.entries()) {
-        assert.equal(book.quests[quest.id].index, index)
-        book = restoreBook(JSON.parse(JSON.stringify(book)))
-        if (step.kind === 'choice') {
-          const wrong = step.options.findIndex(({ correct }) => !correct)
-          const right = step.options.findIndex(({ correct }) => correct)
-          assert.ok(wrong >= 0 && right >= 0, quest.id)
-          assert.match(
-            progress.solveQuestChoice(book, quest, {
-              site: step.site,
-              index,
-              option: wrong,
-              now: date,
-            }),
-            /reprendre/,
-          )
-          assert.equal(
-            progress.solveQuestChoice(book, quest, {
-              site: 'nonexistent',
-              index,
-              option: right,
-              now: date,
-            }),
-            '',
-          )
-          progress.solveQuestChoice(book, quest, {
-            site: step.site,
-            index,
-            option: right,
-            now: date,
-          })
-        } else if (step.kind === 'action') {
-          if (step.proof?.journey) {
-            assert.match(
-              progress.doQuestAction(book, quest, { site: step.site, index, now: date }),
-              /manifeste/,
-            )
-            const flight = step.proof.journey === 'accompanied'
-            const copy = allocate(book, flight ? '1039' : '1009')
-            book.free.push(copy)
-            book.visited = ['12', '18', '13']
-            if (flight) meet(book, 'lat')
-            const spell = {
-              book,
-              copy,
-              target: flight ? '18' : '13',
-              city: flight ? '12' : '18',
-              inSector: true,
-              now: date,
-              travel() {},
-            }
-            assert.match(cast(spell), flight ? /Accompagnement/ : /Arrivée/)
-          } else if (step.proof) {
-            assert.match(
-              progress.doQuestAction(book, quest, { site: step.site, index, now: date }),
-              /^Matérialise/,
-            )
-            book.material.push(allocate(book, step.proof.id))
-            if (step.proof.form === 'equipped') book.equipped.push(step.proof.id)
-          }
-          if (step.exercise === 'levitate') {
-            assert.match(
-              progress.doQuestAction(book, quest, {
-                site: step.site,
-                index,
-                now: date + 12 * 3_600_000,
-              }),
-              /soleil/,
-            )
-          }
-          const result = progress.doQuestAction(book, quest, { site: step.site, index, now: date })
-          assert.match(result, /validée|terminée/, `${quest.id}/${index} · ${result}`)
-        } else if (step.kind === 'wait') {
-          const offset = book.field.offset
-          assert.ok(book.quests[quest.id].due > date + offset)
-          progress.waitForQuest(book, quest, { site: step.site, index, now: date })
-          assert.equal(book.field.offset, offset + step.duration)
-        }
-        assert.equal(book.quests[quest.id].index, index + 1, `${quest.id}/${index}`)
-      }
-      const last = quest.steps.at(-1).site
-      const crowded = restoreBook(book)
-      crowded.pending = Array.from({ length: freeCapacity }, (_, i) => ({
-        id: '607',
-        key: i + 1,
-        expires: date + 100_000,
-      }))
-      assert.match(
-        progress.claimQuest(crowded, quest, { site: last, now: date }),
-        /^Conversion impossible/,
-      )
-      assert.equal(crowded.quests[quest.id].rewardKey, undefined)
-      assert.match(
-        progress.claimQuest(book, quest, { site: last, now: date }),
-        new RegExp(`^${quest.id}`),
-      )
-      assert.match(progress.claimQuest(book, quest, { site: last, now: date }), /déjà/)
+      book = completeQuest(book, quest, site)
     }
     const key = book.quests[quest.id].rewardKey
     assert.equal(book.pending.find(({ id }) => id === quest.id)?.key, key)

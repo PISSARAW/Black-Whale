@@ -4,12 +4,12 @@
   const session = shipSession()
   import { page } from '$app/state'
   import { locale, link } from '$lib/i18n'
-  import { strictlyInside } from '$lib/tour/geometry-math'
+  import { strictlyInside } from '@black-whale/scene-kit/tour/geometry-math'
   import { interiorPoint } from '$lib/tour/geometry'
   import { readPosition, writePosition, type MapPosition } from '$lib/tour/mapPosition'
   import { previewSpaces } from './roomModel'
   import type { RoutePlace } from '$lib/shipRoutes'
-  import type { Vec2 } from '$lib/tour/types'
+  import type { Vec2 } from '@black-whale/scene-kit/tour/types'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   let { rooms }: { rooms: RoutePlace[] } = $props()
   let fr = $derived($locale === 'fr')

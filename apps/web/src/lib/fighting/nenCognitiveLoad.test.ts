@@ -1,13 +1,19 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performAuraAttack, tickFight } from './engine'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
 import {
   nenCognitiveActionCost,
   nenCognitiveAllows,
   readNenCognitiveLoad,
-} from './nenCognitiveLoad'
-import { focusNenZone } from './nenAdvanced'
-import { EMPTY_INPUT } from './types'
-import { commandFailure } from './commandFailure'
+} from '@black-whale/clash/nenCognitiveLoad'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { commandFailure } from '@black-whale/clash/commandFailure'
 
 it('derives stable cognitive load from live Nen without mutating the rollback state', () => {
   const state = beginFight(createFight('biscuit', 'hisoka', { mode: 'versus-local' }))

@@ -5,7 +5,7 @@
   import { locale, t } from '$lib/i18n'
   import { crossingsOn, theShip } from '$lib/tour/blueprint'
   import { centroid, EMPTY_WORLD } from '$lib/tour/hatsu'
-  import type { Space, Vec2 } from '$lib/tour/types'
+  import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
   import TourScene from '$lib/components/tour/TourScene.svelte'
   import TourMinimapPanel from '$lib/components/tour/TourMinimapPanel.svelte'
   import TourModeFullscreen from '$lib/components/tour/TourModeFullscreen.svelte'

@@ -1,8 +1,8 @@
 import { DoubleSide, Mesh, MeshBasicMaterial, RingGeometry } from 'three'
-import { kameoDefinition } from './catalogue'
-import type { KameoId, KameoSlot } from './types'
+import { kameoDefinition } from '@black-whale/clash/kameos/catalogue'
+import type { KameoId, KameoSlot } from '@black-whale/clash/kameos/types'
 import type { ProjectionSceneOptions } from '../hanzoProjectionScene'
-import type { FightSide, FightState } from '../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /** A growing outline is preparation. Only an armed trap occupies its full radius. */
 function zone(slot?: KameoSlot) {

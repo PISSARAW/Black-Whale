@@ -1,4 +1,4 @@
-import { FIGHT_FPS } from '../fightClock'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
 import timing from './phinksFilmTiming.json'
 
 export const PHINKS_VICTORY_DURATION = 8

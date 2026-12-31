@@ -12,7 +12,7 @@ import {
   soufrabi,
   wolfForestCrossing,
   type Point,
-} from '../geography'
+} from '@black-whale/island-kit/geography'
 import { antokibaRivalRoute } from '../antokibaTraffic'
 import { banditRivalAnchor, banditRivalRoute } from '../banditTraffic'
 import { bunzenRivalRoute } from '../bunzenTraffic'

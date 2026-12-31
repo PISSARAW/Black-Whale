@@ -1,19 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { formatFrameAdvantage, linkWindow, moveFrameAdvantage } from './moveFrameAdvantage'
-import { moveForSlot } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
-import { setTrainingDummy } from './trainingSession'
-import type { FighterMove } from './movesetTypes'
-import type { TrainingMeasurement } from './trainingTypes'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import {
+  formatFrameAdvantage,
+  linkWindow,
+  moveFrameAdvantage,
+} from '@black-whale/clash/moveFrameAdvantage'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import type { TrainingMeasurement } from '@black-whale/clash/trainingTypes'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FighterId,
   type MoveAction,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 const COMMANDS: readonly (readonly [MoveSlot, MoveAction, Partial<FightInput>])[] = [
   ['standingLight', 'light', {}],
@@ -35,10 +39,13 @@ interface Trial {
 /** Plays the move point-blank in the training lab and returns its own measurement. */
 function measure(trial: Trial): { sample: TrainingMeasurement; knockedDown: boolean } {
   let state = beginFight(createFight(trial.fighter, 'bill', { mode: 'training' }))
-  if (trial.blocked) {
-    const behavior = trial.move.guard === 'low' ? 'crouch-guard' : 'guard'
-    state = setTrainingDummy(state, { behavior })
+  const configureGuard = () => {
+    if (trial.blocked) {
+      const behavior = trial.move.guard === 'low' ? 'crouch-guard' : 'guard'
+      state = setTrainingDummy(state, { behavior })
+    }
   }
+  configureGuard()
   state = { ...state, player: { ...state.player, x: 44 }, opponent: { ...state.opponent, x: 49 } }
   const [, action, input] = trial.command
   state = performMove({ state, side: 'player', action, input: { ...EMPTY_INPUT, ...input } })

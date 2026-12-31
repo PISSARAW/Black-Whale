@@ -5,11 +5,11 @@ import {
   fortuneSheet,
   FORTUNE_SHEET_ID,
 } from './ghostwriterTestSetup'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { privatePvpState } from './pvp/view'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import type { FightState } from './types'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import type { FightState } from '@black-whale/clash/types'
 
 function copiedInk(): FightState {
   const state = ghostwriterSetup()

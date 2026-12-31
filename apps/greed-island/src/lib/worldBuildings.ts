@@ -1,12 +1,12 @@
 import { shelterRoomAt } from './conicalShelters'
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import {
   casinoRoom,
   castleRoom,
   grandFixtures,
   grandInterior,
   grandPartitions,
-} from './grandInteriors'
+} from '@black-whale/island-kit/grandInteriors'
 import {
   barFixtures,
   barPartitions,
@@ -16,7 +16,7 @@ import {
   hitsTowerWall,
   inTower,
   towerStairRails,
-} from './harborInteriors'
+} from '@black-whale/island-kit/harborInteriors'
 import {
   amandine,
   amandinePartitions,
@@ -24,7 +24,7 @@ import {
   antokibaInterior,
   antokibaRoom,
   isAntokibaShop,
-} from './antokibaInteriors'
+} from '@black-whale/island-kit/antokibaInteriors'
 import {
   antokibaExchange,
   exchangeFixtures,
@@ -32,24 +32,28 @@ import {
   exchangePartitions,
   exchangeRoom,
   isExchangeBuilding,
-} from './exchangeInteriors'
-import { civicInterior, civicFixtures } from './civicInteriors'
-import { nickesVisit } from './narrativeInteriors'
-import { atlasRoomDisplay, atlasRoomEntries } from './atlasRoomLayout'
-import { caveEntrance, grottoLookoutLevel, inCavePassage } from './relativeTerrain'
-import { shisoTower, offset } from './placeLayout'
-import { buildings, razorGymSite } from './settlementLayout'
-import { caveau, shopFixtures, spellShop } from './shopInteriors'
+} from '@black-whale/island-kit/exchangeInteriors'
+import { civicInterior, civicFixtures } from '@black-whale/island-kit/civicInteriors'
+import { nickesVisit } from '@black-whale/island-kit/narrativeInteriors'
+import { atlasRoomDisplay, atlasRoomEntries } from '@black-whale/island-kit/atlasRoomLayout'
+import {
+  caveEntrance,
+  grottoLookoutLevel,
+  inCavePassage,
+} from '@black-whale/island-kit/relativeTerrain'
+import { shisoTower, offset } from '@black-whale/island-kit/placeLayout'
+import { buildings, razorGymSite } from '@black-whale/island-kit/settlementLayout'
+import { caveau, shopFixtures, spellShop } from '@black-whale/island-kit/shopInteriors'
 import { interiorFurniture } from './three/sectors/rooms'
-import { etaRoom, razorGym } from './visitLayout'
-import { buildingPassage } from './worldPassages'
+import { etaRoom, razorGym } from '@black-whale/island-kit/visitLayout'
+import { buildingPassage } from '@black-whale/island-kit/worldPassages'
 import {
   princessHall,
   princessPartitions,
   streetFixtures,
   streetInterior,
   streetRoom,
-} from './streetInteriors'
+} from '@black-whale/island-kit/streetInteriors'
 import { convertedHouse, urbanRoomAt } from './urbanLayout'
 import { urbanRoomLabel } from './urbanInterior'
 

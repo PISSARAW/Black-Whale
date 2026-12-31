@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { buildGrimmelArrow } from '../../tour/emittedHatsuModels'
-import { buildWormPortal } from '../../tour/apparitionPortalView'
-import { buildBiohazardApparition } from '../../tour/apparitionBiohazardView'
-import { buildGelSnakeStrike } from '../../tour/gelSnakeHead'
+import { buildGrimmelArrow } from '@black-whale/scene-kit/tour/emittedHatsuModels'
+import { buildWormPortal } from '@black-whale/scene-kit/tour/apparitionPortalView'
+import { buildBiohazardApparition } from '@black-whale/scene-kit/tour/apparitionBiohazardView'
+import { buildGelSnakeStrike } from '@black-whale/scene-kit/tour/gelSnakeHead'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'
 

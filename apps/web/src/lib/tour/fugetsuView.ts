@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressFugetsuArchitecture } from './fugetsuArchitecture'
 import { dressFugetsuFurniture } from './fugetsuFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const FUGETSU_PREFIX = 'tier-1-royal-residential-sector-room-1011'
 export const FUGETSU_BEDROOM = `${FUGETSU_PREFIX}-bedroom`

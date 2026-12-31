@@ -7,7 +7,7 @@ import type { TierPlan } from './blueprint'
 import type { TourWorld } from './hatsu'
 import type { QualityTier } from './quality'
 import type { BuiltTierView } from './TierView'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { crowdCircuits, passengerAt, type Circuit, type Passenger } from './crowdFlow'
 import { CrowdFigures } from './crowdFigures'
 

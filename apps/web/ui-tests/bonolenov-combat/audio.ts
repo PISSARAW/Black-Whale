@@ -1,6 +1,6 @@
 import { createBonolenovVoices } from '$lib/fighting/audio/bonolenov'
-import type { FightMix } from '$lib/fighting/audio/mixer'
-import type { FightState } from '$lib/fighting/types'
+import type { FightMix } from '@black-whale/clash/audio/mixer'
+import type { FightState } from '@black-whale/clash/types'
 import type { Shot } from './main'
 
 /** The production synth rendered offline, with the same states as the film. */

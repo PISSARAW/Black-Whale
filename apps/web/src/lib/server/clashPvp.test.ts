@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { ClashPvpRegistry } from './clashPvp'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
 import { decodePvpView } from '$lib/fighting/pvp/client'
-import { packReplayInput } from '$lib/fighting/fightReplayInput'
-import { EMPTY_INPUT } from '$lib/fighting/types'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 function lobby() {
   let now = 1_000,

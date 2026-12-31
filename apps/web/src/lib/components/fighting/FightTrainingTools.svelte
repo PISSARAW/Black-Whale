@@ -3,14 +3,14 @@
   import FightTrainingResources from './FightTrainingResources.svelte'
   import FightTrainingHistory from './FightTrainingHistory.svelte'
   import FightExchangeStudy from './FightExchangeStudy.svelte'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import type {
     DummyBehavior,
     TrainingAction,
     TrainingPosition,
     TrainingResources,
     TrainingSettings,
-  } from '$lib/fighting/trainingTypes'
+  } from '@black-whale/clash/trainingTypes'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let paused: boolean

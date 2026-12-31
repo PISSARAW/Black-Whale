@@ -1,24 +1,29 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { FIGHTING_ROSTER } from './roster'
-import { createFightState } from './fightState'
-import { performAuraAttack, tickFight } from './engine'
-import { EMPTY_INPUT, type FighterId, type MoveSlot, type FightState } from './types'
-import { moveForSlot } from './movesets'
-import { duelBridge, bridgeTarget, flowThroughBridge } from './duelAttackBridges'
-import { rosterComboBridge } from './rosterComboMotion'
-import { rosterMotionStyle } from './rosterStrikeMotion'
-import { fighterAuraHex } from './auraColours'
-import { focusNenZone } from './nenAdvanced'
-import { applyAuraContext } from './nen'
-import { auraConcentration } from './nenConcentration'
-import { createNenConcentrationScene } from './nenConcentrationScene'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { buildFightFigure } from './fighterFigure'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { attackData } from './frameData'
-import { reactionPlan } from './fightReactions'
-import { fightStrikeLimb } from './fightStrikeLimb'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type MoveSlot,
+  type FightState,
+} from '@black-whale/clash/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { duelBridge, bridgeTarget, flowThroughBridge } from '@black-whale/clash/duelAttackBridges'
+import { rosterComboBridge } from '@black-whale/clash/rosterComboMotion'
+import { rosterMotionStyle } from '@black-whale/clash/rosterStrikeMotion'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { auraConcentration } from '@black-whale/clash/nenConcentration'
+import { createNenConcentrationScene } from '@black-whale/clash/nenConcentrationScene'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { attackData } from '@black-whale/clash/frameData'
+import { reactionPlan } from '@black-whale/clash/fightReactions'
+import { fightStrikeLimb } from '@black-whale/clash/fightStrikeLimb'
 
 const ids = FIGHTING_ROSTER.map((fighter) => fighter.id)
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })

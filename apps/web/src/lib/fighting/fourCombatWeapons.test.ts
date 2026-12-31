@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { performMove, performAttack } from './engine'
+import { performMove, performAttack } from '@black-whale/clash/engine'
 import { multiDuel, multiCommand, multiFrames, multiActive } from './fourCombatTestKit'
-import { advanceHistoricalWeapons } from './historicalWeaponFrame'
-import { activeHitbox } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { canUseRangedAttack, spawnRangedProjectiles } from './projectiles'
-import { historicalBladeStrike } from './historicalWeapons'
-import { PRINCE_SIDEARM_ROUNDS } from './princeSidearm'
-import { spawnFranklinBarrage } from './franklinBarrage'
-import { franklinSalvo } from './franklinAttack'
+import { advanceHistoricalWeapons } from '@black-whale/clash/historicalWeaponFrame'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { canUseRangedAttack, spawnRangedProjectiles } from '@black-whale/clash/projectiles'
+import { historicalBladeStrike } from '@black-whale/clash/historicalWeapons'
+import { PRINCE_SIDEARM_ROUNDS } from '@black-whale/clash/princeSidearm'
+import { spawnFranklinBarrage } from '@black-whale/clash/franklinBarrage'
+import { franklinSalvo } from '@black-whale/clash/franklinAttack'
 
 describe('four-plus encounters: physical equipment and emission', () => {
   it('throws Leorio’s single real knife only at release, without a duplicate melee hit', () => {

@@ -5,16 +5,16 @@
     eggBit,
     type EasterEggFighter,
     type EasterEggSlot,
-  } from '$lib/fighting/easterEggCatalogue'
-  import { canPerformEasterEgg } from '$lib/fighting/easterEggs'
+  } from '@black-whale/clash/easterEggCatalogue'
+  import { canPerformEasterEgg } from '@black-whale/clash/easterEggs'
   import {
     EASTER_EGG_KEYS,
     rememberEasterEggs,
     saveEasterEggPreferences,
     type EasterEggPreferences,
   } from '$lib/fighting/easterEggPreferences'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import FightEasterEggPreview from './FightEasterEggPreview.svelte'
   export let state: FightState
   export let language: 'fr' | 'en'

@@ -1,7 +1,7 @@
 import { Group, Mesh, MeshBasicMaterial, OctahedronGeometry, Vector3 } from 'three'
 import type { VictoryContext } from './types'
 import type { LynchPose } from './lynchPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { LYNCH_CONTACTS } from './lynchTiming'
 
 export function createLynchImpacts() {

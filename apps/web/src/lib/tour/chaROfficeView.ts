@@ -23,7 +23,7 @@ import {
   dressEntranceCameras,
   dressWatchDesk,
 } from './chaROfficeSurveillance'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 
 export const CHA_R_MAIN_OFFICE = 'tier-5-cha-r-family-office-main-office'
 export const CHA_R_BEDROOM = 'tier-5-cha-r-family-office-bedroom'

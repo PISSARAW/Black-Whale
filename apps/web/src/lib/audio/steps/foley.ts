@@ -1,4 +1,4 @@
-import { earLocal, type Facing, type Offset } from '../ears'
+import { earLocal, type Facing, type Offset } from '@black-whale/scene-kit/audio/ears'
 import type { Footing } from '../../tour/footing'
 import { renderFootstep } from './voices'
 

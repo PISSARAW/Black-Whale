@@ -14,7 +14,7 @@ import {
   dressLectern,
 } from './royalArmyConferenceFurniture'
 import { dressRoyalArmyConferenceWallDetails } from './royalArmyConferenceWallDetails'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const ROYAL_ARMY_CONFERENCE_ROOM = 'tier-4-royal-army-conference-room-floor'
 

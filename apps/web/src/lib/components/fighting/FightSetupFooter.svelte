@@ -1,7 +1,7 @@
 <script lang="ts">
   import { link } from '$lib/i18n'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FighterId } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FighterId } from '@black-whale/clash/types'
   export let language: 'fr' | 'en'
   export let player: FighterId
   export let opponent: FighterId

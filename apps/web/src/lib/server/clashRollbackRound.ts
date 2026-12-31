@@ -2,7 +2,7 @@ import { EXPERIMENTAL_INPUT_DELAY } from '$lib/fighting/pvp/rollback/experimenta
 import { IDLE_SEAT, type PvpSeatFrame } from '$lib/fighting/pvp/rollback/frameInput'
 import type { FrameMessage } from '$lib/fighting/pvp/rollback/session'
 import type { AuthoritativeClashMatch } from '$lib/fighting/pvp/serverMatch'
-import type { FightSide } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 
 const BUFFER_FRAMES = 64
 

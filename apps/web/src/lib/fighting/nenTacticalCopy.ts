@@ -1,4 +1,4 @@
-import type { FightNenTactic } from './nen'
+import type { FightNenTactic } from '@black-whale/clash/nen'
 
 const COPY = {
   fr: {

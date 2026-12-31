@@ -1,15 +1,18 @@
-import { smoothHumanHand } from '$lib/tour/humanHandRig'
+import { smoothHumanHand } from '@black-whale/scene-kit/tour/humanHandRig'
 import * as T from 'three'
 import { surfaces } from '../fighting-tserriednich-hisoka/stage'
 import { buildActor } from '../kakin-princes/cast'
-import type { Actor, Point } from '../kakin-princes/shots'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { humanAnimationRig, type HumanPose } from '$lib/tour/humanAnimation'
-import { createExpressionFace, drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
-import { createFightState } from '$lib/fighting/fightState'
-import { shapeFightEyes } from '$lib/fighting/fightFigureEyes'
+import type { Actor, Point } from '../../src/lib/scenery/princes/shots'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { humanAnimationRig, type HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { shapeFightEyes } from '@black-whale/clash/fightFigureEyes'
 
 export const vec = (point: Point) => new T.Vector3(...point)
 

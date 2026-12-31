@@ -1,8 +1,13 @@
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { crossGameRestrained } from './crossGame'
-import { projectionPreparing } from './hanzoProjection'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightInput, type FightState, type MoveSlot } from './types'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { crossGameRestrained } from '@black-whale/clash/crossGame'
+import { projectionPreparing } from '@black-whale/clash/hanzoProjection'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 /**
  * Additional non-strike steps for Lot 1 signature combos: Bonolenov's uninterrupted dances,

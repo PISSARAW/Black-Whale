@@ -13,8 +13,8 @@ import {
   type BaselineTerrain,
 } from '../apps/web/src/lib/fighting/combatBaseline'
 import { runBaselineRoute } from '../apps/web/src/lib/fighting/combatBaselineRoutes'
-import { combatRoutesFor } from '../apps/web/src/lib/fighting/combatRoutes'
-import { REPLAY_RULESET } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import { combatRoutesFor } from '../packages/clash/src/lib/fighting/combatRoutes'
+import { REPLAY_RULESET } from '../packages/clash/src/lib/fighting/fightReplayTypes'
 
 const version = REPLAY_RULESET.replace('clash-combat-', 'v')
 const directory = resolve(

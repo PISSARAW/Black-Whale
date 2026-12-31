@@ -12,7 +12,7 @@ import { load as loadIndex } from '../../routes/journeys/+page.server'
 import { loadAbilityVisibility } from './ability-visibility'
 import { readDataFile } from './data-files'
 import { discoveryGuides, fullDiscoveryDocument } from './discovery-documents'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { forkEvent } from './forkEvent'
 import { journeys, journeyPath } from './journeyCatalog'
 import { journeyContext, journeyDetail, journeyIndex } from './journeys'
@@ -84,6 +84,13 @@ describe('Black Whale journeys', () => {
       expect(forkEvent(rows, new URLSearchParams(query), 404)).toBeNull()
     }
   })
+  function verifyFilm(item: (typeof journeys)[number], path: string | undefined) {
+    if (item.film) {
+      const film = FILMS.find((f) => f.slug === item.film)!
+      expect(journeyDetail(item.slug, 'en')?.paths.film).toBe(filmPath(film))
+      expect(path).toBe(filmIsReadable(film, item.chapter) ? filmPath(film) : undefined)
+    }
+  }
   it('matches real game, film, 3D and political scenario inputs', async () => {
     for (const item of journeys) {
       const { paths } = journeyDetail(item.slug, 'en', item.chapter)!
@@ -98,11 +105,7 @@ describe('Black Whale journeys', () => {
         expect(panel.model.source, item.slug).toBe(item.source)
         expect(panel.rows.length).toBeGreaterThan(0)
       }
-      if (item.film) {
-        const film = FILMS.find((f) => f.slug === item.film)!
-        expect(journeyDetail(item.slug, 'en')?.paths.film).toBe(filmPath(film))
-        expect(paths.film).toBe(filmIsReadable(film, item.chapter) ? filmPath(film) : undefined)
-      }
+      verifyFilm(item, paths.film)
       if (item.game === 'investigate')
         expect(listCases('fr', item.chapter).map((c) => '/investigation/' + c.slug)).toContain(
           paths.game,

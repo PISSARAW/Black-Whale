@@ -5,7 +5,7 @@ import {
   shelterPlanks,
   type ShelterSite,
 } from '../../conicalShelters'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 const shelterProfile = [
   [0, 1],

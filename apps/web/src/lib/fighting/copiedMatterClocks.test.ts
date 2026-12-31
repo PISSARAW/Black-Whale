@@ -1,19 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight, performAuraAttack } from './engine'
-import { copyHistoricalObject, GALLERY_FAKE_LIFETIME } from './chrolloHistoricalObjects'
-import { interactWithPreparation } from './preparationSimulation'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_ATTESTED_POEMS, type BashoEffect } from './bashoPoem'
-import { recordFightDeath } from './fightDeaths'
-import { resolveFightOutcome } from './fightOutcome'
-import { CAT_CAPTURE_END } from './camillaCat'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { updateEntity } from './preparationWorld'
-import { captureCuldceptProjectile } from './benjaminCuldcept'
-import { attackData } from './frameData'
-import { catchBungeeObject } from './hisokaCatch'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+import {
+  copyHistoricalObject,
+  GALLERY_FAKE_LIFETIME,
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { BASHO_ATTESTED_POEMS, type BashoEffect } from '@black-whale/clash/bashoPoem'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { CAT_CAPTURE_END } from '@black-whale/clash/camillaCat'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import { captureCuldceptProjectile } from '@black-whale/clash/benjaminCuldcept'
+import { attackData } from '@black-whale/clash/frameData'
+import { catchBungeeObject } from '@black-whale/clash/hisokaCatch'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function frames(state: FightState, count: number): FightState {
   for (let i = 0; i < count; i++)

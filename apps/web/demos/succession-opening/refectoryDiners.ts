@@ -1,12 +1,12 @@
 import * as T from 'three'
 import { theShip } from '$lib/tour/blueprint'
 import { DINING_HALL_SPACE } from '$lib/tour/diningHallView'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { flat, receiveLight } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 
 const structures = theShip().plans.get('tier-5')!.structures
 const palette = [0x6d574a, 0x7d6461, 0x63767b, 0x8a8167, 0x39464d, 0x74776b, 0x6b5266, 0x4e5e55]

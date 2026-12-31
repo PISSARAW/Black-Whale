@@ -35,8 +35,20 @@ openingNotes(chapter)
 laterNotes(chapter)
 export const baseline = (r) => r.review43 ?? r.replay ?? r.model ?? r
 const split = (w) => Math.floor(w.lo / 60) !== Math.floor(w.hi / 60)
+function initialWindows(rows) {
+  const windows = new Map()
+  for (const [id, r] of rows) {
+    if (!r.day) continue
+    const { lo, hi } = baseline(r)
+    assert.equal(split({ lo, hi }), Boolean(notes[id]), id)
+    windows.set(id, { day: r.model?.day ?? r.day, lo, hi, why: '' })
+  }
+  assert.equal(Object.keys(notes).length, 176)
+  return windows
+}
+
 export function review176(rows) {
-  const windows = new Map(),
+  const windows = initialWindows(rows),
     edges = [...edges43]
   const link = (a, b, [min, max]) => edges.push(max == null ? [a, b, min] : [a, b, min, max])
   function bound(id, lo, hi) {
@@ -45,13 +57,6 @@ export function review176(rows) {
     w.hi = Math.min(w.hi, hi)
     assert(w.lo <= w.hi, id)
   }
-  for (const [id, r] of rows) {
-    if (!r.day) continue
-    const { lo, hi } = baseline(r)
-    assert.equal(split({ lo, hi }), Boolean(notes[id]), id)
-    windows.set(id, { day: r.model?.day ?? r.day, lo, hi, why: '' })
-  }
-  assert.equal(Object.keys(notes).length, 176)
   const aux = (id, lo = 0, hi = 86399) => windows.set(id, { day: 12, lo, hi, why: '' })
   const read = (a, b, extra = 0) => {
     const t = rows.get(a).reading

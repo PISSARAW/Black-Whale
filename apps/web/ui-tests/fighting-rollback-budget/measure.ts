@@ -1,9 +1,9 @@
-import { tickFight } from '../../src/lib/fighting/engine'
+import { tickFight } from '@black-whale/clash/engine'
 import { applyReplayCommand } from '../../src/lib/fighting/fightReplayCommands'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-import { unpackReplayInput as unpackInput } from '../../src/lib/fighting/fightReplayInput'
-import type { ReplayPacket } from '../../src/lib/fighting/fightReplayTypes'
-import type { FightState } from '../../src/lib/fighting/types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { unpackReplayInput as unpackInput } from '@black-whale/clash/fightReplayInput'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
 import type { BudgetScenario } from './scenarios'
 
 /** Rollback window measured by the bench (plan D3: at most 8 resimulated frames). */
@@ -88,18 +88,7 @@ export function measureScenario(
   let divergences = 0
   let mutations = 0
   let manifestedFrames = 0
-  for (let frame = 0; frame < scenario.frames; frame++) {
-    const packet = scenario.packet(state, frame)
-    const kept =
-      mode === 'clone'
-        ? { state: timed(clone, () => structuredClone(state)), packet }
-        : { state, packet, hash: fightReplayHash(state) }
-    ring.push(kept)
-    if (ring.length > ROLLBACK_FRAMES) ring.shift()
-    state = timed(tick, () => step(state, packet))
-    if (scenario.manifested(state)) manifestedFrames++
-    if (frame % 30 === 0) bytes.push(JSON.stringify(state).length)
-    if (frame % every !== 0 || ring.length < ROLLBACK_FRAMES) continue
+  function verifyRollback() {
     const expected = timed(hash, () => fightReplayHash(state))
     const oldest = ring[0]
     if (oldest.hash && fightReplayHash(oldest.state) !== oldest.hash) mutations++
@@ -108,6 +97,23 @@ export function measureScenario(
       return ring.reduce((current, entry) => step(current, entry.packet), from)
     })
     if (fightReplayHash(replayed) !== expected) divergences++
+  }
+  function remember(packet: RingEntry['packet']) {
+    const kept =
+      mode === 'clone'
+        ? { state: timed(clone, () => structuredClone(state)), packet }
+        : { state, packet, hash: fightReplayHash(state) }
+    ring.push(kept)
+    if (ring.length > ROLLBACK_FRAMES) ring.shift()
+  }
+  for (let frame = 0; frame < scenario.frames; frame++) {
+    const packet = scenario.packet(state, frame)
+    remember(packet)
+    state = timed(tick, () => step(state, packet))
+    if (scenario.manifested(state)) manifestedFrames++
+    if (frame % 30 === 0) bytes.push(JSON.stringify(state).length)
+    if (frame % every !== 0 || ring.length < ROLLBACK_FRAMES) continue
+    verifyRollback()
   }
   return {
     id: scenario.id,

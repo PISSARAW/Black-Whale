@@ -1,9 +1,11 @@
+import { otherSide } from '@black-whale/clash/frameData'
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { predatorNenLocked } from '../../src/lib/fighting/predatorSeal'
-import { isBodyguardBullet } from '../../src/lib/fighting/bodyguardFirearms'
+import { predatorNenLocked } from '@black-whale/clash/predatorSeal'
+import { isBodyguardBullet } from '@black-whale/clash/bodyguardFirearms'
 import { rihanPlan, RIHAN_TIMING } from '../../src/lib/fighting/victory/rihanPlan'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function hop(f: ContinuousDirector, side: FightSide) {
   f.held[side] = { jump: true }
@@ -19,7 +21,7 @@ const released = (f: ContinuousDirector, side: FightSide) => Boolean(f.state[sid
  * sends Predator by itself, with no release command.
  */
 function study(f: ContinuousDirector, side: FightSide) {
-  const other = side === 'player' ? 'opponent' : 'player'
+  const other = otherSide(side)
   if (f.state[other].id === 'hisoka') {
     f.close(other, 4)
     f.move(side, 'neutralSpecial')
@@ -57,7 +59,7 @@ function study(f: ContinuousDirector, side: FightSide) {
   throw new Error('Native study requires a live manifestation, not guessed knowledge')
 }
 function hunt(f: ContinuousDirector, side: FightSide) {
-  const other = side === 'player' ? 'opponent' : 'player'
+  const other = otherSide(side)
   study(f, side)
   const studied = f.state[side].predator?.analysis
   const health = [f.state.player.health, f.state.opponent.health]
@@ -80,15 +82,15 @@ function hunt(f: ContinuousDirector, side: FightSide) {
 export function createRihanFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'shizuku',
-    stageId = options.stageId ?? 'whale-hold'
-  const loser = side === 'player' ? 'opponent' : 'player',
-    plan = rihanPlan(target)
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('rihan', options, {
+    target: 'shizuku',
+    stageId: 'whale-hold',
+  })
+  const plan = rihanPlan(target)
   f.cut({
-    player: side === 'player' ? 'rihan' : target,
-    opponent: side === 'player' ? target : 'rihan',
+    player,
+    opponent,
     stageId,
     gap: 8,
     title: 'RIHAN',
@@ -98,23 +100,28 @@ export function createRihanFilm(
   })
   f.advance()
   const proof = plan.prey ? hunt(f, side) : null
-  let physicalBullet = false
-  for (let shot = 0; f.state.phase === 'fighting' && shot < 80; shot++) {
-    f.until(() => f.free(side) && f.free(loser), 300)
-    f.close(side, 10)
-    if (!plan.prey && shot > 0) {
-      f.close(side, 4)
-      f.hit(side, 'standingHeavy')
-      continue
+  function finishDuel() {
+    let physicalBullet = false
+    for (let shot = 0; f.state.phase === 'fighting' && shot < 80; shot++) {
+      f.until(() => f.free(side) && f.free(loser), 300)
+      f.close(side, 10)
+      if (!plan.prey && shot > 0) {
+        f.close(side, 4)
+        f.hit(side, 'standingHeavy')
+        continue
+      }
+      f.ranged(side)
+      f.until(() => f.state.projectiles.some(isBodyguardBullet) || !f.state[side].attack)
+      physicalBullet ||= f.state.projectiles.some(isBodyguardBullet)
+      f.until(
+        () => f.state.phase === 'finished' || (!f.state.projectiles.length && f.free(side)),
+        300,
+      )
     }
-    f.ranged(side)
-    f.until(() => f.state.projectiles.some(isBodyguardBullet) || !f.state[side].attack)
-    physicalBullet ||= f.state.projectiles.some(isBodyguardBullet)
-    f.until(
-      () => f.state.phase === 'finished' || (!f.state.projectiles.length && f.free(side)),
-      300,
-    )
+
+    return physicalBullet
   }
+  const physicalBullet = finishDuel()
   if (!physicalBullet || f.state.winner !== side || f.state[loser].health !== 0)
     throw new Error('Native physical-pistol victory required')
   return {

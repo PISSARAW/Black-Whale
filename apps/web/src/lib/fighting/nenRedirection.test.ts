@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { applyAuraContext, nenTacticalState } from './nen'
-import { advanceNenTransfer, requestNenTransfer } from './nenTransfer'
+import { createFightState } from '@black-whale/clash/fightState'
+import { applyAuraContext, nenTacticalState } from '@black-whale/clash/nen'
+import { advanceNenTransfer, requestNenTransfer } from '@black-whale/clash/nenTransfer'
 import { nenTransferReadout } from './nenTransferReadout'
-import { DEFENSIVE_KO_COST } from './nenCombat/guardKo'
-import { EMPTY_INPUT } from './types'
+import { DEFENSIVE_KO_COST } from '@black-whale/clash/nenCombat/guardKo'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 const hands = { ...EMPTY_INPUT, aura: true, focusHands: true }
 const feet = { ...EMPTY_INPUT, aura: true, focusFeet: true }

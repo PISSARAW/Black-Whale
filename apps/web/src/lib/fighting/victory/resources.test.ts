@@ -9,7 +9,7 @@ import {
   Texture,
 } from 'three'
 import { createCinematicCrater } from './crater'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 it('releases crater cracks, instanced slabs and shared card textures exactly once', () => {
   const { root } = createCinematicCrater()

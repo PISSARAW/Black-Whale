@@ -1,7 +1,7 @@
-import { ON_LOOK, type OnAwakeningFrames } from './onAwakening'
-import type { EffectSceneOptions } from './fighterEffectScene'
-import type { FightComfort } from './fightComfort'
-import type { FightState } from './types'
+import { ON_LOOK, type OnAwakeningFrames } from '@black-whale/clash/onAwakening'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { FightComfort } from '@black-whale/clash/fightComfort'
+import type { FightState } from '@black-whale/clash/types'
 
 const VERTEX = `
   uniform float u_time;

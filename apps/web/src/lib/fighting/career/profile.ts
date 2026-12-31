@@ -8,9 +8,9 @@ import {
   type CareerMatch,
   type CareerProfile,
   type RematchVowKind,
-} from './types'
-import type { FighterId } from '../types'
-import { FIGHTING_ROSTER } from '../roster'
+} from '@black-whale/clash/career/types'
+import type { FighterId } from '@black-whale/clash/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 export function createCareerProfile(
   storage: () => Pick<Storage, 'getItem' | 'setItem'> | undefined = browserCareerStorage,

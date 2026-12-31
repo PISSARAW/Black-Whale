@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { recordFightInjuries } from './feitanPain'
-import { createFeitanPresentationClock, armourReveal } from './feitanPresentation'
-import { createFeitanScene } from './feitanScene'
-import { buildFightFigure } from './fighterFigure'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+import { createFeitanPresentationClock, armourReveal } from '@black-whale/clash/feitanPresentation'
+import { createFeitanScene } from '@black-whale/clash/feitanScene'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import { createCinematicDirector } from './cinematicDirector'
-import { defaultFightComfort } from './fightComfort'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { aimCinematicFocus } from './cinematicFocus'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
-import { EMPTY_INPUT, type FightState } from './types'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 function fresh(id: 'feitan' | 'chrollo' = 'feitan'): FightState {

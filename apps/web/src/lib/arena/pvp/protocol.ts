@@ -1,5 +1,5 @@
 import type { BodyZone, CombatSide } from '../../combat/types'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { NetworkAction } from './serverMatch'
 
 const ZONES: readonly BodyZone[] = ['head', 'torso', 'arms', 'legs']

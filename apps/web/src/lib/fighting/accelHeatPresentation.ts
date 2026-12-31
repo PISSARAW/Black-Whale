@@ -1,6 +1,6 @@
-import { ACCEL_HEAT_MAX } from './accelCancel'
-import { cancelGrammarFor } from './duelComboProfiles'
-import type { ArcadeFighter } from './types'
+import { ACCEL_HEAT_MAX } from '@black-whale/clash/accelCancel'
+import { cancelGrammarFor } from '@black-whale/clash/duelComboProfiles'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 export type AccelHeatPhase = 'ready' | 'warm' | 'overheated'
 

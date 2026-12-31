@@ -4,7 +4,7 @@ import { luiniHandle, luiniLayout, luiniTrack, LUINI_TIMING } from './luiniTrack
 import { localToHead } from './pose'
 import { guardHand, lowerGuardForProp } from './personalGuardStaging'
 import { groundVictoryActor } from './actors'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { nativeVictoryFall } from './nativeFall'
 
 function arms(actor: VictoryActor) {

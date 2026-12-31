@@ -1,5 +1,5 @@
-import { motionOf } from './fighterMovement'
-import type { ArcadeFighter } from './types'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 /** The anime speed cut is presentation only: Kurapika keeps an ordinary collidable dash. */
 export function kurapikaSpeedActive(fighter: ArcadeFighter): boolean {

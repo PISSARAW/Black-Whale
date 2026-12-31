@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 
 const MotionBlurShader = {
   uniforms: {

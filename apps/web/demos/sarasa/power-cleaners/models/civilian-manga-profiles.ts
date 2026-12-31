@@ -1,4 +1,4 @@
-import type { HumanProfile } from '$lib/tour/humanProfiles'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 
 // Tome 38 Kana, pp. 104, 112–113, 116 et 120. Palette du générique pour les
 // valeurs que l'édition noir et blanc ne distingue pas.

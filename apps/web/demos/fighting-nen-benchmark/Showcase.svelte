@@ -2,7 +2,7 @@
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { makeNenBout, boutEvidence } from './film'
   let chapter = $state(0)
   let cursor = $state(0)

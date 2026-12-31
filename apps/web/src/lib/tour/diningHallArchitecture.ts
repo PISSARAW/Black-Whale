@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import { dressDiningHallWalls } from './diningHallWallDetails'
 import { roofTruss, catwalk } from './diningHallRoof'
 import { DINING_LAMPS, DINING_LAMP_DROP } from './diningHallLighting'

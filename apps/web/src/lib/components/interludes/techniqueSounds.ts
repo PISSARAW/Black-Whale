@@ -1,5 +1,5 @@
-import type { Graph } from '../../audio/ambient/mixer'
-import { rush, swept } from '../../audio/hatsu/synth'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
 
 export function impact(g: Graph, at: number) {
   swept(g, at, { type: 'sine', from: 227, to: 43, duration: 0.32, peak: 0.34, release: 0.42 })

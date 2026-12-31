@@ -11,17 +11,20 @@ import {
   performMove,
   performThrow,
   tickFight,
-} from './engine'
-import { CYCLOTRON_ROTATION_FRAMES, CYCLOTRON_ROTATION_AURA } from './phinksCyclotron'
-import { hatsuDamageFactor, triggerHatsu } from './hatsu'
-import { finisherReady, moveForSlot, movesetFor } from './movesets'
-import { attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { buildFightFigure } from './fighterFigure'
-import { animateCyclotron } from './phinksMotion'
-import { fightRigOf, type FightRig } from './fightRig'
+} from '@black-whale/clash/engine'
+import {
+  CYCLOTRON_ROTATION_FRAMES,
+  CYCLOTRON_ROTATION_AURA,
+} from '@black-whale/clash/phinksCyclotron'
+import { hatsuDamageFactor, triggerHatsu } from '@black-whale/clash/hatsu'
+import { finisherReady, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { animateCyclotron } from '@black-whale/clash/phinksMotion'
+import { fightRigOf, type FightRig } from '@black-whale/clash/fightRig'
 import { selectVictory } from './victory/catalogue'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

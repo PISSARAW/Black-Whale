@@ -1,6 +1,6 @@
 import { tiktok } from '$lib/seo/social'
 import { readableFilms } from '$lib/cinema/catalog'
-import { FIGHTING_ROSTER, fighterDefinition } from '$lib/fighting/roster'
+import { FIGHTING_ROSTER, fighterDefinition } from '@black-whale/clash/roster'
 import type { Locale } from '$lib/i18n/config'
 import { resultCard } from '$lib/seo/appCard'
 

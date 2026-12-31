@@ -1,5 +1,5 @@
 import type { StateEvidence, WorldTimeEvent } from '@black-whale/world-model'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { labels } from './stateBodyLabels'
 
 export const bodyLabels: Record<string, [string, string]> = labels

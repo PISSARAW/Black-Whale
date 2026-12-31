@@ -1,5 +1,5 @@
-import { aspect, rockyArea, type Point } from './geography'
-import { offset } from './placeLayout'
+import { aspect, rockyArea, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 
 const plans = [
   [1.7, -5.35, 0.24, 3.65, 7.7],

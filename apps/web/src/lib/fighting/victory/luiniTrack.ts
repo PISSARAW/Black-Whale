@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 import type { VictoryContext } from './types'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const LUINI_TIMING = {
   anchor: 54,

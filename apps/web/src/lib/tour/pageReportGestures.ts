@@ -3,7 +3,7 @@ import { ghostwriterVerse } from './ghostwriterVerse'
 import type { TourReport, TourWorld } from './hatsu'
 import type { GhostwriterCue } from './LovelyGhostwriterView'
 import type { SkillHunterPropCue } from './SkillHunterPropView'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const COPY_HINTS = {
   'copy-out-of-reach': 'copyOutOfReach',

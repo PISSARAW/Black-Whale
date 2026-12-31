@@ -4,9 +4,9 @@ import {
   HUMAN_LOD_DISTANCE,
   type HumanFigure,
   type HumanLook,
-} from '$lib/tour/humanFigure'
-import { humanProfile, type HumanProfile } from '$lib/tour/humanProfiles'
-import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
+} from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile, type HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 import type { WardrobeEdition } from '../expeditionWardrobe'
 import type { ActorPose } from '../localPatrol'
 import { residentStride, streetPerson } from './streetPerson'

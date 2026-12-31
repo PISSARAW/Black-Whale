@@ -10,7 +10,7 @@ import {
   princeApartmentDoorNumber,
 } from './princeApartmentDoorNumbers'
 import type { RoomDetailOptions } from './TierView'
-import type { Doorway } from './types'
+import type { Doorway } from '@black-whale/scene-kit/tour/types'
 
 export interface DoorGroupWithAnimators extends Three.Group {
   animatedDoors?: AnimatedDoor[]

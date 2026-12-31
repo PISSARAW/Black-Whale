@@ -1,17 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { FIGHTING_ROSTER } from './roster'
-import { createFightState } from './fightState'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightExpressionTarget, REST_FACE } from './fightExpressions'
-import { FIGHT_EXPRESSION_PROFILES, fightExpressionProfile } from './fightExpressionProfiles'
-import { drawFightFace, fightFaceRig, suspendFightExpression } from './fightExpressionRig'
-import { fightReplayHash } from './fightReplayHash'
-import { moveForSlot } from './movesets'
-import { projectHanzo } from './hanzoProjection'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightExpressionTarget, REST_FACE } from '@black-whale/clash/fightExpressions'
+import {
+  FIGHT_EXPRESSION_PROFILES,
+  fightExpressionProfile,
+} from '@black-whale/clash/fightExpressionProfiles'
+import {
+  drawFightFace,
+  fightFaceRig,
+  suspendFightExpression,
+} from '@black-whale/clash/fightExpressionRig'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
 import { nativeExpressionMouth } from './fightExpressionFeatures'
-import type { ArcadeFighter } from './types'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

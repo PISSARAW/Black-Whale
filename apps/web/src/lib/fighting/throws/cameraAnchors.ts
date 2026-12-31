@@ -1,7 +1,7 @@
 import { Box3, Vector3, type Object3D } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { throwPerformance } from './catalogue'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { throwPerformance } from '@black-whale/clash/throws/catalogue'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 import type { IntroLandmarkBounds } from '../presentation/introLandmarks'
 
 export function throwDetailAnchors(

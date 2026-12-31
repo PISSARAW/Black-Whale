@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import { bodyPlan } from './fightBodyMotion'
-import { contactPostureFrom, withContactPosture } from './fightContactPosture'
-import { createFightState } from './fightState'
-import { performAttack } from './engine'
-import { attackData } from './frameData'
-import { FIGHTING_ROSTER } from './roster'
-import { linkedStrikePose } from './fightComboTransfer'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { contactPostureFrom, withContactPosture } from '@black-whale/clash/fightContactPosture'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAttack } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { linkedStrikePose } from '@black-whale/clash/fightComboTransfer'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s carries the outgoing support to the exact next contact',

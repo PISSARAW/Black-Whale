@@ -3,7 +3,7 @@ import { INTRO_PERFORMANCES_TWO } from './introPerformancesTwo'
 import { INTRO_PERFORMANCES_THREE } from './introPerformancesThree'
 import { INTRO_PERFORMANCES_FOUR } from './introPerformancesFour'
 import type { IntroPerformance } from './introPerformanceTypes'
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export const INTRO_PERFORMANCES = {
   ...INTRO_PERFORMANCES_ONE,

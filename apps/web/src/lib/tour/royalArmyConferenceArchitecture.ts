@@ -7,7 +7,7 @@ import {
   dressBriefingScreenDisplay,
   dressTacticalChartBoardDisplay,
 } from './royalArmyConferenceScreenDisplay'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface ArchitectureContext {
   THREE: typeof Three

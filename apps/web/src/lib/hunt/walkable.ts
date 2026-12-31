@@ -1,6 +1,6 @@
 import { closestPointOnSegment, pointInPolygon } from '../tour/geometry'
 import { VISITOR_RADIUS } from '../tour/navigation'
-import type { Vec2, WallSegment } from '../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import type { Arena } from './arena'
 
 const CELL = 0.2

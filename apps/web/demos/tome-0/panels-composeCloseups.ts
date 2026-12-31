@@ -1,7 +1,7 @@
 import { holdPhone } from './handset'
 import * as T from 'three'
 import { part, pos, reach } from './returnCast'
-import { form, type XYZ } from './forms'
+import { form, type XYZ } from '../../src/lib/scenery/kurta/forms'
 import {
   pi,
   v,
@@ -73,10 +73,19 @@ export function composeCloseups({
       wall.add(panel)
       panel.position.set(x, 0, z)
       panel.rotation.y = theta
-      form(panel, 'box', i === 0 ? 0xffe6a3 : 0xbc9768, 0, 2.7, 0, 1.35, 5.4, 0.15)
-      for (const s of [-1, 1]) form(panel, 'box', 0x604027, s * 0.64, 2.69, -0.12, 0.098, 5.4, 0.12)
+      form(panel, 'box', {
+        colour: i === 0 ? 0xffe6a3 : 0xbc9768,
+        at: [0, 2.7, 0],
+        size: [1.35, 5.4, 0.15],
+      })
+      for (const s of [-1, 1])
+        form(panel, 'box', {
+          colour: 0x604027,
+          at: [s * 0.64, 2.69, -0.12],
+          size: [0.098, 5.4, 0.12],
+        })
       for (const y of [0.27, 1.03, 3.54, 4.2])
-        form(panel, 'box', 0x765033, 0, y, -0.13, 1.32, 0.081, 0.12)
+        form(panel, 'box', { colour: 0x765033, at: [0, y, -0.13], size: [1.32, 0.081, 0.12] })
       if (i)
         for (const y of [1.73, 2.85]) {
           const pts = Array.from({ length: 45 }, (_, j) =>
@@ -316,7 +325,7 @@ export function composeCloseups({
     if (ref === 'P30.02') {
       for (const actor of selected) actor.position.y = 0.025
       center.y = 1.48
-      form(root, 'box', 0xc7ae85, center.x, -0.039, center.z, 6, 0.086, 6)
+      form(root, 'box', { colour: 0xc7ae85, at: [center.x, -0.039, center.z], size: [6, 0.086, 6] })
     }
     if (ref === 'P49.04' || ref === 'P41.01' || ref === 'P51.03') {
       const l = get('L')!
@@ -363,7 +372,11 @@ export function composeCloseups({
     if (ref === 'P42.06') {
       for (const actor of selected) actor.position.y = 0.018
       center.y = 1.1
-      form(root, 'box', 0xc5ac86, center.x, -0.062, center.z, 10, 0.12, 10)
+      form(root, 'box', {
+        colour: 0xc5ac86,
+        at: [center.x, -0.062, center.z],
+        size: [10, 0.12, 10],
+      })
       return {
         value: frame(center, direction(Math.atan2(origin.x, origin.z), 0.075), 3.94, ratio, 32),
       }

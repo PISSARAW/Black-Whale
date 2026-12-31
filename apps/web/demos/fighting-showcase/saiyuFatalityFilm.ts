@@ -1,19 +1,20 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Three separate confirmed monkey hits precede the actual native staff finisher. */
 export function createSaiyuFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    stageId = options.stageId ?? 'heavens-arena'
-  const loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('saiyu', options, {
+    target: 'hisoka',
+    stageId: 'heavens-arena',
+  })
   f.cut({
-    player: side === 'player' ? 'saiyu' : target,
-    opponent: side === 'player' ? target : 'saiyu',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'SAIYU — LES TROIS SILENCES',
@@ -30,16 +31,19 @@ export function createSaiyuFatalityFilm(
     f.advance(45)
     senses.push(f.state[loser].hatsuEffects.senseSeals)
   }
-  for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 60 && i < 40; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
+  function weakenTarget() {
+    for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 60 && i < 40; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      f.close(side, 4)
+      f.hit(side, 'standingHeavy')
+    }
+    for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 30 && i < 8; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      f.close(side, 2)
+      f.hit(side, 'standingLight')
+    }
   }
-  for (let i = 0; f.state.phase === 'fighting' && f.state[loser].health > 30 && i < 8; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 2)
-    f.hit(side, 'standingLight')
-  }
+  weakenTarget()
   f.ready(side)
   f.held[side] = { down: true, aura: true }
   f.until(() => f.state[side].aura >= 99, 600)

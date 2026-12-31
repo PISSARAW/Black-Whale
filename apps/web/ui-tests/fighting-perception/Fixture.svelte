@@ -10,12 +10,17 @@
     performAuraAttack,
     performMove,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { observeComboMaster } from '$lib/fighting/comboMaster'
-  import { askLynchQuestion } from '$lib/fighting/lynchAction'
-  import { IN_CHARGE_FRAMES } from '$lib/fighting/nen'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { observeComboMaster } from '@black-whale/clash/comboMaster'
+  import { askLynchQuestion } from '@black-whale/clash/lynchAction'
+  import { IN_CHARGE_FRAMES } from '@black-whale/clash/nen'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import {
+    EMPTY_INPUT,
+    type FightState,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
   const names = {
     contact: 'Musse · Surveillance de contact',
     listen: 'Musse · Observation reçue',
@@ -69,27 +74,7 @@
     return s
   }
   function fresh(mode: Mode, place: FightSide): FightState {
-    const id = source(mode),
-      animals = mode === 'scout'
-    let s = beginFight(
-      createFight(place === 'player' ? id : 'hisoka', place === 'opponent' ? id : 'hisoka', {
-        mode: 'versus-local',
-        formatId: 'knockout',
-        environment: {
-          stageId: 'heavens-arena',
-          preparation: {
-            mode: animals ? 'scenario' : 'duel',
-            resources: animals ? ['animals'] : [],
-            cohorts: [],
-          },
-        },
-      }),
-    )
-    s = {
-      ...s,
-      player: { ...s.player, x: animals ? 25 : 42, aura: 100 },
-      opponent: { ...s.opponent, x: animals ? 75 : 48, aura: 100 },
-    }
+    let s = positionDuel(mode, place)
     if (mode === 'listen') s = frames(performAttack(s, place, 'special'), 60)
     if (mode === 'alert' || mode === 'read') s = frames(performAttack(s, place, 'special'), 45)
     if (mode === 'reply')
@@ -158,6 +143,30 @@
     clearInterval(interval)
     Scene.prototype.onAfterRender = previousAfterRender
   })
+  function positionDuel(mode: Mode, place: FightSide): FightState {
+    const id = source(mode),
+      animals = mode === 'scout'
+    let s = beginFight(
+      createFight(place === 'player' ? id : 'hisoka', place === 'opponent' ? id : 'hisoka', {
+        mode: 'versus-local',
+        formatId: 'knockout',
+        environment: {
+          stageId: 'heavens-arena',
+          preparation: {
+            mode: animals ? 'scenario' : 'duel',
+            resources: animals ? ['animals'] : [],
+            cohorts: [],
+          },
+        },
+      }),
+    )
+    s = {
+      ...s,
+      player: { ...s.player, x: animals ? 25 : 42, aura: 100 },
+      opponent: { ...s.opponent, x: animals ? 75 : 48, aura: 100 },
+    }
+    return s
+  }
 </script>
 
 <main>

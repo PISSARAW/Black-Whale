@@ -1,11 +1,11 @@
 import { Quaternion, Vector3 } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { blinkyAvailable } from '../blinky'
-import { fightRigOf } from '../fightRig'
-import { reachLimb } from '../fightLimbReach'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { blinkyAvailable } from '@black-whale/clash/blinky'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { reachLimb } from '@black-whale/clash/fightLimbReach'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Swing the carried Blinky around the wrist; the living target never enters its mouth. */
 export function poseThrowBlinky(

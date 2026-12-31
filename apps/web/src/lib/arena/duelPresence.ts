@@ -1,9 +1,9 @@
 import { readAura } from '../combat/perception'
 import type { CombatSide, CombatState, FighterState } from '../combat/types'
 import { renExpression, type RenExpression } from '../fighting/nenRenPresentation'
-import { nenPsychologyProfile } from '../fighting/nenPsychologyProfiles'
-import type { FighterId } from '../fighting/types'
-import type { HumanExpression } from '../tour/humanAppearance'
+import { nenPsychologyProfile } from '@black-whale/clash/nenPsychologyProfiles'
+import type { FighterId } from '@black-whale/clash/types'
+import type { HumanExpression } from '@black-whale/scene-kit/tour/humanAppearance'
 import type { ArenaCombatMotion } from './presentation'
 
 export type ArenaPressureBand = 'silent' | 'low' | 'high' | 'overwhelming'

@@ -12,7 +12,7 @@
   import type { AuraPool } from '$lib/hunt/aura'
   import type { HuntFeedback } from '$lib/hunt/feedback'
   import type { NenState } from '$lib/hunt/nen/states'
-  import type { Vec2 } from '$lib/tour/types'
+  import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
   interface Props {
     pool: AuraPool

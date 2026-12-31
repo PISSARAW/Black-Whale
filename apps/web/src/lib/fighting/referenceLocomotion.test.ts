@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { BENJAMIN_WALK_STYLE, benjaminDashPoses } from './benjaminLocomotion'
-import { CHROLLO_WALK_STYLE, chrolloDashPoses } from './chrolloLocomotion'
-import { HISOKA_WALK_STYLE, hisokaDashPoses } from './hisokaLocomotion'
-import { KURAPIKA_1999_GUARD, KURAPIKA_WALK_STYLE, kurapikaDashPoses } from './kurapikaLocomotion'
+import { BENJAMIN_WALK_STYLE, benjaminDashPoses } from '@black-whale/clash/benjaminLocomotion'
+import { CHROLLO_WALK_STYLE, chrolloDashPoses } from '@black-whale/clash/chrolloLocomotion'
+import { HISOKA_WALK_STYLE, hisokaDashPoses } from '@black-whale/clash/hisokaLocomotion'
+import {
+  KURAPIKA_1999_GUARD,
+  KURAPIKA_WALK_STYLE,
+  kurapikaDashPoses,
+} from '@black-whale/clash/kurapikaLocomotion'
 
 describe('reference character locomotion', () => {
   it('gives every reference fighter a complete authored three-beat dash', () => {

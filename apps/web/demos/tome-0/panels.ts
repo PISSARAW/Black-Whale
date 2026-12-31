@@ -1,16 +1,16 @@
-import { actScene } from './panels-actScene.ts'
-import { drawExpression } from './panels-drawExpression.ts'
-import { insertScene } from './panels-insertScene.ts'
-import { poseActor } from './panels-poseActor.ts'
-import { composeCloseups } from './panels-composeCloseups.ts'
+import { actScene } from './panels-actScene'
+import { drawExpression } from './panels-drawExpression'
+import { insertScene } from './panels-insertScene'
+import { poseActor } from './panels-poseActor'
+import { composeCloseups } from './panels-composeCloseups'
 import * as T from 'three'
 import { part, pos, reach, dressTraveller } from './returnCast'
-import { form, type XYZ } from './forms'
+import { form, type XYZ } from '../../src/lib/scenery/kurta/forms'
 import {
-  O,
+  type O,
   pi,
   panels,
-  Frame,
+  type Frame,
   v,
   matches,
   pigment,
@@ -95,16 +95,24 @@ export function stage(
       desk.position.copy(facePoint(focus))
       desk.position.y -= 0.53
       desk.rotation.y = Math.atan2(back.x, back.z)
-      form(desk, 'box', 0x835434, 0, -0.045, 0.35, 1.96, 0.07, 0.63)
-      form(desk, 'box', 0xffeed3, 0, 0.005, 0.35, 0.61, 0.018, 0.38)
+      form(desk, 'box', { colour: 0x835434, at: [0, -0.045, 0.35], size: [1.96, 0.07, 0.63] })
+      form(desk, 'box', { colour: 0xffeed3, at: [0, 0.005, 0.35], size: [0.61, 0.018, 0.38] })
       for (const side of [-1, 1])
         for (let i = 0; i < (side < 0 ? 5 : 3); i++) {
           const x = side * (0.565 + 0.018 * Math.sin(i * 12)),
             y = 0.036 + i * 0.072
-          form(desk, 'box', i % 2 ? 0x804332 : 0x28524e, x, y, 0.24, 0.306, 0.068, 0.258)
-          form(desk, 'box', 0xe8cda3, x, y, 0.247, 0.292, 0.05, 0.255)
+          form(desk, 'box', {
+            colour: i % 2 ? 0x804332 : 0x28524e,
+            at: [x, y, 0.24],
+            size: [0.306, 0.068, 0.258],
+          })
+          form(desk, 'box', { colour: 0xe8cda3, at: [x, y, 0.247], size: [0.292, 0.05, 0.255] })
         }
-      const pen = form(desk, 'rod', 0x8e4d24, -0.125, 0.133, 0.34, 0.011, 0.274, 0.011)
+      const pen = form(desk, 'rod', {
+        colour: 0x8e4d24,
+        at: [-0.125, 0.133, 0.34],
+        size: [0.011, 0.274, 0.011],
+      })
       pen.rotation.z = 0.38
       reach(focus, 'left', desk.localToWorld(v(-0.117, 0.102, 0.34)), [-1, -1, 0])
       reach(focus, 'right', desk.localToWorld(v(0.191, 0.048, 0.29)), [1, -1, 0])
@@ -196,14 +204,14 @@ export function compose(
         const foot = part(actor, 'foot-' + side)
         if (!foot) continue
         for (const child of foot.children) child.visible = false
-        form(foot, 'oval', 0x2d232a, 0, 0, 0.03, 0.081, 0.072, 0.15)
+        form(foot, 'oval', { colour: 0x2d232a, at: [0, 0, 0.03], size: [0.081, 0.072, 0.15] })
       }
     }
   }
   if (ref === 'P31.05' || ref === 'P37.08') {
     scene.fog = null
     if (ref === 'P37.08') {
-      form(root, 'rod', 0x75502e, -1.47, 14.23, 0.53, 0.066, 2.77, 0.066)
+      form(root, 'rod', { colour: 0x75502e, at: [-1.47, 14.23, 0.53], size: [0.066, 2.77, 0.066] })
       const badge = new T.Group()
       root.add(badge)
       badge.position.set(-1.47, 15.46, 0.56)
@@ -218,7 +226,7 @@ export function compose(
       )
       hoop.rotation.y = 0.12
       stroke(badge, [-0.3, 0.12, 0.02], [0.2, -0.55, 0.02], [0.28, 0.32, 0.02], 0.063, 0x6a4830)
-      form(badge, 'oval', 0x6a4830, -0.17, 0.19, 0.02, 0.1, 0.1, 0.064)
+      form(badge, 'oval', { colour: 0x6a4830, at: [-0.17, 0.19, 0.02], size: [0.1, 0.1, 0.064] })
       return frame(v(-1.47, 13.72, 0.54), direction(0.29, -0.44), 6.23, ratio, 33)
     }
     const k = get('K')!,

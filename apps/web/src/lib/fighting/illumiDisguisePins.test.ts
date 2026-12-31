@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { nextRound } from './engine'
+import { nextRound } from '@black-whale/clash/engine'
 import { needleFaceSetup, needleCommand, needleFrames } from './illumiNeedleFaceTestSetup'
-import { reconcileIllumiFaces } from './illumiDisguiseClock'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { applyAuraContext } from './nen'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { privatePvpState } from './pvp/view'
+import { reconcileIllumiFaces } from '@black-whale/clash/illumiDisguiseClock'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 
 function pinned(side: FightSide = 'player'): FightState {
   return needleFrames(needleCommand(needleFaceSetup(side), { action: 'illumi-face-apply' }, side))

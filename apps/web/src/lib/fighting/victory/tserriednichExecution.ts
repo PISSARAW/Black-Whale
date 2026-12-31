@@ -9,7 +9,7 @@ import {
   Vector3,
 } from 'three'
 import type { Object3D } from 'three'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 export function createFuturePistol() {
   const root = new Group()

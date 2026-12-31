@@ -1,4 +1,4 @@
-import { hatsuAudioGraph } from './mixer'
+import { hatsuAudioGraph } from '@black-whale/scene-kit/audio/ambient/mixer'
 
 const RECORDING = '/audio/melody-concert.mp3'
 const RELEASE_MS = 180

@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from '../engine'
-import { hatsuFor } from '../hatsu'
-import { EMPTY_INPUT } from '../types'
-import type { ArcadeFighter, FightState } from '../types'
-import { KAMEO_CATALOGUE, KAMEO_IDS } from './catalogue'
-import { advanceKameoTraps, deliverKameoEffect } from './effects'
-import { withKameos } from './state'
-import type { KameoId, KameoSlot } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { ArcadeFighter, FightState } from '@black-whale/clash/types'
+import { KAMEO_CATALOGUE, KAMEO_IDS } from '@black-whale/clash/kameos/catalogue'
+import { advanceKameoTraps, deliverKameoEffect } from '@black-whale/clash/kameos/effects'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import type { KameoId, KameoSlot } from '@black-whale/clash/kameos/types'
 
 interface CanonAbility {
   id: string

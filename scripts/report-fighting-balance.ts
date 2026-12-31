@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { FIGHTING_ROSTER } from '../apps/web/src/lib/fighting/roster'
+import { FIGHTING_ROSTER } from '../packages/clash/src/lib/fighting/roster'
 import { probeGroundedExchange } from '../apps/web/src/lib/fighting/exchangeProbe'
 import { exchangeFighterProfile } from '../apps/web/src/lib/fighting/exchangeStudy'
-import { REPLAY_RULESET } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import { REPLAY_RULESET } from '../packages/clash/src/lib/fighting/fightReplayTypes'
 
 const output = process.env.FIGHT_BALANCE_OUTPUT ?? '/tmp/black-whale-fighting-balance'
 await mkdir(output, { recursive: true })

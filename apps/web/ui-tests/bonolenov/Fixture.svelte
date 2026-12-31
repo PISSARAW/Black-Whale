@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
-  import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-  import { BATTLE_MOVES } from '$lib/fighting/battleCantabileTypes'
-  import { speakBattleWords } from '$lib/fighting/battleConversation'
-  import { EMPTY_INPUT, type FightSide } from '$lib/fighting/types'
+  import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+  import { BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+  import { speakBattleWords } from '@black-whale/clash/battleConversation'
+  import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
 
   let state = beginFight(
     createFight('bonolenov', 'hisoka', { mode: 'versus-local', formatId: 'knockout' }),
@@ -52,16 +52,7 @@
       advance(90)
     }
     if (phase === 'metamorphosen') {
-      const other = owner === 'player' ? 'opponent' : 'player'
-      state = {
-        ...state,
-        [other]: { ...state[other], x: state[owner].x + (owner === 'player' ? 14 : -14) },
-      }
-      talk('player')
-      talk('opponent')
-      advance(180)
-      command(owner, BATTLE_MOVES.metamorphosen)
-      advance(45)
+      prepareMetamorphosen()
     }
     await tick()
     return current()
@@ -70,6 +61,18 @@
     return { battle: state[owner].battleCantabile, projectiles: state.projectiles.length }
   }
   onMount(() => Object.assign(window, { bonolenovFixture: { showCase, current, advance } }))
+  function prepareMetamorphosen() {
+    const other = owner === 'player' ? 'opponent' : 'player'
+    state = {
+      ...state,
+      [other]: { ...state[other], x: state[owner].x + (owner === 'player' ? 14 : -14) },
+    }
+    talk('player')
+    talk('opponent')
+    advance(180)
+    command(owner, BATTLE_MOVES.metamorphosen)
+    advance(45)
+  }
 </script>
 
 <main style="max-width: 1200px; margin: 0 auto; padding: 8px;">

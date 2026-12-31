@@ -1,14 +1,14 @@
 import { expect } from 'vitest'
 import { multiActive, multiCommand } from './fourCombatTestKit'
 import { soulDuel, soulHit } from './halkenburgSoulTestKit'
-import { hatsuFor } from './hatsu'
-import { advanceProjectiles } from './projectiles'
-import { resolveFightImpacts } from './combatImpact'
-import { resolveRosterProjectileHits } from './rosterGuestContacts'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { advanceProjectiles } from '@black-whale/clash/projectiles'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { resolveRosterProjectileHits } from '@black-whale/clash/rosterGuestContacts'
 import { createTeamFight, startTeamFight } from './teamMatch'
-import { COHORT_REACH } from './halkenburgCollective'
-import { entitiesFor, updateEntity } from './preparationWorld'
-import type { FightSide, FightState } from './types'
+import { COHORT_REACH } from '@black-whale/clash/halkenburgCollective'
+import { entitiesFor, updateEntity } from '@black-whale/clash/preparationWorld'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function positionSoulCohort(state: FightState, side: FightSide): FightState {
   const archer = state[side]

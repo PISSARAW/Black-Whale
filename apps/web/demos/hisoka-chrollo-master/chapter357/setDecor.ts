@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { block, flat } from '../set'
-import type { Point } from '../types'
+import { block, flat } from '../../../src/lib/scenery/arena/set'
+import type { Point } from '../../../src/lib/scenery/arena/types'
 
 export function paintedTexture(
   size: [number, number],

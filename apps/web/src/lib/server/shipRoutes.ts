@@ -1,4 +1,4 @@
-import type { Doorway, Link } from '$lib/tour/types'
+import type { Doorway, Link } from '@black-whale/scene-kit/tour/types'
 import { deckDetails, landingPoint } from './deckDetails'
 import { buildTopology } from '@black-whale/world-model'
 import { ceilingOf, deckOf, theShip } from '$lib/tour/blueprint'

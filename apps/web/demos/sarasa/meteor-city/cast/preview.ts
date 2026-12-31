@@ -1,9 +1,14 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { buildFounder, buildSupporting, type CastModel, type FounderAge } from './castModel'
+import {
+  buildFounder,
+  buildSupporting,
+  type CastModel,
+  type FounderAge,
+} from '../../../../src/lib/scenery/meteor-city/cast/castModel'
 import { castSections, founders, supporting } from './registry'
 import { settleOn } from '../../../succession-opening/onirique/contact'
-import type { HumanPose } from '../../../../src/lib/tour/humanAnimation'
+import type { HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
 import '../preview.css'
 import './preview.css'
 

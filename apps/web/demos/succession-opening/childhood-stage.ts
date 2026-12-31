@@ -1,6 +1,9 @@
 import * as T from 'three'
-import { createExpressionFace, drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { box, child, flat, interior, pointLight, receiveLight, stage } from './stage'
 import { filmActor } from '../fighting-tserriednich-hisoka/actors'
 import { curtainHair, hideEarrings, reachChild } from './childhood-kurta'

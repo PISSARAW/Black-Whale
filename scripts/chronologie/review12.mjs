@@ -203,27 +203,39 @@ export function linkedTimes(net, [lo, hi], { pin, minute, fromTransmitter = true
     ['entry', 'office', ...net.brief],
     ['office', 'maze', ...net.passage],
   ]
-  if (pin) {
-    if (!Number.isInteger(minute) || !Object.hasOwn(windows, pin)) return null
+  // Keep the solver self-contained when the viewer embeds linkedTimes.toString().
+  function applyPin() {
+    if (!pin) return true
+    if (!Number.isInteger(minute) || !Object.hasOwn(windows, pin)) return false
     const [l, h] = windows[pin]
     windows[pin] = [Math.max(l, minute), Math.min(h, minute + 59)]
+    return true
   }
+
+  if (!applyPin()) return null
+
+  function tighten([from, to, min, max]) {
+    const a = windows[from],
+      b = windows[to]
+    const next = [
+      Math.max(a[0], b[0] - max),
+      Math.min(a[1], b[1] - min),
+      Math.max(b[0], a[0] + min),
+      Math.min(b[1], a[1] + max),
+    ]
+    if (next[0] > next[1] || next[2] > next[3]) return null
+    const changed = next[0] !== a[0] || next[1] !== a[1] || next[2] !== b[0] || next[3] !== b[1]
+    windows[from] = next.slice(0, 2)
+    windows[to] = next.slice(2)
+    return changed
+  }
+
   for (let pass = 0; pass <= edges.length; pass++) {
     let changed = false
-    for (const [from, to, min, max] of edges) {
-      const a = windows[from],
-        b = windows[to]
-      const next = [
-        Math.max(a[0], b[0] - max),
-        Math.min(a[1], b[1] - min),
-        Math.max(b[0], a[0] + min),
-        Math.min(b[1], a[1] + max),
-      ]
-      if (next[0] > next[1] || next[2] > next[3]) return null
-      if (next[0] !== a[0] || next[1] !== a[1] || next[2] !== b[0] || next[3] !== b[1])
-        changed = true
-      windows[from] = next.slice(0, 2)
-      windows[to] = next.slice(2)
+    for (const edge of edges) {
+      const change = tighten(edge)
+      if (change === null) return null
+      if (change) changed = true
     }
     if (!changed) return windows
   }

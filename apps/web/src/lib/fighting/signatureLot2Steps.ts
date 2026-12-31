@@ -1,11 +1,16 @@
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { commandMary } from './bloodyMaryAction'
-import { performAuraAttack } from './engine'
-import { PREDATOR_RANGE_SPREAD } from './predatorSheet'
-import { predatorReady } from './predator'
-import { setTrainingResources } from './trainingSession'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightInput, type FightState, type MoveSlot } from './types'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { PREDATOR_RANGE_SPREAD } from '@black-whale/clash/predatorSheet'
+import { predatorReady } from '@black-whale/clash/predator'
+import { setTrainingResources } from '@black-whale/clash/trainingSession'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 /**
  * Canonical non-strike steps for Lot 2 signature combos (21–30): Rihan's live Predator

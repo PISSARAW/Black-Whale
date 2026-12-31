@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanHandRig } from '$lib/tour/humanHandRig'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { movesetFor } from './movesets'
-import { animateFightHandGripResponse, fightGripProfiles } from './fightHandGrip'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { movesetFor } from '@black-whale/clash/movesets'
+import { animateFightHandGripResponse, fightGripProfiles } from '@black-whale/clash/fightHandGrip'
 
 const glow = (color: number, opacity = 1) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

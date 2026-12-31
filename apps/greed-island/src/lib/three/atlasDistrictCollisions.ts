@@ -4,9 +4,9 @@ import {
   districtCoordinates,
   districtGap,
   soufrabiStreetHeight,
-} from '../atlasDistricts'
-import type { Point } from '../geography'
-import { limeiroGround } from '../limeiroGround'
+} from '@black-whale/island-kit/atlasDistricts'
+import type { Point } from '@black-whale/island-kit/geography'
+import { limeiroGround } from '@black-whale/island-kit/limeiroGround'
 import { atlasDistrictSources } from './atlasDistrictSources'
 
 const tileSize = 4

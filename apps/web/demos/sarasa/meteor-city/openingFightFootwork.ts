@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 
 type Mark = readonly [lift: number, land: number, x: number, z: number, yaw: number]

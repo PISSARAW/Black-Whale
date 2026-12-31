@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { fightPhysicalProfile } from './fightPhysicalProfile'
-import { impactTwist, directionalImpulse } from './fightDirectionalImpulse'
-import { physicalHitPose, type PhysicalHit } from './fightHitResponse'
-import { physicalFallPose } from './fightFallResponse'
-import { FIGHTING_ROSTER } from './roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightPhysicalProfile } from '@black-whale/clash/fightPhysicalProfile'
+import { impactTwist, directionalImpulse } from '@black-whale/clash/fightDirectionalImpulse'
+import { physicalHitPose, type PhysicalHit } from '@black-whale/clash/fightHitResponse'
+import { physicalFallPose } from '@black-whale/clash/fightFallResponse'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s reacts asymmetrically to direction and articulates its fall',

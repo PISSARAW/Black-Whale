@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { localToHead } from './pose'
 import { guardHand } from './personalGuardStaging'
 import { visibleVictoryBounds } from './bodyBounds'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { nativeVictoryFall, victoryFallTrajectory } from './nativeFall'
 
 export const ZAKURO_TIMING = {

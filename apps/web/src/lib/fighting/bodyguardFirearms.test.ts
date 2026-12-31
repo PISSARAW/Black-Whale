@@ -1,14 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, performAuraAttack, tickFight } from './engine'
-import { BODYGUARD_FIREARMS } from './bodyguardFirearms'
-import { projectileProfile, rangedAuraCost } from './projectiles'
-import { isFirearmProjectile } from './nenProjectiles'
-import { buildFightFigure } from './fighterFigure'
-import { animateServiceHandgun } from './serviceHandgun'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { BODYGUARD_FIREARMS } from '@black-whale/clash/bodyguardFirearms'
+import { projectileProfile, rangedAuraCost } from '@black-whale/clash/projectiles'
+import { isFirearmProjectile } from '@black-whale/clash/nenProjectiles'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { animateServiceHandgun } from '@black-whale/clash/serviceHandgun'
 import { castCameraDetail } from './cinematicMoveLenses'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { attackData } from '@black-whale/clash/frameData'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide = 'player'): FightState {
   const state = beginFight(

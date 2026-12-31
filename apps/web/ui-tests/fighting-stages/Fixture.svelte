@@ -1,13 +1,16 @@
 <script lang="ts">
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
   import StagePicker from '$lib/components/fighting/StagePicker.svelte'
-  import { createFightState } from '$lib/fighting/fightState'
-  import { createFightEnvironment, type FightEnvironment } from '$lib/fighting/fightEnvironment'
+  import { createFightState } from '@black-whale/clash/fightState'
+  import {
+    createFightEnvironment,
+    type FightEnvironment,
+  } from '@black-whale/clash/fightEnvironment'
   import { STAGE_BACKGROUND_SCENES } from '$lib/fighting/stageBackgroundScenes'
-  import { FIGHT_STAGES, type FightStageId } from '$lib/fighting/stages'
+  import { FIGHT_STAGES, type FightStageId } from '@black-whale/clash/stages'
 
   let environment = createFightEnvironment({ stageId: 'royal-salon' })
   let state: FightState = fresh()

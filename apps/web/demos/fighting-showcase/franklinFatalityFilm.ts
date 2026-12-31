@@ -44,18 +44,21 @@ export function createFranklinFatalityFilm() {
   const shots: Array<{ id: number; nativeFrame: number; emission: number; impact: number | null }> =
     []
   const ageAt = (frame: number) => 156 + ((frame - firstShot) / (death - firstShot)) * 194
-  for (let frame = start; frame <= death; frame++) {
-    const previous = frame === start ? firstId : f.states[frame - 1].nextProjectileId
-    for (let id = previous; id < f.states[frame].nextProjectileId; id++) {
-      const impact = nativeImpacts.find((e) => Number(e.projectileId) === id)
-      shots.push({
-        id,
-        nativeFrame: frame,
-        emission: ageAt(frame),
-        impact: impact ? ageAt(Math.round(Number(impact.second) * 60)) : null,
-      })
+  function collectShots() {
+    for (let frame = start; frame <= death; frame++) {
+      const previous = frame === start ? firstId : f.states[frame - 1].nextProjectileId
+      for (let id = previous; id < f.states[frame].nextProjectileId; id++) {
+        const impact = nativeImpacts.find((e) => Number(e.projectileId) === id)
+        shots.push({
+          id,
+          nativeFrame: frame,
+          emission: ageAt(frame),
+          impact: impact ? ageAt(Math.round(Number(impact.second) * 60)) : null,
+        })
+      }
     }
   }
+  collectShots()
   if (
     shots.length < 20 ||
     nativeImpacts.length < 15 ||

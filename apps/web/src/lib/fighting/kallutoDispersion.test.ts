@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { launchKallutoPaper } from './kallutoFlight'
-import { paperCommandReady } from './kallutoPaper'
-import { ownedPaperScatters } from './kallutoScatter'
-import { activePaperOwner } from './kallutoSurveillance'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import { applyAuraContext } from './nen'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { launchKallutoPaper } from '@black-whale/clash/kallutoFlight'
+import { paperCommandReady } from '@black-whale/clash/kallutoPaper'
+import { ownedPaperScatters } from '@black-whale/clash/kallutoScatter'
+import { activePaperOwner } from '@black-whale/clash/kallutoSurveillance'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import { applyAuraContext } from '@black-whale/clash/nen'
 
 function ready(side: FightSide): FightState {
   return beginFight(

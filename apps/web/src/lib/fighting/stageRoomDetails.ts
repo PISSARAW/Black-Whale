@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { disposeBanquetDetails } from '../tour/banquetView'
 import type { TierPlan } from '../tour/blueprint'
-import type { Polygon } from '../tour/types'
+import type { Polygon } from '@black-whale/scene-kit/tour/types'
 import { buildDoorDetails } from '../tour/doorView'
 import { COURT_BAR_RUNS, COURT_BAR_X } from '../tour/supremeCourtFurniture'
 import { STAGE_ROOM_BUILDERS, STAGE_SURFACE_PLANS } from './stageRoomModels'

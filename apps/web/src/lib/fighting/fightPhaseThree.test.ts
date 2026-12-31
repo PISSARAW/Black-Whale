@@ -1,15 +1,21 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, tickFight } from './engine'
-import { arenaObjects } from './arenaActions'
-import { resolveTerrainImpact } from './terrainImpact'
-import { advanceKameos } from './kameos/runtime'
-import { withKameos } from './kameos/state'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { arenaObjects } from '@black-whale/clash/arenaActions'
+import { resolveTerrainImpact } from '@black-whale/clash/terrainImpact'
+import { advanceKameos } from '@black-whale/clash/kameos/runtime'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import { kameoBadge } from './kameos/hud'
-import { bodyPlan } from './fightBodyMotion'
-import { FIGHTING_ROSTER } from './roster'
-import { personalRecovery, readyRhythm } from './fightBodyRhythm'
-import { EMPTY_INPUT, type FightState, type FightSide } from './types'
-import { otherSide } from './frameData'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { personalRecovery, readyRhythm } from '@black-whale/clash/fightBodyRhythm'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
+import { otherSide } from '@black-whale/clash/frameData'
 
 function duel() {
   return beginFight(

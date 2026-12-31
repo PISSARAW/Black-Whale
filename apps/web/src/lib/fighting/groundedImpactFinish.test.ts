@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { isJudgedKnockdown } from './towerJudging'
-import { rosterMoveShape } from './rosterStrikeMotion'
-import { residualNenReaction } from './nenReactionCarry'
-import { nenImpactBodyPlan } from './nenImpactResponse'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { isJudgedKnockdown } from '@black-whale/clash/towerJudging'
+import { rosterMoveShape } from '@black-whale/clash/rosterStrikeMotion'
+import { residualNenReaction } from '@black-whale/clash/nenReactionCarry'
+import { nenImpactBodyPlan } from '@black-whale/clash/nenImpactResponse'
 it.each(FIGHTING_ROSTER.map(({ id }) => id))(
   '%s keeps a standing heavy recoil distinct from a sweep or paid Ko',
   (id) => {

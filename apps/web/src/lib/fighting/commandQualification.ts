@@ -1,16 +1,21 @@
 import { get } from 'svelte/store'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { initialReplayState, executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { canStartFighterAttack } from './fighterAttacks'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
 import { combatRouteContactId } from './combatRouteContacts'
-import { INPUT_BUFFER_FRAMES } from './fightClock'
-import { moveForSlot, canUseMovesetMove } from './movesets'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightSide, type FightState, type MoveSlot } from './types'
-import { packReplayInput } from './fightReplayInput'
-import type { FightReplay } from './fightReplayTypes'
+import { INPUT_BUFFER_FRAMES } from '@black-whale/clash/fightClock'
+import { moveForSlot, canUseMovesetMove } from '@black-whale/clash/movesets'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
 
 export function qualificationState(
   replay: FightReplay,

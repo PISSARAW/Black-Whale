@@ -1,7 +1,10 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { prepareCouncilMemory, playCouncilMemory } from './openingCouncilMemory'
 import { prepareRizoleScene } from './openingRizole'
 import { councilReturn, prepareVideoRoom, playVideoRoom, videoRoomCamera } from './openingVideoRoom'

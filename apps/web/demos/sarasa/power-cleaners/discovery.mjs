@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { prepareVideoRoom, playVideoRoom } from '../meteor-city/openingVideoRoom'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 
 export function prepareDiscovery(renderer, soundtrackTime) {
   const room = prepareVideoRoom()

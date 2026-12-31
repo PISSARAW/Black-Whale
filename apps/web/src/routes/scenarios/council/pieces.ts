@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { buildHumanFigure } from '$lib/tour/humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import type { Person } from '../people'
 import { disc, bead } from './salon'
 

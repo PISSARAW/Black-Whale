@@ -21,8 +21,9 @@ it('keeps the valley outside the pedestrian surface with upward normals', () => 
 it('loads one nearby batch per frame and releases distant batches', () => {
   const root = new Group(),
     source = new Scenery()
-  for (const x of [1, 34, 205]) source.add('box', [x, 1, 1], [0.3, 0.3, 0.3], 0x123456)
-  source.add('box', [1, 3, 1], [12, 4, 4], 0xffffff)
+  for (const x of [1, 34, 205])
+    source.add('box', [x, 1, 1], { size: [0.3, 0.3, 0.3], color: 0x123456 })
+  source.add('box', [1, 3, 1], { size: [12, 4, 4], color: 0xffffff })
   const update = nearby(root, source)
   expect(source.parts.box).toHaveLength(1)
   const eye = { x: 1, z: 1, height: 2 } as Eye

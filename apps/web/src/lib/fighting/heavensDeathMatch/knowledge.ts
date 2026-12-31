@@ -1,5 +1,5 @@
-import type { DeathMatchBeat } from './acts'
-import type { DeathMatchState } from './scenario'
+import type { DeathMatchBeat } from '@black-whale/clash/heavensDeathMatch/acts'
+import type { DeathMatchState } from '@black-whale/clash/heavensDeathMatch/scenario'
 
 /** Hisoka's successive deductions, shown as short visual fragments rather than long text. */
 export type HisokaDeduction =

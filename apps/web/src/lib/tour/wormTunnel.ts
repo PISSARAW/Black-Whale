@@ -1,6 +1,6 @@
 import { ceilingOf, floorOf, type Ship } from './blueprint'
 import { centroid, type TourWorld } from './hatsu'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 /** How wide a mouth of the tunnel stands, in metres. A door, not a gate. */
 export const PORTAL_RADIUS = 1.15
 

@@ -4,7 +4,7 @@ import type { TourWorld } from './hatsu'
 import { isTheVisitors } from './emperor'
 import { solidNow, wanderOffset } from './hatsu'
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 type Model = {
   id: string

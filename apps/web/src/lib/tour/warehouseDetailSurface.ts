@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const WAREHOUSE_STEEL_DARK = 0x22262a
 export const WAREHOUSE_STEEL_PANEL = 0x3d444a

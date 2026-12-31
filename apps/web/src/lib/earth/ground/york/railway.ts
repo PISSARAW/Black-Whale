@@ -94,27 +94,30 @@ function preview(p: District) {
       const z = j * 5
       p.box([s * 11.7, 4, z], [0.4, 8, 0.42], gilt)
       p.box([s * 8, 6.6, z], [8, 0.4, 0.35], wood)
-      p.beam([s * 4, 8, z], [s * 4, 5, z], 0.04, gilt)
-      p.add('round', [s * 4, 4.9, z], [0.48, 0.42, 0.48], cream)
+      p.beam([s * 4, 8, z], [s * 4, 5, z], { radius: 0.04, color: gilt })
+      p.add('round', [s * 4, 4.9, z], { size: [0.48, 0.42, 0.48], color: cream })
       counter(p, s * 5, z)
     }
   }
   p.box([0, 0.03, 0], [4, 0.04, 27.6], claret)
   for (const x of [-1.87, 1.87]) p.box([x, 0.06, 0], [0.06, 0.02, 27.6], gilt)
-  p.sign([0, 4, 13.7], 'PREVIEW MARKET', 9, '#432633', '#ffe2a1')
+  p.sign([0, 4, 13.7], 'PREVIEW MARKET', { width: 9, bg: '#432633', fg: '#ffe2a1' })
   counter(p, 0, 9)
   p.box([0, 1.35, 9.5], [1.2, 0.55, 0.65], wood)
   for (const x of [-0.46, 0.46]) p.box([x, 1.36, 9.5], [0.07, 0.58, 0.68], gilt)
 }
 function counter(p: District, x: number, z: number) {
-  p.block(x, z, 2.3, 1.2)
+  p.block([x, z], [2.3, 1.2])
   p.box([x, 0.52, z], [4, 1, 1.8], wood)
   p.box([x, 1, z], [4.2, 0.07, 2], gilt)
   p.box([x, 1.05, z], [4, 0.04, 1.86], ink)
   for (let j = -2; j <= 2; j++) {
     const a = x + j * 0.72
-    p.add('round', [a, 1.24, z - 0.18], [0.22, 0.2, 0.21], j % 2 ? 0x37bcc3 : 0xdc4257)
-    p.add('pole', [a, 1.1, z - 0.18], [0.23, 0.07, 0.23], gilt)
+    p.add('round', [a, 1.24, z - 0.18], {
+      size: [0.22, 0.2, 0.21],
+      color: j % 2 ? 0x37bcc3 : 0xdc4257,
+    })
+    p.add('pole', [a, 1.1, z - 0.18], { size: [0.23, 0.07, 0.23], color: gilt })
     p.box([a, 1.09, z - 0.71], [0.34, 0.03, 0.19], cream)
   }
 }
@@ -135,7 +138,7 @@ function carriage(p: District) {
     for (const z of [-9, 9]) p.box([s * 1.52, 1.65, z], [1.6, 3.3, 0.34], cream)
     p.box([s * 2.26, 0.58, 0], [0.13, 1.16, 54], cream)
     p.box([s * 2.26, 2.98, 0], [0.13, 0.66, 54], cream)
-    p.beam([s * 0.94, 2.62, -27], [s * 0.94, 2.62, 27], 0.045, iron)
+    p.beam([s * 0.94, 2.62, -27], [s * 0.94, 2.62, 27], { radius: 0.045, color: iron })
     for (let j = -13; j <= 13; j++) seat(p, s, j * 2)
   }
 }
@@ -143,9 +146,13 @@ function seat(p: District, s: number, z: number) {
   p.box([s * 2.26, 1.9, z - 1], [0.18, 1.55, 0.29], iron)
   p.box([s * 1.74, 0.43, z], [0.92, 0.46, 1.94], jade)
   p.box([s * 2.1, 0.93, z], [0.19, 0.62, 1.94], jade)
-  p.beam([s * 0.94, 2.64, z], [s * 0.94, 2.31, z], 0.023, wood)
-  p.add('pole', [s * 0.94, 2.22, z], [0.105, 0.04, 0.105], gilt, [Math.PI / 2, 0, 0])
-  if (z % 6 === 0) p.beam([s * 1.24, 0, z], [s * 1.24, 3.3, z], 0.042, iron)
+  p.beam([s * 0.94, 2.64, z], [s * 0.94, 2.31, z], { radius: 0.023, color: wood })
+  p.add('pole', [s * 0.94, 2.22, z], {
+    size: [0.105, 0.04, 0.105],
+    color: gilt,
+    rotation: [Math.PI / 2, 0, 0],
+  })
+  if (z % 6 === 0) p.beam([s * 1.24, 0, z], [s * 1.24, 3.3, z], { radius: 0.042, color: iron })
   p.box([s * 0.53, 3.24, z], [0.3, 0.08, 1.8], 0xfff8cf)
 }
 function station(p: District, lipa: boolean) {
@@ -162,27 +169,40 @@ function station(p: District, lipa: boolean) {
     for (let j = -4; j <= 4; j++) {
       const z = j * 7
       p.box([s * 3.86, 3.55, z], [0.48, 7.1, 0.48], lipa ? jade : ink)
-      p.block(s * 3.86, z, 0.54, 0.54)
-      p.beam([s * 3.86, 4.2, z], [0, 7, z], 0.13, iron)
+      p.block([s * 3.86, z], [0.54, 0.54])
+      p.beam([s * 3.86, 4.2, z], [0, 7, z], { radius: 0.13, color: iron })
       p.box([0, 7, z], [13, 0.25, 0.37], iron)
       p.box([s * 2.7, 6.76, z], [1.9, 0.1, 0.42], cream)
     }
-    if (!lipa) p.box([s * 3.5, 7.52, 0], [7.2, 0.18, 57], 0x437471, [0, 0, -s * 0.2])
+    if (!lipa)
+      p.add('box', [s * 3.5, 7.52, 0], {
+        size: [7.2, 0.18, 57],
+        color: 0x437471,
+        rotation: [0, 0, -s * 0.2],
+      })
   }
   signs(p, lipa)
 }
 function signs(p: District, lipa: boolean) {
   p.box([0, 3.5, 24], [12, 7, 0.5], 0xcabba3)
   p.box([0, 1.6, 23.7], [5.3, 3.2, 0.22], ink)
-  p.sign([0, 4.1, 23.5], lipa ? 'SALOMA  ↑' : 'TARSETOL', 5.6, '#244354', '#fff4de')
+  p.sign([0, 4.1, 23.5], lipa ? 'SALOMA  ↑' : 'TARSETOL', {
+    width: 5.6,
+    bg: '#244354',
+    fg: '#fff4de',
+  })
   const z = lipa ? -4 : -12
-  p.sign([0, 4.35, z], lipa ? 'LIPA' : 'TARSETOL', 6, lipa ? '#205853' : '#69283b', '#fff7de')
-  for (const x of [-2, 2]) p.beam([x, 4.8, z], [x, 7, z], 0.04, iron)
+  p.sign([0, 4.35, z], lipa ? 'LIPA' : 'TARSETOL', {
+    width: 6,
+    bg: lipa ? '#205853' : '#69283b',
+    fg: '#fff7de',
+  })
+  for (const x of [-2, 2]) p.beam([x, 4.8, z], [x, 7, z], { radius: 0.04, color: iron })
 }
 function train(p: District, s: number, color: number) {
   for (const z of [-17, 3, 17]) {
     const x = s * 3.4
-    p.block(x, z, 0.84, 1.84)
+    p.block([x, z], [0.84, 1.84])
     p.box([x, 0.53, z], [1.08, 0.12, 3.1], wood)
     p.box([x + s * 0.5, 0.91, z], [0.12, 0.79, 3.1], wood)
     for (const a of [-1, 1]) p.box([x, 0.25, z + a], [0.68, 0.5, 0.12], iron)

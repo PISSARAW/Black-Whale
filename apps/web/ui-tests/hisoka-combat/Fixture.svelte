@@ -8,9 +8,9 @@
     performAttack,
     performMove,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
   type Mode = 'card' | 'retreat' | 'duel'
   let mode: Mode = 'card'

@@ -1,4 +1,4 @@
-import { sceneryBox, type FightScenery, type SceneryKit } from './stageKit'
+import { sceneryBox, type FightScenery, type SceneryKit } from '@black-whale/clash/stageKit'
 
 export function buildShisoPrairie(kit: SceneryKit): FightScenery {
   const { THREE, geometry, glow } = kit

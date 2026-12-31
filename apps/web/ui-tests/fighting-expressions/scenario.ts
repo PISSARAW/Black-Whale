@@ -1,8 +1,8 @@
-import { beginFight, createFight, tickFight } from '../../src/lib/fighting/engine'
-import { performTrainingAction } from '../../src/lib/fighting/trainingAction'
-import { setTrainingResources } from '../../src/lib/fighting/trainingSession'
-import { attackData } from '../../src/lib/fighting/frameData'
-import { EMPTY_INPUT, type FighterId, type FightState } from '../../src/lib/fighting/types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { setTrainingResources } from '@black-whale/clash/trainingSession'
+import { attackData } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 export type ExpressionSituation = 'concentration' | 'effort' | 'pain' | 'combat'
 export function emotionalCombatState(options: {

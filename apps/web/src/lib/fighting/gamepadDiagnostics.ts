@@ -1,5 +1,5 @@
 import { sampleDirectGamepad, sampleGamepad, type FightPad, type PadFrame } from './fightGamepad'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { createDirectPadSampler, type RightStickLayout } from './directFightGamepad'
 
 interface PreviousPad {

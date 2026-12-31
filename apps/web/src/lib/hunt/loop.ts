@@ -14,7 +14,7 @@
  * back a percept only if something was actually found. That is what makes
  * invariant I5 a property of the code rather than a promise in a comment.
  */
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Arena } from './arena'
 import type { NavGraph } from './navmesh'
 import { regenerate } from './aura'

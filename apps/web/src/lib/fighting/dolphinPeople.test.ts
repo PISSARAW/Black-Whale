@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { advanceEmperorClock, toggleEmperorTime } from './kurapikaActions'
-import { EMPEROR_BLACKOUT_THRESHOLD } from './kurapika'
-import { updateEntity } from './preparationWorld'
-import { controlledEntities } from './preparationActions'
-import { speakPaperWords } from './kallutoListening'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceEmperorClock, toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { EMPEROR_BLACKOUT_THRESHOLD } from '@black-whale/clash/kurapika'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import { controlledEntities } from '@black-whale/clash/preparationActions'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 const OITO = 'person:queen-oito'
 function frames(state: FightState, count: number): FightState {

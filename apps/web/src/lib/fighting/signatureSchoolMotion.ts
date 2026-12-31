@@ -1,9 +1,9 @@
-import { packReplayInput } from './fightReplayInput'
-import { dashWindowOpen } from './dashCancel'
-import type { ReplayCommand } from './fightReplayTypes'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { dashWindowOpen } from '@black-whale/clash/dashCancel'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 import type { SignatureStep } from './signatureCombos'
 import { isMotionStep, motionStepDone, motionStepFrame } from './signatureMotionSteps'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 /**
  * Academy side of the non-striking steps (signatureSchool.ts): True Form, the Cyclotron's

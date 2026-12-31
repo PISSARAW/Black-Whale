@@ -6,20 +6,23 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { copyHistoricalObject, GALLERY_FAKE_LIFETIME } from './chrolloHistoricalObjects'
-import { interactWithPreparation } from './preparationSimulation'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { updateEntity } from './preparationWorld'
-import { hasIllumiNeedles } from './illumiEquipment'
-import { attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
+} from '@black-whale/clash/engine'
+import {
+  copyHistoricalObject,
+  GALLERY_FAKE_LIFETIME,
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import { hasIllumiNeedles } from '@black-whale/clash/illumiEquipment'
+import { attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { privatePvpState } from './pvp/view'
-import { advanceCopiedInventory } from './copiedInventory'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { advanceCopiedInventory } from '@black-whale/clash/copiedInventory'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 function ready(kind: 'flute' | 'needles', opponent: FighterId = 'hisoka'): FightState {
   const base = beginFight(

@@ -1,12 +1,12 @@
 import type { Group } from 'three'
-import { build as buildAntokiba } from './atlasPlaces/antokiba'
-import { build as buildAiai } from './atlasPlaces/aiai'
+import { build as buildAntokiba } from '@black-whale/island-kit/three/atlasPlaces/antokiba'
+import { build as buildAiai } from '@black-whale/island-kit/three/atlasPlaces/aiai'
 import { build as buildApproach } from './atlasPlaces/berge-masadora'
-import { build as buildBunzen } from './atlasPlaces/bunzen'
-import { build as buildDorias } from './atlasPlaces/dorias'
-import { build as buildLimeiro } from './atlasPlaces/limeiro'
-import { build as buildMasadora } from './atlasPlaces/masadora'
-import { build as buildSoufrabi } from './atlasPlaces/soufrabi'
+import { build as buildBunzen } from '@black-whale/island-kit/three/atlasPlaces/bunzen'
+import { build as buildDorias } from '@black-whale/island-kit/three/atlasPlaces/dorias'
+import { build as buildLimeiro } from '@black-whale/island-kit/three/atlasPlaces/limeiro'
+import { build as buildMasadora } from '@black-whale/island-kit/three/atlasPlaces/masadora'
+import { build as buildSoufrabi } from '@black-whale/island-kit/three/atlasPlaces/soufrabi'
 
 export const atlasDistrictSources: Record<string, (onTerrain?: boolean) => Group> = {
   '12': (onTerrain) => buildAntokiba(false, onTerrain),

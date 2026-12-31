@@ -1,5 +1,5 @@
 import { floorOf, type TierPlan } from './blueprint'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 
 interface WallRun {

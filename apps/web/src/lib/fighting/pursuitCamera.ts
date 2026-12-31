@@ -1,5 +1,5 @@
-import { isAirPursuit } from './directionalChain'
-import type { FightState } from './types'
+import { isAirPursuit } from '@black-whale/clash/directionalChain'
+import type { FightState } from '@black-whale/clash/types'
 
 /** One shot holds from the confirmed launcher through either fighter's answer. */
 export function pursuitCameraActive(state: FightState): boolean {

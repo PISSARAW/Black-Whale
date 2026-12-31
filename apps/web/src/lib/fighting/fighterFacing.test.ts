@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Group, Object3D } from 'three'
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 import {
   FIGHTER_FACING_ANGLE,
   FIGHTER_FACE_ANGLE,
@@ -8,7 +8,7 @@ import {
   createFighterFacing,
   trackFightOpponent,
   updateFighterFacing,
-} from './fighterFacing'
+} from '@black-whale/clash/fighterFacing'
 
 function rig(): AnimatedHuman {
   return {

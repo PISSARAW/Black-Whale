@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove } from './engine'
-import { auraInformationKnown, CONCEALED_AURA } from './nenInformationWar'
-import { privatePvpState } from './pvp/view'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { auraInformationKnown, CONCEALED_AURA } from '@black-whale/clash/nenInformationWar'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 
 function concealed() {
   let state = beginFight(

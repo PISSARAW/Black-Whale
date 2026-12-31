@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
-import { fightExpressionTarget } from './fightExpressions'
-import { FIGHTING_ROSTER } from './roster'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightFaceRig } from './fightExpressionRig'
-import { fightReplayHash } from './fightReplayHash'
-import type { ArcadeFighter } from './types'
-import type { FightSituation } from './fightSituationalExpressions'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightExpressionTarget } from '@black-whale/clash/fightExpressions'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightFaceRig } from '@black-whale/clash/fightExpressionRig'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { ArcadeFighter } from '@black-whale/clash/types'
+import type { FightSituation } from '@black-whale/clash/fightSituationalExpressions'
 
 const scenarios: [FightSituation, (fighter: ArcadeFighter) => ArcadeFighter][] = [
   ['vigilance', (f) => ({ ...f, blocking: true, pose: 'guard' })],

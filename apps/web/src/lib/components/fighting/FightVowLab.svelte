@@ -1,7 +1,7 @@
 <script lang="ts">
   import { restrictions, rewards, penalties, signLabVow, vowRefusal } from '$lib/fighting/vowLab'
-  import { activeReward, type SeiyakuKind, type LabReward } from '$lib/fighting/seiyaku'
-  import type { FightState } from '$lib/fighting/types'
+  import { activeReward, type SeiyakuKind, type LabReward } from '@black-whale/clash/seiyaku'
+  import type { FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

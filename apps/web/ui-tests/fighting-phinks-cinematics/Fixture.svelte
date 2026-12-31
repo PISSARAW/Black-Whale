@@ -3,8 +3,8 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { type FightSide } from '$lib/fighting/types'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { type FightSide } from '@black-whale/clash/types'
   import { createPhinksScenario, actPhinks, advancePhinks, type PhinksScenario } from './scenarios'
   const names: Record<PhinksScenario, string> = {
     rotations: 'Ripper Cyclotron · Rotations complètes',

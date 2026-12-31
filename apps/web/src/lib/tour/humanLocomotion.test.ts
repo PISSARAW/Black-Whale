@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure } from './humanFigure'
-import { humanAnimationRig } from './humanAnimation'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 import { createHumanLocomotion } from './humanLocomotion'
-import { WALK_STRIDE_SECONDS } from './humanWalk'
+import { WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 
 function setup() {
   const model = buildHumanFigure({

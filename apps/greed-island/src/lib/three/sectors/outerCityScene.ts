@@ -8,7 +8,7 @@ import {
   districtTrees,
   outerCitySideAvenues,
 } from '../../outerCityWorld'
-import { guideSign } from '../props'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import { tree } from './sectorGround'
 import { sectorSpace, type Ground, type Space } from './space'
 

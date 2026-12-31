@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { MeshBasicMaterial } from 'three'
 import type { Apparition } from './apparitions'
-import { buildHumanFigure } from './humanFigure'
-import { addHumanSignatures } from './humanSignature'
-import { SIGNATURES } from './humanProfiles'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { addHumanSignatures } from '@black-whale/scene-kit/tour/humanSignature'
+import { SIGNATURES } from '@black-whale/scene-kit/tour/humanProfiles'
 
 /**
  * Annexe B on the rig.

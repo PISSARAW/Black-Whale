@@ -34,6 +34,11 @@ function press(game, command) {
     throw Error(game.hatsu.id + ' did not match enabled state')
   return result
 }
+function verifyForecast(result) {
+  if (result.hatsu.window !== 10 || press(result, 'HATSU') !== result)
+    throw Error('Forecast overlap')
+}
+
 function checkState(game) {
   const id = game.hatsu.id
   const result = press(game, id === 'bungee-gum' ? 'LAY' : 'HATSU')
@@ -42,8 +47,7 @@ function checkState(game) {
     if (taken.ledger.pool.available !== game.ledger.pool.available) throw Error('Aura not returned')
   }
   if (id === 'parallel-future' && result !== game) {
-    if (result.hatsu.window !== 10 || press(result, 'HATSU') !== result)
-      throw Error('Forecast overlap')
+    verifyForecast(result)
   }
   if (id === 'dowsing-chain' && result.hatsu.probableBearing) throw Error('No trace to locate')
 }

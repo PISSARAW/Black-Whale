@@ -1,10 +1,10 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
-import { chainFinger } from '../kurapikaChainAnchors'
+import { chainFinger } from '@black-whale/clash/kurapikaChainAnchors'
 import { groundVictoryActor } from './actors'
 import { nativeVictoryFall } from './nativeFall'
 import { visibleVictoryBounds } from './bodyBounds'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { kurapikaTroupePunch, TROUPE_PUNCHES } from './kurapikaTroupePunch'
 
 export const TROUPE_JAIL_START = 33

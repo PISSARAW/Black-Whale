@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import type { CastModel } from './cast/castModel'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 
 export const cabinFloor = 0.6875
 export const cometOccupants = [

@@ -1,8 +1,5 @@
-import {
-  FIGHT_NEN_PROFILES,
-  FIGHT_ABILITY_CATEGORIES,
-} from '../../src/lib/fighting/nenCatalogue.gen'
-import { COMBAT_FIGHTERS } from '../../src/lib/fighting/combatRoutes'
+import { FIGHT_NEN_PROFILES, FIGHT_ABILITY_CATEGORIES } from '@black-whale/clash/nenCatalogue.gen'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
 
 /** Hexagon order: each category sits next to the ones it is closest to. */
 export const HEXAGON = [

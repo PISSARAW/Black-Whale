@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const MAHOGANY = 0x3a1f18
 const DESK_TOP = 0x2c1712

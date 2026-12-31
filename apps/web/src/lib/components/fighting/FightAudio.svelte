@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import FightAudioSettings from './FightAudioSettings.svelte'
-  import { sharedAudioContext } from '$lib/audio/context'
+  import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
   import {
     createFightAudioDirector,
     DEFAULT_FIGHT_AUDIO,
@@ -9,8 +9,8 @@
   } from '$lib/fighting/audio/director'
   import { preloadFightSpeech } from '$lib/fighting/audio/speechSamples'
   import { preloadFighterVoice } from '$lib/fighting/audio/fighterVoice'
-  import { readFightAudioSettings, saveFightAudioSettings } from '$lib/fighting/audio/settings'
-  import type { FighterId, FightSide, FightState } from '$lib/fighting/types'
+  import { readFightAudioSettings, saveFightAudioSettings } from '@black-whale/clash/audio/settings'
+  import type { FighterId, FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en' = 'fr'

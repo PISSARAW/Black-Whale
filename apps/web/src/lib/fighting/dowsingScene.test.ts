@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight } from './engine'
-import { createKurapikaEffectScene } from './kurapikaEffectScene'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { advanceDowsing } from './dowsingAction'
-import type { FightState } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { createKurapikaEffectScene } from '@black-whale/clash/kurapikaEffectScene'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceDowsing } from '@black-whale/clash/dowsingAction'
+import type { FightState } from '@black-whale/clash/types'
 
 function reading(): FightState {
   const base = beginFight(createFight('kurapika', 'hisoka', { mode: 'versus-local' }))

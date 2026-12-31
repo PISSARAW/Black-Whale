@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { addPoses, lerpPose, pickJoints } from './fightPose'
-import { heldFrame, keyFrameOf, sampleTimeline, type MoveTimeline } from './keyPoseTimeline'
-import { keyedSlots, keyPoseTimeline } from './keyPoseMoves'
-import { moveForSlot } from './movesets'
+import { addPoses, lerpPose, pickJoints } from '@black-whale/clash/fightPose'
+import {
+  heldFrame,
+  keyFrameOf,
+  sampleTimeline,
+  type MoveTimeline,
+} from '@black-whale/clash/keyPoseTimeline'
+import { keyedSlots, keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 const frames = { startup: 6, active: 4, recovery: 12 }
 const contact = { leadShoulder: [-1.5, 0, 0] as const }

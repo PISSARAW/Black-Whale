@@ -3,8 +3,8 @@ import { fitCinematicView, type CinematicFrame } from '../cinematicTrack'
 import { introShot, type IntroFrame } from './introPlayback'
 import { applyIntroFreeCamera } from './introFreeCamera'
 import { applyThrowCamera } from '../throwCinematicCamera'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState, FightSide } from '../types'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 interface CameraOptions {
   camera: PerspectiveCamera

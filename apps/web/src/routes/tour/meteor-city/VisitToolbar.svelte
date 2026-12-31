@@ -2,7 +2,7 @@
   import { tick, type Snippet } from 'svelte'
   import { tourWords } from '$lib/tour/workspaceWords'
   import { t } from '$lib/i18n'
-  import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+  import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
   import { names } from './placeNames'
   import CityPlan from './CityPlan.svelte'
 

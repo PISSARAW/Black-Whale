@@ -1,4 +1,4 @@
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { HuntTerrainId } from './arena'
 
 export type HuntTraceKind = 'footstep' | 'aura' | 'trap' | 'noise'

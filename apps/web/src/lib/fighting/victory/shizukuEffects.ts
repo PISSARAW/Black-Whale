@@ -25,7 +25,7 @@ import {
   SHIZUKU_SHOULDER,
   SHIZUKU_NOZZLE_RELEASE,
 } from './shizukuTiming'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createShizukuEffects() {
   const root = new Group()

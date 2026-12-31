@@ -3,7 +3,7 @@ import type { Object3D } from 'three'
 import type { VictoryContext } from './types'
 import type { HalkenburgPose } from './halkenburgBow'
 import { resetVictoryActor, victoryActor } from './actors'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 /** The aura silhouette depicts the displaced consciousness, while the native body stays intact. */
 export function createHalkenburgTransfer() {

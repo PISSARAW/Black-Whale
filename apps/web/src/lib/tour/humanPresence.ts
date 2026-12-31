@@ -1,10 +1,14 @@
 import { roomActivity, localGesture } from './roomActivity'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { Object3D, Vector3 } from 'three'
 import { clearView, Encounter, type EncounterScene } from './npcEncounter'
 import type { Apparition } from './apparitions'
-import type { AnimatedHuman, HumanMotion, HumanPose } from './humanAnimation'
-import { tourTemperament } from './expressions/temperament'
+import type {
+  AnimatedHuman,
+  HumanMotion,
+  HumanPose,
+} from '@black-whale/scene-kit/tour/humanAnimation'
+import { tourTemperament } from '@black-whale/scene-kit/tour/expressions/temperament'
 
 const styles = {
   watch: { reach: 6, sweep: 0.48, tilt: 0.02, dip: 0.035 },

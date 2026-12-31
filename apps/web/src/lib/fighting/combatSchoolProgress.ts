@@ -1,8 +1,8 @@
-import { INPUT_BUFFER_FRAMES } from './fightClock'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import type { CombatRoute } from './combatRoutes'
-import type { FightState } from './types'
+import { INPUT_BUFFER_FRAMES } from '@black-whale/clash/fightClock'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
+import type { FightState } from '@black-whale/clash/types'
 import {
   combatRouteContactId,
   recoveryFinishReady,
@@ -10,8 +10,8 @@ import {
   routeStepHits,
   routeHitsBefore,
 } from './combatRouteContacts'
-import { attackPhase } from './frameData'
-import { comboSupportLanded, waitingForComboSupport } from './kameos/comboLessons'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { comboSupportLanded, waitingForComboSupport } from '@black-whale/clash/kameos/comboLessons'
 
 export type CombatCue =
   | 'ready'

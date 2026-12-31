@@ -8,7 +8,7 @@ import {
   isMuffled,
   setCurrentGraph,
   setCurrentRoomKey,
-} from './graph'
+} from '@black-whale/scene-kit/audio/steps/graph'
 import { enterDeck } from './rooms'
 
 const ENABLED_KEY = 'black-whale:tour-sound'

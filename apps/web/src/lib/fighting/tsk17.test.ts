@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, tickFight } from './engine'
-import { TSK17_BASE_DPS, TSK17_ZETSU_MULTIPLIER, releaseTsk17, tsk17TickDamage } from './tsk17'
-import { CATS_NAME_FRAMES } from './camillaCat'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, nextRound, tickFight } from '@black-whale/clash/engine'
+import {
+  TSK17_BASE_DPS,
+  TSK17_ZETSU_MULTIPLIER,
+  releaseTsk17,
+  tsk17TickDamage,
+} from '@black-whale/clash/tsk17'
+import { CATS_NAME_FRAMES } from '@black-whale/clash/camillaCat'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const DT = 1 / 60
 

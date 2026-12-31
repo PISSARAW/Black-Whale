@@ -1,5 +1,5 @@
-import { KURAPIKA_GOLDEN_HEAVY } from './kurapikaGoldenHeavy'
-import type { FighterId } from './types'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
+import type { FighterId } from '@black-whale/clash/types'
 
 export const GOLDEN_HEAVY_FACINGS = [1, -1] as const
 export const GOLDEN_HEAVY_OUTCOMES = ['hit', 'block', 'whiff'] as const

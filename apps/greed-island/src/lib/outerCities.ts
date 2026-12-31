@@ -1,4 +1,4 @@
-import { aspect } from './geography'
+import { aspect } from '@black-whale/island-kit/geography'
 
 export type CityDistrict = {
   name: string

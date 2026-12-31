@@ -1,7 +1,7 @@
 <script lang="ts">
   import FightCombatReference from '../../src/lib/components/fighting/FightCombatReference.svelte'
-  import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-  import type { FightState } from '../../src/lib/fighting/types'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+  import type { FightState } from '@black-whale/clash/types'
   let language: 'fr' | 'en' = 'fr'
   let state: FightState | null = null
   export function translate(next: 'fr' | 'en') {

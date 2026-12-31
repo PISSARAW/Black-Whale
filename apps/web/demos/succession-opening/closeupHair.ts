@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { kurapikaLock } from '$lib/tour/kurapikaGeometry'
+import { kurapikaLock } from '@black-whale/scene-kit/tour/kurapikaGeometry'
 
 export function arenaHair(head: T.Object3D) {
   const prior = head.getObjectByName('manga-layered-hair')

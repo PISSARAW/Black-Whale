@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { resolveContextInput } from './contextInput'
-import { SENSE_BITS } from './saiyuSenses'
-import { offerMoonlightContract, respondMoonlightContract } from './moonlightContract'
-import { fightCategoryEfficiency } from './nenCategories'
-import { applyAuraContext, auraFlowRate, nenAttackFactor } from './nen'
-import { advancedAuraDrain } from './nenAdvanced'
-import { nenTransferFrames } from './nenTransfer'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { resolveContextInput } from '@black-whale/clash/contextInput'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
+import {
+  offerMoonlightContract,
+  respondMoonlightContract,
+} from '@black-whale/clash/moonlightContract'
+import { fightCategoryEfficiency } from '@black-whale/clash/nenCategories'
+import { applyAuraContext, auraFlowRate, nenAttackFactor } from '@black-whale/clash/nen'
+import { advancedAuraDrain } from '@black-whale/clash/nenAdvanced'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
 import {
   BEYOND_REN_DRAIN,
   MARTIAL_KAMEO_COOLDOWN_FACTOR,
@@ -15,8 +18,8 @@ import {
   THETA_STEALTH_BONUS,
   kameoCooldownFactor,
   thetaBulletDamageFactor,
-} from './martialSpecialists'
-import { EMPTY_INPUT } from './types'
+} from '@black-whale/clash/martialSpecialists'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 const DT = 1 / 60
 

@@ -1,37 +1,10 @@
-import { validSourceArguments, type SourceArgument } from './sourceArguments'
+import { validSourceArguments } from './sourceArguments'
 import { discussionFor } from './xDiscussion'
 import { accountsFor } from '../community/identity'
-import { foldSearch } from '../../search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
-type Copy = { en: string; fr: string }
-type Source = {
-  originalTitle?: string
-  credit?: Copy
-  author: string
-  published: string
-  url: string
-} & (
-  | { platform: 'YouTube' | 'Reddit' | 'X' | 'note' | 'Forums Mangas France' }
-  | { platform: 'Discord'; publicationApproved: true }
-)
-
-export interface Revision {
-  /** Other theories that must hold for this revision to be true. */
-  requires?: string[]
-  chapter: number
-  topic?: Copy
-  title: Copy
-  summary: Copy
-  sources: Source[]
-  sourceArguments?: SourceArgument[]
-  redditReview?: { comment?: string; note?: Copy; supplement?: SourceArgument[] }
-  hypotheses: { id: string; claim: Copy; test: Copy; actors: string[] }[]
-}
-
-export interface Theory {
-  id: string
-  versions: Revision[]
-}
+import type { Copy, Source, Revision, Theory } from '@black-whale/archive/theories/definitions'
+export type { Revision, Theory } from '@black-whale/archive/theories/definitions'
 
 const links = {
   note: /^https:\/\/note\.com\/[a-zA-Z0-9_-]+\/n\/n[a-f0-9]{12}$/,

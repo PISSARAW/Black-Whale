@@ -1,10 +1,10 @@
-import { comboAdmissionBody } from './comboAuraCost'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
+import { comboAdmissionBody } from '@black-whale/clash/comboAuraCost'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
 import type { CombatProgress } from './combatSchoolProgress'
-import { canStartFighterAttack } from './fighterAttacks'
-import { packReplayInput } from './fightReplayInput'
-import type { ReplayCommand } from './fightReplayTypes'
-import { moveForSlot } from './movesets'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import {
   SIGNATURE_COMBOS,
   signatureCombo,
@@ -21,7 +21,12 @@ import {
   motionDemoInput,
   motionLessonDone,
 } from './signatureSchoolMotion'
-import { EMPTY_INPUT, type FightInput, type FightState, type MoveSlot } from './types'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 /**
  * Academy lessons for the signature combos (SIGNATURE_COMBOS.md). The player's own steps are

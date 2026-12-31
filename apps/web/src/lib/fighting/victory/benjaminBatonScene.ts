@@ -19,7 +19,7 @@ import {
 } from 'three'
 import type { VictoryContext } from './types'
 import { localToHead } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function soldierEcho() {
   const root = new Group()

@@ -1,15 +1,15 @@
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { bodyPlan, fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { buildFightFigure } from '$lib/fighting/fighterFigure'
-import { moveForSlot } from '$lib/fighting/movesets'
-import { attackData } from '$lib/fighting/frameData'
-import { STILL_MOTION } from '$lib/fighting/fighterMovement'
-import { styleMobility } from '$lib/fighting/styleMobility'
-import { disposeMountedVisitHatsu } from '$lib/fighting/visitHatsuModel'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import { STILL_MOTION } from '@black-whale/clash/fighterMovement'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
 import { physicalJoints, physicalViolations } from '$lib/fighting/physicalAuditTestKit'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from '$lib/fighting/types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 type Phase = 'idle' | 'strike' | 'advance' | 'retreat' | 'dash' | 'backdash'
 interface Shot {
@@ -135,17 +135,7 @@ function show(options: Shot) {
   )
   const human = humanAnimationRig(model.turns)!
   const feet = human.knees.map((knee) => new THREE.Box3().setFromObject(knee.children[1]).min.y)
-  const move = fighter.attack?.moveId ? moveForSlot('hanzo', options.slot ?? 'standingLight') : null
-  document.querySelector('#caption')!.textContent =
-    move?.nameFr ??
-    {
-      idle: 'Posture calme',
-      advance: 'Approche mesurée',
-      retreat: 'Retrait · main ouverte',
-      dash: 'Accélération courte',
-      backdash: 'Recul court',
-      strike: 'Corps-à-corps',
-    }[options.phase]
+  captionFor(fighter, options)
   const blade = model.root.getObjectByName('hanzo-hidden-blade')!
   const slide = blade.getObjectByName('hanzo-blade-slide')!
   const tip = blade.getObjectByName('hanzo-blade-tip')!
@@ -171,3 +161,17 @@ function show(options: Shot) {
 }
 Object.assign(window, { hanzoCombat: { show } })
 show({ phase: 'idle' })
+
+function captionFor(fighter: FightState['player'], options: Shot) {
+  const move = fighter.attack?.moveId ? moveForSlot('hanzo', options.slot ?? 'standingLight') : null
+  document.querySelector('#caption')!.textContent =
+    move?.nameFr ??
+    {
+      idle: 'Posture calme',
+      advance: 'Approche mesurée',
+      retreat: 'Retrait · main ouverte',
+      dash: 'Accélération courte',
+      backdash: 'Recul court',
+      strike: 'Corps-à-corps',
+    }[options.phase]
+}

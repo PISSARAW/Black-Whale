@@ -1,5 +1,5 @@
 import type { Vector2 } from 'three'
-import { TAP_SLOP } from '$lib/tour/sceneOptics'
+import { TAP_SLOP } from '@black-whale/scene-kit/tour/sceneOptics'
 import type { VisitWalk } from '$lib/tour/visitWalk.svelte'
 
 interface Input {

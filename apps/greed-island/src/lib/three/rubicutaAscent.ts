@@ -1,9 +1,9 @@
 import * as THREE from 'three'
-import { aspect, rubicutaRampFoot, rubicutaRampTop } from '../geography'
-import { offset } from '../placeLayout'
-import { atlasKit } from './atlasKit'
+import { aspect, rubicutaRampFoot, rubicutaRampTop } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { groundPaving } from './pavedApproach'
-import { guideSign } from './props'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import { groundHeight, worldPoint } from './terrainSurface'
 
 type Kit = ReturnType<typeof atlasKit>

@@ -8,7 +8,7 @@ import {
   stepGangway,
   type GangwayWalk,
 } from './gangwayNavigation'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 const paths = gangwayPaths(theShip())
 
 describe('walking the royal gangways', () => {

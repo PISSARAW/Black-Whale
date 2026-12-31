@@ -1,4 +1,4 @@
-import type { Point, Storey } from './geography'
+import type { Point, Storey } from '@black-whale/island-kit/geography'
 import {
   type UrbanLot,
   urbanDoor,

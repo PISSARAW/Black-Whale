@@ -1,5 +1,5 @@
 import type { FieldProp } from '../cards/effects/state'
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { streetWalker } from '../streetWalk'
 import { distance } from '../terrain'
 import { townResident } from '../townResidents'

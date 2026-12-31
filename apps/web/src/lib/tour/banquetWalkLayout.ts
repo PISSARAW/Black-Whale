@@ -1,4 +1,4 @@
-import type { Structure, Vec2, WallSegment } from './types'
+import type { Structure, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { galleryFront, galleryParapetStart } from './banquetWallLayout'
 
 export interface BanquetRail extends WallSegment {

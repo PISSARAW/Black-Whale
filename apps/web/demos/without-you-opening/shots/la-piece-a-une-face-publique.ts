@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
-import { humanJointSlots } from '../../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { ease, face } from '../cast'
 import { interviews } from '../justiceFinaleSets'
 import { arc } from '../passage'

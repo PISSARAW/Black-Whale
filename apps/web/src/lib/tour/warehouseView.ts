@@ -8,7 +8,7 @@ import { dressWarehouseFloor } from './warehouseFloor'
 import { dressWarehouseCrate } from './warehouseCrates'
 import { dressWarehouseGuardPost } from './warehouseGuardPost'
 import { dressEntranceCamera, dressWarehouseEntranceFeatures } from './warehouseEntrance'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const WAREHOUSE_SPACE = 'tier-5-warehouse'
 

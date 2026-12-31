@@ -14,7 +14,7 @@
  * placements equals `pool.committed`. `ledgerBalances` states it, and the tests
  * check it after every sequence rather than at the end of a happy path.
  */
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { commit, forfeit, release, type AuraPool } from '../aura'
 import type { HuntTerrainId } from '../arena'
 

@@ -1,8 +1,8 @@
 import type { Circuit, Passenger } from './crowdFlow'
-import { humanJointSlots, type HumanMotion } from './humanAnimation'
+import { humanJointSlots, type HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
 import { clearView, type EncounterScene } from './npcEncounter'
-import type { Vec2 } from './types'
-import { closestPointOnSegment } from './geometry-math'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
+import { closestPointOnSegment } from '@black-whale/scene-kit/tour/geometry-math'
 import type { Vector3 } from 'three'
 
 const routines = {

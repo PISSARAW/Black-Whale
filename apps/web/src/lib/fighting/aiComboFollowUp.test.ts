@@ -1,13 +1,13 @@
-import { combatPattern } from './combatPatterns'
-import { FIGHTING_ROSTER } from './roster'
-import { ROSTER_COMBAT_ROUTES } from './rosterCombatRoutes'
+import { combatPattern } from '@black-whale/clash/combatPatterns'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { ROSTER_COMBAT_ROUTES } from '@black-whale/clash/rosterCombatRoutes'
 import { describe, expect, it } from 'vitest'
-import { AI_CONFIRM_RATE, aiComboFollowUp } from './aiComboFollowUp'
-import { cancelGrammarFor } from './duelComboProfiles'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { moveById } from './movesets'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { AI_CONFIRM_RATE, aiComboFollowUp } from '@black-whale/clash/aiComboFollowUp'
+import { cancelGrammarFor } from '@black-whale/clash/duelComboProfiles'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { moveById } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 /** First RNG state whose next roll satisfies `accept` (the AI rolls once per contact). */
 function seedWhere(accept: (chance: number) => boolean): number {

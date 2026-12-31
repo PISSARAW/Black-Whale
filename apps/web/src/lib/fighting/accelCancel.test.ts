@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
 import {
   ACCEL_HEAT_COST,
   ACCEL_HEAT_DRAIN,
   ACCEL_HEAT_MAX,
   coolAccelHeat,
   type AccelHeat,
-} from './accelCancel'
-import { moveForSlot } from './movesets'
-import { EMPTY_INPUT, type FightState, type FighterId, type MoveAction } from './types'
+} from '@black-whale/clash/accelCancel'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type MoveAction,
+} from '@black-whale/clash/types'
 
 const slot = (id: string) => id.split(':')[1]
 const BNB: readonly [MoveAction, object][] = [
@@ -45,14 +50,10 @@ function hitString(fighter: FighterId, accelHeat?: AccelHeat): Played {
       )
       state = next
     }
-    const health = state.opponent.health
-    state = tickFight(state, EMPTY_INPUT, { dt: FIXED_STEP, opponentInput: EMPTY_INPUT })
-    if (state.opponent.health < health) played.hits.push(slot(state.player.attack!.moveId!))
+    state = recordHit(state, played.hits)
   }
   for (let i = 0; i < 40; i++) {
-    const health = state.opponent.health
-    state = tickFight(state, EMPTY_INPUT, { dt: FIXED_STEP, opponentInput: EMPTY_INPUT })
-    if (state.opponent.health < health) played.hits.push(slot(state.player.attack!.moveId!))
+    state = recordHit(state, played.hits)
   }
   return { ...played, state }
 }
@@ -123,3 +124,10 @@ describe('relance (special → special on hit)', () => {
     expect(coolAccelHeat(heat)).toBeUndefined()
   })
 })
+
+function recordHit(state: FightState, hits: string[]) {
+  const health = state.opponent.health
+  state = tickFight(state, EMPTY_INPUT, { dt: FIXED_STEP, opponentInput: EMPTY_INPUT })
+  if (state.opponent.health < health) hits.push(slot(state.player.attack!.moveId!))
+  return state
+}

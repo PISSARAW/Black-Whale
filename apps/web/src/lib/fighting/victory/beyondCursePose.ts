@@ -5,7 +5,7 @@ import { reachCinematicHand } from './arm'
 import { groundVictoryActor } from './actors'
 import { visibleVictoryBounds } from './bodyBounds'
 import { nativeVictoryFall } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const BEYOND_CURSE_TIMING = {
   impact: 60,

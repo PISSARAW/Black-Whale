@@ -1,4 +1,4 @@
-// Run from the repository root with pnpm exec tsx --tsconfig apps/web/tsconfig.json apps/greed-island/scripts/export-tour-characters.ts
+// Run from the repository root with pnpm exec tsx --tsconfig apps/greed-island/tsconfig.json apps/greed-island/scripts/export-tour-characters.ts
 import { writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
@@ -6,9 +6,9 @@ import { opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCha
 import { expeditionCastAppearance } from '../src/lib/cast/expeditionLook'
 import { expeditionModels } from '../src/lib/expeditionModels'
 import type { WardrobeEdition } from '../src/lib/expeditionWardrobe'
-import { buildCastHuman } from '../src/lib/cast/tourModel'
-import { buildHumanFigure } from '../../web/src/lib/tour/humanFigure'
-import { WALK_STRIDE_SECONDS } from '../../web/src/lib/tour/humanWalk'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 
 // GLTFExporter uses FileReader for Blob serialization when it assembles a GLB.
 class BlobReader {

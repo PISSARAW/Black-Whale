@@ -1,7 +1,7 @@
 import { onTerrain } from '../arena/pursuitMap'
 import { resolveMovement, wallsNear } from '../tour/navigation'
 import type { CombatSide, CombatState, FighterState } from './types'
-import type { CombatBoundary, Vec2 } from '../tour/types'
+import type { CombatBoundary, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { MOVE_SPEED, MIN_SEPARATION, distance } from './fighter'
 import { usesClashNen } from './clashNen'
 

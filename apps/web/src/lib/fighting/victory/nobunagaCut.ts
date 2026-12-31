@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { NobunagaContext } from './nobunagaTypes'
 import type { NobunagaVictoryPose } from './nobunagaPose'
 import { NOBUNAGA_FALL } from './nobunagaTypes'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { nobunagaCutBounds } from './nobunagaCutBounds'
 
 function half(source: THREE.Object3D, index: number, bounds: THREE.Box3) {

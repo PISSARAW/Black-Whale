@@ -1,5 +1,5 @@
 import type { CombatSide, CombatState } from './types'
-import type { Vec2, WallSegment } from '../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import {
   corridor,
   gap,

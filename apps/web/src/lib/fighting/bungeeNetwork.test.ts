@@ -6,20 +6,25 @@ import {
   performAuraAttack,
   tickFight,
   nextRound,
-} from './engine'
-import { performArsenalCommand, validArsenalCommand } from './retrospectiveArsenal'
-import { addGumLink, ownedGumLinks, selectedGumLink, selectGumLink } from './bungeeNetwork'
-import { gumCeilingHeight } from './bungeeGeometry'
-import { privatePvpState } from './pvp/view'
-import { spectatorSnapshot } from './pvp/spectator'
-import { decodeReplay } from './clashReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { encodeFightSnapshot, decodeFightSnapshot } from './fightReplaySnapshot'
-import { advanceGumNetwork } from './bungeeMotion'
-import { toggleEmperorTime } from './kurapikaActions'
-import { tradeGumState } from './combatTrade'
-import { EMPTY_INPUT, type FightState, type FightSide } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+} from '@black-whale/clash/engine'
+import { performArsenalCommand, validArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import {
+  addGumLink,
+  ownedGumLinks,
+  selectedGumLink,
+  selectGumLink,
+} from '@black-whale/clash/bungeeNetwork'
+import { gumCeilingHeight } from '@black-whale/clash/bungeeGeometry'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { spectatorSnapshot } from '@black-whale/clash/pvp/spectator'
+import { decodeReplay } from '@black-whale/clash/clashReplayCodec'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { advanceGumNetwork } from '@black-whale/clash/bungeeMotion'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { tradeGumState } from '@black-whale/clash/combatTrade'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function duel(arena = false): FightState {
   const state = beginFight(

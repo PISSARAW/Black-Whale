@@ -1,4 +1,4 @@
-import { humanHandRig } from '$lib/tour/humanHandRig.ts'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 // Clock shared by all cameras. Eye darts lead the head and the shoulders.
 const rest = new WeakMap()
 function base(node) {

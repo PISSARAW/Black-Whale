@@ -1,15 +1,15 @@
-import type { CombatRoute } from '../../src/lib/fighting/combatRoutes'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
 import {
   createCombatRouteFight,
   combatRouteAction,
   combatRouteInput,
-} from '../../src/lib/fighting/combatRouteFight'
+} from '@black-whale/clash/combatRouteFight'
 import { combatRouteContacts, routeHitsBefore } from '../../src/lib/fighting/combatRouteContacts'
-import { tickFight } from '../../src/lib/fighting/engine'
-import { performTrainingAction } from '../../src/lib/fighting/trainingAction'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { EMPTY_INPUT, type FightState } from '../../src/lib/fighting/types'
+import { tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const step = (state: FightState, guard: boolean, jump = false) =>
   tickFight(

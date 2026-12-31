@@ -16,7 +16,7 @@ import {
 } from './hatsu'
 import { daysLeft, isDeciphered, oneDayBeside, oneDayBuilding } from './decipher'
 import { accrueEmperorTime } from './emperor'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface WorldStep {
   world: TourWorld

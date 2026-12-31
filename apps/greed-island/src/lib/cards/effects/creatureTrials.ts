@@ -1,5 +1,5 @@
 import { playBiscuitTrial } from '../../biscuitTraining'
-import { offset } from '../../placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance, walkable } from '../../terrain'
 import type { Book } from '../book'
 import type { SpellContext } from '../spellContext'

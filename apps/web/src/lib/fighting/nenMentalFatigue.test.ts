@@ -1,12 +1,18 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, tickFight } from './engine'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
 import {
   advanceNenMentalFatigue,
   nenCognitiveBaseCapacity,
   nenCognitiveCapacity,
-} from './nenCognitiveLoad'
-import { nenTransferFrames } from './nenTransfer'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/nenCognitiveLoad'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function overloadedFranklin(): FightState {
   let state = beginFight(createFight('franklin', 'hisoka', { mode: 'versus-local' }))

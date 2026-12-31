@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { blinky } from '../../tour/apparitionMangaObjectView'
+import { blinky } from '@black-whale/scene-kit/tour/apparitionMangaObjectView'
 import type { Actor } from './performances'
 
 const ease = T.MathUtils.smoothstep

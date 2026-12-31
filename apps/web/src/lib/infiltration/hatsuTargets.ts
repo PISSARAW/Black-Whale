@@ -1,4 +1,4 @@
-import type { InfiltrationState } from './state'
+import type { InfiltrationState, Witness } from './state'
 const witnessActions = new Set([
   'secret-window',
   'surveillance-paper-dolls',
@@ -23,4 +23,8 @@ export function currentAcquisition(state: InfiltrationState) {
     return
   if (state.hatsu.id === 'skill-hunter' && state.clock - progress.started >= 3600) return
   return progress
+}
+
+export function targetedWitness(state: InfiltrationState): Witness | undefined {
+  return state.witnesses.find((witness) => witness.id === state.hatsu.targetWitnessId)
 }

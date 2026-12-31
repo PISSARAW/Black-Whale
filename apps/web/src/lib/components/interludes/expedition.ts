@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { buildBasicApparition } from '../../tour/apparitionBasicView'
-import { buildCrawlingApparition } from '../../tour/apparitionCrawlingView'
+import { buildBasicApparition } from '@black-whale/scene-kit/tour/apparitionBasicView'
+import { buildCrawlingApparition } from '@black-whale/scene-kit/tour/apparitionCrawlingView'
 import { buildInsectApparition } from '../../tour/apparitionInsectView'
-import { momoze } from '../../tour/apparitionMangaGuardianView'
+import { momoze } from '@black-whale/scene-kit/tour/apparitionMangaGuardianView'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'
 

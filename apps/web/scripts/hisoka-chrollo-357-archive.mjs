@@ -60,6 +60,23 @@ async function encodePaintedArchive(page, take) {
   return media
 }
 
+async function encodeArchiveFrames(page, shot, { stdout, overlay, video }) {
+  const frames = jpegFrames(stdout)
+  if (frames.length !== shot.frames) throw new Error(`Extrait incomplet : ${shot.id}`)
+  return video
+    ? Buffer.from(
+        await page.evaluate((task) => window.chapter357.encodeArchive(task), {
+          images: frames,
+          overlay,
+        }),
+        'base64',
+      )
+    : await encodePaintedArchive(page, {
+        images: frames,
+        overlay,
+        file: path.join(output, `${shot.id}-fallback.h264`),
+      })
+}
 export async function renderArchive(page, shot, { video, master }) {
   const { chapter, inFrame, sourceFrames, overlay } = shot.plate
   const original = archiveFile(chapter)
@@ -121,21 +138,7 @@ export async function renderArchive(page, shot, { video, master }) {
   )
   let encoded = stdout
   if (video || overlay) {
-    const frames = jpegFrames(stdout)
-    if (frames.length !== shot.frames) throw new Error(`Extrait incomplet : ${shot.id}`)
-    encoded = video
-      ? Buffer.from(
-          await page.evaluate((task) => window.chapter357.encodeArchive(task), {
-            images: frames,
-            overlay,
-          }),
-          'base64',
-        )
-      : await encodePaintedArchive(page, {
-          images: frames,
-          overlay,
-          file: path.join(output, `${shot.id}-fallback.h264`),
-        })
+    encoded = await encodeArchiveFrames(page, shot, { stdout, overlay, video })
   }
   if (master) await master.feed(encoded)
   else await writeFile(path.join(output, `${shot.id}.h264`), encoded)

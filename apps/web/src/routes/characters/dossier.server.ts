@@ -1,3 +1,4 @@
+import { characterCatalogue } from '$lib/server/characterCatalogue'
 import { clashPath } from '$lib/server/clashIndex'
 import { characterAnswers } from '$lib/server/characterAnswers'
 import { parsePathname } from '$lib/i18n/config'
@@ -5,7 +6,7 @@ import { characterPicks } from '$lib/cinema/social.server'
 import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import type { Cookies } from '@sveltejs/kit'
 import { prisma } from '$lib/server/db'
-import { log } from '$lib/server/log'
+import { log } from '@black-whale/archive/server/log'
 import { error } from '@sveltejs/kit'
 import { deckLookup } from './locations'
 import { readDataFile } from '$lib/server/data-files'
@@ -15,7 +16,6 @@ import {
   buildAffiliations,
   buildCharacterProfile,
   buildRoleHistory,
-  isVisibleAtSpoilerLimit,
   maskUndatedCharacterProfile,
   readFirstAppearanceChapter,
   type AbilityRecord,
@@ -26,9 +26,7 @@ import {
   buildChapterTrajectory,
   buildLocationPaths,
   buildTimeline,
-  type CatalogChapter,
   type CatalogTimelineCharacter,
-  type LocationRecord,
 } from '$lib/server/character-timeline'
 
 interface ProphecyRecord {
@@ -174,23 +172,14 @@ export async function dossier({
 }) {
   const cap = archiveLimit(readSpoilerLimit(cookies), url)
   const spoilerLimit = cap ?? null
-  const [characters, chapters, locations, abilities, prophecies] = await Promise.all([
-    readDataFile<Array<CatalogCharacterRecord & CatalogTimelineCharacter>>(
-      'characters/characters.json',
-    ),
-    readDataFile<CatalogChapter[]>('chapters/chapters.json'),
-    readDataFile<(LocationRecord & { deck?: number | null })[]>('locations/locations.json'),
-    readDataFile<AbilityRecord[]>('abilities/abilities.json'),
+  const [{ characters, chapters, locations, abilities }, prophecies] = await Promise.all([
+    characterCatalogue(cap),
     readDataFile<ProphecyRecord[]>('prophecies/prophecies.json'),
   ])
   const locationPaths = buildLocationPaths(locations)
   const jsonCharacter = characters.find((candidate) => candidate.id === slug)
 
   if (!jsonCharacter) throw error(404, 'Character not found')
-
-  if (!isVisibleAtSpoilerLimit(jsonCharacter, cap)) {
-    throw error(404, 'Character not found')
-  }
 
   const {
     character,

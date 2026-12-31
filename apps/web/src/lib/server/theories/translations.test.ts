@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { publicText } from '../../i18n/publicText'
 import esTitles from './editions/es.json'
 import ptTitles from './editions/pt-br.json'
 import { questions } from './arenaQuestions'
@@ -34,7 +33,6 @@ import esUi from './spanish/ui.json'
 import ru from './russian/content.json'
 import ruUi from './russian/ui.json'
 import ruTitles from './editions/ru.json'
-
 import zhContent from './chinese/content.json'
 import koContent from './korean/content.json'
 import deContent from './german/content.json'
@@ -56,66 +54,20 @@ import arTitles from './editions/ar.json'
 import ja from './japanese/content.json'
 import jaUi from './japanese/ui.json'
 import jaTitles from './editions/ja.json'
+import {
+  chineseAbilities,
+  koreanAbilities,
+  japaneseAbilities,
+  arabicAbilities,
+} from './translations.fixtures'
 
-const chineseAbilities: Record<string, string> = {
-  'Emperor Time': '絕對時間',
-  'Bungee Gum': '伸縮自在的愛',
-  'Love Dial': '戀愛撥號',
-  'Silent Majority': '沉默的多數',
-  Contagion: '戀之病',
-  'Without You': '兩人季節',
-  'Gallery Fake': '神的左手惡魔的右手',
-  'Order Stamp': '人類的證明',
-  Metamorphosen: '變身',
-  'Black Voice': '攜帶他人的命運',
-  'Moonlight Act': '月光條例',
-  'Convert Hands': '轉校生',
+const techniqueNames: Record<string, Record<string, string> | undefined> = {
+  ar: arabicAbilities,
+  zh: chineseAbilities,
+  ko: koreanAbilities,
+  ja: japaneseAbilities,
 }
 
-const koreanAbilities: Record<string, string> = {
-  'Emperor Time': '엠퍼러 타임',
-  'Bungee Gum': '번지껌',
-  'Love Dial': '사랑의 다이얼',
-  'Silent Majority': '사일런트 머저리티',
-  Contagion: '컨테이전',
-  'Without You': '위드아웃 유',
-  'Gallery Fake': '갤러리 페이크',
-  'Order Stamp': '오더 스탬프',
-  Metamorphosen: '메타모르포젠',
-  'Black Voice': '블랙 보이스',
-  'Moonlight Act': '문라이트 액트',
-  'Convert Hands': '컨버트 핸즈',
-}
-
-const japaneseAbilities: Record<string, string> = {
-  'Emperor Time': 'エンペラータイム',
-  'Bungee Gum': 'バンジーガム',
-  'Love Dial': '恋のダイヤル6700',
-  'Silent Majority': 'サイレントマジョリティー',
-  Contagion: 'サイキンオセン',
-  'Without You': 'キミガイナイ',
-  'Gallery Fake': 'ギャラリーフェイク',
-  'Order Stamp': 'オーダースタンプ',
-  Metamorphosen: 'メタモルフォーゼン',
-  'Black Voice': 'ブラックボイス',
-  'Moonlight Act': '月光条例',
-  'Convert Hands': 'コンバートハンズ',
-}
-
-const arabicAbilities: Record<string, string> = {
-  'Emperor Time': 'وقت الإمبراطور',
-  'Bungee Gum': 'بانجي غام',
-  'Love Dial': 'هاتف الحب',
-  'Silent Majority': 'الأغلبية الصامتة',
-  Contagion: 'العدوى',
-  'Without You': 'من دونك',
-  'Gallery Fake': 'معرض النسخ',
-  'Order Stamp': 'ختم الأوامر',
-  Metamorphosen: 'ميتامورفوزن',
-  'Black Voice': 'الصوت الأسود',
-  'Moonlight Act': 'قانون ضوء القمر',
-  'Convert Hands': 'تبديل الأيدي',
-}
 describe.each([
   {
     code: 'zh',
@@ -240,10 +192,8 @@ describe.each([
       expect(localized.trim(), en).not.toBe('')
       expect(localized, en).not.toMatch(/<unk>|ZXARG|\bno no\b/)
       for (const token of tokens(en)) {
-        if (code === 'ar') expect(localized, en).toContain(arabicAbilities[token] ?? token)
-        else if (code === 'zh') expect(localized, en).toContain(chineseAbilities[token] ?? token)
-        else if (code === 'ko') expect(localized, en).toContain(koreanAbilities[token] ?? token)
-        else if (code === 'ja') expect(localized, en).toContain(japaneseAbilities[token] ?? token)
+        const names = techniqueNames[code]
+        if (names) expect(localized, en).toContain(names[token] ?? token)
         else expect(tokens(localized), en).toContain(token)
       }
     }
@@ -399,17 +349,7 @@ it.each([
     for (const [source, text] of Object.entries(content)) {
       const normalized = code === 'ja' ? text.replaceAll('20万人', '200,000人') : text
       for (const marker of source.match(markers) ?? [])
-        expect(normalized, source).toContain(
-          code === 'ar'
-            ? (arabicAbilities[marker] ?? marker)
-            : code === 'ja'
-              ? (japaneseAbilities[marker] ?? marker)
-              : code === 'ko'
-                ? (koreanAbilities[marker] ?? marker)
-                : code === 'zh'
-                  ? (chineseAbilities[marker] ?? marker)
-                  : marker,
-        )
+        expect(normalized, source).toContain(techniqueNames[code]?.[marker] ?? marker)
       if (code === 'ru') expect(text, source).not.toMatch(/[Вв] (?:3\d\d|4[01]\d|420) году/)
     }
   },
@@ -470,210 +410,4 @@ it('presents Japanese titles as questions and the hypotheses under test as state
     for (const h of row.hypotheses) expect(h.claim.en, row.title.en).not.toMatch(/[?？]$/u)
   }
   expect(japanese('Ties point to a maid')).toContain('ネクタイ')
-})
-
-it('distinguishes questions from Arabic hypotheses without losing uncertainty or the necktie clue', () => {
-  const entries = registryAt(theories, 420)
-  const { hypotheses } = theoryPresentation(new URL('https://example.com/ar/theories/arena'), {
-    rows: entries.map((row) => row.current),
-    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
-  })
-  expect(hypotheses).toHaveLength(384)
-  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/[?؟]$/u)
-  for (const [, , , en] of questions) expect(arabic(en), en).toMatch(/؟$/u)
-  expect(arabic('Ties point to a maid')).toContain('ربطات العنق')
-  expect(
-    arabic('The first class victims are students. A later attack on Woble remains possible.'),
-  ).toContain('ممكنًا')
-})
-
-it('preserves Arabic Nen mechanics and distinguishes conjecture from source claims', () => {
-  expect(arabic('A host body can fire again')).toContain('سهم')
-  expect(arabic('A host body can fire again')).not.toContain('إطلاق النار')
-  expect(arabic('This possibility lacks a clear order to act against Fugetsu.')).toContain(
-    'غياب ما يثبت',
-  )
-  expect(
-    arabic(
-      'The video presents Borksen as a possible threat or savior for Kakin. A literal shipwreck is an extrapolation in this entry.',
-    ),
-  ).toContain('استنتاج إضافي')
-  expect(arabic('It leaves the body')).toContain('الهالة')
-})
-
-it('separates Indonesian Arena questions from statements and disambiguates clues', () => {
-  const entries = registryAt(theories, 420)
-  const { hypotheses } = theoryPresentation(new URL('https://example.com/id/theories/arena'), {
-    rows: entries.map((row) => row.current),
-    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
-  })
-  expect(hypotheses).toHaveLength(384)
-  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
-  for (const [, , , en] of questions) expect(indonesian(en), en).toMatch(/\?$/)
-  expect(
-    indonesian(
-      'A baby swap would leave two trails. Who cares for the baby entrusted to Kurapika, and where could the princess have been hidden?',
-    ),
-  ).toContain('dipercayakan kepada Kurapika')
-  expect(
-    indonesian(
-      'A second vision would start exactly as the first ends. Benjamin remains in A with its persistent body.',
-    ),
-  ).toContain('Menurut dugaan ini')
-  expect(
-    indonesian(
-      'The video links Oito and Beyond through visual composition and sequencing. Woble’s paternity is an editorial inference beyond the link suggested in the passage.',
-    ),
-  ).toContain('hipotesis redaksi')
-  expect(indonesian('Ties point to a maid')).toContain('Dasi')
-  expect(indonesian('A host body can fire again')).toContain('memanah')
-})
-
-it('separates Italian questions from claims and keeps the limits of the evidence', () => {
-  const entries = registryAt(theories, 420)
-  const { hypotheses } = theoryPresentation(new URL('https://example.com/it/theories/arena'), {
-    rows: entries.map((row) => row.current),
-    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
-  })
-  expect(hypotheses).toHaveLength(384)
-  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
-  for (const [, , , en] of questions) expect(italian(en), en).toMatch(/\?$/)
-  expect(
-    italian(
-      'Hisoka’s post-mortem Nen restarts his heart and lungs. This revival reveals no separate curse.',
-    ),
-  ).toContain('non rivela una maledizione distinta')
-  expect(
-    italian('Myuhan’s death identifies the target. No speaker is identified by diction.'),
-  ).toContain('non basta a identificare')
-  expect(italian('A ritual may select a ruler without securing their safety afterward.')).toContain(
-    'sovrano',
-  )
-  expect(
-    italian(
-      'Pooling curses from twenty one-year-olds might bridge the gap at odds with Beyond’s human rights rhetoric.',
-    ),
-  ).toContain('venti bambini di un anno')
-  expect(
-    italian('The speaker uses ore and reads Furykov’s aura without seeing his face.'),
-  ).toContain('«ore»')
-  expect(italian('Yushohi is Benjamin’s assassin and Fugetsu lacks protection.')).toContain(
-    'al servizio di Benjamin',
-  )
-  expect(italian('Ties point to a maid')).toContain('cravatte')
-})
-
-it('keeps German hypotheses declarative and preserves the limits of the evidence', () => {
-  const entries = registryAt(theories, 420)
-  const { hypotheses } = theoryPresentation(new URL('https://example.com/de/theories/arena'), {
-    rows: entries.map((row) => row.current),
-    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
-  })
-  expect(hypotheses).toHaveLength(384)
-  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
-  for (const [, , , en] of questions) expect(german(en), en).toMatch(/\?$/)
-  expect(
-    german('Myuhan’s death identifies the target. No speaker is identified by diction.'),
-  ).toContain('verrät nicht, wer spricht')
-  expect(german('A tie sends Halkenburg himself')).toContain('gleichem Abstand')
-  expect(
-    german('A counter requiring death risks the book closing before Chrollo returns.'),
-  ).toContain('Gegenangriff')
-  expect(
-    german(
-      'Pooling curses from twenty one-year-olds might bridge the gap at odds with Beyond’s human rights rhetoric.',
-    ),
-  ).toContain('zwanzig einjährigen Kindern')
-  expect(
-    german('The speaker uses ore and reads Furykov’s aura without seeing his face.'),
-  ).toContain('„ore“')
-  expect(german('Yushohi is Benjamin’s assassin and Fugetsu lacks protection.')).toContain(
-    'in Benjamins Diensten',
-  )
-  expect(
-    german(
-      'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
-    ),
-  ).toContain('Keiner von beiden ist als Kind Beyonds identifiziert')
-  expect(german('Urgency at the Bureau cannot diagnose infection.')).toContain('Justizbehörde')
-})
-
-it('keeps Korean hypotheses declarative and preserves the limits of the evidence', () => {
-  const entries = registryAt(theories, 420)
-  const { hypotheses } = theoryPresentation(new URL('https://example.com/ko/theories/arena'), {
-    rows: entries.map((row) => row.current),
-    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
-  })
-  expect(hypotheses).toHaveLength(384)
-  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/\?$/)
-  for (const [, , , en] of questions) expect(korean(en), en).toMatch(/\?$/)
-  expect(
-    korean('A counter requiring death risks the book closing before Chrollo returns.'),
-  ).toContain('반격 능력')
-  expect(
-    korean(
-      'Pooling curses from twenty one-year-olds might bridge the gap at odds with Beyond’s human rights rhetoric.',
-    ),
-  ).toContain('한 살배기 아이 스무 명')
-  expect(
-    korean('The speaker uses ore and reads Furykov’s aura without seeing his face.'),
-  ).toContain('오레(俺)')
-  expect(korean('Yushohi is Benjamin’s assassin and Fugetsu lacks protection.')).toContain(
-    '벤자민 휘하의 암살자',
-  )
-  expect(
-    korean(
-      'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
-    ),
-  ).toContain('누구도 비욘드의 자식으로 확인되지 않았다')
-  expect(korean('Urgency at the Bureau cannot diagnose infection.')).toContain('사법국')
-  expect(korean('Cause of death following the gift')).toContain('생명력')
-  expect(
-    korean('Myuhan’s death identifies the target. No speaker is identified by diction.'),
-  ).toContain('말투만으로 화자를 특정할 수는 없다')
-  expect(
-    korean(
-      'The comment suggests an entity. Identifying it as a former king and making the winner its host are additional hypotheses tested here.',
-    ),
-  ).toContain('추가 가설')
-})
-
-it('keeps Traditional Chinese hypotheses declarative and preserves the limits of the evidence', () => {
-  const entries = registryAt(theories, 420)
-  const { hypotheses } = theoryPresentation(new URL('https://example.com/zh/theories/arena'), {
-    rows: entries.map((row) => row.current),
-    hypotheses: entries.flatMap((row) => reviewedHypothesesAt(row, 420, () => null)),
-  })
-  expect(hypotheses).toHaveLength(384)
-  for (const h of hypotheses) expect(h.claim.en, h.claim.fr).not.toMatch(/[?？]$/u)
-  for (const [, , , en] of questions) expect(chinese(en), en).toMatch(/？$/u)
-  expect(chinese('The doll relays its view')).toContain('操縱者')
-  expect(chinese('A believed lie goes unnoticed')).toContain('信以為真')
-  expect(chinese('Belerainte alone had access')).toContain('兩次襲擊的受害者')
-  expect(chinese('Belerainte can reach both groups')).toContain('兩批受害者')
-  expect(chinese('The Troupe might not have killed the Kurta clan')).toContain('旅團')
-  expect(
-    chinese('Elimination by range singles out Belerainte only if he can reach both groups.'),
-  ).toContain('得先確認')
-})
-
-it('localizes character roles without replacing native names or source credits', () => {
-  const artist = 'Tatoueur de Tserriednich'
-  expect(publicText(artist, 'fr')).toBe(artist)
-  expect(publicText(artist, 'en')).toBe('Tserriednich’s tattoo artist')
-  for (const labels of [esUi, ptUi, ruUi, jaUi, arUi, idUi, itUi, deUi, koUi, zhUi]) {
-    expect(publicText(artist, 'en', labels)).toBe(labels['Tserriednich Tattoo Artist'])
-    expect(publicText('Silent Majority User', 'en', labels)).not.toBe('Silent Majority User')
-  }
-})
-
-it('preserves the distinction between reaching victims and controlling the doll', () => {
-  expect(russian('Belerainte alone had access')).toContain('жертвам обеих серий нападений')
-  expect(spanish('Belerainte alone had access')).toContain('víctimas')
-  expect(portuguese('Belerainte alone had access')).toContain('vítimas')
-  expect(
-    spanish(
-      'The post notes Woble’s hair and absence from a group cover. Benjamin’s child is of unspecified sex.',
-    ),
-  ).toContain('no aparece en una portada')
 })

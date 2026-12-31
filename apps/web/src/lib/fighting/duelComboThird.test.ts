@@ -1,58 +1,11 @@
+import { command, playAuthored as play } from './duelComboPlayback'
 import { describe, expect, it } from 'vitest'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
-import { combatRouteAction, combatRouteInput, createCombatRouteFight } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { comboChoices } from './comboChoices'
-import { hasPlantedPaper } from './kallutoPaper'
-import { routeHitsBefore } from './combatRouteContacts'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
+import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { hasPlantedPaper } from '@black-whale/clash/kallutoPaper'
 
 const FIGHTERS = ['illumi', 'kalluto', 'shizuku', 'leorio'] as const
-function tick(state: FightState) {
-  return tickFight(state, EMPTY_INPUT, {
-    dt: 1 / 60,
-    ai: false,
-    opponentInput: { ...EMPTY_INPUT, guard: Boolean(state.impact) },
-  })
-}
-function command(state: FightState, slot: MoveSlot) {
-  return performMove({
-    state,
-    side: 'player',
-    action: combatRouteAction(slot),
-    input: combatRouteInput(slot, state.player.facing),
-  })
-}
-function play(id: string, options: { initial?: FightState; steps?: number } = {}) {
-  const route = combatRoute(id)
-  let state = options.initial ?? createCombatRouteFight(route)
-  let spent = 0
-  const timings: number[] = []
-  for (const [step, slot] of route.moves.slice(0, options.steps ?? route.moves.length).entries()) {
-    const move = moveForSlot(route.fighter, slot)!
-    for (let i = 0; i < 120 && !canStartFighterAttack(state.player, move.kind, move.id); i++)
-      state = tick(state)
-    const before = state.player.aura
-    const started = state.frame
-    state = command(state, slot)
-    spent += before - state.player.aura
-    expect(state.player.attack?.moveId).toBe(move.id)
-    const expectedHits = routeHitsBefore(route, step + 1)
-    for (let i = 0; i < 120 && state.opponent.comboHits !== expectedHits; i++) state = tick(state)
-    expect(state.opponent.comboHits).toBe(expectedHits)
-    expect(state.impact?.blocked).toBe(false)
-    timings.push(state.frame - started)
-  }
-  return {
-    state,
-    spent,
-    timings,
-    damage: state.opponent.comboDamage,
-    distance: Math.abs(state.player.x - state.opponent.x),
-  }
-}
 
 describe.each(FIGHTERS)('%s conversion choices', (fighter) => {
   it('offers eight routes and distinct free sweep and carry outcomes', () => {

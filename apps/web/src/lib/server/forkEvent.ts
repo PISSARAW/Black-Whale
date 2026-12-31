@@ -1,4 +1,4 @@
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 
 // The caller provides the canonical events already limited by the reader's cookie.
 // Resolve a public catalogue slug to the internal event key expected by the form.

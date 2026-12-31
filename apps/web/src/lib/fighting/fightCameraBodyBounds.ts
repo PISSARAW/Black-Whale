@@ -1,6 +1,6 @@
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import type { HumanFigure } from '$lib/tour/humanFigure'
-import type { FightSide, FightState } from './types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export type FallenBodyBounds = Partial<Record<FightSide, { left: number; right: number }>>
 

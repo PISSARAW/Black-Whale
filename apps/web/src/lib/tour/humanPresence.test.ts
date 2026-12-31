@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
-import { humanAnimationRig } from './humanAnimation'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 import { shownState } from './apparitionShown'
 import { createLocomotion, step } from './humanSceneCarry'
 import { presenceProfile, presenceMotion } from './humanPresence'
-import { humanBlink } from './humanFaceMotion'
+import { humanBlink } from '@black-whale/scene-kit/tour/humanFaceMotion'
 
 const seen: HumanLook = {
   id: 'cast:guest',

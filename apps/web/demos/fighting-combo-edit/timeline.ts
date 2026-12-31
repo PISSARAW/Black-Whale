@@ -1,5 +1,5 @@
 import type { ComboClip } from './jCombo'
-import type { DirectionalEnding } from '../../src/lib/fighting/directionalChain'
+import type { DirectionalEnding } from '@black-whale/clash/directionalChain'
 
 /** 150 BPM at 30 fps: one beat is exactly twelve output frames. */
 export const FPS = 30
@@ -98,9 +98,7 @@ function fxAt(local: number, take: { kicks: Kick[]; clip: ComboClip; length: num
   if (local < 3) fx.flash = 0.7 - local * 0.23
   if (local < 5) fx.lines = 1 - local / 5
   const push = FINAL_PUSH[clip.ending]
-  for (const k of kicks) {
-    const d = local - k.at
-    if (d < 0 || d > 16) continue
+  function applyKick(k: Kick, d: number) {
     const e = Math.exp(-d / (k.final ? 5.5 : 2.4))
     const x = k.final ? push.x : 18
     const y = k.final ? push.y : 12
@@ -109,10 +107,16 @@ function fxAt(local: number, take: { kicks: Kick[]; clip: ComboClip; length: num
     fx.shakeY += noise(local * 7.7 + k.at) * y * e
     fx.tilt += (k.at % 2 ? 1 : -1) * 1.3 * k.power * e
     fx.split += k.power * e
+    return e
+  }
+  for (const k of kicks) {
+    const d = local - k.at
+    if (d < 0 || d > 16) continue
+    const decay = applyKick(k, d)
     if (d < 2) fx.flash = Math.max(fx.flash, (k.final ? 0.78 : 0.24) * (1 - d / 2))
     if (k.final) {
-      fx.dark = Math.max(fx.dark, 0.35 * e)
-      fx.lines = Math.max(fx.lines, e)
+      fx.dark = Math.max(fx.dark, 0.35 * decay)
+      fx.lines = Math.max(fx.lines, decay)
     }
   }
   return fx
@@ -130,8 +134,7 @@ function clipShots(clip: ComboClip, index: number, start: number) {
   let nextImpact = 0
   let pressed = 0
   const lastSim = clip.states.length - 1
-  for (let local = 0; local < length; local++) {
-    const speed = speedAt(clip, sim) * scale
+  function recordCues(local: number, speed: number) {
     while (pressed < clip.presses.length && clip.presses[pressed].at <= sim + speed) {
       cues.push({ at: start + local, kind: 'key' })
       pressed++
@@ -143,6 +146,10 @@ function clipShots(clip: ComboClip, index: number, start: number) {
       cues.push({ at: start + local, kind: final ? 'final' : impact.critical ? 'crit' : 'hit' })
       nextImpact++
     }
+  }
+  for (let local = 0; local < length; local++) {
+    const speed = speedAt(clip, sim) * scale
+    recordCues(local, speed)
     const state = clip.states[Math.min(lastSim, Math.floor(sim))]
     shots.push({
       kind: 'clip',

@@ -1,8 +1,8 @@
 import cast from '../../../../../../data/characters/characters.json?raw'
 import chapters from '../../../../../../data/chapters/chapters.json?raw'
 import events from '../../../../../../data/events/events.json?raw'
-import { readableEvent } from '../../../../../web/src/lib/server/eventReveals'
-import { foldSearch, searchWords } from '../../../../../web/src/lib/search/text'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 
 type Person = {
   id: string

@@ -9,37 +9,11 @@ function run(program, args) {
   return spawn(program, args, { stdio: ['ignore', 'inherit', 'inherit'] })
 }
 
-export async function prepareCleanersReel({
-  sources,
-  scratch,
-  projection,
-  breakdown,
-  reprise,
-  finale,
-  beginnings,
-  useOrangeTake,
-}) {
-  const intro = path.join(sources, 'Mighty-Sweepin-Power-Cleaners-V14-EN.mp4')
-  const tokyo = path.join(sources, 'Power-Cleaners-Tokyoland-00-20s-Kokoro-EN.mp4')
-  const trap = path.join(sources, 'Power-Cleaners-Tokyoland-20-40s-Kokoro-EN.mp4')
-  const episode = path.join(
-    sources,
-    'Mighty-Sweepin-Power-Cleaners-Graffino-Animatique-V5-Kokoro-EN.mp4',
-  )
-  const finalEpisode = path.join(
-    sources,
-    'Mighty-Sweepin-Power-Cleaners-Graffino-V5-Final-Kokoro-EN.mp4',
-  )
-  const screeningReel = projection || breakdown || reprise || finale || beginnings
-  const source =
-    process.env.METEOR_POWER_CLEANERS_SOURCE ??
-    (screeningReel
-      ? intro
-      : path.join(
-          sources,
-          `Mighty-Sweepin-Power-Cleaners-00-52.875-${useOrangeTake ? 'V10' : 'V5'}.mp4`,
-        ))
-  const cuts = beginnings
+function reelCuts(
+  { projection, breakdown, reprise, finale, beginnings, useOrangeTake },
+  { source, finalEpisode, episode, tokyo, trap },
+) {
+  return beginnings
     ? [
         [finalEpisode, 54.83, 57.58],
         [finalEpisode, 91.25, 93.25],
@@ -81,6 +55,41 @@ export async function prepareCleanersReel({
                   [40.83, 42.08],
                   [8.96, 11.21],
                 ].map(([start, end]) => [source, start, end])
+}
+function atlasLayout({ projection, breakdown, reprise, finale, beginnings }) {
+  const columns = 12
+  const rows = projection ? 4 : breakdown ? 36 : beginnings ? 16 : reprise || finale ? 28 : 20
+  const layout = projection
+    ? 'scale=640:360'
+    : [breakdown, reprise, finale, beginnings].some(Boolean)
+      ? 'scale=320:180'
+      : 'scale=240:136,pad=240:180:0:22'
+  return { columns, rows, layout }
+}
+export async function prepareCleanersReel(options) {
+  const { sources, scratch, projection, breakdown, reprise, finale, beginnings, useOrangeTake } =
+    options
+  const intro = path.join(sources, 'Mighty-Sweepin-Power-Cleaners-V14-EN.mp4')
+  const tokyo = path.join(sources, 'Power-Cleaners-Tokyoland-00-20s-Kokoro-EN.mp4')
+  const trap = path.join(sources, 'Power-Cleaners-Tokyoland-20-40s-Kokoro-EN.mp4')
+  const episode = path.join(
+    sources,
+    'Mighty-Sweepin-Power-Cleaners-Graffino-Animatique-V5-Kokoro-EN.mp4',
+  )
+  const finalEpisode = path.join(
+    sources,
+    'Mighty-Sweepin-Power-Cleaners-Graffino-V5-Final-Kokoro-EN.mp4',
+  )
+  const screeningReel = projection || breakdown || reprise || finale || beginnings
+  const source =
+    process.env.METEOR_POWER_CLEANERS_SOURCE ??
+    (screeningReel
+      ? intro
+      : path.join(
+          sources,
+          `Mighty-Sweepin-Power-Cleaners-00-52.875-${useOrangeTake ? 'V10' : 'V5'}.mp4`,
+        ))
+  const cuts = reelCuts(options, { source, finalEpisode, episode, tokyo, trap })
   const inputs = cuts.flatMap(([file, start, end]) => {
     assert.ok(existsSync(file), `Power Cleaners reference export is missing: ${file}`)
     return ['-ss', String(start), '-t', String(end - start), '-i', file]
@@ -116,13 +125,7 @@ export async function prepareCleanersReel({
     reel,
   ])
   assert.equal((await once(encode, 'close'))[0], 0, 'Power Cleaners excerpts could not be prepared')
-  const columns = 12
-  const rows = projection ? 4 : breakdown ? 36 : beginnings ? 16 : reprise || finale ? 28 : 20
-  const layout = projection
-    ? 'scale=640:360'
-    : breakdown || reprise || finale || beginnings
-      ? 'scale=320:180'
-      : 'scale=240:136,pad=240:180:0:22'
+  const { columns, rows, layout } = atlasLayout(options)
   const frames = run('ffmpeg', [
     '-v',
     'error',

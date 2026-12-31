@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const BRONZE = 0x72604c
 const GOLD = 0xd4af37

@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { createFightState } from './fightState'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightRigOf } from './fightRig'
-import { reachFightFoot } from './fightFootReach'
-import { FIGHTING_ROSTER } from './roster'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { createFightState } from '@black-whale/clash/fightState'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { reachFightFoot } from '@black-whale/clash/fightFootReach'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 it.each(FIGHTING_ROSTER)(
   '$name reaches a nearby foot target without changing bones or flipping its knee',

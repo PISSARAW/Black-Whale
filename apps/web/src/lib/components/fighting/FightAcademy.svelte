@@ -3,7 +3,7 @@
   import { completedLessons, syllabus } from '$lib/fighting/lessonRecord'
   import { signatureCombosFor } from '$lib/fighting/signatureCombos'
   import { admitsSignature } from '$lib/fighting/academyReading'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import FightLessons from './FightLessons.svelte'
   import FightCombatSchool from './FightCombatSchool.svelte'
   import FightPracticeHub from './FightPracticeHub.svelte'
@@ -14,7 +14,7 @@
   import type { LessonId } from '$lib/fighting/fightLessons'
   import type { CombatSchool } from '$lib/fighting/combatSchool'
   import type { ClashPractice } from '$lib/fighting/clashPractice'
-  import type { FighterId, FightState } from '$lib/fighting/types'
+  import type { FighterId, FightState } from '@black-whale/clash/types'
   export let language: 'fr' | 'en'
   export let player: FighterId
   export let lessons: FightLessonsController

@@ -1,11 +1,14 @@
 import * as THREE from 'three'
-import { buildFounder } from './cast/castModel'
-import { foundersUvo } from './cast/foundersUvo'
-import { foundersMachi } from './cast/foundersMachi'
+import { buildFounder } from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { foundersUvo } from '../../../src/lib/scenery/meteor-city/cast/foundersUvo'
+import { foundersMachi } from '../../../src/lib/scenery/meteor-city/cast/foundersMachi'
 import { box, monitor } from './openingSet'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 
 const { smoothstep, lerp } = THREE.MathUtils
 const down = new THREE.Vector3(0, -1, 0)

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 
 // Compact browser catalogue, derived from the same facts as the character archive.
-const directory = new URL('../apps/web/src/lib/fighting/', import.meta.url)
+const directory = new URL('../packages/clash/src/lib/fighting/', import.meta.url)
 const characters = JSON.parse(
   readFileSync(new URL('../data/characters/characters.json', import.meta.url)),
 )

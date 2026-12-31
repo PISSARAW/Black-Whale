@@ -1,5 +1,5 @@
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
-import type { Space, Structure, Vec2 } from '$lib/tour/types'
+import type { Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { TourWorld } from '$lib/tour/hatsu'
 import type { Ship } from '$lib/tour/blueprint'
 import type { CastHand, NenHand } from '$lib/tour/pageCasting'

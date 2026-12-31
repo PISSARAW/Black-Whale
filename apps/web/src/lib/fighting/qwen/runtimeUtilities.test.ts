@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { createFight, beginFight, performAuraAttack } from '../engine'
-import { EMPTY_INPUT } from '../types'
+import { createFight, beginFight, performAuraAttack } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { createQwenDuel } from './duel'
 import { createFastController } from './execution'
 import { createFightMatchRuntime } from '../fightMatchRuntime'
 import { initialReplayState, executeReplayPacket } from '../fightReplayCommands'
-import { fightReplayHash } from '../fightReplayHash'
-import { bindBiohazard } from '../biohazardCapture'
-import { performArsenalAction } from '../arsenalExecution'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { bindBiohazard } from '@black-whale/clash/biohazardCapture'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
 import { utilityKey } from './utilities'
 
 const settle = async () => {

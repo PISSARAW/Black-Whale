@@ -3,10 +3,10 @@
   import { Scene, Mesh, MeshBasicMaterial } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, tickFight, performAttack } from '$lib/fighting/engine'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-  import { EMPTY_INPUT, type FighterId, type FightSide } from '$lib/fighting/types'
+  import { beginFight, createFight, tickFight, performAttack } from '@black-whale/clash/engine'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { EMPTY_INPUT, type FighterId, type FightSide } from '@black-whale/clash/types'
 
   let selected: FighterId = 'hisoka'
   let state = fresh()

@@ -1,7 +1,7 @@
 import type { WitnessId } from '../state'
 import type { HuntTerrainId } from '../../hunt/arena'
 import type { InfiltrationFactionId } from '../factions'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type MissionId =
   | 'missing-report'

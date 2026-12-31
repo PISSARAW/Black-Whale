@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
  *
  * `data/` declares a guardian beast's silhouette and canon-lint checks it
  * against `packages/contracts`, which never opens the site. The walk draws that
- * silhouette from `lib/tour/nenCreatureFigure.ts`, which never opens `data/`.
+ * silhouette from `scene-kit/src/tour/nenCreatureFigure.ts`, which never opens `data/`.
  * The two packages do not depend on each other — the contracts are a lint tool,
  * not a runtime dependency of the app — so nothing but this connects them, and
  * without it a silhouette could pass the lint and come out of the walk as
@@ -30,7 +30,7 @@ const contracts = listBetween(
   'export const NEN_CREATURE_SILHOUETTES = [',
 )
 const walk = listBetween(
-  readFileSync(`${ROOT}apps/web/src/lib/tour/nenCreatureFigure.ts`, 'utf8'),
+  readFileSync(`${ROOT}packages/scene-kit/src/tour/nenCreatureFigure.ts`, 'utf8'),
   'export const NEN_CREATURE_KINDS = new Set<ApparitionKind>([',
 )
 const posed = listBetween(
@@ -42,12 +42,15 @@ const posed = listBetween(
  * Creature kinds with a camera-carried animation. A kind can also have a posed
  * instance (Tyson), provided the posed-guardian guard runs before this branch.
  */
+const sceneRoot = `${ROOT}apps/web/src/lib/components/tour/scene`
 function carriedKinds(): string[] {
-  const scene = readFileSync(`${ROOT}apps/web/src/lib/components/tour/TourScene.svelte`, 'utf8')
+  const scene = ['objectMotion', 'creatureMotion']
+    .map((name) => readFileSync(`${sceneRoot}/${name}.ts`, 'utf8'))
+    .join('\n')
   const found = new Set<string>()
   let kind: string | null = null
   for (const line of scene.split('\n')) {
-    const branch = /held\.kind === '([a-z-]+)'/.exec(line)
+    const branch = /^ {4}'?([a-z-]+)'?\(\{/.exec(line)
     if (branch) kind = branch[1]!
     if (kind && line.includes('camera.position.x +')) {
       found.add(kind)
@@ -67,10 +70,11 @@ describe('the Nen creature silhouettes', () => {
     // A guard on the guard: if the scene is refactored past this reading, the
     // list comes back empty and the check below would pass by knowing nothing.
     expect(carried).toContain('tyson-guardian')
-    const scene = readFileSync(`${ROOT}apps/web/src/lib/components/tour/TourScene.svelte`, 'utf8')
-    expect(scene.indexOf('if (held.root.userData.posedGuardian)')).toBeLessThan(
-      scene.indexOf("if (held.kind === 'tyson-guardian')"),
-    )
+    const scene = readFileSync(`${sceneRoot}/animation.ts`, 'utf8')
+    const guard = scene.indexOf('if (held.root.userData.posedGuardian)')
+    expect(guard).toBeGreaterThan(-1)
+    expect(guard).toBeLessThan(scene.indexOf('if (held.root.userData.carried)'))
+    expect(guard).toBeLessThan(scene.indexOf('motions[held.kind]'))
     expect(posed.filter((silhouette) => carried.includes(silhouette))).toEqual(['tyson-guardian'])
     expect(posed.every((silhouette) => walk.includes(silhouette))).toBe(true)
   })

@@ -1,4 +1,4 @@
-import type { Actor, Guardian, Point } from '../kakin-princes/shots'
+import type { Actor, Guardian, Point } from '../../src/lib/scenery/princes/shots'
 
 const royal = 'tier-1-royal-residential-'
 const room = (id: number, part = 'living') => `${royal}sector-room-${id}-${part}`

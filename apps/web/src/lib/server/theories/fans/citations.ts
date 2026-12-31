@@ -1,5 +1,5 @@
 import { archiveScenes } from './archiveScenes'
-import type { Evidence } from '../plausibility'
+import type { Evidence } from '@black-whale/archive/theories/plausibility'
 import { videoScenes } from './videoScenes'
 import { readings, type Reading } from './readings'
 

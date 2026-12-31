@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, tickFight } from '../../src/lib/fighting/engine'
-import { buildFightFigure } from '../../src/lib/fighting/fighterFigure'
-import { fightFaceRig } from '../../src/lib/fighting/fightExpressionRig'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightFaceRig } from '@black-whale/clash/fightExpressionRig'
 import { createKameoScene } from '../../src/lib/fighting/kameos/scene'
-import { withKameos } from '../../src/lib/fighting/kameos/state'
-import { EMPTY_INPUT, type FightInput, type FightState } from '../../src/lib/fighting/types'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 const requested = new URLSearchParams(location.search).get('character')
 const character =

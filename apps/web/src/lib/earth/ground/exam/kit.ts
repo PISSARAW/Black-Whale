@@ -16,13 +16,13 @@ export class SetPiece extends Scenery {
   mist = 158
   sky = 0xc6e8fa
   indoor = false
-  box(pos: XYZ, size: XYZ, ...[color, turn = [0, 0, 0]]: [number, XYZ?]) {
-    this.add('box', pos, size, color, turn)
+  box(pos: XYZ, size: XYZ, color: number) {
+    this.add('box', pos, { size, color })
   }
   base(color: number, y = 0, width = 150) {
     this.box([0, y - 0.45, 0], [width, 0.9, width], color)
   }
-  sign(pos: XYZ, label: string, ...[width, bg, fg]: [number, string, string]) {
+  sign(pos: XYZ, label: string, { width, bg, fg }: { width: number; bg: string; fg: string }) {
     if (typeof document === 'undefined') return
     const canvas = document.createElement('canvas')
     canvas.width = 768
@@ -50,18 +50,18 @@ export class SetPiece extends Scenery {
 }
 export function tree(p: SetPiece, [x, y, z]: XYZ, h: number) {
   const r = h * 0.05
-  p.block(x, z, r + 0.18, r + 0.18)
-  p.beam([x, y - 0.35, z], [x, y + h * 0.8, z], r, 0x584032)
+  p.block([x, z], [r + 0.18, r + 0.18])
+  p.beam([x, y - 0.35, z], [x, y + h * 0.8, z], { radius: r, color: 0x584032 })
   for (let j = 0; j < 4; j++) {
     const a = j * 2.4 + x,
       b = h * 0.17
     const end: XYZ = [x + Math.cos(a) * b, y + h * (0.62 + j * 0.11), z + Math.sin(a) * b]
-    p.beam([x, y + h * 0.44, z], end, r * 0.56, wood, 0)
-    p.add('leaf', end, [b * 1.86, b * 1.6, b * 1.8], [0x265945, 0x387448, 0x5c8d45, 0x7ca645][j]!, [
-      0,
-      a,
-      0,
-    ])
+    p.beam([x, y + h * 0.44, z], end, { radius: r * 0.56, color: wood, tip: 0 })
+    p.add('leaf', end, {
+      size: [b * 1.86, b * 1.6, b * 1.8],
+      color: [0x265945, 0x387448, 0x5c8d45, 0x7ca645][j]!,
+      rotation: [0, a, 0],
+    })
   }
 }
 export function grove(p: SetPiece, clear: (x: number, z: number) => boolean, count = 410) {
@@ -71,7 +71,7 @@ export function grove(p: SetPiece, clear: (x: number, z: number) => boolean, cou
     if (clear(x, z)) continue
     const y = p.floor(x, z)
     tree(p, [x, y, z], 6 + hash(i, 90) * 11)
-    p.add('leaf', [x + 0.5, y + 0.28, z], [1.35, 0.93, 1.1], 0x508044)
+    p.add('leaf', [x + 0.5, y + 0.28, z], { size: [1.35, 0.93, 1.1], color: 0x508044 })
   }
 }
 export function lawn(p: SetPiece, clear: (x: number, z: number) => boolean) {
@@ -81,13 +81,16 @@ export function lawn(p: SetPiece, clear: (x: number, z: number) => boolean) {
     if (clear(x, z)) continue
     const y = p.floor(x, z)
     const h = 0.21 + hash(x, z) * 0.32
-    p.add('grass', [x, y - 0.012, z], [0.32, h, 0.32], i % 2 ? 0x789836 : 0xaabc54, [
-      0,
-      hash(i, 32) * tau,
-      0,
-    ])
+    p.add('grass', [x, y - 0.012, z], {
+      size: [0.32, h, 0.32],
+      color: i % 2 ? 0x789836 : 0xaabc54,
+      rotation: [0, hash(i, 32) * tau, 0],
+    })
     if (i % 11 === 0)
-      p.add('round', [x, y + 0.38, z], [0.1, 0.09, 0.1], i % 2 ? 0xffdda1 : 0xfff8d3)
+      p.add('round', [x, y + 0.38, z], {
+        size: [0.1, 0.09, 0.1],
+        color: i % 2 ? 0xffdda1 : 0xfff8d3,
+      })
   }
 }
 export function hills(p: SetPiece) {

@@ -1,20 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { castLeorioSonar, leorioBreaksTenGuard, leorioSurgicalStack } from './leorioMedical'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import {
+  castLeorioSonar,
+  leorioBreaksTenGuard,
+  leorioSurgicalStack,
+} from '@black-whale/clash/leorioMedical'
 import {
   MUSSE_OWL_UPKEEP,
   advanceMusseOwl,
   attachMusseOwl,
   musseKoWarningZone,
   musseOwlVisibleTo,
-} from './musseWindowUpgrades'
+} from '@black-whale/clash/musseWindowUpgrades'
 import {
   advanceFurykovProfile,
   furykovAuraBracket,
   furykovDefensiveKoStagger,
   furykovResistanceFactor,
   furykovTier,
-} from './furykovProfile'
+} from '@black-whale/clash/furykovProfile'
 import {
   BASHO_BEATS,
   BASHO_WRITING_FRAMES,
@@ -23,13 +27,13 @@ import {
   bashoKenCostFactor,
   startBashoHaiku,
   tapBashoBeat,
-} from './bashoHaiku'
-import { auraInformationKnown } from './nenInformationWar'
-import { nenTransferFrames } from './nenTransfer'
-import { auraFlowRate } from './nen'
-import { textureSurpriseView } from './textureSurpriseMask'
-import { createTextureSurprise } from './hisokaTextureOrigin'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/bashoHaiku'
+import { auraInformationKnown } from '@black-whale/clash/nenInformationWar'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { auraFlowRate } from '@black-whale/clash/nen'
+import { textureSurpriseView } from '@black-whale/clash/textureSurpriseMask'
+import { createTextureSurprise } from '@black-whale/clash/hisokaTextureOrigin'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const DT = 1 / 60
 

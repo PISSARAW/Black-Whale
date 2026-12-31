@@ -4,7 +4,7 @@ import { groundVictoryActor } from './actors'
 import { visibleVictoryBounds } from './bodyBounds'
 import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { BISCUIT_IMPACT, BISCUIT_REVEAL, BISCUIT_RETURN } from './biscuitForms'
 import { biscuitVictoryFall, BISCUIT_LANDING } from './biscuitFall'
 

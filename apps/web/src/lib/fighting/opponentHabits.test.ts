@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
 import {
   rememberOpponentHabits,
   repeatedHabit,
   habitGuardInput,
   habitAttackSlots,
-} from './opponentHabits'
-import { knownOpponentTarget, perceivedOpponentGap } from './opponentAwareness'
-import { moveCounterplayOpponent } from './counterplayOpponent'
-import { planOpponentNen } from './opponentNenPlan'
-import { EMPTY_INPUT, type FightState, type FightProjectile } from './types'
+} from '@black-whale/clash/opponentHabits'
+import { knownOpponentTarget, perceivedOpponentGap } from '@black-whale/clash/opponentAwareness'
+import { moveCounterplayOpponent } from '@black-whale/clash/counterplayOpponent'
+import { planOpponentNen } from '@black-whale/clash/opponentNenPlan'
+import { EMPTY_INPUT, type FightState, type FightProjectile } from '@black-whale/clash/types'
 
 function fight(): FightState {
   const state = beginFight(

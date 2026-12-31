@@ -1,8 +1,8 @@
 import { ContinuousDirector } from './continuousDirector'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { catsNamePhase } from '../../src/lib/fighting/camillaCat'
-import type { FightSide, FightState, MoveSlot } from '../../src/lib/fighting/types'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { catsNamePhase } from '@black-whale/clash/camillaCat'
+import type { FightSide, FightState, MoveSlot } from '@black-whale/clash/types'
 
 export class CatsDirector extends ContinuousDirector {
   close(side: FightSide, gap = 8) {

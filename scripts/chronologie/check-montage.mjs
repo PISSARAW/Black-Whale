@@ -1,4 +1,38 @@
-export function checkMontage({ elements, assert, catalogue, scene, find }) {
+import { checkTimeRanges, checkReviewWindow } from './check-time-ranges.mjs'
+
+export function checkMontage(context) {
+  checkMontageBounds(context)
+  checkOverlapBounds(context)
+  checkRoutes(context)
+  checkDayFourBranches(context)
+  checkRoyalMorning(context)
+  checkCutRanges(context)
+}
+
+function checkOverlapRanges(assert, id, v) {
+  assert(
+    v.previous[1] - v.previous[0] > 3600 && v.text.length > 90 && v.parts.length + v.times.length,
+    id,
+  )
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(label && Number.isInteger(l) && Number.isInteger(h) && l <= h, id)
+  for (const [, l, h] of v.times) assert(l >= 0 && h < 86400, id)
+}
+function checkMorningDrift(assert, r) {
+  const [fixed, selected, drift] = r.morning.times
+  assert.equal(r.model.lo, selected[1])
+  assert.equal(r.model.hi, selected[2])
+  assert(
+    drift[1] <= selected[1] &&
+      selected[1] <= fixed[1] &&
+      fixed[2] <= selected[2] &&
+      selected[2] <= drift[2],
+  )
+  assert(drift[2] - drift[1] > 3600 && selected[2] - selected[1] <= 3600)
+  assert(r.morning.previous[0] <= drift[1] && drift[2] <= r.morning.previous[1])
+}
+
+function checkMontageBounds({ assert, scene, elements, find, catalogue }) {
   elements.montage.onclick()
   assert.equal(elements.results.children.length, 30)
   const batch30 = catalogue.filter((r) => r.montage)
@@ -9,11 +43,7 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
     assert(source && text.length > 90 && previous[1] - previous[0] > 3600, r.id)
     assert(previous[0] <= m.lo && m.hi <= previous[1], r.id)
     assert(parts.length + times.length, r.id)
-    for (const [name, l, h] of [...parts, ...times])
-      assert(
-        name && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, { parts, times })
   }
   elements.montagegain.onclick()
   assert.equal(elements.results.children.length, 3)
@@ -53,20 +83,15 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
   assert(!find('2', '09:51').includes('Ch. 371.1'))
   assert(!find('2', '09:57').includes('Ch. 371.2'))
   console.log('30 fiches contrôlées, 3 scénarios conditionnels et 27 plages encore larges.')
+}
+
+function checkOverlapBounds({ assert, scene, elements, find, catalogue }) {
   elements.overlap.onclick()
   assert.equal(elements.results.children.length, 27)
   const batch27 = catalogue.filter((r) => r.overlap)
   assert.equal(batch27.filter((r) => r.overlap.source.includes('directe')).length, 11)
   assert.equal(batch27.filter((r) => r.reading).length, 21)
-  for (const { id, overlap: v } of batch27) {
-    assert(
-      v.previous[1] - v.previous[0] > 3600 && v.text.length > 90 && v.parts.length + v.times.length,
-      id,
-    )
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(label && Number.isInteger(l) && Number.isInteger(h) && l <= h, id)
-    for (const [, l, h] of v.times) assert(l >= 0 && h < 86400, id)
-  }
+  for (const { id, overlap } of batch27) checkOverlapRanges(assert, id, overlap)
   assert.deepEqual([...scene('402.0').overlap.times.at(-1).slice(1)], [26324, 28103])
   assert.equal(scene('402.0').model.lo, 26324)
   assert.deepEqual([...scene('382.2').overlap.parts[0].slice(1)], [15, 24])
@@ -82,6 +107,9 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
   elements.simulate.checked = false
   assert(find('11', '07:17', { query: '', tier: '1', precision: 'overlap' }).includes('Ch. 402.0'))
   console.log('27 recoupements, 26 plages encore larges sous hypothèses.')
+}
+
+function checkRoutes({ assert, scene, elements, find, catalogue }) {
   elements.routes26.onclick()
   assert.equal(elements.results.children.length, 26)
   const batch26 = catalogue.filter((r) => r.routeCheck)
@@ -92,11 +120,7 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
       v.previous[1] - v.previous[0] > 3600 && v.text.length > 90 && v.parts.length + v.times.length,
       r.id,
     )
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, v)
   }
   elements.routesgain.onclick()
   assert.equal(elements.results.children.length, 3)
@@ -133,25 +157,14 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
   elements.simulate.checked = false
   assert(!find('10', '11:34', { query: 'pétarades', tier: '1' }).includes('Ch. 389.3'))
   console.log('26 scènes contrôlées, 3 simulations supplémentaires, 23 plages encore larges.')
+}
+
+function checkDayFourBranches({ assert, scene, elements, find, catalogue }) {
   elements.batch23.onclick()
   assert.equal(elements.results.children.length, 23)
   const batch23 = catalogue.filter((r) => r.branch)
   assert.equal(batch23.filter((r) => r.reading).length, 18)
-  for (const r of batch23) {
-    const v = r.branch
-    assert(
-      v.previous[1] - v.previous[0] > 3600 &&
-        v.source &&
-        v.text.length > 90 &&
-        v.parts.length + v.times.length,
-      r.id,
-    )
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
-  }
+  for (const r of batch23) checkReviewWindow(assert, r.id, r.branch)
   elements.split23.onclick()
   assert.equal(elements.results.children.length, 2)
   const table23 = scene('377.1'),
@@ -179,40 +192,19 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
   assert.equal(find('3', '', { query: '', tier: '5', precision: 'split23' }).length, 2)
   assert.equal(find('4', '', { query: '', tier: '5', precision: 'split23' }).length, 0)
   console.log('23 scènes vérifiées, 2 variantes au J4 et 21 fenêtres restantes.')
+}
+
+function checkRoyalMorning({ assert, scene, elements, find, catalogue }) {
   elements.batch21.onclick()
   assert.equal(elements.results.children.length, 21)
   const batch21 = catalogue.filter((r) => r.morning)
   assert.equal(batch21.filter((r) => r.reading).length, 16)
-  for (const r of batch21) {
-    const v = r.morning
-    assert(
-      v.previous[1] - v.previous[0] > 3600 &&
-        v.source &&
-        v.text.length > 90 &&
-        v.parts.length + v.times.length,
-      r.id,
-    )
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
-  }
+  for (const r of batch21) checkReviewWindow(assert, r.id, r.morning)
   elements.royal21.onclick()
   assert.equal(elements.results.children.length, 5)
   const royal21 = ['382.0', '382.1', '382.2', '382.3', '382.6'].map(scene)
   for (const [i, r] of royal21.entries()) {
-    const [fixed, selected, drift] = r.morning.times
-    assert.equal(r.model.lo, selected[1])
-    assert.equal(r.model.hi, selected[2])
-    assert(
-      drift[1] <= selected[1] &&
-        selected[1] <= fixed[1] &&
-        fixed[2] <= selected[2] &&
-        selected[2] <= drift[2],
-    )
-    assert(drift[2] - drift[1] > 3600 && selected[2] - selected[1] <= 3600)
-    assert(r.morning.previous[0] <= drift[1] && drift[2] <= r.morning.previous[1])
+    checkMorningDrift(assert, r)
     if (i) assert.equal(r.audit.example - royal21[i - 1].audit.example, [0, 105, 562, 22, 0][i])
     for (const [lo, hi] of r.reading.clock ?? [])
       assert(r.model.lo <= lo && lo <= hi && hi <= r.model.hi + r.reading.max, r.id)
@@ -228,6 +220,9 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
   assert(!find('8', '09:55', { query: '', tier: '1', precision: 'royal21' }).length)
   elements.simulate.checked = false
   assert(!find('8', '09:00', { query: 'Kurapika', tier: '1', precision: 'royal21' }).length)
+}
+
+function checkCutRanges({ assert, elements, catalogue }) {
   elements.batch16.onclick()
   assert.equal(elements.results.children.length, 16)
   elements.gain16.onclick()
@@ -237,10 +232,6 @@ export function checkMontage({ elements, assert, catalogue, scene, find }) {
   for (const r of batch16) {
     assert(r.cuts.previous[1] - r.cuts.previous[0] > 3600)
     assert(r.cuts.parts.length + r.cuts.times.length)
-    for (const [label, l, h] of [...r.cuts.parts, ...r.cuts.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, r.cuts)
   }
 }

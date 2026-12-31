@@ -1,7 +1,12 @@
-import { performMove, tickFight } from './engine'
-import { attackPhase } from './frameData'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightSide, type FightState, type FightImpact } from './types'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type FightImpact,
+} from '@black-whale/clash/types'
 
 /** A bounded what-if on the perceived view. The opponent takes no new action.
  * A positive result is a practice suggestion, never a guaranteed optimal response. */

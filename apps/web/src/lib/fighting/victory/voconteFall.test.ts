@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
-import { createFight } from '../engine'
-import { advanceAirborne } from '../fighterMovement'
+import { createFight } from '@black-whale/clash/engine'
+import { advanceAirborne } from '@black-whale/clash/fighterMovement'
 import { victoryFallTrajectory } from './nativeFall'
 
 it('drops an elevated body through the real gravity integrator without changing combat state', () => {

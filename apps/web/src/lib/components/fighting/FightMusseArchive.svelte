@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { MUSSE_ARCHIVE, benjaminCanRewindMusse } from '$lib/fighting/benjaminMusseArchive'
+  import { MUSSE_ARCHIVE, benjaminCanRewindMusse } from '@black-whale/clash/benjaminMusseArchive'
   import { WINDOW_ACTION_LABELS } from '$lib/fighting/secretWindowLabels'
-  import { WINDOW_OBSERVATION_CACHE } from '$lib/fighting/benjaminMusseRecording'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { WINDOW_OBSERVATION_CACHE } from '@black-whale/clash/benjaminMusseRecording'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

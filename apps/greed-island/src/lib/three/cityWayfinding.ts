@@ -1,13 +1,13 @@
 import * as THREE from 'three'
 import { avenuePoint, cityAvenues } from '../cityAvenues'
 import { cityAt } from '../cityMap'
-import { cityTrails } from '../cityTrails'
-import { aspect, bunzenGateCenter, type Point } from '../geography'
-import { offset } from '../placeLayout'
+import { cityTrails } from '@black-whale/island-kit/cityTrails'
+import { aspect, bunzenGateCenter, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { trailJunctions } from '../trailJunctions'
 import { distance, walkable } from '../terrain'
 import { townPlans } from '../urbanPlans'
-import { box } from './props'
+import { box } from '@black-whale/island-kit/three/props'
 import { worldPoint } from './terrainSurface'
 
 type Junction = ReturnType<typeof trailJunctions>[number]

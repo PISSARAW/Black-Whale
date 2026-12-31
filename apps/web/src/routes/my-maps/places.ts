@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { deckName, type Pin, type Deck, type Plan } from './atlas'
 
 export type Place = Pick<Pin, 'x' | 'y' | 'deck'> & {

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { lockedShot } from './politicalCamera'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { ease, face, type Performer } from './cast'
 import { duration, fps } from './justiceFinaleScore.json'
 import {

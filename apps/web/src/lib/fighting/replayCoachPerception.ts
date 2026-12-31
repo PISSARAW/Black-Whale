@@ -1,11 +1,11 @@
-import { hiddenByTerrain } from './terrainSight'
+import { hiddenByTerrain } from '@black-whale/clash/terrainSight'
 import { canPracticeReplay } from './fightReplayPractice'
-import { gyoSight } from './nenPerception'
-import { seesCombatBody } from './fightCounterplay'
-import { attackPhase, otherSide } from './frameData'
-import { moveById } from './movesets'
-import { trainingCanAct } from './trainingMeasurement'
-import type { ArcadeFighter, FightSide, FightState } from './types'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+import { attackPhase, otherSide } from '@black-whale/clash/frameData'
+import { moveById } from '@black-whale/clash/movesets'
+import { trainingCanAct } from '@black-whale/clash/trainingMeasurement'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
 
 export function coachSupported(state: FightState): boolean {
   return !state.pvpSeat && !state.spectatorView && !state.teamMatch && !state.forecastSimulation

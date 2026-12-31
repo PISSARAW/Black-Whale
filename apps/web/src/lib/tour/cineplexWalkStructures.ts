@@ -1,5 +1,5 @@
 import { cineplexFormatFor } from './cineplexFormats'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const ROW_PATTERN = /^(tier-3-cineplex-screen-\d)-seat-row-(\d{2})$/
 const ROW_RISE = 0.24

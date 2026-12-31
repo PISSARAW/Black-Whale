@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { createQwenDuel } from './duel'
 import { createFightMatchRuntime } from '../fightMatchRuntime'
-import { createFight, beginFight } from '../engine'
-import { packReplayInput } from '../fightReplayInput'
-import { EMPTY_INPUT } from '../types'
-import type { TacticalReply } from './protocol'
+import { createFight, beginFight } from '@black-whale/clash/engine'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { TacticalReply } from '@black-whale/clash/qwen/protocol'
 import { initialReplayState, executeReplayPacket } from '../fightReplayCommands'
-import { fightReplayHash } from '../fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 const settle = async () => {
   await Promise.resolve()

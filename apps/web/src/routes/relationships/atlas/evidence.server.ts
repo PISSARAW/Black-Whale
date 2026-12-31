@@ -1,6 +1,6 @@
 import { questionTopic, topics, readableFrom } from '$lib/server/voyageQuestions'
 import { readDataFile } from '$lib/server/data-files'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { Context } from './index.server'
 import type { Edge, RecordNode } from './graph'
 type Source = { number: number; timeline?: { event: string }[] }

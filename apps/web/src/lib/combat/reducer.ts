@@ -59,33 +59,53 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
   if (state.outcome !== 'playing') return state
   if (action.type === 'TICK')
     return state.hitstop > 0 ? advanceHitstop(state, action.dt) : tick(state, action.dt)
-  if (state.hitstop > 0 && action.type === 'FIGHTING_MOVE')
-    return isBlinkyUtilityMove(action) || isSkillHunterMove(action)
-      ? bufferFightingMove(state, action)
-      : prepareFightingMove(state, action)
-  if (state.hitstop > 0) return state
+  if (state.hitstop > 0) return duringHitstop(state, action)
   if (action.type === 'PURSUE') return depart(state, action.destination)
   state = interruptRun(state, action)
   if (action.type === 'SECTOR') return interact(state, action.kind)
   state = releaseCoveredWounds(state, action)
+
+  return (
+    adjustFighter(state, action) ??
+    adjustAura(state, action) ??
+    extendAura(state, action) ??
+    attack(state, action)
+  )
+}
+
+function duringHitstop(state: CombatState, action: CombatAction): CombatState {
+  if (action.type === 'FIGHTING_MOVE')
+    return isBlinkyUtilityMove(action) || isSkillHunterMove(action)
+      ? bufferFightingMove(state, action)
+      : prepareFightingMove(state, action)
+
+  return state
+}
+
+function adjustFighter(state: CombatState, action: CombatAction): CombatState | undefined {
   if (action.type === 'SYNC_POSITION')
     return replace(state, action.side, syncPosition(state[action.side], action.position))
   if (action.type === 'FACE')
     return replace(state, action.side, { ...state[action.side], facing: action.heading })
-  if (action.type === 'PLUG_WOUNDS') {
-    const fighter = state[action.side]
-    if (fighter.openWounds <= 0 || fighter.condition !== 'ready' || fighter.intent) return state
-    return replace(state, action.side, {
-      ...fighter,
-      pluggingWounds: action.on,
-      movement: action.on ? [0, 0] : fighter.movement,
-    })
-  }
+  if (action.type === 'PLUG_WOUNDS') return coverWounds(state, action)
   if (action.type === 'EVADE') return evade(state, action.side, action.vector)
   if (action.type === 'MOVE')
     return replace(state, action.side, setMovement(state[action.side], action.vector))
   if (action.type === 'JUMP')
     return replace(state, action.side, startJump(state[action.side], action.vector))
+}
+
+function coverWounds(state: CombatState, action: Extract<CombatAction, { type: 'PLUG_WOUNDS' }>) {
+  const fighter = state[action.side]
+  if (fighter.openWounds <= 0 || fighter.condition !== 'ready' || fighter.intent) return state
+  return replace(state, action.side, {
+    ...fighter,
+    pluggingWounds: action.on,
+    movement: action.on ? [0, 0] : fighter.movement,
+  })
+}
+
+function adjustAura(state: CombatState, action: CombatAction): CombatState | undefined {
   if (action.type === 'MODE')
     return replace(state, action.side, setMode(state[action.side], action.mode))
   if (action.type === 'RYU') return ryu(state, action)
@@ -95,6 +115,9 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
     return replace(state, action.side, toggle(state[action.side], 'in', action.on))
   if (action.type === 'KEN')
     return replace(state, action.side, setKen(state[action.side], action.on))
+}
+
+function extendAura(state: CombatState, action: CombatAction): CombatState | undefined {
   if (action.type === 'EN') {
     const fighter = state[action.side]
     if (fighter.mode === 'zetsu' || (action.radius !== null && action.radius <= 0)) return state
@@ -112,41 +135,51 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
           : fighter.shuObjectId,
     })
   }
+}
+
+function fightingMove(
+  state: CombatState,
+  action: Extract<CombatAction, { type: 'FIGHTING_MOVE' }>,
+) {
+  if (isBlinkyUtilityMove(action)) return sceneryMove(state, action)
+  if (isSkillHunterMove(action)) return resolveFightingSkillHunter(state, action)
+  const hatsu = fightingHatsuAction(state, action)
+  if (!hatsu) {
+    const prepared = prepareFightingMove(state, action)
+    return prepared === state
+      ? state
+      : reactEnvironment(prepared, { type: 'STRIKE', side: action.side, zone: 'torso' })
+  }
+  if (hatsu.type === 'PREPARE_HATSU') return prepareHatsu(state, hatsu.side, hatsu.hatsuId)
+  const cast = castHatsu(state, hatsu, 'move')
+  return cast === state ? state : reactEnvironment(cast, hatsu)
+}
+
+function directStrike(state: CombatState, action: Extract<CombatAction, { type: 'STRIKE' }>) {
+  const struck =
+    releaseCyclotron(state, action) ??
+    strike({
+      state,
+      side: action.side,
+      zone: action.zone,
+      technique: 'strike',
+      targetAt: action.targetAt,
+    })
+  return struck === state ? state : reactEnvironment(struck, action)
+}
+
+function attack(state: CombatState, action: CombatAction): CombatState {
   if (action.type === 'GUARD') return replace(state, action.side, activeGuard(state[action.side]))
   if (action.type === 'FEINT')
     return replace(state, action.side, feint(state[action.side], action.zone))
   if (action.type === 'PREPARE_STRIKE') return prepareStrike(state, action.side, action.zone)
-  if (action.type === 'FIGHTING_MOVE') {
-    if (isBlinkyUtilityMove(action)) return sceneryMove(state, action)
-    if (isSkillHunterMove(action)) return resolveFightingSkillHunter(state, action)
-    const hatsu = fightingHatsuAction(state, action)
-    if (!hatsu) {
-      const prepared = prepareFightingMove(state, action)
-      return prepared === state
-        ? state
-        : reactEnvironment(prepared, { type: 'STRIKE', side: action.side, zone: 'torso' })
-    }
-    if (hatsu.type === 'PREPARE_HATSU') return prepareHatsu(state, hatsu.side, hatsu.hatsuId)
-    const cast = castHatsu(state, hatsu, 'move')
-    return cast === state ? state : reactEnvironment(cast, hatsu)
-  }
+  if (action.type === 'FIGHTING_MOVE') return fightingMove(state, action)
   if (action.type === 'PREPARE_HATSU') return prepareHatsu(state, action.side, action.hatsuId)
   if (action.type === 'HATSU') {
     const cast = castHatsu(state, action)
     return cast === state ? state : reactEnvironment(cast, action)
   }
-  if (action.type === 'STRIKE') {
-    const struck =
-      releaseCyclotron(state, action) ??
-      strike({
-        state,
-        side: action.side,
-        zone: action.zone,
-        technique: 'strike',
-        targetAt: action.targetAt,
-      })
-    return struck === state ? state : reactEnvironment(struck, action)
-  }
+  if (action.type === 'STRIKE') return directStrike(state, action)
   if (action.type === 'KO') return chargeKo(state, action.side, action.zone)
   return state
 }

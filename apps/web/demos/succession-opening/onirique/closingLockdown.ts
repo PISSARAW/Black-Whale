@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { contactPatch } from './contact'
 import { box, cameraTrack, stage } from '../stage'
 import { cast, dream, ease, light, mix } from './sets'

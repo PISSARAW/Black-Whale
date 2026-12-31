@@ -17,8 +17,8 @@ export function kerbs(p: SetPiece, width: number, level: number) {
   }
   for (const z of [-24, -10, 11, 30]) {
     const x = z % 3 === 0 ? 1.31 : -1.27
-    p.add('pole', [x, level, z], [0.38, 0.014, 0.38], 0x282e31)
-    p.add('pole', [x, level + 0.009, z], [0.34, 0.009, 0.34], steel)
+    p.add('pole', [x, level, z], { size: [0.38, 0.014, 0.38], color: 0x282e31 })
+    p.add('pole', [x, level + 0.009, z], { size: [0.34, 0.009, 0.34], color: steel })
     for (let i = -3; i <= 3; i++)
       p.box([x, level + 0.015, z + i * 0.072], [0.57 - 0.024 * i * i, 0.004, 0.014], 0x202629)
   }
@@ -41,6 +41,14 @@ export function blade(p: SetPiece, [x, z]: [number, number], accent: number) {
   for (const d of [0.42, 1.31]) p.box([x - s * d, 3.81, z], [0.048, 0.36, 0.048], steel)
   p.box([x - s * 0.86, 3.28, z], [1.32, 0.82, 0.16], steel)
   p.box([x - s * 0.86, 3.28, z], [1.22, 0.72, 0.18], accent)
-  p.box([x - s * 0.86, 3.28, z], [0.36, 0.36, 0.2], enamel, [0, 0, Math.PI / 4])
-  p.box([x - s * 0.86, 3.28, z], [0.21, 0.21, 0.21], accent, [0, 0, Math.PI / 4])
+  p.add('box', [x - s * 0.86, 3.28, z], {
+    size: [0.36, 0.36, 0.2],
+    color: enamel,
+    rotation: [0, 0, Math.PI / 4],
+  })
+  p.add('box', [x - s * 0.86, 3.28, z], {
+    size: [0.21, 0.21, 0.21],
+    color: accent,
+    rotation: [0, 0, Math.PI / 4],
+  })
 }

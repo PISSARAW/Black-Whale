@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { canonicalTechniqueAllowed, techniqueContract } from './techniqueContracts'
+import { createFight } from '@black-whale/clash/engine'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { canonicalTechniqueAllowed, techniqueContract } from '@black-whale/clash/techniqueContracts'
 
 describe('canonical technique contracts', () => {
   it('keeps canon separate from competitive tuning', () => {

@@ -1,6 +1,6 @@
 import { stateAnswer } from './stateQuestion'
 import { assessAlibi, encounterAt, type PositionResult } from '@black-whale/world-model'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { visiblePeople, movements, type WindowFilters } from './warPeople'
 import { worldScenes, roomNumber, royalRoom, type ScenePoint } from './worldScenes'
 import { planTrip } from '$lib/shipRoutes'

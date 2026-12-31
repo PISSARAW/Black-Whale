@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from '../fightState'
-import { buildFightFigure } from '../fighterFigure'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
+import { createFightState } from '@black-whale/clash/fightState'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 import { nativePoseEntry, rememberVictoryPose } from './poseContinuity'
 
 it('carries the outgoing pose into a native fall, freezes in pause and finishes on its authored pose', () => {

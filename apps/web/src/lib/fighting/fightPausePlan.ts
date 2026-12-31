@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store'
-import type { FightState } from './types'
-import type { ReplayCommand } from './fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 import type { FightMatchRuntime } from './fightMatchRuntime'
 
 type PausedAction = (state: FightState) => FightState

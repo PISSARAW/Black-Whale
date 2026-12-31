@@ -9,21 +9,21 @@ import {
   performAuraAttack,
   performThrow,
   tickFight,
-} from './engine'
-import { canAct, canGuard, canMove } from './fightActorState'
-import { canStartFighterAttack } from './fighterAttacks'
-import { toggleEmperorTime } from './kurapikaActions'
+} from '@black-whale/clash/engine'
+import { canAct, canGuard, canMove } from '@black-whale/clash/fightActorState'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import {
   EASTER_EGGS,
   easterEggDefinition,
   eggBit,
   type EasterEggFighter,
-} from './easterEggCatalogue'
-import { canPerformEasterEgg, performEasterEgg } from './easterEggs'
-import { easterEggBodyPlan } from './easterEggPoses'
-import { createEasterEggScene } from './easterEggScene'
+} from '@black-whale/clash/easterEggCatalogue'
+import { canPerformEasterEgg, performEasterEgg } from '@black-whale/clash/easterEggs'
+import { easterEggBodyPlan } from '@black-whale/clash/easterEggPoses'
+import { createEasterEggScene } from '@black-whale/clash/easterEggScene'
 import { easterEggCaption } from './easterEggCaptions'
-import { fightSoundEvents } from './audio/events'
+import { fightSoundEvents } from '@black-whale/clash/audio/events'
 import {
   defaultEasterEggPreferences,
   easterEggKeyCommand,
@@ -31,9 +31,14 @@ import {
   rememberEasterEggs,
   saveEasterEggPreferences,
 } from './easterEggPreferences'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
-import { FUTURE_PREPARATION_FRAMES } from './parallelFutureTypes'
-import { easterEggSecretRequirement } from './easterEggSecrets'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
+import { FUTURE_PREPARATION_FRAMES } from '@black-whale/clash/parallelFutureTypes'
+import { easterEggSecretRequirement } from '@black-whale/clash/easterEggSecrets'
 
 function ready(id: EasterEggFighter = 'hisoka', side: FightSide = 'player'): FightState {
   const requirement = easterEggSecretRequirement(id)

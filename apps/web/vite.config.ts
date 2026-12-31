@@ -13,23 +13,6 @@ export default defineConfig(({ isSsrBuild }) => ({
   define: {
     'import.meta.env.THEORY_OUTPUT': JSON.stringify(process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'),
   },
-  server: {
-    fs: {
-      allow: [
-        './demos/hisoka-chrollo-master/set.ts',
-        './demos/sarasa/meteor-city',
-        './demos/tome-0/villageHomes.ts',
-        './demos/tome-0/forms.ts',
-        './demos/tome-0/marketSquare.ts',
-        './demos/tome-0/shopSet.ts',
-        './demos/tome-0/scenery.ts',
-        './demos/tome-0/terrain.ts',
-        './demos/tome-0/dressing.ts',
-        './demos/succession-opening/foundingWardrobe.ts',
-        './demos/succession-opening/foundingWardrobeDetails.ts',
-      ],
-    },
-  },
   test: {
     // Keep complete combat matrices within the memory budget of development machines.
     maxWorkers: 3,
@@ -60,7 +43,9 @@ export default defineConfig(({ isSsrBuild }) => ({
   resolve: { alias: [{ find: /^three$/, replacement: threeSource }] },
   // html-to-image publishes extensionless ESM imports. Bundle it for SSR so
   // Node never has to resolve those browser-oriented specifiers itself.
-  ssr: { noExternal: ['html-to-image'] },
+  // Linked workspaces expose TypeScript in development. Keep the whole
+  // dependency chain in Vite's transform pipeline during SSR.
+  ssr: { noExternal: ['html-to-image', /^@black-whale\//] },
   plugins: [
     ...dataChunks(),
     sveltekit(),

@@ -19,7 +19,7 @@
  * Pure, and free of three.js, the ship and the world: it is handed metres and
  * points, and it hands back metres and points.
  */
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /**
  * A filament, out of the wrist and stuck to something.

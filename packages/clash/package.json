@@ -1,0 +1,22 @@
+{
+  "name": "@black-whale/clash",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/lib/fighting/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@black-whale/domain": "workspace:*",
+    "@black-whale/nen-engine": "workspace:*",
+    "@black-whale/scene-kit": "workspace:*",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.0",
+    "typescript": "^5.5.0"
+  }
+}

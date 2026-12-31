@@ -1,4 +1,4 @@
-import type { atlasKit } from './atlasKit'
+import type { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 type Kit = ReturnType<typeof atlasKit>
 

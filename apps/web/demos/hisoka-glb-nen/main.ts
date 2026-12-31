@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { FIGHT_NEN_ZONES, nenStatus, nenTacticalState } from '../../src/lib/fighting/nen'
-import { weaponUsesShu } from '../../src/lib/fighting/nenAdvanced'
-import { auraLayersFor, type AuraSight } from '../../src/lib/tour/auraSight'
+import { FIGHT_NEN_ZONES, nenStatus, nenTacticalState } from '@black-whale/clash/nen'
+import { weaponUsesShu } from '@black-whale/clash/nenAdvanced'
+import { auraLayersFor, type AuraSight } from '@black-whale/scene-kit/tour/auraSight'
 import { mountSkinnedAura } from './aura'
 import { createNenTrial, RYU_SWITCH_SECONDS, TRIALS } from './techniques'
 

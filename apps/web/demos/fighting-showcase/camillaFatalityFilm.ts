@@ -1,20 +1,21 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
 import * as timing from '../../src/lib/fighting/victory/camillaTiming'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Resolve the real attributed death, consumption and revival before showing the victory edit. */
 export function createCamillaFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'musse',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'camilla-salon'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('camilla', options, {
+    target: 'musse',
+    stageId: 'camilla-salon',
+  })
   f.cut({
-    player: side === 'player' ? 'camilla' : target,
-    opponent: side === 'player' ? target : 'camilla',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'CAMILLA — LE CHAT QUI REVIENT',
@@ -24,16 +25,19 @@ export function createCamillaFatalityFilm(
   })
   f.held[side] = { zetsuIntent: true }
   f.advance()
-  for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    if (f.state.phase !== 'fighting') break
-    f.close(loser, 4)
-    if (target === 'musse') {
-      f.ranged(loser)
-      f.until(() => Boolean(f.state.catsName) || !f.state[loser].attack, 90)
-    } else f.hit(loser, 'standingHeavy')
-    if (f.state.catsName) f.until(() => !f.state.catsName, 150)
+  function triggerCatsName() {
+    for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      if (f.state.phase !== 'fighting') break
+      f.close(loser, 4)
+      if (target === 'musse') {
+        f.ranged(loser)
+        f.until(() => Boolean(f.state.catsName) || !f.state[loser].attack, 90)
+      } else f.hit(loser, 'standingHeavy')
+      if (f.state.catsName) f.until(() => !f.state.catsName, 150)
+    }
   }
+  triggerCatsName()
   const nativeSequence = f.states.filter((state) => state.catsName)
   if (
     f.state.winner !== side ||

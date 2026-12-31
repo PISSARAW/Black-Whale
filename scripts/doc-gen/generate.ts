@@ -18,7 +18,7 @@ function* walk(dir: string): Generator<string> {
 }
 
 export function generateRoutes(): string {
-  const apps = ['apps/web', 'apps/admin']
+  const apps = ['apps/web', 'apps/admin', 'apps/greed-island']
   const byApp = new Map<string, Map<string, string[]>>()
 
   for (const app of apps) {

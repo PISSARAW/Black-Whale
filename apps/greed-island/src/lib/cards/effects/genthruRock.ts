@@ -1,4 +1,4 @@
-import { duelPit } from '../../geography'
+import { duelPit } from '@black-whale/island-kit/geography'
 import { genthruDrop, genthruPhase, genthruRock, genthruRope } from '../../genthruField'
 import { distance } from '../../terrain'
 import type { ObjectContext } from '../objects'

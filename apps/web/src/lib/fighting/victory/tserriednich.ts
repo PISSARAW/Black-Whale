@@ -5,7 +5,7 @@ import { tserriednichVictoryPose, tserriednichVictoryCamera } from './tserriedni
 import { createFutureExecution } from './tserriednichExecution'
 import { createTserriednichLook } from './tserriednichLook'
 import { createTserriednichLikeness } from './tserriednichLikeness'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { FUTURE_FORECAST_SECONDS, FUTURE_ZETSU_END } from './tserriednichTiming'
 
 /** Both perceptions reuse the same actors, camera setup and floor joint. */

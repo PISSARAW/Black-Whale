@@ -13,17 +13,17 @@ import {
   mapPoint,
   portWater,
   secondHalt,
-} from '../geography'
-import { nickes } from '../narrativeInteriors'
+} from '@black-whale/island-kit/geography'
+import { nickes } from '@black-whale/island-kit/narrativeInteriors'
 import { buildLiveNickes } from './liveNickes'
-import { localLandmarks } from '../localLandmarks'
-import { firstHaltRestArea, offset } from '../placeLayout'
+import { localLandmarks } from '@black-whale/island-kit/localLandmarks'
+import { firstHaltRestArea, offset } from '@black-whale/island-kit/placeLayout'
 import { dock } from '../portDock'
 import { coastDistance } from '../terrainField'
-import { worldSites } from '../worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 import { atlasSection, fitAtlasPiece, markAtlasModel, type AtlasVolume } from './atlasPlacement'
 import { addAtlasDistricts } from './atlasDistrictModels'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { clearInteriorSpace } from './clearInteriorSpace'
 import { buildAiaiOutskirts, buildWalkableAiaiGate } from './atlasPlaces/approche-aiai'
 import { build as buildCamp } from './atlasPlaces/campement-biscuit'
@@ -33,15 +33,19 @@ import { build as buildChase } from './atlasPlaces/foret-poursuite'
 import { build as buildLake } from './atlasPlaces/lac-de-masadora'
 import { build as buildContest } from './atlasPlaces/place-concours-antokiba'
 import { build as buildBeach, buildBeachHouses } from './atlasPlaces/plage-biscuit-bara'
-import { buildBayRipples, buildPier, buildVessel } from './atlasPlaces/port-de-sortie'
+import {
+  buildBayRipples,
+  buildPier,
+  buildVessel,
+} from '@black-whale/island-kit/three/atlasPlaces/port-de-sortie'
 import { build as buildGing } from './atlasPlaces/promontoire-ging'
 import { build as buildHisokaBank } from './atlasPlaces/rive-hisoka'
 import { build as buildRiver, buildRiversideLighthouseView } from './atlasPlaces/rive-tsezguerra'
 import { buildPrairieDetails } from './atlasPlaces/shiso'
 import { build as buildTerrace } from './atlasPlaces/terrasse-rubicuta'
-import { build as buildBandits } from './atlasPlaces/village-des-faux-bandits'
+import { build as buildBandits } from '@black-whale/island-kit/three/atlasPlaces/village-des-faux-bandits'
 import { build as buildDuelGround, buildShaft } from './atlasPlaces/sites-des-duels'
-import { build as buildRocks } from './atlasPlaces/zone-rocheuse'
+import { build as buildRocks } from '@black-whale/island-kit/three/atlasPlaces/zone-rocheuse'
 import { foundationHeight, lakeLevel, oceanLevel, worldPoint } from './terrainSurface'
 
 const views: Record<string, () => THREE.Group> = {

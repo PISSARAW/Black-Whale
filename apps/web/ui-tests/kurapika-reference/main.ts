@@ -1,15 +1,20 @@
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { buildFightFigure } from '$lib/fighting/fighterFigure'
-import { fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { fightWorldX, fightWorldY } from '$lib/fighting/fightCoordinates'
-import { createKurapikaEffectScene } from '$lib/fighting/kurapikaEffectScene'
-import { kurapikaChainMotions } from '$lib/fighting/kurapikaChainMotion'
-import { toggleEmperorTime } from '$lib/fighting/kurapikaActions'
-import { attackData } from '$lib/fighting/frameData'
-import { moveForSlot } from '$lib/fighting/movesets'
-import { disposeMountedVisitHatsu } from '$lib/fighting/visitHatsuModel'
-import { EMPTY_INPUT, type FightSide, type FightState, type MoveSlot } from '$lib/fighting/types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { createKurapikaEffectScene } from '@black-whale/clash/kurapikaEffectScene'
+import { kurapikaChainMotions } from '@black-whale/clash/kurapikaChainMotion'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 const slots: (MoveSlot | 'capture')[] = [
   'standingLight',

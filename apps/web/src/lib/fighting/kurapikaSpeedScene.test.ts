@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { defaultFightComfort } from './fightComfort'
-import { createFightState } from './fightState'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { createFightState } from '@black-whale/clash/fightState'
 import { createKurapikaSpeedScene } from './kurapikaSpeedScene'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 describe('Kurapika 1999 speed scene', () => {
   it('takes three full-body snapshots and restores the real body', () => {

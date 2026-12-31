@@ -1,11 +1,15 @@
-import { inDistrictWater } from './atlasDistricts'
-import { aspect, islandLength, islandWidth, type Point } from './geography'
-import { castleGate, castleGoal, offset } from './placeLayout'
+import { inDistrictWater } from '@black-whale/island-kit/atlasDistricts'
+import { aspect, islandLength, islandWidth, type Point } from '@black-whale/island-kit/geography'
+import { castleGate, castleGoal, offset } from '@black-whale/island-kit/placeLayout'
 import { onDock } from './portDock'
-import { grottoLookoutLevel, hisokaWaterRadius, inCavePassage } from './relativeTerrain'
-import { buildings } from './settlementLayout'
-import { limeiroCastle } from './grandInteriors'
-import { nickesObstacle } from './narrativeInteriors'
+import {
+  grottoLookoutLevel,
+  hisokaWaterRadius,
+  inCavePassage,
+} from '@black-whale/island-kit/relativeTerrain'
+import { buildings } from '@black-whale/island-kit/settlementLayout'
+import { limeiroCastle } from '@black-whale/island-kit/grandInteriors'
+import { nickesObstacle } from '@black-whale/island-kit/narrativeInteriors'
 import { coastDistance, lakeDistance } from './terrainField'
 import { buildingObstacleHeight, etaLevel } from './worldBuildings'
 import { terrainModelObstacle } from './terrainModels'
@@ -17,7 +21,7 @@ import {
   outerRouteAnchors,
 } from './outerCityWorld'
 
-export type { Point } from './geography'
+export type { Point } from '@black-whale/island-kit/geography'
 export const movementTick = 1 / 120
 const castleSanctuary = {
   center: offset(castleGoal, 0, -7.3),

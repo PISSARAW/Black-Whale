@@ -1,4 +1,9 @@
-import { aspect, rubicutaRampFoot, rubicutaRampTop, type Point } from './geography'
+import {
+  aspect,
+  rubicutaRampFoot,
+  rubicutaRampTop,
+  type Point,
+} from '@black-whale/island-kit/geography'
 
 function smoothRange(value: number, lower: number, upper: number) {
   const t = Math.max(0, Math.min(1, (value - lower) / (upper - lower)))

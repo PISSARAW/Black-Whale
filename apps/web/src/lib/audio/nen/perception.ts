@@ -1,7 +1,7 @@
 import type { NenTechnique, NenTechniqueState } from '@black-whale/nen-engine'
 
 import type { Graph } from '../ambient'
-import { setWorldVeil } from '../veil'
+import { setWorldVeil } from '@black-whale/scene-kit/audio/veil'
 import { nenBed, type NenBed } from './bed'
 import { letGoOfGyo, snapIntoGyo } from './onset'
 

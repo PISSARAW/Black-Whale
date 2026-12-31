@@ -1,7 +1,7 @@
 import { makeChapter, makeFilm, type Chapter } from './film'
 import { createCinematicDirector } from '../../src/lib/fighting/cinematicDirector'
-import type { CameraDetail, CinematicDirection } from '../../src/lib/fighting/cinematicTypes'
-import type { ArcadeFighter, FightState, FighterId } from '../../src/lib/fighting/types'
+import type { CameraDetail, CinematicDirection } from '@black-whale/clash/cinematicTypes'
+import type { ArcadeFighter, FightState, FighterId } from '@black-whale/clash/types'
 
 export interface LongFrame {
   cursor: number

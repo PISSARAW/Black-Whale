@@ -12,29 +12,31 @@ export class Scenery {
     cone: [] as Item[],
   }
   barriers: { x: number; z: number; w: number; d: number }[] = []
-  block(...[x, z, w, d]: [x: number, z: number, halfWidth: number, halfDepth: number]) {
+  block([x, z]: [number, number], [w, d]: [halfWidth: number, halfDepth: number]) {
     this.barriers.push({ x, z, w, d })
   }
   add(
     kind: keyof Scenery['parts'],
     pos: XYZ,
-    ...[size, color, rotation = [0, 0, 0]]: [
-      size: XYZ,
-      color: number,
-      rotation?: XYZ | T.Quaternion,
-    ]
+    {
+      size,
+      color,
+      rotation = [0, 0, 0],
+    }: { size: XYZ; color: number; rotation?: XYZ | T.Quaternion },
   ) {
     this.parts[kind].push({ pos, size, color, rotation })
   }
-  beam(a: XYZ, b: XYZ, ...[r, c, end = r]: [radius: number, color: number, tip?: number]) {
+  beam(
+    a: XYZ,
+    b: XYZ,
+    { radius: r, color: c, tip: end = r }: { radius: number; color: number; tip?: number },
+  ) {
     const dir = new T.Vector3(...b).sub(new T.Vector3(...a))
     const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), dir.clone().normalize())
     this.add(
       end === r ? 'pole' : 'cone',
       [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
-      [r, dir.length(), r],
-      c,
-      q,
+      { size: [r, dir.length(), r], color: c, rotation: q },
     )
   }
   build(group: T.Group) {

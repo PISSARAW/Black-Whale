@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { buildDragonApparition } from '../../tour/apparitionDragonView'
-import { buildLsdfApparition } from '../../tour/apparitionLsdfView'
-import { buildGuardianApparition } from '../../tour/apparitionGuardianView'
+import { buildDragonApparition } from '@black-whale/scene-kit/tour/apparitionDragonView'
+import { buildLsdfApparition } from '@black-whale/scene-kit/tour/apparitionLsdfView'
+import { buildGuardianApparition } from '@black-whale/scene-kit/tour/apparitionGuardianView'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'
 

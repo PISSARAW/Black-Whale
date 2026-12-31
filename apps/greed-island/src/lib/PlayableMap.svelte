@@ -7,7 +7,7 @@
     lakePath,
     mapPercent,
     trailMapPoints,
-  } from './geography'
+  } from '@black-whale/island-kit/geography'
   import { mapPlaces, placeIds, places, type PlaceId } from './island'
   import SectorPicker from './SectorPicker.svelte'
   import type { Point } from './terrain'

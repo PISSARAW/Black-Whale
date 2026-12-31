@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { canHear, MELODY_LISTEN_FRAMES } from '$lib/fighting/melodyRules'
-  import type { FightState, FightSide } from '$lib/fighting/types'
+  import { canHear, MELODY_LISTEN_FRAMES } from '@black-whale/clash/melodyRules'
+  import type { FightState, FightSide } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

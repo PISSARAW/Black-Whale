@@ -2,7 +2,7 @@ import * as T from 'three'
 import { escapeAtSeaStage } from '../without-you-opening/escapeAtSea'
 import { traverseeHull } from '$lib/voyage/traverseeHull'
 import { cameraTrack, stage } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 
 function spray(scene: T.Scene) {
   const foam = new T.InstancedMesh(

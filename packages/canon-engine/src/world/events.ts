@@ -79,19 +79,16 @@ export type EffectAttributeChangedEvent = EventEnvelope<
   }
 >
 
-export type WorldEvent =
-  | EntityRegisteredEvent
-  | EntityMovedEvent
-  | BodyStateChangedEvent
-  | ConsciousnessTransferredEvent
-  | EffectCreatedEvent
-  | EffectEndedEvent
-  | EffectStateChangedEvent
-  | EffectAttributeChangedEvent
-  | KnowledgeGrantedEvent
-  | AbilityGrantedEvent
-  | AbilityRevokedEvent
-  | EnvironmentAlteredEvent
+export type PhysicalEvent =
+  EntityRegisteredEvent | EntityMovedEvent | BodyStateChangedEvent | ConsciousnessTransferredEvent
+
+export type EffectEvent =
+  EffectCreatedEvent | EffectEndedEvent | EffectStateChangedEvent | EffectAttributeChangedEvent
+
+export type RecordEvent =
+  KnowledgeGrantedEvent | AbilityGrantedEvent | AbilityRevokedEvent | EnvironmentAlteredEvent
+
+export type WorldEvent = PhysicalEvent | EffectEvent | RecordEvent
 
 export type WorldEventType = WorldEvent['type']
 
@@ -128,6 +125,15 @@ export function proposedSubjectIds(event: ProposedWorldEvent): string[] {
         event.payload.toBodyId,
         ...(event.payload.fromBodyId ? [event.payload.fromBodyId] : []),
       ]
+    default:
+      return recordSubjectIds(event)
+  }
+}
+
+function recordSubjectIds(
+  event: Extract<ProposedWorldEvent, { type: EffectEvent['type'] | RecordEvent['type'] }>,
+): string[] {
+  switch (event.type) {
     case 'EFFECT_CREATED':
       return [
         event.payload.effect.source.id,

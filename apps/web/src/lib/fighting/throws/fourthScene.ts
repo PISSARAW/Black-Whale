@@ -2,9 +2,9 @@ import { createThrowFourthProps } from './fourthProps'
 import { createThrowRemoteGrip } from './remoteGrip'
 import { poseThrowBlinky } from './blinkyGrip'
 import { alignThrowScissors } from './scissors'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 export function createThrowFourthScene(options: EffectSceneOptions) {
   const props = createThrowFourthProps(options),

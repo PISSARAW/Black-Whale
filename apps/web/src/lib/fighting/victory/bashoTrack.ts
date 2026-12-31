@@ -1,4 +1,4 @@
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 import film from './bashoFilmTiming.json'
 

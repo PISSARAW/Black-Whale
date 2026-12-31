@@ -1,10 +1,10 @@
 import * as T from 'three'
 import { contactPatch, settleOn } from './onirique/contact'
-import { founderWardrobe } from './foundingWardrobe'
+import { founderWardrobe } from '../../src/lib/scenery/founders/foundingWardrobe'
 import { hand } from './onirique/sets'
 import { box, cameraTrack, child, interior, receiveLight, stage } from './stage'
 import { filmActor } from '../fighting-tserriednich-hisoka/actors'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 import { bookPage, forest, kurtaTunic, pairoHair, reachChild } from './childhood-kurta'
 import { scrapTimber } from './childhood-stage'
 

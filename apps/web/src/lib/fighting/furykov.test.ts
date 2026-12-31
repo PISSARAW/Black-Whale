@@ -1,15 +1,31 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performMove, tickFight } from './engine'
-import { observeComboMaster } from './comboMaster'
-import { COMBO_MASTER_MOVE } from './comboMasterTypes'
-import { resolveFightImpacts } from './combatImpact'
-import { activeHitbox, attackData, otherSide } from './frameData'
-import { hatsuAvoidsImpact, hatsuDamageFactor, hatsuDefenceFactor, hatsuSourceFor } from './hatsu'
-import { IN_CHARGE_FRAMES } from './nen'
-import { bungeeVisible } from './hisokaTechnique'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import type { ProjectileHit } from './projectiles'
-import { EMPTY_INPUT, type FightProjectile, type FightSide, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { observeComboMaster } from '@black-whale/clash/comboMaster'
+import { COMBO_MASTER_MOVE } from '@black-whale/clash/comboMasterTypes'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { activeHitbox, attackData, otherSide } from '@black-whale/clash/frameData'
+import {
+  hatsuAvoidsImpact,
+  hatsuDamageFactor,
+  hatsuDefenceFactor,
+  hatsuSourceFor,
+} from '@black-whale/clash/hatsu'
+import { IN_CHARGE_FRAMES } from '@black-whale/clash/nen'
+import { bungeeVisible } from '@black-whale/clash/hisokaTechnique'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import type { ProjectileHit } from '@black-whale/clash/projectiles'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(owner: FightSide = 'player'): FightState {
   const state = beginFight(

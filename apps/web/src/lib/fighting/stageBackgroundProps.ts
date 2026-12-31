@@ -1,5 +1,5 @@
 import type { Group, Mesh } from 'three'
-import type { SceneryKit } from './stageKit'
+import type { SceneryKit } from '@black-whale/clash/stageKit'
 import type { StageBackgroundDefinition } from './stageBackgroundTypes'
 
 type PropKind = StageBackgroundDefinition['secret']['motif']

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { performArsenalAction } from './arsenalExecution'
-import { toggleEmperorTime } from './kurapikaActions'
-import { availablePaperScatter } from './kallutoScatter'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { availablePaperScatter } from '@black-whale/clash/kallutoScatter'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function advance(state: FightState, count: number): FightState {
   for (let index = 0; index < count; index++)
@@ -63,9 +63,10 @@ describe('one stolen paper-manipulation application has its actual compound comm
     const started = advance(syringe(prepared), 80)
     const paper = availablePaperScatter(started, 'player')!
     expect(paper).toBeDefined()
-    expect(started.player.kurapika?.held?.used).toBe(true)
-    expect(started.player.kurapika?.held?.returned).not.toBe(true)
-    const before = started.player.kurapika!.held!.auraSupply!.amount
+    const held = started.player.kurapika!.held!
+    expect(held.used).toBe(true)
+    expect(held.returned).not.toBe(true)
+    const before = held.auraSupply!.amount
     const ordered = performArsenalAction(
       {
         state: started,
@@ -77,8 +78,7 @@ describe('one stolen paper-manipulation application has its actual compound comm
     expect(ordered.player.aura).toBe(started.player.aura)
     const repeated = advance(ordered, 80)
     expect(repeated.player.kurapika?.held?.auraSupply?.amount).toBeLessThan(before)
-    expect(repeated.player.paperKit?.markers).toBe(11)
-    expect(repeated.player.paperKit?.salvos).toBe(6)
+    expect(repeated.player.paperKit).toMatchObject({ markers: 11, salvos: 6 })
     expect(availablePaperScatter(repeated, 'player')?.id).toBe(paper.id)
     expect(
       performArsenalAction(

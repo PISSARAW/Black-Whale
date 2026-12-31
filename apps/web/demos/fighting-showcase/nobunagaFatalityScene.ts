@@ -1,13 +1,13 @@
 import * as THREE from 'three'
-import type { FighterId } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 import { buildFightScenery } from '../../src/lib/fighting/stageScenery'
 import { createFightRenderResources } from '../../src/lib/fighting/fightRenderer'
 import { createNobunagaVictory } from '../../src/lib/fighting/victory/nobunaga'
 import { resetVictoryActor, groundVictoryActor } from '../../src/lib/fighting/victory/actors'
 import { victoryTransaction } from '../../src/lib/fighting/victory/transaction'
 import { victoryLighting } from '../../src/lib/fighting/victory/lighting'
-import { defaultFightComfort } from '../../src/lib/fighting/fightComfort'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { createNobunagaFatalityActors } from './nobunagaFatalityActors'
 
 export async function createNobunagaFatalityScene(options: {

@@ -1,6 +1,6 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { actorHeading } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { dock } from './portDock'
 import { distance } from './terrain'
 

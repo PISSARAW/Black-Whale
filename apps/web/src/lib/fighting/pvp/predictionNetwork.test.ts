@@ -1,17 +1,17 @@
-import { FIGHTING_ROSTER } from '../roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from '../engine'
-import { EMPTY_INPUT, type FighterId, type FightState } from '../types'
-import { FIXED_STEP } from '../fightClock'
-import { fightReplayHash } from '../fightReplayHash'
-import type { ReplayCommand } from '../fightReplayTypes'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 import { createReplayRecorder } from '../fightReplayRecorder'
 import { createReplayPlayer } from '../fightReplayPlayer'
-import { packReplayInput, unpackReplayInput } from '../fightReplayInput'
+import { packReplayInput, unpackReplayInput } from '@black-whale/clash/fightReplayInput'
 import { applyPvpCommand } from './commands'
 import { AuthoritativeClashMatch } from './serverMatch'
 import { createPvpPrediction } from './prediction'
-import { privatePvpState } from './view'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { pvpConfigHash } from './config'
 import { PVP_RULESET, type PvpCommand, type PvpInputPacket, type PvpView } from './types'
 
@@ -64,9 +64,7 @@ function exercise(player: FighterId, opponent: FighterId, rtt: number) {
   const downloads: Array<{ at: number; state: FightState; view: PvpView }> = []
   const prediction = createPvpPrediction(() => now)
   prediction.accept(privatePvpState(initial, 'player'), envelope(server, ++revision))
-  for (let frame = 0; frame < 300; frame++) {
-    if (reference.phase !== 'fighting') break
-    now = (frame * 1000) / 60
+  function sendInputs(frame: number) {
     const controls = {
       ...EMPTY_INPUT,
       guard: frame % 100 > 70,
@@ -97,6 +95,8 @@ function exercise(player: FighterId, opponent: FighterId, rtt: number) {
       prediction.sent(packet, ids)
       uploads.push({ at: now + rtt / 2 + (frame % 5) * 2, packet })
     }
+  }
+  function receiveInputs() {
     uploads.sort((a, b) => a.at - b.at)
     while (uploads[0] && uploads[0].at <= now) {
       const { packet } = uploads.shift()!
@@ -110,6 +110,33 @@ function exercise(player: FighterId, opponent: FighterId, rtt: number) {
           expect(server.submit('player', packet, now)).toBe('duplicate')
       } else expect(result).toBe('sequence')
     }
+  }
+  function synchronize(frame: number) {
+    if (frame % 2 === 0 && frame % 101 !== 100) {
+      const view = envelope(server, ++revision)
+      downloads.push({
+        at: now + rtt / 2 + (frame % 7) * 2,
+        state: privatePvpState(server.snapshot(), 'player'),
+        view,
+      })
+    }
+    // A stream preserves order. Application-level missed view events recover on the next one.
+    while (downloads[0] && downloads[0].at <= now) {
+      const next = downloads.shift()!
+      prediction.accept(next.state, next.view)
+    }
+    const preview = prediction.current
+    if (preview) {
+      expect(Object.keys(preview.player)).not.toContain('health')
+      expect(preview.opponent && Object.keys(preview.opponent)).toEqual(['x', 'y'])
+    }
+    expect(prediction.stats.leadFrames).toBeLessThanOrEqual(12)
+  }
+  for (let frame = 0; frame < 300; frame++) {
+    if (reference.phase !== 'fighting') break
+    now = (frame * 1000) / 60
+    sendInputs(frame)
+    receiveInputs()
     const batch = pending.splice(0, 8)
     const before = reference
     for (const { command } of batch) reference = applyPvpCommand(reference, 'player', command)
@@ -135,25 +162,7 @@ function exercise(player: FighterId, opponent: FighterId, rtt: number) {
     )
     if (frame % 30 === 0)
       expect(fightReplayHash(server.snapshot())).toBe(fightReplayHash(reference))
-    if (frame % 2 === 0 && frame % 101 !== 100) {
-      const view = envelope(server, ++revision)
-      downloads.push({
-        at: now + rtt / 2 + (frame % 7) * 2,
-        state: privatePvpState(server.snapshot(), 'player'),
-        view,
-      })
-    }
-    // A stream preserves order. Application-level missed view events recover on the next one.
-    while (downloads[0] && downloads[0].at <= now) {
-      const next = downloads.shift()!
-      prediction.accept(next.state, next.view)
-    }
-    const preview = prediction.current
-    if (preview) {
-      expect(Object.keys(preview.player)).not.toContain('health')
-      expect(preview.opponent && Object.keys(preview.opponent)).toEqual(['x', 'y'])
-    }
-    expect(prediction.stats.leadFrames).toBeLessThanOrEqual(12)
+    synchronize(frame)
   }
   expect(fightReplayHash(server.snapshot())).toBe(fightReplayHash(reference))
   const tape = recorder.snapshot()!

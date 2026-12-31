@@ -15,7 +15,7 @@
 import { canAfford, spend, type AuraPool } from '../aura'
 import { liveOf, type Placement } from '../nen/placed'
 import { chanceIn, type Rng } from '../random'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const INSPECT_COST = 5
 /** How long he spends looking before he can look again. */

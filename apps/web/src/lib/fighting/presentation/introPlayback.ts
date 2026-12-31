@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store'
-import type { CareerAppearance } from '../career/types'
-import type { FightSide, FightState } from '../types'
+import type { CareerAppearance } from '@black-whale/clash/career/types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import { INTRO_SHOT_MIN_SECONDS, introDialogue } from './introDialogue'
 
 const DEFAULT_SHOTS = [INTRO_SHOT_MIN_SECONDS, INTRO_SHOT_MIN_SECONDS] as const

@@ -9,7 +9,7 @@ import {
   setFacing,
   setListener,
   soundedFrom,
-} from './space'
+} from '@black-whale/scene-kit/audio/space'
 
 /**
  * A context that records what was built, which is all these tests read.

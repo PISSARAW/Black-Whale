@@ -1,13 +1,13 @@
 import * as T from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { kurapikaLock } from '$lib/tour/kurapikaGeometry'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { kurapikaLock } from '@black-whale/scene-kit/tour/kurapikaGeometry'
 import { box, flat, receiveLight } from '../stage'
 import { cast, ease, framed, metal, oval, tube } from './sets'
 import { contactPatch } from './contact'
-import type { Point } from '../../kakin-princes/shots'
+import type { Point } from '../../../src/lib/scenery/princes/shots'
 
 const green = 0x376435
 const trim = 0xd35438

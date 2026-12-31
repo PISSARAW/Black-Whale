@@ -1,7 +1,7 @@
 import type { Locale } from '$lib/i18n/config'
 import type { Context, Reply } from '../dialogue'
 import { suggestions, followUps } from '../dialogue'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 const menu = [
   {

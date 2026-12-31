@@ -118,13 +118,18 @@ it('joins measurements in consistent units without converting order into invente
   expect(measure('bw-132-1-claim-window', idx, label).status).toBe('compatible')
   expect(recognize('The yacht separates sometime after departure.')).toBeUndefined()
 })
-it('validates vocabulary output against the real comparison fields', () => {
+function comparisonFields() {
   const fields = new Set<string>()
   for (const q of Object.values({ ...queries, ...canonQueries }))
     for (const [key, op, value] of [...q.test, ...q.when]) {
       fields.add(key)
       if (typeof value === 'string' && op !== 'is' && op !== 'not') fields.add(value)
     }
+  return fields
+}
+
+it('validates vocabulary output against the real comparison fields', () => {
+  const fields = comparisonFields()
   for (const [text, values] of Object.entries(statements)) {
     expect(inspect(text)[0].facts[0]?.values, text).toEqual(values)
     for (const name of Object.keys(values)) expect(fields.has(name), name).toBe(true)

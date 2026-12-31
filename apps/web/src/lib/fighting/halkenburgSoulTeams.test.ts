@@ -8,17 +8,17 @@ import {
   requestTeamAssist,
   createTeamFight,
 } from './teamMatch'
-import { teamLiving } from './teamTypes'
+import { teamLiving } from '@black-whale/clash/teamTypes'
 import { teamLivingForView, teamMemberForView, teamMemberStatus } from './teams/status'
-import { collectSoulBodies } from './halkenburgSoulBodies'
-import { resolveFightOutcome } from './fightOutcome'
-import { settleTeamBodyOutcome } from './teamOutcome'
+import { collectSoulBodies } from '@black-whale/clash/halkenburgSoulBodies'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { settleTeamBodyOutcome } from '@black-whale/clash/teamOutcome'
 import { multiCommand } from './fourCombatTestKit'
-import { EMPTY_INPUT, type FighterId } from './types'
-import { recordFightDeath } from './fightDeaths'
-import { advanceCatsName } from './camillaCat'
-import { reconcileHalkenburgSouls } from './halkenburgSouls'
-import { voluntaryNenAvailable } from './nenAccess'
+import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+import { advanceCatsName } from '@black-whale/clash/camillaCat'
+import { reconcileHalkenburgSouls } from '@black-whale/clash/halkenburgSouls'
+import { voluntaryNenAvailable } from '@black-whale/clash/nenAccess'
 
 function laterHalkenburg(fighter: FighterId = 'halkenburg', rosterVariant = false) {
   let s = startTeamFight(

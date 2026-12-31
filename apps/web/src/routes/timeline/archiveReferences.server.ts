@@ -1,4 +1,4 @@
-import { readableEvent } from '$lib/server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { voyagePath } from '$lib/server/voyageNotes'
 
 type Entry = { id: string; chapter: number; title: string; summary?: string }

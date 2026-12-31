@@ -1,13 +1,16 @@
 import { Box3, Mesh, Plane, Vector3, type Group, type Object3D } from 'three'
-import { castleStairs, limeiroCastle } from '../grandInteriors'
-import { groundPoint } from '../geography'
-import { atlasRoomDisplay } from '../atlasRoomLayout'
+import { castleStairs, limeiroCastle } from '@black-whale/island-kit/grandInteriors'
+import { groundPoint } from '@black-whale/island-kit/geography'
+import { atlasRoomDisplay } from '@black-whale/island-kit/atlasRoomLayout'
 import type { InteriorRoom } from '../worldBuildings'
 import { buildTavernFront } from './atlasPlaces/bar-bopobo'
 import { build as buildSpells } from './atlasPlaces/boutique-sorts-masadora'
 import { build as buildCaveau } from './atlasPlaces/caveau-riquewihr'
-import { buildCastleStairs, buildExterior } from './atlasPlaces/chateau-limeiro'
-import { build as buildGym } from './atlasPlaces/phare-razor'
+import {
+  buildCastleStairs,
+  buildExterior,
+} from '@black-whale/island-kit/three/atlasPlaces/chateau-limeiro'
+import { build as buildGym } from '@black-whale/island-kit/three/atlasPlaces/phare-razor'
 import { atlasSection, fitAtlasPiece, markAtlasModel } from './atlasPlacement'
 import { foundationHeight } from './terrainSurface'
 

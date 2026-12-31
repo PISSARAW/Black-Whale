@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { crossGameRestrained } from './crossGame'
-import { tickFight } from './engine'
-import { wakeHanzoBody } from './hanzoProjection'
-import { HINRIGH_KNIVES } from './hinrighKnives'
+import { crossGameRestrained } from '@black-whale/clash/crossGame'
+import { tickFight } from '@black-whale/clash/engine'
+import { wakeHanzoBody } from '@black-whale/clash/hanzoProjection'
+import { HINRIGH_KNIVES } from '@black-whale/clash/hinrighKnives'
 import { signatureCombo } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('Lot 1B signature combos — canonical conditions (17–20)', () => {
   it('Hinrigh: transforms real handcuffs and spends one finite knife at conclusion', () => {

@@ -30,7 +30,7 @@ vi.mock('three', async (importOriginal) => {
 })
 // The cache test needs a head, not the simulation and all forty Hatsu graphs.
 // Full model geometry and poses are covered by fightFaceReadability.test.ts.
-vi.mock('./fighterFigure', async () => {
+vi.mock('@black-whale/clash/fighterFigure', async () => {
   const { Group, Mesh, BoxGeometry, MeshBasicMaterial } = await import('three')
   return {
     buildFightFigure: () => {
@@ -44,7 +44,7 @@ vi.mock('./fighterFigure', async () => {
     },
   }
 })
-vi.mock('./fightState', () => ({ createFightState: () => ({ player: {} }) }))
+vi.mock('@black-whale/clash/fightState', () => ({ createFightState: () => ({ player: {} }) }))
 import { fightIdentityPortrait, fightLivingPortraits } from './fightIdentityPortrait'
 afterEach(() => vi.unstubAllGlobals())
 

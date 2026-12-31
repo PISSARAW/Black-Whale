@@ -1,6 +1,6 @@
-import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
-import { performMove, performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { performArsenalAction } from '$lib/fighting/arsenalExecution'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
+import { performMove, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
 
 export interface SeventhPreparation {
   bird?: boolean

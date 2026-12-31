@@ -1,5 +1,5 @@
-import { shiso } from '../geography'
-import { visitDestination } from '../worldPassages'
+import { shiso } from '@black-whale/island-kit/geography'
+import { visitDestination } from '@black-whale/island-kit/worldPassages'
 import type { Point } from '../terrain'
 import type { Book } from './book'
 

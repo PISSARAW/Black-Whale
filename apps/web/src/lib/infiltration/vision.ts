@@ -1,4 +1,4 @@
-import type { WallSegment, Vec2 } from '../tour/types'
+import type { WallSegment, Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Witness } from './state'
 import type { PerceptionEnvironment } from './environment'
 

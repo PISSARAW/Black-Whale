@@ -29,5 +29,5 @@ export function relief(p: SetPiece, id: number) {
     p.box([4, 1.98 + s * 1.35, -26.86], [4.46, 0.08, 0.07], gilt)
     p.box([4 + s * 2.18, 1.98, -26.86], [0.08, 2.73, 0.07], gilt)
   }
-  p.block(4, -27, 2.4, 0.51)
+  p.block([4, -27], [2.4, 0.51])
 }

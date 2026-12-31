@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, Mesh, MeshBasicMaterial, Raycaster, TubeGeometry, Vector3 } from 'three'
 import type { Object3D } from 'three'
 import type { VictoryContext } from './types'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 /** A small closed smile fitted to the skin, preserving the native face and head. */
 function buildSmile(head: Object3D) {

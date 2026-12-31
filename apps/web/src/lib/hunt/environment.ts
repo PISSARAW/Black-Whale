@@ -1,4 +1,4 @@
-import type { Doorway, WallSegment } from '../tour/types'
+import type { Doorway, WallSegment } from '@black-whale/scene-kit/tour/types'
 import type { NavGraph } from './navmesh'
 import type { ContractEnvironment } from './contracts/types'
 

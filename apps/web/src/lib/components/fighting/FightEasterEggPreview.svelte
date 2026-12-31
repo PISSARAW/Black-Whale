@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-  import { performEasterEgg } from '$lib/fighting/easterEggs'
-  import { easterEggPreviewOpponent } from '$lib/fighting/easterEggSecrets'
-  import type { EasterEggSlot } from '$lib/fighting/easterEggCatalogue'
-  import { EMPTY_INPUT, type FighterId } from '$lib/fighting/types'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+  import { performEasterEgg } from '@black-whale/clash/easterEggs'
+  import { easterEggPreviewOpponent } from '@black-whale/clash/easterEggSecrets'
+  import type { EasterEggSlot } from '@black-whale/clash/easterEggCatalogue'
+  import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
   import FightScene from './FightScene.svelte'
   import FightEasterEggCaptions from './FightEasterEggCaptions.svelte'
   export let fighterId: FighterId

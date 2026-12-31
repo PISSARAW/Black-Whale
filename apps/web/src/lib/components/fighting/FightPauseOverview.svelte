@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { fightStage } from '$lib/fighting/stages'
-  import { fightFormat } from '$lib/fighting/formats'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { fightStage } from '@black-whale/clash/stages'
+  import { fightFormat } from '@black-whale/clash/formats'
   import FightRivalryRules from './FightRivalryRules.svelte'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let canRematch = true

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { EMPTY_INPUT } from './types'
-import { camillaHatsu } from './hatsu/camilla'
-import { createKurapika } from './kurapika'
-import { nenAttackFactor } from './nen'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { camillaHatsu } from '@black-whale/clash/hatsu/camilla'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { nenAttackFactor } from '@black-whale/clash/nen'
 import {
   advanceBlackWhaleCanonUpgrades,
   camillaCatsNameEligible,
@@ -13,7 +13,7 @@ import {
   recordTserriednichLie,
   triggerVoconteArenaTransition,
   TSERRIEDNICH_MAX_LIES,
-} from './blackWhaleCanonUpgrades'
+} from '@black-whale/clash/blackWhaleCanonUpgrades'
 
 describe('6 canonical Black Whale upgrades: Camilla, Kurapika, Melody, Benjamin, Tserriednich, Voconte', () => {
   it('Camilla Cat’s Name follows an attributed death without inventing a Zetsu condition', () => {

@@ -1,5 +1,5 @@
 import type { CombatAction, CombatState, FighterState } from '../combat/types'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { distance } from './sceneGeometry'
 import { roomAt, route } from './pursuitMap'
 import { lineOfSightClear } from '../combat/resolve'

@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 import { cameoHair, cameoSurface } from './tourCameoHair'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 export type Cameo = 'wing' | 'zushi' | 'gon' | 'mito'
 export type CameoHead = Cameo | 'killua' | 'alluka' | 'goreinu' | 'abengane'

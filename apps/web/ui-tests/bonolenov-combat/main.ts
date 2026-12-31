@@ -1,15 +1,15 @@
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { BATTLE_MOVES } from '$lib/fighting/battleCantabileTypes'
-import { bodyPlan, fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { buildFightFigure } from '$lib/fighting/fighterFigure'
-import { moveForSlot } from '$lib/fighting/movesets'
-import { attackData } from '$lib/fighting/frameData'
-import { STILL_MOTION } from '$lib/fighting/fighterMovement'
-import { styleMobility } from '$lib/fighting/styleMobility'
-import { disposeMountedVisitHatsu } from '$lib/fighting/visitHatsuModel'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from '$lib/fighting/types'
-import { unwrapBonolenovInstrument } from '$lib/fighting/bonolenovInstrument'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import { STILL_MOTION } from '@black-whale/clash/fighterMovement'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
+import { unwrapBonolenovInstrument } from '@black-whale/clash/bonolenovInstrument'
 import { renderBodyMusic } from './audio'
 
 type Phase = 'idle' | 'dance' | 'ready' | 'spear' | 'step' | 'pivot' | 'normal'
@@ -73,43 +73,10 @@ function show(options: Shot) {
     player: { ...state.player, x: 50, aura: 100 },
     opponent: { ...state.opponent, x: facing === 1 ? 85 : 15 },
   }
-  if (['dance', 'ready', 'spear'].includes(phase)) state = cast(state, BATTLE_MOVES.prologue)
-  if (phase === 'dance') state = step(state, Math.min(59, frame))
-  if (phase === 'ready' || phase === 'spear') state = step(state, 60)
-  if (phase === 'spear') state = cast(state, BATTLE_MOVES.spear)
-  if (phase === 'normal') {
-    const move = moveForSlot('bonolenov', slot)!
-    state = performAuraAttack({
-      state,
-      side: 'player',
-      kind: move.kind,
-      moveId: move.id,
-      auraCharged: false,
-    })
-    if (move.variant === 'air') state.player.y = 5
-  }
+  state = attackPose(state, { phase, frame, slot })
   if (state.player.attack)
     state.player = { ...state.player, attack: { ...state.player.attack, frame } }
-  if (phase === 'step' || phase === 'pivot') {
-    const mobility = styleMobility(state.player)
-    state.player = {
-      ...state.player,
-      x: 50 + frame * 0.5,
-      pose: 'walk',
-      motion: {
-        ...STILL_MOTION,
-        heldDirection: phase === 'pivot' ? (-facing as 1 | -1) : facing,
-        dash:
-          phase === 'pivot'
-            ? {
-                ...mobility.backDash,
-                direction: -facing as 1 | -1,
-                frame: Math.min(frame, mobility.backDash.frames - 1),
-              }
-            : null,
-      },
-    }
-  }
+  state = stepPose(state, { phase, frame, facing })
   const fighter = unwrapBonolenovInstrument({ ...state.player, facing })
   latestState = { ...state, player: fighter }
   model = buildFightFigure({ THREE, glow, fighter })
@@ -162,3 +129,45 @@ Object.assign(window, {
   },
 })
 show({ phase: 'idle' })
+
+function attackPose(state: FightState, { phase, frame, slot }: Required<Omit<Shot, 'facing'>>) {
+  if (['dance', 'ready', 'spear'].includes(phase)) state = cast(state, BATTLE_MOVES.prologue)
+  if (phase === 'dance') state = step(state, Math.min(59, frame))
+  if (phase === 'ready' || phase === 'spear') state = step(state, 60)
+  if (phase === 'spear') state = cast(state, BATTLE_MOVES.spear)
+  if (phase === 'normal') {
+    const move = moveForSlot('bonolenov', slot)!
+    state = performAuraAttack({
+      state,
+      side: 'player',
+      kind: move.kind,
+      moveId: move.id,
+      auraCharged: false,
+    })
+    if (move.variant === 'air') state.player.y = 5
+  }
+  return state
+}
+function stepPose(state: FightState, { phase, frame, facing }: Required<Omit<Shot, 'slot'>>) {
+  if (phase === 'step' || phase === 'pivot') {
+    const mobility = styleMobility(state.player)
+    state.player = {
+      ...state.player,
+      x: 50 + frame * 0.5,
+      pose: 'walk',
+      motion: {
+        ...STILL_MOTION,
+        heldDirection: phase === 'pivot' ? (-facing as 1 | -1) : facing,
+        dash:
+          phase === 'pivot'
+            ? {
+                ...mobility.backDash,
+                direction: -facing as 1 | -1,
+                frame: Math.min(frame, mobility.backDash.frames - 1),
+              }
+            : null,
+      },
+    }
+  }
+  return state
+}

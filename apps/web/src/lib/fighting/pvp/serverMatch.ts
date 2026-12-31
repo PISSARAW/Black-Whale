@@ -1,5 +1,5 @@
 import { stepPvpFrame, type PvpFrameInput, type PvpSeatFrame } from './rollback/frameInput'
-import type { FightSide, FightState } from '../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { PvpCommand, PvpInputPacket } from './types'
 import { createMatchPractice } from '../career/practice'
 

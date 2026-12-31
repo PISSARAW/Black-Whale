@@ -1,20 +1,21 @@
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
 import { BISCUIT_LANDING } from '../../src/lib/fighting/victory/biscuitFall'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** A native physical knockout in the natural body precedes the cosmetic victory. */
 export function createBiscuitFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'heavens-arena'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('biscuit', options, {
+    target: 'hisoka',
+    stageId: 'heavens-arena',
+  })
   f.cut({
-    player: side === 'player' ? 'biscuit' : target,
-    opponent: side === 'player' ? target : 'biscuit',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'BISCUIT — LE SOIN DE GRÂCE',
@@ -34,11 +35,7 @@ export function createBiscuitFatalityFilm(
     before.health === f.state[side].health &&
     before.aura === f.state[side].aura &&
     before.target === f.state[loser].health
-  for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 3.3)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 65, gap: 3.3 })
   if (!revealed || !harmlessReveal || f.state.winner !== side || f.state[loser].health !== 0)
     throw new Error(
       `Biscuit requires a harmless native reveal and physical knockout: ${JSON.stringify({ revealed, harmlessReveal, winner: f.state.winner, health: f.state[loser].health })}`,

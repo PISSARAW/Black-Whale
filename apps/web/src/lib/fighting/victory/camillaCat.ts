@@ -1,11 +1,11 @@
 import * as THREE from 'three'
-import { contactShadow } from '$lib/tour/contactShadow'
-import { createVisitHatsuModel } from '../visitHatsuModel'
+import { contactShadow } from '@black-whale/scene-kit/tour/contactShadow'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { createCamillaPawGrip } from './camillaGrip'
 import { visibleVictoryBounds } from './bodyBounds'
 import type { VictoryContext } from './types'
 import type { camillaVictoryPose } from './camillaPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import {
   CAMILLA_ABSORB,
   CAMILLA_DROP,

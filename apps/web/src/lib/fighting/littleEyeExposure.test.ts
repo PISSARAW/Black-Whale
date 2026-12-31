@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { controlledEntities } from './preparationActions'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import type { PreparedEntity } from './preparationTypes'
-import { EMPTY_INPUT, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { controlledEntities } from '@black-whale/clash/preparationActions'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import type { PreparedEntity } from '@black-whale/clash/preparationTypes'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function scenario(): FightState {
   const state = beginFight(

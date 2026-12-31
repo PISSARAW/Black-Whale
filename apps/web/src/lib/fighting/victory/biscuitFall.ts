@@ -1,4 +1,4 @@
-import type { ArcadeFighter } from '../types'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 import type { VictoryContext } from './types'
 import { BISCUIT_IMPACT } from './biscuitForms'
 import { nativeVictoryFall, victoryFallTrajectory } from './nativeFall'

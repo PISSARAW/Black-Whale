@@ -1,8 +1,8 @@
 import { Quaternion, Vector3 } from 'three'
-import type { AnimatedHuman } from './humanAnimation'
-import { keepHumanJoint } from './humanJointLimits'
-import { WALK_STRIDE_METRES } from './humanWalk'
-import { reachHumanLimb } from './humanLimbReach'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
+import { WALK_STRIDE_METRES } from '@black-whale/scene-kit/tour/humanWalk'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 
 export const HUMAN_WALK_TRANSITION = 0.22
 const TRANSITION = HUMAN_WALK_TRANSITION

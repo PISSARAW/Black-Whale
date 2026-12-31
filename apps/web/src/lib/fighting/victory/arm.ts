@@ -1,6 +1,6 @@
 import type { Object3D } from 'three'
 import type { Vector3 } from 'three'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { previousVictoryArm } from './poseContinuity'
 
 /** Two real arm segments meet the card grip without stretching the figure. */

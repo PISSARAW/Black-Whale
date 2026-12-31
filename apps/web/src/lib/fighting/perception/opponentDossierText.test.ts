@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from '../fightState'
-import { withKameos } from '../kameos/state'
+import { createFightState } from '@black-whale/clash/fightState'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import {
   auraBracketLabel,
   burstDossierLabel,

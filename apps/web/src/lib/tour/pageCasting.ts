@@ -1,7 +1,7 @@
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
 import type { Ship } from './blueprint'
 import { castInTour, otherHand, spendPage, TWO_HANDED_KINDS, type TourWorld } from './hatsu'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { twoPages } from './hatsuBook'
 
 export type CastHand = 'first' | 'second' | 'third'

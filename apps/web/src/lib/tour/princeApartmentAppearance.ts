@@ -1,5 +1,5 @@
 import type { RoomAppearance } from './roomAppearanceTypes'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const PRINCE_TIER = /^interior-room-10(0[1-9]|1[0-4])$/
 

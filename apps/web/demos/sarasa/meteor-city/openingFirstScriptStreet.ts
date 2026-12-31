@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import {
   invitationStreetCamera,
   playInvitationStreet,

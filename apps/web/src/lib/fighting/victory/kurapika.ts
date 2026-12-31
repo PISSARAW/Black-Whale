@@ -1,4 +1,4 @@
-import { troupeMember } from '../troupeMembership'
+import { troupeMember } from '@black-whale/clash/troupeMembership'
 import type { VictoryDriver } from './types'
 import { createKurapikaJailVictory } from './kurapikaJail'
 import { createKurapikaJudgmentVictory } from './kurapikaJudgment'

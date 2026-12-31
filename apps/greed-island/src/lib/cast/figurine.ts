@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { CastCharacter } from './types'
+import type { CastCharacter } from '@black-whale/island-kit/cast/types'
 
 type Materials = {
   outfit: THREE.MeshStandardMaterial

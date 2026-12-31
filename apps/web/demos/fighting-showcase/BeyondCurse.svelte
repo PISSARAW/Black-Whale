@@ -5,7 +5,7 @@
   import { createBeyondCurseFilm } from './beyondCurseFilm'
   import { BEYOND_CURSE_PRINCES } from '../../src/lib/fighting/victory/beyondCurseSelection'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   const query = new URLSearchParams(location.search)
   const carrier = query.get('carrier') === 'longhi' ? 'longhi' : 'furykov'
   const prince = BEYOND_CURSE_PRINCES.find((id) => id === query.get('prince')) ?? 'benjamin'

@@ -7,15 +7,15 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { createPainPacker, recordFightInjuries } from './feitanPain'
-import { createRisingSun, inSolarHeat, SUN_PULSE_FRAMES } from './feitanSun'
-import { activeHitbox, FIXED_STEP } from './frameData'
-import { hatsuDamageFactor, hatsuDefenceFactor, hatsuSourceFor } from './hatsu'
-import { feitanHatsu } from './hatsu/feitan'
-import { finisherReady } from './movesets'
-import { applyAuraContext, forceZetsu } from './nen'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { createPainPacker, recordFightInjuries } from '@black-whale/clash/feitanPain'
+import { createRisingSun, inSolarHeat, SUN_PULSE_FRAMES } from '@black-whale/clash/feitanSun'
+import { activeHitbox, FIXED_STEP } from '@black-whale/clash/frameData'
+import { hatsuDamageFactor, hatsuDefenceFactor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { feitanHatsu } from '@black-whale/clash/hatsu/feitan'
+import { finisherReady } from '@black-whale/clash/movesets'
+import { applyAuraContext, forceZetsu } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

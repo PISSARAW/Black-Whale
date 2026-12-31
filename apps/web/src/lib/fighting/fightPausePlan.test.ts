@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
 import { createFightPausePlan } from './fightPausePlan'
 import { createFightMatchRuntime } from './fightMatchRuntime'
-import { createFightState } from './fightState'
-import { EMPTY_INPUT } from './types'
-import { FIXED_STEP } from './fightClock'
+import { createFightState } from '@black-whale/clash/fightState'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
 
 describe('pause menu action planning', () => {
   it('keeps actions frozen until resuming, and journals them on the ordinary match tick', () => {

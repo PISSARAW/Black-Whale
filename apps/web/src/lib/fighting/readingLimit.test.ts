@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { createFightEnvironment } from './fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { fightReplayIsReadable } from './replayReading'
 import { readableLessons } from './academyReading'
 import { readableEncounters } from './clashArcade'
 import { admitsFightSetup, type FightReadingLimit } from './readingLimit'
-import { REPLAY_RULESET, REPLAY_VERSION, type FightReplay } from './fightReplayTypes'
+import {
+  REPLAY_RULESET,
+  REPLAY_VERSION,
+  type FightReplay,
+} from '@black-whale/clash/fightReplayTypes'
 import { arenaReplayIsReadable } from '../arena/replay/reading'
 import type { ArenaReplay } from '../arena/replay/types'
 

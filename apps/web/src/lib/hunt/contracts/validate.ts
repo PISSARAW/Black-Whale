@@ -25,17 +25,8 @@ export function validateContract(contract: HuntContractV3): ContractValidationIs
   const issues: ContractValidationIssue[] = []
   const add: AddIssue = (path, message) => issues.push({ path, message })
 
-  if (contract?.schemaVersion !== HUNT_CONTRACT_SCHEMA_VERSION) add('schemaVersion', 'must be 3')
-  if (typeof contract?.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(contract.id))
-    add('id', 'must be a stable slug')
-  if (!bilingual(contract?.title)) add('title', 'requires en and fr')
-  if (!bilingual(contract?.description)) add('description', 'requires en and fr')
-  if (!Array.isArray(contract?.terrainSequence) || !contract.terrainSequence.length)
-    add('terrainSequence', 'cannot be empty')
-  else
-    contract.terrainSequence.forEach((id, index) => {
-      if (!terrains.has(id)) add('terrainSequence.' + index, 'unknown terrain')
-    })
+  validateDetails(contract, add)
+  validateRoute(contract, add)
   validateOptions(contract?.allowedHatsu, { path: 'allowedHatsu', allowed: hatsu }, add)
   validateOptions(contract?.hunterProfiles, { path: 'hunterProfiles', allowed: hunters }, add)
   if (contract?.royalPatrol !== undefined && contract.royalPatrol !== true)
@@ -57,21 +48,8 @@ function validateOptions(
 }
 
 function validateRules(contract: HuntContractV3, add: AddIssue) {
-  const duration = contract?.durationSeconds
-  const warning = contract?.contactWarningSeconds
-  if (warning !== undefined && (!Number.isFinite(warning) || warning < 0 || warning > 10))
-    add('contactWarningSeconds', 'requires a duration between 0 and 10 seconds')
-  if (!Number.isInteger(duration) || duration < 60 || duration > 1800)
-    add('durationSeconds', 'requires whole seconds between 60 and 1800')
-  if (!Number.isInteger(contract?.seed) || contract.seed < 0 || contract.seed > 0xffffffff)
-    add('seed', 'requires an unsigned 32-bit integer')
-  const { lighting, acoustics, sealableExits } = contract?.environment ?? {}
-  if (
-    !['normal', 'low', 'blackout'].includes(lighting) ||
-    !['clear', 'reverberant', 'masked'].includes(acoustics) ||
-    typeof sealableExits !== 'boolean'
-  )
-    add('environment', 'invalid environment')
+  validateDuration(contract, add)
+  validateEnvironment(contract, add)
   if (!Array.isArray(contract?.objectives) || !contract.objectives.length)
     return add('objectives', 'cannot be empty')
   contract.objectives.forEach((objective, index) => {
@@ -86,9 +64,7 @@ function objectiveIssue(objective: ContractObjective, contract: HuntContractV3) 
     case 'reach':
       return reachIssue(objective, contract)
     case 'survive':
-      return !Number.isInteger(objective.seconds) ||
-        objective.seconds <= 0 ||
-        objective.seconds > contract.durationSeconds
+      return invalidDuration(objective.seconds, contract.durationSeconds)
         ? {
             field: '.seconds',
             message: 'requires positive whole seconds within the contract duration',
@@ -110,10 +86,7 @@ function reachIssue(
   contract: HuntContractV3,
 ) {
   const hold = objective.holdSeconds
-  if (
-    hold !== undefined &&
-    (!objective.spaceId || !Number.isInteger(hold) || hold <= 0 || hold > contract.durationSeconds)
-  )
+  if (hold !== undefined && (!objective.spaceId || invalidDuration(hold, contract.durationSeconds)))
     return {
       field: '.holdSeconds',
       message: 'requires a room and positive whole seconds within the contract duration',
@@ -130,6 +103,10 @@ function reachIssue(
     (!Number.isInteger(objective.stage) || sequence[objective.stage] !== objective.terrain)
   )
     return { field: '.stage', message: 'must refer to an occurrence of this terrain' }
+  return roomIssue(objective)
+}
+
+function roomIssue(objective: Extract<ContractObjective, { kind: 'reach' }>) {
   if (objective.spaceId === undefined) return null
   let terrainRooms = rooms.get(objective.terrain)
   if (!terrainRooms) {
@@ -152,4 +129,46 @@ export function requireValidContract(contract: HuntContractV3): HuntContractV3 {
     )
   }
   return contract
+}
+
+function validateDetails(contract: HuntContractV3, add: AddIssue) {
+  if (contract?.schemaVersion !== HUNT_CONTRACT_SCHEMA_VERSION) add('schemaVersion', 'must be 3')
+  if (typeof contract?.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(contract.id))
+    add('id', 'must be a stable slug')
+  if (!bilingual(contract?.title)) add('title', 'requires en and fr')
+  if (!bilingual(contract?.description)) add('description', 'requires en and fr')
+}
+
+function validateRoute(contract: HuntContractV3, add: AddIssue) {
+  if (!Array.isArray(contract?.terrainSequence) || !contract.terrainSequence.length)
+    add('terrainSequence', 'cannot be empty')
+  else
+    contract.terrainSequence.forEach((id, index) => {
+      if (!terrains.has(id)) add('terrainSequence.' + index, 'unknown terrain')
+    })
+}
+
+function validateDuration(contract: HuntContractV3, add: AddIssue) {
+  const duration = contract?.durationSeconds
+  const warning = contract?.contactWarningSeconds
+  if (warning !== undefined && (!Number.isFinite(warning) || warning < 0 || warning > 10))
+    add('contactWarningSeconds', 'requires a duration between 0 and 10 seconds')
+  if (!Number.isInteger(duration) || duration < 60 || duration > 1800)
+    add('durationSeconds', 'requires whole seconds between 60 and 1800')
+}
+
+function validateEnvironment(contract: HuntContractV3, add: AddIssue) {
+  if (!Number.isInteger(contract?.seed) || contract.seed < 0 || contract.seed > 0xffffffff)
+    add('seed', 'requires an unsigned 32-bit integer')
+  const { lighting, acoustics, sealableExits } = contract?.environment ?? {}
+  if (
+    !['normal', 'low', 'blackout'].includes(lighting) ||
+    !['clear', 'reverberant', 'masked'].includes(acoustics) ||
+    typeof sealableExits !== 'boolean'
+  )
+    add('environment', 'invalid environment')
+}
+
+function invalidDuration(seconds: number, limit: number) {
+  return !Number.isInteger(seconds) || seconds <= 0 || seconds > limit
 }

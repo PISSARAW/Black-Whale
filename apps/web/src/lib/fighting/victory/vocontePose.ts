@@ -4,7 +4,7 @@ import { localToHead, reachVictoryHand, turnVictoryChest } from './pose'
 import { reachCinematicHand } from './arm'
 import { groundVictoryActor } from './actors'
 import { voconteFall } from './voconteFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   VOCONTE_FALL,
   VOCONTE_LANDING,

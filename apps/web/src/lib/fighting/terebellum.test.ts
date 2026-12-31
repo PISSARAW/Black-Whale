@@ -1,13 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData, otherSide } from './frameData'
-import { hatsuAvoidsImpact, triggerHatsu } from './hatsu'
-import { sweetHomeContacts } from './sweetHomeContacts'
-import { projectHanzo } from './hanzoProjection'
-import { finisherReady } from './movesets'
-import { projectileProfile, type ProjectileHit } from './projectiles'
-import { EMPTY_INPUT, type FightSide, type FightState, type MoveSlot } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData, otherSide } from '@black-whale/clash/frameData'
+import { hatsuAvoidsImpact, triggerHatsu } from '@black-whale/clash/hatsu'
+import { sweetHomeContacts } from '@black-whale/clash/sweetHomeContacts'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import { finisherReady } from '@black-whale/clash/movesets'
+import { projectileProfile, type ProjectileHit } from '@black-whale/clash/projectiles'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 function close(owner: FightSide = 'player'): FightState {
   const state = beginFight(

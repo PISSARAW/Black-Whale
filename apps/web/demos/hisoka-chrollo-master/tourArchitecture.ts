@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { block } from './set'
+import { block } from '../../src/lib/scenery/arena/set'
 import { paintedTexture } from './chapter357/setDecor'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 export type Move = (t: number) => void
 export type Build = { root: T.Group; move: Move[] }

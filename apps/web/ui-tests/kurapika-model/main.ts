@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { buildHumanFigure } from '../../src/lib/tour/humanFigure'
-import { buildFightFigure } from '../../src/lib/fighting/fighterFigure'
-import { createFightState } from '../../src/lib/fighting/fightState'
-import { fightBodyMotion } from '../../src/lib/fighting/fightBodyMotion'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
 
 // A neutral, aura-free view makes the model itself reviewable against a manga panel.
 document.body.style.cssText = 'margin:0;background:#f5f2eb;color:#202126;font:16px system-ui'

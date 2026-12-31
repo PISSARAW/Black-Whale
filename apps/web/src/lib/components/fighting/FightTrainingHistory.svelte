@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { TrainingHistoryEntry } from '$lib/fighting/trainingTypes'
+  import type { TrainingHistoryEntry } from '@black-whale/clash/trainingTypes'
   import { trainingInputLabel, trainingOutcomeLabel } from '$lib/fighting/trainingLabels'
   export let history: readonly TrainingHistoryEntry[]
   const sides = ['player', 'opponent'] as const

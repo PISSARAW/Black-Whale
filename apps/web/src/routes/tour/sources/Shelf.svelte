@@ -1,7 +1,7 @@
 <script lang="ts">
   import { roomPhoto } from '$lib/photos'
   import { t, link } from '$lib/i18n'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import {
     results,
     proofs,

@@ -1,4 +1,4 @@
-import { FIXED_STEP } from '../../fightClock'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
 const FRAME_MS = 1000 * FIXED_STEP
 const WINDOW = 40
 /** At most one waited frame in this many, so a correction is never a visible freeze. */

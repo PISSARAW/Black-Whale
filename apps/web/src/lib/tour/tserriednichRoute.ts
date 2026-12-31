@@ -1,4 +1,4 @@
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { GangwayPresentation } from './gangwayLockdownView'
 import {
   CASINO_LOWER_HALL,

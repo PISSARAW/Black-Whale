@@ -1,6 +1,6 @@
-import { shiso, type Point } from './geography'
+import { shiso, type Point } from '@black-whale/island-kit/geography'
 import { nearbyActorGround, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance } from './terrain'
 
 export function shisoPoints(offsets: [x: number, z: number][]) {

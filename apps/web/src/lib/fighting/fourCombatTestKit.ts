@@ -1,14 +1,14 @@
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { attackData } from './frameData'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { attackData } from '@black-whale/clash/frameData'
 import {
   EMPTY_INPUT,
   type FightState,
   type FighterId,
   type FightSide,
   type FightInput,
-} from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 export function multiDuel(player: FighterId, opponent: FighterId = 'theta'): FightState {
   const s = beginFight(

@@ -1,27 +1,27 @@
 import { padaillePresentation } from './padaillePresentation'
-import { voconteSpecialPresentation } from './vocontePresentation'
+import { voconteSpecialPresentation } from '@black-whale/clash/vocontePresentation'
 import { beyondPhysicalPresentation } from './beyondPresentation'
-import { BEYOND_CURSE } from './beyondCurse'
-import { illumiSpecialPresentation } from './illumiPresentation'
+import { BEYOND_CURSE } from '@black-whale/clash/beyondCurse'
+import { illumiSpecialPresentation } from '@black-whale/clash/illumiPresentation'
 import { lynchSpecialPresentation } from './lynchPresentation'
-import { crossGamePresentation } from './crossGamePresentation'
+import { crossGamePresentation } from '@black-whale/clash/crossGamePresentation'
 import { preparedSpecialPresentation } from './preparationPresentation'
-import { chrolloPageForMove } from './chrolloBook'
+import { chrolloPageForMove } from '@black-whale/clash/chrolloBook'
 import { chrolloPageName } from './chrolloPageNames'
 import { predatorSpecialPresentation } from './predatorPresentation'
-import { melodyCanPerform } from './melodyRules'
+import { melodyCanPerform } from '@black-whale/clash/melodyRules'
 import { bashoPresentation } from './bashoPresentation'
 import { cyclotronPresentation } from './phinksPresentation'
 import { moonlightPresentation } from './moonlightPresentation'
-import { erigeronPresentation, isErigeronAction } from './billSupport'
-import { futureSpecialPresentation } from './parallelFuturePresentation'
-import { canUseFightHatsu, FIGHT_HATSU_AURA_COST } from './hatsu'
-import { canUseMovesetMove, moveForSlot, movesetFor } from './movesets'
-import { fighterDefinition } from './roster'
-import { isLsdfMove } from './lsdf'
+import { erigeronPresentation, isErigeronAction } from '@black-whale/clash/billSupport'
+import { futureSpecialPresentation } from '@black-whale/clash/parallelFuturePresentation'
+import { canUseFightHatsu, FIGHT_HATSU_AURA_COST } from '@black-whale/clash/hatsu'
+import { canUseMovesetMove, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { isLsdfMove } from '@black-whale/clash/lsdf'
 import { lsdfHint } from './lsdfPresentation'
-import type { FightState } from './types'
-import { biohazardPresentation } from './biohazardPresentation'
+import type { FightState } from '@black-whale/clash/types'
+import { biohazardPresentation } from '@black-whale/clash/biohazardPresentation'
 
 interface SpecialPresentation {
   label: string
@@ -45,7 +45,7 @@ export function fightSpecialPresentation(
 
 const PERSONAL_PRESENTATIONS: Partial<
   Record<
-    import('./types').FighterId,
+    import('@black-whale/clash/types').FighterId,
     (state: FightState, language: 'fr' | 'en') => SpecialPresentation
   >
 > = {

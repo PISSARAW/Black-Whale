@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { buildFightFigure } from '../fighterFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import type { VictoryContext } from './types'
 import { victoryActor, resetVictoryActor } from './actors'
 import { beginVictoryPose } from './poseContinuity'

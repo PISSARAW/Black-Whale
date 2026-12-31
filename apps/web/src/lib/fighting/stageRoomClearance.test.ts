@@ -4,7 +4,7 @@ import { floorOf, theShip } from '../tour/blueprint'
 import { buildRoomDetails, disposeRoomDetails } from './stageRoomDetails'
 import { roomFightLane } from './stageRoomLane'
 import { placeOnLane, roomPlan } from './stageShipRoom'
-import { FIGHT_STAGES } from './stages'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
 import { FIGHT_BODY_HALF_WIDTH, roomCutDepth } from './stageRoomCut'
 
 const ship = theShip()

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
 import { mapSetup, mapFrames, searchBodyKey } from './dowsingMapTestSetup'
-import { DOWSING_MAP_FRAMES } from './dowsingMapTypes'
-import { arsenalOptions } from './retrospectiveArsenal'
-import { applyAuraContext } from './nen'
-import { nextRound } from './engine'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightSide } from './types'
+import { DOWSING_MAP_FRAMES } from '@black-whale/clash/dowsingMapTypes'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { nextRound } from '@black-whale/clash/engine'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
 
 describe('Dowsing searches a physical map for the encountered body', () => {
   it.each<FightSide>(['player', 'opponent'])(

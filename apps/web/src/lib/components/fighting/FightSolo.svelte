@@ -1,16 +1,16 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { FIGHTING_ROSTER, fighterDefinition } from '$lib/fighting/roster'
+  import { FIGHTING_ROSTER, fighterDefinition } from '@black-whale/clash/roster'
   import { selectionVoice } from '$lib/fighting/audio/selectionVoice'
   import {
     SOLO_MODES,
     SOLO_ROUTES,
     SURVIVAL_FIGHTERS,
     encounterIds,
-  } from '$lib/fighting/solo/catalogue'
+  } from '@black-whale/clash/solo/catalogue'
   import { createSoloController } from '$lib/fighting/solo/controller'
-  import type { SoloMode, SoloRouteId } from '$lib/fighting/solo/types'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { SoloMode, SoloRouteId } from '@black-whale/clash/solo/types'
+  import type { FighterId } from '@black-whale/clash/types'
   import FightSoloBattle from './FightSoloBattle.svelte'
   import FightSoloResult from './FightSoloResult.svelte'
   export let language: 'fr' | 'en'

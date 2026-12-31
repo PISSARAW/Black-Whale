@@ -1,9 +1,9 @@
 <script lang="ts">
   import { finisherHint, useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import { chrolloNenActive } from '$lib/fighting/chrolloBook'
+  import { chrolloNenActive } from '@black-whale/clash/chrolloBook'
   import { chrolloPageName } from '$lib/fighting/chrolloPageNames'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
-import { performAttack } from './engine'
-import { createFightContactLatch } from './fightContactLatch'
-import { createFightBodySeparation, coreBoxes } from './fightBodySeparation'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { clearFootTarget } from './fightLimbClearance'
-import { fightReplayHash } from './fightReplayHash'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAttack } from '@black-whale/clash/engine'
+import { createFightContactLatch } from '@black-whale/clash/fightContactLatch'
+import { createFightBodySeparation, coreBoxes } from '@black-whale/clash/fightBodySeparation'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { clearFootTarget } from '@black-whale/clash/fightLimbClearance'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 it('holds the same anatomical contact through a changing shoulder target and a model rebuild', () => {
   const fighter = performAttack(

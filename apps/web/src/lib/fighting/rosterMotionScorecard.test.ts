@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHTING_ROSTER } from './roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import {
   MOTION_AUDIT_SLOTS,
   fighterMotionScore,

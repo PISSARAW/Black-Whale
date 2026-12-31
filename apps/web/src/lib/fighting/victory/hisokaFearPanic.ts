@@ -4,7 +4,7 @@ import { localToHead } from './pose'
 import { reachCinematicHand } from './arm'
 import { groundVictoryActor } from './actors'
 import { borrowFearFacePart } from './hisokaFearFace'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const HISOKA_FEAR_DEATH = 390
 export const hisokaPanicAmount = (age: number) => ease((age - 228) / 120)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
 import {
   EN_STARTUP_BONUS,
   FIREARM_RELOAD_FRAMES,
@@ -11,10 +11,10 @@ import {
   firearmCapacity,
   spendFirearmRound,
   startFirearmReload,
-} from './nenPillars'
-import { BODYGUARD_FIREARMS } from './bodyguardFirearms'
-import { readNenBudget } from './nenBudget'
-import { readNenCognitiveLoad } from './nenCognitiveLoad'
+} from '@black-whale/clash/nenPillars'
+import { BODYGUARD_FIREARMS } from '@black-whale/clash/bodyguardFirearms'
+import { readNenBudget } from '@black-whale/clash/nenBudget'
+import { readNenCognitiveLoad } from '@black-whale/clash/nenCognitiveLoad'
 import {
   SEIYAKU_AGGRESSION_POWER,
   SEIYAKU_AGGRESSION_SEAL_FRAMES,
@@ -23,14 +23,18 @@ import {
   seiyakuExhaustionThreshold,
   seiyakuHatsuPowerFactor,
   swearSeiyaku,
-} from './seiyaku'
-import { nenTransferFrames } from './nenTransfer'
-import { canStartFighterAttack, startFighterAttack } from './fighterAttacks'
-import { auraInformationKnown } from './nenInformationWar'
-import { resolvedDamage, strikeDefender, strikeProjectileDefender } from './combatDamage'
-import { attackAuraCost } from './fightAttackCost'
-import { EXHAUSTION_RELEASE_AURA } from './nen'
-import { EMPTY_INPUT } from './types'
+} from '@black-whale/clash/seiyaku'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { canStartFighterAttack, startFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { auraInformationKnown } from '@black-whale/clash/nenInformationWar'
+import {
+  resolvedDamage,
+  strikeDefender,
+  strikeProjectileDefender,
+} from '@black-whale/clash/combatDamage'
+import { attackAuraCost } from '@black-whale/clash/fightAttackCost'
+import { EXHAUSTION_RELEASE_AURA } from '@black-whale/clash/nen'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 const DT = 1 / 60
 

@@ -1,6 +1,6 @@
 import type { Expedition } from './island'
 import { distance, type Point } from './terrain'
-import { worldSites } from './worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 
 export function nearbyExpeditionSite(position: Point) {
   let closest: string | undefined

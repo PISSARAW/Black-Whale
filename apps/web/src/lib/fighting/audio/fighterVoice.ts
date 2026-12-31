@@ -1,6 +1,6 @@
-import type { Graph } from '$lib/audio/ambient/mixer'
-import type { FighterId } from '../types'
-import type { KameoId } from '../kameos/types'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import type { FighterId } from '@black-whale/clash/types'
+import type { KameoId } from '@black-whale/clash/kameos/types'
 import { loadVoiceAsset, playVoiceSlice, type VoiceLocale } from './speechSamples'
 
 export type FighterVoiceLine = `effort-${0 | 1 | 2}` | `pain-${0 | 1 | 2}` | `call-${KameoId}`

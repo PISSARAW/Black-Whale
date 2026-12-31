@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { buildCrossGameCage } from '../../tour/crossGameCageModel'
+import { buildCrossGameCage } from '@black-whale/scene-kit/tour/crossGameCageModel'
 import type { VictoryContext } from './types'
 import type { MizaistomPose } from './mizaistomPose'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 import { visibleVictoryBounds } from './bodyBounds'
 
 export function createMizaistomProps() {

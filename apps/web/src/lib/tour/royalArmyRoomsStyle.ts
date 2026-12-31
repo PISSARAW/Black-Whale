@@ -1,6 +1,6 @@
 import type { SourceBoundInteriorStyle } from './sourceBoundInteriorStyles'
 import type { RoomAppearance } from './roomAppearanceTypes'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export const SOLDIERS_QUARTERS = 'tier-1-soldiers-living-quarters'
 export const ROYAL_ARMY_LOCAL_SECTION = 'tier-3-royal-army-local-section'

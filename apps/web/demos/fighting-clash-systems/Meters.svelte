@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { auraPsychology, readAuraPsychology } from '$lib/fighting/nenPsychology'
-  import { readNenCognitiveLoad, nenMentalFatigueRatio } from '$lib/fighting/nenCognitiveLoad'
-  import { currentAuraShares, nenTransferFrames } from '$lib/fighting/nenTransfer'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { isKameoId, kameoDefinition } from '$lib/fighting/kameos/catalogue'
-  import type { FightState } from '$lib/fighting/types'
+  import { auraPsychology, readAuraPsychology } from '@black-whale/clash/nenPsychology'
+  import { readNenCognitiveLoad, nenMentalFatigueRatio } from '@black-whale/clash/nenCognitiveLoad'
+  import { currentAuraShares, nenTransferFrames } from '@black-whale/clash/nenTransfer'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { isKameoId, kameoDefinition } from '@black-whale/clash/kameos/catalogue'
+  import type { FightState } from '@black-whale/clash/types'
   import type { BuiltSegment } from '../fighting-chrollo-intro/hero'
   import type { MeterKind } from './meterKinds'
 

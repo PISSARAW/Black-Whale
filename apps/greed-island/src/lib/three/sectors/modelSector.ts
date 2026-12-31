@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import models from '../../assets/sector-models.json'
 import { atlasPlaces, loadAtlasModel } from '../../atlasModels'
 import type { SectorEntry } from '../../sectorAtlas'
-import { box, guideSign } from '../props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { modelGround, type Footing } from './modelGround'
 
 const modelIds: Readonly<Partial<Record<string, string>>> = models

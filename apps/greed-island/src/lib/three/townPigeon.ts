@@ -1,4 +1,4 @@
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 function pigeonWing(side: number, coat: string) {
   const wing = atlasKit()

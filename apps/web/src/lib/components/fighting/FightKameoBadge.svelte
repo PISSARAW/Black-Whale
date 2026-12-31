@@ -1,6 +1,6 @@
 <script lang="ts">
   import { kameoBadge } from '$lib/fighting/kameos/hud'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

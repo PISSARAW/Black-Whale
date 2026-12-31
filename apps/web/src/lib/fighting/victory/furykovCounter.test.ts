@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFight } from '../engine'
-import { buildFightFigure } from '../fighterFigure'
-import { fightBodyMotion } from '../fightBodyMotion'
-import { defaultFightComfort } from '../fightComfort'
+import { createFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { createVictoryRenderer } from './renderer'
 import { selectVictory } from './catalogue'
 import { furykovCounterPlan, FURYKOV_COUNTER_HITS } from './furykovCounterPlan'
-import { FIGHTING_ROSTER } from '../roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 it('prepares a target-specific weapon for every opponent, never a universal Nen canceller', () => {
   for (const fighter of FIGHTING_ROSTER) {

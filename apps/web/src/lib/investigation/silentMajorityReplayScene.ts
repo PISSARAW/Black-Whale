@@ -1,9 +1,9 @@
 import type { Group, Material, Mesh } from 'three'
 import type { Apparition } from '../tour/apparitions'
-import { buildBasicApparition } from '../tour/apparitionBasicView'
-import type { HumanMotion } from '../tour/humanAnimation'
-import { batchNenModel } from '../tour/nenModelBatch'
-import { buildTsuchibokko } from '../tour/silentMajoritySnake'
+import { buildBasicApparition } from '@black-whale/scene-kit/tour/apparitionBasicView'
+import type { HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import { batchNenModel } from '@black-whale/scene-kit/tour/nenModelBatch'
+import { buildTsuchibokko } from '@black-whale/scene-kit/tour/silentMajoritySnake'
 import type { ReplayFrame } from './replay'
 
 type Three = typeof import('three')

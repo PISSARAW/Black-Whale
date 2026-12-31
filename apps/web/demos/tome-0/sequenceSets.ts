@@ -3,14 +3,22 @@ import * as T from 'three'
 import { actor } from './cast'
 import { castGroup } from './crowd'
 import { part, pos, reach, traveller, elder, gang, women } from './returnCast'
-import { terrain } from './terrain'
+import { terrain } from '../../src/lib/scenery/kurta/terrain'
 import { mount } from './mounts'
 import { home, study, place } from './places'
-import { group, batch } from './forms'
+import { group, batch } from '../../src/lib/scenery/kurta/forms'
 import { hideout, cliff, night } from './lukso'
 import { shop } from './nancha'
-import { archive } from './dressing'
-import { SetBuilder as B, wood, brass, ink, pine, linen, red } from './scenery'
+import { archive } from '../../src/lib/scenery/kurta/dressing'
+import {
+  SetBuilder as B,
+  wood,
+  brass,
+  ink,
+  pine,
+  linen,
+  red,
+} from '../../src/lib/scenery/kurta/scenery'
 export type O = T.Object3D
 export const pi = Math.PI
 export function removeCast(p: O) {
@@ -29,7 +37,7 @@ export function sit(o: O, height: number, riding = false) {
   o.position.y += height - pos(part(o, 'hip-left')).y
 }
 export function recline(o: O, y: number) {
-  const pivot = group(o.parent!, 'Appui au sol', o.position.x, y + 0.235, o.position.z)
+  const pivot = group(o.parent!, 'Appui au sol', [o.position.x, y + 0.235, o.position.z])
   pivot.rotation.y = o.rotation.y
   pivot.add(o)
   o.rotation.y = 0
@@ -56,12 +64,19 @@ export function water(p: O, fallen: boolean) {
 }
 export function flask(...[p, x, y, z]: [p: O, x: number, y: number, z: number]) {
   const b = new B()
-  b.post(0x577669, 0, 0.147, 0, 0.106, 0.29, 0.118)
-  b.post(brass, 0, 0.303, 0, 0.12, 0.059, 0.055)
-  b.post(wood, 0, 0.358, 0, 0.048, 0.067)
-  for (const h of [0.043, 0.241]) b.post(wood, 0, h, 0, 0.119, 0.022)
-  b.beam(wood, [0, 0.28, 0], [0.26, 0.013, 0.124], 0.012)
-  b.mount(p, 'Gourde de Sheila', x, y, z)
+  b.post(0x577669, [0, 0.147, 0], { radius: 0.106, height: 0.29, top: 0.118 })
+  b.post(brass, [0, 0.303, 0], { radius: 0.12, height: 0.059, top: 0.055 })
+  b.post(wood, [0, 0.358, 0], { radius: 0.048, height: 0.067 })
+  for (const h of [0.043, 0.241]) b.post(wood, [0, h, 0], { radius: 0.119, height: 0.022 })
+  b.beam(
+    wood,
+    [
+      [0, 0.28, 0],
+      [0.26, 0.013, 0.124],
+    ],
+    0.012,
+  )
+  b.mount(p, 'Gourde de Sheila', { at: [x, y, z] })
 }
 export function novel(...[p, x, y, z]: [p: O, x: number, y: number, z: number]) {
   const novel = new T.Group()
@@ -74,12 +89,15 @@ export function refuge(p: O, empty: boolean) {
   hideout(p, false)
   const b = new B()
   for (let j = 0; j < 5; j++)
-    b.block(j % 2 ? 0x766a50 : 0x827456, 0, 0.055, -0.24 - j * 0.18, 2.52, 0.083, 0.192)
-  b.post(0x9b704d, -1.69, 0.211, -0.64, 0.188, 0.397, 0.165)
-  b.post(wood, -1.69, 0.418, -0.64, 0.174, 0.057)
+    b.block(j % 2 ? 0x766a50 : 0x827456, [0, 0.055, -0.24 - j * 0.18], {
+      size: [2.52, 0.083, 0.192],
+    })
+  b.post(0x9b704d, [-1.69, 0.211, -0.64], { radius: 0.188, height: 0.397, top: 0.165 })
+  b.post(wood, [-1.69, 0.418, -0.64], { radius: 0.174, height: 0.057 })
   if (empty) {
-    b.block(linen, 0, 0.118, -0.58, 0.48, 0.012, 0.27)
-    for (let j = 0; j < 5; j++) b.block(ink, 0, 0.127, -0.66 + j * 0.035, 0.27, 0.005, 0.006)
+    b.block(linen, [0, 0.118, -0.58], { size: [0.48, 0.012, 0.27] })
+    for (let j = 0; j < 5; j++)
+      b.block(ink, [0, 0.127, -0.66 + j * 0.035], { size: [0.27, 0.005, 0.006] })
   } else {
     const sheila = actor(p, 2, 0, -0.4, pi)
     sit(sheila, 0.247)
@@ -96,7 +114,7 @@ export function refuge(p: O, empty: boolean) {
 export function porch(p: O, mode: number) {
   terrain(p, false)
   const g = group(p, 'Parvis')
-  home(g, 0, -3.69, 1, 0, 0x366260)
+  home(g, [0, -3.69], { size: 1, yaw: 0, roof: 0x366260 })
   batch(g)
   if (mode === 0) {
     actor(p, 1, 0.87, -0.25, -0.76)
@@ -117,21 +135,32 @@ export function porch(p: O, mode: number) {
     actor(p, 5, 1.03, 2.91, -2.74)
   } else {
     const b = new B()
-    b.block(linen, 0, 0.01, 0, 0.39, 0.024, 0.237)
-    for (const s of [-1, 1]) b.beam(wood, [s * 0.19, 0.024, -0.115], [0, 0.024, 0.03], 0.0025)
-    b.post(red, 0, 0.032, 0.018, 0.034, 0.011)
-    const envelope = b.mount(p, 'Enveloppe · dossier médical', 0.04, 1.08, 0.24, 0.31)
+    b.block(linen, [0, 0.01, 0], { size: [0.39, 0.024, 0.237] })
+    for (const s of [-1, 1])
+      b.beam(
+        wood,
+        [
+          [s * 0.19, 0.024, -0.115],
+          [0, 0.024, 0.03],
+        ],
+        0.0025,
+      )
+    b.post(red, [0, 0.032, 0.018], { radius: 0.034, height: 0.011 })
+    const envelope = b.mount(p, 'Enveloppe · dossier médical', {
+      at: [0.04, 1.08, 0.24],
+      yaw: 0.31,
+    })
     reach(e, 'right', envelope.localToWorld(new T.Vector3(-0.175, 0.003, 0.055)), [0, -1, 1])
     reach(k, 'left', envelope.localToWorld(new T.Vector3(0.175, 0.003, -0.04)), [0, -1, 1])
   }
 }
 export function drops(...[p, x, y, z]: [p: O, x: number, y: number, z: number]) {
   const b = new B()
-  b.post(0x82b9b8, 0, 0.072, 0, 0.057, 0.142)
-  b.post(linen, 0, 0.079, 0, 0.059, 0.068)
-  b.post(pine, 0, 0.17, 0, 0.048, 0.062)
-  b.post(linen, 0, 0.221, 0, 0.024, 0.052, 0.009)
-  return b.mount(p, 'Collyre', x, y, z)
+  b.post(0x82b9b8, [0, 0.072, 0], { radius: 0.057, height: 0.142 })
+  b.post(linen, [0, 0.079, 0], { radius: 0.059, height: 0.068 })
+  b.post(pine, [0, 0.17, 0], { radius: 0.048, height: 0.062 })
+  b.post(linen, [0, 0.221, 0], { radius: 0.024, height: 0.052, top: 0.009 })
+  return b.mount(p, 'Collyre', { at: [x, y, z] })
 }
 export function office(p: O, mode: number) {
   const g = group(p, 'Cabinet du doyen')
@@ -161,9 +190,10 @@ export function office(p: O, mode: number) {
     part(e, 'elbow-left').rotation.x = -1.37
     drops(p, -0.3, 1.455, -1.56)
     const b = new B()
-    for (const s of [-1, 1]) b.block(wood, 3.54, 1.46, 1.34 + s * 1.04, 0.18, 2.92, 0.17)
-    b.block(wood, 3.54, 2.91, 1.34, 0.23, 0.17, 2.29)
-    b.block(0x87613e, 3.09, 1.38, 1.69, 0.13, 2.78, 1.57, [0, 0.61, 0])
+    for (const s of [-1, 1])
+      b.block(wood, [3.54, 1.46, 1.34 + s * 1.04], { size: [0.18, 2.92, 0.17] })
+    b.block(wood, [3.54, 2.91, 1.34], { size: [0.23, 0.17, 2.29] })
+    b.block(0x87613e, [3.09, 1.38, 1.69], { size: [0.13, 2.78, 1.57], rotation: [0, 0.61, 0] })
     b.mount(p, 'Porte entrouverte')
   } else {
     const f = actor(p, 1, -0.82, 0.48, 0.76, 0.08)
@@ -202,30 +232,36 @@ export function ravine(p: O) {
   cliff(p)
   const b = new B()
   for (let j = 0; j < 50; j++)
-    b.stone(
-      j % 2 ? 0x777e47 : 0x666d42,
-      b.rand() * 6 - 3,
-      -10.04,
-      2.92 + b.rand() * 3.43,
-      0.67,
-      0.26,
-      0.54,
-      1,
-    )
+    b.stone(j % 2 ? 0x777e47 : 0x666d42, [b.rand() * 6 - 3, -10.04, 2.92 + b.rand() * 3.43], {
+      size: [0.67, 0.26, 0.54],
+      detail: 1,
+    })
   b.mount(p, 'Talus du ravin')
   recline(actor(p, 0, -0.66, 4.14, 0.44), -9.85)
   recline(actor(p, 1, 0.63, 4.61, -0.58), -9.85)
 }
 export function mirror(p: O) {
   const b = new B()
-  b.post(brass, 0, 0, 0, 0.15, 0.04, 0.15, [pi / 2, 0, 0])
+  b.post(brass, [0, 0, 0], { radius: 0.15, height: 0.04, top: 0.15, rotation: [pi / 2, 0, 0] })
   for (const s of [-1, 1]) {
-    b.post(0xbde2de, 0, 0, s * 0.023, 0.133, 0.009, 0.133, [pi / 2, 0, 0])
-    b.block(0xe4faf6, -0.042, 0.037, s * 0.029, 0.023, 0.146, 0.002, [0, 0, -0.52])
-    b.block(0xe4faf6, -0.006, 0.032, s * 0.029, 0.008, 0.148, 0.002, [0, 0, -0.52])
+    b.post(0xbde2de, [0, 0, s * 0.023], {
+      radius: 0.133,
+      height: 0.009,
+      top: 0.133,
+      rotation: [pi / 2, 0, 0],
+    })
+    b.block(0xe4faf6, [-0.042, 0.037, s * 0.029], {
+      size: [0.023, 0.146, 0.002],
+      rotation: [0, 0, -0.52],
+    })
+    b.block(0xe4faf6, [-0.006, 0.032, s * 0.029], {
+      size: [0.008, 0.148, 0.002],
+      rotation: [0, 0, -0.52],
+    })
   }
-  b.post(wood, 0, -0.232, 0, 0.026, 0.24)
-  for (const y of [-0.157, -0.328, -0.351]) b.post(brass, 0, y, 0, 0.031, 0.015)
+  b.post(wood, [0, -0.232, 0], { radius: 0.026, height: 0.24 })
+  for (const y of [-0.157, -0.328, -0.351])
+    b.post(brass, [0, y, 0], { radius: 0.031, height: 0.015 })
   return b.mount(p, 'Miroir de poche')
 }
 export function riders(p: O, mode: number) {
@@ -249,11 +285,14 @@ export function riders(p: O, mode: number) {
   if (mode === 0) elder(p, -1.84, 0.92, 1.74)
   if (mode === 1) {
     const b = new B()
-    b.block(linen, 0, 0, 0, 0.51, 0.015, 0.32)
-    for (let i = 0; i < 8; i++) b.block(wood, -0.113, 0.011, -0.11 + 0.03 * i, 0.164, 0.004, 0.004)
+    b.block(linen, [0, 0, 0], { size: [0.51, 0.015, 0.32] })
+    for (let i = 0; i < 8; i++)
+      b.block(wood, [-0.113, 0.011, -0.11 + 0.03 * i], { size: [0.164, 0.004, 0.004] })
     for (let i = 0; i < 7; i++)
-      b.block(red, 0.104 + 0.031 * Math.sin(i), 0.012, -0.11 + 0.03 * i, 0.017, 0.007, 0.033)
-    b.mount(p, 'Itinéraire', 0.42, 2.4, 0.41, 0.42).rotation.x = -0.62
+      b.block(red, [0.104 + 0.031 * Math.sin(i), 0.012, -0.11 + 0.03 * i], {
+        size: [0.017, 0.007, 0.033],
+      })
+    b.mount(p, 'Itinéraire', { at: [0.42, 2.4, 0.41], yaw: 0.42 }).rotation.x = -0.62
     reach(k, 'right', new T.Vector3(0.55, 2.41, 0.36), [1, -1, -1])
   }
   if (mode === 3 && f) {
@@ -280,23 +319,20 @@ export function scarlet(o: O) {
 }
 export function jar(...[p, x, y, z]: [p: O, x: number, y: number, z: number]) {
   const b = new B()
-  b.post(brass, 0, 0.011, 0, 0.137, 0.022)
+  b.post(brass, [0, 0.011, 0], { radius: 0.137, height: 0.022 })
   const pile = new B()
   for (let k = 0; k < 4; k++)
     for (let i = 0; i < 6; i++)
       pile.post(
         k % 2 ? brass : 0xe9c579,
-        0.071 * Math.sin((i * pi) / 3),
-        0.038 + k * 0.027,
-        0.071 * Math.cos((i * pi) / 3),
-        0.044,
-        0.023,
+        [0.071 * Math.sin((i * pi) / 3), 0.038 + k * 0.027, 0.071 * Math.cos((i * pi) / 3)],
+        { radius: 0.044, height: 0.023 },
       )
-  const g = b.mount(p, 'Bocal de pièces', x, y, z)
+  const g = b.mount(p, 'Bocal de pièces', { at: [x, y, z] })
   pile.mount(g, 'Monnaie dans le bocal')
   const lid = new B()
-  lid.post(wood, 0, 0.268, 0, 0.116, 0.044)
-  lid.post(brass, 0, 0.296, 0, 0.122, 0.016)
+  lid.post(wood, [0, 0.268, 0], { radius: 0.116, height: 0.044 })
+  lid.post(brass, [0, 0.296, 0], { radius: 0.122, height: 0.016 })
   lid.mount(g, 'Couvercle du bocal')
   const glass = new T.Mesh(
     new T.CylinderGeometry(0.124, 0.139, 0.256, 32),

@@ -3,10 +3,10 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performMove, tickFight } from '$lib/fighting/engine'
-  import { recordFightInjuries } from '$lib/fighting/feitanPain'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightSide, type FightState } from '$lib/fighting/types'
+  import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+  import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
   let state = fresh()
   let generation = 0

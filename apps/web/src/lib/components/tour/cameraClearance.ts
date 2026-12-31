@@ -1,4 +1,4 @@
-import type { Vec2, WallSegment } from '$lib/tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 /** First crossing along the complete shoulder offset, including the lateral shift. */
 export function cameraClearance(origin: Vec2, offset: Vec2, walls: readonly WallSegment[]) {

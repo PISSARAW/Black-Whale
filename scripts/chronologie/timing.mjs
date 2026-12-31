@@ -1,5 +1,65 @@
 import assert from 'node:assert/strict'
 import { attachReadings } from './timing-readings.mjs'
+function mmss(seconds) {
+  return Math.floor(seconds / 60) + ' min ' + String(seconds % 60).padStart(2, '0') + ' s'
+}
+function setReturnClock(rows) {
+  // Relative clock. Each boundary must leave enough time to finish the return.
+  const path = []
+  for (const id of ['398.2', '399.0', '399.1']) {
+    const t = rows.get(id).reading
+    t.relative = []
+    t.nBounds = []
+    for (let i = id === '398.2' ? 2 : 0; i < t.lines.length; i++) {
+      const [, , min, max] = t.offsets[i]
+      path.push({ t, i, min, max })
+    }
+  }
+  const fast = path.reduce((sum, p) => sum + p.min, 0),
+    slow = path.reduce((sum, p) => sum + p.max, 0)
+  const lower = Math.max(fast, 480),
+    upper = Math.min(slow, 720)
+  assert(lower <= upper)
+  let prefixMin = 0,
+    prefixMax = 0
+  const note =
+    'Tome 38, p. 190 · N = départ de Nobunaga au seuil de la 3101. Son absence dure « une dizaine de minutes ». Je teste une marge de deux minutes dans les deux sens. Sans cette indication, les gestes et dialogues donnent ' +
+    mmss(Math.floor(fast)) +
+    ' à ' +
+    mmss(Math.ceil(slow)) +
+    '. Le scénario compatible dure ' +
+    mmss(Math.floor(lower)) +
+    ' à ' +
+    mmss(Math.ceil(upper)) +
+    '. Chaque étape laisse assez de temps pour les suivantes. N reste indépendant de l’heure de bord et du T local de chaque extrait.'
+  for (const { t, i, min, max } of path) {
+    const lo = Math.max(prefixMin, lower - (slow - prefixMax))
+    prefixMin += min
+    prefixMax += max
+    const hi = Math.min(prefixMax, upper - (fast - prefixMin))
+    assert(lo <= hi + 1e-6)
+    t.nBounds[i] = [Math.floor(lo + 1e-6), Math.ceil(hi - 1e-6)]
+    t.relative[i] =
+      'N + ' + mmss(Math.max(0, Math.floor(lo + 1e-6))) + ' à ' + mmss(Math.ceil(hi - 1e-6))
+    t.relativeNote = note
+  }
+  const reunion = rows.get('400.0').reading
+  reunion.relativeNote = note
+  reunion.relative = []
+  reunion.relative[2] =
+    'Retrouvailles · N + ' + mmss(Math.floor(lower)) + ' à ' + mmss(Math.ceil(upper))
+}
+
+function setElapsedTimes(rows) {
+  // A relative clock survives a missing time of day. It covers the excerpt only.
+  for (const { reading: t } of rows.values())
+    if (t) {
+      t.elapsed = t.offsets.map(([lo, hi, , b]) =>
+        b === 0 ? 'Hors cumul' : 'T + ' + mmss(Math.floor(lo)) + ' à ' + mmss(Math.ceil(hi + b)),
+      )
+    }
+}
+
 export function attachTiming(rows) {
   attachReadings(rows)
   for (const id of ['373.0', '373.1']) {
@@ -220,53 +280,7 @@ export function attachTiming(rows) {
     ],
     elapsed('376.5', '376.6'),
   ])
-  // Relative clock. Each boundary must leave enough time to finish the return.
-  const path = []
-  for (const id of ['398.2', '399.0', '399.1']) {
-    const t = rows.get(id).reading
-    t.relative = []
-    t.nBounds = []
-    for (let i = id === '398.2' ? 2 : 0; i < t.lines.length; i++) {
-      const [, , min, max] = t.offsets[i]
-      path.push({ t, i, min, max })
-    }
-  }
-  const fast = path.reduce((sum, p) => sum + p.min, 0),
-    slow = path.reduce((sum, p) => sum + p.max, 0)
-  const lower = Math.max(fast, 480),
-    upper = Math.min(slow, 720)
-  assert(lower <= upper)
-  let prefixMin = 0,
-    prefixMax = 0
-  function mmss(seconds) {
-    return Math.floor(seconds / 60) + ' min ' + String(seconds % 60).padStart(2, '0') + ' s'
-  }
-  const note =
-    'Tome 38, p. 190 · N = départ de Nobunaga au seuil de la 3101. Son absence dure « une dizaine de minutes ». Je teste une marge de deux minutes dans les deux sens. Sans cette indication, les gestes et dialogues donnent ' +
-    mmss(Math.floor(fast)) +
-    ' à ' +
-    mmss(Math.ceil(slow)) +
-    '. Le scénario compatible dure ' +
-    mmss(Math.floor(lower)) +
-    ' à ' +
-    mmss(Math.ceil(upper)) +
-    '. Chaque étape laisse assez de temps pour les suivantes. N reste indépendant de l’heure de bord et du T local de chaque extrait.'
-  for (const { t, i, min, max } of path) {
-    const lo = Math.max(prefixMin, lower - (slow - prefixMax))
-    prefixMin += min
-    prefixMax += max
-    const hi = Math.min(prefixMax, upper - (fast - prefixMin))
-    assert(lo <= hi + 1e-6)
-    t.nBounds[i] = [Math.floor(lo + 1e-6), Math.ceil(hi - 1e-6)]
-    t.relative[i] =
-      'N + ' + mmss(Math.max(0, Math.floor(lo + 1e-6))) + ' à ' + mmss(Math.ceil(hi - 1e-6))
-    t.relativeNote = note
-  }
-  const reunion = rows.get('400.0').reading
-  reunion.relativeNote = note
-  reunion.relative = []
-  reunion.relative[2] =
-    'Retrouvailles · N + ' + mmss(Math.floor(lower)) + ' à ' + mmss(Math.ceil(upper))
+  setReturnClock(rows)
   chain(
     '380.12',
     [
@@ -424,46 +438,47 @@ export function attachTiming(rows) {
     ],
   ])
 
-  for (const id of ['376.1', '376.2', '376.3']) {
-    const end = rows.get('376.' + (Number(id.at(-1)) + 1))
-    const m = id === '376.3' ? rows.get('376.0') : end.model
-    backfill(id, m.lo, m.hi)
-  }
-  for (const id of [
-    '365.1',
-    '369.4',
-    '369.6',
-    '370.0',
-    '370.1',
-    '370.2',
-    '376.5',
-    '376.6',
-    '383.0',
-    '383.1',
-    '383.2',
-    '383.3',
-    '383.4',
-    '383.6',
-    '385.2',
-    '389.2',
-  ]) {
-    const { reading: t, model: m } = rows.get(id)
-    t.clock = t.offsets.map(([lo, hi, , b]) => [Math.floor(m.lo + lo), Math.ceil(m.hi + hi + b)])
-  }
-  for (const row of [snakes, solo])
-    row.reading.clock = row.reading.lines.map(() => [row.model.lo, row.model.hi + row.reading.max])
-  const theta = corridor.reading
-  theta.clock = theta.offsets.map(([lo, hi, , b], k) =>
-    k < 4
-      ? [Math.floor(radioLo - introHi + lo), Math.ceil(radioHi - introLo + hi + b)]
-      : [Math.floor(radioLo + lo - introLo), Math.ceil(radioHi + hi - introHi + b)],
-  )
-  theta.clock[4] = salon.reading.clock[i]
-  // A relative clock survives a missing time of day. It covers the excerpt only.
-  for (const { reading: t } of rows.values())
-    if (t) {
-      t.elapsed = t.offsets.map(([lo, hi, , b]) =>
-        b === 0 ? 'Hors cumul' : 'T + ' + mmss(Math.floor(lo)) + ' à ' + mmss(Math.ceil(hi + b)),
-      )
+  function setExcerptClocks() {
+    for (const id of ['376.1', '376.2', '376.3']) {
+      const end = rows.get('376.' + (Number(id.at(-1)) + 1))
+      const m = id === '376.3' ? rows.get('376.0') : end.model
+      backfill(id, m.lo, m.hi)
     }
+    for (const id of [
+      '365.1',
+      '369.4',
+      '369.6',
+      '370.0',
+      '370.1',
+      '370.2',
+      '376.5',
+      '376.6',
+      '383.0',
+      '383.1',
+      '383.2',
+      '383.3',
+      '383.4',
+      '383.6',
+      '385.2',
+      '389.2',
+    ]) {
+      const { reading: t, model: m } = rows.get(id)
+      t.clock = t.offsets.map(([lo, hi, , b]) => [Math.floor(m.lo + lo), Math.ceil(m.hi + hi + b)])
+    }
+    for (const row of [snakes, solo])
+      row.reading.clock = row.reading.lines.map(() => [
+        row.model.lo,
+        row.model.hi + row.reading.max,
+      ])
+    const theta = corridor.reading
+    theta.clock = theta.offsets.map(([lo, hi, , b], k) =>
+      k < 4
+        ? [Math.floor(radioLo - introHi + lo), Math.ceil(radioHi - introLo + hi + b)]
+        : [Math.floor(radioLo + lo - introLo), Math.ceil(radioHi + hi - introHi + b)],
+    )
+    theta.clock[4] = salon.reading.clock[i]
+  }
+
+  setExcerptClocks()
+  setElapsedTimes(rows)
 }

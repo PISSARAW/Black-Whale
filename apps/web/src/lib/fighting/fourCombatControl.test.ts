@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { performMove, performAuraAttack } from './engine'
+import { performMove, performAuraAttack } from '@black-whale/clash/engine'
 import { multiDuel, multiCommand, multiFrames, multiActive } from './fourCombatTestKit'
-import { resolveFightImpacts } from './combatImpact'
-import { advanceConditionedNeedles } from './illumiConditioning'
-import { advanceIllumiMask } from './illumiMask'
-import { battleAppearance } from './battleCantabileRules'
-import { emptyBattleCantabile, BATTLE_MOVES } from './battleCantabileTypes'
-import { advanceBattleCantabile } from './battleCantabileFrame'
-import { privatePvpState } from './pvp/view'
-import { advanceGumHeart } from './hisokaHeart'
-import { recordFightDeath, resolvePostMortemDeaths, type FightDeathCause } from './fightDeaths'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { advanceConditionedNeedles } from '@black-whale/clash/illumiConditioning'
+import { advanceIllumiMask } from '@black-whale/clash/illumiMask'
+import { battleAppearance } from '@black-whale/clash/battleCantabileRules'
+import { emptyBattleCantabile, BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+import { advanceBattleCantabile } from '@black-whale/clash/battleCantabileFrame'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { advanceGumHeart } from '@black-whale/clash/hisokaHeart'
+import {
+  recordFightDeath,
+  resolvePostMortemDeaths,
+  type FightDeathCause,
+} from '@black-whale/clash/fightDeaths'
 
 describe('four-plus encounters: physical identity, autonomy and post-mortem orders', () => {
   it('implants a removable conditioning needle through a real skull hit, without making Needle People', () => {

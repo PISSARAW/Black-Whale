@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { bindBiohazard } from './biohazardCapture'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { bindBiohazard } from '@black-whale/clash/biohazardCapture'
 import { biohazardDeviceAi } from './biohazardDeviceAi'
-import { EMPTY_INPUT, type FightState, type FightSide } from './types'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
 
 function captured(side: FightSide = 'player'): FightState {
   const target = side === 'player' ? 'opponent' : 'player'

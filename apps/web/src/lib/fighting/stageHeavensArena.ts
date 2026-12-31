@@ -1,9 +1,9 @@
 import { batchSeatedCrowd } from './staticCrowd'
 import type * as Three from 'three'
-import { createCrowd } from './heavensDeathMatch/crowd/create'
+import { createCrowd } from '@black-whale/clash/heavensDeathMatch/crowd/create'
 import { buildCrowdScene } from './heavensDeathMatch/render/crowdScene'
 import type { StageBackgroundContext } from './stageBackgroundTypes'
-import { sceneryBox, type FightScenery, type SceneryKit } from './stageKit'
+import { sceneryBox, type FightScenery, type SceneryKit } from '@black-whale/clash/stageKit'
 import {
   BALCONY,
   PIT,
@@ -13,7 +13,7 @@ import {
   TIERS,
   TIER_DEPTH,
   TIER_RISE,
-} from './heavensArenaLayout'
+} from '@black-whale/clash/heavensArenaLayout'
 
 /**
  * The Heavens Arena ring: a raised stone platform under spotlights, with the

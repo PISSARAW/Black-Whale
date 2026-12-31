@@ -1,7 +1,7 @@
 import { spaceAt, type TierPlan } from './blueprint'
 import { pointInPolygon, structureFootprint, blocksTheFloor } from './geometry'
 import { VISITOR_RADIUS } from './navigation'
-import type { Space, Vec2, WallSegment } from './types'
+import type { Space, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 export const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const OFFSETS = [-1, 0, 1]

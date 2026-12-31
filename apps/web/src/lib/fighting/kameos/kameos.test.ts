@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, tickFight } from '../engine'
-import { fightReplayHash } from '../fightReplayHash'
-import { fightFormat } from '../formats'
-import { EMPTY_INPUT } from '../types'
-import type { FightState } from '../types'
-import { kameoOnStage, kameoSlot, withKameos } from './state'
-import type { KameoSlot } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { fightFormat } from '@black-whale/clash/formats'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { FightState } from '@black-whale/clash/types'
+import { kameoOnStage, kameoSlot, withKameos } from '@black-whale/clash/kameos/state'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 function play(state: FightState, frames: number): FightState {
   let next = beginFight(state)

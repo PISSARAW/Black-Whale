@@ -9,13 +9,13 @@
   import { tick } from 'svelte'
   import FightScene from '../../src/lib/components/fighting/FightScene.svelte'
   import FightHud from '../../src/lib/components/fighting/FightHud.svelte'
-  import { nenStatus } from '../../src/lib/fighting/nen'
+  import { nenStatus } from '@black-whale/clash/nen'
   import SolarStatus from './SolarStatus.svelte'
   import { showcaseStageName } from './showcaseLabels'
   import { renderShowcaseAudio } from './audio'
   import { captureShowcaseScene } from './showcaseSceneCapture'
   import CloseupOverlay from './CloseupOverlay.svelte'
-  import { fighterDefinition } from '../../src/lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
 
   const {
     film,

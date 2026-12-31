@@ -5,8 +5,8 @@
   import { createBashoFilm } from './bashoFatalityFilm'
   import { BASHO_DURATION, BASHO_TIMING as T } from '../../src/lib/fighting/victory/bashoTrack'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   const query = new URLSearchParams(location.search)
   const target = FIGHTING_ROSTER.find((f) => f.id === query.get('target'))?.id ?? 'yokotani'
   const stageId = FIGHT_STAGES.find((stage) => stage.id === query.get('stage'))?.id ?? 'whale-hold'

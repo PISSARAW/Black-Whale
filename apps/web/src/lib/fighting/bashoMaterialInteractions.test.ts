@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight, performAuraAttack, performMove } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { updateEntity } from './preparationWorld'
+import {
+  beginFight,
+  createFight,
+  tickFight,
+  performAuraAttack,
+  performMove,
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { advanceWeakSpirits } from './bashoWard'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_ATTESTED_POEMS, type BashoEffect } from './bashoPoem'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { advanceWeakSpirits } from '@black-whale/clash/bashoWard'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { BASHO_ATTESTED_POEMS, type BashoEffect } from '@black-whale/clash/bashoPoem'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 function setup(player: FighterId = 'chrollo'): FightState {
   const base = beginFight(
     createFight(player, 'hisoka', {

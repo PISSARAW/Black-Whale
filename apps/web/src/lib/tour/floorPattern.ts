@@ -6,7 +6,7 @@
  * geometric training floor and Halkenburg's broad tiled reception room.
  */
 import { plateSeams } from './geometry'
-import type { Polygon, Space, Vec2 } from './types'
+import type { Polygon, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type FloorPatternKind = 'geometric-inlay' | 'radial-deck' | 'floorboards' | 'tile' | 'plain'
 

@@ -53,11 +53,11 @@ describe('Cinema collections', () => {
       const body = await catalogue(path)
       for (const label of Object.values(collections)) expect(body).toContain(label[locale])
       const ids = new Set<string>()
-      for (const film of FILMS) {
+      async function checkFilm(film: (typeof FILMS)[number]) {
         const href = path + '/' + film.slug
         expect(body).toContain('href="' + href + '"')
         const release = PUBLISHED_RELEASES[film.slug]
-        if (!release) continue
+        if (!release) return
         expect(existsSync('static' + filmPoster(film))).toBe(true)
         const url = visit(href)
         const data = await detail({
@@ -67,33 +67,11 @@ describe('Cinema collections', () => {
         } as unknown as Parameters<typeof detail>[0])
         const html = render(Detail, { props: { data: data as FilmData } })
         const prefix = locale === 'fr' ? '/fr' : ''
-        for (const item of connections(film))
-          expect(html.body).toContain('href="' + prefix + item.path + '"')
-        expect(html.head).toContain('VideoObject')
-        expect(html.head).toContain('type="text/markdown"')
-        expect(html.head).toContain('"@type":"Question"')
-        expect(html.head).toContain(url.origin + url.pathname + '#qa-watch')
-        expect(html.body).toContain('id="qa-watch"')
-        expect(html.body).toContain(url.origin + url.pathname + '/source.md')
-        expect(html.body).not.toContain('<iframe')
-        expect(
-          html.body.match(/<a [^>]*href="https:\/\/www\.youtube-nocookie\.com\/embed\//g),
-        ).toHaveLength(1)
-        expect(html.body).toContain(
-          locale === 'fr' ? 'aria-label="Lancer la lecture · ' : 'aria-label="Play · ',
-        )
-        expect(html.body).toContain('src="' + filmPoster(film) + '"')
-        if (film.slug === 'morenas-game') {
-          expect(html.body).toContain('/cinema/subtitles/niveau-zero.fr.vtt')
-          expect(html.body).toContain('/cinema/subtitles/niveau-zero.en.vtt')
-          expect(html.head).toContain(locale === 'fr' ? 'Borksen a disparu' : 'Borksen')
-          expect(html.body).toContain('?t=5#watch')
-          expect(html.head).toContain('"transcript":')
-        } else expect(html.body).not.toContain('id="transcript"')
+        verifyFilmDetails(film, html, url)
         if (!release.film && release.trailer) {
           expect(html.body).toContain('/embed/' + release.trailer.id)
           ids.add(release.trailer.id)
-          continue
+          return
         }
         if (!release.film) throw new Error('Missing primary video')
         expect(html.body).toContain('/embed/' + release.film.id)
@@ -129,6 +107,39 @@ describe('Cinema collections', () => {
           }
         }
       }
+
+      function verifyFilmDetails(
+        film: (typeof FILMS)[number],
+        html: { body: string; head: string },
+        url: URL,
+      ) {
+        const prefix = locale === 'fr' ? '/fr' : ''
+        for (const item of connections(film))
+          expect(html.body).toContain('href="' + prefix + item.path + '"')
+        expect(html.head).toContain('VideoObject')
+        expect(html.head).toContain('type="text/markdown"')
+        expect(html.head).toContain('"@type":"Question"')
+        expect(html.head).toContain(url.origin + url.pathname + '#qa-watch')
+        expect(html.body).toContain('id="qa-watch"')
+        expect(html.body).toContain(url.origin + url.pathname + '/source.md')
+        expect(html.body).not.toContain('<iframe')
+        expect(
+          html.body.match(/<a [^>]*href="https:\/\/www\.youtube-nocookie\.com\/embed\//g),
+        ).toHaveLength(1)
+        expect(html.body).toContain(
+          locale === 'fr' ? 'aria-label="Lancer la lecture · ' : 'aria-label="Play · ',
+        )
+        expect(html.body).toContain('src="' + filmPoster(film) + '"')
+        if (film.slug === 'morenas-game') {
+          expect(html.body).toContain('/cinema/subtitles/niveau-zero.fr.vtt')
+          expect(html.body).toContain('/cinema/subtitles/niveau-zero.en.vtt')
+          expect(html.head).toContain(locale === 'fr' ? 'Borksen a disparu' : 'Borksen')
+          expect(html.body).toContain('?t=5#watch')
+          expect(html.head).toContain('"transcript":')
+        } else expect(html.body).not.toContain('id="transcript"')
+      }
+
+      for (const film of FILMS) await checkFilm(film)
       expect(ids.size).toBe(32)
     },
   )

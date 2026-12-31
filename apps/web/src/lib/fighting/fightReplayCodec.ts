@@ -1,16 +1,16 @@
 import { SCENARIO_RESOURCE_IDS } from './preparationResources'
 import { parseDeathMatchOptions } from './heavensDeathMatch/optionsCodec'
-import { FIGHTING_ROSTER } from './roster'
-import { decodeFightSnapshot } from './fightReplaySnapshot'
-import { readPanelReplayCommand } from './fightReplayPanels'
-import { FIGHT_STAGES } from './stages'
-import { FIGHT_FORMATS } from './formats'
-import { createFightEnvironment } from './fightEnvironment'
-import { parseDoorFramePicks } from './voconteDoorSites'
-import { validInjuryPreparation } from './injuryPreparation'
-import { parseHinrighKit } from './hinrighKit'
-import type { FightPreparation } from './preparationTypes'
-import { REPLAY_INPUT_MASK } from './fightReplayInput'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { readPanelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import { FIGHT_FORMATS } from '@black-whale/clash/formats'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { parseDoorFramePicks } from '@black-whale/clash/voconteDoorSites'
+import { validInjuryPreparation } from '@black-whale/clash/injuryPreparation'
+import { parseHinrighKit } from '@black-whale/clash/hinrighKit'
+import type { FightPreparation } from '@black-whale/clash/preparationTypes'
+import { REPLAY_INPUT_MASK } from '@black-whale/clash/fightReplayInput'
 import {
   MAX_REPLAY_BYTES,
   MAX_REPLAY_PACKETS,
@@ -21,7 +21,7 @@ import {
   type ReplayCommand,
   type ReplayPacket,
   type ReplaySetup,
-} from './fightReplayTypes'
+} from '@black-whale/clash/fightReplayTypes'
 
 const fail = (): never => {
   throw new Error('invalid-replay')

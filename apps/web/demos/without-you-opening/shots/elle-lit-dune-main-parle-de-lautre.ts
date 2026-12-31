@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { ease } from '../cast'
 import { frame, v } from '../escapeCamera'
 import { type MouthAt } from '../passage'

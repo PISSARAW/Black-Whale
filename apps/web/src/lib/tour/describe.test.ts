@@ -9,7 +9,7 @@ import {
   type RoomWords,
 } from './describe'
 import { placeOf, type Naming } from './search'
-import type { StructureKind } from './types'
+import type { StructureKind } from '@black-whale/scene-kit/tour/types'
 
 const ship = buildShip()
 

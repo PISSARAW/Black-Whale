@@ -12,7 +12,7 @@ import type { Material } from 'three'
 import type { VictoryContext } from './types'
 import type { kallutoVictoryPose } from './kallutoPose'
 import { KALLUTO_END, KALLUTO_SHRED } from './kallutoPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function slicedMaterial(source: Material) {
   return new ShaderMaterial({

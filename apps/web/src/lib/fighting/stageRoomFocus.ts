@@ -1,5 +1,5 @@
 import type { TierPlan } from '../tour/blueprint'
-import type { Structure, Vec2 } from '../tour/types'
+import type { Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const weighted = (items: readonly Structure[], weight: number): Vec2[] =>
   items.flatMap(({ at }) => Array.from({ length: weight }, () => at))

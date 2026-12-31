@@ -6,13 +6,13 @@ import {
   tickFight,
   nextRound,
   performAuraAttack,
-} from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { ILLUMI_UNPINNED_FRAMES } from './illumiDisguise'
-import { reconcileIllumiFaces } from './illumiDisguiseClock'
-import { EMPTY_INPUT, type FightState, type FightSide } from './types'
-import { privatePvpState } from './pvp/view'
-import { beginCatsName } from './camillaCat'
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { ILLUMI_UNPINNED_FRAMES } from '@black-whale/clash/illumiDisguise'
+import { reconcileIllumiFaces } from '@black-whale/clash/illumiDisguiseClock'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { beginCatsName } from '@black-whale/clash/camillaCat'
 
 function ready(side: FightSide = 'player'): FightState {
   const state = beginFight(

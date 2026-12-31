@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
+import { createFightState } from '@black-whale/clash/fightState'
 import {
   animateKurapikaGoldenHeavyIdentity,
   goldenHeavySecondary,
-} from './kurapikaGoldenHeavyIdentity'
+} from '@black-whale/clash/kurapikaGoldenHeavyIdentity'
 
 function attacking(frame: number) {
   const fighter = createFightState('kurapika', 'hisoka').player

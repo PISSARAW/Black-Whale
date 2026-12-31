@@ -1,19 +1,25 @@
 import { startTeamFight, createTeamFight, requestTeamAssist, tickTeamFight } from './teamMatch'
 import { protectiveRelay } from './protectiveRelay'
-import { performOpponentArsenalMove } from './arsenalAiNen'
-import { moveForSlot } from './movesets'
+import { performOpponentArsenalMove } from '@black-whale/clash/arsenalAiNen'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { encounterChoices, encounterStep } from './encounterDecisions'
-import { encounterTiming } from './encounterRhythm'
-import { planOpponentNen } from './opponentNenPlan'
-import { chooseMovesetAttack } from './movesetAi'
-import { createPredatorState } from './predatorTypes'
-import { emptyPredatorSheet } from './predatorSheet'
-import { fightImpactPunctuation } from './fightImpactPunctuation'
-import { fightSituation } from './fightSituationalExpressions'
-import { combatRoute } from './combatRoutes'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { encounterChoices, encounterStep } from '@black-whale/clash/encounterDecisions'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import { planOpponentNen } from '@black-whale/clash/opponentNenPlan'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { createPredatorState } from '@black-whale/clash/predatorTypes'
+import { emptyPredatorSheet } from '@black-whale/clash/predatorSheet'
+import { fightImpactPunctuation } from '@black-whale/clash/fightImpactPunctuation'
+import { fightSituation } from '@black-whale/clash/fightSituationalExpressions'
+import { combatRoute } from '@black-whale/clash/combatRoutes'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 const group = ['mizaistom', 'rihan', 'camilla', 'lynch', 'bill'] as const
 function duel(id: FighterId, other: FighterId = 'hisoka', facing: 1 | -1 = -1) {

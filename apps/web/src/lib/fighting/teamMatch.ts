@@ -1,23 +1,29 @@
 import { protectiveRelay } from './protectiveRelay'
-import { beginFight, createFight, nextRound, performMove, tickFight } from './engine'
-import { prepareMusseHistory } from './benjaminMusseScenario'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { prepareMusseHistory } from '@black-whale/clash/benjaminMusseScenario'
 import { teamAssistBlock } from './teams/availability'
-import { nextTeamIndex } from './teams/next'
-import { carryTeamTerrain } from './teams/terrain'
+import { nextTeamIndex } from '@black-whale/clash/teams/next'
+import { carryTeamTerrain } from '@black-whale/clash/teams/terrain'
 import { validTeamRoster } from './teams/draft'
-import { settleTeamBodyOutcome } from './teamOutcome'
-import { nextSoulTeamRound } from './halkenburgSoulTeams'
-import { FIXED_STEP } from './fightClock'
+import { settleTeamBodyOutcome } from '@black-whale/clash/teamOutcome'
+import { nextSoulTeamRound } from '@black-whale/clash/halkenburgSoulTeams'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
 import {
   EMPTY_INPUT,
   type FighterId,
   type FightInput,
   type FightSide,
   type FightState,
-} from './types'
-import { type TeamMatch, type TeamSeat } from './teamTypes'
-import { atTeamGate, teamEntry, teamRelayReady } from './teamRelayRules'
-import type { FightEnvironment } from './fightEnvironment'
+} from '@black-whale/clash/types'
+import { type TeamMatch, type TeamSeat } from '@black-whale/clash/teamTypes'
+import { atTeamGate, teamEntry, teamRelayReady } from '@black-whale/clash/teamRelayRules'
+import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
 
 const SIDES = ['player', 'opponent'] as const
 const other = (side: FightSide): FightSide => (side === 'player' ? 'opponent' : 'player')

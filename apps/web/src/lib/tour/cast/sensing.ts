@@ -27,7 +27,7 @@
  *   visitor: a sweep is not sight. Marking the room is a trace one leaves.
  */
 import { detectWithEn, type NenTechniqueState } from '@black-whale/nen-engine'
-import type { Vec2 } from '../types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Post } from './types'
 
 /** What one sweep returned: an aura, or only a body with nothing on it. */

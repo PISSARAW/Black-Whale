@@ -1,11 +1,11 @@
 <script lang="ts">
   import { fightSpecialPresentation } from '$lib/fighting/fightSpecialPresentation'
-  import { finisherReady } from '$lib/fighting/movesets'
-  import { visibleCommandFeedback } from '$lib/fighting/commandFeedback'
+  import { finisherReady } from '@black-whale/clash/movesets'
+  import { visibleCommandFeedback } from '@black-whale/clash/commandFeedback'
   import { commandFeedbackText } from '$lib/fighting/commandFeedbackText'
   import type { FightHudMode } from '$lib/fighting/perception/hudMode'
   import { activeAnalystCue } from '$lib/fighting/perception/analystCue'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let hudMode: FightHudMode = 'omniscient'

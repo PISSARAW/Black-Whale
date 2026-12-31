@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { avenuePoint, cityAvenues, type CityAvenue } from '../cityAvenues'
 import { coastDistance, lakeDistance } from '../terrainField'
-import { box, guideSign } from './props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { groundHeight, worldPoint } from './terrainSurface'
 
 const paving = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94 })

@@ -1,4 +1,4 @@
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 export function lastContactProof(states: FightState[]) {
   const firstSun = states.findIndex((s) => s.player.hatsuEffects.sunMark > 0)
   const lastSun = states.findLastIndex((s) => s.player.hatsuEffects.sunMark > 0)

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { createFastController } from './execution'
 import { createQwenDuel } from './duel'
 import { observeCombat, supportsQwenDuel } from './observation'
-import { parseTacticalPlan } from './protocol'
-import type { TacticalPlan, TacticalReply } from './protocol'
+import { parseTacticalPlan } from '@black-whale/clash/qwen/protocol'
+import type { TacticalPlan, TacticalReply } from '@black-whale/clash/qwen/protocol'
 
 const plan: TacticalPlan = { goal: 'pressure', nen: 'ten', move: 'neutralSpecial' }
 const reply: TacticalReply = { plan, model: 'qwen-test', requestId: 'actual-reply', elapsedMs: 100 }

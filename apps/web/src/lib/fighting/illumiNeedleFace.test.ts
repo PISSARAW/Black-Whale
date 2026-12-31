@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { nextRound } from './engine'
-import { attackData } from './frameData'
-import { canAct } from './fightActorState'
+import { nextRound } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { canAct } from '@black-whale/clash/fightActorState'
 import {
   needleFaceSetup,
   needleCommand,
   needleFrames,
   beginNeedleFace,
 } from './illumiNeedleFaceTestSetup'
-import { EMPTY_INPUT, type FightSide } from './types'
-import { applyAuraContext } from './nen'
-import { privatePvpState } from './pvp/view'
+import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 
 describe('Illumi’s three forehead needles are distinct from Needle People', () => {
   it.each<FightSide>(['player', 'opponent'])(

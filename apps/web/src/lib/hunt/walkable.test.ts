@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { SurfaceWalker } from '../tour/SurfaceWalker'
 import type { TierPlan } from '../tour/blueprint'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { buildArena, huntShip, HUNT_TERRAINS } from './arena'
 import { buildNavGraph } from './navmesh'
 import { distance, roomAnchor, walkableRoute } from './walkable'

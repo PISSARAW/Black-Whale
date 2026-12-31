@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { localToHead, reachVictoryHand } from './pose'
 import { nativeVictoryFall } from './nativeFall'
 import { hisokaVictimPanic, hisokaVictimRetreat, HISOKA_FEAR_DEATH } from './hisokaFearPanic'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 export { HISOKA_FEAR_DEATH } from './hisokaFearPanic'
 export function hisokaFearPose(context: VictoryContext) {
   const { hero, age } = context

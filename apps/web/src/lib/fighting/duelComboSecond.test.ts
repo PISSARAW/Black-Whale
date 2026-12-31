@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
 import { routeStepHits } from './combatRouteContacts'
-import { combatRouteAction, combatRouteInput, createCombatRouteFight } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { moveForSlot } from './movesets'
-import { canStartFighterAttack } from './fighterAttacks'
-import { comboChoices } from './comboChoices'
+import {
+  combatRouteAction,
+  combatRouteInput,
+  createCombatRouteFight,
+} from '@black-whale/clash/combatRouteFight'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { comboChoices } from '@black-whale/clash/comboChoices'
 import { createCombatSchool, advanceCombatSchool } from './combatSchool'
 import { createFightMatchRuntime } from './fightMatchRuntime'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 const FIGHTERS = ['machi', 'biscuit', 'franklin', 'hanzo'] as const
 function tick(state: FightState) {

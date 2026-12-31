@@ -1,5 +1,5 @@
 import { CASINO_STAIR_LANDING, CASINO_STAIR_ROOM } from './casinoLayout'
-import type { Doorway, Link, Space, Vec2 } from './types'
+import type { Doorway, Link, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const SPIRAL_UPPER: Vec2 = [-48.42, 54.25]
 export const SPIRAL_LOWER: Vec2 = [-48.42, 52.05]

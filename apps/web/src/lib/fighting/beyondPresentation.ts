@@ -1,5 +1,5 @@
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import type { FightState } from './types'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import type { FightState } from '@black-whale/clash/types'
 
 /** L retains the physical charge; the actual curse is explained separately by OutsideDuelStatus. */
 export function beyondPhysicalPresentation(state: FightState, language: 'fr' | 'en') {

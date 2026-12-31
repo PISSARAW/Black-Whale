@@ -1,20 +1,30 @@
-import { createMelodyVoices } from './melody'
+import { createMelodyVoices } from '@black-whale/clash/audio/melody'
 import { createBonolenovVoices } from './bonolenov'
 import { NEN_PRESENTATION } from '@black-whale/nen-engine'
-import { sharedAudioContext } from '$lib/audio/context'
-import type { ArcadeFighter, FightSide, FightState } from '../types'
-import { saiyuAudioEnabled } from '../saiyuSenses'
-import { activeSoundNen, fightSoundEvents, newSoundRound, type FightSoundEvent } from './events'
+import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import { saiyuAudioEnabled } from '@black-whale/clash/saiyuSenses'
+import {
+  activeSoundNen,
+  fightSoundEvents,
+  newSoundRound,
+  type FightSoundEvent,
+} from '@black-whale/clash/audio/events'
 import { createClashMusic, stageMusicUrl } from './clashMusic'
-import { continuousVoice, createFightMix, type ContinuousVoice, type FightMix } from './mixer'
+import {
+  continuousVoice,
+  createFightMix,
+  type ContinuousVoice,
+  type FightMix,
+} from '@black-whale/clash/audio/mixer'
 import { createBoardVoice, playCombatVoice } from './combatDialogue'
 import type { VoiceLocale } from './speechSamples'
 import { playFightSound } from './play'
 import { FIGHTER_SOUNDS } from './profiles'
-import { combatPressure } from './stages'
+import { combatPressure } from '@black-whale/clash/audio/stages'
 
-import type { CombatVoiceStyle, FightAudioSettings } from './settings'
-export { DEFAULT_FIGHT_AUDIO, type FightAudioSettings } from './settings'
+import type { CombatVoiceStyle, FightAudioSettings } from '@black-whale/clash/audio/settings'
+export { DEFAULT_FIGHT_AUDIO, type FightAudioSettings } from '@black-whale/clash/audio/settings'
 
 export interface FightAudioDirector {
   update: (

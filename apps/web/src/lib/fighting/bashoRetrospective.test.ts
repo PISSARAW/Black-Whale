@@ -1,22 +1,37 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, tickFight, performAuraAttack, performAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_ATTESTED_POEMS, bashoEffectPoem, type BashoEffect } from './bashoPoem'
-import { performArsenalCommand, arsenalOptions } from './retrospectiveArsenal'
-import { bashoArsenalAi } from './bashoArsenalAi'
-import { createCinematicPropsScene } from './cinematicPropsScene'
-import { createBashoSupportScene } from './bashoSupportScene'
-import { advanceBashoWardClocks } from './bashoWard'
-import { toggleEmperorTime } from './kurapikaActions'
-import { speakPaperWords } from './kallutoListening'
-import { privatePvpState } from './pvp/view'
+import {
+  beginFight,
+  createFight,
+  tickFight,
+  performAuraAttack,
+  performAttack,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import {
+  BASHO_ATTESTED_POEMS,
+  bashoEffectPoem,
+  type BashoEffect,
+} from '@black-whale/clash/bashoPoem'
+import { performArsenalCommand, arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { bashoArsenalAi } from '@black-whale/clash/bashoArsenalAi'
+import { createCinematicPropsScene } from '@black-whale/clash/cinematicPropsScene'
+import { createBashoSupportScene } from '@black-whale/clash/bashoSupportScene'
+import { advanceBashoWardClocks } from '@black-whale/clash/bashoWard'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { applyPvpCommand } from './pvp/commands'
 import { parsePvpSetup } from './pvp/protocol'
-import { fightReplayHash } from './fightReplayHash'
-import { encodeFightSnapshot, decodeFightSnapshot } from './fightReplaySnapshot'
-import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 function setup(player: FighterId = 'basho', opponent: FighterId = 'hisoka'): FightState {
   const base = beginFight(
@@ -46,8 +61,7 @@ function advance(state: FightState, count = 60) {
 function use(
   state: FightState,
   action: Parameters<typeof performArsenalCommand>[2]['action'],
-  target?: string,
-  side: FightSide = 'player',
+  { target, side = 'player' }: { target?: string; side?: FightSide } = {},
 ) {
   return performArsenalCommand(state, side, { action, target })
 }
@@ -63,7 +77,7 @@ function write(state: FightState, effect: BashoEffect): FightState {
   return completed
 }
 function ask(state: FightState) {
-  return use(state, 'basho-ask', 'identity')
+  return use(state, 'basho-ask', { target: 'identity' })
 }
 
 describe('Great Hiker has the three attested effects and actual writing supplies', () => {
@@ -99,9 +113,9 @@ describe('Great Hiker has the three attested effects and actual writing supplies
     expect(
       state.battlefield!.entities.filter((e) => e.present && e.id === 'player:basho:kit'),
     ).toHaveLength(1)
-    state = use(state, 'writing-take', 'player:basho:kit')
+    state = use(state, 'writing-take', { target: 'player:basho:kit' })
     expect(state.player.writingKit).toMatchObject({ sheets: 2, serial: 1 })
-    expect(use(state, 'writing-take', 'player:basho:kit')).toBe(state)
+    expect(use(state, 'writing-take', { target: 'player:basho:kit' })).toBe(state)
   })
   it('requires both hands for writing and does not conjure the original poet’s equipment for Skill Hunter', () => {
     const base = setup('chrollo')
@@ -118,7 +132,7 @@ describe('Great Hiker has the three attested effects and actual writing supplies
         performAuraAttack,
       ),
     ).toBe(copied)
-    const equipped = use(copied, 'writing-take', 'player:writing-kit')
+    const equipped = use(copied, 'writing-take', { target: 'player:writing-kit' })
     expect(equipped.player.writingKit?.sheets).toBe(3)
     expect(
       composeBashoPoem(
@@ -132,7 +146,7 @@ describe('Great Hiker has the three attested effects and actual writing supplies
     }
     expect(write(closed, 'ignite-liar').player.writingKit?.sheets).toBe(2)
     let occupied = setup()
-    occupied = use(occupied, 'device-pickup', 'player:device:camera')
+    occupied = use(occupied, 'device-pickup', { target: 'player:device:camera' })
     expect(
       composeBashoPoem(
         { state: occupied, side: 'player', text: BASHO_ATTESTED_POEMS['ignite-liar'].fr },
@@ -154,7 +168,7 @@ describe('Great Hiker has the three attested effects and actual writing supplies
         },
       },
     }
-    state = use(state, 'writing-take', 'player:writing-kit')
+    state = use(state, 'writing-take', { target: 'player:writing-kit' })
     const invoke = (current: FightState) =>
       performArsenalAction(
         {
@@ -186,8 +200,8 @@ describe('Great Hiker has the three attested effects and actual writing supplies
   })
   it('does not call a strike with two held objects an unarmed fist contact', () => {
     let state = write(setup(), 'ignite-punched-target')
-    state = use(state, 'device-pickup', 'player:device:camera')
-    state = use(state, 'device-pickup', 'player:device:firearm')
+    state = use(state, 'device-pickup', { target: 'player:device:camera' })
+    state = use(state, 'device-pickup', { target: 'player:device:firearm' })
     state = { ...state, player: { ...state.player, x: 42 }, opponent: { ...state.opponent, x: 49 } }
     const hit = advance(performAttack(state, 'player', 'light'), 30)
     expect(hit.opponent.health).toBeLessThan(state.opponent.health)
@@ -200,25 +214,28 @@ describe('Great Hiker has the three attested effects and actual writing supplies
     expect(advance(state, 60).opponent.health).toBe(state.opponent.health)
     const free = speakPaperWords(state, 'opponent', 'Je suis quelqu’un d’autre.')
     expect(free.opponent.health).toBe(state.opponent.health)
-    expect(use(state, 'basho-answer', 'sincere', 'opponent').opponent.health).toBe(
-      state.opponent.health,
-    )
+    expect(
+      use(state, 'basho-answer', { target: 'sincere', side: 'opponent' }).opponent.health,
+    ).toBe(state.opponent.health)
     const deaf = { ...state, player: { ...state.player, coveringEars: true } }
-    expect(use(deaf, 'basho-answer', 'lie', 'opponent')).toBe(deaf)
+    expect(use(deaf, 'basho-answer', { target: 'lie', side: 'opponent' })).toBe(deaf)
   })
   it('does not let a structured recorded declaration bypass the same pending question', () => {
     const state = ask(write(setup(), 'ignite-liar'))
-    const unrelated = use(state, 'statement-lie', 'nen', 'opponent')
+    const unrelated = use(state, 'statement-lie', { target: 'nen', side: 'opponent' })
     expect(unrelated.opponent.health).toBe(state.opponent.health)
-    const reply = use(state, 'statement-lie', 'identity', 'opponent')
+    const reply = use(state, 'statement-lie', { target: 'identity', side: 'opponent' })
     expect(reply.opponent.health).toBe(0)
     expect(reply.winner).toBe('player')
   })
   it('attributes the actual lethal fire to the poet and preserves the victim’s post-mortem ability', () => {
     const asked = ask(write(setup('basho', 'camilla'), 'ignite-liar'))
-    const answered = use(asked, 'basho-answer', 'lie', 'opponent')
+    const answered = use(asked, 'basho-answer', { target: 'lie', side: 'opponent' })
     expect(answered.opponent.health).toBe(0)
-    const ordinary = use(ask(write(setup(), 'ignite-liar')), 'basho-answer', 'lie', 'opponent')
+    const ordinary = use(ask(write(setup(), 'ignite-liar')), 'basho-answer', {
+      target: 'lie',
+      side: 'opponent',
+    })
     expect(ordinary.winner).toBe('player')
     expect(ordinary.opponent.bashoBurn?.owner).toBe('player')
     expect(answered.catsName?.killerSide).toBe('player')
@@ -227,7 +244,7 @@ describe('Great Hiker has the three attested effects and actual writing supplies
   it('keeps a conditional death lethal under the point rules instead of restoring one HP', () => {
     const state = write(setup(), 'ignite-liar')
     const points: FightState = { ...state, formatId: 'heavens-arena' }
-    const result = use(ask(points), 'basho-answer', 'lie', 'opponent')
+    const result = use(ask(points), 'basho-answer', { target: 'lie', side: 'opponent' })
     expect(result.opponent.health).toBe(0)
     expect(result.winner).toBe('player')
   })
@@ -241,13 +258,13 @@ describe('Great Hiker has the three attested effects and actual writing supplies
       1,
     )
     expect(sealed.opponent.bashoPrompt).toBeUndefined()
-    expect(use(sealed, 'basho-answer', 'lie', 'opponent')).toBe(sealed)
+    expect(use(sealed, 'basho-answer', { target: 'lie', side: 'opponent' })).toBe(sealed)
     const noPoem = setup()
     expect(ask(noPoem)).toBe(noPoem)
   })
   it('moves one real talisman at contact and with consent, then repels only present weak spirits', () => {
     let state = write(setup(), 'ward-weak-spirits')
-    const far = use(state, 'basho-ward', 'opponent')
+    const far = use(state, 'basho-ward', { target: 'opponent' })
     expect(far).toBe(state)
     state = {
       ...state,
@@ -257,12 +274,12 @@ describe('Great Hiker has the three attested effects and actual writing supplies
         hatsuEffects: { ...state.opponent.hatsuEffects, gidalCurseFrames: 100 },
       },
     }
-    expect(use(state, 'basho-ward', 'opponent')).toBe(state)
-    state = use(state, 'support-consent', undefined, 'opponent')
-    const given = use(state, 'basho-ward', 'opponent')
+    expect(use(state, 'basho-ward', { target: 'opponent' })).toBe(state)
+    state = use(state, 'support-consent', { target: undefined, side: 'opponent' })
+    const given = use(state, 'basho-ward', { target: 'opponent' })
     expect(given.opponent.bashoWard?.paperId).toBe(state.player.bashoPoem?.paperId)
     expect(bashoEffectPoem(given.player, 'ward-weak-spirits')).toBeUndefined()
-    expect(use(given, 'basho-ward', 'player')).toBe(given)
+    expect(use(given, 'basho-ward', { target: 'player' })).toBe(given)
     const haunted = {
       ...given,
       battlefield: {
@@ -284,7 +301,7 @@ describe('Great Hiker has the three attested effects and actual writing supplies
     expect(protectedState.opponent.health).toBe(given.opponent.health)
   })
   it('ages an imbued charm through hitstop, keeps the physical paper, and never claims universal exorcism', () => {
-    const state = use(write(setup(), 'ward-weak-spirits'), 'basho-ward', 'player')
+    const state = use(write(setup(), 'ward-weak-spirits'), 'basho-ward', { target: 'player' })
     const short = {
       ...state,
       player: { ...state.player, bashoWard: { ...state.player.bashoWard!, remainingFrames: 1 } },
@@ -317,10 +334,10 @@ describe('Great Hiker has the three attested effects and actual writing supplies
         },
       },
     }
-    state = use(state, 'writing-take', 'player:writing-kit')
+    state = use(state, 'writing-take', { target: 'player:writing-kit' })
     state = write(state, 'ward-weak-spirits')
     expect(state.player.kurapika?.held?.used).toBe(true)
-    state = use(state, 'basho-ward', 'player')
+    state = use(state, 'basho-ward', { target: 'player' })
     expect(toggleEmperorTime(state, 'player')).toBe(state)
     state = {
       ...state,
@@ -433,7 +450,7 @@ describe('Great Hiker has the three attested effects and actual writing supplies
     effect.sync(writing, 0)
     writingScene.sync(writing, 0)
     expect(scene.getObjectByName('basho-brush:player')!.visible).toBe(true)
-    const warded = use(advance(writing), 'basho-ward', 'player')
+    const warded = use(advance(writing), 'basho-ward', { target: 'player' })
     effect.sync(warded, 1)
     writingScene.sync(warded, 1)
     expect(scene.getObjectByName('basho:ward:player')!.visible).toBe(true)

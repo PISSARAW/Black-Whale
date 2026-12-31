@@ -1,6 +1,6 @@
 import type { PerspectiveCamera } from 'three'
 import { cameraClearance } from '$lib/components/tour/cameraClearance'
-import type { Vec2, WallSegment } from '$lib/tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { clamp, ease } from './curves'
 
 export type LensCue = { rush: boolean; steady: boolean; contact: number; lift: number }

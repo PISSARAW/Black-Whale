@@ -1,9 +1,9 @@
-import { attackPhase } from '../../src/lib/fighting/frameData'
-import { seesCombatBody, readCounterplay } from '../../src/lib/fighting/fightCounterplay'
-import { opponentWantsOn } from '../../src/lib/fighting/onTechnique'
-import { gyoSight } from '../../src/lib/fighting/nenPerception'
-import { styleReactionFrames } from '../../src/lib/fighting/styleMobility'
-import { EMPTY_INPUT, type FightInput, type FightState } from '../../src/lib/fighting/types'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { seesCombatBody, readCounterplay } from '@black-whale/clash/fightCounterplay'
+import { opponentWantsOn } from '@black-whale/clash/onTechnique'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import { styleReactionFrames } from '@black-whale/clash/styleMobility'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 /** Own state and presently visible manifestations, never enemy input or hidden aura. */
 export function hisokaInput(state: FightState): FightInput {

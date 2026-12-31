@@ -1,6 +1,6 @@
 import { Group, type Scene } from 'three'
 import { harePatrol, hareRoutes, owlPerches, owlWatch } from '../doriasWildlife'
-import { doriasWoodsCrossing, type Point } from '../geography'
+import { doriasWoodsCrossing, type Point } from '@black-whale/island-kit/geography'
 import { distance } from '../terrain'
 import { easeHeading } from './streetPerson'
 import { groundHeight, worldPoint } from './terrainSurface'

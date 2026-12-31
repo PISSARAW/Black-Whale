@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { triggerHatsu } from './hatsu'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { triggerHatsu } from '@black-whale/clash/hatsu'
 import {
   completeSkillHunter,
   hunterInterviewReady,
   performHunterInterview,
   SKILL_HUNTER_WINDOW,
-} from './skillHunterAcquisition'
-import { chainAbilitySealed } from './kurapika'
-import { forceZetsu } from './nen'
-import { hatsuFor } from './hatsu'
-import type { FightState } from './types'
+} from '@black-whale/clash/skillHunterAcquisition'
+import { chainAbilitySealed } from '@black-whale/clash/kurapika'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import type { FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const s = beginFight(createFight('chrollo', 'hisoka', { mode: 'versus-local' }))

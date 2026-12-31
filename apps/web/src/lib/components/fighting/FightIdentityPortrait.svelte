@@ -2,7 +2,7 @@
   import FightRosterPortrait from './FightRosterPortrait.svelte'
   import { onMount } from 'svelte'
   import { fightIdentityPortrait } from '$lib/fighting/fightIdentityPortrait'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   export let id: FighterId
   let image: string | null = null
   onMount(() => {

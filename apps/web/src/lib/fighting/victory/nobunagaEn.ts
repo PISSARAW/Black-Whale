@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { NobunagaContext } from './nobunagaTypes'
 import type { NobunagaVictoryPose } from './nobunagaPose'
 import { NOBUNAGA_EN_RADIUS, NOBUNAGA_ENTRY, NOBUNAGA_CONTACT } from './nobunagaTypes'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createNobunagaEn() {
   const root = new THREE.Group()

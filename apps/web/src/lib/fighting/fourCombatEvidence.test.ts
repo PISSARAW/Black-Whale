@@ -1,19 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove } from './engine'
+import { beginFight, createFight, performAuraAttack, performMove } from '@black-whale/clash/engine'
 import { multiDuel, multiCommand, multiActive } from './fourCombatTestKit'
-import { createFightEnvironment } from './fightEnvironment'
-import { advanceBlinkyEvidence } from './blinkyEvidence'
-import { advanceBlinky } from './blinkyFrames'
-import { advanceTserriednichGuardian, resolveGuardianLie } from './tserriednichGuardian'
-import { privatePvpState } from './pvp/view'
-import { hatsuFor } from './hatsu'
-import { readyCohort } from './preparationWorld'
-import { COHORT_WILL_FRAMES } from './hatsu/halkenburg'
-import { activeHitbox } from './frameData'
-import { advanceProjectiles } from './projectiles'
-import { resolveFightImpacts } from './combatImpact'
-import { prepareDefence } from './combatDefence'
-import type { FightState } from './types'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { advanceBlinkyEvidence } from '@black-whale/clash/blinkyEvidence'
+import { advanceBlinky } from '@black-whale/clash/blinkyFrames'
+import {
+  advanceTserriednichGuardian,
+  resolveGuardianLie,
+} from '@black-whale/clash/tserriednichGuardian'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { readyCohort } from '@black-whale/clash/preparationWorld'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/hatsu/halkenburg'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { advanceProjectiles } from '@black-whale/clash/projectiles'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { prepareDefence } from '@black-whale/clash/combatDefence'
+import type { FightState } from '@black-whale/clash/types'
 
 function corpseDuel() {
   const environment = createFightEnvironment({

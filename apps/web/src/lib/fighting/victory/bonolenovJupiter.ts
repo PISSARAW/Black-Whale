@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { BonolenovVictoryPose } from './bonolenovPose'
 import { createJupiterSurface } from './bonolenovJupiterSurface'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import timing from './bonolenovTiming.json'
 
 export function createVictoryJupiter() {

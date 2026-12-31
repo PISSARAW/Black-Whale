@@ -1,9 +1,9 @@
 import { initialReplayState, executeReplayPacket } from './fightReplayCommands'
-import { performTrainingAction } from './trainingAction'
-import { tickFight } from './engine'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
-import type { FightReplay } from './fightReplayTypes'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
 
 export function probeRecoveryLink(options: { replay: FightReplay; from: MoveSlot; to: MoveSlot }) {
   const { free, before } = recoveryBoundary(options.replay, options.from)

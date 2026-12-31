@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { ROSTER_TECHNIQUES } from '../../rosterTechniqueDirection'
+import { ROSTER_TECHNIQUES } from '@black-whale/clash/rosterTechniqueDirection'
 import { runLoopback, type LinkProfile } from './loopback'
 import { longDuel, script } from './sessionFixture'
 import { RollbackSession } from './session'
-import type { FighterId } from '../../types'
+import type { FighterId } from '@black-whale/clash/types'
 
 const ROSTER = Object.keys(ROSTER_TECHNIQUES) as FighterId[]
 

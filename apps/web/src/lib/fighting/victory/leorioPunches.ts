@@ -9,10 +9,10 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
-import { buildEmittedFist } from '../../tour/emittedFistModel'
+import { buildEmittedFist } from '@black-whale/scene-kit/tour/emittedFistModel'
 import type { VictoryContext } from './types'
 import { LEORIO_HITS, LEORIO_LAUNCH } from './leorioPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import * as THREE from 'three'
 
 function punchVisual(index: number) {

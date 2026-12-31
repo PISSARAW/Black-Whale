@@ -1,5 +1,5 @@
-import type { FightImpact } from './types'
-import type { FightReplay } from './fightReplayTypes'
+import type { FightImpact } from '@black-whale/clash/types'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
 
 /** Find the closing exchange by elapsed simulation time, including zero-time inputs. */
 export function lastExchange(replay: Pick<FightReplay, 'packets'>, seconds = 6) {

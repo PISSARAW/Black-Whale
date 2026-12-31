@@ -1,15 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import type { ChrolloBookState } from '../../chrolloBook'
-import { createDeathMatchChrolloBook } from '../loadout'
-import { puppetCensus } from '../puppets/census'
-import { pageActive } from '../puppets/pipeline'
-import { advanceDeathMatch } from '../scenario'
-import { replayDeathMatch, scriptBefore } from '../script'
-import { applyBookStep, bookStepsTo } from './book'
-import { chrolloPhase } from './phases'
-import { stepDeathMatchWorld } from './simulate'
-import { SAFE_DISTANCE, decideChrollo } from './tactics'
-import { createDeathMatchWorld, distance, type DeathMatchWorld } from './world'
+import type { ChrolloBookState } from '@black-whale/clash/chrolloBook'
+import { createDeathMatchChrolloBook } from '@black-whale/clash/heavensDeathMatch/loadout'
+import { puppetCensus } from '@black-whale/clash/heavensDeathMatch/puppets/census'
+import { pageActive } from '@black-whale/clash/heavensDeathMatch/puppets/pipeline'
+import { advanceDeathMatch } from '@black-whale/clash/heavensDeathMatch/scenario'
+import { replayDeathMatch, scriptBefore } from '@black-whale/clash/heavensDeathMatch/script'
+import { applyBookStep, bookStepsTo } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/book'
+import { chrolloPhase } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/phases'
+import { stepDeathMatchWorld } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/simulate'
+import {
+  SAFE_DISTANCE,
+  decideChrollo,
+} from '@black-whale/clash/heavensDeathMatch/chrolloPlan/tactics'
+import {
+  createDeathMatchWorld,
+  distance,
+  type DeathMatchWorld,
+} from '@black-whale/clash/heavensDeathMatch/chrolloPlan/world'
 
 function steps(world: DeathMatchWorld, frames: number, hisokaPlan = false): DeathMatchWorld {
   let next = world

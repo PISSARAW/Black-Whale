@@ -5,12 +5,12 @@ import {
   prepareAdvancedLesson,
   normalizeAdvancedProgress,
 } from './fightAdvancedLessonState'
-import { createFightState } from './fightState'
-import { setTrainingDummy, setTrainingResources } from './trainingSession'
-import { bungeeVisible } from './hisokaTechnique'
-import { nenTacticalState } from './nen'
+import { createFightState } from '@black-whale/clash/fightState'
+import { setTrainingDummy, setTrainingResources } from '@black-whale/clash/trainingSession'
+import { bungeeVisible } from '@black-whale/clash/hisokaTechnique'
+import { nenTacticalState } from '@black-whale/clash/nen'
 import { fightLesson, type LessonId } from './fightLessons'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 export interface LessonProgress {
   setupHitFrame?: number

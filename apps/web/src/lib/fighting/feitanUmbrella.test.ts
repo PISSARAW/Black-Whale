@@ -1,22 +1,22 @@
 import { describe, it, expect } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, tickFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
+import { beginFight, createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
 import {
   advanceUmbrellaFeints,
   umbrellaScreensStrike,
   UMBRELLA_FEINT_FRAMES,
   UMBRELLA_OPEN_FRAMES,
-} from './feitanUmbrella'
-import { priorityLineOfSight } from './priorityOptics'
-import { prepareDefence } from './combatDefence'
-import { strikeRead } from './combatRead'
-import { createUmbrellaFeintScene } from './feitanUmbrellaScene'
-import { panelReplayCommand } from './fightReplayPanels'
+} from '@black-whale/clash/feitanUmbrella'
+import { priorityLineOfSight } from '@black-whale/clash/priorityOptics'
+import { prepareDefence } from '@black-whale/clash/combatDefence'
+import { strikeRead } from '@black-whale/clash/combatRead'
+import { createUmbrellaFeintScene } from '@black-whale/clash/feitanUmbrellaScene'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { multiCombatAi } from './multiCombatAi'
-import { EMPTY_INPUT, type FightState } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { multiCombatAi } from '@black-whale/clash/multiCombatAi'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function ready(): FightState {
   const s = beginFight(

@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import { shizukuSleeveButton, type ShizukuVictoryPose } from './shizukuPose'
-import { createVisitHatsuModel } from '../visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { reachVictoryHand } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   SHIZUKU_BLOOD,
   SHIZUKU_RELEASE,

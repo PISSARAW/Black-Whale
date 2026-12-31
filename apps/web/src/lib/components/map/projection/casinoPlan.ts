@@ -13,7 +13,7 @@ import {
   SPIRAL_UPPER,
   isCasinoSpiralLink,
 } from '$lib/tour/casinoSpiralLayout'
-import type { Polygon, Vec2 } from '$lib/tour/types'
+import type { Polygon, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const CASINO_SCALE = 16
 export const CASINO_MAP_WIDTH = 1000

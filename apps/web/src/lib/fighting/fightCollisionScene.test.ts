@@ -2,12 +2,17 @@ import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { createFightCollisionScene } from './fightCollisionScene'
 import { fightCollisionBoxes } from './fightCollisionBoxes'
-import { createFightState } from './fightState'
-import { activeHitbox, attackData } from './frameData'
-import { moveForSlot } from './movesets'
-import { FIXED_STEP } from './fightClock'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightState, type FighterId, type FightProjectile } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type FightProjectile,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId = 'kurapika'): FightState {
   const state = createFightState(id, 'chrollo', { mode: 'training' })

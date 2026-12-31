@@ -9,12 +9,12 @@
     performAttack,
     performAuraAttack,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { ownedGumLinks } from '$lib/fighting/bungeeNetwork'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
+  } from '@black-whale/clash/engine'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { ownedGumLinks } from '@black-whale/clash/bungeeNetwork'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
   let state = fresh(),
     generation = 0
   let comfort = defaultFightComfort()

@@ -38,4 +38,4 @@ export const cemeteryViews = [
   },
   { label: 'Grand arbre', from: [0.2, 1.62, 4.8], target: [3.77, 3.4, -0.9] },
   { label: 'Les bouquets', from: [1.98, 0.36, 1.49], target: [2.46, 0.176, 0.32], fieldOfView: 44 },
-] satisfies import('../../../../demos/sarasa/meteor-city/locations').Shot[]
+] satisfies import('$lib/scenery/meteor-city/locations').Shot[]

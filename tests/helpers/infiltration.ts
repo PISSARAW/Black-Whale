@@ -45,16 +45,20 @@ async function walkInfiltration(page: Page, points: readonly GroundPoint[]) {
       moving = type !== 'touchend'
     }
 
+    function interruption(index: number) {
+      if (document.querySelector('#cover-check-title')) return { index, state: 'check' as const }
+      if (document.querySelector('[data-testid="infiltration-debrief"]'))
+        return { index, state: 'finished' as const }
+      return null
+    }
     try {
       for (const [index, [x, z]] of route.entries()) {
         let closest = Infinity
         let stalledAt = performance.now()
         let previous = capture.current!
         for (;;) {
-          if (document.querySelector('#cover-check-title'))
-            return { index, state: 'check' as const }
-          if (document.querySelector('[data-testid="infiltration-debrief"]'))
-            return { index, state: 'finished' as const }
+          const stopped = interruption(index)
+          if (stopped) return stopped
           const frame = capture.current!
           const dx = x - frame.at[0]
           const dz = z - frame.at[1]
@@ -69,13 +73,20 @@ async function walkInfiltration(page: Page, points: readonly GroundPoint[]) {
           if (performance.now() - stalledAt > 20_000) {
             throw new Error(`Could not reach ${x},${z} from ${frame.at.join(',')}`)
           }
-          if (frame !== previous || !moving) {
-            const strength = Math.min(0.92, Math.max(0.27, remaining * 0.7))
-            const x = (dx * Math.cos(frame.yaw) - dz * Math.sin(frame.yaw)) / remaining
-            const forward = (-dx * Math.sin(frame.yaw) - dz * Math.cos(frame.yaw)) / remaining
-            finger(moving ? 'touchmove' : 'touchstart', 46 * strength * x, -46 * strength * forward)
-            previous = frame
+          function steer() {
+            if (frame !== previous || !moving) {
+              const strength = Math.min(0.92, Math.max(0.27, remaining * 0.7))
+              const x = (dx * Math.cos(frame.yaw) - dz * Math.sin(frame.yaw)) / remaining
+              const forward = (-dx * Math.sin(frame.yaw) - dz * Math.cos(frame.yaw)) / remaining
+              finger(
+                moving ? 'touchmove' : 'touchstart',
+                46 * strength * x,
+                -46 * strength * forward,
+              )
+              previous = frame
+            }
           }
+          steer()
           await new Promise(requestAnimationFrame)
         }
       }

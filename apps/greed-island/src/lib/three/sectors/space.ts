@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { box } from '../props'
+import { box } from '@black-whale/island-kit/three/props'
 import type { Node } from '../../sectorAtlas'
 
 export type Ground = { x: number; z: number }

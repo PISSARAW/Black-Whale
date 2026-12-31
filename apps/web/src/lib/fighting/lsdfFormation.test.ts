@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildLsdfGuard } from '$lib/tour/apparitionLsdfView'
+import { buildLsdfGuard } from '@black-whale/scene-kit/tour/apparitionLsdfView'
 import { buildFightLsdfFormation } from './lsdfFormation'
 
 function context() {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, Scene } from 'three'
 import { throwEquipmentBounds } from './cameraAnchors'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 const bounds = { left: -1, right: 1, bottom: 0.02, top: 2, near: -0.5, far: 0.5 }
 const frame: ThrowCinematicFrame = {

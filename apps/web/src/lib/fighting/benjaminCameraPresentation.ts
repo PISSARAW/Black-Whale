@@ -1,6 +1,6 @@
-import { BENJAMIN_ACCENT_FRAMES } from './benjaminPresentation'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightState } from './types'
+import { BENJAMIN_ACCENT_FRAMES } from '@black-whale/clash/benjaminPresentation'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 const MOVES = new Set(['benjamin:neutralSpecial', 'benjamin:downSpecial', 'benjamin:finisher'])
 function cast(detail: CameraDetail, state: FightState) {

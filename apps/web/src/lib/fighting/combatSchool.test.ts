@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { COMBAT_SCHOOL_ROUTES, COMBAT_FIGHTERS } from './combatRoutes'
+import { COMBAT_SCHOOL_ROUTES, COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
 import { createCombatSchool, advanceCombatSchool } from './combatSchool'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT } from './types'
-import { INPUT_BUFFER_FRAMES } from './fightClock'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { INPUT_BUFFER_FRAMES } from '@black-whale/clash/fightClock'
 
 for (const dt of [1 / 120, 1 / 60, 1 / 30, 0.05]) {
   describe(`combat demonstrations at ${Math.round(1 / dt)} render batches/s`, () => {
@@ -44,13 +44,16 @@ describe('defense training follows actual block and recovery events', () => {
       let state = school.start(`${fighter}:defense`)
       match.begin(state)
       let buffered = false
-      for (let i = 0; i < 180 && !get(school)?.complete && !get(school)?.failed; i++) {
+      function bufferPunish() {
         const ready = state.hitstop === 0 && state.player.blockStun <= INPUT_BUFFER_FRAMES
         if (get(school)?.step === 1 && !ready) expect(get(school)?.cue).toBe('defend-wait')
         if (get(school)?.step === 1 && ready && !buffered) {
           match.enqueue(state, { kind: 'move', side: 'player', action: 'light', input: 0 })
           buffered = true
         }
+      }
+      for (let i = 0; i < 180 && !get(school)?.complete && !get(school)?.failed; i++) {
+        bufferPunish()
         state = advanceCombatSchool({
           school,
           match,

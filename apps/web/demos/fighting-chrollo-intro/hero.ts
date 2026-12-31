@@ -1,5 +1,5 @@
 import type { Component } from 'svelte'
-import type { FighterId } from '../../src/lib/fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 import type { Segment } from './reel'
 import type { Shot } from './timeline'
 

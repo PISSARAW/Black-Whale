@@ -1,13 +1,13 @@
-import type { HumanAnimationLayer, HumanMotion } from '$lib/tour/humanAnimation'
-import { fightBodyMotion } from '../fightBodyMotion'
-import { rightHandedPose } from '../fightHandedPose'
-import type { BodyPlan, FightPose } from '../fightPose'
-import { sampleTimeline, type MoveTimeline } from '../keyPoseTimeline'
-import { reactionPlan } from '../fightReactions'
-import { poseProgress } from '../sceneMotion'
-import type { ArcadeFighter } from '../types'
-import { KAMEO_CATALOGUE } from './catalogue'
-import type { KameoId, KameoSlot } from './types'
+import type { HumanAnimationLayer, HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { rightHandedPose } from '@black-whale/clash/fightHandedPose'
+import type { BodyPlan, FightPose } from '@black-whale/clash/fightPose'
+import { sampleTimeline, type MoveTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { reactionPlan } from '@black-whale/clash/fightReactions'
+import { poseProgress } from '@black-whale/clash/sceneMotion'
+import type { ArcadeFighter } from '@black-whale/clash/types'
+import { KAMEO_CATALOGUE } from '@black-whale/clash/kameos/catalogue'
+import type { KameoId, KameoSlot } from '@black-whale/clash/kameos/types'
 
 export interface SupportChoreography {
   stance: FightPose

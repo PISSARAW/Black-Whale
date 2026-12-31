@@ -66,7 +66,7 @@
       import('$lib/bestiary/models'),
       import('$lib/bestiary/motion'),
       import('$lib/three/atlasViewer'),
-      import('$lib/three/disposeMeshes'),
+      import('@black-whale/island-kit/three/disposeMeshes'),
     ])
       .then(
         ([

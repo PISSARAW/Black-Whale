@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { movesetFor } from './movesets'
+import { movesetFor } from '@black-whale/clash/movesets'
 import { formatFollowUpRow } from './moveFollowUpDisplay'
 
 describe('moveFollowUpDisplay', () => {

@@ -1,6 +1,6 @@
 import * as T from 'three'
-import type { CostumeContext } from '../sarasa/meteor-city/cast/castModel'
-import { V, Host, part, line, cloth, face } from './childFeatures'
+import type { CostumeContext } from '../../src/lib/scenery/meteor-city/cast/castModel'
+import { type V, type Host, part, line, cloth, face } from './childFeatures'
 function outfit(ctx: CostumeContext, dark: boolean) {
   const { model, profile, rig } = ctx
   const { jacket, accent, shirt } = profile

@@ -1,7 +1,7 @@
-import { attackData, attackTotal } from './frameData'
-import { readCounterplay } from './fightCounterplay'
-import { CYCLOTRON_ROTATION_FRAMES } from './phinksCyclotron'
-import type { FightSide, FightState } from './types'
+import { attackData, attackTotal } from '@black-whale/clash/frameData'
+import { readCounterplay } from '@black-whale/clash/fightCounterplay'
+import { CYCLOTRON_ROTATION_FRAMES } from '@black-whale/clash/phinksCyclotron'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export interface FightCommitment {
   label: readonly [string, string]

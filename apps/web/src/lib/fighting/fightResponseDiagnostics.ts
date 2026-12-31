@@ -1,8 +1,8 @@
 import { get, writable } from 'svelte/store'
-import { commandFailure, type CommandFailure } from './commandFailure'
-import { unpackReplayInput } from './fightReplayInput'
-import type { ReplayCommand } from './fightReplayTypes'
-import type { FightSide, FightState } from './types'
+import { commandFailure, type CommandFailure } from '@black-whale/clash/commandFailure'
+import { unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export type ResponseOutcome =
   'queued' | 'buffered' | 'executed' | 'refused' | 'expired' | 'cancelled'

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { addPoses } from './fightPose'
-import { sampleTimeline } from './keyPoseTimeline'
-import { KURAPIKA_GOLDEN_HEAVY_TIMELINE } from './keyPosesKurapikaGoldenHeavy'
-import { KURAPIKA_GOLDEN_HEAVY } from './kurapikaGoldenHeavy'
-import { goldenHeavyOutcome, kurapikaGoldenHeavyOutcomePose } from './kurapikaGoldenHeavyOutcome'
+import { createFightState } from '@black-whale/clash/fightState'
+import { addPoses } from '@black-whale/clash/fightPose'
+import { sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { KURAPIKA_GOLDEN_HEAVY_TIMELINE } from '@black-whale/clash/keyPosesKurapikaGoldenHeavy'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
+import {
+  goldenHeavyOutcome,
+  kurapikaGoldenHeavyOutcomePose,
+} from '@black-whale/clash/kurapikaGoldenHeavyOutcome'
 
 const frames = KURAPIKA_GOLDEN_HEAVY.frames
 

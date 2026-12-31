@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { humanHandRig } from '$lib/tour/humanHandRig'
-import type { HumanMotion } from '$lib/tour/humanAnimation'
-import { castById } from '../catalogue'
-import { buildCastHuman } from '../tourModel'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import type { HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import { castById } from '@black-whale/island-kit/cast/catalogue'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
 import { orb, paint, ring, solid, windowBetween, type EffectBuilder } from './effectParts'
 
 function actor(id: string, version: number, group: T.Group) {

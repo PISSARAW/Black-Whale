@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { advanceEmperorClock, toggleEmperorTime } from './kurapikaActions'
-import { restoreDolphinDonor } from './dolphinReturn'
-import { EMPEROR_BLACKOUT_THRESHOLD } from './kurapika'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceEmperorClock, toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { restoreDolphinDonor } from '@black-whale/clash/dolphinReturn'
+import { EMPEROR_BLACKOUT_THRESHOLD } from '@black-whale/clash/kurapika'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 function frames(state: FightState, count: number): FightState {
   for (let index = 0; index < count; index++)

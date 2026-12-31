@@ -1,26 +1,23 @@
+import { showcaseDuel, weakenWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import {
-  createBattlefield,
-  entitiesFor,
-  readyCohort,
-} from '../../src/lib/fighting/preparationWorld'
-import { COHORT_WILL_FRAMES } from '../../src/lib/fighting/preparationTuning'
-import { exchangeParticipant } from '../../src/lib/fighting/halkenburgCanonicalExchange'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { createBattlefield, entitiesFor, readyCohort } from '@black-whale/clash/preparationWorld'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { exchangeParticipant } from '@black-whale/clash/halkenburgCanonicalExchange'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Explicit consenting cohort at setup; the production engine charges and resolves Grimmel. */
 export function createHalkenburgFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'halkenburg-salon'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('halkenburg', options, {
+    target: 'hisoka',
+    stageId: 'halkenburg-salon',
+  })
   f.cut({
-    player: side === 'player' ? 'halkenburg' : target,
-    opponent: side === 'player' ? target : 'halkenburg',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'HALKENBURG — UNE SEULE VOLONTÉ',
@@ -36,11 +33,7 @@ export function createHalkenburgFatalityFilm(
   f.state.rng = 0
   const cohort = entitiesFor(f.state, side, 'supporter').filter((entry) => entry.consenting).length
   f.advance()
-  for (let i = 0; f.state[loser].health > 18 && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  weakenWithHeavy(f, side, 18)
   f.until(() => f.free(side) && f.free(loser))
   f.held[side] = f.direction(side, true)
   f.until(() => readyCohort(f.state, side).length === cohort)

@@ -1,4 +1,4 @@
-import type { Vec2, WallSegment } from '../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { canSeeAtDistance, environmentModifiers } from './environment'
 import { HEARING_RANGE, THROUGH_A_WALL, senseAround } from './feedback'
 import type { ContractEnvironment } from './contracts/types'

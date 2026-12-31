@@ -1,5 +1,5 @@
 import type { Ship } from './blueprint'
-import type { Provenance } from './types'
+import type { Provenance } from '@black-whale/scene-kit/tour/types'
 
 export interface LocalizedName {
   name: string

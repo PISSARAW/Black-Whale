@@ -1,6 +1,6 @@
 import { Group, type Scene } from 'three'
-import type { Point } from '../geography'
-import { offset } from '../placeLayout'
+import type { Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { goatPatrol, goatRoutes, swallowBends, swallowFlight } from '../rubicutaWildlife'
 import { distance } from '../terrain'
 import { easeHeading } from './streetPerson'

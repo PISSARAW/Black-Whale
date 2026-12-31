@@ -1,4 +1,4 @@
-import { readableEvent } from '../../server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { describe, it, expect } from 'vitest'
 import events from '../../../../../../data/events/events.json'
 import { hasVoyageTime } from '../../../../../../packages/domain/src/voyage-clock'

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FightState } from '../../src/lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   $: pain = state.player.hatsuEffects.painPacker
   $: future = state.parallelFuture

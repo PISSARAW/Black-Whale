@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { VoconteVictoryPose } from './vocontePose'
 import { createVoconteGantry } from './voconteGantry'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function box(size: [number, number, number], colour: number) {
   return new THREE.Mesh(

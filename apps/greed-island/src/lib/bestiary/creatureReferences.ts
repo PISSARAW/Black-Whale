@@ -1,4 +1,4 @@
-import type { CreatureAction, CreatureCue, CreatureMotion, Reference } from './creatureProfiles'
+import type { CreatureAction, CreatureCue, Reference } from './creatureProfiles'
 
 const hunterpedia = 'https://hunterxhunter.fandom.com/wiki/'
 export const ref = (label: string, page: string): Reference => ({
@@ -23,10 +23,12 @@ export const cards = [
   ref('Catalogue des cartes', 'Greed_Island_Card_Lists'),
 ]
 export const dodgeball = [chapter(161), ref('OAV 85', 'Episode_85_(1999)'), officialEpisode(69)]
-export const cue = (
-  ...[label, result, motion, voice]: [string, string, CreatureMotion, string?]
-): CreatureCue => (voice ? { label, result, motion, voice } : { label, result, motion })
+type CueDetails = Pick<CreatureCue, 'label' | 'result' | 'motion' | 'voice'>
 
-export function actionCue(action: CreatureAction, ...details: Parameters<typeof cue>): CreatureCue {
-  return { ...cue(...details), action }
+export function cue({ label, result, motion, voice }: CueDetails): CreatureCue {
+  return voice ? { label, result, motion, voice } : { label, result, motion }
+}
+
+export function actionCue(action: CreatureAction, details: CueDetails): CreatureCue {
+  return { ...cue(details), action }
 }

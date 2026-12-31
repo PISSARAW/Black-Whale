@@ -11,10 +11,13 @@
     castVersionLabels,
     groupLabels,
     islandCast,
-  } from '$lib/cast/catalogue'
-  import { editionDetails } from '$lib/cast/editionLooks'
-  import { hasVisualAppearance, preferredCastEdition } from '$lib/cast/preferredEdition'
-  import { castNenTechniques, hasCastTen } from '$lib/cast/ten'
+  } from '@black-whale/island-kit/cast/catalogue'
+  import { editionDetails } from '@black-whale/island-kit/cast/editionLooks'
+  import {
+    hasVisualAppearance,
+    preferredCastEdition,
+  } from '@black-whale/island-kit/cast/preferredEdition'
+  import { castNenTechniques, hasCastTen } from '@black-whale/island-kit/cast/ten'
   import './cast.css'
 
   let query = $state('')

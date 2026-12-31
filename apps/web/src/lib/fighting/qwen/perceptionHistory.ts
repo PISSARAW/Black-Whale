@@ -1,4 +1,4 @@
-import type { FightSide, FightState } from '../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function createPerceptionHistory() {
   const notes: Record<FightSide, string[]> = { player: [], opponent: [] }

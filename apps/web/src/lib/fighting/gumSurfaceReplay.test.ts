@@ -5,12 +5,12 @@ import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { parsePvpSetup } from './pvp/protocol'
-import { privatePvpState } from './pvp/view'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { ReplayPacket } from './fightReplayTypes'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 describe('the facial injury premise and actual reconstruction commands cross P2 and replay boundaries', () => {
   it('validates the explicit setup and keeps canonical support IDs in P2 prediction', () => {

@@ -1,10 +1,10 @@
 import * as T from 'three'
 import { attachment, type Performer } from './actors'
 import { makeFilmFigure } from './filmCast'
-import { block, flat } from './set'
+import { block, flat } from '../../src/lib/scenery/arena/set'
 import { smooth } from './motion'
 import { makeCombatStamp, makePuppetHead } from './puppetPropModels'
-import type { PropCue, PropKind } from './types'
+import type { PropCue, PropKind } from '../../src/lib/scenery/arena/types'
 
 const palette = { ink: 0x30303b, pink: 0xeaa4d8, gold: 0xffcb7d }
 

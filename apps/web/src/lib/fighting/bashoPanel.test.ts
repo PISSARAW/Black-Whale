@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import Panel from '$lib/components/fighting/FightBashoPoem.svelte'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_POEMS } from './bashoPoem'
-import type { FightState } from './types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { BASHO_POEMS } from '@black-whale/clash/bashoPoem'
+import type { FightState } from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

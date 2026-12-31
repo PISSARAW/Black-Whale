@@ -11,7 +11,7 @@ import {
 } from 'three'
 import type { VictoryContext } from './types'
 import type { LynchPose } from './lynchPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 const UP = new Vector3(0, 1, 0)
 

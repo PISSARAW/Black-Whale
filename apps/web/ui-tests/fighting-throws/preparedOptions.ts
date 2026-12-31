@@ -1,6 +1,6 @@
-import type { FighterId, FightSide } from '$lib/fighting/types'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import { THROW_PERFORMANCES, throwPerformanceFor } from '$lib/fighting/throws/catalogue'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { THROW_PERFORMANCES, throwPerformanceFor } from '@black-whale/clash/throws/catalogue'
 import type { ThrowDemoOptions } from './preparation'
 
 const POWER_PREPARATIONS: Partial<Record<FighterId, ThrowDemoOptions>> = {

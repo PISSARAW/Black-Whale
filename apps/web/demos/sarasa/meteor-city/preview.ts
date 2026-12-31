@@ -1,7 +1,7 @@
-import { createLighting } from './lighting'
+import { createLighting } from '../../../src/lib/scenery/meteor-city/lighting'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { LOCATIONS, type Shot } from './locations'
+import { LOCATIONS, type Shot } from '../../../src/lib/scenery/meteor-city/locations'
 import './preview.css'
 
 const viewport = document.querySelector<HTMLDivElement>('#viewport')!

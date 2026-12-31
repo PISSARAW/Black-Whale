@@ -6,7 +6,14 @@
  * what the wall leaves on either side comes back as the segments the visitor
  * collides with and the renderer draws.
  */
-import type { DoorOverride, Doorway, Polygon, Space, Vec2, WallSegment } from './types'
+import type {
+  DoorOverride,
+  Doorway,
+  Polygon,
+  Space,
+  Vec2,
+  WallSegment,
+} from '@black-whale/scene-kit/tour/types'
 import {
   EPSILON,
   along,
@@ -15,7 +22,7 @@ import {
   len,
   sub,
   toCounterClockwise,
-} from './geometry-math'
+} from '@black-whale/scene-kit/tour/geometry-math'
 
 /** Doorways are cut to this width when the shared wall allows it. */
 export const DOOR_WIDTH = 3

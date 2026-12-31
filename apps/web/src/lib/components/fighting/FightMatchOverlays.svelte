@@ -3,8 +3,8 @@
   import FightCeremony from './FightCeremony.svelte'
   import FightResults from './FightResults.svelte'
   import FightRivalryRules from './FightRivalryRules.svelte'
-  import type { FightState } from '$lib/fighting/types'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import type { FightState } from '@black-whale/clash/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import { fightingCopy } from '../../../routes/fighting/fightingCopy'
   export let onEnding: (() => void) | undefined = undefined
   export let state: FightState

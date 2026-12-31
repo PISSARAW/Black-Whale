@@ -1,7 +1,7 @@
 import type { NenTechniqueState } from '@black-whale/nen-engine'
-import { refractionAmount } from './auraRefraction'
+import { refractionAmount } from '@black-whale/scene-kit/tour/auraRefraction'
 import type { SceneRuntime } from './TourRenderer'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { TourHourView } from './hourView'
 import { applyGrade, LENS_DEFAULTS, LENS_OFF } from './postGrade'
 

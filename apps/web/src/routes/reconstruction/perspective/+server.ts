@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit'
 import { buildPerspective, perspectiveTargetStatus } from '$lib/server/perspectives'
 import type { RequestHandler } from './$types'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 import { parseSpoilerChapter, readSpoilerLimit } from '$lib/server/spoiler'
 
 export const GET: RequestHandler = async ({ url, cookies }) => {

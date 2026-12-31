@@ -1,5 +1,5 @@
 import { Vector2, type Vector3 } from 'three'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import type { VictoryContext } from './types'
 import { BASHO_TIMING as T } from './bashoTrack'
 

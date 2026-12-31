@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { withKameos } from './kameos/state'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import { needleCommand, needleFrames } from './illumiNeedleFaceTestSetup'
-import { borrowedNeedleFaceBusy } from './illumiNeedleFaceClock'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { privatePvpState } from './pvp/view'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import type { FightState } from './types'
+import { borrowedNeedleFaceBusy } from '@black-whale/clash/illumiNeedleFaceClock'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import type { FightState } from '@black-whale/clash/types'
 
 function setup(): FightState {
   const base = beginFight(

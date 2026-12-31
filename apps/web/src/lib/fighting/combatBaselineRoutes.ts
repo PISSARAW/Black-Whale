@@ -1,26 +1,26 @@
-import { createFightState } from './fightState'
-import { prepareCombatRoute } from './combatRouteSetup'
+import { createFightState } from '@black-whale/clash/fightState'
+import { prepareCombatRoute } from '@black-whale/clash/combatRouteSetup'
 import {
   COMBAT_ROUTE_AIR_OPENING_FRAME,
   combatRouteAction,
   combatRouteInput,
-} from './combatRouteFight'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { setTrainingDummy, setTrainingResources } from './trainingSession'
-import { packReplayInput } from './fightReplayInput'
-import { trainingCanAct } from './trainingMeasurement'
-import { EMPTY_INPUT, type FightState } from './types'
-import type { CombatRoute } from './combatRoutes'
-import type { ReplayCommand } from './fightReplayTypes'
+} from '@black-whale/clash/combatRouteFight'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { setTrainingDummy, setTrainingResources } from '@black-whale/clash/trainingSession'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { trainingCanAct } from '@black-whale/clash/trainingMeasurement'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 import { BASELINE_SEED, BASELINE_TERRAINS, type BaselineTerrain } from './combatBaseline'
 import { createBaselineTape } from './combatBaselineTape'
-import { withKameos } from './kameos/state'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import {
   comboSupportInput,
   comboSupportLanded,
   waitingForComboSupport,
-} from './kameos/comboLessons'
+} from '@black-whale/clash/kameos/comboLessons'
 import {
   combatRouteContactId,
   recoveryFinishReady,

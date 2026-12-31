@@ -1,4 +1,4 @@
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 import exchanges from './rivalExchanges.json'
 
 type Exchange = {

@@ -5,13 +5,13 @@ import {
   fortuneSheet,
   FORTUNE_SHEET_ID,
 } from './ghostwriterTestSetup'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { replaceDocument } from './paperDocumentActions'
-import { privatePvpState } from './pvp/view'
-import { advanceGhostwriter } from './ghostwriterAction'
-import { nextRound } from './engine'
-import { type FightState } from './types'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { replaceDocument } from '@black-whale/clash/paperDocumentActions'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { advanceGhostwriter } from '@black-whale/clash/ghostwriterAction'
+import { nextRound } from '@black-whale/clash/engine'
+import { type FightState } from '@black-whale/clash/types'
 
 const command = { action: 'history-ghostwriter' as const, target: FORTUNE_SHEET_ID }
 describe('the month, genuine personal data, portrait and writing support remain real conditions', () => {

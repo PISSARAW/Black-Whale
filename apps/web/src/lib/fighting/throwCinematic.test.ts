@@ -1,18 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
 import { PerspectiveCamera } from 'three'
-import { beginFight, createFight, performThrow, tickFight } from './engine'
-import { toggleChrolloBookmark } from './chrolloBook'
-import { attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { confirmedThrow, createThrowCinematic, throwVictoryDelay } from './throwCinematic'
+import { beginFight, createFight, performThrow, tickFight } from '@black-whale/clash/engine'
+import { toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import {
+  confirmedThrow,
+  createThrowCinematic,
+  throwVictoryDelay,
+} from '@black-whale/clash/throwCinematic'
 import { throwBodyPlan, throwBodyPosition, thrownVisualFighter } from './throwCinematicMotion'
-import { createFightReactionPresentation } from './fightReactionPresentation'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
 import { createFinishedFallPresentation } from './finishedFallPresentation'
 import { applyThrowCamera } from './throwCinematicCamera'
 import { createVictoryPlayback } from './victory/playback'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function grabbed(id: FighterId = 'hisoka', side: FightSide = 'player') {
   const base = beginFight(

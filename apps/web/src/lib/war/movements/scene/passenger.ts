@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { disposeExpressionEffects } from '$lib/tour/expressions/faceEffects'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { disposeExpressionEffects } from '@black-whale/scene-kit/tour/expressions/faceEffects'
 import { setHumanExtremityLod } from '$lib/tour/humanExtremityLod'
-import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
+import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 import { release } from './geometry'
 import type { Stop } from '../model'
 

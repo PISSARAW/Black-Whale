@@ -20,7 +20,7 @@ import { pressureWitnesses, systemicNenWitnesses } from './simulation/nenWitness
 import { applyLaplacePatch, laplacePatch, laplaceWorldPatch } from './laplaceWorldPatch'
 import type { TourSimulationV1 } from './simulation/state'
 import type { TourWorldTicker } from './pageWorldTicker'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { LaplaceTimeline } from './laplaceTimeline'
 import type { TourBodyView } from './pageBodyView.svelte'
 import type { TourCastView } from './pageCastView.svelte'

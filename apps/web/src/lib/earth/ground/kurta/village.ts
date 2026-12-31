@@ -1,10 +1,10 @@
 import type { Point } from '../metres'
-import { homes, villageHomes } from '../../../../../demos/tome-0/villageHomes'
-import { batch } from '../../../../../demos/tome-0/forms'
-import { villageDetail } from '../../../../../demos/tome-0/dressing'
-import { terrain, departureGrove, trailHeight } from '../../../../../demos/tome-0/terrain'
+import { homes, villageHomes } from '$lib/scenery/kurta/villageHomes'
+import { batch } from '$lib/scenery/kurta/forms'
+import { villageDetail } from '$lib/scenery/kurta/dressing'
+import { terrain, departureGrove, trailHeight } from '$lib/scenery/kurta/terrain'
 import { Group } from 'three'
-import { SetBuilder, wood, brass } from '../../../../../demos/tome-0/scenery'
+import { SetBuilder, wood, brass } from '$lib/scenery/kurta/scenery'
 import type { Layout } from './site'
 const trunks = [
   [-4.7, 3.3, 0.81],
@@ -36,17 +36,18 @@ export function village(root: Group): Layout {
     for (const z of [6.45, 10, 15, 20]) {
       const x = s * 1.68,
         y = trailHeight(x, z)
-      b.post(wood, x, y + 0.72, z, 0.07, 1.58)
-      b.post(brass, x, y + 1.48, z, 0.21, 0.1)
-      b.glow(0xffdb8b, x, y + 1.68, z, 0.23, 0.32, 0.23)
-      b.post(0x305958, x, y + 1.92, z, 0.31, 0.19, 0.04)
+      b.post(wood, [x, y + 0.72, z], { radius: 0.07, height: 1.58 })
+      b.post(brass, [x, y + 1.48, z], { radius: 0.21, height: 0.1 })
+      b.glow(0xffdb8b, [x, y + 1.68, z], [0.23, 0.32, 0.23])
+      b.post(0x305958, [x, y + 1.92, z], { radius: 0.31, height: 0.19, top: 0.04 })
       for (const a of [-0.12, 0.12])
-        for (const c of [-0.12, 0.12]) b.post(wood, x + a, y + 1.68, z + c, 0.019, 0.34)
+        for (const c of [-0.12, 0.12])
+          b.post(wood, [x + a, y + 1.68, z + c], { radius: 0.019, height: 0.34 })
     }
   for (let i = 0; i < 240; i++) {
     const z = b.rand() * 23 - 1,
       x = b.rand() * 2.2 - 0.8
-    b.stone(i % 2 ? 0xa58660 : 0xc2a275, x, trailHeight(x, z), z, 0.07, 0.025, 0.044)
+    b.stone(i % 2 ? 0xa58660 : 0xc2a275, [x, trailHeight(x, z), z], { size: [0.07, 0.025, 0.044] })
   }
   b.mount(root, 'Sentier du départ')
   return {

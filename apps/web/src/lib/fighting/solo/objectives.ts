@@ -1,10 +1,10 @@
-import { bungeeVisible } from '../hisokaTechnique'
-import { privateLynchReplies } from '../lynchInterrogation'
-import { gyoSight } from '../nenPerception'
-import type { FightState } from '../types'
-import type { SoloRun, SoloEncounter, SoloObjective } from './types'
+import { bungeeVisible } from '@black-whale/clash/hisokaTechnique'
+import { privateLynchReplies } from '@black-whale/clash/lynchInterrogation'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import type { FightState } from '@black-whale/clash/types'
+import type { SoloRun, SoloEncounter, SoloObjective } from '@black-whale/clash/solo/types'
 import { soloMarker } from './setup'
-import { soloEncounter } from './catalogue'
+import { soloEncounter } from '@black-whale/clash/solo/catalogue'
 
 export function initialSoloObjective(state: FightState): SoloObjective {
   return {

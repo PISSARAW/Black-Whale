@@ -28,7 +28,7 @@ import {
   type LinkWords,
 } from '$lib/tour/pageNavigation'
 import { identityOf, type TourWorld } from '$lib/tour/hatsu'
-import type { Provenance, Space } from '$lib/tour/types'
+import type { Provenance, Space } from '@black-whale/scene-kit/tour/types'
 import { TourBodyView } from '$lib/tour/pageBodyView.svelte'
 import { aimedPerson, personExhibit } from '$lib/tour/cast/provenance'
 import { NO_CAST } from '$lib/tour/cast'

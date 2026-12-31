@@ -1,14 +1,14 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion, bodyPlan } from './fightBodyMotion'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { hanzoBladeAvailable } from './hanzoBlade'
-import { hanzoBladeExtension } from './hanzoBladeFigure'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion, bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { hanzoBladeAvailable } from '@black-whale/clash/hanzoBlade'
+import { hanzoBladeExtension } from '@black-whale/clash/hanzoBladeFigure'
 import { boneSnapshot, physicalJoints, physicalViolations } from './physicalAuditTestKit'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { EMPTY_INPUT, type ArcadeFighter, type MoveSlot } from './types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { EMPTY_INPUT, type ArcadeFighter, type MoveSlot } from '@black-whale/clash/types'
 
 function duel() {
   const state = beginFight(
@@ -58,15 +58,7 @@ it.each(cases)(
     })
     let anatomicalBones: ReturnType<typeof boneSnapshot> | undefined
     const total = move.tuning.startup + move.tuning.active + move.tuning.recovery
-    for (let frame = 0; frame <= total; frame++) {
-      const fighter = { ...actor, attack: { ...actor.attack!, frame } }
-      const before = JSON.stringify(fighter)
-      model.animate(frame / 60, 'idle', {
-        transitionSeconds: 0,
-        motion: fightBodyMotion({ fighter, seconds: frame / 60, progress: 0 }),
-      })
-      model.root.updateMatrixWorld(true)
-      expect(blade.userData.extension).toBeCloseTo(hanzoBladeExtension(fighter))
+    function expectBladePosition(fighter: ArcadeFighter, frame: number) {
       if (frame === 0 || frame === total) expect(slide.visible).toBe(false)
       if (frame >= move.tuning.startup && frame < move.tuning.startup + move.tuning.active) {
         expect(slide.visible).toBe(true)
@@ -81,6 +73,17 @@ it.each(cases)(
         const rightShoulder = facing === 1 ? pose.leadShoulder : pose.rearShoulder
         expect(rightShoulder?.[0]).toBeLessThan(-1)
       }
+    }
+    for (let frame = 0; frame <= total; frame++) {
+      const fighter = { ...actor, attack: { ...actor.attack!, frame } }
+      const before = JSON.stringify(fighter)
+      model.animate(frame / 60, 'idle', {
+        transitionSeconds: 0,
+        motion: fightBodyMotion({ fighter, seconds: frame / 60, progress: 0 }),
+      })
+      model.root.updateMatrixWorld(true)
+      expect(blade.userData.extension).toBeCloseTo(hanzoBladeExtension(fighter))
+      expectBladePosition(fighter, frame)
       const joints = physicalJoints(model.root)
       expect(physicalViolations(joints)).toEqual([])
       anatomicalBones ??= boneSnapshot(joints)

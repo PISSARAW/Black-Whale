@@ -1,10 +1,10 @@
-import { fightWorldX } from './fightCoordinates'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 import { projectionCameraSpan } from './rosterGuestScene'
 import { camillaCameraSpan } from './camillaCamera'
 import { biscuitCameraFrame } from './biscuitCamera'
 import { sceneryCameraFrame } from './stageCamera'
-import type { FightScenery } from './stageKit'
-import type { FightState } from './types'
+import type { FightScenery } from '@black-whale/clash/stageKit'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Shared combat frame continues underneath authored throws, ready for their handoff. */
 export function liveCameraFraming(options: {

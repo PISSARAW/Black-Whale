@@ -1,5 +1,5 @@
 import { walkStep } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const CAMERA_KEY = 'black-whale:arena-camera:v1'
 export const CAMERA_DEFAULTS = { free: false, fov: 72, sensitivity: 1, steady: false }

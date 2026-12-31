@@ -1,9 +1,9 @@
-import { SHIP_ROOM_STAGES } from '../src/lib/fighting/stageCatalogue'
-import { NEN_CANON } from '../src/lib/fighting/nenCanon'
-import { BENJAMIN_CANON } from '../src/lib/fighting/benjaminCanon'
-import { CHROLLO_CANON } from '../src/lib/fighting/chrolloCanon'
-import { BIOHAZARD_CANON } from '../src/lib/fighting/biohazardCanon'
-import { BONOLENOV_CANON } from '../src/lib/fighting/bonolenovCanon'
+import { SHIP_ROOM_STAGES } from '@black-whale/clash/stageCatalogue'
+import { NEN_CANON } from '@black-whale/clash/nenCanon'
+import { BENJAMIN_CANON } from '@black-whale/clash/benjaminCanon'
+import { CHROLLO_CANON } from '@black-whale/clash/chrolloCanon'
+import { BIOHAZARD_CANON } from '@black-whale/clash/biohazardCanon'
+import { BONOLENOV_CANON } from '@black-whale/clash/bonolenovCanon'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -16,18 +16,18 @@ import { transpileModule, ModuleKind } from 'typescript'
 import { dataChunks } from './dataChunks'
 import { manualChunks } from './manualChunks'
 import { bundleBudget } from './bundleBudget'
-import { DUEL_COMBO_FIGHTERS, tuneDuelComboProfile } from '../src/lib/fighting/duelComboProfiles'
-import { DUEL_COMBO_LESSONS } from '../src/lib/fighting/duelComboLessons'
-import { KAMEO_COMBO_LESSONS } from '../src/lib/fighting/kameos/comboLessons'
-import type { FighterMoveset } from '../src/lib/fighting/movesetTypes'
-import { EASTER_ROSTER_ONE } from '../src/lib/fighting/easterEggRosterOne'
-import { EASTER_ROSTER_TWO } from '../src/lib/fighting/easterEggRosterTwo'
-import { EASTER_ROSTER_THREE } from '../src/lib/fighting/easterEggRosterThree'
-import { EASTER_ROSTER_FOUR } from '../src/lib/fighting/easterEggRosterFour'
-import { FIRST_ROSTER_CHOREOGRAPHY } from '../src/lib/fighting/rosterChoreographyFirst'
-import { SECOND_ROSTER_CHOREOGRAPHY } from '../src/lib/fighting/rosterChoreographySecond'
-import { ROSTER_STANCES } from '../src/lib/fighting/fightStancesRoster'
-import { FIGHT_EXPRESSION_PROFILES } from '../src/lib/fighting/fightExpressionProfiles'
+import { DUEL_COMBO_FIGHTERS, tuneDuelComboProfile } from '@black-whale/clash/duelComboProfiles'
+import { DUEL_COMBO_LESSONS } from '@black-whale/clash/duelComboLessons'
+import { KAMEO_COMBO_LESSONS } from '@black-whale/clash/kameos/comboLessons'
+import type { FighterMoveset } from '@black-whale/clash/movesetTypes'
+import { EASTER_ROSTER_ONE } from '@black-whale/clash/easterEggRosterOne'
+import { EASTER_ROSTER_TWO } from '@black-whale/clash/easterEggRosterTwo'
+import { EASTER_ROSTER_THREE } from '@black-whale/clash/easterEggRosterThree'
+import { EASTER_ROSTER_FOUR } from '@black-whale/clash/easterEggRosterFour'
+import { FIRST_ROSTER_CHOREOGRAPHY } from '@black-whale/clash/rosterChoreographyFirst'
+import { SECOND_ROSTER_CHOREOGRAPHY } from '@black-whale/clash/rosterChoreographySecond'
+import { ROSTER_STANCES } from '@black-whale/clash/fightStancesRoster'
+import { FIGHT_EXPRESSION_PROFILES } from '@black-whale/clash/fightExpressionProfiles'
 
 const directories: string[] = []
 afterEach(async () => {
@@ -89,8 +89,8 @@ describe('production bundle partitioning', () => {
   it('initializes Cross Game and movesets regardless of which shared chunk loads first', async () => {
     const built = await compile(
       [
-        `export { crossGameCanWarn } from ${JSON.stringify(resolve('src/lib/fighting/crossGame.ts'))}`,
-        `export { movesetFor } from ${JSON.stringify(resolve('src/lib/fighting/movesets.ts'))}`,
+        `export { crossGameCanWarn } from ${JSON.stringify(resolve('../../packages/clash/src/lib/fighting/crossGame.ts'))}`,
+        `export { movesetFor } from ${JSON.stringify(resolve('../../packages/clash/src/lib/fighting/movesets.ts'))}`,
       ].join('\n'),
     )
     for (const chunk of built.result.output.filter((item) => item.type === 'chunk')) {
@@ -115,10 +115,10 @@ describe('production bundle partitioning', () => {
   it('loads the split paper moveset with the real combat engine and finite material emission', async () => {
     const built = await compile(
       [
-        `export { beginFight, createFight, tickFight } from ${JSON.stringify(resolve('src/lib/fighting/engine.ts'))}`,
-        `export { EMPTY_INPUT } from ${JSON.stringify(resolve('src/lib/fighting/types.ts'))}`,
-        `export { launchKallutoPaper } from ${JSON.stringify(resolve('src/lib/fighting/kallutoFlight.ts'))}`,
-        `export { performArsenalCommand } from ${JSON.stringify(resolve('src/lib/fighting/retrospectiveArsenal.ts'))}`,
+        `export { beginFight, createFight, tickFight } from ${JSON.stringify(resolve('../../packages/clash/src/lib/fighting/engine.ts'))}`,
+        `export { EMPTY_INPUT } from ${JSON.stringify(resolve('../../packages/clash/src/lib/fighting/types.ts'))}`,
+        `export { launchKallutoPaper } from ${JSON.stringify(resolve('../../packages/clash/src/lib/fighting/kallutoFlight.ts'))}`,
+        `export { performArsenalCommand } from ${JSON.stringify(resolve('../../packages/clash/src/lib/fighting/retrospectiveArsenal.ts'))}`,
       ].join('\n'),
     )
     const actual = await import(
@@ -179,7 +179,10 @@ describe('production bundle partitioning', () => {
     ]
     const built = await compile(
       modules
-        .map((name) => `export * from ${JSON.stringify(resolve(`src/lib/fighting/${name}.ts`))}`)
+        .map(
+          (name) =>
+            `export * from ${JSON.stringify(resolve(`../../packages/clash/src/lib/fighting/${name}.ts`))}`,
+        )
         .join('\n'),
     )
     const actual = await import(
@@ -247,9 +250,9 @@ describe('production bundle partitioning', () => {
   }, 30_000)
 
   it('splits existing combo catalogues without changing lessons or forty-fighter tuning', async () => {
-    const profiles = resolve('src/lib/fighting/duelComboProfiles.ts')
-    const lessons = resolve('src/lib/fighting/duelComboLessons.ts')
-    const supports = resolve('src/lib/fighting/kameos/comboLessonCatalogue.ts')
+    const profiles = resolve('../../packages/clash/src/lib/fighting/duelComboProfiles.ts')
+    const lessons = resolve('../../packages/clash/src/lib/fighting/duelComboLessons.ts')
+    const supports = resolve('../../packages/clash/src/lib/fighting/kameos/comboLessonCatalogue.ts')
     const built = await compile(
       `export * from ${JSON.stringify(profiles)}\nexport { DUEL_COMBO_LESSONS } from ${JSON.stringify(lessons)}\nexport { KAMEO_COMBO_LESSONS } from ${JSON.stringify(supports)}`,
     )
@@ -277,7 +280,7 @@ describe('production bundle partitioning', () => {
   })
 
   it('preserves all Nen conditions when their inert catalogue is loaded in a separate chunk', async () => {
-    const canon = resolve('src/lib/fighting/nenCanon.ts')
+    const canon = resolve('../../packages/clash/src/lib/fighting/nenCanon.ts')
     const built = await compile(`export { NEN_CANON } from ${JSON.stringify(canon)}`)
     const actual = await import(
       /* @vite-ignore */ pathToFileURL(join(built.directory, built.main.fileName)).href
@@ -292,7 +295,8 @@ describe('production bundle partitioning', () => {
     const built = await compile(
       names
         .map(
-          (name) => `export * from ${JSON.stringify(resolve(`src/lib/fighting/${name}Canon.ts`))}`,
+          (name) =>
+            `export * from ${JSON.stringify(resolve(`../../packages/clash/src/lib/fighting/${name}Canon.ts`))}`,
         )
         .join('\n'),
     )

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { strikeCameraAccent } from './combatCameraAccent'
-import { createFightImpactScene } from './fightImpactScene'
-import { fightImpactPunctuation } from './fightImpactPunctuation'
-import { createFightState } from './fightState'
-import { defaultFightComfort } from './fightComfort'
-import type { FightImpact, FightState } from './types'
-import { FEITAN_FINAL_REVERSAL, FEITAN_SECOND_CUT } from './feitanSignatureImpact'
+import { createFightImpactScene } from '@black-whale/clash/fightImpactScene'
+import { fightImpactPunctuation } from '@black-whale/clash/fightImpactPunctuation'
+import { createFightState } from '@black-whale/clash/fightState'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import type { FightImpact, FightState } from '@black-whale/clash/types'
+import { FEITAN_FINAL_REVERSAL, FEITAN_SECOND_CUT } from '@black-whale/clash/feitanSignatureImpact'
 
 function impact(flags: Partial<FightImpact> = {}): FightImpact {
   return {

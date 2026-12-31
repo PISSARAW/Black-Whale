@@ -1,21 +1,5 @@
-import type { Revision } from './registry'
-
-type Passage =
-  | { kind: 'video' | 'transcript' | 'timed-summary'; startSeconds: number; endSeconds?: number }
-  | { kind: 'text' | 'description'; section: string; comment?: string }
-
-/** A paraphrase of reasoning in the cited publication, never an editorial score. */
-export interface SourceArgument {
-  id: string
-  hypothesisId: string
-  stance: 'support' | 'objection' | 'alternative'
-  premise: Revision['summary']
-  reasoning: Revision['summary']
-  sourceUrl: string
-  passage: Passage
-  /** Manga chapters cited by the author, not the site's independent checks. */
-  chapters?: number[]
-}
+import type { Passage, Revision, SourceArgument } from '@black-whale/archive/theories/definitions'
+export type { SourceArgument } from '@black-whale/archive/theories/definitions'
 
 function validTime(passage: Extract<Passage, { startSeconds: number }>) {
   const { startSeconds, endSeconds } = passage

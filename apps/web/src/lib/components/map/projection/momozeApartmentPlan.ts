@@ -1,7 +1,7 @@
 import { theShip } from '$lib/tour/blueprint'
 import { structureFootprint } from '$lib/tour/geometry'
 import { hasMomozeModel } from '$lib/tour/momozeView'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip(),
   plan = ship.plans.get('interior-room-1012')!

@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { render } from 'svelte/server'
 import FightMachiStatus from '../components/fighting/FightMachiStatus.svelte'
-import { beginFight, createFight } from './engine'
-import { createMachiThreadScene } from './machiThreadScene'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { createMachiThreadScene } from '@black-whale/clash/machiThreadScene'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

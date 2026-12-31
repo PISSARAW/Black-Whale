@@ -9,9 +9,9 @@
   import { clashCareer } from '$lib/fighting/career/profile'
   import { createCareerTracker } from '$lib/fighting/career/runtime'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { beginFight, createFight } from '$lib/fighting/engine'
-  import { fightReplayHash } from '$lib/fighting/fightReplayHash'
-  import { EMPTY_INPUT } from '$lib/fighting/types'
+  import { beginFight, createFight } from '@black-whale/clash/engine'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+  import { EMPTY_INPUT } from '@black-whale/clash/types'
   let language: 'fr' | 'en' = 'fr',
     watch: { token: string; endpoint: string } | null = null
   let state = createFight('hisoka', 'theta', { mode: 'versus-local', formatId: 'knockout' })

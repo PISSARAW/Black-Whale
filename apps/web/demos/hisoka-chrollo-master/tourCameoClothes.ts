@@ -1,10 +1,10 @@
 import * as T from 'three'
 import type { AnimatedHuman } from '$film/tour/humanAnimation'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 import type { Cameo } from './tourCameoHeads'
 import { cameoSurface } from './tourCameoHair'
 import { coverJoints } from './tourJointFinishes'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 type Ring = readonly [y: number, x: number, z: number]
 type Wardrobe = {

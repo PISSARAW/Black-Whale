@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { auraFlowRate } from './nen'
-import { bodyMemoryRyuDrain, rememberBodyHit } from './bodyMemory'
-import { tsk17TickDamage } from './tsk17'
-import { advanceBashoHaiku, BASHO_BURN_AURA_DPS, BASHO_BURN_HP_DPS } from './bashoHaiku'
-import { FIGHT_FPS } from './fightClock'
-import { nenTransferFrames } from './nenTransfer'
-import { syncChrolloBook } from './chrolloDeck'
-import { buildTextureMask } from './textureSurpriseMask'
-import { attachMusseOwl } from './musseWindowUpgrades'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { auraFlowRate } from '@black-whale/clash/nen'
+import { bodyMemoryRyuDrain, rememberBodyHit } from '@black-whale/clash/bodyMemory'
+import { tsk17TickDamage } from '@black-whale/clash/tsk17'
+import {
+  advanceBashoHaiku,
+  BASHO_BURN_AURA_DPS,
+  BASHO_BURN_HP_DPS,
+} from '@black-whale/clash/bashoHaiku'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { syncChrolloBook } from '@black-whale/clash/chrolloDeck'
+import { buildTextureMask } from '@black-whale/clash/textureSurpriseMask'
+import { attachMusseOwl } from '@black-whale/clash/musseWindowUpgrades'
 import {
   activateErigeronSurge,
   applyBodyAndSoulTruth,
@@ -20,7 +24,7 @@ import {
   GEL_VENOM_TRANSFER_PENALTY,
   issueCrossGameYellow,
   lynchConfessionIntent,
-} from './zodiacAndHeirUpgrades'
+} from '@black-whale/clash/zodiacAndHeirUpgrades'
 import {
   observableAuraManifestation,
   PREDATOR_EARLY_FRAMES,
@@ -29,7 +33,7 @@ import {
   predatorCertaintyTier,
   predatorHatsuFactor,
   releaseCertaintyPredator,
-} from './predatorUpgrades'
+} from '@black-whale/clash/predatorUpgrades'
 
 describe('5-fighter upgrades: Bill, Lynch, Mizaistom, Rihan, Gel', () => {
   it('does not turn Bill Erigeron into a personal aura-recovery buff', () => {

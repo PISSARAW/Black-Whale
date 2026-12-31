@@ -1,7 +1,7 @@
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { floorOf, type TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 /** Ch. 382 pp. 3–4: dense wall fields behind the gallery; original small relief motif. */
 export function dressRoyalSalonWallPaper(options: {

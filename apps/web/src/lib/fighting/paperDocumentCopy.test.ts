@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
 import { paperSetup, paperCommand, maskPaper, note, paperId } from './paperDocumentTestSetup'
-import { displayedDocumentText } from './paperTexture'
-import type { FightState } from './types'
+import { displayedDocumentText } from '@black-whale/clash/paperTexture'
+import type { FightState } from '@black-whale/clash/types'
 
 function gallery(state: FightState): FightState {
   return {

@@ -1,9 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { copyHistoricalObject, stampHistoricalPuppet } from './chrolloHistoricalObjects'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
-import type { ChrolloPage } from './chrolloBook'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import {
+  copyHistoricalObject,
+  stampHistoricalPuppet,
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
+import type { ChrolloPage } from '@black-whale/clash/chrolloBook'
 
 function ready(page: ChrolloPage = 'gallery-fake', opponent: FighterId = 'hisoka'): FightState {
   const base = beginFight(

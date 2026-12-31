@@ -4,19 +4,19 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from '../../src/lib/fighting/engine'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
+} from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
 import type { CinematicFrame } from '../../src/lib/fighting/cinematicTrack'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
-import { toggleEmperorTime } from '../../src/lib/fighting/kurapikaActions'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 function fresh(distance = 10): FightState {
   const initial = beginFight(
@@ -66,30 +66,16 @@ export function createKurapikaVideoDemo() {
 
   function scriptedCommands() {
     if (frame === 240) reset(9)
-    if (frame === 270) attack('player', 'standingLight')
-    if (frame === 310) attack('player', 'standingHeavy')
-    if (frame === 356) attack('player', 'forwardHeavy')
-    if (frame === 410) attack('player', 'airHeavy')
 
     if (frame === 480) reset(12)
     if (frame === 515) state = performAttack(state, 'player', 'ranged')
-    if (frame === 585) attack('player', 'forwardSpecial')
-    if (frame === 660) attack('player', 'downSpecial')
 
     if (frame === 720) {
       reset(7)
       state = toggleEmperorTime(state, 'player')
     }
-    if (frame === 760) attack('player', 'backSpecial')
-    if (frame === 850) attack('player', 'forwardSpecial')
-    if (frame === 930) attack('player', 'standingHeavy')
-    if (frame === 990) attack('player', 'forwardLight')
-    if (frame === 1045) attack('opponent', 'standingHeavy')
-    if (frame === 1105) attack('player', 'standingHeavy')
-    if (frame === 1165) attack('player', 'airHeavy')
-    if (frame === 1225) attack('opponent', 'forwardHeavy')
-    if (frame === 1285) attack('player', 'forwardSpecial')
-    if (frame === 1360) attack('player', 'forwardHeavy')
+    const strike = ATTACKS[frame]
+    if (strike) attack(strike[0], strike[1])
   }
 
   function opponentCommands() {
@@ -101,10 +87,13 @@ export function createKurapikaVideoDemo() {
     if (state.player.attack?.moveId) moves.add(state.player.attack.moveId)
     if (state.player.motion?.dash) dashFrames++
     if (state.player.blockStun > 0) blockedFrames++
+    recordTechnique()
+    if (state.impact?.sequence !== previousImpact && state.impact) hits++
+  }
+  function recordTechnique() {
     if (state.player.attack?.kind === 'ranged') pistolFrames++
     if (state.player.attack?.kind === 'special') chainFrames++
     if (state.player.kurapika?.emperorTime) emperorFrames++
-    if (state.impact?.sequence !== previousImpact && state.impact) hits++
   }
 
   function advance() {
@@ -142,16 +131,7 @@ export function cinematicFrame(state: FightState, frame: number): CinematicFrame
   const player = fightWorldX(state.player.x)
   const opponent = fightWorldX(state.opponent.x)
   const centre = (player + opponent) / 2
-  if (frame < 110) return { x: centre, lookY: 1.18, z: 4.55, intensity: 0.4, yaw: -0.035 }
-  if (frame < 205)
-    return {
-      x: player * 0.78 + centre * 0.22,
-      lookY: 1.28,
-      z: 3.35,
-      intensity: 1,
-      yaw: -0.1,
-    }
-  if (frame < 240) return { x: centre, lookY: 1.2, z: 3.65, intensity: 1, yaw: 0.08 }
+  if (frame < 240) return openingFrame(centre, player, frame)
   if (frame < 480)
     return {
       x: centre,
@@ -160,31 +140,7 @@ export function cinematicFrame(state: FightState, frame: number): CinematicFrame
       intensity: 0.9,
       yaw: frame > 330 ? -0.07 : 0.05,
     }
-  if (frame < 615)
-    return {
-      x: player * 0.65 + centre * 0.35,
-      lookY: 1.25,
-      z: 3.55,
-      intensity: 1,
-      yaw: -0.12,
-    }
-  if (frame < 720) return { x: centre, lookY: 1.2, z: 3.75, intensity: 0.9, yaw: 0.06 }
-  if (frame < 790)
-    return {
-      x: player * 0.82 + centre * 0.18,
-      lookY: 1.36,
-      z: 3.2,
-      intensity: 1,
-      yaw: -0.14,
-    }
-  if (frame < 960) return { x: centre, lookY: 1.22, z: 3.7, intensity: 1, yaw: 0.08 }
-  return {
-    x: centre + Math.sin(frame / 90) * 0.08,
-    lookY: state.player.y > 0 ? 1.42 : 1.2,
-    z: 3.72 + Math.sin(frame / 70) * 0.12,
-    intensity: 0.9,
-    yaw: Math.sin(frame / 75) * 0.075,
-  }
+  return closingFrame(state, frame, centre)
 }
 
 export function transitionOpacity(frame: number): number {
@@ -201,12 +157,7 @@ function playerInput(state: FightState, frame: number): FightInput {
   if (frame === 30 || (frame >= 32 && frame < 48)) return { ...EMPTY_INPUT, right: true }
   if (frame === 86 || (frame >= 88 && frame < 105)) return { ...EMPTY_INPUT, left: true }
   if (frame >= 145 && frame < 190) return { ...EMPTY_INPUT, guard: true }
-  if (frame > 960) {
-    const gap = Math.abs(state.player.x - state.opponent.x)
-    if (gap > 9) return { ...EMPTY_INPUT, right: true }
-    if (frame % 180 > 125) return { ...EMPTY_INPUT, guard: true }
-  }
-  return EMPTY_INPUT
+  return closingInput(state, frame)
 }
 
 function opponentInput(state: FightState, frame: number): FightInput {
@@ -240,4 +191,73 @@ function copy(frame: number): { title: string; note: string } {
     title: '5 / Échange libre contre Mizaistom',
     note: 'Toutes les corrections restent dans les règles normales du duel',
   }
+}
+
+const ATTACKS: Partial<Record<number, readonly [FightSide, MoveSlot]>> = {
+  270: ['player', 'standingLight'],
+  310: ['player', 'standingHeavy'],
+  356: ['player', 'forwardHeavy'],
+  410: ['player', 'airHeavy'],
+  585: ['player', 'forwardSpecial'],
+  660: ['player', 'downSpecial'],
+  760: ['player', 'backSpecial'],
+  850: ['player', 'forwardSpecial'],
+  930: ['player', 'standingHeavy'],
+  990: ['player', 'forwardLight'],
+  1045: ['opponent', 'standingHeavy'],
+  1105: ['player', 'standingHeavy'],
+  1165: ['player', 'airHeavy'],
+  1225: ['opponent', 'forwardHeavy'],
+  1285: ['player', 'forwardSpecial'],
+  1360: ['player', 'forwardHeavy'],
+}
+
+function openingFrame(centre: number, player: number, frame: number): CinematicFrame {
+  if (frame < 110) return { x: centre, lookY: 1.18, z: 4.55, intensity: 0.4, yaw: -0.035 }
+  if (frame < 205)
+    return {
+      x: player * 0.78 + centre * 0.22,
+      lookY: 1.28,
+      z: 3.35,
+      intensity: 1,
+      yaw: -0.1,
+    }
+  return { x: centre, lookY: 1.2, z: 3.65, intensity: 1, yaw: 0.08 }
+}
+function closingFrame(state: FightState, frame: number, centre: number): CinematicFrame {
+  const player = fightWorldX(state.player.x)
+  if (frame < 615)
+    return {
+      x: player * 0.65 + centre * 0.35,
+      lookY: 1.25,
+      z: 3.55,
+      intensity: 1,
+      yaw: -0.12,
+    }
+  if (frame < 720) return { x: centre, lookY: 1.2, z: 3.75, intensity: 0.9, yaw: 0.06 }
+  if (frame < 790)
+    return {
+      x: player * 0.82 + centre * 0.18,
+      lookY: 1.36,
+      z: 3.2,
+      intensity: 1,
+      yaw: -0.14,
+    }
+  if (frame < 960) return { x: centre, lookY: 1.22, z: 3.7, intensity: 1, yaw: 0.08 }
+  return {
+    x: centre + Math.sin(frame / 90) * 0.08,
+    lookY: state.player.y > 0 ? 1.42 : 1.2,
+    z: 3.72 + Math.sin(frame / 70) * 0.12,
+    intensity: 0.9,
+    yaw: Math.sin(frame / 75) * 0.075,
+  }
+}
+
+function closingInput(state: FightState, frame: number): FightInput {
+  if (frame > 960) {
+    const gap = Math.abs(state.player.x - state.opponent.x)
+    if (gap > 9) return { ...EMPTY_INPUT, right: true }
+    if (frame % 180 > 125) return { ...EMPTY_INPUT, guard: true }
+  }
+  return EMPTY_INPUT
 }

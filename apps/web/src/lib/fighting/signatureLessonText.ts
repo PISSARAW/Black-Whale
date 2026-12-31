@@ -1,6 +1,6 @@
 import { finisherHint, moveInputHint } from './fightControlHints'
 import type { KeyboardBindings } from './fightInputBindings'
-import { moveById, moveForSlot } from './movesets'
+import { moveById, moveForSlot } from '@black-whale/clash/movesets'
 import type { SignatureCombo, SignatureStep } from './signatureCombos'
 
 type Language = 0 | 1

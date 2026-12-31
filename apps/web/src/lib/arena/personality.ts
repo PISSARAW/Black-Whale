@@ -1,4 +1,4 @@
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 import type { OpponentDoctrine } from './ai'
 
 export const profiles = {

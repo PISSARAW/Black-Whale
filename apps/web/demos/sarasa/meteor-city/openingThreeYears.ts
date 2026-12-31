@@ -1,9 +1,13 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { addHumanHandRig, humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { burialOfferings, grave, positionTree } from './graveSetting'
-import { buildCemetery } from './cemetery'
-import { buildSearchForest } from './searchForest'
+import { addHumanHandRig, humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import {
+  burialOfferings,
+  grave,
+  positionTree,
+} from '../../../src/lib/scenery/meteor-city/graveSetting'
+import { buildCemetery } from '../../../src/lib/scenery/meteor-city/cemetery'
+import { buildSearchForest } from '../../../src/lib/scenery/meteor-city/searchForest'
 import { accent, pacePaku } from './openingInvitationMotion'
 import { express, reach, stillFeet } from './openingScreeningDay'
 import { box } from './openingSet'

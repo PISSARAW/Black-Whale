@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
-import { humanHandRig, type HumanHandPose } from '../../src/lib/tour/humanHandRig'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
 import { ease, face, type Performer } from './cast'
 import { handAt } from './greeting'
 import { arc, walk } from './passage'

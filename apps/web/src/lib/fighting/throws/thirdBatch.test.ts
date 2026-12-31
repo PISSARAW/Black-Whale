@@ -1,17 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, performThrow, tickFight } from '../engine'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { confirmedThrow } from '../throwCinematic'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performThrow,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
 import { throwBodyPosition } from '../throwCinematicMotion'
-import { buildFightFigure } from '../fighterFigure'
-import { fightBodyMotion } from '../fightBodyMotion'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { selectThrowPerformance } from './selection'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { selectThrowPerformance } from '@black-whale/clash/throws/selection'
 import { createThrowTextiles } from './textiles'
 import { createThrowThirdDetails } from './thirdDetails'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from '../types'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function grabbed(options: {
   id: FighterId

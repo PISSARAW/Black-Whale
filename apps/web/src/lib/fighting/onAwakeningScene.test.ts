@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { createOnAwakeningScene } from './onAwakeningScene'
-import { createFight } from './engine'
-import { defaultFightComfort } from './fightComfort'
+import { createFight } from '@black-whale/clash/engine'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { resolveCameraAnchor } from './cinematicFocus'
 
 describe('On awakening scene lifecycle', () => {

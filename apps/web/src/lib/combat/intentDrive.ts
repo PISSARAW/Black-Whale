@@ -1,5 +1,5 @@
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import type { Vec2, WallSegment } from '../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { distance, MIN_SEPARATION } from './fighter'
 import { lungeAdvance } from './locomotion'
 import type { FighterState } from './types'

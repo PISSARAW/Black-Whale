@@ -6,7 +6,7 @@ import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { lampsOf, lamplightOf } from './light'
 import { CASINO_SPACE, isCasinoGamingSurface } from './casinoLayout'
 import { dressCasinoTread } from './casinoEmergencyView'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const STONE = 0xc9c5b5,
   PALE = 0xe1dac5,

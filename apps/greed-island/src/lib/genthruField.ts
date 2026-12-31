@@ -1,4 +1,4 @@
-import { duelPit } from './geography'
+import { duelPit } from '@black-whale/island-kit/geography'
 import type { Book } from './cards/book'
 import type { FieldProp } from './cards/effects/state'
 

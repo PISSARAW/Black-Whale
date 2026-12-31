@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   import { duelImage } from '$lib/fighting/duelStill'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { fighterAuraColour } from '$lib/fighting/auraColours'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { fighterAuraColour } from '@black-whale/clash/auraColours'
   import FaceOff from './FaceOff.svelte'
   export let state: FightState
   export let language: 'fr' | 'en'

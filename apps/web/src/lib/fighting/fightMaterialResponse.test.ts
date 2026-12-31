@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { createFightState } from './fightState'
-import { movesetFor } from './movesets'
-import type { ArcadeFighter, MoveSlot } from './types'
-import { humanFootRig } from '$lib/tour/humanFootRig'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { createFightState } from '@black-whale/clash/fightState'
+import { movesetFor } from '@black-whale/clash/movesets'
+import type { ArcadeFighter, MoveSlot } from '@black-whale/clash/types'
+import { humanFootRig } from '@black-whale/scene-kit/tour/humanFootRig'
 
 const glow = (color: number, opacity = 1) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

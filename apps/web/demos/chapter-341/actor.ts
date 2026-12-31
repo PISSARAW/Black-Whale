@@ -1,8 +1,12 @@
 import * as T from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { humanHandRig, smoothHumanHand, type HumanHandRig } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import {
+  humanHandRig,
+  smoothHumanHand,
+  type HumanHandRig,
+} from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { flat, receiveLight } from '../succession-opening/stage'
 
 export const ease = T.MathUtils.smoothstep

@@ -7,12 +7,12 @@
     type ExchangeObservation,
     type ExchangeNote,
   } from '$lib/fighting/exchangeStudy'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import type {
     TrainingPosition,
     TrainingResources,
     TrainingSettings,
-  } from '$lib/fighting/trainingTypes'
+  } from '@black-whale/clash/trainingTypes'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let onReset: (position: TrainingPosition) => void

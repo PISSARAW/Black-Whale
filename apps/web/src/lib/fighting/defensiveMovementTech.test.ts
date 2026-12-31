@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { FIXED_STEP } from './frameData'
-import { motionOf } from './fighterMovement'
-import { strikeProjectileDefender } from './combatDamage'
-import { recoilGuardedAttack } from './guardRecoil'
-import { resolveThrowTech } from './throwRules'
-import { SWAY_COOLDOWN } from './movementTech'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/frameData'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { strikeProjectileDefender } from '@black-whale/clash/combatDamage'
+import { recoilGuardedAttack } from '@black-whale/clash/guardRecoil'
+import { resolveThrowTech } from '@black-whale/clash/throwRules'
+import { SWAY_COOLDOWN } from '@black-whale/clash/movementTech'
 import {
   AURA_PUSHBLOCK_DISTANCE,
   BACKDASH_BRAKE_MIN_FRAME,
@@ -13,8 +13,13 @@ import {
   TECH_LANDING_ROLL_FRAMES,
   THROW_TECH_BACK_DIST,
   THROW_TECH_FORWARD_DIST,
-} from './defensiveMovementTech'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
+} from '@black-whale/clash/defensiveMovementTech'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 const step = (state: FightState, input: Partial<FightInput> = {}) =>
   tickFight(state, { ...EMPTY_INPUT, ...input }, FIXED_STEP + 1e-9)

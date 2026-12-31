@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { clashBearer, clashBody, createClashLobby, updateClashLobby } from './clashPvpHttp'
 import { clashPvpRegistry } from './clashPvp'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
 import { decodePvpView } from '$lib/fighting/pvp/clientView'
 import { GET as readClashLobby } from '../../routes/fighting/pvp/api/matches/[matchId]/+server'

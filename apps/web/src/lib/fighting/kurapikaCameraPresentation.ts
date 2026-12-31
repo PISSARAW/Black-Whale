@@ -1,8 +1,8 @@
 import { implantedJudgmentLabel } from './judgmentPresentation'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
-import { KURAPIKA_MAJOR_FRAMES } from './kurapikaPresentation'
-import { gyoSight } from './nenPerception'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import { KURAPIKA_MAJOR_FRAMES } from '@black-whale/clash/kurapikaPresentation'
+import { gyoSight } from '@black-whale/clash/nenPerception'
 
 const MAJOR = new Set([
   'kurapika.emperor',

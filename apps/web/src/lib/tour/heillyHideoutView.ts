@@ -7,7 +7,7 @@ import { dressHeillyLaundryArchitecture } from './heillyLaundryArchitecture'
 import { dressHeillyOffice } from './heillyOfficeFurniture'
 import { dressHeillyProcessingArchitecture } from './heillyProcessingArchitecture'
 import type { RoomDetailMode } from './TierView'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const HEILLY_PROCESSING = 'tier-2-heilly-secret-hideout-processing'
 export const HEILLY_LAUNDRY = 'tier-2-heilly-secret-hideout-laundry'

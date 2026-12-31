@@ -1,7 +1,7 @@
-import { fightReplayHash } from '../../fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { IDLE_SEAT, stepPvpFrame, type PvpSeatFrame } from './frameInput'
 import { RollbackSession, type RollbackMessage, type RollbackStats } from './session'
-import type { FightSide, FightState } from '../../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /** Test bench only: two sessions joined by a lossy, jittery, reordering in-memory channel. */
 export interface LinkProfile {

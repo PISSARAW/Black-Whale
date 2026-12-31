@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { resolveFightImpacts } from './combatImpact'
-import { comboChoices } from './comboChoices'
-import { prepareCombatRoute, type CombatRouteSetup } from './combatRouteSetup'
-import { selectedGumLink } from './bungeeNetwork'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { attackData } from './frameData'
-import { moveById } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
-import { rosterPhysicalBranch, ROSTER_TECHNIQUE_BRANCHES } from './rosterComboBranches'
-import type { ComboOpening } from './comboOpenings'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { prepareCombatRoute, type CombatRouteSetup } from '@black-whale/clash/combatRouteSetup'
+import { selectedGumLink } from '@black-whale/clash/bungeeNetwork'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveById } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  rosterPhysicalBranch,
+  ROSTER_TECHNIQUE_BRANCHES,
+} from '@black-whale/clash/rosterComboBranches'
+import type { ComboOpening } from '@black-whale/clash/comboOpenings'
 import {
   EMPTY_INPUT,
   type FightSide,
@@ -17,7 +20,7 @@ import {
   type FighterId,
   type MoveAction,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(fighter: FighterId, facing: 1 | -1): FightState {
   const state = beginFight(createFight(fighter, 'hisoka', { mode: 'versus-local' }))

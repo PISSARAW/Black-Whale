@@ -1,4 +1,4 @@
-import type { Point } from '../../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 export const minute = 60_000
 export const hour = minute * 60

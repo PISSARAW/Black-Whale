@@ -116,11 +116,7 @@ export async function applyChapterScenes(
   prisma: PrismaClient,
   declaration: ChapterScenes,
 ): Promise<{ scenes: number; participations: number; moves: number }> {
-  for (const id of declaration.retiredPresenceIds ?? []) {
-    await prisma.presence.deleteMany({ where: { id } })
-  }
-  await declaration.repair?.(prisma)
-
+  await prepareChapter(prisma, declaration)
   let participations = 0
   let moves = 0
 
@@ -182,4 +178,11 @@ export async function applyChapterScenes(
   }
 
   return { scenes: declaration.scenes.length, participations, moves }
+}
+
+async function prepareChapter(prisma: PrismaClient, declaration: ChapterScenes) {
+  for (const id of declaration.retiredPresenceIds ?? []) {
+    await prisma.presence.deleteMany({ where: { id } })
+  }
+  await declaration.repair?.(prisma)
 }

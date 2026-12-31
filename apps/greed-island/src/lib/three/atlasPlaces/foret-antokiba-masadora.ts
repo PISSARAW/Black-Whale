@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 // Night forest, village opening and canyon reveal in episode 62. The route
 // between the shots is a local composition and has no canonical scale.

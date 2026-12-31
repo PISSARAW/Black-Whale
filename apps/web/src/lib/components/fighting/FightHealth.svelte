@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ArcadeFighter } from '$lib/fighting/types'
+  import type { ArcadeFighter } from '@black-whale/clash/types'
 
   export let fighter: ArcadeFighter & { maxHealth?: number }
   export let language: 'fr' | 'en'

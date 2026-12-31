@@ -11,8 +11,8 @@ import {
 } from '../apps/web/src/lib/fighting/fightReplayCommands'
 import { createReplayRecorder } from '../apps/web/src/lib/fighting/fightReplayRecorder'
 import { decodeFightReplay } from '../apps/web/src/lib/fighting/fightReplayCodec'
-import { fightReplayHash } from '../apps/web/src/lib/fighting/fightReplayHash'
-import { REPLAY_RULESET } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import { fightReplayHash } from '../packages/clash/src/lib/fighting/fightReplayHash'
+import { REPLAY_RULESET } from '../packages/clash/src/lib/fighting/fightReplayTypes'
 import { PVP_RULESET } from '../apps/web/src/lib/fighting/pvp/types'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -63,7 +63,10 @@ try {
       inputPacketsSha256: sha256(JSON.stringify(source.packets)),
     })
   }
-  const files = await sourceManifest(join(root, 'apps/web/src/lib/fighting'))
+  const files = [
+    ...(await sourceManifest(join(root, 'apps/web/src/lib/fighting'))),
+    ...(await sourceManifest(join(root, 'packages/clash/src/lib/fighting'))),
+  ]
   const sourceFingerprint = sha256(JSON.stringify(files))
   await mkdir(output, { recursive: true })
   await writeFile(

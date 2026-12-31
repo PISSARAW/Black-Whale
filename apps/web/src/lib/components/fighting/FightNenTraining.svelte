@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { nenMasteryProfile } from '$lib/fighting/nenMastery'
-  import { nenCombatDoctrine } from '$lib/fighting/nenCombatDoctrine'
-  import type { ArcadeFighter } from '$lib/fighting/types'
+  import { nenMasteryProfile } from '@black-whale/clash/nenMastery'
+  import { nenCombatDoctrine } from '@black-whale/clash/nenCombatDoctrine'
+  import type { ArcadeFighter } from '@black-whale/clash/types'
   export let fighter: ArcadeFighter
   export let language: 'fr' | 'en'
   const labels = {

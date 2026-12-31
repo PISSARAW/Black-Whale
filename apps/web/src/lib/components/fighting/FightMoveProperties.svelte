@@ -1,13 +1,13 @@
 <script lang="ts">
   import FightResponse from './FightResponse.svelte'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   export let fighterId: FighterId | undefined = undefined
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
-  import { GUARD_LABELS } from '$lib/fighting/combatProperties'
-  import { moveById } from '$lib/fighting/movesets'
-  import type { FighterMove } from '$lib/fighting/movesetTypes'
+  import { GUARD_LABELS } from '@black-whale/clash/combatProperties'
+  import { moveById } from '@black-whale/clash/movesets'
+  import type { FighterMove } from '@black-whale/clash/movesetTypes'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
-  import { formatFrameAdvantage, moveFrameAdvantage } from '$lib/fighting/moveFrameAdvantage'
+  import { formatFrameAdvantage, moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
   const bindings = useFightBindings()
   export let touch = false
   export let move: FighterMove

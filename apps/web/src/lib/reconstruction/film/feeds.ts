@@ -1,5 +1,5 @@
 import { theShip } from '$lib/tour/blueprint'
-import type { Space } from '$lib/tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { mainSceneSpace } from '../sceneEntry'
 import { subjects, type Actor, type Frame } from './model'
 import { onStage, type Stop } from './itinerary'

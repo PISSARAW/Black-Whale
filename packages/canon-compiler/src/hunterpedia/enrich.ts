@@ -33,19 +33,7 @@ export function enrichmentTargets(catalogue: readonly WritableCharacter[]): Writ
 function enrichPosition(entry: WritableCharacter, infobox: Infobox, post: string | null): string[] {
   const location = entry.shipLocation
   if (!location) return []
-  const changes: string[] = []
-
-  if (post && location.tier == null && location.room == null) {
-    location.tier = 1
-    location.room = PRINCE_ROOM[post] ?? null
-    changes.push(`room=${location.room} (${post})`)
-    // A post known only from Togashi's sheets is dated by no panel: the map
-    // will place it at boarding, so PROBABLE rather than CONFIRMED.
-    if (infobox.databookOnly) {
-      entry.positionProvenance = 'databook'
-      changes.push('positionProvenance=databook')
-    }
-  }
+  const changes = assignRoom(entry, infobox, post)
   if (infobox.occupation && PLACEHOLDER_ROLES.has(location.role)) {
     location.role = infobox.occupation
     changes.push('role')
@@ -109,4 +97,23 @@ export function enrichCharacter(entry: WritableCharacter, infobox: Infobox): Enr
   }
 
   return { changes, factionResolved: faction !== null, databookOnly: infobox.databookOnly }
+}
+
+function assignRoom(entry: WritableCharacter, infobox: Infobox, post: string | null): string[] {
+  const location = entry.shipLocation
+  if (!location) return []
+  const changes: string[] = []
+
+  if (post && location.tier == null && location.room == null) {
+    location.tier = 1
+    location.room = PRINCE_ROOM[post] ?? null
+    changes.push(`room=${location.room} (${post})`)
+    // A post known only from Togashi's sheets is dated by no panel: the map
+    // will place it at boarding, so PROBABLE rather than CONFIRMED.
+    if (infobox.databookOnly) {
+      entry.positionProvenance = 'databook'
+      changes.push('positionProvenance=databook')
+    }
+  }
+  return changes
 }

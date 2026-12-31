@@ -2,11 +2,11 @@
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightCatsName from '$lib/components/fighting/FightCatsName.svelte'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-  import { recordFightDeath } from '$lib/fighting/fightDeaths'
-  import { resolveFightOutcome } from '$lib/fighting/fightOutcome'
-  import { catsNamePhase } from '$lib/fighting/camillaCat'
-  import { EMPTY_INPUT } from '$lib/fighting/types'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+  import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+  import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+  import { catsNamePhase } from '@black-whale/clash/camillaCat'
+  import { EMPTY_INPUT } from '@black-whale/clash/types'
 
   let state = beginFight(
     createFight('camilla', 'hisoka', { mode: 'versus-local', formatId: 'knockout' }),

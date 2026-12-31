@@ -20,7 +20,7 @@ import {
   STEEL_DARK,
   STEEL_GRAPHITE,
 } from './chaROfficeDetailSurface'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface SurveillancePlacement {
   into: BanquetDetailBuilder

@@ -25,7 +25,7 @@
   import { findByKeywords } from '$lib/tour/looseSearch'
   import { LooseSearch } from '$lib/tour/pageLooseSearch.svelte'
   import { findPlaces, type Naming } from '$lib/tour/search'
-  import type { Provenance } from '$lib/tour/types'
+  import type { Provenance } from '@black-whale/scene-kit/tour/types'
 
   interface Props {
     ship: Ship

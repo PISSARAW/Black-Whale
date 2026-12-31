@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { fightImpactPunctuation } from './fightImpactPunctuation'
-import { combatRoute } from './combatRoutes'
-import { EMPTY_INPUT, type FighterId } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { fightImpactPunctuation } from '@black-whale/clash/fightImpactPunctuation'
+import { combatRoute } from '@black-whale/clash/combatRoutes'
+import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
 
 export function duel(id: FighterId, other: FighterId = 'hisoka', facing: 1 | -1 = -1) {
   const s = beginFight(createFight(other, id, { mode: 'versus-ai' }))

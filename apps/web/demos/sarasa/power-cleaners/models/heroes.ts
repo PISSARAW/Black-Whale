@@ -1,11 +1,14 @@
 import * as T from 'three'
-import { buildCastModel } from '../../meteor-city/cast/castModel'
-import { createExpressionFace, drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
+import { buildCastModel } from '../../../../src/lib/scenery/meteor-city/cast/castModel'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { faceFeatures, type Cleaner } from './cleaner-profiles'
 import { mangaCivilProfile, dressMangaCivil } from './civilian-manga'
 export { cleaners } from './cleaner-profiles'
-import type { HumanProfile } from '$lib/tour/humanProfiles'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import {
   box,
   cable,

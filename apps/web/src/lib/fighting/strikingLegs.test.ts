@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { attackData } from './frameData'
-import { bodyPlan } from './fightBodyMotion'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import type { FightPose } from './fightPose'
-import { createFightState } from './fightState'
-import { fightStance } from './fightStance'
-import { moveForSlot } from './movesets'
-import { strikingStance } from './strikingLegs'
-import type { ArcadeFighter } from './types'
+import { attackData } from '@black-whale/clash/frameData'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import type { FightPose } from '@black-whale/clash/fightPose'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightStance } from '@black-whale/clash/fightStance'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { strikingStance } from '@black-whale/clash/strikingLegs'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const LARGE_FRAMES = ['beyond', 'franklin'] as const
 const NATURAL_LUNGES = ['halkenburg', 'terebellum', 'biscuit'] as const
@@ -60,16 +60,19 @@ it.each([...LARGE_FRAMES, ...NATURAL_LUNGES] as const)(
     let previous: readonly number[] | undefined
     let largestJointStep = 0
     let contact: FightPose | undefined
-    for (let frame = 0; frame <= frames.startup; frame++) {
-      fighter.attack = { ...fighter.attack!, frame }
-      const seconds = (frame + 1) / 60
-      const pose = continuity(bodyPlan(fighter, { seconds, progress: 0 })!, seconds)
-      const legs = [
+    function legAngles(pose: FightPose) {
+      return [
         pose.leadHip?.[0] ?? 0,
         pose.leadKnee?.[0] ?? 0,
         pose.rearHip?.[0] ?? 0,
         pose.rearKnee?.[0] ?? 0,
       ]
+    }
+    for (let frame = 0; frame <= frames.startup; frame++) {
+      fighter.attack = { ...fighter.attack!, frame }
+      const seconds = (frame + 1) / 60
+      const pose = continuity(bodyPlan(fighter, { seconds, progress: 0 })!, seconds)
+      const legs = legAngles(pose)
       if (previous)
         largestJointStep = Math.max(
           largestJointStep,
@@ -79,17 +82,24 @@ it.each([...LARGE_FRAMES, ...NATURAL_LUNGES] as const)(
       contact = pose
     }
 
-    expect(contact?.root?.[2] ?? 0).toBeGreaterThan(0.05)
-    expect(contact?.leadHip?.[0] ?? 0).toBeLessThan(-0.4)
-    expect(contact?.rearHip?.[0] ?? 0).toBeGreaterThan(0.25)
-    if (id === 'franklin') {
-      expect(contact?.leadKnee?.[0] ?? 0).toBeGreaterThan(0.8)
-      expect(contact?.rearKnee?.[0] ?? 0).toBeGreaterThan(0.5)
-    } else {
-      const standing = fightStance(id)!.pose
-      expect(contact?.leadKnee?.[0] ?? 0).toBeGreaterThan(standing.leadKnee?.[0] ?? 0)
-      expect(contact?.rearKnee?.[0] ?? 0).toBeGreaterThan(standing.rearKnee?.[0] ?? 0)
+    function checkContact(pose: FightPose | undefined) {
+      expect(pose?.root?.[2] ?? 0).toBeGreaterThan(0.05)
+      expect(pose?.leadHip?.[0] ?? 0).toBeLessThan(-0.4)
+      expect(pose?.rearHip?.[0] ?? 0).toBeGreaterThan(0.25)
     }
+    function checkKnees(pose: FightPose | undefined) {
+      const [, lead, , rear] = pose ? legAngles(pose) : [0, 0, 0, 0]
+      if (id === 'franklin') {
+        expect(lead).toBeGreaterThan(0.8)
+        expect(rear).toBeGreaterThan(0.5)
+      } else {
+        const standing = fightStance(id)!.pose
+        expect(lead).toBeGreaterThan(standing.leadKnee?.[0] ?? 0)
+        expect(rear).toBeGreaterThan(standing.rearKnee?.[0] ?? 0)
+      }
+    }
+    checkContact(contact)
+    checkKnees(contact)
     expect(largestJointStep).toBeLessThan(0.23)
   },
 )

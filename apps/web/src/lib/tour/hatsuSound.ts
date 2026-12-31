@@ -1,4 +1,4 @@
-import { soundedFrom } from '$lib/audio/space'
+import { soundedFrom } from '@black-whale/scene-kit/audio/space'
 import { playHatsuActivationSignature } from '$lib/audio/hatsuSounds'
 import type { HatsuProfile } from '$lib/nen/hatsuRegistry'
 import type { TourReport } from './hatsu'

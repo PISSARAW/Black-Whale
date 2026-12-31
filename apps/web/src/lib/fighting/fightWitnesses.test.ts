@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove } from './engine'
-import { advanceFightWitnesses, registerFightWitness } from './fightWitnesses'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { advanceFightWitnesses, registerFightWitness } from '@black-whale/clash/fightWitnesses'
 
 describe('witness-driven security alerts', () => {
   it('records visible aggression and weighs concordant credible witnesses', () => {

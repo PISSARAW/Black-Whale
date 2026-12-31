@@ -1,6 +1,6 @@
 import type { Group } from 'three'
-import type { SceneryKit } from './stageKit'
-import type { FightStageId } from './stages'
+import type { SceneryKit } from '@black-whale/clash/stageKit'
+import type { FightStageId } from '@black-whale/clash/stages'
 import type { StageBackgroundContext } from './stageBackgroundTypes'
 import { STAGE_BACKGROUND_SCENES } from './stageBackgroundScenes'
 import { buildBackgroundItem } from './stageBackgroundItems'

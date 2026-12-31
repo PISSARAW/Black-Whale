@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { emissionTarget } from '../space'
-import { hatsuAudioGraph, withHatsuAudioGraph, type Graph } from './mixer'
+import { emissionTarget } from '@black-whale/scene-kit/audio/space'
+import {
+  hatsuAudioGraph,
+  withHatsuAudioGraph,
+  type Graph,
+} from '@black-whale/scene-kit/audio/ambient/mixer'
 
 describe('mode-owned Hatsu routing', () => {
   it('restores nested routes, including when a borrowed sound throws', () => {

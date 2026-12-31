@@ -1,10 +1,15 @@
 import { inAiaiPromenade } from './aiaiPromenade'
 import { inBunzenApproach } from './bunzenApproach'
 import { inDoriasVista } from './doriasTrailDetails'
-import { aiaiPromenadeGate, aspect, bunzenGateCenter, type Point } from './geography'
+import {
+  aiaiPromenadeGate,
+  aspect,
+  bunzenGateCenter,
+  type Point,
+} from '@black-whale/island-kit/geography'
 import { inLimeiroApproach, inLimeiroWestApproach } from './limeiroApproach'
 import { inMasadoraApproach } from './masadoraApproach'
-import { inCavePassage } from './relativeTerrain'
+import { inCavePassage } from '@black-whale/island-kit/relativeTerrain'
 import { onRubicutaRamp } from './rubicutaApproach'
 import { inSoufrabiCoast, soufrabiCoastView } from './soufrabiApproach'
 

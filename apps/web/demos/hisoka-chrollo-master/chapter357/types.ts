@@ -1,4 +1,4 @@
-import type { Point, Shot } from '../types'
+import type { Point, Shot } from '../../../src/lib/scenery/arena/types'
 import type { LipShape357 } from './filmLips'
 
 export type Role357 = 'hisoka' | 'chrollo' | 'machi' | 'shalnark' | 'kortopi' | 'reporter' | 'guide'

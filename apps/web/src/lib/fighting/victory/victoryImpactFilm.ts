@@ -1,7 +1,7 @@
 import { Group, Vector3 } from 'three'
 import { victoryShot } from './camera'
 import { premiumImpactPhase } from './premiumCinematicTiming'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import type { VictoryContext } from './types'
 import { createVictoryDustPlume } from './victoryDust'
 import { focusVictoryFilm, type VictoryInk, type VictoryFilmGrade } from './victoryFilmLens'

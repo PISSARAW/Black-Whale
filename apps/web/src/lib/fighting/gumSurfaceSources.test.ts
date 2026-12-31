@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { TEXTURE_SURPRISE_COST } from './textureSurpriseMask'
+import { TEXTURE_SURPRISE_COST } from '@black-whale/clash/textureSurpriseMask'
 import { prosthesisScenario } from '../../../ui-tests/fighting-preparation/prostheses'
 import { needleCommand, needleFrames } from './illumiNeedleFaceTestSetup'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { createFight } from './engine'
-import { equippedDolphin } from './dolphinBorrowing'
-import { advanceGumArsenal } from './hisokaArsenal'
-import { maintainTextureSurprise } from './hisokaTextureOrigin'
-import type { FightSide, FightState } from './types'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { createFight } from '@black-whale/clash/engine'
+import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
+import { advanceGumArsenal } from '@black-whale/clash/hisokaArsenal'
+import { maintainTextureSurprise } from '@black-whale/clash/hisokaTextureOrigin'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function setup(side: FightSide): FightState {
   const base = prosthesisScenario(side, 'face-and-neck')

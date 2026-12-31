@@ -1,6 +1,6 @@
 import { archiveScenes } from './fans/archiveScenes'
 import { readDataFile } from '../data-files'
-import { readableEvent } from '../eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import type { CuratedEvent } from '../eventSources'
 import { encounterAt, type EncounterPosition } from '@black-whale/world-model'
 import { readerFactsAt } from '../theoryContext'
@@ -8,7 +8,11 @@ import { visiblePeople } from '../warPeople'
 import { loadAbilityVisibility } from '../ability-visibility'
 import { citations, type Citation } from './fans/citations'
 import { worldScenes } from '../worldScenes'
-import { assessClaim, assessTheory, type Evidence } from './plausibility'
+import {
+  assessClaim,
+  assessTheory,
+  type Evidence,
+} from '@black-whale/archive/theories/plausibility'
 import type { registryAt } from './registry'
 
 type Entry = ReturnType<typeof registryAt>[number]

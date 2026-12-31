@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { FightSide } from '$lib/fighting/types'
-  import type { InjuryPreparation } from '$lib/fighting/injuryPreparation'
-  import { limbInjury, surfaceInjury } from '$lib/fighting/injuryPreparation'
+  import type { FightSide } from '@black-whale/clash/types'
+  import type { InjuryPreparation } from '@black-whale/clash/injuryPreparation'
+  import { limbInjury, surfaceInjury } from '@black-whale/clash/injuryPreparation'
   import { selectInjury } from '$lib/fighting/injurySelection'
 
   export let injuries: InjuryPreparation = {}

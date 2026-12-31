@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { attackPhase } from './frameData'
-import { createBenjaminPresentationClock } from './benjaminPresentation'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { createBenjaminPresentationClock } from '@black-whale/clash/benjaminPresentation'
 import { createCinematicDirector } from './cinematicDirector'
-import { EMPTY_INPUT, type FightProjectile, type FightSide, type FightState } from './types'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const s = beginFight(

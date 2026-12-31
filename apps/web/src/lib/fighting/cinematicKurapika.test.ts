@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performMove } from './engine'
+import { beginFight, createFight, nextRound, performMove } from '@black-whale/clash/engine'
 import { cameraSnapshot, cinematicEvents } from './cinematicEvents'
 import { createCinematicDirector } from './cinematicDirector'
-import { recordFightDeath } from './fightDeaths'
-import { resolveFightOutcome } from './fightOutcome'
-import { chainRuleDeath } from './kurapikaActions'
-import { fightReplayHash } from './fightReplayHash'
-import type { FightSide } from './types'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { chainRuleDeath } from '@black-whale/clash/kurapikaActions'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { FightSide } from '@black-whale/clash/types'
 
 const duel = (side: FightSide) =>
   beginFight(

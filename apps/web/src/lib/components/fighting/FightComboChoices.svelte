@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { comboChoices } from '$lib/fighting/comboChoices'
+  import { comboChoices } from '@black-whale/clash/comboChoices'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   const bindings = useFightBindings()

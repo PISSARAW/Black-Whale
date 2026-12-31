@@ -1,6 +1,6 @@
 import { passengerSeed, routineStep, type Routine, type Stop } from './passengerLife'
 import { floorOf, type TierPlan } from './blueprint'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface Side {
   start: Vec2

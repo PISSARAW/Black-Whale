@@ -2,9 +2,9 @@
   import { link } from '$lib/i18n'
   import { onMount } from 'svelte'
   import { clashCareer, careerFighters } from '$lib/fighting/career/profile'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { rematchVowLabel } from '$lib/fighting/career/rematchVow'
-  import type { RematchVowKind } from '$lib/fighting/career/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { rematchVowLabel } from '@black-whale/clash/career/rematchVow'
+  import type { RematchVowKind } from '@black-whale/clash/career/types'
   export let career = clashCareer
   export let language: 'fr' | 'en'
   $: fr = language === 'fr'

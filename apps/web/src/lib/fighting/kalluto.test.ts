@@ -1,29 +1,40 @@
-import { buildFightFigure } from './fighterFigure'
-import { FIGHTING_ROSTER } from './roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import * as THREE from 'three'
-import { createKallutoPaperScene } from './kallutoScene'
-import { PAPER_STREAM_PIECES } from './kallutoPaperRibbon'
-import { createPaperKit } from './kallutoMaterials'
-import { advanceBlinky } from './blinkyFrames'
+import { createKallutoPaperScene } from '@black-whale/clash/kallutoScene'
+import { PAPER_STREAM_PIECES } from '@black-whale/clash/kallutoPaperRibbon'
+import { createPaperKit } from '@black-whale/clash/kallutoMaterials'
+import { advanceBlinky } from '@black-whale/clash/blinkyFrames'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight, nextRound } from './engine'
-import { activeHitbox, attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { advanceKallutoPaper } from './kallutoFrames'
-import { launchKallutoPaper, travelKallutoPaper } from './kallutoFlight'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  tickFight,
+  nextRound,
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { advanceKallutoPaper } from '@black-whale/clash/kallutoFrames'
+import { launchKallutoPaper, travelKallutoPaper } from '@black-whale/clash/kallutoFlight'
 import {
   paperState,
   paperAvailable,
   selectPaperTarget,
   selectPaperCommand,
   hasPlantedPaper,
-} from './kallutoPaper'
-import { paperListening, speakPaperWords } from './kallutoListening'
-import { speakBattleWords } from './battleConversation'
-import { finisherReady } from './movesets'
-import { hatsuFor } from './hatsu'
-import { addChrolloPage, createChrolloBook, CHROLLO_USE } from './chrolloBook'
-import { EMPTY_INPUT, type FightState, type FightSide, type FightNenZone } from './types'
+} from '@black-whale/clash/kallutoPaper'
+import { paperListening, speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { finisherReady } from '@black-whale/clash/movesets'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { addChrolloPage, createChrolloBook, CHROLLO_USE } from '@black-whale/clash/chrolloBook'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FightNenZone,
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const state = beginFight(

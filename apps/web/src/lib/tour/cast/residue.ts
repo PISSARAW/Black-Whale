@@ -19,7 +19,7 @@
 import type { Apparition } from '../apparitions'
 import { floorOf, type Ship } from '../blueprint'
 import { centroid } from '../geometry-movement'
-import type { Space, Vec2 } from '../types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { auraSourcePlacement } from './auraPlacement'
 import type { TourAuraObject, TourAuraTrace, TourVestige } from './types'
 

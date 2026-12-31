@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import {
   COOLER_BODY,
   FABRIC_CHAIR,

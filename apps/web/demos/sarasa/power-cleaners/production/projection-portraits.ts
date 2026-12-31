@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { addInvitationActor } from '../../meteor-city/openingInvitationStreet'
-import { drawExpressionFace } from '../../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../../src/lib/tour/expressions/types'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { fittedSmile } from './projection-smile'
 
 const { smoothstep, lerp } = T.MathUtils

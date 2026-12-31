@@ -3,14 +3,22 @@ import * as T from 'three'
 import { actor } from './cast'
 import { castGroup } from './crowd'
 import { part, pos, reach, traveller, elder, gang, loaded, women } from './returnCast'
-import { terrain } from './terrain'
+import { terrain } from '../../src/lib/scenery/kurta/terrain'
 import { place } from './places'
-import { group } from './forms'
+import { group } from '../../src/lib/scenery/kurta/forms'
 import { night, exam } from './lukso'
 import { street } from './returnRoad'
 import { shop } from './nancha'
-import { SetBuilder as B, wood, brass, ink, pine, linen, red } from './scenery'
-import { O, pi, removeCast, sit, recline, flask, novel, scarlet, jar } from './sequenceSets'
+import {
+  SetBuilder as B,
+  wood,
+  brass,
+  ink,
+  pine,
+  linen,
+  red,
+} from '../../src/lib/scenery/kurta/scenery'
+import { type O, pi, removeCast, sit, recline, flask, novel, scarlet, jar } from './sequenceSets'
 export function store(p: O, mode: number) {
   shop(p)
   removeCast(p)
@@ -28,9 +36,10 @@ export function store(p: O, mode: number) {
   }
   if (mode === 1) {
     const b = new B()
-    b.block(wood, 0, 1.32, -1, 1.45, 2.55, 0.16)
-    b.block(0x91aeae, 0, 1.32, -0.9, 1.29, 2.39, 0.05)
-    for (const s of [-1, 1]) b.block(brass, s * 0.638, 1.32, -0.855, 0.032, 2.41, 0.03)
+    b.block(wood, [0, 1.32, -1], { size: [1.45, 2.55, 0.16] })
+    b.block(0x91aeae, [0, 1.32, -0.9], { size: [1.29, 2.39, 0.05] })
+    for (const s of [-1, 1])
+      b.block(brass, [s * 0.638, 1.32, -0.855], { size: [0.032, 2.41, 0.03] })
     b.mount(p, 'Psyché du rayon des jouets')
     k.position.x = 0.49
     k.position.z = 0.42
@@ -100,37 +109,32 @@ export function store(p: O, mode: number) {
     for (let i = 0; i < 46; i++)
       b.post(
         i % 3 ? brass : 0xe5b14c,
-        0.18 + b.rand() * 1.16 - 0.58,
-        i < 17 && mode === 3 ? 1.24 - i * 0.069 : 0.015,
-        -1.09 + b.rand() * (mode === 3 ? 1.11 : 2.86),
-        0.047,
-        0.015,
-        0.047,
-        [mode === 3 ? i * 0.42 : 0, 0, 0],
+        [
+          0.18 + b.rand() * 1.16 - 0.58,
+          i < 17 && mode === 3 ? 1.24 - i * 0.069 : 0.015,
+          -1.09 + b.rand() * (mode === 3 ? 1.11 : 2.86),
+        ],
+        { radius: 0.047, height: 0.015, top: 0.047, rotation: [mode === 3 ? i * 0.42 : 0, 0, 0] },
       )
     b.mount(p, 'Monnaie dispersée')
   }
 }
 export function phone(o: O) {
   const b = new B()
-  b.block(ink, 0, 0, 0, 0.108, 0.238, 0.048)
-  b.block(0x9fc6b5, 0, 0.051, 0.026, 0.087, 0.086, 0.009)
+  b.block(ink, [0, 0, 0], { size: [0.108, 0.238, 0.048] })
+  b.block(0x9fc6b5, [0, 0.051, 0.026], { size: [0.087, 0.086, 0.009] })
   for (let i = 0; i < 12; i++)
-    b.block(
-      linen,
-      ((i % 3) - 1) * 0.031,
-      -0.018 - Math.floor(i / 3) * 0.025,
-      0.028,
-      0.019,
-      0.012,
-      0.008,
-    )
-  b.post(ink, -0.037, 0.154, 0, 0.009, 0.074)
-  b.block(0x485057, 0, -0.015, -0.025, 0.092, 0.171, 0.005)
-  b.block(0x242f35, 0, 0.063, -0.029, 0.041, 0.008, 0.003)
-  for (const x of [-0.032, 0.032]) b.block(0x818b87, x, 0.096, -0.025, 0.006, 0.006, 0.003)
-  for (let i = -2; i <= 2; i++) b.block(0x61706e, 0.009 * i, 0.106, 0.025, 0.005, 0.006, 0.003)
-  b.block(0x64726c, 0, -0.109, 0.025, 0.017, 0.004, 0.003)
+    b.block(linen, [((i % 3) - 1) * 0.031, -0.018 - Math.floor(i / 3) * 0.025, 0.028], {
+      size: [0.019, 0.012, 0.008],
+    })
+  b.post(ink, [-0.037, 0.154, 0], { radius: 0.009, height: 0.074 })
+  b.block(0x485057, [0, -0.015, -0.025], { size: [0.092, 0.171, 0.005] })
+  b.block(0x242f35, [0, 0.063, -0.029], { size: [0.041, 0.008, 0.003] })
+  for (const x of [-0.032, 0.032])
+    b.block(0x818b87, [x, 0.096, -0.025], { size: [0.006, 0.006, 0.003] })
+  for (let i = -2; i <= 2; i++)
+    b.block(0x61706e, [0.009 * i, 0.106, 0.025], { size: [0.005, 0.006, 0.003] })
+  b.block(0x64726c, [0, -0.109, 0.025], { size: [0.017, 0.004, 0.003] })
   const h = part(o, 'manga-face').parent!
   const g = b.mount(h, 'Téléphone')
   holdPhone(o, g)
@@ -188,7 +192,7 @@ export function trek(p: O) {
 }
 export function gallery(p: O) {
   const b = new B()
-  b.block(0x4b514a, 0, -0.088, 0, 8.71, 0.17, 2)
+  b.block(0x4b514a, [0, -0.088, 0], { size: [8.71, 0.17, 2] })
   b.mount(p, 'Estrade')
   castGroup(
     p,
@@ -212,10 +216,11 @@ export function deliberation(p: O) {
   exam(p)
   elder(p, -0.63, -2.37, 1.14)
   const b = new B()
-  b.block(linen, 0, 0.013, 0, 0.42, 0.023, 0.55)
-  for (let i = 0; i < 9; i++) b.block(ink, 0.02, 0.026, -0.17 + i * 0.041, 0.24, 0.005, 0.006)
-  b.post(red, 0.13, 0.027, 0.194, 0.044, 0.008)
-  b.mount(p, 'Copie corrigée', 0.58, 1.092, -2.03)
+  b.block(linen, [0, 0.013, 0], { size: [0.42, 0.023, 0.55] })
+  for (let i = 0; i < 9; i++)
+    b.block(ink, [0.02, 0.026, -0.17 + i * 0.041], { size: [0.24, 0.005, 0.006] })
+  b.post(red, [0.13, 0.027, 0.194], { radius: 0.044, height: 0.008 })
+  b.mount(p, 'Copie corrigée', { at: [0.58, 1.092, -2.03] })
 }
 export function offering(p: O) {
   place(p, 1)
@@ -261,37 +266,36 @@ export function lobby(p: O) {
   const b = new B()
   for (let i = -9; i <= 9; i++)
     for (let j = -9; j <= 9; j++)
-      b.block((i + j) % 2 ? 0xc2bbb0 : 0xe7ddc6, i * 0.69, -0.04, j * 0.69, 0.682, 0.08, 0.682)
+      b.block((i + j) % 2 ? 0xc2bbb0 : 0xe7ddc6, [i * 0.69, -0.04, j * 0.69], {
+        size: [0.682, 0.08, 0.682],
+      })
   for (const s of [-1, 1]) {
     for (let k = 0; k < 4; k++) {
       const x = s * (0.76 + 1.52 * k)
-      b.block(pine, x, 2.22, -4.29, 1.52, 4.44, 0.16)
-      b.glow(0xb7d8d6, x, 1.97, -4.18, 1.39, 3.41, 0.065)
-      b.block(brass, x, 1.23, -4.07, 1.47, 0.062, 0.1)
-      b.block(wood, x, 3.81, -4.08, 1.5, 0.18, 0.16)
-      b.glow(0xffecc9, x, 4.08, -4.16, 1.33, 0.39, 0.11)
+      b.block(pine, [x, 2.22, -4.29], { size: [1.52, 4.44, 0.16] })
+      b.glow(0xb7d8d6, [x, 1.97, -4.18], [1.39, 3.41, 0.065])
+      b.block(brass, [x, 1.23, -4.07], { size: [1.47, 0.062, 0.1] })
+      b.block(wood, [x, 3.81, -4.08], { size: [1.5, 0.18, 0.16] })
+      b.glow(0xffecc9, [x, 4.08, -4.16], [1.33, 0.39, 0.11])
     }
     for (let z = -2; z < 6; z += 3) {
-      b.post(0xbfa886, s * 3.13, 2.31, z, 0.29, 4.62)
-      for (const y of [0.12, 0.42, 3.87, 4.26]) b.post(pine, s * 3.13, y, z, 0.356, 0.16)
-      b.glow(0xffe6bc, s * 1.72, 4.28, z, 0.44, 0.07, 2.4)
+      b.post(0xbfa886, [s * 3.13, 2.31, z], { radius: 0.29, height: 4.62 })
+      for (const y of [0.12, 0.42, 3.87, 4.26])
+        b.post(pine, [s * 3.13, y, z], { radius: 0.356, height: 0.16 })
+      b.glow(0xffe6bc, [s * 1.72, 4.28, z], [0.44, 0.07, 2.4])
     }
-    b.block(wood, s * 4.68, 0.54, 0.23, 1.71, 1.08, 4.12)
-    b.block(pine, s * 4.68, 1.14, 0.23, 1.8, 0.14, 4.21)
+    b.block(wood, [s * 4.68, 0.54, 0.23], { size: [1.71, 1.08, 4.12] })
+    b.block(pine, [s * 4.68, 1.14, 0.23], { size: [1.8, 0.14, 4.21] })
     for (let j = 0; j < 20; j++)
       b.block(
         [brass, red, linen, pine][j % 4],
-        s * (4.08 + 0.39 * (j % 4)),
-        1.39,
-        0.74 * Math.floor(j / 4) - 1.21,
-        0.36,
-        0.38,
-        0.54,
+        [s * (4.08 + 0.39 * (j % 4)), 1.39, 0.74 * Math.floor(j / 4) - 1.21],
+        { size: [0.36, 0.38, 0.54] },
       )
   }
-  b.block(0xab997f, 0, 4.62, 0, 13, 0.18, 13)
-  b.block(0x823c39, 0, 0.012, -1.42, 3.44, 0.022, 5.51)
-  for (const s of [-1, 1]) b.block(brass, s * 1.58, 0.026, -1.42, 0.054, 0.012, 5.48)
+  b.block(0xab997f, [0, 4.62, 0], { size: [13, 0.18, 13] })
+  b.block(0x823c39, [0, 0.012, -1.42], { size: [3.44, 0.022, 5.51] })
+  for (const s of [-1, 1]) b.block(brass, [s * 1.58, 0.026, -1.42], { size: [0.054, 0.012, 5.48] })
   b.mount(p, 'Grand magasin · vestibule et comptoirs')
   traveller(p, 0, -0.71, -0.79, 0.87)
   traveller(p, 1, 0.62, -0.54, -0.74)

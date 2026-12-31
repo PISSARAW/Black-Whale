@@ -7,7 +7,7 @@ import type { PageServerLoad } from './$types'
 import { comparePerspectiveFacts, filterVisible } from '@black-whale/canon-engine'
 import { error } from '@sveltejs/kit'
 import { PUBLIC_FEATURES } from '$lib/config/features'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 
 async function loadPerspectives({
   event,

@@ -8,14 +8,14 @@
     corpseLoanSetup,
     corpseEntry,
   } from '$lib/fighting/illumiCorpseTestSetup'
-  import { tickFight, performAuraAttack } from '$lib/fighting/engine'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
+  import { tickFight, performAuraAttack } from '@black-whale/clash/engine'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
   import { applyReplayCommand } from '$lib/fighting/fightReplayCommands'
-  import { equippedDolphin } from '$lib/fighting/dolphinBorrowing'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { damageArenaObject } from '$lib/fighting/arenaSimulation'
+  import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { damageArenaObject } from '@black-whale/clash/arenaSimulation'
   import type { LiveBookActions } from '$lib/fighting/chrolloLiveBook'
-  import { EMPTY_INPUT, type FightSide } from '$lib/fighting/types'
+  import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
   let side: FightSide = 'player'
   let copyKind: 'corpse' | 'hostage' = 'corpse'
   let state = bookCorpseSetup()

@@ -1,4 +1,4 @@
-import type { DeathMatchOptions } from './scenario'
+import type { DeathMatchOptions } from '@black-whale/clash/heavensDeathMatch/scenario'
 
 type Check = (value: unknown) => boolean
 

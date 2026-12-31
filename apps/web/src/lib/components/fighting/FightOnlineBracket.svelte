@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import type { OnlineTournament, TournamentResult } from '$lib/fighting/online/types'
   export let tournament: Omit<OnlineTournament, 'joinHash'>
   export let results: TournamentResult[] = []

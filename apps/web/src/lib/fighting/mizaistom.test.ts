@@ -1,20 +1,37 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
 import {
   CROSS_GAME_COST,
   CROSS_GAME_MOVE,
   CROSS_GAME_RANGE,
   CROSS_GAME_RESTRAINT,
-} from './crossGame'
-import { createCrossGameScene } from './crossGameScene'
-import { crossGamePresentation } from './crossGamePresentation'
-import { hatsuFor } from './hatsu/registry'
-import { canSpeak } from './saiyuSenses'
-import { canBufferFighterAttack, canStartFighterAttack } from './fighterAttacks'
-import { canUseMovesetMove, finisherReady, moveForSlot, movesetFor } from './movesets'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+} from '@black-whale/clash/crossGame'
+import { createCrossGameScene } from '@black-whale/clash/crossGameScene'
+import { crossGamePresentation } from '@black-whale/clash/crossGamePresentation'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { canSpeak } from '@black-whale/clash/saiyuSenses'
+import { canBufferFighterAttack, canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import {
+  canUseMovesetMove,
+  finisherReady,
+  moveForSlot,
+  movesetFor,
+} from '@black-whale/clash/movesets'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function ready(side: FightSide = 'player'): FightState {
   const state = beginFight(

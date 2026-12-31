@@ -1,6 +1,6 @@
 import { theShip } from '$lib/tour/blueprint'
 import { structureFootprint } from '$lib/tour/geometry'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const plan = ship.plans.get('tier-5')

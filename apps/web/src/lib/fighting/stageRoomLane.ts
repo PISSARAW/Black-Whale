@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { floorOf, type TierPlan } from '../tour/blueprint'
-import type { Space } from '../tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { findFightLane, type FightLane } from './stageLane'
 import { modelLaneClearance } from './stageModelClearance'
 import { roomBarriers } from './stageRoomDetails'

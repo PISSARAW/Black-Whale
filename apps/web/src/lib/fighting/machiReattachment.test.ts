@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { advanceMachiReattachment } from './machiReattachment'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceMachiReattachment } from '@black-whale/clash/machiReattachment'
 import { stitchingSetup, stitchingFrames, severedPart } from './machiReattachmentTestSetup'
-import { physicalHandFunctional } from './bodyDamage'
-import { physicalHandOccupancy } from './deviceHands'
-import { priorityArsenalAi } from './priorityArsenalAi'
-import { privatePvpState } from './pvp/view'
-import { nextRound } from './engine'
-import type { FightSide, FightState } from './types'
+import { physicalHandFunctional } from '@black-whale/clash/bodyDamage'
+import { physicalHandOccupancy } from '@black-whale/clash/deviceHands'
+import { priorityArsenalAi } from '@black-whale/clash/priorityArsenalAi'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { nextRound } from '@black-whale/clash/engine'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function start(state: FightState, side: FightSide = 'player') {
   return performArsenalCommand(state, side, {

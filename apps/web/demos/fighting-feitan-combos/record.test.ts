@@ -1,6 +1,6 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { combatLessonsFor } from '../../src/lib/fighting/combatRoutes'
+import { combatLessonsFor } from '@black-whale/clash/combatRoutes'
 import { buildFilm, filmReport } from './film'
 
 const film = buildFilm()

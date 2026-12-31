@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { soulDuel, shootSoul } from './halkenburgSoulTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { performArsenalAction } from './arsenalExecution'
-import { performAuraAttack, nextRound } from './engine'
-import { reconcileHalkenburgSouls } from './halkenburgSouls'
-import { readyCohort } from './preparationWorld'
-import { privatePvpState } from './pvp/view'
-import { arsenalOptions } from './retrospectiveArsenal'
-import { halkenburgMindContext, halkenburgMindBody } from './halkenburgMindAccess'
-import type { FightState, FightSide } from './types'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performAuraAttack, nextRound } from '@black-whale/clash/engine'
+import { reconcileHalkenburgSouls } from '@black-whale/clash/halkenburgSouls'
+import { readyCohort } from '@black-whale/clash/preparationWorld'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { halkenburgMindContext, halkenburgMindBody } from '@black-whale/clash/halkenburgMindAccess'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 function rest(state: FightState, side: FightSide, action: 'sleep' | 'wake'): FightState {
   const id = (state.player.halkenburgSoul ?? state.opponent.halkenburgSoul)!.id
@@ -47,13 +47,15 @@ describe('Halkenburg’s initiating consciousness has priority while the origina
         expect(awake[target].halkenburgSoul?.victimAwake).toBe(true)
         expect(donorBody(awake, target).halkenburgPassenger?.owner).toBe(target)
         expect(donorBody(awake, target).halkenburgSleeping).toBeUndefined()
-        if (seed === 0) {
+        function expectCohortUnchanged() {
           const donor = awake[target].halkenburgSoul!.donor
           expect(donor?.kind).toBe('supporter')
           const ready = readyCohort(awake, side).map(({ id }) => id)
           expect(ready).toEqual(readyCohort(state, side).map(({ id }) => id))
           expect(ready).not.toContain(donor?.kind === 'supporter' ? donor.id : undefined)
         }
+        if (seed === 0) expectCohortUnchanged()
+
         const direction = side === 'player' ? 'left' : 'right'
         const walking = motion(awake, target, direction)
         const start = donorBody(walking, target).x

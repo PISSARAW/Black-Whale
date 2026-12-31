@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { sharedAudioContext } from '$lib/audio/context'
-  import { outputBus } from '$lib/audio/output'
+  import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+  import { outputBus } from '@black-whale/scene-kit/audio/output'
   import { get } from 'svelte/store'
-  import { jukeboxPreview } from '$lib/fighting/audio/jukebox'
+  import { jukeboxPreview } from '@black-whale/clash/audio/jukebox'
   import { clashTrackUrl, createClashMusic } from '$lib/fighting/audio/clashMusic'
-  import { fightAudioChanges, readFightAudioSettings } from '$lib/fighting/audio/settings'
+  import { fightAudioChanges, readFightAudioSettings } from '@black-whale/clash/audio/settings'
 
   onMount(() => {
     const audioContext = sharedAudioContext()

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { coastlines, atlasHeight, atlasWidth } from '../geography'
+import { coastlines, atlasHeight, atlasWidth } from '@black-whale/island-kit/geography'
 import { cities } from '../cards/locations'
 import type { FieldProp } from '../cards/effects/state'
 import { part } from './cardMesh'

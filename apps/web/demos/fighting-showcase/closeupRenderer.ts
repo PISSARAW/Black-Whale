@@ -29,18 +29,7 @@ function aim(scene: Scene, frame: CloseupFrame): Object3D[] {
       ...scene.children.filter((node) => node.name === 'benjamin-secret-window'),
     ]
   }
-  const chains = scene.getObjectByName('kurapika-chains:player')
-  const tip = chains?.getObjectByName(
-    frame.kind === 'seal' ? 'kurapika-judgment-seal' : `kurapika-chain-tip:${frame.tip}`,
-  )
-  if (!tip?.visible) throw new Error(`Chain tip missing: ${frame.tip ?? frame.kind}`)
-  tip.getWorldPosition(target)
-  if (frame.kind === 'chain') {
-    const hand = actor.getObjectByName('hand-right')
-    hand?.getWorldPosition(position)
-    // The tip dominates the detail shot; the incoming strand stays in view.
-    if (hand) target.lerp(position, 0.14)
-  }
+  frameTip(scene, actor, frame)
   camera.position.copy(target).add(new Vector3(0.13, 0.12, frame.kind === 'seal' ? 1.25 : 1.45))
   camera.lookAt(target)
   // Isolate the implanted point in the detail panel when the attacking body overlaps it.
@@ -76,5 +65,20 @@ export function drawCloseup(renderer: WebGLRenderer, scene: Scene, frame: Closeu
     hidden.forEach((node, index) => {
       node.visible = oldVisibility[index]
     })
+  }
+}
+
+function frameTip(scene: Scene, actor: Object3D, frame: CloseupFrame) {
+  const chains = scene.getObjectByName('kurapika-chains:player')
+  const tip = chains?.getObjectByName(
+    frame.kind === 'seal' ? 'kurapika-judgment-seal' : `kurapika-chain-tip:${frame.tip}`,
+  )
+  if (!tip?.visible) throw new Error(`Chain tip missing: ${frame.tip ?? frame.kind}`)
+  tip.getWorldPosition(target)
+  if (frame.kind === 'chain') {
+    const hand = actor.getObjectByName('hand-right')
+    hand?.getWorldPosition(position)
+    // The tip dominates the detail shot; the incoming strand stays in view.
+    if (hand) target.lerp(position, 0.14)
   }
 }

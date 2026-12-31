@@ -119,14 +119,18 @@ function change(id: string, r: PositionResult, ref: string) {
   return last ? compare(last.place, place) : 'Premier repère'
 }
 const counts: Record<string, number> = {}
+function reference(f: Frame, scene: ClockScene | undefined, phase: boolean) {
+  const event = lookup.get(f.moment.eventId)
+  return scene
+    ? scene.id + (phase ? (f.steps[0]?.before ? ' avant' : ' après') : '')
+    : 'Év. ' + event!.chapter + '.' + event!.sequence
+}
 function rowInfo(f: Frame, id: string) {
   const event = lookup.get(f.moment.eventId)
   const step = f.steps.find((s) => s.people.includes(id))
   const scene = f.scenes.find((s) => s.title === step?.detail) ?? f.scenes[0]
   const phase = f.moment.eventId.startsWith('phase:')
-  const ref = scene
-    ? scene.id + (phase ? (f.steps[0]?.before ? ' avant' : ' après') : '')
-    : 'Év. ' + event!.chapter + '.' + event!.sequence
+  const ref = reference(f, scene, phase)
   const title =
     step?.detail ??
     (phase ? f.steps[0]?.detail : undefined) ??
@@ -150,28 +154,46 @@ function report(f: Frame, id: string) {
   const last = previous.get(id)
   const inferred = change(id, r, ref)
   const diff = step?.moving?.includes(id) ? 'Changement montré' : inferred
-  const history =
-    last && step ? 'Dernière observation · ' + last.ref + ' · ' + location(last.place) : ''
-  const state = step?.uncharted
-    ? 'Attestée'
-    : step?.place === null && step.moving?.includes(id)
-      ? 'En transit'
-      : statuses[r.status]
+  function lastObservation() {
+    return last && step ? 'Dernière observation · ' + last.ref + ' · ' + location(last.place) : ''
+  }
+  const history = lastObservation()
+  function positionState() {
+    return step?.uncharted
+      ? 'Attestée'
+      : step?.place === null && step.moving?.includes(id)
+        ? 'En transit'
+        : statuses[r.status]
+  }
+  const state = positionState()
   const key = ref + '/' + id
   const review = reviews.get(key)
   const movement = movementReviews.get(key)
   const announcement = announcementReviews.get(key)
   const deck = m.eventId === deckEvent ? deckNotes.get(id) : undefined
-  const evidence = [
-    deck && deckNote(deck),
-    history,
-    evidenceFor(r),
-    movement ?? announcement?.reason ?? review?.reason,
-    step && !phase ? describe(scene) : '',
-  ]
-    .filter(Boolean)
-    .join(' / ')
-  const place = step?.uncharted ?? (r.locationId ? location(r.locationId) : '—')
+  function evidenceSummary() {
+    return [
+      deck && deckNote(deck),
+      history,
+      evidenceFor(r),
+      movement ?? announcement?.reason ?? review?.reason,
+      step && !phase ? describe(scene) : '',
+    ]
+      .filter(Boolean)
+      .join(' / ')
+  }
+  const evidence = evidenceSummary()
+  function displayPlace() {
+    return step?.uncharted ?? (r.locationId ? location(r.locationId) : '—')
+  }
+  const place = displayPlace()
+  function reviewLabels() {
+    return [
+      times?.simulation ? windowLabel(times.simulation) : '',
+      review ? (m.chapter <= 400 ? 'Livres' : 'Catalogue') : '',
+      movement ? 'movement' : announcement ? 'announcement' : '',
+    ]
+  }
   counts[state] = (counts[state] ?? 0) + 1
   rows.push([
     String(m.chapter),
@@ -183,9 +205,7 @@ function report(f: Frame, id: string) {
     diff,
     title,
     evidence,
-    times?.simulation ? windowLabel(times.simulation) : '',
-    review ? (m.chapter <= 400 ? 'Livres' : 'Catalogue') : '',
-    movement ? 'movement' : announcement ? 'announcement' : '',
+    ...reviewLabels(),
   ])
 }
 for (const m of timeline.moments.filter((m) => m.chapter >= 359)) {

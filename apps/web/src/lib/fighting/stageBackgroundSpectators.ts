@@ -1,9 +1,9 @@
 import type { BufferGeometry, Group, Material, Mesh, MeshBasicMaterial } from 'three'
-import { buildHumanFigure, type HumanLook } from '../tour/humanFigure'
-import { humanProfile } from '../tour/humanProfiles'
-import type { AnimatedHuman } from '../tour/humanAnimation'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 import type { CameoPlacement } from './stageBackgroundSceneTypes'
-import { sceneryBox, type SceneryKit } from './stageKit'
+import { sceneryBox, type SceneryKit } from '@black-whale/clash/stageKit'
 import type { BackgroundSpectator, StageBackgroundContext } from './stageBackgroundTypes'
 import { backgroundParticipants } from './stageBackgroundCatalogue'
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { bopoboBar as bar } from '../harborInteriors'
+import { bopoboBar as bar } from '@black-whale/island-kit/harborInteriors'
 import { buildBopoboStreet, buildTavernRoom } from './atlasPlaces/bar-bopobo'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { fitAtlasPiece } from './atlasPlacement'
 import { interiorPortal } from './interiorPortals'
 

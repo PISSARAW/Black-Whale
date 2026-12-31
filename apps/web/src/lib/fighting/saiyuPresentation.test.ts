@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import FightSaiyuSenses from '../components/fighting/FightSaiyuSenses.svelte'
-import { beginFight, createFight } from './engine'
-import type { FightSide } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import type { FightSide } from '@black-whale/clash/types'
 
 // The global text preprocessor reads the request's translation context.
 vi.mock('$app/stores', async () => {

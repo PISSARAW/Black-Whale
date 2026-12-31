@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveFightImpacts } from './combatImpact'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
 import {
   beginFight,
   createFight,
@@ -7,9 +7,9 @@ import {
   performAttack,
   performThrow,
   tickFight,
-} from './engine'
-import { attackData, INPUT_BUFFER_FRAMES } from './frameData'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { attackData, INPUT_BUFFER_FRAMES } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function close(): FightState {
   const state = beginFight(createFight('morena', 'machi', 'knockout'))

@@ -1,7 +1,7 @@
 import { references, visibleShip } from './sourceVisibility'
 import { deckOf } from '$lib/tour/blueprint'
-import type { Space, Structure, Provenance, Tier } from '$lib/tour/types'
-import { foldSearch, searchWords } from '$lib/search/text'
+import type { Space, Structure, Provenance, Tier } from '@black-whale/scene-kit/tour/types'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 
 export const featured = [
   'tier-1-princes-burial-chamber-rotunda',

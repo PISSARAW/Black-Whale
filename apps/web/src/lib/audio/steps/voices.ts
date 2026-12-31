@@ -1,6 +1,6 @@
 import { PLATE, type Footing } from '$lib/tour/footing'
 
-import { currentGraph } from './graph'
+import { currentGraph } from '@black-whale/scene-kit/audio/steps/graph'
 
 /**
  * One footstep, timbred by what it lands on.

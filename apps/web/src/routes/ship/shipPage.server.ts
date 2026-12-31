@@ -1,3 +1,8 @@
+import {
+  characterCatalog,
+  abilityCatalog,
+  objectCatalog as importantObjectCatalog,
+} from '$lib/server/shipCatalogue'
 import { compareScenes } from './shipCompare.server'
 import { shipTrail } from './shipTrail.server'
 import { readerReconstruction } from '$lib/server/worldPositions'
@@ -7,9 +12,8 @@ import { prisma } from '$lib/server/db'
 import type { CatalogCharacter } from '$lib/server/data-files'
 import { buildPerspective } from '$lib/server/perspectives'
 import { readSpoilerProfile } from '$lib/server/spoiler'
-import { publicCharacterWhere } from '$lib/server/character-visibility'
+import { visiblePassengers, worldAt } from '$lib/server/voyageReader'
 import { trimWorldStateForMap, type TimelineEvent } from '$lib/server/mapPayload'
-import { timeline } from '$lib/server/timeline'
 import { applySpoilerFilters, type SpoilerFilteredWorld } from '$lib/server/spoilerWorld'
 import {
   activeFactionTypesAt,
@@ -26,14 +30,11 @@ import {
   resolveFactionTags,
 } from '$lib/roster'
 import { PUBLIC_FEATURES } from '$lib/config/features'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 import { objectSnapshotsAt, type ImportantObject } from '$lib/importantObjects'
 import type { BeyondLineageStatus } from '$lib/beyondLineage'
 import { buildShipEventDelta } from './shipDelta'
 import type { ShipCatalogData } from './shipData'
-import characterCatalog from '../../../../../data/characters/characters.json'
-import abilityCatalog from '../../../../../data/abilities/abilities.json'
-import importantObjectCatalog from '../../../../../data/objects/objects.json'
 
 const catalogIndex = buildCatalogIndex(characterCatalog as CatalogCharacter[])
 const hatsuIndex = buildHatsuIndex(abilityCatalog)
@@ -85,7 +86,7 @@ function nextChapter(events: TimelineEvent[], selected: TimelineEvent | null) {
 }
 
 async function loadWorld(event: TimelineEvent | null) {
-  return event ? timeline.getWorldState({ eventId: event.id }) : null
+  return event ? worldAt(event) : null
 }
 
 async function loadWorlds(
@@ -102,15 +103,6 @@ async function loadWorlds(
     chapterPromise,
   ])
   return { current: current || EMPTY_WORLD, nextEvent, nextChapter }
-}
-
-async function allowedCharacterIds(maxChapter: number | undefined) {
-  if (maxChapter === undefined) return null
-  const rows = await prisma.character.findMany({
-    where: await publicCharacterWhere(maxChapter),
-    select: { id: true },
-  })
-  return new Set(rows.map(({ id }) => id))
 }
 
 async function factionTypes(characters: VisibleCharacter[], event: TimelineEvent | null) {
@@ -254,7 +246,7 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
   const chapter = nextChapter(events, selected)
   const worlds = await loadWorlds(selected, adjacent, chapter.event)
   const maxChapter = spoilerProfile?.maxChapter
-  const allowed = await allowedCharacterIds(maxChapter)
+  const allowed = await visiblePassengers(maxChapter, 'id')
   const present = applySpoilerFilters(worlds.current, allowed)
   const nextEvent = filteredWorld(worlds.nextEvent, allowed)
   const nextChapterWorld = filteredWorld(worlds.nextChapter, allowed)

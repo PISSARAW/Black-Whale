@@ -2,21 +2,21 @@
   import { clashCareer } from '$lib/fighting/career/profile'
   import { createCareerTracker } from '$lib/fighting/career/runtime'
   import { applyCareerMorale } from '$lib/fighting/career/morale'
-  import { applyRematchVow } from '$lib/fighting/career/rematchVow'
+  import { applyRematchVow } from '@black-whale/clash/career/rematchVow'
   import { createCombatSchool } from '$lib/fighting/combatSchool'
   import { createClashPractice } from '$lib/fighting/clashPractice'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { packReplayInput } from '$lib/fighting/fightReplayInput'
-  import type { ReplayCommand } from '$lib/fighting/fightReplayTypes'
+  import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+  import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
   import { mountFightingPage } from './fightingLifecycle'
   import { createFightLessons } from '$lib/fighting/fightLessonController'
   import type { LessonId } from '$lib/fighting/fightLessons'
   import { createFightControls, dispatchFightKey } from './fightingControls'
   import { coarsePointer } from '$lib/fighting/controlSchemePreference'
   import type { PadAction } from '$lib/fighting/fightGamepad'
-  import { resetTraining, setTrainingDummy } from '$lib/fighting/trainingSession'
-  import type { TrainingPosition } from '$lib/fighting/trainingTypes'
-  import { FIXED_STEP } from '$lib/fighting/fightClock'
+  import { resetTraining, setTrainingDummy } from '@black-whale/clash/trainingSession'
+  import type { TrainingPosition } from '@black-whale/clash/trainingTypes'
+  import { FIXED_STEP } from '@black-whale/clash/fightClock'
   import { canControlFight } from './fightingPageHelpers'
   import { onMount, setContext } from 'svelte'
   import { FIGHT_CONTROLS_CONTEXT } from '$lib/fighting/fightControlHints'
@@ -24,8 +24,8 @@
     defaultEasterEggPreferences,
     readEasterEggPreferences,
   } from '$lib/fighting/easterEggPreferences'
-  import { designateBlinkyTarget, selectBlinkyCommand } from '$lib/fighting/blinky'
-  import { fightAcceptsCommands } from '$lib/fighting/fightOutcome'
+  import { designateBlinkyTarget, selectBlinkyCommand } from '@black-whale/clash/blinky'
+  import { fightAcceptsCommands } from '@black-whale/clash/fightOutcome'
   import FightGameSeo from '$lib/components/fighting/FightGameSeo.svelte'
   import FightRayxieStatus from '$lib/components/fighting/FightRayxieStatus.svelte'
   import FightBattle from '$lib/components/fighting/FightBattle.svelte'
@@ -46,11 +46,11 @@
     type FightSelectionMode,
   } from '$lib/fighting/fightSetupDraft'
   import { link, locale } from '$lib/i18n'
-  import { createFight } from '$lib/fighting/engine'
+  import { createFight } from '@black-whale/clash/engine'
   import { introDialogue } from '$lib/fighting/presentation/introDialogue'
   import { primeIntroSpeech } from '$lib/fighting/audio/introSpeech'
-  import { withKameos, type KameoPicks } from '$lib/fighting/kameos/state'
-  import { DEFAULT_FIGHT_FORMAT, type FightFormatId } from '$lib/fighting/formats'
+  import { withKameos, type KameoPicks } from '@black-whale/clash/kameos/state'
+  import { DEFAULT_FIGHT_FORMAT, type FightFormatId } from '@black-whale/clash/formats'
   import {
     EMPTY_INPUT,
     type AttackKind,
@@ -59,7 +59,7 @@
     type FightSide,
     type FighterId,
     type MoveAction,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
   import { createIslandFight, islandDuelReturn, type IslandDuel } from '$lib/fighting/islandDuel'
   import './fighting.css'
   import './fightingMatch.css'

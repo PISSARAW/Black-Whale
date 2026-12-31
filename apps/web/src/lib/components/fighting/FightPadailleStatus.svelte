@@ -1,6 +1,6 @@
 <script lang="ts">
   import { padailleToolLabel } from '$lib/fighting/padaillePresentation'
-  import type { ArcadeFighter } from '$lib/fighting/types'
+  import type { ArcadeFighter } from '@black-whale/clash/types'
   export let fighter: ArcadeFighter
   export let language: 'fr' | 'en'
 </script>

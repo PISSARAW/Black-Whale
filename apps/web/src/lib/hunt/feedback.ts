@@ -12,7 +12,7 @@
  * Deliberately no minimap and no marker: the tension the step-1 gate is looking
  * for comes from a bearing and a guess, and a dot on a plan would delete it.
  */
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** Beyond this, footsteps in the same room are lost in the hull noise. */
 export const HEARING_RANGE = 20

@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { createFineControlClock } from './fineControlPresentation'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { createFineControlClock } from '@black-whale/clash/fineControlPresentation'
 import { createCinematicDirector } from './cinematicDirector'
-import { commandMary } from './bloodyMaryAction'
-import { EMPTY_INPUT, type FightSide, type FighterId, type FightState } from './types'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FighterId,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide): FightState {
   const s = beginFight(
@@ -18,7 +29,7 @@ function duel(id: FighterId, side: FightSide): FightState {
     opponent: { ...s.opponent, x: 48, aura: 100 },
   }
 }
-function cast(state: FightState, side: FightSide, id: string, slot: string) {
+function cast(state: FightState, side: FightSide, { id, slot }: { id: string; slot: string }) {
   return performAuraAttack({
     state,
     side,
@@ -48,7 +59,7 @@ describe('fine material control stays in type 1', () => {
           other = side === 'player' ? 'opponent' : 'player'
         clock(s)
         camera.update(s)
-        const started = cast(s, side, 'machi', slot)
+        const started = cast(s, side, { id: 'machi', slot })
         expect(clock(started)[side].thread).toBeNull()
         const ages: number[] = []
         const end = frames(started, 60, (next) => {
@@ -71,7 +82,7 @@ describe('fine material control stays in type 1', () => {
       clock(s)
       camera.update(s)
       const seen = { launch: [] as number[], plant: [] as number[] }
-      let end = frames(cast(s, side, 'kalluto', 'neutralSpecial'), 70, (next) => {
+      let end = frames(cast(s, side, { id: 'kalluto', slot: 'neutralSpecial' }), 70, (next) => {
         const frame = clock(next)[side]
         if (frame.paperLaunch !== null) seen.launch.push(frame.paperLaunch)
         if (frame.paperPlant !== null) seen.plant.push(frame.paperPlant)
@@ -83,7 +94,7 @@ describe('fine material control stays in type 1', () => {
       expect(seen.launch).toEqual(Array.from({ length: 18 }, (_, i) => i))
       expect(seen.plant).toEqual(Array.from({ length: 18 }, (_, i) => i))
       const nextProjectileId = end.nextProjectileId
-      end = frames(cast(end, side, 'kalluto', 'forwardSpecial'), 50, (next) =>
+      end = frames(cast(end, side, { id: 'kalluto', slot: 'forwardSpecial' }), 50, (next) =>
         expect(camera.update(next).detail).toBeNull(),
       )
       expect(end.nextProjectileId).toBeGreaterThan(nextProjectileId)
@@ -141,7 +152,7 @@ describe('fine material control stays in type 1', () => {
     const clock = createFineControlClock()
     let s = duel('machi', 'player')
     clock(s)
-    const blocked = cast(s, 'player', 'machi', 'forwardSpecial')
+    const blocked = cast(s, 'player', { id: 'machi', slot: 'forwardSpecial' })
     let guarded = blocked
     for (let i = 0; i < 50; i++) {
       guarded = tickFight(guarded, EMPTY_INPUT, {
@@ -152,8 +163,8 @@ describe('fine material control stays in type 1', () => {
     }
     s = duel('kalluto', 'player')
     clock(s)
-    expect(cast(s, 'player', 'kalluto', 'forwardSpecial')).toBe(s)
-    const prepared = cast(s, 'player', 'kalluto', 'neutralSpecial')
+    expect(cast(s, 'player', { id: 'kalluto', slot: 'forwardSpecial' })).toBe(s)
+    const prepared = cast(s, 'player', { id: 'kalluto', slot: 'neutralSpecial' })
     frames({ ...prepared, player: { ...prepared.player, attack: null, hitStun: 20 } }, 50, (next) =>
       expect(clock(next).player.paperLaunch).toBeNull(),
     )

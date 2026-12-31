@@ -1,16 +1,16 @@
 import { get } from 'svelte/store'
 import { afterEach, describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { defaultBindings, bindingError } from '../fightInputBindings'
 import { sampleGamepad, type FightPad } from '../fightGamepad'
-import { fighterDefinition } from '../roster'
-import type { FightState } from '../types'
-import { kameoAppearance } from './catalogue'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import type { FightState } from '@black-whale/clash/types'
+import { kameoAppearance } from '@black-whale/clash/kameos/catalogue'
 import { kameoBadge } from './hud'
 import { kameoFigure, kameoPresence } from './scene'
 import { chosenKameos, kameoPick, withChosenKameos } from './selection'
-import { withKameos } from './state'
-import type { KameoSlot } from './types'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 const base = () => beginFight(withKameos(createFight('kurapika', 'hisoka'), { player: 'tubeppa' }))
 const slotOf = (state: FightState) => state.kameos?.player as KameoSlot

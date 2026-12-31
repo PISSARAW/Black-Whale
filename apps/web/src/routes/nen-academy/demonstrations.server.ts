@@ -1,6 +1,6 @@
-import { fighterDefinition } from '$lib/fighting/roster'
-import { fighterNenCategory } from '$lib/fighting/auraColours'
-import type { FighterId } from '$lib/fighting/types'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { fighterNenCategory } from '@black-whale/clash/auraColours'
+import type { FighterId } from '@black-whale/clash/types'
 import { names } from './model'
 
 type Detail = [string, string, string, string, string]

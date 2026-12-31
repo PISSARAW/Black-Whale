@@ -1,7 +1,7 @@
 import { executeObservedReplayPacket, initialReplayState } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import type { FightReplay } from './fightReplayTypes'
-import type { FightState } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Re-simulation, not a sequence of restored screenshots or recorded result states. */
 export function createReplayPlayer(

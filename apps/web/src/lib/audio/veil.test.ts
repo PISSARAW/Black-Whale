@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { setWorldVeil, veiled, worldVeil } from './veil'
+import { setWorldVeil, veiled, worldVeil } from '@black-whale/scene-kit/audio/veil'
 
 /**
  * jsdom has no Web Audio, and what is under test is the shape of the graph and

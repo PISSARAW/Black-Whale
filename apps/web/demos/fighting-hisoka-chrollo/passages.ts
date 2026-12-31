@@ -1,10 +1,10 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
-import { performArsenalAction } from '../../src/lib/fighting/arsenalExecution'
-import { performAttack, performAuraAttack } from '../../src/lib/fighting/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performAttack, performAuraAttack } from '@black-whale/clash/engine'
 import { playSignatureSteps } from '../../src/lib/fighting/signatureComboRunner'
 import { signatureCombo, signatureHits } from '../../src/lib/fighting/signatureCombos'
-import type { FightStageId } from '../../src/lib/fighting/stages'
-import type { FightSide } from '../../src/lib/fighting/types'
+import type { FightStageId } from '@black-whale/clash/stages'
+import type { FightSide } from '@black-whale/clash/types'
 
 /**
  * One passage per attacker: the fighter on the offensive is the shot's player. Life and

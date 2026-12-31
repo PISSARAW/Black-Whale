@@ -1,5 +1,5 @@
 import type { Shot } from '../fighting-chrollo-intro/reel'
-import type { FightInput, FightSide } from '../../src/lib/fighting/types'
+import type { FightInput, FightSide } from '@black-whale/clash/types'
 
 /**
  * A free exchange: both fighters close in, strike, guard and step out on their own, with a

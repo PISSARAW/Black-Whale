@@ -1,5 +1,5 @@
-import { buildPlayableChamber } from '../atlasPlaces/salle-eta'
-import { guideSign } from '../props'
+import { buildPlayableChamber } from '@black-whale/island-kit/three/atlasPlaces/salle-eta'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import type { Ground, Space } from './space'
 
 export function buildEtaRoom(space: Space, at: Ground) {

@@ -5,8 +5,12 @@ import { createReplayRecorder, type FightReplayRecorder } from './fightReplayRec
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
 import { loadFightReplays, saveFightReplay, deleteFightReplay } from './fightReplayStorage'
-import type { FightReplay, ReplayPacket, SavedFightReplay } from './fightReplayTypes'
-import type { FightState } from './types'
+import type {
+  FightReplay,
+  ReplayPacket,
+  SavedFightReplay,
+} from '@black-whale/clash/fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
 import { canPracticeReplay, practiceReplay } from './fightReplayPractice'
 
 export interface ReplayView {

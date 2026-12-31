@@ -10,156 +10,35 @@
  * weaving rules can be tested without a database.
  */
 
-export type TimelineEntry = {
-  chapter: number | null
-  sequence: number
-  kind:
-    'body-location' | 'body-state' | 'consciousness-state' | 'consciousness-location' | 'appearance'
-  label: string
-  detail?: string | null
-  location?: string | null
-  certainty?: string | null
-  untilChapter?: number | null
-  isFlashback?: boolean
-  occurredAtLabel?: string | null
-}
-
-export type ChapterVisit = {
-  sequence: number
-  location: string
-  detail?: string | null
-  subject: 'body' | 'consciousness' | 'character'
-  certainty?: string | null
-}
-
-export type ChapterTrajectory = {
-  chapter: number
-  visits: ChapterVisit[]
-  events: TimelineEntry[]
-  isMovement: boolean
-}
-
-interface EventRecord {
-  summary?: string | null
-  title?: string | null
-  sequence: number
-  chapter: { number: number }
-  isFlashback?: boolean
-  occurredAtLabel?: string | null
-}
-
-interface EventBoundary {
-  chapter: { number: number }
-}
-
-export interface LocationRecord {
-  id: string
-  slug?: string
-  name: string
-  parentLocationId?: string | null
-}
-
-interface PresenceRecord {
-  fromEvent: EventRecord
-  untilEvent?: EventBoundary | null
-  location?: LocationRecord | null
-  certainty?: string | null
-}
-
-interface StateRecord {
-  state: string
-  fromEvent: EventRecord
-  untilEvent?: EventBoundary | null
-}
-
-interface BodyRecord {
-  id?: string
-  label?: string | null
-  character?: { canonicalName: string } | null
-  presences?: PresenceRecord[]
-  states?: StateRecord[]
-}
-
-interface OccupancyRecord {
-  bodyId?: string
-  body?: BodyRecord | null
-  fromEvent: EventRecord
-  untilEvent?: EventBoundary | null
-  certainty?: string | null
-}
-
-interface CharacterTimelineRecord {
-  slug?: string | null
-  originalBody?: BodyRecord | null
-  originalConsciousness?: {
-    states?: StateRecord[]
-    occupancies?: OccupancyRecord[]
-  } | null
-}
-
-interface CatalogAppearance {
-  chapter: number
-  status: string
-  title?: string | null
-}
-
-export interface CatalogTimelineCharacter {
-  id?: string
-  mangaAppearances?: CatalogAppearance[]
-}
-
-interface CatalogEvent {
-  event?: string | null
-  location?: string | null
-  isFlashback?: boolean
-  charactersInvolved?: string[]
-}
-
-export interface CatalogChapter {
-  number: number
-  timeline?: CatalogEvent[]
-}
-
-interface ApparentBodyRecord {
-  body?: BodyRecord | null
-  fromEvent: EventRecord
-  untilEvent?: EventBoundary | null
-}
-
-export const eventDetail = (event?: { summary?: string | null; title?: string | null } | null) =>
-  event?.summary || event?.title || null
-
-export function buildLocationPaths(locations: LocationRecord[]) {
-  const byId = new Map(locations.map((location) => [location.id, location]))
-  const paths = new Map<string, string>()
-  const resolve = (location?: LocationRecord | null): string => {
-    if (!location) return 'Position inconnue'
-    if (paths.has(location.id)) return paths.get(location.id)!
-    const parent = location.parentLocationId ? byId.get(location.parentLocationId) : null
-    const path =
-      parent && parent.id !== 'black-whale-1'
-        ? `${resolve(parent)} › ${location.name}`
-        : location.name
-    paths.set(location.id, path)
-    return path
-  }
-  for (const location of locations) resolve(location)
-  return paths
-}
-
-export const presenceLocation = (
-  presence: PresenceRecord | null | undefined,
-  paths: Map<string, string>,
-) => (presence?.location ? paths.get(presence.location.id) || presence.location.name : null)
-
-export const activeAtChapter = (
-  record: { fromEvent: EventBoundary; untilEvent?: EventBoundary | null },
-  chapter: number,
-) => {
-  const from = record.fromEvent.chapter.number
-  const until = record.untilEvent?.chapter.number ?? Number.POSITIVE_INFINITY
-  return from <= chapter && chapter <= until
-}
+import {
+  activeAtChapter,
+  eventDetail,
+  presenceLocation,
+  type CharacterTimelineRecord,
+  type CatalogEvent,
+  type BodyRecord,
+  type PresenceRecord,
+  type OccupancyRecord,
+  type ApparentBodyRecord,
+  type StateRecord,
+  type TimelineEntry,
+  type ChapterVisit,
+  type ChapterTrajectory,
+  type CatalogTimelineCharacter,
+  type CatalogChapter,
+} from './character-timeline-model'
+export {
+  activeAtChapter,
+  eventDetail,
+  presenceLocation,
+  buildLocationPaths,
+  type TimelineEntry,
+  type ChapterVisit,
+  type ChapterTrajectory,
+  type LocationRecord,
+  type CatalogTimelineCharacter,
+  type CatalogChapter,
+} from './character-timeline-model'
 
 export function bodyTimeline(
   body: BodyRecord | null | undefined,
@@ -195,51 +74,37 @@ export function bodyTimeline(
   ]
 }
 
-export function buildTimeline(
-  character: CharacterTimelineRecord | null,
-  jsonCharacter: CatalogTimelineCharacter,
+function occupancyDestination(occupancy: OccupancyRecord) {
+  return occupancy.body?.character?.canonicalName
+    ? `Corps de ${occupancy.body.character.canonicalName}`
+    : occupancy.body?.label || 'Corps inconnu'
+}
+
+function occupancyLocation(
+  occupancy: OccupancyRecord,
   locationPaths: Map<string, string>,
-): TimelineEntry[] {
-  const timeline = bodyTimeline(character?.originalBody, locationPaths)
-  const consciousness = character?.originalConsciousness
-
-  for (const state of consciousness?.states || []) {
-    timeline.push({
-      chapter: state.fromEvent.chapter.number,
-      sequence: state.fromEvent.sequence,
-      kind: 'consciousness-state',
-      label: state.state,
-      detail: eventDetail(state.fromEvent),
-      untilChapter: state.untilEvent?.chapter.number || null,
-      isFlashback: state.fromEvent.isFlashback,
-      occurredAtLabel: state.fromEvent.occurredAtLabel,
-    })
+): TimelineEntry {
+  const presence = occupancy.body?.presences?.findLast?.(
+    (item) =>
+      item.fromEvent.chapter.number < occupancy.fromEvent.chapter.number ||
+      (item.fromEvent.chapter.number === occupancy.fromEvent.chapter.number &&
+        item.fromEvent.sequence <= occupancy.fromEvent.sequence),
+  )
+  return {
+    chapter: occupancy.fromEvent.chapter.number,
+    sequence: occupancy.fromEvent.sequence,
+    kind: 'consciousness-location',
+    label: occupancyDestination(occupancy),
+    detail: eventDetail(occupancy.fromEvent),
+    location: presenceLocation(presence, locationPaths),
+    certainty: occupancy.certainty,
+    untilChapter: occupancy.untilEvent?.chapter.number || null,
+    isFlashback: occupancy.fromEvent.isFlashback,
+    occurredAtLabel: occupancy.fromEvent.occurredAtLabel,
   }
+}
 
-  for (const occupancy of consciousness?.occupancies || []) {
-    const destination = occupancy.body?.character?.canonicalName
-      ? `Corps de ${occupancy.body.character.canonicalName}`
-      : occupancy.body?.label || 'Corps inconnu'
-    const presence = occupancy.body?.presences?.findLast?.(
-      (item) =>
-        item.fromEvent.chapter.number < occupancy.fromEvent.chapter.number ||
-        (item.fromEvent.chapter.number === occupancy.fromEvent.chapter.number &&
-          item.fromEvent.sequence <= occupancy.fromEvent.sequence),
-    )
-    timeline.push({
-      chapter: occupancy.fromEvent.chapter.number,
-      sequence: occupancy.fromEvent.sequence,
-      kind: 'consciousness-location',
-      label: destination,
-      detail: eventDetail(occupancy.fromEvent),
-      location: presenceLocation(presence, locationPaths),
-      certainty: occupancy.certainty,
-      untilChapter: occupancy.untilEvent?.chapter.number || null,
-      isFlashback: occupancy.fromEvent.isFlashback,
-      occurredAtLabel: occupancy.fromEvent.occurredAtLabel,
-    })
-  }
-
+function appendAppearances(timeline: TimelineEntry[], jsonCharacter: CatalogTimelineCharacter) {
   // The catalogue covers exceptional states not yet represented by the temporal database.
   const exceptionalStatuses = new Set([
     'debut',
@@ -270,12 +135,62 @@ export function buildTimeline(
         detail: appearance.title,
       })
   }
+}
 
-  return timeline.sort(
-    (a, b) =>
-      (a.chapter ?? Number.MAX_SAFE_INTEGER) - (b.chapter ?? Number.MAX_SAFE_INTEGER) ||
-      a.sequence - b.sequence,
+function chronological(a: TimelineEntry, b: TimelineEntry) {
+  return (
+    (a.chapter ?? Number.MAX_SAFE_INTEGER) - (b.chapter ?? Number.MAX_SAFE_INTEGER) ||
+    a.sequence - b.sequence
   )
+}
+
+function appendConsciousnessStates(timeline: TimelineEntry[], states: StateRecord[]) {
+  for (const state of states) {
+    timeline.push({
+      chapter: state.fromEvent.chapter.number,
+      sequence: state.fromEvent.sequence,
+      kind: 'consciousness-state',
+      label: state.state,
+      detail: eventDetail(state.fromEvent),
+      untilChapter: state.untilEvent?.chapter.number || null,
+      isFlashback: state.fromEvent.isFlashback,
+      occurredAtLabel: state.fromEvent.occurredAtLabel,
+    })
+  }
+}
+
+export function buildTimeline(
+  character: CharacterTimelineRecord | null,
+  jsonCharacter: CatalogTimelineCharacter,
+  locationPaths: Map<string, string>,
+): TimelineEntry[] {
+  const timeline = bodyTimeline(character?.originalBody, locationPaths)
+  const consciousness = character?.originalConsciousness
+
+  appendConsciousnessStates(timeline, consciousness?.states || [])
+  for (const occupancy of consciousness?.occupancies || [])
+    timeline.push(occupancyLocation(occupancy, locationPaths))
+  appendAppearances(timeline, jsonCharacter)
+  return timeline.sort(chronological)
+}
+
+function apparentLocation(
+  presence: PresenceRecord,
+  bodyLabel: string,
+  locationPaths: Map<string, string>,
+): TimelineEntry {
+  return {
+    chapter: presence.fromEvent.chapter.number,
+    sequence: presence.fromEvent.sequence,
+    kind: 'body-location',
+    label: presenceLocation(presence, locationPaths) || 'Position inconnue',
+    detail: `${bodyLabel} · ${eventDetail(presence.fromEvent) || 'présence active'}`,
+    location: presenceLocation(presence, locationPaths),
+    certainty: presence.certainty,
+    untilChapter: presence.untilEvent?.chapter.number || null,
+    isFlashback: presence.fromEvent.isFlashback,
+    occurredAtLabel: presence.fromEvent.occurredAtLabel,
+  }
 }
 
 export function appendApparentBodyTimeline(
@@ -296,25 +211,10 @@ export function appendApparentBodyTimeline(
       occurredAtLabel: appearance.fromEvent.occurredAtLabel,
     })
     for (const presence of appearance.body?.presences || []) {
-      timeline.push({
-        chapter: presence.fromEvent.chapter.number,
-        sequence: presence.fromEvent.sequence,
-        kind: 'body-location',
-        label: presenceLocation(presence, locationPaths) || 'Position inconnue',
-        detail: `${bodyLabel} · ${eventDetail(presence.fromEvent) || 'présence active'}`,
-        location: presenceLocation(presence, locationPaths),
-        certainty: presence.certainty,
-        untilChapter: presence.untilEvent?.chapter.number || null,
-        isFlashback: presence.fromEvent.isFlashback,
-        occurredAtLabel: presence.fromEvent.occurredAtLabel,
-      })
+      timeline.push(apparentLocation(presence, bodyLabel, locationPaths))
     }
   }
-  return timeline.sort(
-    (a, b) =>
-      (a.chapter ?? Number.MAX_SAFE_INTEGER) - (b.chapter ?? Number.MAX_SAFE_INTEGER) ||
-      a.sequence - b.sequence,
-  )
+  return timeline.sort(chronological)
 }
 
 /**
@@ -329,6 +229,95 @@ export interface TrajectorySources {
   jsonCharacter: CatalogTimelineCharacter
   chapters: CatalogChapter[]
   locationPaths: Map<string, string>
+}
+
+const addVisit = (visits: ChapterVisit[], visit: ChapterVisit) => {
+  const normalized = visit.location.trim().toLocaleLowerCase()
+  const duplicate = visits.find(
+    (candidate) =>
+      candidate.location.trim().toLocaleLowerCase() === normalized &&
+      candidate.subject === visit.subject,
+  )
+  if (!duplicate) visits.push(visit)
+}
+
+function latestAtChapter<T extends PresenceRecord | OccupancyRecord>(
+  records: T[] | undefined,
+  chapter: number,
+) {
+  return records
+    ?.filter((record) => activeAtChapter(record, chapter))
+    .sort(
+      (a, b) =>
+        b.fromEvent.chapter.number - a.fromEvent.chapter.number ||
+        b.fromEvent.sequence - a.fromEvent.sequence,
+    )[0]
+}
+
+function occupiedBody(occupancy: OccupancyRecord) {
+  const name = occupancy.body?.character?.canonicalName
+  return name ? `corps de ${name}` : occupancy.body?.label
+}
+
+type VisitContext = Pick<TrajectorySources, 'character' | 'locationPaths'>
+
+function addBodyPosition(
+  visits: ChapterVisit[],
+  chapter: number,
+  { character, locationPaths }: VisitContext,
+) {
+  const bodyPresence = latestAtChapter(character?.originalBody?.presences, chapter)
+  const bodyLocation = presenceLocation(bodyPresence, locationPaths)
+  if (bodyLocation)
+    addVisit(visits, {
+      sequence: 0,
+      location: bodyLocation,
+      detail: 'Position du corps valable pour ce chapitre.',
+      subject: 'body',
+      certainty: bodyPresence?.certainty,
+    })
+}
+
+function addOccupiedPosition(
+  visits: ChapterVisit[],
+  chapter: number,
+  { character, locationPaths }: VisitContext,
+) {
+  const activeOccupancy = latestAtChapter(character?.originalConsciousness?.occupancies, chapter)
+  if (!activeOccupancy || activeOccupancy.bodyId === character?.originalBody?.id) return
+  const hostPresence = latestAtChapter(activeOccupancy.body?.presences, chapter)
+  const hostLocation = presenceLocation(hostPresence, locationPaths)
+  const hostName = occupiedBody(activeOccupancy)
+  if (hostLocation && hostName)
+    addVisit(visits, {
+      sequence: 0,
+      location: `${hostLocation} · ${hostName}`,
+      detail: 'Position de la conscience valable pour ce chapitre.',
+      subject: 'consciousness',
+      certainty: activeOccupancy.certainty,
+    })
+}
+
+function addEventVisits(visits: ChapterVisit[], events: TimelineEntry[]) {
+  for (const entry of events) {
+    if (entry.isFlashback) continue
+    if (entry.kind === 'body-location')
+      addVisit(visits, {
+        sequence: entry.sequence,
+        location: entry.location || entry.label,
+        detail: entry.detail,
+        subject: 'body',
+        certainty: entry.certainty,
+      })
+    if (entry.kind === 'consciousness-location')
+      addVisit(visits, {
+        sequence: entry.sequence,
+        location: entry.location ? `${entry.location} · ${entry.label}` : entry.label,
+        detail: entry.detail,
+        subject: 'consciousness',
+        certainty: entry.certainty,
+      })
+  }
 }
 
 export function buildChapterTrajectory({
@@ -360,16 +349,6 @@ export function buildChapterTrajectory({
     }
   }
 
-  const addVisit = (visits: ChapterVisit[], visit: ChapterVisit) => {
-    const normalized = visit.location.trim().toLocaleLowerCase()
-    const duplicate = visits.find(
-      (candidate) =>
-        candidate.location.trim().toLocaleLowerCase() === normalized &&
-        candidate.subject === visit.subject,
-    )
-    if (!duplicate) visits.push(visit)
-  }
-
   return [...chapterNumbers]
     .sort((a, b) => a - b)
     .map((chapter): ChapterTrajectory => {
@@ -387,73 +366,12 @@ export function buildChapterTrajectory({
         })
       }
 
-      for (const entry of events) {
-        if (entry.isFlashback) continue
-        if (entry.kind === 'body-location')
-          addVisit(visits, {
-            sequence: entry.sequence,
-            location: entry.location || entry.label,
-            detail: entry.detail,
-            subject: 'body',
-            certainty: entry.certainty,
-          })
-        if (entry.kind === 'consciousness-location')
-          addVisit(visits, {
-            sequence: entry.sequence,
-            location: entry.location ? `${entry.location} · ${entry.label}` : entry.label,
-            detail: entry.detail,
-            subject: 'consciousness',
-            certainty: entry.certainty,
-          })
-      }
-
+      addEventVisits(visits, events)
       // A temporal presence covering the whole chapter is a valid position even if no move starts there.
       if (!visits.length) {
-        const bodyPresence = character?.originalBody?.presences
-          ?.filter((presence) => activeAtChapter(presence, chapter))
-          .sort(
-            (a, b) =>
-              b.fromEvent.chapter.number - a.fromEvent.chapter.number ||
-              b.fromEvent.sequence - a.fromEvent.sequence,
-          )[0]
-        const bodyLocation = presenceLocation(bodyPresence, locationPaths)
-        if (bodyLocation)
-          addVisit(visits, {
-            sequence: 0,
-            location: bodyLocation,
-            detail: 'Position du corps valable pour ce chapitre.',
-            subject: 'body',
-            certainty: bodyPresence?.certainty,
-          })
-
-        const activeOccupancy = character?.originalConsciousness?.occupancies
-          ?.filter((occupancy) => activeAtChapter(occupancy, chapter))
-          .sort(
-            (a, b) =>
-              b.fromEvent.chapter.number - a.fromEvent.chapter.number ||
-              b.fromEvent.sequence - a.fromEvent.sequence,
-          )[0]
-        if (activeOccupancy && activeOccupancy.bodyId !== character?.originalBody?.id) {
-          const hostPresence = activeOccupancy.body?.presences
-            ?.filter((presence) => activeAtChapter(presence, chapter))
-            .sort(
-              (a, b) =>
-                b.fromEvent.chapter.number - a.fromEvent.chapter.number ||
-                b.fromEvent.sequence - a.fromEvent.sequence,
-            )[0]
-          const hostLocation = presenceLocation(hostPresence, locationPaths)
-          const hostName = activeOccupancy.body?.character?.canonicalName
-            ? `corps de ${activeOccupancy.body.character.canonicalName}`
-            : activeOccupancy.body?.label
-          if (hostLocation && hostName)
-            addVisit(visits, {
-              sequence: 0,
-              location: `${hostLocation} · ${hostName}`,
-              detail: 'Position de la conscience valable pour ce chapitre.',
-              subject: 'consciousness',
-              certainty: activeOccupancy.certainty,
-            })
-        }
+        const context = { character, locationPaths }
+        addBodyPosition(visits, chapter, context)
+        addOccupiedPosition(visits, chapter, context)
       }
 
       if (!visits.length)

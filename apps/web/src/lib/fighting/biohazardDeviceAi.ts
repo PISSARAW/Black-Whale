@@ -1,10 +1,10 @@
-import { biohazardAuthority } from './biohazard'
-import { performBiohazardDevice, touchGun } from './legacyBiohazardDevices'
-import { performHinrighCounter } from './hinrighCounter'
-import { traceArsenal } from './arsenalTrace'
-import type { AuraAttackOptions } from './auraAttackAction'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { FightState } from './types'
+import { biohazardAuthority } from '@black-whale/clash/biohazard'
+import { performBiohazardDevice, touchGun } from '@black-whale/clash/legacyBiohazardDevices'
+import { performHinrighCounter } from '@black-whale/clash/hinrighCounter'
+import { traceArsenal } from '@black-whale/clash/arsenalTrace'
+import type { AuraAttackOptions } from '@black-whale/clash/auraAttackAction'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 export function biohazardDeviceAi(
   state: FightState,

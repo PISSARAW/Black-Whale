@@ -4,7 +4,7 @@
   import { page } from '$app/stores'
   import { readableRoster } from '$lib/fighting/readableRoster'
   import { WAREHOUSE_SECTOR_ID, ARENA_TERRAINS, type ArenaTerrainId } from '$lib/arena/terrain'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   import { link, locale, t } from '$lib/i18n'
   import { theShip } from '$lib/tour/blueprint'
 

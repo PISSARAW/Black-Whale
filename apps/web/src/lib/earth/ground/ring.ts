@@ -1,5 +1,5 @@
 import { Color, FogExp2, InstancedMesh, Mesh, type Scene } from 'three'
-import { makeSet, ringWidth, ringDepth } from '../../../../demos/hisoka-chrollo-master/set'
+import { makeSet, ringWidth, ringDepth } from '$lib/scenery/arena/set'
 import type { Original } from './originals'
 
 // The film's intact set, before the crowd and seating change during the fight.

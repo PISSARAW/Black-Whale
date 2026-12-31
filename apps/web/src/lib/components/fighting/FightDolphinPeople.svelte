@@ -1,6 +1,6 @@
 <script lang="ts">
   import FightLittleEyeScreen from './FightLittleEyeScreen.svelte'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

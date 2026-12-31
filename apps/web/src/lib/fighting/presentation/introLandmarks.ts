@@ -1,5 +1,5 @@
 import { Vector3, type Object3D } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 
 export interface IntroLandmarkBounds {
   left: number

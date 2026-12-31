@@ -1,13 +1,17 @@
-import { hiddenByTerrain } from '../terrainSight'
-import { canHear } from '../melodyRules'
-import { musseCancelsIn } from '../musseWindowUpgrades'
-import { CONCEALED_AURA, nenInformationConcealed } from '../nenInformationWar'
-import { enTargetInside } from '../nenPillars'
-import { senseDeprived } from '../saiyuSenses'
-import { textureSurpriseView } from '../textureSurpriseMask'
-import type { ArcadeFighter, FightSide, FightState } from '../types'
+import { hiddenByTerrain } from '@black-whale/clash/terrainSight'
+import { canHear } from '@black-whale/clash/melodyRules'
+import { musseCancelsIn } from '@black-whale/clash/musseWindowUpgrades'
+import { CONCEALED_AURA, nenInformationConcealed } from '@black-whale/clash/nenInformationWar'
+import { enTargetInside } from '@black-whale/clash/nenPillars'
+import { senseDeprived } from '@black-whale/clash/saiyuSenses'
+import { textureSurpriseView } from '@black-whale/clash/textureSurpriseMask'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
 import type { FightHudMode } from './hudMode'
-import { createOpponentIntel, type ObservedCondition, type OpponentIntel } from './opponentIntel'
+import {
+  createOpponentIntel,
+  type ObservedCondition,
+  type OpponentIntel,
+} from '@black-whale/clash/perception/opponentIntel'
 
 export type PerceptionLevel = 0 | 1 | 2
 export type HealthEstimateTier = 'intact' | 'scratched' | 'wounded' | 'critical'

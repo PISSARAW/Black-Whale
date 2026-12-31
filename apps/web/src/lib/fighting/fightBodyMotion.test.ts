@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure } from '$lib/tour/humanFigure'
-import { humanAnimationRig, type HumanPose } from '$lib/tour/humanAnimation'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { duelBridge, flowThroughBridge } from './duelAttackBridges'
-import { createAttackTravel } from './fightAttackTravel'
-import { FIXED_STEP } from './fightClock'
-import { captureFootPlant, footHeight, fightRigOf } from './fightRig'
-import { createFightState } from './fightState'
-import { keyedMove } from './keyPoseMoves'
-import { FIGHTING_ROSTER } from './roster'
-import { lowestFootHeight } from './fightFootContact'
-import { settleFightSupport } from './fightSeparationSupport'
-import { attackData } from './frameData'
-import { moveForSlot } from './movesets'
-import type { ArcadeFighter, FighterId, MoveSlot } from './types'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanAnimationRig, type HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { duelBridge, flowThroughBridge } from '@black-whale/clash/duelAttackBridges'
+import { createAttackTravel } from '@black-whale/clash/fightAttackTravel'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { captureFootPlant, footHeight, fightRigOf } from '@black-whale/clash/fightRig'
+import { createFightState } from '@black-whale/clash/fightState'
+import { keyedMove } from '@black-whale/clash/keyPoseMoves'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { lowestFootHeight } from '@black-whale/clash/fightFootContact'
+import { settleFightSupport } from '@black-whale/clash/fightSeparationSupport'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { ArcadeFighter, FighterId, MoveSlot } from '@black-whale/clash/types'
 
 const glow = (colour: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color: colour, opacity, transparent: opacity < 1 })
@@ -67,7 +67,11 @@ function attacking(id: FighterId, slot: MoveSlot, frame: number): ArcadeFighter 
   }
 }
 
-function pose(model: ReturnType<typeof figureOf>, who: ArcadeFighter, at = 1, base?: HumanPose) {
+function pose(
+  model: ReturnType<typeof figureOf>,
+  who: ArcadeFighter,
+  { at = 1, base }: { at?: number; base?: HumanPose } = {},
+) {
   model.animate(at, base ?? 'idle', {
     motion: fightBodyMotion({ fighter: who, seconds: at, progress: 0 }),
   })
@@ -153,7 +157,7 @@ describe('fighting rig', () => {
           const attack = attacking(id, slot, 0)
           attack.facing = facing
           attack.attack!.frame = attackData(attack.attack!.kind, attack).startup
-          pose(model, attack, seconds)
+          pose(model, attack, { at: seconds })
           const rig = fightRigOf(humanAnimationRig(model.turns)!)
           settleFightSupport(rig, attack)
           const height = Math.min(...rig.ankles.map(lowestFootHeight))
@@ -212,12 +216,12 @@ describe('fighting rig', () => {
 
   it('cross-fades from the last drawn pose when the plan changes', () => {
     const model = figureOf('hisoka')
-    pose(model, fighter('hisoka', { crouching: true }), 1)
+    pose(model, fighter('hisoka', { crouching: true }), { at: 1 })
     const chest = model.root.getObjectByName('fight-chest')!
     const crouched = chest.rotation.x
-    pose(model, fighter('hisoka'), 1)
+    pose(model, fighter('hisoka'), { at: 1 })
     expect(chest.rotation.x).toBeCloseTo(crouched, 5)
-    pose(model, fighter('hisoka'), 1.5)
+    pose(model, fighter('hisoka'), { at: 1.5 })
     expect(chest.rotation.x).not.toBeCloseTo(crouched, 2)
   })
 
@@ -256,21 +260,21 @@ describe('fighting rig', () => {
       const strike = attacking(id, 'standingHeavy', 0)
       const timing = attackData('heavy', strike)
       expect(bodyPlan(strike, context)?.attackFlow?.transfer).toBeDefined()
-      pose(linked, first, 1)
-      pose(linked, fighter(id), 1 + FIXED_STEP)
-      pose(isolated, fighter(id), 1)
-      pose(linked, strike, 1 + 2 * FIXED_STEP)
-      pose(isolated, strike, 1 + 2 * FIXED_STEP)
+      pose(linked, first, { at: 1 })
+      pose(linked, fighter(id), { at: 1 + FIXED_STEP })
+      pose(isolated, fighter(id), { at: 1 })
+      pose(linked, strike, { at: 1 + 2 * FIXED_STEP })
+      pose(isolated, strike, { at: 1 + 2 * FIXED_STEP })
       strike.attack!.frame = Math.ceil(timing.startup / 2)
       const time = 1 + FIXED_STEP * (2 + strike.attack!.frame)
-      pose(linked, strike, time)
-      pose(isolated, strike, time)
+      pose(linked, strike, { at: time })
+      pose(isolated, strike, { at: time })
       const knees = (model: ReturnType<typeof figureOf>) =>
         ['knee-left', 'knee-right'].map((part) => model.root.getObjectByName(part)!.rotation.x)
       expect(knees(linked)).not.toEqual(knees(isolated))
       strike.attack!.frame = timing.startup
-      pose(linked, strike, time + FIXED_STEP)
-      pose(isolated, strike, time + FIXED_STEP)
+      pose(linked, strike, { at: time + FIXED_STEP })
+      pose(isolated, strike, { at: time + FIXED_STEP })
       expect(knees(linked)).toEqual(knees(isolated))
     },
   )
@@ -293,7 +297,7 @@ describe('fighting rig', () => {
     const model = figureOf('hisoka')
     pose(model, fighter('hisoka'))
     const teched = { ...attacking('hisoka', 'throw', 2), throwTechFrames: 4 }
-    pose(model, teched, 2)
+    pose(model, teched, { at: 2 })
     expect(model.root.getObjectByName('fight-chest')!.rotation.y).toBe(0)
   })
 })

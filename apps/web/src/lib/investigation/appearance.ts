@@ -1,5 +1,5 @@
 import type { InvestigationSubject } from './case'
-import type { HumanAppearance } from '../tour/humanAppearance'
+import type { HumanAppearance } from '@black-whale/scene-kit/tour/humanAppearance'
 
 export function subjectSceneAppearance(subject: InvestigationSubject) {
   const human: HumanAppearance = {

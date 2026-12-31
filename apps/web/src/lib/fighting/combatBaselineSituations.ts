@@ -4,9 +4,9 @@ import {
   type BaselineSituationOptions,
 } from './combatBaseline'
 import { createBaselineTape } from './combatBaselineTape'
-import { packReplayInput } from './fightReplayInput'
-import { EMPTY_INPUT } from './types'
-import type { ReplayCommand, ReplayPacket } from './fightReplayTypes'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 const move = (
   side: 'player' | 'opponent',

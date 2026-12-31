@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from '../engine'
-import { FIXED_STEP } from '../fightClock'
-import { EMPTY_INPUT } from '../types'
-import type { FightMix } from './mixer'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { FightMix } from '@black-whale/clash/audio/mixer'
 
 const audio = vi.hoisted(() => ({
   continuous: vi.fn(() => ({
@@ -12,8 +12,8 @@ const audio = vi.hoisted(() => ({
     stop: vi.fn(),
   })),
 }))
-vi.mock('./mixer', () => ({ continuousVoice: audio.continuous }))
-import { createMelodyVoices } from './melody'
+vi.mock('@black-whale/clash/audio/mixer', () => ({ continuousVoice: audio.continuous }))
+import { createMelodyVoices } from '@black-whale/clash/audio/melody'
 
 describe('continuous flute audio', () => {
   beforeEach(() => vi.clearAllMocks())

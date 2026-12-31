@@ -7,17 +7,17 @@ import {
   performAttack,
   tickFight,
   nextRound,
-} from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { performArsenalCommand, arsenalOptions } from './retrospectiveArsenal'
-import { speakPaperWords } from './kallutoListening'
-import { privatePvpState } from './pvp/view'
-import { createSecretWindowScene } from './secretWindowScene'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { chainAbilitySealed } from './kurapika'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performArsenalCommand, arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { createSecretWindowScene } from '@black-whale/clash/secretWindowScene'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { chainAbilitySealed } from '@black-whale/clash/kurapika'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(id: 'musse' | 'benjamin' | 'chrollo' = 'musse'): FightState {
   const base = beginFight(createFight(id, 'hisoka', { mode: 'versus-local', formatId: 'knockout' }))

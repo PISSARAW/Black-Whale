@@ -1,6 +1,6 @@
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import type { RoomDetailMode } from './TierView'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import {
   FAMICOM_CREAM,
   FAMICOM_RED,

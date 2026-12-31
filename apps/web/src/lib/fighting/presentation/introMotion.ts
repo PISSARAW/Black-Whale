@@ -1,12 +1,16 @@
-import { fightBodyMotion, bodyPlan, type BodyMotionOptions } from '../fightBodyMotion'
-import type { BodyPlan } from '../fightPose'
-import { usesRightHandPose } from '../fightHandConvention'
+import {
+  fightBodyMotion,
+  bodyPlan,
+  type BodyMotionOptions,
+} from '@black-whale/clash/fightBodyMotion'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
+import { usesRightHandPose } from '@black-whale/clash/fightHandConvention'
 import { introShot, type IntroFrame } from './introPlayback'
-import type { FightSide } from '../types'
+import type { FightSide } from '@black-whale/clash/types'
 import { introPerformance } from './introPerformances'
 import { sampleIntroPose } from './introPerformanceSample'
 import { throwBodyPlan } from '../throwCinematicMotion'
-import type { ThrowCinematicFrame } from '../throwCinematic'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 interface IntroMotionOptions extends BodyMotionOptions {
   introFrame: IntroFrame | null

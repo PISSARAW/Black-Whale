@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
-import { createFightMotionTrailScene } from './fightMotionTrailScene'
-import { defaultFightComfort } from './fightComfort'
-import type { FightState } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { createFightMotionTrailScene } from '@black-whale/clash/fightMotionTrailScene'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import type { FightState } from '@black-whale/clash/types'
 
 function fixture() {
   const scene = new THREE.Scene()

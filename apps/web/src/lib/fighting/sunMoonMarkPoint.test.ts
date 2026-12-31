@@ -1,15 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight, nextRound } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { advanceArena } from './arenaSimulation'
-import { advanceArenaUtility } from './arenaUtility'
-import { updateEntity } from './preparationWorld'
-import { objectMarkPoint } from './sunMoonMarkPoint'
-import { performCrossGameAction } from './crossGameAction'
-import { crossGameBusy } from './crossGame'
-import { offerMoonlightContract, respondMoonlightContract } from './moonlightContract'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  tickFight,
+  nextRound,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { advanceArena } from '@black-whale/clash/arenaSimulation'
+import { advanceArenaUtility } from '@black-whale/clash/arenaUtility'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import { objectMarkPoint } from '@black-whale/clash/sunMoonMarkPoint'
+import { performCrossGameAction } from '@black-whale/clash/crossGameAction'
+import { crossGameBusy } from '@black-whale/clash/crossGame'
+import {
+  offerMoonlightContract,
+  respondMoonlightContract,
+} from '@black-whale/clash/moonlightContract'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(other: FighterId = 'theta'): FightState {
   const state = beginFight(

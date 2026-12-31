@@ -1,24 +1,35 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { chrolloAiSlots } from './chrolloAi'
-import { chrolloEquipmentAi } from './chrolloEquipmentAi'
-import { chrolloKnifeHand } from './chrolloWeapon'
-import { historicalBladeStrike } from './historicalWeapons'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { chrolloAiSlots } from '@black-whale/clash/chrolloAi'
+import { chrolloEquipmentAi } from '@black-whale/clash/chrolloEquipmentAi'
+import { chrolloKnifeHand } from '@black-whale/clash/chrolloWeapon'
+import { historicalBladeStrike } from '@black-whale/clash/historicalWeapons'
 import { moveChrolloOpponent } from './chrolloFootwork'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { buildFightFigure } from './fighterFigure'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { captureFootPlant, fightRigOf } from './fightRig'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { captureFootPlant, fightRigOf } from '@black-whale/clash/fightRig'
 import { createHistoricalEquipmentScene } from './historicalEquipmentScene'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FightState, type MoveAction, type FightInput } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { attackData } from '@black-whale/clash/frameData'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type MoveAction,
+  type FightInput,
+} from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 function duel(): FightState {
   const s = beginFight(
@@ -231,13 +242,7 @@ describe('Chrollo — Zoldyck reference combat', () => {
       approached = false,
       contact = false
     for (let frame = 0; frame < 1500 && s.phase === 'fighting'; frame++) {
-      if (frame > 200 && frame % 110 === 0)
-        s = performMove({ state: s, side: 'player', action: 'heavy' })
-      s = tickFight(
-        s,
-        { ...EMPTY_INPUT, right: frame > 200 && s.player.x < s.opponent.x - 10 },
-        { dt: 1 / 60, ai: true },
-      )
+      s = advanceDuel(s, frame)
       if (s.opponent.attack) moves.add(s.opponent.attack.moveId ?? s.opponent.attack.kind)
       knife ||= s.opponent.historicalWeapon === 'ben-knife'
       approached ||= s.opponent.x < initialOpponentX - 5
@@ -269,3 +274,14 @@ describe('Chrollo — Zoldyck reference combat', () => {
     expect(fightReplayHash(replay.state)).toBe(fightReplayHash(s))
   })
 })
+
+function advanceDuel(s: FightState, frame: number) {
+  if (frame > 200 && frame % 110 === 0)
+    s = performMove({ state: s, side: 'player', action: 'heavy' })
+  s = tickFight(
+    s,
+    { ...EMPTY_INPUT, right: frame > 200 && s.player.x < s.opponent.x - 10 },
+    { dt: 1 / 60, ai: true },
+  )
+  return s
+}

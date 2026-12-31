@@ -1,5 +1,5 @@
 import { buildArena } from '../hunt/arena'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { MISSIONS } from './missions/definitions'
 import type { InfiltrationState, Witness } from './state'
 

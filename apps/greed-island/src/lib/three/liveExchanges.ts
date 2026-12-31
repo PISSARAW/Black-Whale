@@ -1,8 +1,11 @@
 import * as THREE from 'three'
-import { antokibaExchange as antokiba, masadoraExchange as masadora } from '../exchangeInteriors'
-import { offset } from '../placeLayout'
+import {
+  antokibaExchange as antokiba,
+  masadoraExchange as masadora,
+} from '@black-whale/island-kit/exchangeInteriors'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { Building } from '../worldBuildings'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { buildAntokibaExchangeFittings } from './atlasPlaces/comptoir-antokiba'
 import { buildExchangeBoard, buildExchangeMap } from './atlasPlaces/comptoir-masadora'
 import { interiorPortal } from './interiorPortals'

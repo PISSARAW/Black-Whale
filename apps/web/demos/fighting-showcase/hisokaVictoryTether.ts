@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, Mesh, MeshBasicMaterial, TubeGeometry, Vector3 } from 'three'
 import type { Scene } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
-import { fightWorldX, fightWorldY } from '../../src/lib/fighting/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 
 const pink = new MeshBasicMaterial({ color: 0xf28cce, transparent: true, opacity: 0.92 })
 

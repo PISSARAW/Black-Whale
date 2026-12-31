@@ -16,7 +16,7 @@ import {
   TorusGeometry,
   Vector3,
 } from 'three'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   PHINKS_CONTACT,
   PHINKS_FLOOR_CRACK,

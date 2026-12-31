@@ -6,26 +6,26 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { activeHitbox, attackData } from './frameData'
-import { hatsuFor } from './hatsu'
-import { addChrolloPage } from './chrolloBook'
-import { createKurapika } from './kurapika'
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { addChrolloPage } from '@black-whale/clash/chrolloBook'
+import { createKurapika } from '@black-whale/clash/kurapika'
 import {
   machiBindReady,
   machiThreadForOwner,
   MACHI_BIND_RANGE,
   MACHI_SUTURE_HEAL,
   releaseMachiThread,
-} from './machiThread'
-import { finisherReady, moveForSlot } from './movesets'
+} from '@black-whale/clash/machiThread'
+import { finisherReady, moveForSlot } from '@black-whale/clash/movesets'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const state = beginFight(

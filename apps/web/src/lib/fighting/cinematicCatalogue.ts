@@ -7,7 +7,7 @@ import * as movement from './cinematicMovementRules'
 import { KURAPIKA_CAMERA_RULES } from './cinematicKurapikaRules'
 import { NEN_CAMERA_RULES } from './cinematicNenRules'
 import type { CameraRule } from './cinematicRules'
-import type { FighterId } from './types'
+import type { FighterId } from '@black-whale/clash/types'
 
 /** All forty selectable fighters, including those whose special actions are physical. */
 export const CINEMATIC_CATALOGUE = {

@@ -1,6 +1,6 @@
 import { theShip } from '$lib/tour/blueprint'
 import { structureFootprint } from '$lib/tour/geometry'
-import type { Polygon, Vec2 } from '$lib/tour/types'
+import type { Polygon, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const BANQUET_VIEWBOX = { width: 1000, height: 520 }
 export const BANQUET_SCALE = 14

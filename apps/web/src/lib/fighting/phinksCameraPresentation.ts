@@ -3,11 +3,11 @@ import {
   PHINKS_IMPACT_FRAMES,
   committedPhinksTurns,
   phinksChargedHits,
-} from './phinksAnimation'
-import { gyoSight } from './nenPerception'
-import type { PhinksImpactSnapshot } from './phinksAnimation'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+} from '@black-whale/clash/phinksAnimation'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import type { PhinksImpactSnapshot } from '@black-whale/clash/phinksAnimation'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function phinksImpactEvents(
   state: FightState,

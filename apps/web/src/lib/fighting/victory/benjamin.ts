@@ -4,7 +4,7 @@ import type { VictoryContext, VictoryDriver } from './types'
 import { createBenjaminBatonScene } from './benjaminBatonScene'
 import { createBenjaminPressure, benjaminDisperseMaterial } from './benjaminPressure'
 import { benjaminVictoryPose, benjaminVictoryCamera } from './benjaminPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function disperseTarget(context: VictoryContext, cache: Map<Material, ShaderMaterial>) {
   if (context.age < 270) return

@@ -1,8 +1,8 @@
 import type * as Three from 'three'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { floorOf, type TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 interface RoyalSalonFloorOptions {
   THREE: typeof Three

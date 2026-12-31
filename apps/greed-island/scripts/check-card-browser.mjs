@@ -104,6 +104,19 @@ function materialInScene(props, spec) {
   return props.find((prop) => prop.key === spec.key || prop.materialKey === spec.key)
 }
 
+async function selectMaterialTargets(page, spec) {
+  if (spec.targetKeys)
+    for (const key of spec.targetKeys) {
+      const live = (await status(page)).props
+      await useNearby(
+        page,
+        live.find((item) => item.key === key || item.copyKey === key),
+      )
+    }
+  const choice = (await status(page)).props.find((prop) => prop.choice?.value === spec.target)
+  if (choice?.choice) await useNearby(page, choice)
+}
+
 async function useMaterial(page, spec) {
   if (spec.id === '003') await page.evaluate(() => window.cardAudit.readyForWater())
   let { props } = await status(page)
@@ -126,16 +139,7 @@ async function useMaterial(page, spec) {
   }
   await useNearby(page, object)
   await applyForm(page, spec)
-  if (spec.targetKeys)
-    for (const key of spec.targetKeys) {
-      const live = (await status(page)).props
-      await useNearby(
-        page,
-        live.find((item) => item.key === key || item.copyKey === key),
-      )
-    }
-  const choice = (await status(page)).props.find((prop) => prop.choice?.value === spec.target)
-  if (choice?.choice) await useNearby(page, choice)
+  await selectMaterialTargets(page, spec)
 }
 
 async function verify(page, spec) {

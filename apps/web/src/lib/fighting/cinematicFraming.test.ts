@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { beginFight, createFight } from './engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { createCombatCamera } from './combatCamera'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 import { cinematicDetailRect, futureDetailRect } from './cinematicDetailLayout'
 
 describe('simultaneous combat and detail framing', () => {
@@ -15,6 +15,11 @@ describe('simultaneous combat and detail framing', () => {
     'keeps both bodies outside the panel at $aspect (Laplace: $prediction)',
     ({ aspect, prediction }) => {
       const rect = prediction ? futureDetailRect(aspect, 420) : cinematicDetailRect(aspect)
+      function expectOutsideDetail(p: Vector3) {
+        const x = (p.x + 1) / 2
+        const y = (1 - p.y) / 2
+        expect(x < rect.x || y > rect.y + rect.height).toBe(true)
+      }
       const rig = createCombatCamera()
       const camera = new PerspectiveCamera(34, aspect, 0.1, 500)
       const base = { x: 0, y: 2.2, z: 8.2, lookY: 1.18 }
@@ -64,11 +69,7 @@ describe('simultaneous combat and detail framing', () => {
                 expect(p.x).toBeLessThan(0.9)
                 expect(p.y).toBeGreaterThan(-0.95)
                 expect(p.y).toBeLessThan(0.78)
-                if (pose.detailReady) {
-                  const x = (p.x + 1) / 2
-                  const y = (1 - p.y) / 2
-                  expect(x < rect.x || y > rect.y + rect.height).toBe(true)
-                }
+                if (pose.detailReady) expectOutsideDetail(p)
               }
           }
         }

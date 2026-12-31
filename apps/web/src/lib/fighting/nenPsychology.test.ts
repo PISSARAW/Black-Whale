@@ -1,8 +1,12 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, nextRound } from './engine'
-import { planOpponentNen } from './opponentNenPlan'
-import { advanceNenPsychology, auraPsychology, readAuraPsychology } from './nenPsychology'
-import type { FightImpact, FightState } from './types'
+import { beginFight, createFight, nextRound } from '@black-whale/clash/engine'
+import { planOpponentNen } from '@black-whale/clash/opponentNenPlan'
+import {
+  advanceNenPsychology,
+  auraPsychology,
+  readAuraPsychology,
+} from '@black-whale/clash/nenPsychology'
+import type { FightImpact, FightState } from '@black-whale/clash/types'
 
 function impact(patch: Partial<FightImpact> = {}): FightImpact {
   return {

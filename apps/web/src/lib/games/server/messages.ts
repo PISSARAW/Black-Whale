@@ -76,7 +76,7 @@ async function lobby(game: unknown, cookies: Cookies) {
     { admitsFightSetup },
   ] = await Promise.all([
     import('$lib/server/clashPvp'),
-    import('$lib/fighting/fightEnvironment'),
+    import('@black-whale/clash/fightEnvironment'),
     import('$lib/server/fight-reading-limit'),
     import('$lib/fighting/readingLimit'),
   ])

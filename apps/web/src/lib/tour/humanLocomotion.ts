@@ -1,7 +1,7 @@
 import type { Object3D } from 'three'
-import type { HumanAnimationLayer, HumanPose } from './humanAnimation'
+import type { HumanAnimationLayer, HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
 import { createHumanFootSupport, HUMAN_WALK_TRANSITION } from './humanFootSupport'
-import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from './humanWalk'
+import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 
 const MAX_SPEED = 1.4
 const ACCELERATION = 3

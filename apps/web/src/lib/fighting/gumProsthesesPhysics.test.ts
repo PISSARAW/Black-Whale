@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { retrospectiveAiAction } from './retrospectiveAi'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { retrospectiveAiAction } from '@black-whale/clash/retrospectiveAi'
 import { createTeamFight } from './teamMatch'
-import { teamRelayBlock } from './teamRelayRules'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { teamRelayBlock } from '@black-whale/clash/teamRelayRules'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(side: FightSide): FightState {
   const state = beginFight(

@@ -105,6 +105,14 @@ for (const [id, nodes] of rooms) {
         if (inside) join(a, b, { m, via: id })
       }
 }
+function usesOtherBridge(via: string, bridge: string) {
+  return (
+    via.includes('-route-') &&
+    via.endsWith('-landing') &&
+    via !== 'tier-1-route-' + bridge + '-landing'
+  )
+}
+
 function route(from: string, to: string, bridge = '') {
   const start = rooms.get(from)!,
     targets = rooms.get(to)!
@@ -134,12 +142,7 @@ function route(from: string, to: string, bridge = '') {
       }
     }
     for (const e of adj[n]!) {
-      if (
-        e.via.includes('-route-') &&
-        e.via.endsWith('-landing') &&
-        e.via !== 'tier-1-route-' + bridge + '-landing'
-      )
-        continue
+      if (usesOtherBridge(e.via, bridge)) continue
       const d = best.get(n)! + e.m
       if (d >= (best.get(e.to) ?? Infinity)) continue
       best.set(e.to, d)

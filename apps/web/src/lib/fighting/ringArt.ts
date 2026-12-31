@@ -1,6 +1,6 @@
 import type { loadFightStage } from './loadFightStage'
-import type { FightState } from './types'
-import { fighterAuraColour } from './auraColours'
+import type { FightState } from '@black-whale/clash/types'
+import { fighterAuraColour } from '@black-whale/clash/auraColours'
 type Stage = NonNullable<Awaited<ReturnType<typeof loadFightStage>>>
 
 function noise() {

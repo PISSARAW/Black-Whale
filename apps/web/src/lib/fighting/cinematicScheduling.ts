@@ -1,6 +1,6 @@
 import { phinksCameraEvent } from './phinksCameraPresentation'
-import { PHINKS_IMPACT_EVENT } from './phinksAnimation'
-import { gyoSight } from './nenPerception'
+import { PHINKS_IMPACT_EVENT } from '@black-whale/clash/phinksAnimation'
+import { gyoSight } from '@black-whale/clash/nenPerception'
 import { kurapikaCameraEvent } from './kurapikaCameraPresentation'
 import { chrolloCameraEvent } from './chrolloCameraPresentation'
 import { hisokaCameraEvent } from './hisokaCameraPresentation'
@@ -16,8 +16,8 @@ import {
   cameraDwell,
   cameraObservationLive,
 } from './cinematicContinuation'
-import type { CameraDetail, CameraEvent, CameraPacing } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import type { CameraDetail, CameraEvent, CameraPacing } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 export interface CameraShot {
   detail: CameraDetail
   until: number

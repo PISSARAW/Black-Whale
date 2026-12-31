@@ -1,7 +1,10 @@
 import * as THREE from 'three'
-import { goreinuRestaurant as restaurant, restaurantTableSize } from '../narrativeInteriors'
+import {
+  goreinuRestaurant as restaurant,
+  restaurantTableSize,
+} from '@black-whale/island-kit/narrativeInteriors'
 import type { Building } from '../worldBuildings'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { pavedApproach } from './pavedApproach'
 
 type Kit = ReturnType<typeof atlasKit>

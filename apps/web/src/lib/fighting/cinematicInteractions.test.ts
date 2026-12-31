@@ -1,4 +1,4 @@
-import { selectPaperTarget } from './kallutoPaper'
+import { selectPaperTarget } from '@black-whale/clash/kallutoPaper'
 import { describe, expect, it } from 'vitest'
 import {
   beginFight,
@@ -7,14 +7,18 @@ import {
   performAuraAttack,
   tickFight,
   performMove,
-} from './engine'
+} from '@black-whale/clash/engine'
 import { cinematicEvents, cameraSnapshot } from './cinematicEvents'
 import { cinematicDuel, cinematicStep } from './cinematicFixtures'
 import { investigationStep } from './predatorFixtures'
-import { recordFightInjuries } from './feitanPain'
-import { DOOR_FRAMES, doorBodyPositions, transportDoorBodies } from './voconteDoors'
-import { EMPTY_INPUT } from './types'
-import type { FightState } from './types'
+import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+import {
+  DOOR_FRAMES,
+  doorBodyPositions,
+  transportDoorBodies,
+} from '@black-whale/clash/voconteDoors'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { FightState } from '@black-whale/clash/types'
 import { cameraDetailAllowed, createCameraScheduler } from './cinematicScheduling'
 import { createCinematicDirector } from './cinematicDirector'
 

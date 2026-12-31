@@ -1,7 +1,18 @@
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { readCounterplay } from './fightCounterplay'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { readCounterplay } from '@black-whale/clash/fightCounterplay'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 export type ChallengeId =
   'interrupt-preparation' | 'interrupt-tether' | 'protect-body' | 'reveal-in'

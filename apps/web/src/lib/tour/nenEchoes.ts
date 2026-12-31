@@ -1,7 +1,7 @@
 import type { Apparition } from './apparitions'
 import type { Ship } from './blueprint'
 import type { Post } from './cast/types'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { standingSurface } from './standingSurface'
 import type { TourSimulationV1 } from './simulation/state'
 import type { AppliedNenTransition } from './simulation/systemicNen'

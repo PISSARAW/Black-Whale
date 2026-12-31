@@ -1,4 +1,4 @@
-import type { CastCharacter } from '../types'
+import type { CastCharacter } from '@black-whale/island-kit/cast/types'
 
 export type Gesture =
   | 'punch'

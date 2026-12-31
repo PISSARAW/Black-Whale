@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { CardCue } from '../cards/effects/stage'
 import type { MaterialMotion, MaterialPresentation } from '../cards/effects/materialPresentation'
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { cardBook, figure, makeCardModel } from './cardModels'
 import {
   droplets,

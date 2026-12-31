@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { KurapikaJudgmentPose } from './kurapikaJudgmentPose'
 import { JUDGMENT_IMPLANT, JUDGMENT_BREACH } from './kurapikaJudgmentPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 /** A small cutaway lens exposes only the implanted heart seal, never a torso binding. */
 export function createJudgmentHeart() {

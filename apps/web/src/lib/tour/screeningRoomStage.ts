@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { CasinoFixture } from './casinoFixture'
 import {
   SCREENING_STONE,

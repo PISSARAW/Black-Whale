@@ -1,15 +1,15 @@
-import { atlasDistricts, districtPoint } from './atlasDistricts'
+import { atlasDistricts, districtPoint } from '@black-whale/island-kit/atlasDistricts'
 import { cityAvenues, type CityAvenue } from './cityAvenues'
 import {
   bunzenGateCenter,
   limeiroLowerTownArrival,
   soufrabiCoastalArrival,
   type Point,
-} from './geography'
-import { offset } from './placeLayout'
+} from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { routeTo } from './terrain'
 import { urbanWards, type UrbanWard } from './urbanPlans'
-import { worldSites } from './worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 
 const connections = new Map<string, Point[]>()
 const arrivalConnections = new Map<string, Point[][]>()

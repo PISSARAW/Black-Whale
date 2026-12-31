@@ -122,10 +122,10 @@ export function horizon(p: District) {
       }
     }
     if (j % 3 === 2) {
-      p.add('pole', [x, h + 1, z], [5, 2, 5], ink)
-      p.add('round', [x, h + 2, z], [4.8, 5.3, 4.8], jade)
+      p.add('pole', [x, h + 1, z], { size: [5, 2, 5], color: ink })
+      p.add('round', [x, h + 2, z], { size: [4.8, 5.3, 4.8], color: jade })
     }
-    if (j % 5 === 0) p.beam([x, h, z], [x, h + 17, z], 0.22, iron)
+    if (j % 5 === 0) p.beam([x, h, z], [x, h + 17, z], { radius: 0.22, color: iron })
   }
 }
 function cab(p: District, x: number, z: number) {
@@ -136,9 +136,13 @@ function cab(p: District, x: number, z: number) {
   for (const i of [-1, 1]) {
     p.box([x + i * 0.73, 0.73, z - 2.4], [0.45, 0.25, 0.09], cream)
     for (const k of [-1, 1])
-      p.add('pole', [x + i, 0.43, z + k * 1.5], [0.42, 0.19, 0.42], ink, [0, 0, Math.PI / 2])
+      p.add('pole', [x + i, 0.43, z + k * 1.5], {
+        size: [0.42, 0.19, 0.42],
+        color: ink,
+        rotation: [0, 0, Math.PI / 2],
+      })
   }
-  p.block(x, z, 1.35, 2.65)
+  p.block([x, z], [1.35, 2.65])
 }
 function avenue(p: District) {
   kerbs(p, 7.5, 0.014)
@@ -149,10 +153,10 @@ function avenue(p: District) {
     for (let j = -3; j <= 3; j++) {
       const z = j * 16
       const x = i * 9.36
-      p.add('pole', [x, 3.7, z], [0.096, 7.4, 0.096], ink)
-      p.beam([x, 7.33, z], [x - i * 2.41, 7.86, z], 0.085, ink)
+      p.add('pole', [x, 3.7, z], { size: [0.096, 7.4, 0.096], color: ink })
+      p.beam([x, 7.33, z], [x - i * 2.41, 7.86, z], { radius: 0.085, color: ink })
       p.box([x - i * 2.53, 7.8, z], [1.04, 0.21, 0.46], cream)
-      p.block(x, z, 0.3, 0.3)
+      p.block([x, z], [0.3, 0.3])
       tree(p, [i * 10, 0, z + 5.4], 5.4)
     }
   }
@@ -172,17 +176,17 @@ function motoba(p: District) {
     p.high([0, 24 + j * 6, 56], [w, 48, 20 - j * 2], 0xb29b86)
     p.box([0, 48 + j * 6, 56], [w + 1, 0.78, 21 - j * 2], cream)
   }
-  p.add('round', [0, 65.8, 56], [7.6, 6.1, 7.6], 0x47726b)
-  p.add('pole', [0, 74, 56], [0.19, 7, 0.19], gilt)
-  p.block(0, 56, 15.3, 10.4)
+  p.add('round', [0, 65.8, 56], { size: [7.6, 6.1, 7.6], color: 0x47726b })
+  p.add('pole', [0, 74, 56], { size: [0.19, 7, 0.19], color: gilt })
+  p.block([0, 56], [15.3, 10.4])
   p.box([0, 3.68, 45.68], [24, 7.4, 0.75], ink)
   p.box([0, 6.7, 43], [19, 0.68, 5.7], gilt)
-  p.sign([0, 7.74, 40.13], 'MOTOBA', 11, '#172a36', '#ffde93')
+  p.sign([0, 7.74, 40.13], 'MOTOBA', { width: 11, bg: '#172a36', fg: '#ffde93' })
   for (const i of [-1, 1])
     for (let j = 0; j < 3; j++) {
       const x = i * (5 + j * 3)
-      p.add('pole', [x, 3.24, 42], [0.4, 6.48, 0.4], cream)
-      p.block(x, 42, 0.65, 0.65)
+      p.add('pole', [x, 3.24, 42], { size: [0.4, 6.48, 0.4], color: cream })
+      p.block([x, 42], [0.65, 0.65])
     }
   for (let i = -3; i <= 3; i++) p.box([i * 1.13, 2.36, 45.21], [1.02, 4.69, 0.2], 0x4a747e)
 }
@@ -198,14 +202,15 @@ export function downtown(p: District) {
         x = i * 21
       p.high([x, h / 2, z], [15, h, 14.4], j % 2 ? 0x997d6b : 0x8396a0)
       roof(p, [x, h, z], 15)
-      p.block(x, z, 7.8, 7.44)
+      p.block([x, z], [7.8, 7.44])
       p.box([i * 13.4, 2.15, z], [0.39, 4.3, 14], ink)
       p.box([i * 12.69, 4.5, z], [1.94, 0.37, 14.2], j % 2 ? claret : jade)
       for (let k = -2; k <= 2; k++) p.box([i * 13.14, 2.22, z + k * 2.68], [0.17, 4.31, 0.25], gilt)
     }
   p.box([0, 6.7, -8], [11, 1.48, 0.34], jade)
-  p.sign([0, 6.7, -8.19], 'CONTINENTAL AVE', 9.4, '#164e47', '#fff4d8')
-  for (const s of [-1, 1]) p.beam([s * 9.32, 7.63, -8], [s * 4.2, 7.4, -8], 0.12, iron)
+  p.sign([0, 6.7, -8.19], 'CONTINENTAL AVE', { width: 9.4, bg: '#164e47', fg: '#fff4d8' })
+  for (const s of [-1, 1])
+    p.beam([s * 9.32, 7.63, -8], [s * 4.2, 7.4, -8], { radius: 0.12, color: iron })
 }
 export function overlook(p: District) {
   downtown(p)
@@ -219,7 +224,10 @@ export function overlook(p: District) {
       p.box([s * 7.9, y + 0.3, z], [0.34, 0.66, 0.54], cream)
       if (j % 4 === 0) {
         p.box([s * 7.9, y + 0.72, z], [0.24, 1.44, 0.24], ink)
-        p.beam([s * 7.9, y + 1.4, z], [s * 7.9, p.floor(0, z + 2) + 1.4, z + 2], 0.1, ink)
+        p.beam([s * 7.9, y + 1.4, z], [s * 7.9, p.floor(0, z + 2) + 1.4, z + 2], {
+          radius: 0.1,
+          color: ink,
+        })
       }
     }
   }

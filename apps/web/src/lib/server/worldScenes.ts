@@ -7,7 +7,7 @@ import {
   type NenCatalogue,
 } from '@black-whale/world-model'
 import { readDataFile } from './data-files'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { synchronizedPositions } from './synchronizedPositions'
 import type { SceneChapter, RouteRecord } from './worldObservations'
 

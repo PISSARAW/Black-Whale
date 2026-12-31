@@ -3,10 +3,10 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performMove, tickFight } from '$lib/fighting/engine'
-  import { toggleEmperorTime } from '$lib/fighting/kurapikaActions'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
+  import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+  import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
 
   type Mode = 'chains' | 'emperor-time' | 'chain-jail' | 'steal-chain' | 'judgment-chain'
   const names: Record<Mode, string> = {

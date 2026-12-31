@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { STEEL_BRUSHED, STEEL_DARK } from './heillyHideoutDetailSurface'
 
 export interface CorridorContext {

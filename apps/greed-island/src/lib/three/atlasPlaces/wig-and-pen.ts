@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 // Manga, ch. 129 p. 26. Palette et profondeur interprétées à partir de la devanture.
 const letters = {

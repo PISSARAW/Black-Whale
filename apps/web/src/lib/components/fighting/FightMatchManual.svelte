@@ -1,7 +1,7 @@
 <script lang="ts">
   import FightControlsManual from './FightControlsManual.svelte'
   import { fightingCopy } from '../../../routes/fighting/fightingCopy'
-  import type { FighterId, FightMode } from '$lib/fighting/types'
+  import type { FighterId, FightMode } from '@black-whale/clash/types'
   export let language: 'fr' | 'en'
   export let fighterId: FighterId
   export let mode: FightMode

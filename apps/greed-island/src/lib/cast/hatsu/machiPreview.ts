@@ -1,7 +1,7 @@
-import { applyAuraContext } from '../../../../../web/src/lib/fighting/nen'
-import { performArsenalCommand } from '../../../../../web/src/lib/fighting/retrospectiveArsenal'
-import { EMPTY_INPUT, type FightState } from '../../../../../web/src/lib/fighting/types'
-import type { FightPreparation } from '../../../../../web/src/lib/fighting/preparationTypes'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import type { FightPreparation } from '@black-whale/clash/preparationTypes'
 
 export const machiReattachment = 'machi-reattach'
 export const relaxArms = { ...EMPTY_INPUT, aura: true, down: true }

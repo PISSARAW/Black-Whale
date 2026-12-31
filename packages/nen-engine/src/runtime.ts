@@ -92,7 +92,21 @@ export function parseNenActionRequest(raw: unknown): NenActionRequest {
     throw new NenActionInputError(`targets must contain at most ${MAX_TARGETS} entries`)
   }
 
-  const anchorsInput = input['anchors']
+  const anchors = parseAnchors(input['anchors'])
+  const parameters = parseParameters(input['parameters'])
+
+  return {
+    actorId: boundedString(input['actorId'], 'actorId'),
+    interaction: boundedString(input['interaction'], 'interaction', MAX_INTERACTION_LENGTH),
+    targets: targets.map((target, index) => boundedString(target, `targets[${index}]`)),
+    eventId: boundedString(input['eventId'], 'eventId'),
+    actionId: optionalBoundedString(input['actionId'], 'actionId', MAX_INTERACTION_LENGTH),
+    parameters,
+    anchors,
+  }
+}
+
+function parseAnchors(anchorsInput: unknown): NenActionRequest['anchors'] {
   let anchors: NenActionRequest['anchors']
   if (anchorsInput !== undefined) {
     if (!Array.isArray(anchorsInput)) throw new NenActionInputError('anchors must be an array')
@@ -113,7 +127,10 @@ export function parseNenActionRequest(raw: unknown): NenActionRequest {
     })
   }
 
-  const parameters = input['parameters']
+  return anchors
+}
+
+function parseParameters(parameters: unknown) {
   if (
     parameters !== undefined &&
     (typeof parameters !== 'object' || parameters === null || Array.isArray(parameters))
@@ -121,15 +138,7 @@ export function parseNenActionRequest(raw: unknown): NenActionRequest {
     throw new NenActionInputError('parameters must be a plain object')
   }
 
-  return {
-    actorId: boundedString(input['actorId'], 'actorId'),
-    interaction: boundedString(input['interaction'], 'interaction', MAX_INTERACTION_LENGTH),
-    targets: targets.map((target, index) => boundedString(target, `targets[${index}]`)),
-    eventId: boundedString(input['eventId'], 'eventId'),
-    actionId: optionalBoundedString(input['actionId'], 'actionId', MAX_INTERACTION_LENGTH),
-    parameters: parameters as Record<string, unknown> | undefined,
-    anchors,
-  }
+  return parameters as Record<string, unknown> | undefined
 }
 
 function parseAnchorPoint(

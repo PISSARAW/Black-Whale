@@ -3,7 +3,7 @@ import { publicText } from '$lib/i18n/publicText'
 import type { Locale } from '$lib/i18n/config'
 import { pageTranslations } from './localized-load'
 import { readDataFile } from './data-files'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 
 const legacyEventIds = new Map([
   ['ch-406-halkenburg-s-body-dies', 'ch-404-halkenburg-s-body-dies'],

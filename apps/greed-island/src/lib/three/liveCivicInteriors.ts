@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { commonHouse as house, portOffice as office } from '../civicInteriors'
+import { commonHouse as house, portOffice as office } from '@black-whale/island-kit/civicInteriors'
 import type { Building } from '../worldBuildings'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { pavedApproach } from './pavedApproach'
 
 type Kit = ReturnType<typeof atlasKit>

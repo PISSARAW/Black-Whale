@@ -25,14 +25,14 @@
 import type * as Three from 'three'
 import type { Pass } from 'three/examples/jsm/postprocessing/Pass.js'
 import { LENS_DEFAULTS, LENS_OFF, createGradePass } from './postGrade'
-import { createRefractionPass } from './auraRefraction'
+import { createRefractionPass } from '@black-whale/scene-kit/tour/auraRefraction'
 import { createShaftPass } from './godRays'
 import { createOcclusionPass } from './ambientOcclusion'
 import { createDepthOfFieldPass } from './depthOfField'
 import { createMotionBlurPass } from './motionBlur'
 import type { MotionBlurPass } from './motionBlur'
 import { createOutputPass, wantsColourManagement } from './outputPass'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 import type { QualityProfile } from './quality'
 
 /**

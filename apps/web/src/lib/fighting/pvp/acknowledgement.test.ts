@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { AuthoritativeClashMatch } from './serverMatch'
 
 function match() {

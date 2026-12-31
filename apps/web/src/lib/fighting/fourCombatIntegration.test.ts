@@ -3,31 +3,31 @@ import * as THREE from 'three'
 import { render } from 'svelte/server'
 import Status from '$lib/components/fighting/FightMultiCombatStatus.svelte'
 import { multiDuel, multiCommand } from './fourCombatTestKit'
-import { createFight, performAuraAttack } from './engine'
-import { createFightEnvironment } from './fightEnvironment'
+import { createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import {
   performBenjaminToxin,
   advanceBenjaminToxin,
   TOXIN_COMA_FRAME,
   TOXIN_FATAL_FRAME,
-} from './benjaminToxin'
+} from '@black-whale/clash/benjaminToxin'
 import { parsePvpPacket } from './pvp/protocol'
 import { applyPvpCommand } from './pvp/commands'
-import { privatePvpState } from './pvp/view'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { createHistoricalEquipmentScene } from './historicalEquipmentScene'
-import { createHalkenburgArrowScene } from './halkenburgArrowScene'
-import { advanceHistoricalWeapons } from './historicalWeaponFrame'
+import { createHalkenburgArrowScene } from '@black-whale/clash/halkenburgArrowScene'
+import { advanceHistoricalWeapons } from '@black-whale/clash/historicalWeaponFrame'
 import { multiActive } from './fourCombatTestKit'
 import { fourCombatAi } from './fourCombatAi'
-import { panelReplayCommand } from './fightReplayPanels'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { executeReplayPacket } from './fightReplayCommands'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { nextRound } from './engine'
-import type { ReplayPacket, ReplayCommand } from './fightReplayTypes'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { nextRound } from '@black-whale/clash/engine'
+import type { ReplayPacket, ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

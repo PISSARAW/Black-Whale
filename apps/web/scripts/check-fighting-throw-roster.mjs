@@ -63,17 +63,13 @@ try {
   )
   await page.waitForSelector('.fight-scene.ready')
   const pairs = await page.evaluate(() => window.throwFixture.catalogue())
+  const batch = ['second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'].indexOf(
+    process.env.THROW_ROSTER_BATCH,
+  )
+  const start = (batch + 1) * 5
+  const end = batch === 6 ? Infinity : start + 5
   const selected = pairs
-    .filter((_, index) => {
-      if (process.env.THROW_ROSTER_BATCH === 'second') return index >= 5 && index < 10
-      if (process.env.THROW_ROSTER_BATCH === 'third') return index >= 10 && index < 15
-      if (process.env.THROW_ROSTER_BATCH === 'fourth') return index >= 15 && index < 20
-      if (process.env.THROW_ROSTER_BATCH === 'fifth') return index >= 20 && index < 25
-      if (process.env.THROW_ROSTER_BATCH === 'sixth') return index >= 25 && index < 30
-      if (process.env.THROW_ROSTER_BATCH === 'seventh') return index >= 30 && index < 35
-      if (process.env.THROW_ROSTER_BATCH === 'eighth') return index >= 35
-      return true
-    })
+    .filter((_, index) => batch === -1 || (index >= start && index < end))
     .filter(
       ([id]) =>
         !process.env.THROW_ROSTER_IDS || process.env.THROW_ROSTER_IDS.split(',').includes(id),

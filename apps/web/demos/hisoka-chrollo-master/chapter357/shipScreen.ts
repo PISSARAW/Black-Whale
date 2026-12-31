@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount, type Component } from 'svelte'
 import Overview from '$lib/assets/maps/black-whale-overview.svelte'
-import type { Point } from '../types'
+import type { Point } from '../../../src/lib/scenery/arena/types'
 import { paintedPlane, paintedTexture } from './setDecor'
 
 export async function svgImage(

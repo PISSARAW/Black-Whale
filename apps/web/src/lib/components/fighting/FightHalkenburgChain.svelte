@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   $: bodies = [

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { buildGrimmelArrow } from '../../tour/emittedHatsuModels'
-import { ease, disposeVictoryObject } from './resources'
+import { buildGrimmelArrow } from '@black-whale/scene-kit/tour/emittedHatsuModels'
+import { ease, disposeVictoryObject } from '@black-whale/clash/victory/resources'
 import { HALKENBURG_IMPACT, HALKENBURG_RELEASE } from './halkenburgPose'
 import type { VictoryContext } from './types'
 import type { halkenburgVictoryPose } from './halkenburgPose'

@@ -2,7 +2,7 @@ import * as T from 'three'
 import type { AnimatedHuman } from '$filmTour/tour/humanAnimation'
 import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$filmTour/tour/humanWalk'
 import { makeFilmFigure } from '../filmCast'
-import { block, flat } from '../set'
+import { block, flat } from '../../../src/lib/scenery/arena/set'
 import {
   balanceBeforeStep,
   HISOKA_LEFT,

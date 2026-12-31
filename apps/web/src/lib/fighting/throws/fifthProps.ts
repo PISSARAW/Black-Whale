@@ -1,10 +1,10 @@
 import { Vector3 } from 'three'
-import { hasBashoPoem } from '../bashoPoem'
-import { predatorNenAvailable } from '../predator'
-import { threadVisible } from '../fineControlAnchors'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import { hasBashoPoem } from '@black-whale/clash/bashoPoem'
+import { predatorNenAvailable } from '@black-whale/clash/predator'
+import { threadVisible } from '@black-whale/clash/fineControlAnchors'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Borrow existing props; a living Camilla never gains a cat and Predator keeps hunting Nen. */
 export function createThrowFifthProps(options: EffectSceneOptions) {

@@ -107,6 +107,105 @@ export function indexIn(window: Array<{ id: string }>, eventId: string): number 
   return position === -1 ? null : position + 1
 }
 
+type Perspective = Awaited<ReturnType<typeof buildPerspective>>
+
+function visibleBodies(perspective: Perspective, observerBodyId: string | null) {
+  return new Set(
+    perspective.visibleBodies.length
+      ? perspective.visibleBodies
+      : observerBodyId
+        ? [observerBodyId]
+        : [],
+  )
+}
+
+function markerTier(markers: SubjectiveMarker[]) {
+  return markers.find((marker) => marker.isObserver)?.tier ?? markers[0]?.tier ?? null
+}
+
+async function observerHistory(observerCharacterId: string, observer: Perspective['observer']) {
+  const observerBodyId = observer.currentBodyId || null
+  const observerConsciousnessId = observer.consciousnessId || null
+  // The three lanes that are not "what canon says" are read from the observer's
+  // own rows: where their body went, what their consciousness did, and what they
+  // learned — each only where it changed inside the window.
+  const [
+    bodyPresences,
+    occupancies,
+    consciousnessStates,
+    knowledgeStates,
+    consciousness,
+    apparent,
+  ] = await Promise.all([
+    observerBodyId
+      ? prisma.presence.findMany({
+          where: { entityType: 'BODY', entityId: observerBodyId },
+          include: { fromEvent: eventInclude },
+        })
+      : [],
+    observerConsciousnessId
+      ? prisma.bodyOccupancy.findMany({
+          where: { consciousnessId: observerConsciousnessId },
+          include: { body: true },
+        })
+      : [],
+    observerConsciousnessId
+      ? prisma.consciousnessState.findMany({ where: { consciousnessId: observerConsciousnessId } })
+      : [],
+    prisma.knowledgeState.findMany({
+      where: { observerCharacterId },
+      include: { fact: true },
+    }),
+    observerConsciousnessId
+      ? prisma.consciousness.findUnique({ where: { id: observerConsciousnessId } })
+      : null,
+    observer.apparentCharacterId
+      ? prisma.character.findUnique({ where: { id: observer.apparentCharacterId } })
+      : null,
+  ])
+  return {
+    bodyPresences,
+    occupancies,
+    consciousnessStates,
+    knowledgeStates,
+    consciousness,
+    apparent,
+  }
+}
+
+function observerIdentity(
+  observer: Perspective['observer'],
+  bodyLabels: ReadonlyMap<string, string>,
+  history: Awaited<ReturnType<typeof observerHistory>>,
+): SubjectiveView['identity'] {
+  const observerBodyId = observer.currentBodyId || null
+  const { consciousness, apparent } = history
+  return {
+    body: observerBodyId
+      ? {
+          id: observerBodyId,
+          label: bodyLabels.get(observerBodyId) ?? observerBodyId,
+          href: `/bodies/${observerBodyId}`,
+        }
+      : null,
+    consciousness: consciousness
+      ? {
+          id: consciousness.id,
+          label: consciousness.label,
+          href: `/consciousness/${consciousness.id}`,
+        }
+      : null,
+    apparent: apparent
+      ? {
+          id: apparent.id,
+          label: apparent.canonicalName,
+          href: `/characters/${apparent.slug}`,
+        }
+      : null,
+    isDissonant: observer.isDissonant ?? false,
+  }
+}
+
 export async function buildSubjectiveView(
   observerCharacterId: string,
   requestedEventId: string | null,
@@ -151,14 +250,7 @@ export async function buildSubjectiveView(
   const locations = locationRows as unknown as Location[]
 
   const observerBodyId = perspective.observer.currentBodyId || null
-  const observerConsciousnessId = perspective.observer.consciousnessId || null
-  const visibleBodyIds = new Set(
-    perspective.visibleBodies.length
-      ? perspective.visibleBodies
-      : observerBodyId
-        ? [observerBodyId]
-        : [],
-  )
+  const visibleBodyIds = visibleBodies(perspective, observerBodyId)
 
   const bodyLabels = new Map(snapshot.bodies.map((body) => [body.id, body.label]))
   const locationNames = new Map(locations.map((location) => [location.id, location.name]))
@@ -180,43 +272,8 @@ export async function buildSubjectiveView(
     }
   })
 
-  // The three lanes that are not "what canon says" are read from the observer's
-  // own rows: where their body went, what their consciousness did, and what they
-  // learned — each only where it changed inside the window.
-  const [
-    bodyPresences,
-    occupancies,
-    consciousnessStates,
-    knowledgeStates,
-    consciousness,
-    apparent,
-  ] = await Promise.all([
-    observerBodyId
-      ? prisma.presence.findMany({
-          where: { entityType: 'BODY', entityId: observerBodyId },
-          include: { fromEvent: eventInclude },
-        })
-      : [],
-    observerConsciousnessId
-      ? prisma.bodyOccupancy.findMany({
-          where: { consciousnessId: observerConsciousnessId },
-          include: { body: true },
-        })
-      : [],
-    observerConsciousnessId
-      ? prisma.consciousnessState.findMany({ where: { consciousnessId: observerConsciousnessId } })
-      : [],
-    prisma.knowledgeState.findMany({
-      where: { observerCharacterId },
-      include: { fact: true },
-    }),
-    observerConsciousnessId
-      ? prisma.consciousness.findUnique({ where: { id: observerConsciousnessId } })
-      : null,
-    perspective.observer.apparentCharacterId
-      ? prisma.character.findUnique({ where: { id: perspective.observer.apparentCharacterId } })
-      : null,
-  ])
+  const history = await observerHistory(observerCharacterId, perspective.observer)
+  const { bodyPresences, occupancies, consciousnessStates, knowledgeStates } = history
 
   const reality: StreamPoint[] = window.map((event, offset) => ({
     id: event.id,
@@ -282,35 +339,10 @@ export async function buildSubjectiveView(
     })
     .filter((point): point is StreamPoint => point !== null)
 
-  const observerMarker = markers.find((marker) => marker.isObserver)
-
   return {
     cursor,
-    identity: {
-      body: observerBodyId
-        ? {
-            id: observerBodyId,
-            label: bodyLabels.get(observerBodyId) ?? observerBodyId,
-            href: `/bodies/${observerBodyId}`,
-          }
-        : null,
-      consciousness: consciousness
-        ? {
-            id: consciousness.id,
-            label: consciousness.label,
-            href: `/consciousness/${consciousness.id}`,
-          }
-        : null,
-      apparent: apparent
-        ? {
-            id: apparent.id,
-            label: apparent.canonicalName,
-            href: `/characters/${apparent.slug}`,
-          }
-        : null,
-      isDissonant: perspective.observer.isDissonant ?? false,
-    },
-    tier: observerMarker?.tier ?? markers[0]?.tier ?? null,
+    identity: observerIdentity(perspective.observer, bodyLabels, history),
+    tier: markerTier(markers),
     markers,
     streams: {
       reality,

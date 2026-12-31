@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { contactShadow, CONTACT_LIFT } from '$lib/tour/contactShadow'
-import { createFightState } from './fightState'
-import { defaultFightComfort } from './fightComfort'
+import { contactShadow, CONTACT_LIFT } from '@black-whale/scene-kit/tour/contactShadow'
+import { createFightState } from '@black-whale/clash/fightState'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { createFightStagingScene } from './fightStagingScene'
 
 function setup() {

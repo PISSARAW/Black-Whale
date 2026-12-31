@@ -2,8 +2,8 @@
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightBiohazardStatus from '$lib/components/fighting/FightBiohazardStatus.svelte'
-  import { beginFight, createFight, performAttack, tickFight } from '$lib/fighting/engine'
-  import { EMPTY_INPUT } from '$lib/fighting/types'
+  import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+  import { EMPTY_INPUT } from '@black-whale/clash/types'
   let state = beginFight(
     createFight('hinrigh', 'hisoka', { mode: 'versus-local', formatId: 'knockout' }),
   )

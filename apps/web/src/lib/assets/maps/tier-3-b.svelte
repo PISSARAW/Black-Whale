@@ -15,54 +15,7 @@
    */
   import { mapState } from '$lib/state/mapState.svelte'
 
-  type Region = {
-    id: string
-    region: string | null
-    points: string
-    label: string
-    size: number
-    at: [number, number]
-    turned: boolean
-    through: boolean
-    inferred: boolean
-  }
-
-  const regions: Region[] = [
-    {
-      id: 'tier-3-b-central-spine',
-      region: null,
-      points: '360.0,100.0 400.0,100.0 400.0,470.0 360.0,470.0',
-      label: 'Central Spine',
-      size: 12,
-      at: [380.0, 289.0],
-      turned: true,
-      through: true,
-      inferred: true,
-    },
-    {
-      id: 'tier-3-residential-first-class',
-      region: 't3-residential-1st',
-      points:
-        '180.0,100.0 360.0,100.0 360.0,250.0 180.0,250.0 180.0,210.0 240.0,210.0 240.0,180.0 180.0,180.0',
-      label: 'First-Class Residential Block',
-      size: 9,
-      at: [274.3, 176.6],
-      turned: false,
-      through: false,
-      inferred: false,
-    },
-    {
-      id: 'tier-3-residential-room-3101',
-      region: 'room-3101',
-      points: '180.0,180.0 240.0,180.0 240.0,210.0 180.0,210.0',
-      label: '',
-      size: 0,
-      at: [210.0, 195.0],
-      turned: false,
-      through: false,
-      inferred: false,
-    },
-  ]
+  import regions from './tier-3-b.regions.json'
 
   function select(regionId: string | null) {
     if (regionId) mapState.selectLocation(regionId)

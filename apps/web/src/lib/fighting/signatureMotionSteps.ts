@@ -1,5 +1,5 @@
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 /**
  * Movement steps of a signature combo (Dix tours, un poing): start the Cyclotron, jump, land,

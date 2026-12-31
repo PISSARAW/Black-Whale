@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { createFight } from './engine'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
+import { createFight } from '@black-whale/clash/engine'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 import { combatCameraTarget, createCombatCamera } from './combatCamera'
-import { COMBAT_FIGHTERS } from './combatRoutes'
-import { defaultFightComfort, effectiveFightComfort, readFightComfort } from './fightComfort'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import {
+  defaultFightComfort,
+  effectiveFightComfort,
+  readFightComfort,
+} from '@black-whale/clash/fightComfort'
 
 const base = { x: 0, y: 2.2, z: 8.2, lookY: 1.18 }
 describe('dynamic combat framing', () => {

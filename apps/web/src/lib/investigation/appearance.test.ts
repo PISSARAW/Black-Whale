@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import chapters from '../../../../../data/chapters/chapters.json'
-import { buildHumanFigure } from '../tour/humanFigure'
-import { humanProfile } from '../tour/humanProfiles'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { room1014Case } from './case'
 import { subjectSceneAppearance } from './appearance'
 

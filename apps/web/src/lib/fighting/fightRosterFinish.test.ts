@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { FIGHTING_ROSTER } from './roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 const glow = (color: number, opacity = 1) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

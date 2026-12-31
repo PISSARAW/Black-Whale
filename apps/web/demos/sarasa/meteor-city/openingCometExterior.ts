@@ -1,14 +1,17 @@
 import * as THREE from 'three'
-import { buildSupporting, type CastModel } from './cast/castModel'
-import { ensembleSupporting } from './cast/ensembleSupporting'
+import {
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { ensembleSupporting } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { makeDumpSet } from './openingSet'
 import { establishDump, establishingCamera, stageEstablishing } from './openingEstablishing'
 import { prepareCometVan } from './openingCometVan'
 import { cometOccupants, coverCometOccupant, poseCometOccupant } from './openingCometSeating'
 import { accent } from './openingInvitationMotion'
-import { trackCentre } from './dump'
+import { trackCentre } from '../../../src/lib/scenery/meteor-city/dump'
 
 const { smoothstep, lerp } = THREE.MathUtils
 export const cometCut = 6.62

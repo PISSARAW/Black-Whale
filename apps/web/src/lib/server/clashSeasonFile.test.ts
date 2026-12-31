@@ -7,7 +7,7 @@ import { seasonFile } from './clashSeasonFile'
 import { readSeasonSnapshot, type SeasonSnapshot } from './clashSeasonSnapshot'
 import { ClashPvpRegistry } from './clashPvp'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 
 const november = () => Date.UTC(2026, 10, 16)
 

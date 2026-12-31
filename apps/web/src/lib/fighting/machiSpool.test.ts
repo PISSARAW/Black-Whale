@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack } from './engine'
-import { attackPhase } from './frameData'
-import { hatsuFor } from './hatsu'
-import { advanceMachiThreads } from './machiThread'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { advanceMachiThreads } from '@black-whale/clash/machiThread'
 import {
   MACHI_DEFAULT_THREAD,
   MACHI_SPOOL,
   MACHI_TRAP_THREAD,
   machiAvailableThread,
   machiEngagedThread,
-} from './machiSpool'
-import { advanceMachiTraps } from './machiTraps'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { FightState } from './types'
+} from '@black-whale/clash/machiSpool'
+import { advanceMachiTraps } from '@black-whale/clash/machiTraps'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

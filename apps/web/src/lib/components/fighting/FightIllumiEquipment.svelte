@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
-  import type { FighterId, FightSide } from '$lib/fighting/types'
+  import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
+  import type { FighterId, FightSide } from '@black-whale/clash/types'
   export let environment: FightEnvironment
   export let player: FighterId
   export let opponent: FighterId

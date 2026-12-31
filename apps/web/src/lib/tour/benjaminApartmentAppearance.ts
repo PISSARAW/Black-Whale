@@ -1,4 +1,4 @@
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { RoomAppearance } from './roomAppearanceTypes'
 
 /** Only the reception's finishes are panel-derived; the other rooms are a coherent reconstruction. */

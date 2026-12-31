@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
 import { GALLERY_FAKE_CLOSE_SECONDS, GALLERY_FAKE_TOUCH_SECONDS } from './galleryFake'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
 export function galleryFakeEase(value: number) {
   const t = Math.max(0, Math.min(1, value))

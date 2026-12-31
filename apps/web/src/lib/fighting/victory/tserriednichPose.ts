@@ -3,7 +3,7 @@ import { groundVictoryActor } from './actors'
 import { visibleVictoryBounds } from './bodyBounds'
 import { victoryShot } from './camera'
 import { turnVictoryChest } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { guideFutureHand } from './tserriednichArms'
 import {
   FUTURE_CLOSING_EYES,

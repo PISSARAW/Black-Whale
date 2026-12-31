@@ -4,11 +4,11 @@
     teamMemberForView,
     teamMemberStatus,
   } from '$lib/fighting/teams/status'
-  import { teamMemberAlive } from '$lib/fighting/teamTypes'
+  import { teamMemberAlive } from '@black-whale/clash/teamTypes'
   import { teamAssistOptions, TEAM_ASSIST_LABELS } from '$lib/fighting/teams/availability'
-  import { nextTeamIndex } from '$lib/fighting/teams/next'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState, FightSide } from '$lib/fighting/types'
+  import { nextTeamIndex } from '@black-whale/clash/teams/next'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState, FightSide } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

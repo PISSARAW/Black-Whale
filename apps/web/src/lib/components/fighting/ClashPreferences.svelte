@@ -2,7 +2,7 @@
   import { tick } from 'svelte'
   import { page } from '$app/stores'
   import type { FightControls } from '../../../routes/fighting/fightingControls'
-  import { readFightAudioSettings, DEFAULT_FIGHT_AUDIO } from '$lib/fighting/audio/settings'
+  import { readFightAudioSettings, DEFAULT_FIGHT_AUDIO } from '@black-whale/clash/audio/settings'
   import FightJukebox from './FightJukebox.svelte'
   import FightAudioSettings from './FightAudioSettings.svelte'
   import FightInputSettings from './FightInputSettings.svelte'

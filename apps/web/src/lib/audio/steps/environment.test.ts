@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { WATERLINE } from '$lib/tour/sea'
+import { WATERLINE } from '@black-whale/scene-kit/tour/sea'
 
 import {
   buildEnvironment,
   type Environment,
   orientEnvironment,
   settleEnvironment,
-} from './environment'
+} from '@black-whale/scene-kit/audio/steps/environment'
 
 /**
  * jsdom has no Web Audio, and what is worth asserting here is not the sound but

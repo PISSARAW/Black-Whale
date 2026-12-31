@@ -1,8 +1,8 @@
 import { initialReplayState, executeReplayPacket } from './fightReplayCommands'
 import { createReplayRecorder } from './fightReplayRecorder'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { decodeFightReplay } from './fightReplayCodec'
-import { REPLAY_RULESET, type FightReplay } from './fightReplayTypes'
+import { REPLAY_RULESET, type FightReplay } from '@black-whale/clash/fightReplayTypes'
 
 /** New recording under the measured engine, accepted only after every original state checkpoint matches. */
 export function revalidateCombatReference(original: FightReplay) {

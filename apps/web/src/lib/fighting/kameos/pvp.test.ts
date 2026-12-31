@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { ClashPvpRegistry } from '$lib/server/clashPvp'
-import { createFight } from '../engine'
-import { createFightEnvironment } from '../fightEnvironment'
+import { createFight } from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { decodePvpView } from '../pvp/client'
 import { pvpConfigHash } from '../pvp/config'
 import { parsePvpSetup } from '../pvp/protocol'
 import { PVP_RULESET, type PvpSetup } from '../pvp/types'
-import { privatePvpState } from '../pvp/view'
-import { kameoSetupField, parseKameoPicks } from './pvp'
-import { withKameos } from './state'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { kameoSetupField, parseKameoPicks } from '@black-whale/clash/kameos/pvp'
+import { withKameos } from '@black-whale/clash/kameos/state'
 
 const base = () => ({
   player: 'kurapika',
@@ -78,14 +78,20 @@ describe('kameos in private PvP (lot 8)', () => {
         },
       },
     } as unknown as typeof state
-    const host = privatePvpState(secret, 'player')
-    expect(host.kameos?.player?.fighter.heardWords).toEqual(['a'])
-    expect(host.kameos?.opponent?.fighter.heardWords).toBeUndefined()
-    const guest = privatePvpState(secret, 'opponent')
-    expect(guest.kameos?.player?.fighter.id).toBe('morena')
-    expect(guest.kameos?.player?.fighter.heardWords).toEqual(['b'])
-    expect(guest.kameos?.opponent?.fighter.id).toBe('tubeppa')
-    expect(guest.kameos?.opponent?.fighter.heardWords).toBeUndefined()
+    const checkHostPrivacy = () => {
+      const host = privatePvpState(secret, 'player')
+      expect(host.kameos?.player?.fighter.heardWords).toEqual(['a'])
+      expect(host.kameos?.opponent?.fighter.heardWords).toBeUndefined()
+    }
+    checkHostPrivacy()
+    const checkGuestPrivacy = () => {
+      const guest = privatePvpState(secret, 'opponent')
+      expect(guest.kameos?.player?.fighter.id).toBe('morena')
+      expect(guest.kameos?.player?.fighter.heardWords).toEqual(['b'])
+      expect(guest.kameos?.opponent?.fighter.id).toBe('tubeppa')
+      expect(guest.kameos?.opponent?.fighter.heardWords).toBeUndefined()
+    }
+    checkGuestPrivacy()
   })
 
   it('names the new ruleset', () => {

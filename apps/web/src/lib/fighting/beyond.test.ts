@@ -7,22 +7,22 @@ import {
   performMove,
   tickFight,
   opponentAttack,
-} from './engine'
-import { BEYOND_CURSE } from './beyondCurse'
-import { CHROLLO_BOOKMARK, createChrolloBook } from './chrolloBook'
+} from '@black-whale/clash/engine'
+import { BEYOND_CURSE } from '@black-whale/clash/beyondCurse'
+import { CHROLLO_BOOKMARK, createChrolloBook } from '@black-whale/clash/chrolloBook'
 import { fightSpecialPresentation } from './fightSpecialPresentation'
-import { hatsuFor, hatsuSourceFor } from './hatsu'
-import { dolphinCanUse, stealableChainMove } from './kurapikaDolphin'
-import { toggleEmperorTime } from './kurapikaActions'
-import { finisherReady, moveById, moveForSlot, movesetFor } from './movesets'
-import { outsideDuelAbility } from './outsideDuelAbility'
+import { hatsuFor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { dolphinCanUse, stealableChainMove } from '@black-whale/clash/kurapikaDolphin'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { finisherReady, moveById, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { outsideDuelAbility } from '@black-whale/clash/outsideDuelAbility'
 import {
   EMPTY_INPUT,
   type FighterId,
   type FightSide,
   type FightState,
   type MoveAction,
-} from './types'
+} from '@black-whale/clash/types'
 
 function fight(player: FighterId = 'beyond', opponent: FighterId = 'hisoka'): FightState {
   const state = beginFight(

@@ -1,4 +1,4 @@
-import type { FightSide, FightState } from '../../src/lib/fighting/types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export type LastContactEmotion =
   'focus' | 'smirk' | 'delight' | 'pain' | 'surprise' | 'strain' | 'fury' | 'satisfaction'
@@ -119,8 +119,7 @@ function intent(context: {
   if (age < 55) return 'pain'
   if (f.auraExhausted || f.health / f.maxHealth < 0.17) return 'strain'
   if (f.blocking) return 'focus'
-  if (successAge < 75) return side === 'player' ? 'delight' : 'smirk'
-  return side === 'player' ? 'smirk' : 'focus'
+  return confidentEmotion(side, successAge)
 }
 function blend(previous: LastContactFace, emotion: LastContactEmotion): LastContactFace {
   const result = { emotion, ...POSES[emotion] }
@@ -137,7 +136,7 @@ export function createLastContactEmotions(states: FightState[]) {
     player: { emotion: 'smirk', ...POSES.smirk },
     opponent: { emotion: 'focus', ...POSES.focus },
   }
-  const frames = states.map((state, index) => {
+  function recordHit(state: FightState, index: number) {
     const impact = state.impact
     if (
       impact &&
@@ -149,6 +148,9 @@ export function createLastContactEmotions(states: FightState[]) {
       hit[impact.attacker === 'player' ? 'opponent' : 'player'] = index
       if (impact.comboHits >= 2) success[impact.attacker] = index
     }
+  }
+  const frames = states.map((state, index) => {
+    recordHit(state, index)
     const frame = {} as LastContactFaces
     for (const side of ['player', 'opponent'] as const) {
       const emotion = intent({
@@ -182,4 +184,9 @@ export function createLastContactEmotions(states: FightState[]) {
       ),
     },
   }
+}
+
+function confidentEmotion(side: FightSide, successAge: number): LastContactEmotion {
+  if (successAge < 75) return side === 'player' ? 'delight' : 'smirk'
+  return side === 'player' ? 'smirk' : 'focus'
 }

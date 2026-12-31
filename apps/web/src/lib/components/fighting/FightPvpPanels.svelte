@@ -5,7 +5,7 @@
   import FightMoonlightPanel from './FightMoonlightPanel.svelte'
   import FightKallutoPaper from './FightKallutoPaper.svelte'
   import FightLynchInterrogation from './FightLynchInterrogation.svelte'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   import type { PvpCommand } from '$lib/fighting/pvp/types'
   export let state: FightState
   export let language: 'fr' | 'en'

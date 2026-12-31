@@ -1,19 +1,20 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** The production engine must award the win before the cinematic starts. */
 export function createBenjaminFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'tserriednich',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'benjamin-salon'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('benjamin', options, {
+    target: 'tserriednich',
+    stageId: 'benjamin-salon',
+  })
   f.cut({
-    player: side === 'player' ? 'benjamin' : target,
-    opponent: side === 'player' ? target : 'benjamin',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'BENJAMIN — LE DERNIER ORDRE',

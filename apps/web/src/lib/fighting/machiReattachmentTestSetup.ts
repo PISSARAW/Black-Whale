@@ -1,9 +1,14 @@
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { beginFight, createFight, tickFight } from './engine'
-import { applyAuraContext } from './nen'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { EMPTY_INPUT, type FightSide, type FightState, type FighterId } from './types'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 export const RELAX_ARMS = { ...EMPTY_INPUT, aura: true, down: true }
 export function stitchingSetup(

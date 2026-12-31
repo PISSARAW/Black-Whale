@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { FurykovCounterKind } from './furykovCounterPlan'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 function material(color: number) {
   return new THREE.MeshBasicMaterial({ color })

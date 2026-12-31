@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const STAINLESS = 0xcad0d4
 export const COUNTER_BASE = 0x484239

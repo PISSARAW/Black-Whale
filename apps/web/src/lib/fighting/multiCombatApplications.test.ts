@@ -1,17 +1,22 @@
 import { describe, it, expect } from 'vitest'
-import { beginFight, createFight, tickFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { emptyBattleCantabile, BATTLE_MOVES } from './battleCantabileTypes'
-import { battleAppearance } from './battleCantabileRules'
-import { speakBattleWords } from './battleConversation'
-import { privatePvpState } from './pvp/view'
-import { releasePreparedControl } from './preparationActions'
-import { advanceCorpseControls } from './illumiCorpses'
-import { damageArenaObject } from './arenaSimulation'
-import { performArenaAction } from './arenaActions'
-import { multiCombatAi } from './multiCombatAi'
-import { EMPTY_INPUT, type FightState, type FighterId, type FightSide } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { beginFight, createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { emptyBattleCantabile, BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+import { battleAppearance } from '@black-whale/clash/battleCantabileRules'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { releasePreparedControl } from '@black-whale/clash/preparationActions'
+import { advanceCorpseControls } from '@black-whale/clash/illumiCorpses'
+import { damageArenaObject } from '@black-whale/clash/arenaSimulation'
+import { performArenaAction } from '@black-whale/clash/arenaActions'
+import { multiCombatAi } from '@black-whale/clash/multiCombatAi'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type FightSide,
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(id: FighterId = 'illumi'): FightState {
   const s = beginFight(

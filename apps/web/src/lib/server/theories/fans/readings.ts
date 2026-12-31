@@ -1,4 +1,4 @@
-import type { Evidence } from '../plausibility'
+import type { Evidence } from '@black-whale/archive/theories/plausibility'
 
 export type Reading = Pick<Evidence, 'eventId' | 'reason'> & {
   effect: 'support' | 'objection' | 'context'

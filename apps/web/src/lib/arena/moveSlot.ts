@@ -1,7 +1,7 @@
-import { moveForSlot } from '../fighting/movesets'
-import type { FighterId, MoveAction, MoveSlot } from '../fighting/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FighterId, MoveAction, MoveSlot } from '@black-whale/clash/types'
 import type { BodyZone } from '../combat/types'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** Where the first-person player is pushing relative to the camera, which faces the duel. */
 export type ArenaDirection = 'forward' | 'back' | null

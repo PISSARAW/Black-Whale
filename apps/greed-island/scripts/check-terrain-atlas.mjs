@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { grandInteriorStops } from './grand-interior-stops.mjs'
@@ -19,9 +20,15 @@ const districtReplacementPieces = {
   48: 39,
 }
 
+function placeModule(name) {
+  const path = `../src/lib/three/atlasPlaces/${name}.ts`
+  if (existsSync(new URL(path, import.meta.url))) return path.slice(2)
+  return `@black-whale/island-kit/three/atlasPlaces/${name}`
+}
+
 const server = await createServer({
   configFile: false,
-  resolve: { alias: { $lib: fileURLToPath(new URL('../../web/src/lib', import.meta.url)) } },
+  resolve: { alias: { $lib: fileURLToPath(new URL('../src/lib', import.meta.url)) } },
   server: { middlewareMode: true, watch: null, hmr: false, ws: false },
 })
 // Only the label textures require a canvas. Geometry and routing use the
@@ -45,23 +52,29 @@ globalThis.document = { createElement: () => ({ getContext: () => drawing }) }
 globalThis.window = { matchMedia: () => ({ matches: true }) }
 
 try {
-  const { atlasDistricts, districtPoint } = await server.ssrLoadModule('/src/lib/atlasDistricts.ts')
+  const { atlasDistricts, districtPoint } = await server.ssrLoadModule(
+    '@black-whale/island-kit/atlasDistricts',
+  )
   const { atlasDistrictSources } = await server.ssrLoadModule(
     '/src/lib/three/atlasDistrictSources.ts',
   )
-  const { buildings } = await server.ssrLoadModule('/src/lib/settlementLayout.ts')
-  const { buildingPassage, worldSites } = await server.ssrLoadModule('/src/lib/worldPassages.ts')
+  const { buildings } = await server.ssrLoadModule('@black-whale/island-kit/settlementLayout')
+  const { buildingPassage, worldSites } = await server.ssrLoadModule(
+    '@black-whale/island-kit/worldPassages',
+  )
   const { shelterSites } = await server.ssrLoadModule('/src/lib/terrainModels.ts')
-  const { localLandmarks } = await server.ssrLoadModule('/src/lib/localLandmarks.ts')
+  const { localLandmarks } = await server.ssrLoadModule('@black-whale/island-kit/localLandmarks')
   const { sectorEntries } = await server.ssrLoadModule('/src/lib/sectorAtlas.ts')
   const { startExpedition } = await server.ssrLoadModule('/src/lib/island.ts')
   const { routeTo, walkable, stepToward, movementTick } =
     await server.ssrLoadModule('/src/lib/terrain.ts')
   const { roomAt } = await server.ssrLoadModule('/src/lib/worldBuildings.ts')
-  const { atlasRoomEntries } = await server.ssrLoadModule('/src/lib/atlasRoomLayout.ts')
-  const { shopFixtures } = await server.ssrLoadModule('/src/lib/shopInteriors.ts')
-  const { offset } = await server.ssrLoadModule('/src/lib/placeLayout.ts')
-  const { caveRoom, grottoLookout } = await server.ssrLoadModule('/src/lib/relativeTerrain.ts')
+  const { atlasRoomEntries } = await server.ssrLoadModule('@black-whale/island-kit/atlasRoomLayout')
+  const { shopFixtures } = await server.ssrLoadModule('@black-whale/island-kit/shopInteriors')
+  const { offset } = await server.ssrLoadModule('@black-whale/island-kit/placeLayout')
+  const { caveRoom, grottoLookout } = await server.ssrLoadModule(
+    '@black-whale/island-kit/relativeTerrain',
+  )
   const { worldPoint } = await server.ssrLoadModule('/src/lib/three/terrainSurface.ts')
   const { makeLandmarks } = await server.ssrLoadModule('/src/lib/three/landmarks.ts')
   const { addTerrainArchitecture } = await server.ssrLoadModule(
@@ -187,7 +200,7 @@ try {
     ['95', 'grotte-dieu-mer', 6],
     ['85', 'chateau-limeiro', 3],
   ]) {
-    const { build } = await server.ssrLoadModule(`/src/lib/three/atlasPlaces/${sourceFile}.ts`)
+    const { build } = await server.ssrLoadModule(placeModule(sourceFile))
     const comparison = compareAtlasGeometry(build(), roots.get(id) ?? [])
     assert.equal(
       comparison.referencePieces - comparison.matchedPieces,
@@ -258,7 +271,7 @@ try {
       report.push({ id, name, source: null, statut: 'repère cartographique', pieces: expected })
       continue
     }
-    const { build } = await server.ssrLoadModule(`/src/lib/three/atlasPlaces/${source}.ts`)
+    const { build } = await server.ssrLoadModule(placeModule(source))
     const sceneModels = roots.get(id)
     assert(sceneModels?.length, `${id}: maquette jouable absente`)
     const comparison = compareAtlasGeometry(build(), sceneModels)

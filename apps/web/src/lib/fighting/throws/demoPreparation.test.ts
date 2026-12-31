@@ -1,15 +1,16 @@
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import { expect, it } from 'vitest'
 import { prepareThrowDemo } from '../../../../ui-tests/fighting-throws/preparation'
 import {
   preparedThrowOptions,
   THROW_DEMO_CATALOGUE,
 } from '../../../../ui-tests/fighting-throws/preparedOptions'
-import { FIGHTING_ROSTER } from '../roster'
-import { confirmedThrow } from '../throwCinematic'
-import { throwPerformanceFor } from './catalogue'
-import { throwCohortReady } from './sixthConditions'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { throwPerformanceFor } from '@black-whale/clash/throws/catalogue'
+import { throwCohortReady } from '@black-whale/clash/throws/sixthConditions'
 import { throwBloodAvailable } from './bloodGrip'
-import { lsdfCanPersist } from '../lsdf'
+import { lsdfCanPersist } from '@black-whale/clash/lsdf'
 
 const cases = FIGHTING_ROSTER.flatMap(({ id }) =>
   (['player', 'opponent'] as const).flatMap((side) =>
@@ -35,57 +36,10 @@ it.each(cases)(
     expect(contact!.phase).toBe('fighting')
     expect(tape.at(-1)![side].attack).toBeNull()
     const options = preparedThrowOptions(id, powered, side)
-    if (options.trueForm) expect(contact![side].biscuitTrueForm).toBe(true)
-    if (options.prologue) expect(contact![side].battleCantabile?.prologue).toBe(true)
-    if (options.poem) expect(contact![side].bashoPoem?.ready).toBe(true)
-    if (options.cohort) expect(throwCohortReady(contact!, side)).toBe(true)
-    if (options.bleed) expect(throwBloodAvailable(contact![side])).toBe(true)
-    if (options.console) expect(contact![side].comboMaster).toBeTruthy()
-    if (options.owl) expect(contact![side].secretWindowListening).toBeDefined()
-    if (options.offer) {
-      expect(contact!.moonlight?.offer?.issuer).toBe(side)
-      expect(contact!.moonlight?.active).toBeUndefined()
-    }
-    if (options.bird)
-      expect(
-        contact!.battlefield?.entities.some(
-          (entity) =>
-            entity.kind === 'bird' &&
-            entity.controller?.side === side &&
-            entity.controller.source === 'cluck',
-        ),
-      ).toBe(true)
-    if (options.tool) expect(contact![side].padailleTool).toBe(options.tool)
-    if (options.animal)
-      expect(
-        contact!.battlefield?.entities.some(
-          (entity) =>
-            entity.kind === 'animal' &&
-            entity.material === 'real' &&
-            entity.controller?.side === side &&
-            entity.controller.source === 'sayird',
-        ),
-      ).toBe(true)
-    if (options.relay)
-      expect(
-        contact!.battlefield?.entities.some(
-          (entity) =>
-            entity.kind === 'crate' &&
-            entity.material === 'real' &&
-            entity.id === contact![side].sweetHomeObject,
-        ),
-      ).toBe(true)
-    if (options.door) expect(contact!.voconteDoors?.networks[side]?.active).toBe(true)
-    if (options.guards) {
-      expect(contact!.lsdf?.[side]).toBeTruthy()
-      expect(lsdfCanPersist(contact!, side)).toBe(true)
-    }
-    if (options.plant)
-      expect(
-        contact!.battlefield?.entities.some(
-          (entity) => entity.kind === 'seed' && entity.owner === side && entity.growth === 1,
-        ),
-      ).toBe(true)
+    expectFighterPreparation(contact!, side, options)
+    expectContract(contact!, side, options)
+    expectBattlefield(contact!, side, options)
+    expectSummons(contact!, side, options)
   },
   30000,
 )
@@ -129,3 +83,79 @@ it.each(['player', 'opponent'] as const)(
     expect(contact[victim].health).toBe(0)
   },
 )
+
+function expectFighterPreparation(
+  contact: FightState,
+  side: FightSide,
+  options: ReturnType<typeof preparedThrowOptions>,
+) {
+  if (options.trueForm) expect(contact[side].biscuitTrueForm).toBe(true)
+  if (options.prologue) expect(contact[side].battleCantabile?.prologue).toBe(true)
+  if (options.poem) expect(contact[side].bashoPoem?.ready).toBe(true)
+  if (options.cohort) expect(throwCohortReady(contact, side)).toBe(true)
+  if (options.bleed) expect(throwBloodAvailable(contact[side])).toBe(true)
+  if (options.console) expect(contact[side].comboMaster).toBeTruthy()
+  if (options.owl) expect(contact[side].secretWindowListening).toBeDefined()
+}
+function expectContract(
+  contact: FightState,
+  side: FightSide,
+  options: ReturnType<typeof preparedThrowOptions>,
+) {
+  if (options.offer) {
+    expect(contact.moonlight?.offer?.issuer).toBe(side)
+    expect(contact.moonlight?.active).toBeUndefined()
+  }
+}
+function expectBattlefield(
+  contact: FightState,
+  side: FightSide,
+  options: ReturnType<typeof preparedThrowOptions>,
+) {
+  if (options.bird)
+    expect(
+      contact.battlefield?.entities.some(
+        (entity) =>
+          entity.kind === 'bird' &&
+          entity.controller?.side === side &&
+          entity.controller.source === 'cluck',
+      ),
+    ).toBe(true)
+  if (options.tool) expect(contact[side].padailleTool).toBe(options.tool)
+  if (options.animal)
+    expect(
+      contact.battlefield?.entities.some(
+        (entity) =>
+          entity.kind === 'animal' &&
+          entity.material === 'real' &&
+          entity.controller?.side === side &&
+          entity.controller.source === 'sayird',
+      ),
+    ).toBe(true)
+  if (options.relay)
+    expect(
+      contact.battlefield?.entities.some(
+        (entity) =>
+          entity.kind === 'crate' &&
+          entity.material === 'real' &&
+          entity.id === contact[side].sweetHomeObject,
+      ),
+    ).toBe(true)
+}
+function expectSummons(
+  contact: FightState,
+  side: FightSide,
+  options: ReturnType<typeof preparedThrowOptions>,
+) {
+  if (options.door) expect(contact.voconteDoors?.networks[side]?.active).toBe(true)
+  if (options.guards) {
+    expect(contact.lsdf?.[side]).toBeTruthy()
+    expect(lsdfCanPersist(contact, side)).toBe(true)
+  }
+  if (options.plant)
+    expect(
+      contact.battlefield?.entities.some(
+        (entity) => entity.kind === 'seed' && entity.owner === side && entity.growth === 1,
+      ),
+    ).toBe(true)
+}

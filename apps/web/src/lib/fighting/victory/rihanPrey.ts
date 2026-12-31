@@ -3,8 +3,8 @@ import type { VictoryContext } from './types'
 import type { RihanPose } from './rihanPose'
 import type { RihanPlan } from './rihanPlan'
 import { RIHAN_TIMING } from './rihanPlan'
-import { createVisitHatsuModel } from '../visitHatsuModel'
-import { ease, disposeVictoryObject } from './resources'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
+import { ease, disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 export function createRihanPrey() {
   const vacuum = createVisitHatsuModel(T, { model: 'blinky', joints: ['open-mouth', 'tongue'] })

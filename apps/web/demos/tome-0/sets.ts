@@ -17,7 +17,7 @@ import { family, hideout, cliff, night, farewell } from './lukso'
 import { square, shop, outskirts } from './nancha'
 import * as T from 'three'
 import { place } from './places'
-import { type XYZ } from './forms'
+import { type XYZ } from '../../src/lib/scenery/kurta/forms'
 export const extra = [
   family,
   hideout,

@@ -22,7 +22,7 @@
  * dialled in against a signal that was wrong, and correcting the signal later
  * would have made the grade wrong instead.
  */
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 
 /**
  * The three lens artefacts the pass grew, and why each one is allowed.

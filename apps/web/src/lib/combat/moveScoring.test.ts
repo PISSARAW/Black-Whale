@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { combatReducer, initialCombatState } from './reducer'
 import type { CombatState } from './types'
-import type { FighterId, MoveSlot } from '../fighting/types'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 
 const terrain = initialCombatState().terrain
 

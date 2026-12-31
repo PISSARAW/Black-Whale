@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { MeshBasicMaterial } from 'three'
 import type { Apparition } from './apparitions'
-import { buildHumanFigure } from './humanFigure'
-import { addHumanHair } from './humanHair'
-import { HAIR_STYLES, frameShape, humanProfile } from './humanProfiles'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { addHumanHair } from '@black-whale/scene-kit/tour/humanHair'
+import { HAIR_STYLES, frameShape, humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 
 /**
  * Nineteen heads, and the two things that have to be true of all of them.

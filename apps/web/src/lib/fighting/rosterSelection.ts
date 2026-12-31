@@ -1,4 +1,4 @@
-import type { FighterDefinition, FighterId } from './types'
+import type { FighterDefinition, FighterId } from '@black-whale/clash/types'
 
 export type RosterGroupId =
   | 'royal-factions'

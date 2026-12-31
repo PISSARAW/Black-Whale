@@ -1,8 +1,11 @@
-import type { ChrolloPage } from './chrolloBook'
-import { fighterDefinition } from './roster'
-import { HISTORICAL_CHROLLO_PAGES, historicalChrolloPage } from './chrolloHistoricalPages'
-import { moveById } from './movesets'
-import type { FighterId } from './types'
+import type { ChrolloPage } from '@black-whale/clash/chrolloBook'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import {
+  HISTORICAL_CHROLLO_PAGES,
+  historicalChrolloPage,
+} from '@black-whale/clash/chrolloHistoricalPages'
+import { moveById } from '@black-whale/clash/movesets'
+import type { FighterId } from '@black-whale/clash/types'
 
 export function chrolloPageName(page: ChrolloPage | null, language: 'fr' | 'en'): string {
   if (!page) return language === 'fr' ? 'aucune' : 'none'

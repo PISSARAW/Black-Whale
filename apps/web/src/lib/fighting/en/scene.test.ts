@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFight } from '../engine'
-import { applyAuraContext } from '../nen'
-import { createNenFieldScene } from '../nenFieldScene'
-import { createBungeeGumScene } from '../bungeeGumScene'
-import { EMPTY_INPUT, type FightSide } from '../types'
-import { MAX_EN_CONTACTS } from './contacts'
+import { createFight } from '@black-whale/clash/engine'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { createNenFieldScene } from '@black-whale/clash/nenFieldScene'
+import { createBungeeGumScene } from '@black-whale/clash/bungeeGumScene'
+import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
+import { MAX_EN_CONTACTS } from '@black-whale/clash/en/contacts'
 
 function setup() {
   const state = createFight('hinrigh', 'hinrigh')

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState, nextFightRound } from '../fightState'
-import { SENSE_BITS } from '../saiyuSenses'
-import { advanceOpponentIntel, carryOpponentIntel } from './opponentIntel'
+import { createFightState, nextFightRound } from '@black-whale/clash/fightState'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
+import {
+  advanceOpponentIntel,
+  carryOpponentIntel,
+} from '@black-whale/clash/perception/opponentIntel'
 
 describe('opponentIntel', () => {
   it('starts empty on a fresh fight state', () => {

@@ -1,17 +1,22 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { advanceCookie, COOKIE_PIANO_FRAMES } from './cookie'
-import { withDolphinIdentity } from './kurapikaDolphin'
-import { performBiscuitFormAction } from './biscuitFormAction'
-import { createSupportHatsuClock } from './supportHatsuPresentation'
-import { createSupportHatsuScene } from './supportHatsuScene'
-import { createPreparationScene } from './preparationScene'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceCookie, COOKIE_PIANO_FRAMES } from '@black-whale/clash/cookie'
+import { withDolphinIdentity } from '@black-whale/clash/kurapikaDolphin'
+import { performBiscuitFormAction } from '@black-whale/clash/biscuitFormAction'
+import { createSupportHatsuClock } from '@black-whale/clash/supportHatsuPresentation'
+import { createSupportHatsuScene } from '@black-whale/clash/supportHatsuScene'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { defaultFightComfort } from './fightComfort'
-import { BIRD_WINGS, BIRD_TETHER } from '$lib/tour/apparitionBasicView'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { BIRD_WINGS, BIRD_TETHER } from '@black-whale/scene-kit/tour/apparitionBasicView'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(
   id: FighterId,

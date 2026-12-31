@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performAuraAttack } from './engine'
-import { attackData } from './frameData'
-import { updateControlledFighter } from './duelStep/actors'
-import { resolveAllKameoContacts } from './kameos/contacts'
-import { withKameos } from './kameos/state'
-import { sweetHomeContacts } from './sweetHomeContacts'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
-import type { KameoSlot } from './kameos/types'
-import type { PreparedEntity } from './preparationTypes'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performAuraAttack,
+} from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { updateControlledFighter } from '@black-whale/clash/duelStep/actors'
+import { resolveAllKameoContacts } from '@black-whale/clash/kameos/contacts'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import { sweetHomeContacts } from '@black-whale/clash/sweetHomeContacts'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
+import type { PreparedEntity } from '@black-whale/clash/preparationTypes'
 
 const slotOf = (state: FightState) => state.kameos?.player as KameoSlot
 

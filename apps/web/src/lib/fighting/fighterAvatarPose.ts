@@ -1,7 +1,7 @@
-import type { HumanPose } from '$lib/tour/humanAnimation'
-import { KO_DURATION } from './fightMoves'
-import { attackProgress } from './frameData'
-import type { ArcadeFighter, FighterPose } from './types'
+import type { HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
+import { KO_DURATION } from '@black-whale/clash/fightMoves'
+import { attackProgress } from '@black-whale/clash/frameData'
+import type { ArcadeFighter, FighterPose } from '@black-whale/clash/types'
 
 /** Fight pose → base pose of the human rig used by the avatar. */
 export const MODEL_POSES: Record<FighterPose, HumanPose> = {

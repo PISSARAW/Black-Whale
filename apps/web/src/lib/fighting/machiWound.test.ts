@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { createCombatRouteFight, combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import {
+  createCombatRouteFight,
+  combatRouteAction,
+  combatRouteInput,
+} from '@black-whale/clash/combatRouteFight'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 function play(slots: MoveSlot[]): FightState {
   let state = createCombatRouteFight(

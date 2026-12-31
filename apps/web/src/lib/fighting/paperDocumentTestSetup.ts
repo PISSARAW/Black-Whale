@@ -1,8 +1,13 @@
-import { beginFight, createFight, tickFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { EMPTY_INPUT, type FightSide, type FightState, type FighterId } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import { documentById } from './paperDocuments'
+import { beginFight, createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import { documentById } from '@black-whale/clash/paperDocuments'
 
 export function paperSetup(
   player: FighterId = 'hisoka',

@@ -1,5 +1,5 @@
 import { Group, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector3 } from 'three'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   CAMILLA_EYES_OPEN,
   CAMILLA_PAW_LANDS,

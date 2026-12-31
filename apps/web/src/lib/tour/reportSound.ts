@@ -315,6 +315,12 @@ export function playTourReportSound(report: TourReport): void {
       return selectACard(3)
     case 'stamp-locked':
       return selectACard(report.locked ? 2 : 1)
+    default:
+      return playImpact(report)
+  }
+}
+function playImpact(report: TourReport) {
+  switch (report.kind) {
     case 'sun-risen':
       return raiseTheSun(report.metres)
     case 'volley':
@@ -341,6 +347,12 @@ export function playTourReportSound(report: TourReport): void {
         : report.by === 'windup'
           ? landAPunch()
           : void 0
+    default:
+      return playBodySound(report)
+  }
+}
+function playBodySound(report: TourReport) {
+  switch (report.kind) {
     case 'wound-up':
       return windTheArm(report.turns)
     case 'sealed':

@@ -161,8 +161,19 @@ function transitionWithAura<Zone extends string>(
       accepted: true,
     }
   }
+  if (action.type !== 'SHU') return distributeAura(state, action)
+  const shu = action.on
+    ? [...new Set([...state.shu, action.objectId])]
+    : state.shu.filter((id) => id !== action.objectId)
+  return { state: { ...state, shu }, accepted: true }
+}
+
+function distributeAura<Zone extends string>(
+  state: NenTechniqueState<Zone>,
+  action: Extract<NenTechniqueAction<Zone>, { type: 'KEN' | 'KO' | 'RYU' }>,
+): NenTransition<Zone> {
+  if (state.on) return { state, accepted: false, reason: 'ON_FORCES_RYU' }
   if (action.type === 'KEN') {
-    if (state.on) return { state, accepted: false, reason: 'ON_FORCES_RYU' }
     return {
       state: {
         ...state,
@@ -174,7 +185,6 @@ function transitionWithAura<Zone extends string>(
     }
   }
   if (action.type === 'KO') {
-    if (state.on) return { state, accepted: false, reason: 'ON_FORCES_RYU' }
     return {
       state: {
         ...state,
@@ -188,18 +198,10 @@ function transitionWithAura<Zone extends string>(
       accepted: true,
     }
   }
-  if (action.type === 'RYU') {
-    if (state.on) return { state, accepted: false, reason: 'ON_FORCES_RYU' }
-    const ryu = normalise(action.distribution)
-    return ryu
-      ? { state: { ...state, ko: null, ryu }, accepted: true }
-      : { state, accepted: false, reason: 'RYU_DISTRIBUTION_EMPTY' }
-  }
-
-  const shu = action.on
-    ? [...new Set([...state.shu, action.objectId])]
-    : state.shu.filter((id) => id !== action.objectId)
-  return { state: { ...state, shu }, accepted: true }
+  const ryu = normalise(action.distribution)
+  return ryu
+    ? { state: { ...state, ko: null, ryu }, accepted: true }
+    : { state, accepted: false, reason: 'RYU_DISTRIBUTION_EMPTY' }
 }
 
 /**
@@ -233,6 +235,10 @@ export const nenDefenceFactor = (state: NenTechniqueState, zone?: string) => {
   if (state.ken) return 1
   if (state.on) return 0.9
 
+  return distributedDefence(state, zone)
+}
+
+function distributedDefence(state: NenTechniqueState, zone?: string) {
   const shares = Object.values(state.ryu).filter(
     (share): share is number => typeof share === 'number' && Number.isFinite(share) && share > 0,
   )

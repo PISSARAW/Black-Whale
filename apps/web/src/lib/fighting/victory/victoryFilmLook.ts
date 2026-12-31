@@ -15,7 +15,7 @@ import {
   Vector3,
 } from 'three'
 import type { Material, Object3D } from 'three'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { PHINKS_CONTACT, PHINKS_REACTION_SHOT, PHINKS_WINDUP_END } from './phinksTiming'
 import type { VictoryContext } from './types'
 

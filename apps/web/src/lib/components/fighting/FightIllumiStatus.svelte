@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { ownsIllumiNeedles } from '$lib/fighting/illumiAccess'
-  import { needleOrderLabel } from '$lib/fighting/illumiPresentation'
-  import { ILLUMI_DISGUISE_FRAMES } from '$lib/fighting/illumiState'
-  import { hasIllumiNeedles } from '$lib/fighting/illumiEquipment'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { ownsIllumiNeedles } from '@black-whale/clash/illumiAccess'
+  import { needleOrderLabel } from '@black-whale/clash/illumiPresentation'
+  import { ILLUMI_DISGUISE_FRAMES } from '@black-whale/clash/illumiState'
+  import { hasIllumiNeedles } from '@black-whale/clash/illumiEquipment'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

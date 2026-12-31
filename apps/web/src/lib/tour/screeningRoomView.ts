@@ -7,7 +7,7 @@ import { dressScreeningRoomStage } from './screeningRoomStage'
 import { dressScreeningRoomBoxes } from './screeningRoomBoxes'
 import { dressScreeningRoomSeats } from './screeningRoomSeats'
 import { dressScreeningRoomCeiling } from './screeningRoomCeiling'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const SCREENING_ROOM_SPACE = 'tier-2-screening-room'
 

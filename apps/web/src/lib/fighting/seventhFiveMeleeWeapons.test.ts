@@ -1,12 +1,12 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { fightStrikeLimb } from './fightStrikeLimb'
-import { usesRightHandPose } from './fightHandConvention'
-import { animateServiceHandgun } from './serviceHandgun'
-import { meleeWeaponContact } from './meleeWeaponContact'
-import { EMPTY_INPUT } from './types'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightStrikeLimb } from '@black-whale/clash/fightStrikeLimb'
+import { usesRightHandPose } from '@black-whale/clash/fightHandConvention'
+import { animateServiceHandgun } from '@black-whale/clash/serviceHandgun'
+import { meleeWeaponContact } from '@black-whale/clash/meleeWeaponContact'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 
@@ -36,18 +36,23 @@ describe('seventh wave firearm melee', () => {
       expect(usesRightHandPose(actor, `attack:${id}:${slot}`)).toBe(true)
       const model = buildFightFigure({ THREE, glow, fighter: actor })
       animateServiceHandgun(model.turns, actor)
-      const gun = model.root.getObjectByName(
-        id === 'theta' ? 'theta-physical-handgun' : `${id}-handgun`,
-      )!
-      expect(gun.visible).toBe(true)
-      expect(gun.parent?.name).toBe('hand-right')
-      expect(meleeWeaponContact(model.turns, actor)).toBe(gun.getObjectByName(`${id}-pistol-butt`))
-      expect(model.root.getObjectByName(`${id}-muzzle-flash`)?.visible ?? false).toBe(false)
-      expect(strike.projectiles).toHaveLength(0)
-      const disarmed = { ...actor, weaponsConfiscated: true }
-      animateServiceHandgun(model.turns, disarmed)
-      expect(gun.visible).toBe(false)
-      expect(meleeWeaponContact(model.turns, disarmed)).toBeUndefined()
+      const verifyWeaponContact = () => {
+        const gun = model.root.getObjectByName(
+          id === 'theta' ? 'theta-physical-handgun' : `${id}-handgun`,
+        )!
+        expect(gun.visible).toBe(true)
+        expect(gun.parent?.name).toBe('hand-right')
+        expect(meleeWeaponContact(model.turns, actor)).toBe(
+          gun.getObjectByName(`${id}-pistol-butt`),
+        )
+        expect(model.root.getObjectByName(`${id}-muzzle-flash`)?.visible ?? false).toBe(false)
+        expect(strike.projectiles).toHaveLength(0)
+        const disarmed = { ...actor, weaponsConfiscated: true }
+        animateServiceHandgun(model.turns, disarmed)
+        expect(gun.visible).toBe(false)
+        expect(meleeWeaponContact(model.turns, disarmed)).toBeUndefined()
+      }
+      verifyWeaponContact()
     }
   })
   it.each(['player', 'opponent'] as const)('uses Theta’s free left palm on J for %s', (side) => {

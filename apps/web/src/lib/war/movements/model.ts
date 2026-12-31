@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { movementAtlas } from '$lib/server/movementAtlas'
 
 export type Atlas = Awaited<ReturnType<typeof movementAtlas>>

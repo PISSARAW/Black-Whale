@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
 
   export let fighterId: FighterId
   export let language: 'fr' | 'en'

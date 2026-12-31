@@ -1,3 +1,4 @@
+import { fixedParameters } from './scripts/fixed-parameters.mjs'
 import js from '@eslint/js'
 import globals from 'globals'
 import svelte from 'eslint-plugin-svelte'
@@ -186,15 +187,15 @@ export default tseslint.config(
   },
 
   {
-    // A ratchet, not a style rule. This was twenty-five and packages-only, set
-    // where the engines happened to sit; ADR-002 lowers it to ten and extends
-    // it to the apps, because ten is where a function stops fitting in one
-    // reading — past it you are tracking branches on paper. The files over it
-    // today are grandfathered by name below and can only leave that list.
-    files: ['apps/*/src/**/*.{ts,js,svelte}', 'packages/*/src/**/*.ts'],
-    rules: {
-      complexity: ['error', 10],
-    },
+    // Include the standalone atlas, the UI fixtures and the film modules they exercise.
+    files: [
+      'apps/*/*.{ts,js,mjs,cjs,mts,cts,svelte}',
+      'apps/*/{src,static,ui-tests,scripts,bench,build-tools}/**/*.{ts,js,mjs,cjs,mts,cts,svelte}',
+      'apps/web/demos/{fighting-showcase,fighting-camera-showcase,fighting-combo-edit}/**/*.{ts,js,mjs,cjs,svelte}',
+      '{packages,scripts,tests}/**/*.{ts,js,mjs,cjs,mts,cts,svelte}',
+    ],
+    plugins: { architecture: { rules: { 'fixed-parameters': fixedParameters } } },
+    rules: { complexity: ['error', 10], 'architecture/fixed-parameters': 'error' },
   },
 
   {
@@ -217,194 +218,5 @@ export default tseslint.config(
   {
     files: ['**/*.spec.ts', '**/*.test.ts'],
     languageOptions: { globals: { ...globals.node } },
-  },
-
-  {
-    // Declarations, not logic. A translation catalogue, a hand-drawn map and a
-    // suite of cases are all long for the same harmless reason: they hold many
-    // small independent entries rather than one large idea. Splitting them buys
-    // an index file and a hunt across four files for the string you wanted.
-    //
-    // The width bound goes with it for the same reason: a message function
-    // takes the pieces the sentence needs, and its parameters are already named
-    // by the sentence they land in.
-    files: [
-      'apps/*/src/lib/i18n/messages/**',
-      'apps/*/src/lib/assets/maps/**',
-      '**/*.spec.ts',
-      '**/*.test.ts',
-      'packages/database/prisma/**',
-      // Compiled from `data/` and the ability modules, never edited by hand:
-      // its length is the catalogue's length, and splitting it would only put
-      // the compiler in charge of an index nobody reads.
-      '**/*.gen.ts',
-    ],
-    rules: {
-      'max-lines': 'off',
-      'max-params': 'off',
-      complexity: 'off',
-    },
-  },
-
-  {
-    // The standing debt, and the only lists here meant to get shorter.
-    //
-    // Every file below predates the bound it is exempted from and is over it.
-    // The bound is an error everywhere else, so new code is held to it from the
-    // first line; these are grandfathered one path at a time, and a path leaves
-    // for good once the file is split. Nothing may be added — a new entry is a
-    // file that was allowed to grow rather than be divided, which is the thing
-    // the rule exists to prevent — and scripts/check-ratchet.test.ts fails the
-    // build if either list is longer than it was on the previous commit.
-    //
-    // Counts are raw lines, blanks and comments included, taken the day the
-    // ADR-002 ratchet was set. Which lot of the ADR each file belongs to lives
-    // in the ADR, not here: this file only has to know the list shrinks.
-    files: [
-      // >>> cliquet ADR-002 (max-lines) — ne peut que rétrécir
-      'apps/web/src/lib/components/tour/TourHatsuHud.svelte', // 1346 — ceiling in scripts/ratchet-lines.json
-      'apps/web/src/lib/components/tour/TourScene.svelte', // 5299 — ceiling in scripts/ratchet-lines.json
-      'apps/web/src/lib/nen/GlobalHatsuEffects.svelte', // 3166
-      'apps/web/src/lib/nen/hatsuInteractions.ts', // 2735
-      'apps/web/src/lib/tour/NenSceneAura.ts', // 508
-      'apps/web/src/lib/tour/apparitions.ts', // 2059 — ceiling in scripts/ratchet-lines.json
-      'apps/web/src/lib/tour/blueprint.ts', // 758
-      'apps/web/src/lib/tour/geometry.ts', // 942
-      'apps/web/src/lib/tour/hatsu.ts', // 3263 — ceiling in scripts/ratchet-lines.json
-      'apps/web/src/lib/tour/mesh.ts', // 1820 — ceiling in scripts/ratchet-lines.json
-      'apps/web/src/lib/tour/morena.ts', // 1034
-      'apps/web/src/routes/arena/+page.svelte', // 1048
-      'apps/web/src/routes/characters/+page.svelte', // 768
-      'apps/web/src/routes/characters/\\[slug\\]/+page.svelte', // 1194
-      'apps/web/src/routes/compare/+page.svelte', // 1074
-      'apps/web/src/routes/hunt/+page.svelte', // 755
-      'apps/web/src/routes/infiltration/+page.svelte', // 948
-      'apps/web/src/routes/reconstruction/+page.svelte', // 1700
-      'apps/web/src/routes/reconstruction/v3/+page.svelte', // 589
-      'apps/web/src/routes/relationships/+page.svelte', // 756
-      'apps/web/src/routes/strategy/+page.svelte', // 744
-      'apps/web/src/routes/timeline/+page.svelte', // 873
-      'apps/web/src/routes/tour/TourPageExperience.svelte', // 1251 — ceiling in scripts/ratchet-lines.json
-      'apps/web/src/routes/tour/morena/+page.svelte', // 692
-      'apps/web/src/routes/tour/sources/+page.svelte', // 765
-      'packages/ability-modules/src/contagion/game.ts', // 1589
-      'packages/ability-sdk/src/effects.ts', // 563
-      'packages/contracts/src/schemas.ts', // 552
-      'packages/nen-engine/src/engine.ts', // 615
-      // <<< cliquet ADR-002 (max-lines)
-    ],
-    rules: {
-      'max-lines': 'off',
-    },
-  },
-
-  {
-    // Same ratchet, second rule: the functions that were over ten the day the
-    // bound was lowered to ten. The count after each path is the widest
-    // function in it, so a file that leaves this list is one where the widest
-    // branch count came down — not one where the rule was silenced.
-    files: [
-      // >>> cliquet ADR-002 (complexity) — ne peut que rétrécir
-      'apps/admin/src/routes/events/new/+page.server.ts', // 22
-      'apps/web/src/lib/arena/ai.ts', // 18
-      'apps/web/src/lib/arena/profile.ts', // 11
-      'apps/web/src/lib/arena/replay/codec.ts', // 17
-      'apps/web/src/lib/combat/exchange.ts', // 13
-      'apps/web/src/lib/combat/perception.ts', // 15
-      'apps/web/src/lib/combat/reducer.ts', // 43
-      'apps/web/src/lib/components/tour/TourHatsuHud.svelte', // 181
-      'apps/web/src/lib/components/tour/TourMinimap.svelte', // 14
-      'apps/web/src/lib/components/tour/TourScene.svelte', // 138
-      'apps/web/src/lib/hunt/contracts/validate.ts', // 19
-      'apps/web/src/lib/hunt/ghost.ts', // 13
-      'apps/web/src/lib/hunt/navmesh.ts', // 14
-      'apps/web/src/lib/hunt/sighting.ts', // 11
-      'apps/web/src/lib/hunt/state.ts', // 20
-      'apps/web/src/lib/infiltration/hatsu.ts', // 27
-      'apps/web/src/lib/infiltration/hatsuPresentation.ts', // 26
-      'apps/web/src/lib/infiltration/loop.ts', // 12
-      'apps/web/src/lib/infiltration/missions/validate.ts', // 11
-      'apps/web/src/lib/infiltration/persistence.ts', // 15
-      'apps/web/src/lib/infiltration/state.ts', // 21
-      'apps/web/src/lib/investigation/hatsu.ts', // 16
-      'apps/web/src/lib/investigation/hatsuSystem.ts', // 15
-      'apps/web/src/lib/investigation/progress.ts', // 11
-      'apps/web/src/lib/investigation/reasoning.ts', // 11
-      'apps/web/src/lib/nen/GlobalHatsuEffects.svelte', // 32
-      'apps/web/src/lib/nen/hatsuInteractions.ts', // 23
-      'apps/web/src/lib/nen/prophecySheets.ts', // 20
-      'apps/web/src/lib/reconstruction/v3/causalGraph.ts', // 14
-      'apps/web/src/lib/reconstruction/v3/knowledge.ts', // 15
-      'apps/web/src/lib/roster.ts', // 15
-      'apps/web/src/lib/server/character-profile.ts', // 13
-      'apps/web/src/lib/server/character-timeline.ts', // 31
-      'apps/web/src/lib/server/compare-selection.ts', // 15
-      'apps/web/src/lib/server/subjective-view.ts', // 24
-      'apps/web/src/lib/strategy/campaign/persistence.ts', // 12
-      'apps/web/src/lib/strategy/persistence.ts', // 15
-      'apps/web/src/lib/strategy/playerOrders.ts', // 50
-      'apps/web/src/lib/strategy/reports.ts', // 18
-      'apps/web/src/lib/strategy/scenario/validate.ts', // 24
-      'apps/web/src/lib/strategy/simulation.svelte.ts', // 33
-      'apps/web/src/lib/strategy/tacticalAI.ts', // 31
-      'apps/web/src/lib/tour/NenSceneAura.ts', // 40
-      'apps/web/src/lib/tour/apparitions.ts', // 160
-      'apps/web/src/lib/tour/blueprint.ts', // 110
-      'apps/web/src/lib/tour/comfort.ts', // 12
-      'apps/web/src/lib/tour/dealer.ts', // 12
-      'apps/web/src/lib/tour/geometry.ts', // 16
-      'apps/web/src/lib/tour/hatsu.ts', // 53
-      'apps/web/src/lib/tour/humanAura.ts', // 32
-      'apps/web/src/lib/tour/humanCostume.ts', // 22
-      'apps/web/src/lib/tour/humanFigure.ts', // 33
-      'apps/web/src/lib/tour/humanHead.ts', // 39
-      'apps/web/src/lib/tour/humanProfiles.ts', // 11
-      'apps/web/src/lib/tour/mesh.ts', // 55
-      'apps/web/src/lib/tour/morena.ts', // 32
-      'apps/web/src/lib/tour/morenaHands.ts', // 11
-      'apps/web/src/lib/tour/pageKeyboard.ts', // 12
-      'apps/web/src/lib/tour/reportSound.ts', // 12
-      'apps/web/src/lib/tour/search.ts', // 12
-      'apps/web/src/routes/arena/+page.svelte', // 17
-      'apps/web/src/routes/characters/\\[slug\\]/+page.server.ts', // 14
-      'apps/web/src/routes/compare/+page.server.ts', // 29
-      'apps/web/src/routes/compare/+page.svelte', // 21
-      'apps/web/src/routes/hunt/+page.svelte', // 22
-      'apps/web/src/routes/infiltration/+page.svelte', // 15
-      'apps/web/src/routes/reconstruction/+page.svelte', // 22
-      'apps/web/src/routes/reconstruction/v3/+page.svelte', // 15
-      'apps/web/src/routes/simulations/+page.server.ts', // 15
-      'apps/web/src/routes/strategy/+page.svelte', // 13
-      'apps/web/src/routes/tour/morena/+page.svelte', // 13
-      'packages/ability-modules/src/contagion/game.ts', // 24
-      'packages/canon-compiler/src/arena/contracts.ts', // 11
-      'packages/canon-compiler/src/hatsu/profiles.ts', // 13
-      'packages/canon-compiler/src/hunterpedia/enrich.ts', // 13
-      'packages/canon-compiler/src/hunterpedia/infobox.ts', // 14
-      'packages/canon-compiler/src/hunterpedia/wiki.ts', // 12
-      'packages/canon-compiler/src/hunterpedia/wikitext.ts', // 16
-      'packages/canon-compiler/src/map/duplicates.ts', // 13
-      'packages/canon-compiler/src/map/presences.ts', // 21
-      'packages/canon-compiler/src/map/run.ts', // 15
-      'packages/canon-compiler/src/rooms.ts', // 11
-      'packages/canon-compiler/src/scenes/apply.ts', // 11
-      'packages/canon-compiler/src/timeline/run.ts', // 14
-      'packages/canon-engine/src/identity/index.ts', // 12
-      'packages/canon-engine/src/perspective/index.ts', // 22
-      'packages/canon-engine/src/timeline/index.ts', // 23
-      'packages/canon-engine/src/timeline/selection.ts', // 11
-      'packages/canon-engine/src/world/events.ts', // 13
-      'packages/canon-engine/src/world/projections.ts', // 11
-      'packages/canon-engine/src/world/reducer.ts', // 24
-      'packages/contracts/src/invariants.ts', // 22
-      'packages/nen-engine/src/runtime.ts', // 14
-      'packages/nen-engine/src/techniques.ts', // 18
-      'packages/simulation-engine/src/ai.ts', // 17
-
-      // <<< cliquet ADR-002 (complexity)
-    ],
-    rules: {
-      complexity: 'off',
-    },
   },
 )

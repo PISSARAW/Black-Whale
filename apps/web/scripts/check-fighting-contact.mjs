@@ -85,10 +85,10 @@ try {
     'backHeavy',
   ]
   // A one-pixel WebGL line can cover half a physical pixel under MSAA.
+  const isCyan = (r, g, b) => b > 100 && g > 90 && b > r + 50 && g > r + 35
+  const isMagenta = (r, g, b) => b > 100 && r > 80 && b > g + 30 && r > g + 15
   const debugColour = ([r, g, b]) =>
-    (b > 100 && g > 90 && b > r + 50 && g > r + 35) ||
-    (b > 100 && r > 80 && b > g + 30 && r > g + 15) ||
-    (r > 140 && r > g + 45 && r > b + 35)
+    isCyan(r, g, b) || isMagenta(r, g, b) || (r > 140 && r > g + 45 && r > b + 35)
   for (const width of [1440, 844, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 })
     for (const id of ids)

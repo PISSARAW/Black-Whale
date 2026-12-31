@@ -1,7 +1,10 @@
-import { secretWindowUtility } from './secretWindow'
-import { comboMasterMonitoring, comboMasterUtilityMove } from './comboMasterAvailability'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import { secretWindowUtility } from '@black-whale/clash/secretWindow'
+import {
+  comboMasterMonitoring,
+  comboMasterUtilityMove,
+} from '@black-whale/clash/comboMasterAvailability'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function privateCast(detail: CameraDetail, state: FightState) {
   if (!detail.eventId?.startsWith('cast:')) return false

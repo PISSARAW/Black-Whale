@@ -1,16 +1,16 @@
 <script lang="ts">
   export let director: import('$lib/fighting/replayDirector').ReplayDirector | undefined = undefined
   import { createFightStageEffects } from './fightStageEffects'
-  import { fightGroundContact } from '$lib/fighting/fightGroundContact'
+  import { fightGroundContact } from '@black-whale/clash/fightGroundContact'
   import { createFinishedFallPresentation } from '$lib/fighting/finishedFallPresentation'
   import { createCinematicDirector, type CameraDetail } from '$lib/fighting/cinematicDirector'
-  import { createFightImpactScene } from '$lib/fighting/fightImpactScene'
+  import { createFightImpactScene } from '@black-whale/clash/fightImpactScene'
   import { createFightStagingScene } from '$lib/fighting/fightStagingScene'
-  import { createOnAwakeningClock } from '$lib/fighting/onAwakening'
+  import { createOnAwakeningClock } from '@black-whale/clash/onAwakening'
   import { createOnAwakeningScene } from '$lib/fighting/onAwakeningScene'
   import { updateFightCameraFog } from '$lib/fighting/fightSceneFog'
   import { createCinematicDetailScene } from '$lib/fighting/cinematicDetailScene'
-  import type { CinematicDirection } from '$lib/fighting/cinematicTypes'
+  import type { CinematicDirection } from '@black-whale/clash/cinematicTypes'
   import { createFighterTrackingSilhouettes } from '$lib/fighting/fighterTrackingSilhouette'
   import { createParallelFutureInset } from '$lib/fighting/parallelFutureInsetRenderer'
   import type { FutureCameraView } from '$lib/fighting/parallelFutureCamera'
@@ -22,57 +22,57 @@
   import { createCombatCamera } from '$lib/fighting/combatCamera'
   import { visibleSecondaryView } from '$lib/fighting/directionalComboCamera'
   import FightDirectionalShot from './FightDirectionalShot.svelte'
-  import { visibleFutureBeastOwner } from '$lib/fighting/parallelFuturePresentation'
+  import { visibleFutureBeastOwner } from '@black-whale/clash/parallelFuturePresentation'
   import type { CinematicFrame } from '$lib/fighting/cinematicTrack'
   import { applyPresentationCamera } from '$lib/fighting/presentation/introCamera'
   import type { IntroFrame } from '$lib/fighting/presentation/introPlayback'
   import { fightCameraBodyBounds } from '$lib/fighting/fightCameraBodyBounds'
-  import { fightWorldX as worldX, fightWorldY as worldY } from '$lib/fighting/fightCoordinates'
-  import { createFightReactionPresentation } from '$lib/fighting/fightReactionPresentation'
+  import { fightWorldX as worldX, fightWorldY as worldY } from '@black-whale/clash/fightCoordinates'
+  import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
   import { createPresentedModelRefresh } from '$lib/fighting/refreshPresentedModel'
-  import { auraPsychology } from '$lib/fighting/nenPsychology'
+  import { auraPsychology } from '@black-whale/clash/nenPsychology'
   import { syncRenExpression } from '$lib/fighting/nenRenPresentation'
-  import { createFightContactAlignment } from '$lib/fighting/fightContactAlignment'
+  import { createFightContactAlignment } from '@black-whale/clash/fightContactAlignment'
   import FightStageDescription from './FightStageDescription.svelte'
   import { presentedFigures } from '$lib/fighting/presentation/figures'
   import { clashPresentation } from '$lib/fighting/presentation/profile'
   import { onMount } from 'svelte'
-  import { disposeMountedVisitHatsu } from '$lib/fighting/visitHatsuModel'
+  import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
   import { liveCameraFraming } from '$lib/fighting/liveCameraFraming'
-  import { sleepingBody } from '$lib/fighting/hanzoProjection'
+  import { sleepingBody } from '@black-whale/clash/hanzoProjection'
   import {
     createFighterFacing,
     trackFightOpponent,
     updateFighterFacing,
-  } from '$lib/fighting/fighterFacing'
-  import { fightSceneReaction } from '$lib/fighting/sceneReaction'
+  } from '@black-whale/clash/fighterFacing'
+  import { fightSceneReaction } from '@black-whale/clash/sceneReaction'
   import { victoryMotion } from '$lib/fighting/career/presentation'
-  import { defaultAppearance, type CareerAppearance } from '$lib/fighting/career/types'
+  import { defaultAppearance, type CareerAppearance } from '@black-whale/clash/career/types'
   import { introBodyMotion as fightBodyMotion } from '$lib/fighting/presentation/introMotion'
-  import { defaultFightComfort, effectiveFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort, effectiveFightComfort } from '@black-whale/clash/fightComfort'
   import {
     createFightPresentation,
     fightFrameDeltaSeconds,
   } from '$lib/fighting/fightPresentationContext'
   import { resizeFightCanvas } from '$lib/fighting/fightSceneResize'
   import { loadFightStage } from '$lib/fighting/loadFightStage'
-  import { motionOf } from '$lib/fighting/fighterMovement'
+  import { motionOf } from '@black-whale/clash/fighterMovement'
   import { feitanHeatVictimLift } from '$lib/fighting/feitanHeatLift'
   import {
     FIGHT_MODEL_POSES,
     createStrideClocks,
     transitionSecondsFor,
     type FighterSceneAnimation,
-  } from '$lib/fighting/sceneMotion'
-  import { arsenalProjectilePresentation } from '$lib/fighting/retrospectivePresentation'
-  import { DEFAULT_FIGHT_STAGE, type FightStageId } from '$lib/fighting/stages'
+  } from '@black-whale/clash/sceneMotion'
+  import { arsenalProjectilePresentation } from '@black-whale/clash/retrospectivePresentation'
+  import { DEFAULT_FIGHT_STAGE, type FightStageId } from '@black-whale/clash/stages'
   import { drawFightScene } from '$lib/fighting/drawFightScene'
   import {
     createVictoryFilmLens,
     type VictoryFilmFocus,
   } from '$lib/fighting/victory/victoryFilmLens'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   import './FightScene.css'
   const presentation = createFightPresentation()
   const interpolatedPosition = presentation.position
@@ -115,7 +115,8 @@
     let teardown: () => void = () => undefined
     async function mountScene() {
       try {
-        const { buildFightFigure, fightFigureKey } = await import('$lib/fighting/fighterFigure')
+        const { buildFightFigure, fightFigureKey } =
+          await import('@black-whale/clash/fighterFigure')
         const { createVictoryRenderer } = await import('$lib/fighting/victory/renderer')
         if (disposed || !canvas) return
         const loaded = await loadFightStage({

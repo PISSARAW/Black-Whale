@@ -2,9 +2,9 @@
   import { onMount } from 'svelte'
   import FightScene from './FightScene.svelte'
   import FightHud from './FightHud.svelte'
-  import { decodeFightSnapshot } from '$lib/fighting/fightReplaySnapshot'
-  import { fightReplayHash } from '$lib/fighting/fightReplayHash'
-  import type { FightState } from '$lib/fighting/types'
+  import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+  import type { FightState } from '@black-whale/clash/types'
   import type { PvpSpectatorView } from '$lib/fighting/pvp/types'
   export let language: 'fr' | 'en'
   export let endpoint: string

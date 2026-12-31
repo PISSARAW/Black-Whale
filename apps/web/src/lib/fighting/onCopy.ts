@@ -1,5 +1,10 @@
-import { ON_HEALTH_PER_SECOND, ON_OATH_GRUDGE, onOf, onRageReady } from './onTechnique'
-import type { ArcadeFighter } from './types'
+import {
+  ON_HEALTH_PER_SECOND,
+  ON_OATH_GRUDGE,
+  onOf,
+  onRageReady,
+} from '@black-whale/clash/onTechnique'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 type Language = 'fr' | 'en'
 

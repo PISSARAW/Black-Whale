@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { resolveMeleePair } from './combatImpact'
-import { performAttack } from './engine'
-import { attackData } from './frameData'
-import { createFightState } from './fightState'
-import { nenOutputCapacity } from './nenBudget'
-import type { FighterId, FightSide, FightState } from './types'
+import { resolveMeleePair } from '@black-whale/clash/combatImpact'
+import { performAttack } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { createFightState } from '@black-whale/clash/fightState'
+import { nenOutputCapacity } from '@black-whale/clash/nenBudget'
+import type { FighterId, FightSide, FightState } from '@black-whale/clash/types'
 
 function activeStrike(state: FightState, side: FightSide, ko: boolean): FightState {
   const started = performAttack(state, side, 'light')

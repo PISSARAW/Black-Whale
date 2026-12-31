@@ -1,7 +1,7 @@
 import type { Object3D } from 'three'
 import type { Ship } from './blueprint'
 import { danceOffset, detachedOn, driftOffset, wanderOffset, type TourWorld } from './hatsu'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface SceneSolid {
   mesh: Object3D

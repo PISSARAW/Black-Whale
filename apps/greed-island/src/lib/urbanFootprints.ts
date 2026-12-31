@@ -1,5 +1,5 @@
-import { aspect, type Point } from './geography'
-import { offset } from './placeLayout'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { UrbanWard } from './urbanPlans'
 
 const gap = 0.18

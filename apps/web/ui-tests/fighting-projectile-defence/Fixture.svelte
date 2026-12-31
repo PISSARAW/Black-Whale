@@ -9,10 +9,10 @@
     performAttack,
     performMove,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { performFranklinAim } from '$lib/fighting/franklinAim'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FighterId } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { performFranklinAim } from '@black-whale/clash/franklinAim'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
 
   type Pattern = 'high' | 'mixed' | 'physical' | 'jump'
   let state = beginFight(createFight('franklin', 'kurapika'))
@@ -32,16 +32,7 @@
   }) {
     pattern = options.pattern
     offence = options.offence ?? false
-    const source = pattern === 'physical' ? 'benjamin' : pattern === 'jump' ? 'hisoka' : 'franklin'
-    const base = beginFight(
-      createFight(source, options.fighter, { mode: 'versus-ai', formatId: 'knockout' }),
-    )
-    const { mirrored } = options
-    state = {
-      ...base,
-      player: { ...base.player, x: mirrored ? 90 : 10, facing: mirrored ? -1 : 1, aura: 100 },
-      opponent: { ...base.opponent, x: mirrored ? 10 : 90, facing: mirrored ? 1 : -1 },
-    }
+    positionDuel(options.fighter, options.mirrored)
     if (pattern === 'mixed')
       state = performFranklinAim({
         state,
@@ -97,6 +88,17 @@
       invulnerability: state.opponent.wakeupInvulnerableFrames,
       blocking: state.opponent.blocking,
       crouching: state.opponent.crouching,
+    }
+  }
+  function positionDuel(fighter: FighterId, mirrored: boolean) {
+    const source = pattern === 'physical' ? 'benjamin' : pattern === 'jump' ? 'hisoka' : 'franklin'
+    const base = beginFight(
+      createFight(source, fighter, { mode: 'versus-ai', formatId: 'knockout' }),
+    )
+    state = {
+      ...base,
+      player: { ...base.player, x: mirrored ? 90 : 10, facing: mirrored ? -1 : 1, aura: 100 },
+      opponent: { ...base.opponent, x: mirrored ? 10 : 90, facing: mirrored ? 1 : -1 },
     }
   }
 </script>

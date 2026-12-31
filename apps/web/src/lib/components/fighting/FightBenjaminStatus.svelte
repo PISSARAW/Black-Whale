@@ -1,8 +1,8 @@
 <script lang="ts">
   import { finisherHint, useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import { benjaminNenActive } from '$lib/fighting/benjaminBaton'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { benjaminNenActive } from '@black-whale/clash/benjaminBaton'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

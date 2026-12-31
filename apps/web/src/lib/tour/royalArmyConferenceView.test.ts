@@ -11,7 +11,7 @@ import { MANGA_ROYAL_ARMY_CONFERENCE_VIEWS } from './mangaRoyalArmyConferenceVie
 import { MANGA_VIEWS } from './mangaViews'
 import { pointInPolygon, structureFootprint, polygonsOverlap } from './geometry'
 import { SurfaceWalker } from './SurfaceWalker'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import {
   royalArmyConferenceFixtures,
   royalArmyConferencePoint,

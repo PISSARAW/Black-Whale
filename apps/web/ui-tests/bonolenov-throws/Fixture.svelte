@@ -2,12 +2,12 @@
   import { onDestroy } from 'svelte'
   import { Scene, Vector3, type PerspectiveCamera } from 'three'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
-  import { beginFight, createFight } from '$lib/fighting/engine'
+  import { beginFight, createFight } from '@black-whale/clash/engine'
   import { prepareBonolenovThrow, type ThrowOptions } from './state'
-  import { confirmedThrow } from '$lib/fighting/throwCinematic'
-  import { type FightState } from '$lib/fighting/types'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { humanAnimationRig } from '$lib/tour/humanAnimation'
+  import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+  import { type FightState } from '@black-whale/clash/types'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
   let state = beginFight(createFight('bonolenov', 'hisoka', { mode: 'versus-local' }))
   let comfort = { ...defaultFightComfort(), graphics: 'performance' as const }
   let paused = false

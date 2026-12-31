@@ -7,16 +7,21 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { createBlinkyClock } from './blinkyPresentation'
-import { createBlinkySuctionScene } from './blinkySuctionScene'
+} from '@black-whale/clash/engine'
+import { createBlinkyClock } from '@black-whale/clash/blinkyPresentation'
+import { createBlinkySuctionScene } from '@black-whale/clash/blinkySuctionScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { designateBlinkyTarget } from './blinky'
-import { performArenaAction } from './arenaActions'
-import { buildFightFigure } from './fighterFigure'
-import { defaultFightComfort } from './fightComfort'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+import { designateBlinkyTarget } from '@black-whale/clash/blinky'
+import { performArenaAction } from '@black-whale/clash/arenaActions'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { attackData } from '@black-whale/clash/frameData'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player', arena = false): FightState {
   const s = beginFight(
@@ -44,8 +49,10 @@ function cast(state: FightState, side: FightSide, slot = 'neutralSpecial') {
 function frames(
   state: FightState,
   count: number,
-  observe: (s: FightState) => void = () => {},
-  input: FightInput = EMPTY_INPUT,
+  {
+    observe = () => {},
+    input = EMPTY_INPUT,
+  }: { observe?: (s: FightState) => void; input?: FightInput } = {},
 ) {
   for (let i = 0; i < count; i++) {
     state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, opponentInput: input })
@@ -84,7 +91,7 @@ describe('Blinky type 1 presentation follows actual suction', () => {
         expect(camera.update(state).detail).toBeNull()
         expect(JSON.stringify(state)).toBe(frozen)
       }
-      s = frames(cast(s, side), 83, watch)
+      s = frames(cast(s, side), 83, { observe: watch })
       expect(found.size).toBe(1)
       expect(starts).toEqual(Array.from({ length: 18 }, (_, i) => i))
       expect(s[side].blinky?.lastObject?.shape).toBe('card')
@@ -124,16 +131,16 @@ describe('Blinky type 1 presentation follows actual suction', () => {
     let s = wounded(duel(), 'player')
     clock(s)
     const hp = s.opponent.health
-    s = frames(
-      cast(s, 'player', 'finisher'),
-      100,
-      (state) => expect(clock(state).player.captures).toEqual([]),
-      { ...EMPTY_INPUT, plugWounds: true },
-    )
+    s = frames(cast(s, 'player', 'finisher'), 100, {
+      observe: (state) => expect(clock(state).player.captures).toEqual([]),
+      input: { ...EMPTY_INPUT, plugWounds: true },
+    })
     expect(s.opponent.health).toBe(hp)
     s = duel()
     clock(s)
-    frames(cast(s, 'player'), 75, (state) => expect(clock(state).player.captures).toEqual([]))
+    frames(cast(s, 'player'), 75, {
+      observe: (state) => expect(clock(state).player.captures).toEqual([]),
+    })
     expect(cast(duel(), 'player', 'finisher').player.attack).toBeNull()
   })
   it('animates only a genuinely stored arena object, with no duplicate entity', () => {
@@ -142,9 +149,11 @@ describe('Blinky type 1 presentation follows actual suction', () => {
     s = { ...s, player: { ...s.player, x: 27 } }
     clock(s)
     const ids = new Set<string>()
-    s = frames(performArenaAction(s, 'player', performAuraAttack), 40, (state) => {
-      for (const event of clock(state).player.captures)
-        if (event.kind === 'arena') ids.add(event.id)
+    s = frames(performArenaAction(s, 'player', performAuraAttack), 40, {
+      observe: (state) => {
+        for (const event of clock(state).player.captures)
+          if (event.kind === 'arena') ids.add(event.id)
+      },
     })
     expect(ids.size).toBe(1)
     expect(s.player.blinky?.lastArenaObject).toBe('arena:crate:34')

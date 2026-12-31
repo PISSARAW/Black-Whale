@@ -1,4 +1,4 @@
-import type { FightState } from '$lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import type { PvpView, PvpInputPacket } from '$lib/fighting/pvp/types'
 
 interface Trial {

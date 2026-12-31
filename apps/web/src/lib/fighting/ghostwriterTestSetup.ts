@@ -1,7 +1,7 @@
-import { beginFight, createFight, tickFight } from './engine'
-import { createChrolloBook, toggleChrolloBookmark } from './chrolloBook'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { createChrolloBook, toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 export const FORTUNE_SHEET_ID = 'scenario:fortune-identity'
 export function ghostwriterSetup(side: FightSide = 'player'): FightState {

@@ -1,19 +1,20 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
 import { SAYIRD_HITS, SAYIRD_ROUTES } from '../../src/lib/fighting/victory/sayirdTrack'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 export function createSayirdFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const target = options.target ?? 'hisoka',
-    side = options.side ?? 'player'
-  const loser = side === 'player' ? 'opponent' : 'player',
-    stageId = options.stageId ?? 'whale-hold'
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('sayird', options, {
+    target: 'hisoka',
+    stageId: 'whale-hold',
+  })
   const f = new ContinuousDirector()
   f.cut({
-    player: side === 'player' ? 'sayird' : target,
-    opponent: side === 'player' ? target : 'sayird',
+    player,
+    opponent,
     stageId,
     gap: 6,
     title: 'Ton angle mort',

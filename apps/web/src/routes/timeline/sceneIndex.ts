@@ -2,7 +2,7 @@ import { scenePlaces } from './scenePresence'
 import { timelineContext } from '$lib/reading/timelineLinks'
 import type { Locale } from '$lib/i18n'
 import { publicText } from '$lib/i18n/publicText'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { ShipEntry } from '$lib/components/ship/voyageSearch'
 import { deckAt, type Chapter, type Scene } from './navigation'
 

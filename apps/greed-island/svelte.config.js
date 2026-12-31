@@ -7,9 +7,6 @@ export default {
     adapter: adapter(),
     paths: { relative: false },
     alias: {
-      '$lib/tour': '../web/src/lib/tour',
-      '$lib/nen': '../web/src/lib/nen',
-      '$lib/audio': '../web/src/lib/audio',
       '@black-whale/ability-modules': '../../packages/ability-modules/src/index.ts',
       '@black-whale/ability-sdk': '../../packages/ability-sdk/src/index.ts',
       '@black-whale/canon-engine': '../../packages/canon-engine/src/index.ts',

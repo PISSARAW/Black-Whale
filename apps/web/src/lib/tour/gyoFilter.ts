@@ -2,7 +2,7 @@
  * Post-processing pass for the "Gyo" (Nen Vision) mode.
  * Desaturates the environment and deepens the blacks to highlight the emissive Nen elements.
  */
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 
 const vertexShader = /* glsl */ `
   varying vec2 vUv;

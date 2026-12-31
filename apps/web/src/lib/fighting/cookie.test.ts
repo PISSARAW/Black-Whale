@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { advanceCookie, COOKIE_PIANO_FRAMES, COOKIE_SUMMON_COST } from './cookie'
-import { performArsenalCommand } from './retrospectiveArsenal'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { advanceCookie, COOKIE_PIANO_FRAMES, COOKIE_SUMMON_COST } from '@black-whale/clash/cookie'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { parsePvpPacket } from './pvp/protocol'
-import { EMPTY_INPUT, type FightState } from './types'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const s = beginFight(createFight('biscuit', 'hisoka', { mode: 'versus-local' }))

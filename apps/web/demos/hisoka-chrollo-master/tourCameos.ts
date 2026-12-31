@@ -3,13 +3,13 @@ import { buildHumanFigure, type HumanLook } from '$film/tour/humanFigure'
 import { humanAnimationRig, type AnimatedHuman } from '$film/tour/humanAnimation'
 import { stride, WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$film/tour/humanWalk'
 import { humanProfile, type HumanProfile } from '$film/tour/humanProfiles'
-import { besideArenaStair, flat, makeSet } from './set'
+import { besideArenaStair, flat, makeSet } from '../../src/lib/scenery/arena/set'
 import { box, interior, sign, type Build } from './tourArchitecture'
 import { hallBroadcast, panel } from './tourBroadcast'
 import { dressCameoHead, type Cameo } from './tourCameoHeads'
 import { dressCameo } from './tourCameoClothes'
 import { reactSpeech } from './tourPerformance'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 const looks = {
   wing: {

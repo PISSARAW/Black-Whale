@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { tickFight } from './engine'
-import { blinkyMoveAllowed } from './blinkyMoveset'
-import { hasPlantedPaper } from './kallutoPaper'
+import { tickFight } from '@black-whale/clash/engine'
+import { blinkyMoveAllowed } from '@black-whale/clash/blinkyMoveset'
+import { hasPlantedPaper } from '@black-whale/clash/kallutoPaper'
 import { signatureCombo } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('Lot 1A signature combos — canonical conditions (13–16)', () => {
   it('Illumi: implants the special skull needle and switches its order to approach', () => {

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import timing from './bonolenovTiming.json'
 
 const OPENINGS = {

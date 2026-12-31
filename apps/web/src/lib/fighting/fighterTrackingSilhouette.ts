@@ -1,7 +1,7 @@
 import { Mesh } from 'three'
 import type { Material, Object3D } from 'three'
 import { fightFigureVisible } from './fightFigureVisibility'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /** Optional presentation marker for an absorbed or expelled actor; never changes combat state. */
 export function createFighterTrackingSilhouettes() {

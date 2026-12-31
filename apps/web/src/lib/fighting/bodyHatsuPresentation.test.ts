@@ -1,16 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { createBodyHatsuClock } from './bodyHatsuPresentation'
-import { createBodyHatsuScene } from './bodyHatsuScene'
-import { createVisitWeaponScene } from './visitWeaponScene'
-import { createProjectileScene } from './projectileScene'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { createBodyHatsuClock } from '@black-whale/clash/bodyHatsuPresentation'
+import { createBodyHatsuScene } from '@black-whale/clash/bodyHatsuScene'
+import { createVisitWeaponScene } from '@black-whale/clash/visitWeaponScene'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { buildFightFigure } from './fighterFigure'
-import { animatePadailleWeapon } from './padailleFigure'
-import { defaultFightComfort } from './fightComfort'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { animatePadailleWeapon } from '@black-whale/clash/padailleFigure'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { attackData } from '@black-whale/clash/frameData'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide = 'player'): FightState {
   const s = beginFight(

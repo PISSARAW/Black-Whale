@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { FightControls } from '../../../routes/fighting/fightingControls'
-  import type { ControlScheme } from '$lib/fighting/controlScheme'
+  import type { ControlScheme } from '@black-whale/clash/controlScheme'
   export let controls: FightControls
   export let language: 'fr' | 'en'
   const { scheme } = controls

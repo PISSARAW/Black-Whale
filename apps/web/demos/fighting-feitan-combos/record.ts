@@ -1,15 +1,15 @@
-import { combatLessonsFor, type CombatRoute } from '../../src/lib/fighting/combatRoutes'
+import { combatLessonsFor, type CombatRoute } from '@black-whale/clash/combatRoutes'
 import { runBaselineRoute } from '../../src/lib/fighting/combatBaselineRoutes'
 import { createReplayPlayer } from '../../src/lib/fighting/fightReplayPlayer'
 import { combatRouteContacts } from '../../src/lib/fighting/combatRouteContacts'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { SIGNATURE_COMBOS } from '../../src/lib/fighting/signatureCombos'
 import {
   createSignatureFight,
   playSignatureCombo,
 } from '../../src/lib/fighting/signatureComboRunner'
-import { tickFight } from '../../src/lib/fighting/engine'
-import { EMPTY_INPUT, type FightState } from '../../src/lib/fighting/types'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 import { recordAirRoute } from './airRoute'
 
 export type Family = 'Basics' | 'Academy' | 'Whiff punish' | 'Wakeup' | 'Kameo' | 'Signature'

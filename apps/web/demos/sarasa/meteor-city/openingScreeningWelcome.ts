@@ -1,6 +1,9 @@
 import * as THREE from 'three'
-import { buildSupporting, type CastModel } from './cast/castModel'
-import { ensembleSupporting } from './cast/ensembleSupporting'
+import {
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { ensembleSupporting } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
 import { addInvitationActor } from './openingInvitationStreet'
 import { accent, pacePaku } from './openingInvitationMotion'
 import { box } from './openingSet'

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { KURAPIKA_GOLDEN_HEAVY_TIMELINE } from './keyPosesKurapikaGoldenHeavy'
-import { keyFrameOf, sampleTimeline } from './keyPoseTimeline'
-import { KURAPIKA_GOLDEN_HEAVY } from './kurapikaGoldenHeavy'
+import { KURAPIKA_GOLDEN_HEAVY_TIMELINE } from '@black-whale/clash/keyPosesKurapikaGoldenHeavy'
+import { keyFrameOf, sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
 
 describe('Kurapika golden heavy key poses', () => {
   it('pins the authored beats to the golden review frames', () => {

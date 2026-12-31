@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import type { TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import {
   PALETTE,
   drawFlutedColumn,

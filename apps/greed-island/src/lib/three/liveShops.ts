@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { caveau, spellShop } from '../shopInteriors'
-import { atlasKit } from './atlasKit'
+import { caveau, spellShop } from '@black-whale/island-kit/shopInteriors'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { buildInterior as buildSpellDisplays } from './atlasPlaces/boutique-sorts-masadora'
 import { build as buildCaveauAtlas } from './atlasPlaces/caveau-riquewihr'
 import { fitAtlasPiece } from './atlasPlacement'

@@ -1,5 +1,5 @@
 import { mangaView, type MangaView } from './mangaViewModel'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const prefix = 'tier-1-royal-residential-sector-room-1012'
 const rooms: { suffix: string; at: Vec2; target: Vec2; en: string; fr: string }[] = [

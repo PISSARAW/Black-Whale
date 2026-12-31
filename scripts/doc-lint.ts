@@ -7,68 +7,12 @@ import {
   DOCUMENTATION_IGNORED_DIRS as IGNORED_DIRS,
   findDocumentationFiles,
 } from './doc-stage-pages'
+import { parseFrontMatter, type FrontMatter } from './doc-front-matter'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const DOCS = join(ROOT, 'docs')
 
 const LIMITS: Record<number, number> = { 0: 150, 1: 400, 2: 200 }
-
-interface FrontMatter {
-  titre?: string
-  etage?: number
-  couvre?: string[]
-  'depend-de'?: string[]
-  'revu-le'?: string
-  empreinte?: string
-  decisions?: string[]
-}
-
-function parseFrontMatter(source: string): FrontMatter | null {
-  const match = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/)
-  if (!match) return null
-  const body = match[1]
-  const result: FrontMatter = {}
-  const lines = body.split('\n')
-  let currentKey: keyof FrontMatter | null = null
-  for (const line of lines) {
-    const keyMatch = line.match(/^(\w[\w-]*):\s*(.*)$/)
-    if (keyMatch) {
-      const key = keyMatch[1] as keyof FrontMatter
-      const value = keyMatch[2].trim()
-      if (value.startsWith('[') && value.endsWith(']')) {
-        result[key] = value
-          .slice(1, -1)
-          .split(',')
-          .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
-          .filter(Boolean)
-      } else if (value === '' || value === '[]') {
-        result[key] = []
-        currentKey = key
-      } else {
-        result[key] = [value]
-        currentKey = null
-      }
-    } else if (line.trim().startsWith('- ') && currentKey) {
-      const value = line
-        .trim()
-        .slice(2)
-        .trim()
-        .replace(/^['"]|['"]$/g, '')
-      const arr = (result[currentKey] as string[]) || []
-      arr.push(value)
-      result[currentKey] = arr
-    }
-  }
-  if (result.etage !== undefined && typeof result.etage !== 'number') {
-    result.etage = Number((result.etage as string[])[0])
-  }
-  for (const scalar of ['titre', 'revu-le', 'empreinte'] as const) {
-    if (result[scalar] !== undefined && Array.isArray(result[scalar])) {
-      result[scalar] = (result[scalar] as string[])[0]
-    }
-  }
-  return result
-}
 
 function listDocs(dir: string): string[] {
   const out: string[] = []
@@ -393,6 +337,58 @@ function findLargeUndocumentedDirs(): string[] {
   return warnings
 }
 
+function checkDocumentSize(rel: string, source: string, fm: FrontMatter): string[] {
+  const errors: string[] = []
+  // Rule 6: size limits by etage
+  if (fm.etage !== undefined && LIMITS[fm.etage] !== undefined) {
+    const lines = source.split('\n').length
+    if (lines > LIMITS[fm.etage]) {
+      errors.push(`${rel} dépasse la limite ${fm.etage} (${lines} > ${LIMITS[fm.etage]})`)
+    }
+  }
+  return errors
+}
+
+function checkDocumentCoverage(rel: string, fm: FrontMatter): string[] {
+  const errors: string[] = []
+  // Rule 1: couvre paths exist and non-empty for stage 1/2
+  if ((fm.etage === 1 || fm.etage === 2) && (!fm.couvre || fm.couvre.length === 0)) {
+    errors.push(`${rel} a un couvre: vide`)
+  }
+
+  for (const pattern of fm.couvre || []) {
+    if (!globExists(pattern)) {
+      errors.push(`${rel} couvre un chemin inexistant : ${pattern}`)
+    }
+  }
+  return errors
+}
+
+function checkDocument(file: string, errors: string[]) {
+  const rel = relative(ROOT, file)
+  if (rel.startsWith('docs/.gen/')) return
+  const source = readFileSync(file, 'utf8')
+  const fm = parseFrontMatter(source)
+
+  const needsFrontMatter =
+    rel.startsWith('docs/carte/') ||
+    rel.startsWith('docs/geste/') ||
+    (rel.endsWith('/README.md') && !rel.startsWith('docs/'))
+
+  if (!fm) {
+    if (needsFrontMatter) errors.push(`${rel} n'a pas de front-matter`)
+    return
+  }
+
+  errors.push(...checkDocumentSize(rel, source, fm))
+  errors.push(...checkDocumentCoverage(rel, fm))
+  // Rule 2: internal links resolve
+  errors.push(...checkLinks(source, file))
+
+  // Code paths cited in the body must exist
+  errors.push(...checkCodePaths(source, file))
+}
+
 async function main() {
   const sealMode = process.argv.includes('--seal')
   const errors: string[] = []
@@ -420,47 +416,7 @@ async function main() {
   }
   warnings.push(...findLargeUndocumentedDirs())
 
-  for (const file of allFiles) {
-    const rel = relative(ROOT, file)
-    if (rel.startsWith('docs/.gen/')) continue
-    const source = readFileSync(file, 'utf8')
-    const fm = parseFrontMatter(source)
-
-    const needsFrontMatter =
-      rel.startsWith('docs/carte/') ||
-      rel.startsWith('docs/geste/') ||
-      (rel.endsWith('/README.md') && !rel.startsWith('docs/'))
-
-    if (!fm) {
-      if (needsFrontMatter) errors.push(`${rel} n'a pas de front-matter`)
-      continue
-    }
-
-    // Rule 6: size limits by etage
-    if (fm.etage !== undefined && LIMITS[fm.etage] !== undefined) {
-      const lines = source.split('\n').length
-      if (lines > LIMITS[fm.etage]) {
-        errors.push(`${rel} dépasse la limite ${fm.etage} (${lines} > ${LIMITS[fm.etage]})`)
-      }
-    }
-
-    // Rule 1: couvre paths exist and non-empty for stage 1/2
-    if ((fm.etage === 1 || fm.etage === 2) && (!fm.couvre || fm.couvre.length === 0)) {
-      errors.push(`${rel} a un couvre: vide`)
-    }
-
-    for (const pattern of fm.couvre || []) {
-      if (!globExists(pattern)) {
-        errors.push(`${rel} couvre un chemin inexistant : ${pattern}`)
-      }
-    }
-
-    // Rule 2: internal links resolve
-    errors.push(...checkLinks(source, file))
-
-    // Code paths cited in the body must exist
-    errors.push(...checkCodePaths(source, file))
-  }
+  for (const file of allFiles) checkDocument(file, errors)
 
   // Rule 5: .gen.md is reproducible
   errors.push(...(await checkGenFiles()))

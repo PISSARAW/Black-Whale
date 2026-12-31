@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { FIGHT_HATSU_AURA_COST, hatsuFor } from './hatsu'
-import { attackData, FIXED_STEP } from './frameData'
-import { BUNGEE_REST_DISTANCE } from './hatsu/hisoka'
-import { IN_CHARGE_FRAMES } from './nen'
-import { EMPTY_INPUT } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { FIGHT_HATSU_AURA_COST, hatsuFor } from '@black-whale/clash/hatsu'
+import { attackData, FIXED_STEP } from '@black-whale/clash/frameData'
+import { BUNGEE_REST_DISTANCE } from '@black-whale/clash/hatsu/hisoka'
+import { IN_CHARGE_FRAMES } from '@black-whale/clash/nen'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 function advance(state: ReturnType<typeof createFight>, seconds: number, input = EMPTY_INPUT) {
   let next = state

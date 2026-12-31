@@ -16,5 +16,6 @@ export default defineConfig({
   plugins: [sveltekit()],
   ssr: {
     external: ['@prisma/client'],
+    noExternal: [/^@black-whale\/archive(\/|$)/],
   },
 })

@@ -90,49 +90,53 @@ it('rejects choices outside the group or beyond the current reading limit', asyn
   })
 })
 
-it.each([
-  ['en', 'character', 'vil', 'character:bill'],
-  ['en', 'character', 'anda', 'character:sandra'],
-  ['en', 'character', 'kanpo', 'character:kako'],
-  ['fr', 'character', 'salkwa', 'character:slakka'],
-  ['en', 'character', 'tar', 'character:taler'],
-  [
-    'fr',
-    'place',
-    'zone de protecton des zemofins vp pont 2',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'place',
-    'vap witness protqciton aea tier 2',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  ['en', 'place', 'bnauqet hall vestibue tier 1-A', 'place:tier-1-banquet-hall-vestibule'],
-  ['fr', 'character', 'gitoa', 'character:ginta'],
-  ['en', 'character', 'sayi', 'character:saiyu'],
-  ['fr', 'character', 'blel', 'character:bill'],
-  ['en', 'character', 'bizllo', 'character:bille'],
-  ['en', 'character', 'moae', 'character:maor'],
-  ['en', 'character', 'vtc', 'character:vict'],
-  ['fr', 'character', 'entore', 'character:notre'],
-  ['en', 'character', 'icc', 'character:vic'],
-  [
-    'fr',
-    'place',
-    'zoen de rkjection des temoins vip pont 2',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'place',
-    'vip wtnes proetcton area tier 2',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  ['en', 'place', 'byanquet hall sesiuble tier 1-A', 'place:tier-1-banquet-hall-vestibule'],
-] as const)(
-  'refines %s %s search "%s" with each offered link',
-  async (locale, section, query, target) => {
+it.each(
+  (
+    [
+      ['en', 'character', 'vil', 'character:bill'],
+      ['en', 'character', 'anda', 'character:sandra'],
+      ['en', 'character', 'kanpo', 'character:kako'],
+      ['fr', 'character', 'salkwa', 'character:slakka'],
+      ['en', 'character', 'tar', 'character:taler'],
+      [
+        'fr',
+        'place',
+        'zone de protecton des zemofins vp pont 2',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'place',
+        'vap witness protqciton aea tier 2',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      ['en', 'place', 'bnauqet hall vestibue tier 1-A', 'place:tier-1-banquet-hall-vestibule'],
+      ['fr', 'character', 'gitoa', 'character:ginta'],
+      ['en', 'character', 'sayi', 'character:saiyu'],
+      ['fr', 'character', 'blel', 'character:bill'],
+      ['en', 'character', 'bizllo', 'character:bille'],
+      ['en', 'character', 'moae', 'character:maor'],
+      ['en', 'character', 'vtc', 'character:vict'],
+      ['fr', 'character', 'entore', 'character:notre'],
+      ['en', 'character', 'icc', 'character:vic'],
+      [
+        'fr',
+        'place',
+        'zoen de rkjection des temoins vip pont 2',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'place',
+        'vip wtnes proetcton area tier 2',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      ['en', 'place', 'byanquet hall sesiuble tier 1-A', 'place:tier-1-banquet-hall-vestibule'],
+    ] as const
+  ).map(([locale, section, query, target]) => ({ locale, section, query, target })),
+)(
+  'refines $locale $section search "$query" with each offered link',
+  async ({ locale, section, query, target }) => {
     const response = await find(query, { locale, section })
     const items = response.results.slice(0, response.ambiguousCount ?? 0)
     expect(items.length).toBeGreaterThan(1)

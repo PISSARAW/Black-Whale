@@ -1,59 +1,16 @@
+import { command, play, tick } from './duelComboPlayback'
 import { describe, expect, it } from 'vitest'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
-import { combatRouteAction, combatRouteInput, createCombatRouteFight } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { comboChoices } from './comboChoices'
-import { hatsuAvoidsImpact, hatsuDamageFactor, hatsuDefenceFactor } from './hatsu'
-import { predatorReady } from './predator'
-import { melodyParryBonus } from './melodyHearing'
-import { DOOR_FRAMES } from './voconteDoors'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
+import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+import { tickFight } from '@black-whale/clash/engine'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { hatsuAvoidsImpact, hatsuDamageFactor, hatsuDefenceFactor } from '@black-whale/clash/hatsu'
+import { predatorReady } from '@black-whale/clash/predator'
+import { melodyParryBonus } from '@black-whale/clash/melodyHearing'
+import { DOOR_FRAMES } from '@black-whale/clash/voconteDoors'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 const FIGHTERS = ['rihan', 'melody', 'terebellum', 'voconte'] as const
-function tick(state: FightState) {
-  return tickFight(state, EMPTY_INPUT, {
-    dt: 1 / 60,
-    ai: false,
-    opponentInput: { ...EMPTY_INPUT, guard: Boolean(state.impact) },
-  })
-}
-function command(state: FightState, slot: MoveSlot) {
-  return performMove({
-    state,
-    side: 'player',
-    action: combatRouteAction(slot),
-    input: combatRouteInput(slot, state.player.facing),
-  })
-}
-function play(id: string, options: { initial?: FightState; steps?: number } = {}) {
-  const route = combatRoute(id)
-  let state = options.initial ?? createCombatRouteFight(route)
-  let spent = 0
-  const timings: number[] = []
-  for (const [step, slot] of route.moves.slice(0, options.steps ?? route.moves.length).entries()) {
-    const move = moveForSlot(route.fighter, slot)!
-    for (let i = 0; i < 120 && !canStartFighterAttack(state.player, move.kind, move.id); i++)
-      state = tick(state)
-    const before = state.player.aura
-    const started = state.frame
-    state = command(state, slot)
-    spent += before - state.player.aura
-    expect(state.player.attack?.moveId).toBe(move.id)
-    for (let i = 0; i < 120 && state.opponent.comboHits !== step + 1; i++) state = tick(state)
-    expect(state.opponent.comboHits).toBe(step + 1)
-    expect(state.impact?.blocked).toBe(false)
-    timings.push(state.frame - started)
-  }
-  return {
-    state,
-    spent,
-    timings,
-    damage: state.opponent.comboDamage,
-    distance: Math.abs(state.player.x - state.opponent.x),
-  }
-}
 
 describe.each(FIGHTERS)('%s conversion choices', (fighter) => {
   it('offers eight routes and distinct free sweep and carry outcomes', () => {

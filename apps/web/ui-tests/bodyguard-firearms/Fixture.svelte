@@ -2,9 +2,9 @@
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightResources from '$lib/components/fighting/FightResources.svelte'
-  import { beginFight, createFight, performAttack, tickFight } from '$lib/fighting/engine'
-  import { EMPTY_INPUT, type FighterId, type FightSide } from '$lib/fighting/types'
-  import { projectileProfile } from '$lib/fighting/projectiles'
+  import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+  import { EMPTY_INPUT, type FighterId, type FightSide } from '@black-whale/clash/types'
+  import { projectileProfile } from '@black-whale/clash/projectiles'
   let state = beginFight(createFight('kurapika', 'hisoka', { mode: 'versus-local' }))
   let language: 'fr' | 'en' = 'fr'
   let sceneRevision = 0

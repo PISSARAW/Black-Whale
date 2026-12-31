@@ -1,4 +1,4 @@
-import { shiso, type Point } from '../geography'
+import { shiso, type Point } from '@black-whale/island-kit/geography'
 import { distance } from '../terrain'
 import type { Book, Copy } from './book'
 import { cardsByNumber, catalogue, titleOf } from './catalogue'

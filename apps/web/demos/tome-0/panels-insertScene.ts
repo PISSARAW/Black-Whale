@@ -1,7 +1,18 @@
 import * as T from 'three'
 import { part, pos, reach } from './returnCast'
-import { type XYZ } from './forms'
-import { O, panels, v, head, pigment, stroke, actors, direction, frame, marks } from './panelTools'
+import { type XYZ } from '../../src/lib/scenery/kurta/forms'
+import {
+  type O,
+  panels,
+  v,
+  head,
+  pigment,
+  stroke,
+  actors,
+  direction,
+  frame,
+  marks,
+} from './panelTools'
 
 export function insertScene({
   root,

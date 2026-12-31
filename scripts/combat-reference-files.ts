@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
 import fg from 'fast-glob'
-import type { FightReplay } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import type { FightReplay } from '../packages/clash/src/lib/fighting/fightReplayTypes'
 
 export const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
 

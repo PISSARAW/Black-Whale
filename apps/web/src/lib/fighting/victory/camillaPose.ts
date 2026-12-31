@@ -1,11 +1,11 @@
 import { Euler, Vector3 } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { lowestBodyHeight } from '../fightGroundContact'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import type { VictoryActor, VictoryContext } from './types'
 import { visibleVictoryBounds } from './bodyBounds'
 import { reachCinematicHand } from './arm'
 import { turnVictoryChest } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   CAMILLA_ABSORB,
   CAMILLA_BODY_LANDS,

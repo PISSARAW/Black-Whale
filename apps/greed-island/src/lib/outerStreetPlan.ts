@@ -1,4 +1,4 @@
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 
 export type StreetLeg = {
   from: Point

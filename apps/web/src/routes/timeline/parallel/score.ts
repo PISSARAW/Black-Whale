@@ -1,5 +1,5 @@
 import type { soundtrack } from './score.server'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 export type Score = Awaited<ReturnType<typeof soundtrack>>
 export type Shot = Score['scenes'][number]
 export type Edge = Score['edges'][number]

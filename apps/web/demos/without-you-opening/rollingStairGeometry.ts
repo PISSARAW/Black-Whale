@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { Structure } from '../../src/lib/tour/types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { ease } from './cast'
 import score from './rollingStairsScore.json'
 

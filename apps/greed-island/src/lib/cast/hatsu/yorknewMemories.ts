@@ -1,9 +1,9 @@
 import * as T from 'three'
-import type { HumanAnimationLayer } from '$lib/tour/humanAnimation'
-import { humanHandRig } from '$lib/tour/humanHandRig'
-import { createVisitHatsuModel } from '../../../../../web/src/lib/fighting/visitHatsuModel'
-import { castById } from '../catalogue'
-import { buildCastHuman } from '../tourModel'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
+import { castById } from '@black-whale/island-kit/cast/catalogue'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
 import {
   block,
   orb,

@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const SALON_STONE = 0xd8cdb8
 export const SALON_GOLD = 0xc5a25f

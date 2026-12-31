@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   import type { createNobunagaFatalityScene } from './nobunagaFatalityScene'
   const query = new URLSearchParams(location.search)
   const target =

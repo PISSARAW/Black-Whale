@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight } from './engine'
-import { createFutureBeastScene } from './futureBeastScene'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
-import type { FightSide } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { createFutureBeastScene } from '@black-whale/clash/futureBeastScene'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import type { FightSide } from '@black-whale/clash/types'
 
 describe('Laplace companion in the real arena', () => {
   it.each(['player', 'opponent'] as const)(

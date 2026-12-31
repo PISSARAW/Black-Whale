@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 // White clinical tile and sanitary surfaces
 export const TILE_WHITE = 0xf5f6f8

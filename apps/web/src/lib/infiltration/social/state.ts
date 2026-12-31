@@ -1,5 +1,5 @@
 import type { InfiltrationState, WitnessId } from '../state'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { CoverClaimV3 } from './cover'
 
 export type SuspicionReason =

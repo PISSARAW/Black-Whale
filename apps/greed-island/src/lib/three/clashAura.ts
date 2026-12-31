@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import { NEN_PRESENTATION } from '../../../../../packages/nen-engine/src/presentation'
-import { renFragmentShader, renVertexShader } from '../../../../web/src/lib/tour/auraShaders'
-import { wrapInAura } from '../../../../web/src/lib/tour/humanAuraSkin'
-import { castAuraColour } from '../cast/ten'
+import { renFragmentShader, renVertexShader } from '@black-whale/scene-kit/tour/auraShaders'
+import { wrapInAura } from '@black-whale/scene-kit/tour/humanAuraSkin'
+import { castAuraColour } from '@black-whale/island-kit/cast/ten'
 
 // The shared factory constructs its meshes using the caller's Three.js module.
 const wrapIslandAura = wrapInAura as unknown as (

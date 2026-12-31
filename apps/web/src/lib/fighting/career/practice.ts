@@ -1,6 +1,6 @@
-import type { FightState } from '../types'
-import type { MatchPractice } from './types'
-import { isCareerDuel } from './eligibility'
+import type { FightState } from '@black-whale/clash/types'
+import type { MatchPractice } from '@black-whale/clash/career/types'
+import { isCareerDuel } from '@black-whale/clash/career/eligibility'
 
 const fighter = () => ({ bestCombo: 0, bestComboDamage: 0, healthLost: 0 })
 export function createMatchPractice() {

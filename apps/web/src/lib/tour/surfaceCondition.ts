@@ -5,7 +5,7 @@ import { floorOf, type TierPlan } from './blueprint'
 import { distanceToBoundary } from './geometry'
 import type { TierMesh } from './mesh'
 import { roomConditionOf, type RoomCondition } from './roomCondition'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const CONDITION_KEY = 'tourSurfaceCondition'
 const TRAFFIC_REACH = 1.8

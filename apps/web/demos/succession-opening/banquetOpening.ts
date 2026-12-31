@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { royalThrone } from '../without-you-opening/royalThrone'
-import type { Actor } from '../kakin-princes/shots'
+import type { Actor } from '../../src/lib/scenery/princes/shots'
 import { playBanquet } from './openingPerformance'
 import { box, cameraTrack, interior, pointLight, receiveLight, stage } from './stage'
 

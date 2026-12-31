@@ -1,5 +1,5 @@
-import { easterEggDefinition } from './easterEggCatalogue'
-import type { ArcadeFighter } from './types'
+import { easterEggDefinition } from '@black-whale/clash/easterEggCatalogue'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 /** These lines are authored for Clash; none is presented as a manga quotation. */
 export function easterEggCaption(fighter: ArcadeFighter, language: 'fr' | 'en'): string {

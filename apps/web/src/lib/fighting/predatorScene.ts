@@ -1,5 +1,5 @@
-import { createVisitHatsuModel } from './visitHatsuModel'
-import type { FightState } from './types'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
+import type { FightState } from '@black-whale/clash/types'
 
 interface PredatorSceneOptions {
   THREE: typeof import('three')

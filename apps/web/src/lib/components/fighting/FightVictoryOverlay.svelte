@@ -22,9 +22,9 @@
   } from '$lib/fighting/victory/camillaTiming'
   import { VICTORY_TITLES } from '$lib/fighting/victory/catalogue'
   import { FUTURE_VERDICT } from '$lib/fighting/victory/tserriednichTiming'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let frame: VictoryFrame | null
   export let state: FightState
   export let language: 'fr' | 'en'

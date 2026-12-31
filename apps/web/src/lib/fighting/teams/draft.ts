@@ -1,6 +1,6 @@
-import { FIGHTING_ROSTER } from '../roster'
-import { FIGHT_STAGES, type FightStageId } from '../stages'
-import type { FighterId, FightSide } from '../types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FIGHT_STAGES, type FightStageId } from '@black-whale/clash/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
 export interface TeamDraft {
   version: 1
   rosters: Record<FightSide, FighterId[]>

@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import type { Provenance } from './types'
+import type { Provenance } from '@black-whale/scene-kit/tour/types'
 
 export type ReconstructionRole =
   'attested' | 'metric-estimate' | 'functional-reconstruction' | 'connective-inference'

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight } from './engine'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { hatsuDamageFactor, hatsuDefenceFactor } from './hatsu'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { hatsuDamageFactor, hatsuDefenceFactor } from '@black-whale/clash/hatsu'
 
 describe('the body keeps its own eyes, hair, clothes, joints and abilities under Illumi’s face alteration', () => {
   it('uses Hisoka’s facial shell and marks while preserving the owner’s actual eyes and combat body', () => {

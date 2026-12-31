@@ -1,5 +1,5 @@
-import { cityTrails } from './cityTrails'
-import { aspect, type Point } from './geography'
+import { cityTrails } from '@black-whale/island-kit/cityTrails'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import { distance } from './terrain'
 
 type Trail = (typeof cityTrails)[keyof typeof cityTrails]

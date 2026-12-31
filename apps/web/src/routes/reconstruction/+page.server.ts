@@ -19,7 +19,7 @@ import {
 import { catalogSceneLocation, type CatalogChapterScenes } from '$lib/reconstruction/sceneLocation'
 import { readDataFile } from '$lib/server/data-files'
 import type { PageServerLoad } from './$types'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 
 export const load: PageServerLoad = localizedLoad(
   async ({ cookies }: Parameters<PageServerLoad>[0]) => {

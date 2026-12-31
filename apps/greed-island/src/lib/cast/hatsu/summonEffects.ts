@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { createVisitHatsuModel } from '../../../../../web/src/lib/fighting/visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { flyingPieces } from './propEffects'
 import { paint, ring, type EffectBuilder } from './effectParts'
 

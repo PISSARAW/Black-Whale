@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { createFightImpactScene } from './fightImpactScene'
-import { defaultFightComfort, comfortableImpact } from './fightComfort'
-import { fightReplayHash } from './fightReplayHash'
-import { EMPTY_INPUT, type FightImpact } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { createFightImpactScene } from '@black-whale/clash/fightImpactScene'
+import { defaultFightComfort, comfortableImpact } from '@black-whale/clash/fightComfort'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FightImpact } from '@black-whale/clash/types'
 
 function contact() {
   let state = beginFight(createFight('hisoka', 'kurapika', { mode: 'versus-local' }))

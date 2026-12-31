@@ -11,9 +11,9 @@ import {
   rubicuta,
   shiso,
   soufrabi,
-} from '../geography'
+} from '@black-whale/island-kit/geography'
 import { activeCondition, gameTime, moment } from './effects/state'
-import { offset } from '../placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance, walkable, type Point } from '../terrain'
 import type { Book } from './book'
 import { urbanWardAt } from '../urbanLayout'

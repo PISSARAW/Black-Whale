@@ -1,8 +1,12 @@
 <script lang="ts">
   import { chrolloPageName } from '$lib/fighting/chrolloPageNames'
-  import { CHROLLO_DECK_PRESETS, isSlotRevealed, type BookSlot } from '$lib/fighting/chrolloDeck'
+  import {
+    CHROLLO_DECK_PRESETS,
+    isSlotRevealed,
+    type BookSlot,
+  } from '@black-whale/clash/chrolloDeck'
   import type { LiveBookActions } from '$lib/fighting/chrolloLiveBook'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

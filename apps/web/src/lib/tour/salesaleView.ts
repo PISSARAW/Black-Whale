@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressSalesaleArchitecture } from './salesaleArchitecture'
 import { dressSalesaleFurniture } from './salesaleFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const SALESALE_PREFIX = 'tier-1-royal-residential-sector-room-1008'
 export const SALESALE_BEDROOM = `${SALESALE_PREFIX}-bedroom`

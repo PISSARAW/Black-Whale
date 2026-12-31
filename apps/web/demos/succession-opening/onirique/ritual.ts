@@ -15,7 +15,7 @@ import {
   room,
   tube,
 } from './sets'
-import type { Point } from '../../kakin-princes/shots'
+import type { Point } from '../../../src/lib/scenery/princes/shots'
 import { chalkMatch } from './majority'
 
 function cradle(scene: T.Scene, at: Point) {

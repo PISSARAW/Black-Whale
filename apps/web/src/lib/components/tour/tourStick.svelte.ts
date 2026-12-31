@@ -1,5 +1,5 @@
 import { stickVector } from '$lib/tour/navigation'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 export function tourStick(onChange?: (value: Vec2 | null) => void) {
   /**
    * The virtual joystick, as a vector inside the unit circle: `x` to the right,

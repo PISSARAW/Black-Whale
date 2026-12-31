@@ -1,20 +1,32 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { activeHitbox, attackData, FIXED_STEP, hurtboxes } from './frameData'
-import { hatsuAvoidsImpact, hatsuSourceFor } from './hatsu'
-import { hatsuFor } from './hatsu/registry'
-import { callHanzoBody, canCallHanzoBody } from './hanzoBodyCall'
-import { HANZO_PROJECTION_STARTUP } from './hanzoProjection'
-import { canUseMovesetMove, finisherReady, moveForSlot, movesetFor } from './movesets'
-import { advanceProjectiles } from './projectiles'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { activeHitbox, attackData, FIXED_STEP, hurtboxes } from '@black-whale/clash/frameData'
+import { hatsuAvoidsImpact, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { callHanzoBody, canCallHanzoBody } from '@black-whale/clash/hanzoBodyCall'
+import { HANZO_PROJECTION_STARTUP } from '@black-whale/clash/hanzoProjection'
+import {
+  canUseMovesetMove,
+  finisherReady,
+  moveForSlot,
+  movesetFor,
+} from '@black-whale/clash/movesets'
+import { advanceProjectiles } from '@black-whale/clash/projectiles'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightProjectile,
   type FightSide,
   type FightState,
-} from './types'
+} from '@black-whale/clash/types'
 
 function ready(
   player: 'hanzo' | 'chrollo' = 'hanzo',

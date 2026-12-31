@@ -81,16 +81,21 @@ export async function fetchWikitext(titles: readonly string[], batchSize = 20) {
     )
     if (!payload?.query) continue
 
-    const byTitle = pagesFrom(payload)
-    const redirects = new Map((payload.query.redirects ?? []).map((row) => [row.from, row.to]))
-    const normalized = new Map((payload.query.normalized ?? []).map((row) => [row.from, row.to]))
-
+    const lookup = titleLookup(payload)
     for (const title of batch) {
-      const settled =
-        redirects.get(normalized.get(title) ?? title) ?? normalized.get(title) ?? title
-      const wikitext = byTitle.get(settled)
+      const wikitext = lookup(title)
       if (wikitext !== undefined) pages.set(title, wikitext)
     }
   }
   return pages
+}
+
+function titleLookup(payload: WikiResponse) {
+  const byTitle = pagesFrom(payload)
+  const redirects = new Map((payload.query?.redirects ?? []).map((row) => [row.from, row.to]))
+  const normalized = new Map((payload.query?.normalized ?? []).map((row) => [row.from, row.to]))
+  return (title: string) => {
+    const key = normalized.get(title) ?? title
+    return byTitle.get(redirects.get(key) ?? key)
+  }
 }

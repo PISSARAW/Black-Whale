@@ -9,13 +9,7 @@ import type {
   BodyOccupancy,
   AppearanceState,
 } from '@black-whale/domain'
-import {
-  buildCanonicalCursors,
-  createEmptyWorld,
-  type StoryCursor,
-  type WorldEntityKind,
-  type WorldState,
-} from '../world/index.js'
+import { buildCanonicalCursors, type WorldState } from '../world/index.js'
 
 // ──────────────────────────────────────────────
 // Types
@@ -71,6 +65,7 @@ export interface ITimelineEngine {
 // Stub implementation
 // ──────────────────────────────────────────────
 
+import { projectKernel } from './kernel.js'
 import type { PrismaClient } from '@black-whale/database'
 
 import {
@@ -107,9 +102,6 @@ const canonicalEventSelect = {
 
 /** A temporal row scoped to one body, as the reducers below read it. */
 type BodyStateRow = TemporalRecord & { bodyId: string; state: string }
-type OccupancyRow = TemporalRecord & { bodyId: string; consciousnessId?: string | null }
-type ConsciousnessStateRow = TemporalRecord & { consciousnessId: string; state: string }
-type VisibleRow = { id: string; name: string; firstVisibleEvent: Orderable }
 
 export class TimelineEngine implements ITimelineEngine {
   /**
@@ -311,107 +303,16 @@ export class TimelineEngine implements ITimelineEngine {
         }),
       ])
 
-    const cursors = buildCanonicalCursors(orderedEvents as unknown as CanonicalEventRow[])
-    const cursor =
-      cursors.find((candidate) => candidate.eventId === targetEvent.id) ??
-      ({
-        branchId: 'canon',
-        ordinal: 0,
-        eventId: targetEvent.id,
-        chapterNumber: targetEvent.chapter.number,
-        localSequence: targetEvent.sequence,
-      } satisfies StoryCursor)
-    const state = createEmptyWorld(cursor)
-    const revealedThroughChapter = kernelRevealedThrough
-
-    const activeConsciousnessState = new Map<string, string>()
-    for (const consciousnessState of consciousnessStates as unknown as ConsciousnessStateRow[]) {
-      if (isActiveAt(consciousnessState, targetEvent, revealedThroughChapter))
-        activeConsciousnessState.set(consciousnessState.consciousnessId, consciousnessState.state)
-    }
-
-    const register = (entity: {
-      id: string
-      label: string
-      kind: WorldEntityKind
-      originalCharacterId?: string
-      metadata?: Record<string, unknown>
-    }) => {
-      state.entities[entity.id] = entity
-    }
-    for (const character of snapshot.characters) {
-      const consciousness = snapshot.consciousnesses.find(
-        (candidate) => candidate.originCharacterId === character.id,
-      )
-      const originalBody = snapshot.bodies.find(
-        (candidate) => candidate.originalCharacterId === character.id,
-      )
-      const biologicalState = originalBody ? snapshot.bodyStates[originalBody.id] : undefined
-      const legacyMentalState =
-        biologicalState === 'UNCONSCIOUS'
-          ? 'UNCONSCIOUS'
-          : biologicalState === 'DEAD' || biologicalState === 'DESTROYED'
-            ? 'DESTROYED'
-            : 'ACTIVE'
-      register({
-        id: character.id,
-        label: character.canonicalName,
-        kind: 'CHARACTER',
-        originalCharacterId: character.id,
-        metadata: {
-          mentalState: consciousness
-            ? (activeConsciousnessState.get(consciousness.id) ?? legacyMentalState)
-            : legacyMentalState,
-        },
-      })
-    }
-    for (const body of snapshot.bodies) {
-      register({
-        id: body.id,
-        label: body.label,
-        kind: 'BODY',
-        originalCharacterId: body.originalCharacterId,
-      })
-    }
-    for (const consciousness of snapshot.consciousnesses) {
-      register({
-        id: consciousness.id,
-        label: consciousness.label,
-        kind: 'CONSCIOUSNESS',
-        originalCharacterId: consciousness.originCharacterId,
-        metadata: { mentalState: activeConsciousnessState.get(consciousness.id) ?? 'ACTIVE' },
-      })
-    }
-    for (const location of (locations as unknown as VisibleRow[]).filter(
-      (candidate) =>
-        isRevealed(candidate.firstVisibleEvent, revealedThroughChapter) &&
-        compareEventOrder(candidate.firstVisibleEvent, targetEvent) <= 0,
-    )) {
-      register({ id: location.id, label: location.name, kind: 'LOCATION' })
-    }
-
-    for (const [bodyId, bodyState] of Object.entries(snapshot.bodyStates))
-      state.bodyStates[bodyId] = bodyState
-    for (const presence of snapshot.presences) {
-      const kind = presence.entityType as WorldEntityKind
-      if (!state.entities[presence.entityId]) {
-        register({ id: presence.entityId, label: presence.entityId, kind })
-      }
-      state.presences[presence.entityId] = {
-        entity: { id: presence.entityId, kind },
-        locationId: presence.locationId,
-        precision: presence.precision,
-        certainty: presence.certainty,
-        observedAtEventId: presence.fromEventId,
-      }
-    }
-
-    for (const occupancy of occupancies as unknown as OccupancyRow[]) {
-      if (isActiveAt(occupancy, targetEvent, revealedThroughChapter))
-        state.consciousnessByBody[occupancy.bodyId] = occupancy.consciousnessId ?? null
-    }
-
-    return state
+    return projectKernel(
+      snapshot,
+      {
+        orderedEvents,
+        locations,
+        occupancies,
+        consciousnessStates,
+      },
+      { targetEvent, revealedThroughChapter: kernelRevealedThrough },
+    )
   }
 
   private async resolveEvent(point: TimelinePoint): Promise<CanonicalEventRow | null> {

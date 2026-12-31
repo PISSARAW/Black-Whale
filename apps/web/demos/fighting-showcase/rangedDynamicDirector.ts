@@ -1,5 +1,5 @@
 import { RangedDuelDirector } from './rangedDuelDirector'
-import type { FightSide, FightState } from '../../src/lib/fighting/types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export class RangedDynamicDirector extends RangedDuelDirector {
   private leader: FightSide | null = null

@@ -1,6 +1,6 @@
 import { Euler, PerspectiveCamera, Quaternion, Scene, Vector3 } from 'three'
 import type { Object3D } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import { applyCinematicFrame, type CinematicFrame } from './cinematicCamera'
 import { reachCinematicHand } from './cinematicArmReach'
 import { createChrolloSpectacleBlast } from './chrolloSpectacleBlast'

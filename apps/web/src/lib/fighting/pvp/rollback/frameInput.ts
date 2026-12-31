@@ -1,8 +1,8 @@
-import { tickFight } from '../../engine'
-import { FIXED_STEP } from '../../fightClock'
-import { unpackReplayInput } from '../../fightReplayInput'
+import { tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { unpackReplayInput } from '@black-whale/clash/fightReplayInput'
 import { applyPvpCommand } from '../commands'
-import type { FightSide, FightState } from '../../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { PvpCommand } from '../types'
 
 /** What one seat contributes to one simulated frame: held controls and its panel commands. */

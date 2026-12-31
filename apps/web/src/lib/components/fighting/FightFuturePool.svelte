@@ -2,7 +2,7 @@
   import FightFutureInset from './FightFutureInset.svelte'
   import type { FutureCameraView } from '$lib/fighting/parallelFutureCamera'
   import type { CameraDetailRect } from '$lib/fighting/cinematicDetailLayout'
-  import type { FightComfort } from '$lib/fighting/fightComfort'
+  import type { FightComfort } from '@black-whale/clash/fightComfort'
   export let prediction: FutureCameraView | null
   export let active: boolean
   export let rect: CameraDetailRect

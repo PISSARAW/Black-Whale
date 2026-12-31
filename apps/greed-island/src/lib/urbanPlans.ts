@@ -9,8 +9,8 @@ import {
   rubicuta,
   soufrabi,
   type Point,
-} from './geography'
-import { offset } from './placeLayout'
+} from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { boulevardDistricts } from './cityBoulevards'
 
 type WardPlan = {

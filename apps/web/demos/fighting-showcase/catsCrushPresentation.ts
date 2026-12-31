@@ -34,20 +34,13 @@ export function presentCatsCrush(scene: Scene, shot: CatShot | undefined) {
   if (!shot || shot.progress < 24) return () => {}
   const body = scene.children.find((node) => node.getObjectByName('chrollo-open-book'))!
   if (!body) return () => {}
-  if (shot.progress >= 84) {
-    const visible = body.visible
-    body.visible = false
-    return () => {
-      body.visible = visible
-    }
-  }
+  if (shot.progress >= 84) return hideBody(body)
   if (!body.visible) return () => {}
   const original = transforms(body)
   const held = heldPoses.get(body) ?? original
   heldPoses.set(body, held)
   apply(held)
-  const book = body.getObjectByName('chrollo-open-book')
-  if (book) book.visible = false
+  hideBook(body)
   const f = shot.progress
   const compression = ease((f - 46) / 18)
   const absorption = ease((f - 72) / 12)
@@ -84,7 +77,7 @@ export function presentCatsCrush(scene: Scene, shot: CatShot | undefined) {
     if (line) line.visible = false
   } else energy.position.lerpVectors(new Vector3(shot.camera.x, 1.14, 0.82), energyAt, absorption)
   audit = {
-    phase: f < 46 ? 'grip' : f < 72 ? 'crush' : 'absorb',
+    phase: crushPhase(f),
     frame: f,
     compression,
     absorption,
@@ -100,5 +93,21 @@ export function presentCatsCrush(scene: Scene, shot: CatShot | undefined) {
     if (line) line.visible = lineVisible!
     apply(original)
     body.updateWorldMatrix(true, true)
+  }
+}
+
+function crushPhase(frame: number) {
+  return frame < 46 ? 'grip' : frame < 72 ? 'crush' : 'absorb'
+}
+function hideBook(body: Scene['children'][number]) {
+  const book = body.getObjectByName('chrollo-open-book')
+  if (book) book.visible = false
+}
+
+function hideBody(body: Scene['children'][number]) {
+  const visible = body.visible
+  body.visible = false
+  return () => {
+    body.visible = visible
   }
 }

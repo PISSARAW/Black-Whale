@@ -1,23 +1,23 @@
 import { createCombatCamera } from '$lib/fighting/combatCamera'
 import { diagnostics } from './diagnostics'
 import * as THREE from 'three'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import { createFightState } from '$lib/fighting/fightState'
-import { performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { focusNenZone } from '$lib/fighting/nenAdvanced'
-import { fighterAuraHex } from '$lib/fighting/auraColours'
-import { createNenConcentrationScene } from '$lib/fighting/nenConcentrationScene'
-import { createFightReactionPresentation } from '$lib/fighting/fightReactionPresentation'
-import { createFightContactAlignment } from '$lib/fighting/fightContactAlignment'
-import { coreBoxes } from '$lib/fighting/fightBodySeparation'
-import { fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { fightGroundContact } from '$lib/fighting/fightGroundContact'
-import { buildFightFigure, fightFigureKey } from '$lib/fighting/fighterFigure'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
+import { createNenConcentrationScene } from '@black-whale/clash/nenConcentrationScene'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { createFightContactAlignment } from '@black-whale/clash/fightContactAlignment'
+import { coreBoxes } from '@black-whale/clash/fightBodySeparation'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightGroundContact } from '@black-whale/clash/fightGroundContact'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
 import { createPresentedModelRefresh } from '$lib/fighting/refreshPresentedModel'
-import { moveForSlot } from '$lib/fighting/movesets'
-import { canStartFighterAttack } from '$lib/fighting/fighterAttacks'
-import { fightReplayHash } from '$lib/fighting/fightReplayHash'
-import { EMPTY_INPUT, type FighterId, type FightState } from '$lib/fighting/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 const renderer = new THREE.WebGLRenderer({
   canvas: document.querySelector('canvas')!,
@@ -67,15 +67,7 @@ function run({ id, technique, facing, viewport, impactsOnly = false, fx = true }
     hashes: string[] = []
   const ids = FIGHTING_ROSTER.map((f) => f.id),
     opponent = ids[(ids.indexOf(id) + 13) % ids.length]
-  let state: FightState = {
-    ...createFightState(id, opponent, { mode: 'versus-local', formatId: 'knockout' }),
-    phase: 'fighting',
-  }
-  state = {
-    ...state,
-    player: { ...state.player, x: facing === 1 ? 44 : 50, facing },
-    opponent: { ...state.opponent, x: facing === 1 ? 50 : 44, facing: facing === 1 ? -1 : 1 },
-  }
+  let state = initialDuel(id, opponent, facing)
   const make = (fighter: FightState['player']) => buildFightFigure({ THREE, glow, fighter })
   const models = {
     player: { model: make(state.player), nen: fightFigureKey(state.player) },
@@ -112,9 +104,7 @@ function run({ id, technique, facing, viewport, impactsOnly = false, fx = true }
   const lightMove = moveForSlot(id, 'standingLight')!,
     heavy = moveForSlot(id, 'standingHeavy')!
   let renderedHits = 0
-  function draw() {
-    const start = performance.now()
-    const hash = fightReplayHash(state)
+  function poseFighters() {
     for (const side of ['player', 'opponent'] as const) {
       const before = models[side].model
       const model = refresh(side, state[side])
@@ -134,6 +124,68 @@ function run({ id, technique, facing, viewport, impactsOnly = false, fx = true }
         afterMotion: fightGroundContact(state[side]),
       })
     }
+  }
+  function inspectModels() {
+    const a = models.player.model,
+      b = models.opponent.model
+    const [left, right] = a.root.position.x <= b.root.position.x ? [a, b] : [b, a]
+    for (const x of coreBoxes(left.turns))
+      for (const y of coreBoxes(right.turns))
+        if (Math.min(x.max.y, y.max.y) - Math.max(x.min.y, y.min.y) > 0.01)
+          overlap = Math.max(overlap, x.max.x - y.min.x)
+    a.root.traverse((node) => {
+      finite = finite && node.getWorldPosition(new THREE.Vector3()).toArray().every(Number.isFinite)
+      if (node.visible && node.name.startsWith('nen-concentration:'))
+        colours.push(
+          (
+            node as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>
+          ).material.uniforms.u_colour.value.getHex(),
+        )
+    })
+    scene.children
+      .filter((node) => node.visible && node.name === 'nen-redistribution-flow')
+      .forEach((node) =>
+        flows.push(
+          (
+            node as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>
+          ).material.color.getHex(),
+        ),
+      )
+  }
+  function startComboMoves(frame: number) {
+    if (frame === 8) {
+      state.player = focusNenZone(state.player, 'hands')
+      state = performAuraAttack({
+        state,
+        side: 'player',
+        kind: lightMove.kind,
+        moveId: lightMove.id,
+        auraCharged: false,
+      })
+    }
+    if (hits >= 1 && !heavyStarted && canStartFighterAttack(state.player, heavy.kind, heavy.id)) {
+      state.player = focusNenZone(state.player, heavy.tuning.auraZone)
+      state = performAuraAttack({
+        state,
+        side: 'player',
+        kind: heavy.kind,
+        moveId: heavy.id,
+        auraCharged: technique === 'ko',
+      })
+      heavyStarted = state.player.attack?.moveId === heavy.id
+    }
+  }
+  function measureHits() {
+    if (state.player.nen.ko) koFrames++
+    if (state.impact && state.impact.sequence !== sequence) {
+      sequence = state.impact.sequence
+      if (state.impact.attacker === 'player' && !state.impact.blocked) hits++
+    }
+  }
+  function draw() {
+    const start = performance.now()
+    const hash = fightReplayHash(state)
+    poseFighters()
     align(state)
     if (fx) effects.sync(state)
     if (metrics) {
@@ -164,62 +216,14 @@ function run({ id, technique, facing, viewport, impactsOnly = false, fx = true }
       for (const side of ['player', 'opponent'] as const)
         metrics.measure(state, side, models[side].model.turns)
     }
-    const a = models.player.model,
-      b = models.opponent.model
-    const [left, right] = a.root.position.x <= b.root.position.x ? [a, b] : [b, a]
-    for (const x of coreBoxes(left.turns))
-      for (const y of coreBoxes(right.turns))
-        if (Math.min(x.max.y, y.max.y) - Math.max(x.min.y, y.min.y) > 0.01)
-          overlap = Math.max(overlap, x.max.x - y.min.x)
-    a.root.traverse((node) => {
-      finite = finite && node.getWorldPosition(new THREE.Vector3()).toArray().every(Number.isFinite)
-      if (node.visible && node.name.startsWith('nen-concentration:'))
-        colours.push(
-          (
-            node as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>
-          ).material.uniforms.u_colour.value.getHex(),
-        )
-    })
-    scene.children
-      .filter((node) => node.visible && node.name === 'nen-redistribution-flow')
-      .forEach((node) =>
-        flows.push(
-          (
-            node as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>
-          ).material.color.getHex(),
-        ),
-      )
+    inspectModels()
     unchanged = unchanged && fightReplayHash(state) === hash
   }
   draw()
   for (let frame = 0; frame < 110; frame++) {
-    if (frame === 8) {
-      state.player = focusNenZone(state.player, 'hands')
-      state = performAuraAttack({
-        state,
-        side: 'player',
-        kind: lightMove.kind,
-        moveId: lightMove.id,
-        auraCharged: false,
-      })
-    }
-    if (hits >= 1 && !heavyStarted && canStartFighterAttack(state.player, heavy.kind, heavy.id)) {
-      state.player = focusNenZone(state.player, heavy.tuning.auraZone)
-      state = performAuraAttack({
-        state,
-        side: 'player',
-        kind: heavy.kind,
-        moveId: heavy.id,
-        auraCharged: technique === 'ko',
-      })
-      heavyStarted = state.player.attack?.moveId === heavy.id
-    }
+    startComboMoves(frame)
     state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, ai: false, opponentInput: EMPTY_INPUT })
-    if (state.player.nen.ko) koFrames++
-    if (state.impact && state.impact.sequence !== sequence) {
-      sequence = state.impact.sequence
-      if (state.impact.attacker === 'player' && !state.impact.blocked) hits++
-    }
+    measureHits()
     draw()
     if (hits >= 2 && state.hitstop === 0) break
   }
@@ -251,3 +255,16 @@ function run({ id, technique, facing, viewport, impactsOnly = false, fx = true }
 Object.assign(window, {
   physicalRoster: { show, review: run, ids: FIGHTING_ROSTER.map((f) => f.id) },
 })
+
+function initialDuel(id: FighterId, opponent: FighterId, facing: 1 | -1): FightState {
+  let state: FightState = {
+    ...createFightState(id, opponent, { mode: 'versus-local', formatId: 'knockout' }),
+    phase: 'fighting',
+  }
+  state = {
+    ...state,
+    player: { ...state.player, x: facing === 1 ? 44 : 50, facing },
+    opponent: { ...state.opponent, x: facing === 1 ? 50 : 44, facing: facing === 1 ? -1 : 1 },
+  }
+  return state
+}

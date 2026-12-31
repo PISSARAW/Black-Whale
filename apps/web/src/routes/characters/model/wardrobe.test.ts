@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Box3 } from 'three'
 import { readDataFile, type CatalogCharacter } from '$lib/server/data-files'
-import { disposeMeshes } from '../../../../../greed-island/src/lib/three/disposeMeshes'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 import { outfits } from './wardrobe'
 
 const looks = (id: string, restricted = false) => outfits({ id, fr: true, restricted })

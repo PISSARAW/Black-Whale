@@ -1,5 +1,5 @@
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import type { FighterId } from '$lib/fighting/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FighterId } from '@black-whale/clash/types'
 import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
 import { readIdentityRevealChapter, readCharacterCatalogue } from './character-visibility'
 import { visibleInterludes } from './interlude-visibility'

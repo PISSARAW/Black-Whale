@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1850
+Fichiers : 1890
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -489,6 +489,10 @@ Fichiers : 1850
 ## `apps/web/src/lib/components/tour/apparitionBuilder.test.ts`
 
 - tour scene assembly > reuses materials within a scene and keeps different opacity levels separate
+
+## `apps/web/src/lib/components/tour/scene/animation.test.ts`
+
+- guardian animation > holds a posed guardian at its anchor before both carrying paths
 
 ## `apps/web/src/lib/components/tour/sceneGestures.test.ts`
 
@@ -2452,6 +2456,10 @@ Fichiers : 1850
 
 - premium cinematic foundation > provides anticipation, contact hold and a deterministic recovery
 
+## `apps/web/src/lib/fighting/victory/rendererContacts.test.ts`
+
+- live victory renderer > extracts only blood while alive, then cleans the corpse and returns the last ordinary object
+
 ## `apps/web/src/lib/fighting/voconte.test.ts`
 
 - Voconte — Door, actual directional passage > connects existing frames after a vulnerable startup, without teleporting or attacking
@@ -3209,6 +3217,11 @@ Fichiers : 1850
 
 - canon co-presence > finds characters shown in the same atomic scene
 
+## `apps/web/src/lib/server/community/creatorSeo.test.ts`
+
+- creator search visibility > gives every author a distinct introduction and topical title in every language
+- creator search visibility > uses the specific subject of the proposal instead of the broad catalogue category
+
 ## `apps/web/src/lib/server/community/identity.test.ts`
 
 - editorial creator directory > resolves aliases only on the credited platform and after publication
@@ -3469,6 +3482,10 @@ Fichiers : 1850
 
 - Black Whale search targets > maps every question to an existing voyage source or a site feature
 
+## `apps/web/src/lib/server/voyageReader.test.ts`
+
+- voyage reader > uses the chapter cap and suppresses a dossier whose identity is revealed later
+
 ## `apps/web/src/lib/server/warDossiers.test.ts`
 
 - Mystery desk > lets the reader revisit earlier versions without disclosing later testimony, suspects or verdicts
@@ -3587,6 +3604,11 @@ Fichiers : 1850
 
 - the LSDF manga model > builds a numbered formation with Yokotani’s uniform design
 
+## `apps/web/src/lib/tour/apparitions.effects.test.ts`
+
+- the two that happen rather than stand > blows the gust from the visitor to the room the blast was aimed at
+- Air Blow > leaves all three existing manifestations intact
+
 ## `apps/web/src/lib/tour/apparitions.test.ts`
 
 - what a quiet ship shows > shows nothing at all
@@ -3601,8 +3623,6 @@ Fichiers : 1850
 - the fish > swims a shoal in the room it was loosed in, spread over the room itself
 - the paper dolls > sticks one to everything standing in the room, and throws a few more besides
 - the relay > shows the cargo only while the relay is the aura being held
-- the two that happen rather than stand > blows the gust from the visitor to the room the blast was aimed at
-- Air Blow > leaves all three existing manifestations intact
 
 ## `apps/web/src/lib/tour/atmosphere.test.ts`
 
@@ -3662,17 +3682,23 @@ Fichiers : 1850
 
 - Black Whale chapter-specific appearances > renders Bonolenov’s disguises without replacing Hisoka’s appearance
 
-## `apps/web/src/lib/tour/blueprint.test.ts`
+## `apps/web/src/lib/tour/blueprint.locations.test.ts`
 
-- the ship blueprint > satisfies every reconstruction invariant
-- interiors > draws an interior for every prince, at its own scale
-- the cells > opens the whole front of every cell, and stands a grille in it
-- what stands in the rooms > stands everything it draws in a room that exists
 - the link back to the catalogue > only points at locations that exist
 - walking there from the map > finds a space for every location the map can select
 - placing the visitor > spawns inside the space it was asked for
 - ceilings > falls back to the tier when a space does not set one
 - spawnFacing > looks down the long axis of a hall, away from the near end
+
+## `apps/web/src/lib/tour/blueprint.structures.test.ts`
+
+- what stands in the rooms > stands everything it draws in a room that exists
+
+## `apps/web/src/lib/tour/blueprint.test.ts`
+
+- the ship blueprint > satisfies every reconstruction invariant
+- interiors > draws an interior for every prince, at its own scale
+- the cells > opens the whole front of every cell, and stands a grille in it
 
 ## `apps/web/src/lib/tour/burialChamberView.test.ts`
 
@@ -3977,6 +4003,16 @@ Fichiers : 1850
 
 - royal liner exterior > lets the film mount the same royal liner on the Black Whale hull
 
+## `apps/web/src/lib/tour/geometry.grillebars.test.ts`
+
+- grilleBars > fills the run with uprights at the spacing a cell is barred at
+- interiorPoint > lands inside a concave room rather than in its notch
+- ceilingLamps > lights two rooms of a shape alike wherever either of them stands
+- the measurements the fog and the reverberation are read from > measures the perimeter a room presents to sound
+- clipSegment > keeps the stretch that crosses the room and drops the rest
+- plateSeams > lays a course about every stride, both ways across the deck
+- subdivideTriangle > leaves a small triangle alone
+
 ## `apps/web/src/lib/tour/geometry.test.ts`
 
 - polygon basics > measures area regardless of winding
@@ -3986,13 +4022,6 @@ Fichiers : 1850
 - triangulate > covers a convex room exactly
 - polygonsOverlap > accepts rooms that only share a wall
 - structureFootprint > draws a rectangle the size it was given
-- grilleBars > fills the run with uprights at the spacing a cell is barred at
-- interiorPoint > lands inside a concave room rather than in its notch
-- ceilingLamps > lights two rooms of a shape alike wherever either of them stands
-- the measurements the fog and the reverberation are read from > measures the perimeter a room presents to sound
-- clipSegment > keeps the stretch that crosses the room and drops the rest
-- plateSeams > lays a course about every stride, both ways across the deck
-- subdivideTriangle > leaves a small triangle alone
 
 ## `apps/web/src/lib/tour/godRays.test.ts`
 
@@ -4013,6 +4042,42 @@ Fichiers : 1850
 
 - the Tier 5 Hangar Entrance reconstructed from chapters 358, 377, 390 and 400 > satisfies the shared blueprint invariants for the hangar entrance
 
+## `apps/web/src/lib/tour/hatsu.arrow-cat-curse.test.ts`
+
+- the arrow, the cat and the curse > exchanges the archer and what it fell on, and carries the archer there
+- taking a technique off the ship > reads back exactly the hold the panel would list
+
+## `apps/web/src/lib/tour/hatsu.copies-last-day.test.ts`
+
+- the limb, which becomes the tool > transforms with nothing under the reticle, and does not let you pick
+
+## `apps/web/src/lib/tour/hatsu.guardian-spirit-beasts-10.test.ts`
+
+- what the walk draws for each of them > puts a body in the room for every beast that is up
+- the barrage, aimed and swept > puts a burst into everything standing in the room
+
+## `apps/web/src/lib/tour/hatsu.leaving-body-behind.test.ts`
+
+- leaving the body behind > goes on without it, and comes back to it
+- the music, the chain and the deduction > needs the prologue before it can take a shape, and gives it back
+
+## `apps/web/src/lib/tour/hatsu.planwithout.test.ts`
+
+- planWithout > takes both the solid and the faces the visitor would have walked around
+- aiming down the reticle > reaches past the room underfoot to the one being faced
+- aiming at a solid > routes the solid techniques to a solid and leaves the rest on the rooms
+- what a technique does to a solid > crushes it flat without moving it
+
+## `apps/web/src/lib/tour/hatsu.rules-solids-hold.test.ts`
+
+- the rules solids hold each other to > holds a solid fast against every technique but the chain that undoes damage
+- the solids as the walk has to draw and collide with them > lifts a touched solid out of the baked deck and hands it over on its own
+- shutting a room > takes the doorway out of the geometry rather than drawing a lock on it
+
+## `apps/web/src/lib/tour/hatsu.taking-technique-off.test.ts`
+
+- taking a technique off the ship > Bungee Gum (elastic) > the filament on a solid > goes out of the wrist and remembers how far it reached
+
 ## `apps/web/src/lib/tour/hatsu.test.ts`
 
 - the technique roster > names only kinds the archive actually holds
@@ -4024,28 +4089,18 @@ Fichiers : 1850
 - Air Blow > keeps isolation and surveillance intact after the interrupted gesture
 - the senses > seals sight, then hearing, then speech, and the fourth releases
 - what the aura draws through the hull > starts Emperor Time without revealing the ship or concealed aura
-- planWithout > takes both the solid and the faces the visitor would have walked around
-- aiming down the reticle > reaches past the room underfoot to the one being faced
-- aiming at a solid > routes the solid techniques to a solid and leaves the rest on the rooms
-- what a technique does to a solid > crushes it flat without moving it
-- the rules solids hold each other to > holds a solid fast against every technique but the chain that undoes damage
-- the solids as the walk has to draw and collide with them > lifts a touched solid out of the baked deck and hands it over on its own
-- shutting a room > takes the doorway out of the geometry rather than drawing a lock on it
+
+## `apps/web/src/lib/tour/hatsu.waits-threshold.test.ts`
+
 - what waits at a threshold > expels an intruder back where they came from, and does not injure them
 - Silent Majority > takes the ten rooms nearest the visitor, and remembers whether it fed
 - what the techniques make of the visitor > buys speed and reach with the aura committed, and stops buying
 - the wrapping and the sun > turns a physical injury into a single-use packet without healing it
-- leaving the body behind > goes on without it, and comes back to it
-- the music, the chain and the deduction > needs the prologue before it can take a shape, and gives it back
+
+## `apps/web/src/lib/tour/hatsu.walk-remembers-itself.test.ts`
+
 - what the walk remembers of itself > keeps the trail whether or not anything is watching, and never counts it as a hold
 - the three birds of Secret Window > walks R round the three and back to the first
-- the twenty seconds a bird holds, and the ten it hands back > materializes for twenty seconds and opens a film on the room it landed in
-- the arrow, the cat and the curse > exchanges the archer and what it fell on, and carries the archer there
-- taking a technique off the ship > reads back exactly the hold the panel would list
-- Bungee Gum (elastic) > the filament on a solid > goes out of the wrist and remembers how far it reached
-- what the walk draws for each of them > puts a body in the room for every beast that is up
-- the barrage, aimed and swept > puts a burst into everything standing in the room
-- the limb, which becomes the tool > transforms with nothing under the reticle, and does not let you pick
 
 ## `apps/web/src/lib/tour/hatsuManifestations.test.ts`
 
@@ -4128,6 +4183,10 @@ Fichiers : 1850
 
 - shared model detail integration > keeps build and hairstyle identity in the three-mass far LOD
 
+## `apps/web/src/lib/tour/humanModelFinish.test.ts`
+
+- shared close-up finish in Tour and its game modes > keeps Benjamin’s cheek and brow folds clear of the moving lips
+
 ## `apps/web/src/lib/tour/humanPresence.test.ts`
 
 - Free life acting > uses four role styles with a stable individual clock
@@ -4189,6 +4248,22 @@ Fichiers : 1850
 
 - Luzurus’s apartment against the salon panels > keeps a valid walked plan and distinguishes panel props from seven reconstructed rooms
 
+## `apps/web/src/lib/tour/mangaCast.manga-cast-shared-2.test.ts`
+
+- manga cast shared by the visit and Fighting > draws Vergei with a high forehead, groomed dark hair, gaunt cheekbones and black suit
+
+## `apps/web/src/lib/tour/mangaCast.manga-cast-shared-3.test.ts`
+
+- manga cast shared by the visit and Fighting > draws Sarahell’s imposing guardian persona from the supplied references
+
+## `apps/web/src/lib/tour/mangaCast.manga-cast-shared-4.test.ts`
+
+- manga cast shared by the visit and Fighting > shares Salé-salé’s round face, smile, right-ear rings and light robe with Clash
+
+## `apps/web/src/lib/tour/mangaCast.manga-cast-shared-5.test.ts`
+
+- manga cast shared by the visit and Fighting > reserves Hanzo’s tapered silhouette for the transition into Skill 4
+
 ## `apps/web/src/lib/tour/mangaCast.test.ts`
 
 - manga cast shared by the visit and Fighting > draws Saquelle tall and long-faced with small eyes, thick lips, stubble and temple veins
@@ -4209,33 +4284,35 @@ Fichiers : 1850
 
 - Melody’s requested concert and the visitor’s performance > keeps the playing flute inside the first-person frame at every heading
 
+## `apps/web/src/lib/tour/mesh.fittings.test.ts`
+
+- the ceiling fittings > draws fallback fittings on the light grid and leaves modelled fixtures to their room
+
+## `apps/web/src/lib/tour/mesh.openings.test.ts`
+
+- the deck plating > lays a course under every room with a floor
+- the depth of a doorway > gives every opening two cheeks, in the list collision reads
+
+## `apps/web/src/lib/tour/mesh.surfaces.test.ts`
+
+- which way the surfaces face > faces every wall of a room into the room it belongs to
+
 ## `apps/web/src/lib/tour/mesh.test.ts`
 
 - the reveal > changes what every level says and not one triangle of it
 - buildTierMesh > builds a mesh for every deck
 - the solids standing in the rooms > raises the springs to their own height, not the room floor
-- which way the surfaces face > faces every wall of a room into the room it belongs to
-- the deck plating > lays a course under every room with a floor
-- the depth of a doorway > gives every opening two cheeks, in the list collision reads
-- the ceiling fittings > draws fallback fittings on the light grid and leaves modelled fixtures to their room
+
+## `apps/web/src/lib/tour/mesh.windows.test.ts`
+
 - the ship windows > types every panel-sourced opening
 
 ## `apps/web/src/lib/tour/momozeView.test.ts`
 
 - Momoze’s apartment against the reception and bedroom panels > keeps a valid walked plan and distinguishes panel props from six reconstructed rooms
 
-## `apps/web/src/lib/tour/morena.test.ts`
+## `apps/web/src/lib/tour/morena.play.test.ts`
 
-- the deal > puts seven questions on her side and five answers on yours
-- spending a question > answers it first and takes a card afterwards
-- the card she marked > hands her the answer the moment you reach for it
-- a whole hand, played the way ch. 410 plays it > ends on the card she marked, with a Yes that was not given
-- what the walk lays on the table > stands the room, striped desk, carved chair and sofa where the game needs them
-- the woman opposite > deals, leans in for the kiss, and sits back when it is played out
-- the roster of what can be played across the table > names an ability that exists for every one of them
-- Lovely Ghostwriter, which nobody plays > sits the beast at the guest’s elbow from the deal
-- Parallel Future, which is ten seconds twice > has nothing to take back before anything has happened
-- the Manipulation, which is the only sanction the game has > takes Back, Joker and X off the table and leaves Yes and No
 - reading her hand > turns the fan face up, and the table draws it face up
 - hiding your own > suspends an exchange without it counting as walking out
 - making stakes > takes a card back out of the graveyard without the kiss
@@ -4243,6 +4320,25 @@ Fichiers : 1850
 - not being the person sitting > caps the game at a draw and keeps the answer off you
 - the room, which is the thing that catches you > watches by default, because LSDF is standing in it
 - the five seats the table opened last > empties her chair rather than yours, and does not narrow you for it
+
+## `apps/web/src/lib/tour/morena.table.test.ts`
+
+- what the walk lays on the table > stands the room, striped desk, carved chair and sofa where the game needs them
+- the woman opposite > deals, leans in for the kiss, and sits back when it is played out
+
+## `apps/web/src/lib/tour/morena.techniques.test.ts`
+
+- the roster of what can be played across the table > names an ability that exists for every one of them
+- Lovely Ghostwriter, which nobody plays > sits the beast at the guest’s elbow from the deal
+- Parallel Future, which is ten seconds twice > has nothing to take back before anything has happened
+- the Manipulation, which is the only sanction the game has > takes Back, Joker and X off the table and leaves Yes and No
+
+## `apps/web/src/lib/tour/morena.test.ts`
+
+- the deal > puts seven questions on her side and five answers on yours
+- spending a question > answers it first and takes a card afterwards
+- the card she marked > hands her the answer the moment you reach for it
+- a whole hand, played the way ch. 410 plays it > ends on the card she marked, with a Yes that was not given
 
 ## `apps/web/src/lib/tour/morenaChallenge.test.ts`
 
@@ -4279,6 +4375,9 @@ Fichiers : 1850
 - crossingsOn > places a stairwell on both of the levels it joins
 - the on-screen stick > reads the middle of its base as standing still
 - walkInput > stands still with nothing held and no finger on the stick
+
+## `apps/web/src/lib/tour/navigation.walking-reconstruction-itself.test.ts`
+
 - walking the reconstruction itself > keeps the visitor inside the ship from every spawn point
 - leaning into a walk > does not reach the pace in the frame the key goes down
 - the breath at a stand > lifts the eye by millimetres and comes back
@@ -5313,6 +5412,11 @@ Fichiers : 1850
 ## `packages/world-model/test/topology.spec.ts`
 
 - Black Whale topology > distinguishes the outside, apartment shell and entrance at chapter 363
+
+## `scripts/check-ratchet.test.ts`
+
+- Architecture > keeps applications independent of one another and outside shared packages
+- Architecture > reports the whole dependency cycle
 
 ## `scripts/combat-reference-compare.test.ts`
 

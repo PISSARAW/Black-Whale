@@ -1,7 +1,7 @@
 import { easterEggKeyCommand, type EasterEggPreferences } from '$lib/fighting/easterEggPreferences'
-import type { FightSide } from '$lib/fighting/types'
-import type { EasterEggSlot } from '$lib/fighting/easterEggCatalogue'
-import type { FightInput, FightState } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
+import type { EasterEggSlot } from '@black-whale/clash/easterEggCatalogue'
+import type { FightInput, FightState } from '@black-whale/clash/types'
 import type { fightingCopy } from './fightingCopy'
 
 export function winnerLabel(current: FightState, copy: ReturnType<typeof fightingCopy>): string {

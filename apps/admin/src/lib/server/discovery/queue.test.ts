@@ -4,7 +4,7 @@ import { scan } from './queue'
 import { actions, load } from '../../../routes/theory-inbox/+page.server'
 
 vi.mock('../db', () => ({ getPrisma: vi.fn() }))
-vi.mock('../log', () => ({ log: { info: vi.fn() } }))
+vi.mock('@black-whale/archive/server/log', () => ({ log: { info: vi.fn() } }))
 
 function fixture() {
   const db = {

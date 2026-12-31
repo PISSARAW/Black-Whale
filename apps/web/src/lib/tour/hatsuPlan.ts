@@ -11,7 +11,7 @@ import {
   structureWalls,
   wallSegments,
 } from './geometry'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 type VestigeMap = TourWorld['vestiges']
 

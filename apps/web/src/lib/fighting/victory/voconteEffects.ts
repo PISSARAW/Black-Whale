@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { VoconteVictoryPose } from './vocontePose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 const PASSAGES = [
   [90, 'A'],

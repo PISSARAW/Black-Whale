@@ -3,7 +3,7 @@ import { ClashPvpRegistry } from '../clashPvp'
 import { ClashCompetition } from './service'
 import type { CompetitionStorage } from './file'
 import type { SeasonStorage } from '../clashSeasonSnapshot'
-import type { FighterId } from '$lib/fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 import { PVP_RULESET, type PvpSession } from '$lib/fighting/pvp/types'
 
 /** Real authoritative inputs and collisions; no health edits or client-supplied verdicts. */

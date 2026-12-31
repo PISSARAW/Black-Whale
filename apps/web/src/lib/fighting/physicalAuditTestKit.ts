@@ -1,6 +1,6 @@
 import type { Object3D } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { HUMAN_JOINT_LIMITS } from '$lib/tour/humanJointLimits'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { HUMAN_JOINT_LIMITS } from '@black-whale/scene-kit/tour/humanJointLimits'
 
 type Kind = keyof typeof HUMAN_JOINT_LIMITS
 export interface PhysicalJoint {

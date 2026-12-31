@@ -1,12 +1,16 @@
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanFigure, type HumanLook } from '../humanFigure'
-import { buildFightFigure } from '../../fighting/fighterFigure'
-import { createFightState } from '../../fighting/fightState'
-import { fighterDefinition } from '../../fighting/roster'
-import { fightBodyMotion } from '../../fighting/fightBodyMotion'
-import type { FighterId } from '../../fighting/types'
-import type { ExpressionCue } from './types'
-import { disposeExpressionEffects } from './faceEffects'
+import {
+  buildHumanFigure,
+  type HumanFigure,
+  type HumanLook,
+} from '@black-whale/scene-kit/tour/humanFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import type { FighterId } from '@black-whale/clash/types'
+import type { ExpressionCue } from '@black-whale/scene-kit/tour/expressions/types'
+import { disposeExpressionEffects } from '@black-whale/scene-kit/tour/expressions/faceEffects'
 
 export function createExpressionPreview(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })

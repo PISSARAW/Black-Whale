@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { SceneRuntime } from './TourRenderer'
 import { WalkTemporalState } from './walkPostEffects'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const pass = () => ({ accumulate: false }) as NonNullable<SceneRuntime['taa']>
 

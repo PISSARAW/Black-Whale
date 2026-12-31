@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import cuts from '../version-longue/plans-40.json'
 import { actorAt, playCast, walk, type Mark, type Vec } from './featureActors'
-import { buildNeighborhood } from './neighborhood'
+import { buildNeighborhood } from '../../../src/lib/scenery/meteor-city/neighborhood'
 import { makeRangerPages } from './openingFirstScriptRoom'
 import {
   prepareRangerBroadcast,

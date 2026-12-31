@@ -1,9 +1,9 @@
-import { setTrainingDummy } from '../trainingSession'
-import { bodyGyoZone } from './bodyGyo'
-import { enContactReadings } from '../en/contacts'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { bodyGyoZone } from '@black-whale/clash/nenCombat/bodyGyo'
+import { enContactReadings } from '@black-whale/clash/en/contacts'
 import type { LessonId } from '../fightLessons'
 import type { LessonProgress } from '../fightLessonState'
-import type { FightState } from '../types'
+import type { FightState } from '@black-whale/clash/types'
 import type { NenCombatLessonId } from './lessons'
 export function prepareNenLesson(state: FightState, id: LessonId): FightState {
   if (id === 'ko-defense' || id === 'ryu-switch')

@@ -1,9 +1,9 @@
 import { recordRoutes, type Route } from '../fighting-signature-flow/routes'
 import type { Shot } from '../fighting-signature-flow/chain'
 import { naturalCamera, fitDistances, type Placed } from '../fighting-signature-flow/timeline'
-import { tickFight } from '../../src/lib/fighting/engine'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
-import { EMPTY_INPUT, type FightState } from '../../src/lib/fighting/types'
+import { tickFight } from '@black-whale/clash/engine'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 import { groups, PIVOT, type Category } from './groups'
 
 /** 150 BPM at 30 fps: a beat is 12 frames. */

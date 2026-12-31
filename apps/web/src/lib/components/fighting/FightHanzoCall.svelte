@@ -1,10 +1,10 @@
 <script lang="ts">
   import { useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import { seesCombatBody } from '$lib/fighting/fightCounterplay'
-  import { canSpeak } from '$lib/fighting/saiyuSenses'
-  import { HANZO_CALL_RANGE } from '$lib/fighting/hanzoBodyCall'
-  import type { FightState } from '$lib/fighting/types'
+  import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+  import { canSpeak } from '@black-whale/clash/saiyuSenses'
+  import { HANZO_CALL_RANGE } from '@black-whale/clash/hanzoBodyCall'
+  import type { FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

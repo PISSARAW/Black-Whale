@@ -1,6 +1,6 @@
 <script lang="ts">
   import { furykovCounterPlan } from '$lib/fighting/victory/furykovCounterPlan'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   export let target: FighterId = 'hisoka'
   $: counter = furykovCounterPlan(target)
   export let fighter: 'longhi' | 'furykov'

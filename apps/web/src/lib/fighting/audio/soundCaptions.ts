@@ -1,8 +1,12 @@
-import { fightContactStyle } from '../fightContactStyle'
-import { isKameoId, kameoDefinition } from '../kameos/catalogue'
-import { fighterDefinition } from '../roster'
-import type { FightSide, FightState } from '../types'
-import { fightSoundEvents, type FightSoundEvent, type FightSoundKind } from './events'
+import { fightContactStyle } from '@black-whale/clash/fightContactStyle'
+import { isKameoId, kameoDefinition } from '@black-whale/clash/kameos/catalogue'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import {
+  fightSoundEvents,
+  type FightSoundEvent,
+  type FightSoundKind,
+} from '@black-whale/clash/audio/events'
 import { matchVoiceLines, type BoardLine } from './matchVoiceLines'
 import type { VoiceLocale } from './speechSamples'
 

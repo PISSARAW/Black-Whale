@@ -3,10 +3,10 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performAttack, tickFight } from '$lib/fighting/engine'
-  import { interactWithPreparation } from '$lib/fighting/preparationSimulation'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
+  import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+  import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
   const names = {
     anchor: 'Luini · Ancrage',
     depart: 'Luini · Départ',
@@ -52,12 +52,12 @@
         right: move && side === 'player',
         left: move && side === 'opponent',
       }
-      const previous = s.voconteDoors?.lastTransit?.[side]?.frame
+      const previous = transitFrame(s)
       s = tickFight(s, side === 'player' ? input : EMPTY_INPUT, {
         dt: 1 / 60,
         opponentInput: side === 'opponent' ? input : EMPTY_INPUT,
       })
-      if (s.voconteDoors?.lastTransit?.[side]?.frame !== previous) {
+      if (transitFrame(s) !== previous) {
         move = false
         walking = false
       }
@@ -65,26 +65,7 @@
     return s
   }
   function fresh(mode: Mode, place: FightSide): FightState {
-    const id = isLuini(mode) ? 'luini' : 'voconte'
-    let s = beginFight(
-      createFight(place === 'player' ? id : 'hisoka', place === 'opponent' ? id : 'hisoka', {
-        mode: 'versus-local',
-        formatId: 'knockout',
-        environment: {
-          stageId: 'heavens-arena',
-          preparation: {
-            mode: id === 'luini' ? 'scenario' : 'duel',
-            resources: id === 'luini' ? ['rooms'] : [],
-            cohorts: [],
-          },
-        },
-      }),
-    )
-    s = {
-      ...s,
-      player: { ...s.player, x: id === 'luini' ? 20 : 22, aura: 100 },
-      opponent: { ...s.opponent, x: id === 'luini' ? 80 : 86, aura: 100 },
-    }
+    let s = positionDuel(mode, place)
     if (['depart', 'return', 'invalid'].includes(mode))
       s = frames(performAttack(s, place, 'special'), 18)
     if (mode === 'return') s = frames(performAttack(s, place, 'special'), 18)
@@ -159,6 +140,32 @@
     clearInterval(interval)
     Scene.prototype.onAfterRender = previousAfterRender
   })
+  function transitFrame(s: FightState) {
+    return s.voconteDoors?.lastTransit?.[side]?.frame
+  }
+  function positionDuel(mode: Mode, place: FightSide): FightState {
+    const id = isLuini(mode) ? 'luini' : 'voconte'
+    let s = beginFight(
+      createFight(place === 'player' ? id : 'hisoka', place === 'opponent' ? id : 'hisoka', {
+        mode: 'versus-local',
+        formatId: 'knockout',
+        environment: {
+          stageId: 'heavens-arena',
+          preparation: {
+            mode: id === 'luini' ? 'scenario' : 'duel',
+            resources: id === 'luini' ? ['rooms'] : [],
+            cohorts: [],
+          },
+        },
+      }),
+    )
+    s = {
+      ...s,
+      player: { ...s.player, x: id === 'luini' ? 20 : 22, aura: 100 },
+      opponent: { ...s.opponent, x: id === 'luini' ? 80 : 86, aura: 100 },
+    }
+    return s
+  }
 </script>
 
 <main>

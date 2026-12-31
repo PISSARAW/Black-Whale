@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { auraDistribution } from '$lib/fighting/nen'
-  import { bodyMemoryLabel } from '$lib/fighting/bodyMemory'
+  import { auraDistribution } from '@black-whale/clash/nen'
+  import { bodyMemoryLabel } from '@black-whale/clash/bodyMemory'
   import { livingPortraitTierLabel } from '$lib/fighting/perception/livingPortraitPose'
   import {
     auraBracketLabel,
@@ -9,7 +9,7 @@
     tacticalKameoEntry,
   } from '$lib/fighting/perception/opponentDossierText'
   import type { OpponentHudView } from '$lib/fighting/perception/opponentHudView'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let view: OpponentHudView

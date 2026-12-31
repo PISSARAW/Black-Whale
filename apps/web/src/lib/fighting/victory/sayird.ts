@@ -5,7 +5,7 @@ import { localToHead } from './pose'
 import { sayirdCombat } from './sayirdCombat'
 import { sayirdCamera } from './sayirdCamera'
 import { SAYIRD_COMBAT } from './sayirdTrack'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { groundVictoryActor } from './actors'
 import type { VictoryContext, VictoryDriver } from './types'
 

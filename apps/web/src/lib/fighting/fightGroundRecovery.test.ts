@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { EMPTY_INPUT } from './types'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { bodyPlan } from './fightBodyMotion'
-import { FIGHTING_ROSTER } from './roster'
-import { fightReplayHash } from './fightReplayHash'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 const distance = (a: number = 0, b: number = 0) => Math.abs(a - b)
 

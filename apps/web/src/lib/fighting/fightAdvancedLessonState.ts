@@ -1,9 +1,9 @@
-import { performMove } from './engine'
-import { setTrainingDummy } from './trainingSession'
+import { performMove } from '@black-whale/clash/engine'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
 import type { LessonId } from './fightLessons'
 import type { LessonProgress } from './fightLessonState'
 import type { AdvancedLessonId } from './fightAdvancedLessons'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 export function prepareAdvancedLesson(state: FightState, id: LessonId): FightState {
   if (id === 'anti-air') return setTrainingDummy(state, { behavior: 'jump' })

@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
-import { combatRouteAction, combatRouteInput, createCombatRouteFight } from './combatRouteFight'
-import { performTrainingAction } from './trainingAction'
-import { tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { attackData, attackTotal } from './frameData'
-import { moveForSlot } from './movesets'
-import { comboChoices } from './comboChoices'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
+import {
+  combatRouteAction,
+  combatRouteInput,
+  createCombatRouteFight,
+} from '@black-whale/clash/combatRouteFight'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { attackData, attackTotal } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 function step(state: FightState, guard = true) {
   return tickFight(state, EMPTY_INPUT, {

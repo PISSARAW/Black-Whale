@@ -1,10 +1,10 @@
 import * as T from 'three'
-import { resumeSharedContext, sharedAudioContext } from '$lib/audio/context'
-import { createMelodyVoices } from '../../../../../web/src/lib/fighting/audio/melody'
-import { createFightMix } from '../../../../../web/src/lib/fighting/audio/mixer'
-import { fightWorldX } from '../../../../../web/src/lib/fighting/fightCoordinates'
-import type { FightState } from '../../../../../web/src/lib/fighting/types'
-import type { HumanFigure } from '$lib/tour/humanFigure'
+import { resumeSharedContext, sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+import { createMelodyVoices } from '@black-whale/clash/audio/melody'
+import { createFightMix } from '@black-whale/clash/audio/mixer'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
+import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import { paint, ring } from './effectParts'
 
 function fluteAudio(initial: FightState) {

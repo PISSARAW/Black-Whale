@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import type { FutureCameraView } from '$lib/fighting/parallelFutureCamera'
   import type { CameraDetailRect } from '$lib/fighting/cinematicDetailLayout'
-  import type { FightComfort } from '$lib/fighting/fightComfort'
+  import type { FightComfort } from '@black-whale/clash/fightComfort'
   export let prediction: FutureCameraView
   export let active = true
   export let rect: CameraDetailRect

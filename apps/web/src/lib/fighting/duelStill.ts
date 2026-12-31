@@ -1,4 +1,4 @@
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 // Keep one local frame so the loading screen never needs a second WebGL renderer.
 let previous: { pair: string; image: HTMLCanvasElement } | undefined

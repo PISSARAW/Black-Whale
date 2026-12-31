@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { AnimatedHuman } from '$film/tour/humanAnimation'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 
 type Surface = { colour: number; radius: number }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ClashPvpRegistry } from './clashPvp'
 import { openClashPvpStream } from './clashPvpStream'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { decodePvpView } from '$lib/fighting/pvp/client'
 
 describe('authenticated snapshot stream', () => {

@@ -1,29 +1,25 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
 import { createPresentedModelRefresh } from './refreshPresentedModel'
-import { createFightState } from './fightState'
-import { performAuraAttack, tickFight } from './engine'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { createFightContactAlignment } from './fightContactAlignment'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightGroundContact } from './fightGroundContact'
-import { lowestFootHeight } from './fightFootContact'
-import { supportCycle } from './fightSupportCycle'
-import { fightRigOf } from './fightRig'
-import { moveForSlot } from './movesets'
-import { canStartFighterAttack } from './fighterAttacks'
-import { focusNenZone } from './nenAdvanced'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { createFightContactAlignment } from '@black-whale/clash/fightContactAlignment'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightGroundContact } from '@black-whale/clash/fightGroundContact'
+import { lowestFootHeight } from '@black-whale/clash/fightFootContact'
+import { supportCycle } from '@black-whale/clash/fightSupportCycle'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 function combo(id: FighterId, facing: 1 | -1) {
-  const ids = FIGHTING_ROSTER.map((fighter) => fighter.id)
-  const opponent = ids[(ids.indexOf(id) + 13) % ids.length]
-  let state: FightState = { ...createFightState(id, opponent), phase: 'fighting' }
-  state.player = { ...state.player, x: facing === 1 ? 44 : 50, facing }
-  state.opponent = { ...state.opponent, x: facing === 1 ? 50 : 44, facing: facing === 1 ? -1 : 1 }
+  let state = matchState(id, facing)
   const scene = new THREE.Scene()
   const make = (fighter: FightState['player']) =>
     buildFightFigure({ THREE, fighter, glow: (color) => new THREE.MeshBasicMaterial({ color }) })
@@ -92,6 +88,12 @@ function combo(id: FighterId, facing: 1 | -1) {
   let hits = 0,
     sequence = 0,
     heavyStarted = false
+  function countHits() {
+    if (state.impact && state.impact.sequence !== sequence) {
+      sequence = state.impact.sequence
+      if (state.impact.attacker === 'player' && !state.impact.blocked) hits++
+    }
+  }
   const light = moveForSlot(id, 'standingLight')!,
     heavy = moveForSlot(id, 'standingHeavy')!
   draw()
@@ -118,10 +120,7 @@ function combo(id: FighterId, facing: 1 | -1) {
       heavyStarted = state.player.attack?.moveId === heavy.id
     }
     state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, ai: false, opponentInput: EMPTY_INPUT })
-    if (state.impact && state.impact.sequence !== sequence) {
-      sequence = state.impact.sequence
-      if (state.impact.attacker === 'player' && !state.impact.blocked) hits++
-    }
+    countHits()
     draw()
   }
   return { samples, hits, heavyStarted }
@@ -147,3 +146,12 @@ it.each(FIGHTING_ROSTER.flatMap(({ id }) => ([1, -1] as const).map((facing) => (
     }
   },
 )
+
+function matchState(id: FighterId, facing: 1 | -1) {
+  const ids = FIGHTING_ROSTER.map((fighter) => fighter.id)
+  const opponent = ids[(ids.indexOf(id) + 13) % ids.length]
+  const state: FightState = { ...createFightState(id, opponent), phase: 'fighting' }
+  state.player = { ...state.player, x: facing === 1 ? 44 : 50, facing }
+  state.opponent = { ...state.opponent, x: facing === 1 ? 50 : 44, facing: facing === 1 ? -1 : 1 }
+  return state
+}

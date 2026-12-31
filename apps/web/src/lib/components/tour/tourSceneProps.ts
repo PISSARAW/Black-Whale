@@ -24,7 +24,7 @@ import { type ShipHour } from '$lib/tour/hour'
 import { type RoomDetailMode } from '$lib/tour/TierView'
 import { type NenOutcome } from '$lib/tour/nenPress'
 import type { NenCauseEntry } from '$lib/tour/nenFeedback'
-import type { Link, Space, Structure, Vec2, WallSegment } from '$lib/tour/types'
+import type { Link, Space, Structure, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 export interface Props {
   ship: Ship
   /** The deck being walked. Two-way: stairs change it from inside. */

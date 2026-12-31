@@ -1,7 +1,7 @@
 import type { Object3D } from 'three'
 import type { Apparition } from './apparitions'
 import type { RenderedApparition } from './ApparitionView'
-import { humanStateKey } from './humanFigure'
+import { humanStateKey } from '@black-whale/scene-kit/tour/humanFigure'
 
 /** Warming and live synchronisation must agree on every attribute that changes the rig. */
 export function apparitionKey(seen: Apparition, sight: string): string {

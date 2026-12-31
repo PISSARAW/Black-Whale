@@ -1,4 +1,4 @@
-import type { FightSide } from './types'
+import type { FightSide } from '@black-whale/clash/types'
 
 export interface ReplayCoachFinding {
   id: string

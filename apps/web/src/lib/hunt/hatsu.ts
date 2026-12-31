@@ -13,7 +13,7 @@ import {
   parallelFuture,
   PARALLEL_FUTURE_WINDOW_SECONDS,
 } from '@black-whale/ability-modules'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type HuntHatsuId = 'bungee-gum' | 'parallel-future' | 'dowsing-chain'
 

@@ -1,7 +1,7 @@
 import { plan, lookupQuestion, excluded, type QueryPlan } from './queries'
 import { specific } from './relations'
 import type { Claim } from './review'
-import { foldSearch, searchWords } from '$lib/search/text'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 export type Category =
   'object' | 'question' | 'person' | 'group' | 'place' | 'scene' | 'ability' | 'fact'
 export type RecordNode = {

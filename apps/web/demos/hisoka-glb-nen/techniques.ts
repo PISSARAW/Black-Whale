@@ -1,6 +1,6 @@
-import { createFightState } from '../../src/lib/fighting/fightState'
-import { advanceNen, applyAuraContext } from '../../src/lib/fighting/nen'
-import { EMPTY_INPUT, type ArcadeFighter, type FightInput } from '../../src/lib/fighting/types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { advanceNen, applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type ArcadeFighter, type FightInput } from '@black-whale/clash/types'
 
 export const TRIALS = [
   { id: 'ten', label: 'Ten', input: {} },

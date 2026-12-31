@@ -1,5 +1,5 @@
 import type { Ship, TierPlan } from './blueprint'
-import type { Doorway, Space, Structure, Tier } from './types'
+import type { Doorway, Space, Structure, Tier } from '@black-whale/scene-kit/tour/types'
 
 interface GroupOptions {
   ship: Ship

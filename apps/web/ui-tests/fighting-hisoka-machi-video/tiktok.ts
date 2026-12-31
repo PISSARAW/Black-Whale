@@ -1,3 +1,4 @@
+import type { FightState } from '@black-whale/clash/types'
 import { jCombo } from '../../demos/fighting-combo-edit/jCombo'
 import { createHisokaMachiAudioStates, recordElasticCombo } from './demo'
 
@@ -36,18 +37,12 @@ export function buildTikTok() {
     return states.map((state, age) => {
       const before = states[age - 1]
       const hit = state.impact
-      const contact = Boolean(
-        age > 0 &&
-        hit &&
-        !hit.blocked &&
-        hit.damage > 0 &&
-        hit.sequence !== before?.impact?.sequence,
-      )
+      const contact = newContact(hit, before, age)
       if (contact) {
         lastContact = age
         cues.push({
           at: start + age,
-          kind: states === elastic && age === execution ? 'final' : hit?.critical ? 'crit' : 'hit',
+          kind: cueKind(states === elastic && age === execution, hit),
         })
       }
       const special = state.player.attack?.moveId
@@ -64,4 +59,14 @@ export function buildTikTok() {
     })
   })
   return { frames, cuts, cues, comboHits: normal.hits, signatureFrames: elastic.length }
+}
+
+function cueKind(final: boolean, hit: FightState['impact']) {
+  return final ? 'final' : hit?.critical ? 'crit' : 'hit'
+}
+function newContact(hit: FightState['impact'], before: FightState | undefined, age: number) {
+  const contact = Boolean(
+    age > 0 && hit && !hit.blocked && hit.damage > 0 && hit.sequence !== before?.impact?.sequence,
+  )
+  return contact
 }

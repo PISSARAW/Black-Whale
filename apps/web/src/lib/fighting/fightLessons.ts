@@ -1,7 +1,7 @@
 import { NEN_COMBAT_LESSONS, type NenCombatLessonId } from './nenCombat/lessons'
 import { FOUNDATION_LESSONS, type FoundationLessonId } from './fightFoundationLessons'
 import { ADVANCED_FIGHT_LESSONS, type AdvancedLessonId } from './fightAdvancedLessons'
-import type { FighterId } from './types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export type LessonId =
   | FoundationLessonId

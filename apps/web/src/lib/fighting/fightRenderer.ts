@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import { fightGraphics, type FightGraphics } from './fightGraphics'
+import { fightGraphics, type FightGraphics } from '@black-whale/clash/fightGraphics'
 import { reuseFightRenderMatrices } from './fightRenderMatrices'
 
 export function createFightRenderer(

@@ -1,8 +1,8 @@
 import { socialMotion } from './passengerLife'
 import type * as Three from 'three'
 import { crowdVariant, passengerRig, type PassengerRig } from './crowdRig'
-import { HUMAN_LOD_DISTANCE } from './humanFigure'
-import { WALK_STRIDE_SECONDS, WALK_STRIDE_METRES } from './humanWalk'
+import { HUMAN_LOD_DISTANCE } from '@black-whale/scene-kit/tour/humanFigure'
+import { WALK_STRIDE_SECONDS, WALK_STRIDE_METRES } from '@black-whale/scene-kit/tour/humanWalk'
 import { PASSENGER_STRIDE_METRES, type Passenger } from './crowdFlow'
 
 type Engine = typeof Three

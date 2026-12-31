@@ -1,4 +1,9 @@
-import { type Graph, hatsuAudioGraph, midiToHz, voice } from './mixer'
+import {
+  type Graph,
+  hatsuAudioGraph,
+  midiToHz,
+  voice,
+} from '@black-whale/scene-kit/audio/ambient/mixer'
 
 /**
  * Bonolenov's battle music.

@@ -1,10 +1,10 @@
 import * as T from 'three'
 import { casinoStage, seated } from '../fighting-tserriednich-hisoka/casino'
 import { podCabinStage } from '../without-you-opening/podFarewellSet'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { actor, cameraTrack, interior, pointLight, receiveLight, stage } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 import { handMatch, handView, reachingHand } from './suiteOpening'
 import { refectory } from './shipLowerDeck'
 

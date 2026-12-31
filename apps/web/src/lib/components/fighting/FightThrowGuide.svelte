@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { throwPerformanceFor } from '$lib/fighting/throws/catalogue'
-  import { SUPER_THROW_COST } from '$lib/fighting/superThrow'
-  import type { FighterId } from '$lib/fighting/types'
+  import { throwPerformanceFor } from '@black-whale/clash/throws/catalogue'
+  import { SUPER_THROW_COST } from '@black-whale/clash/superThrow'
+  import type { FighterId } from '@black-whale/clash/types'
   export let fighterId: FighterId
   export let language: 'fr' | 'en'
   $: normal = throwPerformanceFor(fighterId, false)

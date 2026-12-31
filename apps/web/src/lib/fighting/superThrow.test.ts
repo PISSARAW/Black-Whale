@@ -1,18 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, performThrow, tickFight } from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData } from './frameData'
-import { applyAuraContext } from './nen'
-import { confirmedThrow } from './throwCinematic'
-import { SUPER_THROW_COST } from './superThrow'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
-import { packReplayInput } from './fightReplayInput'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performThrow,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { SUPER_THROW_COST } from '@black-whale/clash/superThrow'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
 import { applyReplayCommand } from './fightReplayCommands'
 import { applyPvpCommand } from './pvp/commands'
-import { fightReplayHash } from './fightReplayHash'
-import { performTrainingAction } from './trainingAction'
-import { toggleChrolloBookmark } from './chrolloBook'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
 
 const aura = { ...EMPTY_INPUT, aura: true }
 function duel(id: FighterId = 'hisoka', side: FightSide = 'player'): FightState {

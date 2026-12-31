@@ -1,13 +1,16 @@
 import * as T from 'three'
-import { drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
-import { humanHandRig } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { contactPatch } from '../../../succession-opening/onirique/contact'
-import { buildFounder, buildSupporting } from '../../meteor-city/cast/castModel'
-import { foundersKuroro } from '../../meteor-city/cast/foundersKuroro'
+import {
+  buildFounder,
+  buildSupporting,
+} from '../../../../src/lib/scenery/meteor-city/cast/castModel'
+import { foundersKuroro } from '../../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
 import { namedSupporting } from '../../meteor-city/cast/namedSupporting'
-import { buildChurchApproach } from '../../meteor-city/churchApproach'
+import { buildChurchApproach } from '../../../../src/lib/scenery/meteor-city/churchApproach'
 import { placeKuroroFoot } from '../../meteor-city/kuroroFootPlacement'
 import { addInvitationActor } from '../../meteor-city/openingInvitationStreet'
 import { dressScreeningRizole } from '../../meteor-city/openingScreeningWelcome'

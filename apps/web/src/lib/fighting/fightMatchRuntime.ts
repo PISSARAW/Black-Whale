@@ -1,19 +1,24 @@
 import type { FightReadingLimit } from './readingLimit'
-import { panelReplayCommand } from './fightReplayPanels'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { trackEvent } from '$lib/analytics/client'
-import { fightReplayHash } from './fightReplayHash'
-import { FIXED_STEP } from './fightClock'
-import { fightAcceptsCommands } from './fightOutcome'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { fightAcceptsCommands } from '@black-whale/clash/fightOutcome'
 import { applyReplayCommand } from './fightReplayCommands'
-import { packReplayInput, unpackReplayInput } from './fightReplayInput'
+import { packReplayInput, unpackReplayInput } from '@black-whale/clash/fightReplayInput'
 import { createFightReplayController } from './fightReplayController'
 import { createResponseDiagnostics } from './fightResponseDiagnostics'
-import { tickFight, performAuraAttack } from './engine'
-import { performFuturePerceptionAction } from './futurePerception'
-import { performArsenalAction } from './arsenalExecution'
+import { tickFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performFuturePerceptionAction } from '@black-whale/clash/futurePerception'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
 import { createQwenDuel, type QwenDuel } from './qwen/duel'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
-import type { ReplayCommand, ReplayPacket } from './fightReplayTypes'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
+import type { ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 import type { CareerTracker } from './career/runtime'
 
 interface Queued {

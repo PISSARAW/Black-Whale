@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { equippedDolphin } from './dolphinBorrowing'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { displayedDocumentText } from './paperTexture'
-import { TEXTURE_SURPRISE_COST } from './textureSurpriseMask'
+import { createFight } from '@black-whale/clash/engine'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { displayedDocumentText } from '@black-whale/clash/paperTexture'
+import { TEXTURE_SURPRISE_COST } from '@black-whale/clash/textureSurpriseMask'
 import {
   paperSetup,
   paperCommand,
@@ -17,7 +17,7 @@ import {
   note,
   paperId,
 } from './paperDocumentTestSetup'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 function loanSetup(): FightState {
   const state = paperSetup('chrollo', 'kurapika')

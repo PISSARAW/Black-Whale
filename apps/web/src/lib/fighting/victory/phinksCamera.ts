@@ -2,7 +2,7 @@ import { Vector3 } from 'three'
 import { victoryShot } from './camera'
 import { focusVictoryFilm } from './victoryFilmLens'
 import { victimTorso } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   PHINKS_CONTACT,
   PHINKS_DEBRIS_HIT,

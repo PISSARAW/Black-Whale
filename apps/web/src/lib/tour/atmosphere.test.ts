@@ -21,10 +21,10 @@ import {
   roomVolume,
   settleDensity,
   slapDelay,
-} from './atmosphere'
+} from '@black-whale/scene-kit/tour/atmosphere'
 import { buildShip } from './blueprint'
 import { BOB_RISE, STRIDE, WALK_SPEED, bobOf, stepsIn } from './navigation'
-import type { Space, Tier } from './types'
+import type { Space, Tier } from '@black-whale/scene-kit/tour/types'
 
 const tier: Tier = {
   id: 'test',

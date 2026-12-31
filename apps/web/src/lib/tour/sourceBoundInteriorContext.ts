@@ -1,7 +1,7 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import type { TourDetailTag } from './detailTag'
 import type { SourceBoundInteriorStyle } from './sourceBoundInteriorStyles'
-import type { Space, Structure, Vec2 } from './types'
+import type { Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { SOLDIERS_QUARTERS } from './royalArmyRoomsStyle'
 
 export interface SourceBoundBounds {

@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 import { get } from 'svelte/store'
 import { PerspectiveCamera } from 'three'
-import { createFight, beginFight } from '../engine'
-import { FIGHTING_ROSTER } from '../roster'
+import { createFight, beginFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { createIntroPlayback, introShot, type IntroFrame } from './introPlayback'
 import { introBodyPlan } from './introMotion'
 import { applyPresentationCamera } from './introCamera'
 import { introDialogue, RIVAL_VOICE_ATLAS, RIVAL_VOICE_SAMPLE_RATE } from './introDialogue'
 import { introSpeechCue } from '../audio/introSpeech'
-import { COMBAT_VOICE_RATES } from '../audio/settings'
+import { COMBAT_VOICE_RATES } from '@black-whale/clash/audio/settings'
 import { RIVALS, rivalKey } from './rivals'
 
 const full = { enabled: true, mode: 'full' as const }

@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { advanceAiCadence } from './aiCadence'
-import { beginFight, createFight, tickFight } from './engine'
-import { FIXED_STEP } from './frameData'
-import { interpolatedPosition } from './fightInterpolation'
+import { advanceAiCadence } from '@black-whale/clash/aiCadence'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/frameData'
+import { interpolatedPosition } from '@black-whale/clash/fightInterpolation'
 import {
   JUMP_SPEED,
   jumpProgress,
   LANDING_FRAMES,
   motionOf,
   PREJUMP_FRAMES,
-} from './fighterMovement'
-import { physicalCombatProfileFor } from './physicalCombatProfiles'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+} from '@black-whale/clash/fighterMovement'
+import { physicalCombatProfileFor } from '@black-whale/clash/physicalCombatProfiles'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 const frame = (state: FightState, input: Partial<FightInput> = {}) =>
   tickFight(state, { ...EMPTY_INPUT, ...input }, FIXED_STEP + 1e-9)

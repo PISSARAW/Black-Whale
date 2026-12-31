@@ -1,9 +1,20 @@
-import { MAX_REVERB, MIN_REVERB, impulseResponse, slapDelay } from '$lib/tour/atmosphere'
+import {
+  MAX_REVERB,
+  MIN_REVERB,
+  impulseResponse,
+  slapDelay,
+} from '@black-whale/scene-kit/tour/atmosphere'
 import type { HeardNeighbour, RoomSoundProfile } from '$lib/tour/roomSound'
 
-import { listenerNow } from '../space'
-import { orientEnvironment, settleEnvironment } from './environment'
-import { orientRoomAmbience, settleRoomAmbience } from './roomAmbience'
+import { listenerNow } from '@black-whale/scene-kit/audio/space'
+import {
+  orientEnvironment,
+  settleEnvironment,
+} from '@black-whale/scene-kit/audio/steps/environment'
+import {
+  orientRoomAmbience,
+  settleRoomAmbience,
+} from '@black-whale/scene-kit/audio/steps/roomAmbience'
 import {
   CROSSFADE,
   currentFacing,
@@ -11,7 +22,7 @@ import {
   currentRoomKey,
   setCurrentDeckElevation,
   setCurrentRoomKey,
-} from './graph'
+} from '@black-whale/scene-kit/audio/steps/graph'
 
 /**
  * A hash of the room's name, so its impulse response is the same every visit.

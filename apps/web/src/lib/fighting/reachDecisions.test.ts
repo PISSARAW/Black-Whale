@@ -1,10 +1,14 @@
 import { expect, it } from 'vitest'
 import { duel, checkOpenings } from './openingTestCases'
-import { encounterChoices, encounterNen, encounterStep } from './encounterDecisions'
-import { encounterTiming } from './encounterRhythm'
-import { motionOf } from './fighterMovement'
-import { FIRST_ARSENAL_AI } from './arsenalAiFirst'
-import { SENSE_BITS } from './saiyuSenses'
+import {
+  encounterChoices,
+  encounterNen,
+  encounterStep,
+} from '@black-whale/clash/encounterDecisions'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { FIRST_ARSENAL_AI } from '@black-whale/clash/arsenalAiFirst'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
 
 const group = ['franklin', 'saiyu', 'shizuku', 'gel', 'leorio'] as const
 checkOpenings(group)

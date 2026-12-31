@@ -1,10 +1,10 @@
-import { attackData } from './frameData'
+import { attackData } from '@black-whale/clash/frameData'
 import {
   REST_CAMERA_ACCENT,
   strikeCameraAccent,
   type CombatCameraAccent,
 } from './combatCameraAccent'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 const other = (side: FightSide): FightSide => (side === 'player' ? 'opponent' : 'player')
 

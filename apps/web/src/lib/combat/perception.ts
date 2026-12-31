@@ -19,18 +19,7 @@ export function readAura(observer: FighterState, target: FighterState): AuraRead
       observer.position[0] - target.position[0],
       observer.position[1] - target.position[1],
     ) <= observer.en
-  if (!observer.gyo) {
-    return {
-      guard: null,
-      koZone: null,
-      ken: target.ken,
-      concealed: target.in,
-      intentZone: target.in ? null : (target.intent?.zone ?? null),
-      intentRemaining: target.in ? null : (target.intent?.remaining ?? null),
-      feintZone: target.in ? null : target.feint,
-      presenceDetected: !target.in || inEn,
-    }
-  }
+  if (!observer.gyo) return unaidedReading(target, inEn)
   return {
     guard: target.guard,
     koZone: target.ko?.zone ?? null,
@@ -40,5 +29,19 @@ export function readAura(observer: FighterState, target: FighterState): AuraRead
     intentRemaining: target.intent?.remaining ?? null,
     feintZone: target.feint,
     presenceDetected: true,
+  }
+}
+
+function unaidedReading(target: FighterState, inEn: boolean): AuraReading {
+  const intent = target.in ? null : target.intent
+  return {
+    guard: null,
+    koZone: null,
+    ken: target.ken,
+    concealed: target.in,
+    intentZone: intent?.zone ?? null,
+    intentRemaining: intent?.remaining ?? null,
+    feintZone: target.in ? null : target.feint,
+    presenceDetected: !target.in || inEn,
   }
 }

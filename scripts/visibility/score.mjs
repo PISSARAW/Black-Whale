@@ -12,7 +12,7 @@ export function validUrl(value) {
     !/^\/(?:fr\/)?greed-island(?:\/|$)/.test(url.pathname)
   )
 }
-function validate(row, targets) {
+function validateIdentity(row, targets) {
   if (
     !targets.has(row.id) ||
     !row.service?.trim() ||
@@ -20,15 +20,26 @@ function validate(row, targets) {
     new Date(row.date).toISOString().slice(0, 10) !== row.date
   )
     throw Error('Invalid observation identity')
+}
+
+function validateSearchResult(row) {
+  if (row.rank === null && row.url === null) return
+  if (!Number.isSafeInteger(row.rank) || row.rank < 1 || !row.url)
+    throw Error('Expected a positive rank and URL, or two nulls')
+}
+
+function validateCitation(row) {
+  if (row.supported === null && row.url) return
+  if (typeof row.supported !== 'boolean' || (row.supported && !row.url))
+    throw Error('Expected a reviewed citation or explicit absence')
+}
+
+function validate(row, targets) {
+  validateIdentity(row, targets)
   if (!['search', 'ai'].includes(row.kind)) throw Error('Expected search or ai')
   if (row.url !== null && !validUrl(row.url)) throw Error('Invalid Black Whale link')
-  if (row.kind === 'search') {
-    if (row.rank === null && row.url === null) return
-    if (!Number.isSafeInteger(row.rank) || row.rank < 1 || !row.url)
-      throw Error('Expected a positive rank and URL, or two nulls')
-  } else if (row.supported === null && row.url) return
-  else if (typeof row.supported !== 'boolean' || (row.supported && !row.url))
-    throw Error('Expected a reviewed citation or explicit absence')
+  if (row.kind === 'search') validateSearchResult(row)
+  else validateCitation(row)
 }
 
 function targetCount(items, target, kind) {
@@ -39,6 +50,18 @@ function targetCount(items, target, kind) {
       (kind !== 'search' || t.country === target.country),
   ).length
 }
+function recordObservation(group, row) {
+  group.observed++
+  if (row.kind === 'search') {
+    if (row.rank === 1) group.first++
+    if (row.rank !== null && row.rank <= 10) group.top10++
+  } else {
+    if (row.url) group.linked++
+    if (row.supported) group.supported++
+    if (row.supported === null) group.pendingReview++
+  }
+}
+
 export function score(rows, items = panel) {
   const targets = new Map(items.map((item) => [item.id, item]))
   const groups = new Map()
@@ -61,15 +84,7 @@ export function score(rows, items = panel) {
         ? { first: 0, top10: 0 }
         : { linked: 0, supported: 0, pendingReview: 0 }),
     }
-    group.observed++
-    if (row.kind === 'search') {
-      if (row.rank === 1) group.first++
-      if (row.rank !== null && row.rank <= 10) group.top10++
-    } else {
-      if (row.url) group.linked++
-      if (row.supported) group.supported++
-      if (row.supported === null) group.pendingReview++
-    }
+    recordObservation(group, row)
     groups.set(groupId, group)
   }
   return [...groups.values()].sort((a, b) => a.date.localeCompare(b.date))

@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { makeMangaGrafino } from '../models/manga-villains'
 import type { Actor, block, gestureHand, Mouths, show } from './tokyoland'
 import { makeTrapSet, pitX, pitZ, playPaint } from './tokyoland-trap-set'

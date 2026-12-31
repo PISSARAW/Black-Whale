@@ -1,6 +1,6 @@
 import { floorOf, spaceAt, type TierPlan } from './blueprint'
 import { pointInPolygon, STEP_UP, structureFootprint } from './geometry'
-import type { Doorway, Space, Vec2 } from './types'
+import type { Doorway, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** A deliberate arrival on a resting platform stands on its top, never inside it.
  * Suspended galleries remain a separate level reached through their stairs. */

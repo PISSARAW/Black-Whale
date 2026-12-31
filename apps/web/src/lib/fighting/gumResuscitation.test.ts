@@ -1,16 +1,20 @@
-import { toggleEmperorTime } from './kurapikaActions'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, tickFight } from './engine'
-import { performArsenalCommand, arsenalOptions, validArsenalCommand } from './retrospectiveArsenal'
-import { recordFightDeath, type FightDeathCause } from './fightDeaths'
-import { resolveFightOutcome } from './fightOutcome'
-import { physicalBodyKey } from './fightBodyIdentity'
-import { GUM_RESUSCITATION_FRAMES } from './gumResuscitationRules'
-import { encodeFightSnapshot, decodeFightSnapshot } from './fightReplaySnapshot'
-import { fightReplayHash } from './fightReplayHash'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { AsphyxiaCertificate } from './gumResuscitationTypes'
+import { beginFight, createFight, nextRound, tickFight } from '@black-whale/clash/engine'
+import {
+  performArsenalCommand,
+  arsenalOptions,
+  validArsenalCommand,
+} from '@black-whale/clash/retrospectiveArsenal'
+import { recordFightDeath, type FightDeathCause } from '@black-whale/clash/fightDeaths'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { physicalBodyKey } from '@black-whale/clash/fightBodyIdentity'
+import { GUM_RESUSCITATION_FRAMES } from '@black-whale/clash/gumResuscitationRules'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { AsphyxiaCertificate } from '@black-whale/clash/gumResuscitationTypes'
 
 function setup(side: FightSide = 'player', scene = false): FightState {
   return beginFight(

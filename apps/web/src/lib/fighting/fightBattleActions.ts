@@ -1,8 +1,8 @@
-import type { AttackKind, FightInput, FightSide, FightState } from './types'
-import type { ReplayCommand } from './fightReplayTypes'
+import type { AttackKind, FightInput, FightSide, FightState } from '@black-whale/clash/types'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 import type { LessonId } from './fightLessons'
-import type { BlinkyCommand, BlinkyTarget } from './blinky'
-import type { TrainingPosition } from './trainingTypes'
+import type { BlinkyCommand, BlinkyTarget } from '@black-whale/clash/blinky'
+import type { TrainingPosition } from '@black-whale/clash/trainingTypes'
 
 export interface FightBattleActions {
   attack: (kind: AttackKind) => void

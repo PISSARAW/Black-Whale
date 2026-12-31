@@ -37,30 +37,24 @@ function isReplay(value: unknown): boolean {
   const version = (value as { version?: number }).version
   return (
     (version === ARENA_REPLAY_VERSION || version === 1) &&
-    typeof replay.tickRate === 'number' &&
-    replay.tickRate > 0 &&
-    typeof replay.ticks === 'number' &&
-    replay.ticks >= 0 &&
-    Boolean(replay.setup?.terrain?.id) &&
-    ['counter', 'binder', 'artillery', 'deceiver'].includes(replay.doctrine ?? '') &&
-    ['initiate', 'fighter', 'master'].includes(replay.difficulty ?? '') &&
+    validDuration(replay) &&
+    validSetup(replay) &&
     (version === 1 || validMatch(replay.match)) &&
-    Array.isArray(replay.commands) &&
-    replay.commands.every(validCommand) &&
+    validCommands(replay.commands) &&
     typeof replay.checksum === 'string'
   )
 }
 
 function validMatch(match: ArenaReplay['match'] | undefined): boolean {
+  if (!match) return false
   return (
-    Boolean(match) &&
     validObjective(match) &&
     ['first-to-three', 'survival', 'forced-mastery', 'sudden-death'].includes(
-      match?.formatId ?? '',
+      match.formatId ?? '',
     ) &&
-    typeof match?.opponentId === 'string' &&
-    (match?.challengeId === null || typeof match?.challengeId === 'string') &&
-    (match?.missionId === null || typeof match?.missionId === 'string')
+    typeof match.opponentId === 'string' &&
+    (match.challengeId === null || typeof match.challengeId === 'string') &&
+    (match.missionId === null || typeof match.missionId === 'string')
   )
 }
 
@@ -80,4 +74,25 @@ function validCommand(command: ArenaReplay['commands'][number]): boolean {
     typeof command.action === 'object' &&
     typeof command.action.type === 'string'
   )
+}
+
+function validDuration(replay: Partial<ArenaReplay>) {
+  return (
+    typeof replay.tickRate === 'number' &&
+    replay.tickRate > 0 &&
+    typeof replay.ticks === 'number' &&
+    replay.ticks >= 0
+  )
+}
+
+function validSetup(replay: Partial<ArenaReplay>) {
+  return (
+    Boolean(replay.setup?.terrain?.id) &&
+    ['counter', 'binder', 'artillery', 'deceiver'].includes(replay.doctrine ?? '') &&
+    ['initiate', 'fighter', 'master'].includes(replay.difficulty ?? '')
+  )
+}
+
+function validCommands(commands: ArenaReplay['commands'] | undefined) {
+  return Array.isArray(commands) && commands.every(validCommand)
 }

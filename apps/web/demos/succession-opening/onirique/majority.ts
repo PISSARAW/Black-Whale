@@ -1,11 +1,11 @@
 import * as T from 'three'
 import { settleOn, contactPatch } from './contact'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanHandRig } from '$lib/tour/humanHandRig'
-import { SILENT_MAJORITY_PALETTE } from '$lib/tour/silentMajorityPalette'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { SILENT_MAJORITY_PALETTE } from '@black-whale/scene-kit/tour/silentMajorityPalette'
 import { box, flat, receiveLight } from '../stage'
 import { cast, dream, ease, framed, hand, light, mix, motes, room } from './sets'
-import type { Point } from '../../kakin-princes/shots'
+import type { Point } from '../../../src/lib/scenery/princes/shots'
 
 export const chalkMatch = {
   left: -0.72,

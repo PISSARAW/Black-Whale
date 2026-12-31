@@ -1,6 +1,6 @@
 import type { RequestHandler } from '@sveltejs/kit'
 import { prisma } from '$lib/server/db'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 
 /**
  * Liveness *and* readiness: every page of this site is a database read, so a web

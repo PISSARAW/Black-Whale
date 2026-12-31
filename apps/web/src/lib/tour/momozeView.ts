@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressMomozeArchitecture } from './momozeArchitecture'
 import { dressMomozeFurniture } from './momozeFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const MOMOZE_PREFIX = 'tier-1-royal-residential-sector-room-1012'
 export const MOMOZE_BEDROOM = `${MOMOZE_PREFIX}-bedroom`

@@ -1,5 +1,5 @@
 import { clashCareer } from './profile'
-import { decodeFightSnapshot } from '../fightReplaySnapshot'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
 import type { PvpView } from '../pvp/types'
 import { validPractice } from './storage'
 

@@ -6,7 +6,7 @@
  * just for depth (by setting `DEPTH_PACKING` to 0).
  */
 import type * as Three from 'three'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 
 export interface DepthOfFieldPassOptions {
   camera: Three.PerspectiveCamera

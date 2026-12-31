@@ -1,11 +1,11 @@
 import { get, writable } from 'svelte/store'
-import { tickFight } from '../engine'
+import { tickFight } from '@black-whale/clash/engine'
 import { applyReplayCommand } from '../fightReplayCommands'
-import { fightAcceptsCommands } from '../fightOutcome'
-import { FIXED_STEP } from '../fightClock'
-import { EMPTY_INPUT, type FightInput, type FightState } from '../types'
-import type { ReplayCommand } from '../fightReplayTypes'
-import { soloEncounter } from './catalogue'
+import { fightAcceptsCommands } from '@black-whale/clash/fightOutcome'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import { soloEncounter } from '@black-whale/clash/solo/catalogue'
 import { createSoloFight } from './setup'
 import { initialSoloObjective } from './objectives'
 import { driveSoloOpponent } from './opponent'
@@ -17,7 +17,7 @@ import {
   completedSoloSave,
   type SoloStorage,
 } from './storage'
-import type { SoloSession, SoloRun } from './types'
+import type { SoloSession, SoloRun } from '@black-whale/clash/solo/types'
 
 export function createSoloController(options: { storage?: SoloStorage } = {}) {
   const value = writable({

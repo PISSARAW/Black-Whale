@@ -1,15 +1,19 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { readNenCommitment, prioritiseCommitmentPunish, withNenCommitment } from './nenCommitment'
-import { focusNenZone } from './nenAdvanced'
-import { advanceNenTransfer } from './nenTransfer'
-import { attackData, attackTotal } from './frameData'
-import { createNenConcentrationScene } from './nenConcentrationScene'
-import { buildFightFigure } from './fighterFigure'
-import { fighterAuraHex } from './auraColours'
-import type { BodyPlan } from './fightPose'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  readNenCommitment,
+  prioritiseCommitmentPunish,
+  withNenCommitment,
+} from '@black-whale/clash/nenCommitment'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { advanceNenTransfer } from '@black-whale/clash/nenTransfer'
+import { attackData, attackTotal } from '@black-whale/clash/frameData'
+import { createNenConcentrationScene } from '@black-whale/clash/nenConcentrationScene'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
 
 it.each(FIGHTING_ROSTER.map(({ id }) => id))(
   '%s exposes only current public commitment and keeps its contact pose',

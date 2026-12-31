@@ -2,10 +2,10 @@ import { Mesh, Raycaster, Vector3 } from 'three'
 import type { VictoryContext } from './types'
 import { groundVictoryActor } from './actors'
 import { visibleVictoryBounds } from './bodyBounds'
-import { drawFightFace, fightFaceRig } from '../fightExpressionRig'
-import { REST_FACE } from '../fightExpressions'
+import { drawFightFace, fightFaceRig } from '@black-whale/clash/fightExpressionRig'
+import { REST_FACE } from '@black-whale/clash/fightExpressions'
 import { localToHead, reachVictoryHand, turnVictoryChest } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import timing from './bonolenovTiming.json'
 
 const X = new Vector3(1, 0, 0)

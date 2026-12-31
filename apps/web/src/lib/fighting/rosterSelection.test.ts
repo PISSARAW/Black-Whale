@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHTING_ROSTER } from './roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { groupedFightingRoster, randomDuel, randomFighter, ROSTER_GROUPS } from './rosterSelection'
 
 describe('fighting roster selection', () => {

@@ -10,6 +10,15 @@ import { createFreePlay } from './freePlay'
 type AuditNode = { state: BayState; facts: string[]; path: BayEntity[] }
 const profiles = Object.keys(voyageHatsuExercises).filter((id) => id !== 'blinky')
 
+function applyEffect(state: BayState, binding: Binding) {
+  const effect = binding.action.outcomes?.[0]?.effect ?? binding.action.effect
+  const nextState = { ...state }
+  for (const [field, value] of Object.entries(effect)) {
+    if (Object.hasOwn(nextState, field)) Object.assign(nextState, { [field]: value })
+  }
+  return nextState
+}
+
 function discoverRoutes(exercise: Exercise) {
   const initial = createHatsuBay(exercise)
   const rules = exercise.bindings!
@@ -29,11 +38,7 @@ function discoverRoutes(exercise: Exercise) {
       if (!routes.has(binding)) routes.set(binding, nextPath)
       if (routes.size === rules.length) return routes
       current.apply(binding)
-      const effect = binding.action.outcomes?.[0]?.effect ?? binding.action.effect
-      const nextState = { ...state }
-      for (const [field, value] of Object.entries(effect)) {
-        if (Object.hasOwn(nextState, field)) Object.assign(nextState, { [field]: value })
-      }
+      const nextState = applyEffect(state, binding)
       queue.push({ state: nextState, facts: current.facts(), path: nextPath })
     }
   }
@@ -45,6 +50,34 @@ function settle(game: HatsuBay) {
   expect(game.pending).toBeUndefined()
 }
 
+function verifyEffect(game: HatsuBay, rule: Binding, effect: Binding['action']['effect']) {
+  for (const [key, value] of Object.entries(effect)) {
+    if (key === 'obstruction' && game.world.systems.ignition) {
+      expect(game.world.systems.obstruction).toBeCloseTo(
+        Math.max(0, Number(value) - game.world.systems.ignition * 0.2 * BUNGEE_STEP),
+        8,
+      )
+    } else if (Object.hasOwn(game.world.systems, key))
+      expect(game.world.systems[key as keyof BayState], rule.action.label[1]).toBe(value)
+  }
+}
+
+function verifyOutcomes(exercise: Exercise, rule: Binding, route: BayEntity[]) {
+  const outcomes = rule.action.outcomes ?? [undefined]
+  for (const [index, outcome] of outcomes.entries()) {
+    let draw = 0
+    const game = createHatsuBay(exercise, () => draw)
+    for (const [step, target] of route.entries()) {
+      if (step === route.length - 1) draw = (index + 0.5) / outcomes.length
+      expect(game.cast(target), `${route.join(' → ')} / ${rule.action.label[1]}`).toBe(true)
+      settle(game)
+    }
+    expect(game.notice).toEqual(rule.action.retry ?? outcome?.notice ?? rule.action.label)
+    verifyEffect(game, rule, outcome?.effect ?? rule.action.effect)
+    expect(Object.values(game.world.boat).every(Number.isFinite)).toBe(true)
+  }
+}
+
 describe('Catalogue target permutations', () => {
   it.each(profiles)('%s has a reachable route for every authored target reaction', (id) => {
     const exercise = voyageHatsuExercise(id)!
@@ -53,27 +86,7 @@ describe('Catalogue target permutations', () => {
     expect(missing.map(({ target, action }) => `${target} / ${action.label[1]}`)).toEqual([])
 
     for (const [rule, route] of routes) {
-      const outcomes = rule.action.outcomes ?? [undefined]
-      for (const [index, outcome] of outcomes.entries()) {
-        let draw = 0
-        const game = createHatsuBay(exercise, () => draw)
-        for (const [step, target] of route.entries()) {
-          if (step === route.length - 1) draw = (index + 0.5) / outcomes.length
-          expect(game.cast(target), `${route.join(' → ')} / ${rule.action.label[1]}`).toBe(true)
-          settle(game)
-        }
-        expect(game.notice).toEqual(rule.action.retry ?? outcome?.notice ?? rule.action.label)
-        for (const [key, value] of Object.entries(outcome?.effect ?? rule.action.effect)) {
-          if (key === 'obstruction' && game.world.systems.ignition) {
-            expect(game.world.systems.obstruction).toBeCloseTo(
-              Math.max(0, Number(value) - game.world.systems.ignition * 0.2 * BUNGEE_STEP),
-              8,
-            )
-          } else if (Object.hasOwn(game.world.systems, key))
-            expect(game.world.systems[key as keyof BayState], rule.action.label[1]).toBe(value)
-        }
-        expect(Object.values(game.world.boat).every(Number.isFinite)).toBe(true)
-      }
+      verifyOutcomes(exercise, rule, route)
     }
   })
 })

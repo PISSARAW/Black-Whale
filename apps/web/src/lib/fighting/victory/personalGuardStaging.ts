@@ -3,7 +3,7 @@ import type { VictoryActor, VictoryContext } from './types'
 import { reachCinematicHand } from './arm'
 import { groundVictoryActor } from './actors'
 import { localToHead } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function knees(actor: VictoryActor, bend: number) {
   for (const side of ['left', 'right']) {

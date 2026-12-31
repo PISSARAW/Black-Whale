@@ -1,5 +1,5 @@
-import { motionOf } from '../../src/lib/fighting/fighterMovement'
-import type { FightInput, FightSide, MoveSlot } from '../../src/lib/fighting/types'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import type { FightInput, FightSide, MoveSlot } from '@black-whale/clash/types'
 import { Showcase } from './timeline'
 
 export class ContinuousDirector extends Showcase {

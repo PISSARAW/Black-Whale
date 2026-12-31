@@ -1,5 +1,5 @@
-import type { AnimatedHuman } from './humanAnimation'
-import type { Space, SpaceCategory } from './types'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { Space, SpaceCategory } from '@black-whale/scene-kit/tour/types'
 
 type Activity = 'round' | 'check' | 'service' | 'rest' | 'observe' | 'listen'
 const activity: Record<SpaceCategory, Activity> = {

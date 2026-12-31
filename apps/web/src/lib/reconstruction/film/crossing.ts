@@ -1,6 +1,6 @@
 import { theShip } from '$lib/tour/blueprint'
 import { distance, passengerFloorRoute } from '$lib/tour/floorRoute'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { offset, heading } from './blocking'
 import { clamp } from './model'
 import type { Stop } from './itinerary'

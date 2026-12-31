@@ -8,7 +8,7 @@ import {
   Vector3,
 } from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 export function createKallutoTaunt() {
   const root = new Group()

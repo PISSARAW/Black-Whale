@@ -1,21 +1,33 @@
 import * as THREE from 'three'
-import { aiai, antokiba, lakeOverlook, limeiro, masadora, shiso, type Point } from '../geography'
+import {
+  aiai,
+  antokiba,
+  lakeOverlook,
+  limeiro,
+  masadora,
+  shiso,
+  type Point,
+} from '@black-whale/island-kit/geography'
 import { mapPlaces, places } from '../island'
-import { offset } from '../placeLayout'
-import { worldTrails } from '../worldPassages'
-import { sectorEntrances } from '../sectorEntrances'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { worldTrails } from '@black-whale/island-kit/worldPassages'
+import { sectorEntrances } from '@black-whale/island-kit/sectorEntrances'
 import { rockyOutcrops } from '../rockyOutcrops'
 import { coastDistance } from '../terrainField'
 import { dock } from '../portDock'
 import { fountainCenter } from '../terrainModels'
-import { buildElenaRipples, buildQuay, sailboat } from './atlasPlaces/bureau-quai-tour-elena'
-import { buildHeartBalloon } from './atlasPlaces/aiai'
+import {
+  buildElenaRipples,
+  buildQuay,
+  sailboat,
+} from '@black-whale/island-kit/three/atlasPlaces/bureau-quai-tour-elena'
+import { buildHeartBalloon } from '@black-whale/island-kit/three/atlasPlaces/aiai'
 import { build as buildFountainSquare } from './atlasPlaces/fontaine-soufrabi'
 import { buildParvisPaving, buildParvisSurroundings } from './atlasPlaces/parvis-masadora'
 import { markAtlasModel } from './atlasPlacement'
 import { addTrailSigns } from './trailSigns'
 import { buildShisoTrailArrival } from './shisoTrailArrival'
-import { box, guideSign } from './props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { oceanLevel, worldPoint } from './terrainSurface'
 
 const stone = new THREE.MeshStandardMaterial({

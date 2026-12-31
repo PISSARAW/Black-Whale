@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { createFight, beginFight, tickFight } from './engine'
+import { createFight, beginFight, tickFight } from '@black-whale/clash/engine'
 import { createFightMatchRuntime } from './fightMatchRuntime'
-import { FIXED_STEP } from './fightClock'
-import { fightReplayHash } from './fightReplayHash'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { EMPTY_INPUT, type FightState } from './types'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function lab() {
   let time = 0

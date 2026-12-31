@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { CYCLOTRON_ROTATION_FRAMES, cyclotronNenActive } from '$lib/fighting/phinksCyclotron'
-  import type { ArcadeFighter, FightSide } from '$lib/fighting/types'
+  import { CYCLOTRON_ROTATION_FRAMES, cyclotronNenActive } from '@black-whale/clash/phinksCyclotron'
+  import type { ArcadeFighter, FightSide } from '@black-whale/clash/types'
 
   export let fighter: ArcadeFighter
   export let language: 'fr' | 'en'

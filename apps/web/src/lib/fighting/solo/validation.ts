@@ -1,8 +1,13 @@
-import { FIGHTING_ROSTER } from '../roster'
-import type { SoloSave, SoloRun, SoloObjective, SoloResult } from './types'
-import { SOLO_ROUTES, SOLO_MODES, encounterIds, SURVIVAL_FIGHTERS } from './catalogue'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { SoloSave, SoloRun, SoloObjective, SoloResult } from '@black-whale/clash/solo/types'
+import {
+  SOLO_ROUTES,
+  SOLO_MODES,
+  encounterIds,
+  SURVIVAL_FIGHTERS,
+} from '@black-whale/clash/solo/catalogue'
 import { readSoloCarry } from './setup'
-import { REPLAY_RULESET } from '../fightReplayTypes'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
 const object = (v: unknown): v is Record<string, unknown> =>
   Boolean(v && typeof v === 'object' && !Array.isArray(v))
 const integer = (v: unknown, max = 10000000): v is number =>

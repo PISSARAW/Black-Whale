@@ -1,7 +1,7 @@
 import { cemeteryViews } from './memorial'
 import { expect, it, vi } from 'vitest'
 import { Scene } from 'three'
-import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
 import { names, viewpoints } from './placeNames'
 import { tourSpeech } from './tourSpeech'
 import { exchanges } from './exchanges'

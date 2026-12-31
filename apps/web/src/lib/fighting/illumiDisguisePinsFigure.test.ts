@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import { needleFaceSetup, needleCommand, needleFrames } from './illumiNeedleFaceTestSetup'
-import { reconcileIllumiFaces } from './illumiDisguiseClock'
-import { recordEquipmentPickup } from './copiedInventory'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import type { FightState } from './types'
+import { reconcileIllumiFaces } from '@black-whale/clash/illumiDisguiseClock'
+import { recordEquipmentPickup } from '@black-whale/clash/copiedInventory'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import type { FightState } from '@black-whale/clash/types'
 
 function bookFace(): FightState {
   const base = needleFaceSetup()

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
-import { attackData } from './frameData'
-import { chooseStyleAttack, fightingStyle, styleMovement } from './fightStyles'
-import { FIGHTING_ROSTER } from './roster'
+import { createFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { chooseStyleAttack, fightingStyle, styleMovement } from '@black-whale/clash/fightStyles'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 const fighters = FIGHTING_ROSTER.map(({ id }) => id)
 

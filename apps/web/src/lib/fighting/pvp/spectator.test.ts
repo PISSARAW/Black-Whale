@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { spectatorSnapshot } from './spectator'
-import { beginFight, createFight, performMove, performAttack, tickFight } from '../engine'
-import { decodeFightSnapshot } from '../fightReplaySnapshot'
-import { EMPTY_INPUT } from '../types'
+import { spectatorSnapshot } from '@black-whale/clash/pvp/spectator'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { ClashPvpRegistry } from '$lib/server/clashPvp'
 import { PVP_RULESET } from './types'
-import { createFightEnvironment } from '../fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 
 describe('read-only public spectator feed', () => {
   it('removes private facts from both seats, hidden In and all future branches', () => {

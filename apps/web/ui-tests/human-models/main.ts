@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { buildHumanFigure } from '../../src/lib/tour/humanFigure'
-import { buildFightFigure } from '../../src/lib/fighting/fighterFigure'
-import { createFightState } from '../../src/lib/fighting/fightState'
-import { fighterDefinition } from '../../src/lib/fighting/roster'
-import { fightBodyMotion } from '../../src/lib/fighting/fightBodyMotion'
-import type { FighterId } from '../../src/lib/fighting/types'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import type { FighterId } from '@black-whale/clash/types'
 
 const identities: FighterId[] = ['kurapika', 'hisoka', 'biscuit', 'franklin']
 document.body.style.cssText = 'margin:0;background:#101923;color:#e3ddd0;font:16px system-ui'

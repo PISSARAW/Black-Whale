@@ -1,13 +1,13 @@
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { arenaObjects, performArenaAction } from './arenaActions'
-import { advanceArena } from './arenaSimulation'
-import { advanceArenaUtility } from './arenaUtility'
-import { holdVoicePhone } from './blackVoiceGear'
-import { createBlackVoiceGear } from './blackVoiceTypes'
-import { updateEntity } from './preparationWorld'
-import type { FightSide, FightState } from './types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { arenaObjects, performArenaAction } from '@black-whale/clash/arenaActions'
+import { advanceArena } from '@black-whale/clash/arenaSimulation'
+import { advanceArenaUtility } from '@black-whale/clash/arenaUtility'
+import { holdVoicePhone } from '@black-whale/clash/blackVoiceGear'
+import { createBlackVoiceGear } from '@black-whale/clash/blackVoiceTypes'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function ready(side: FightSide, moon = false): FightState {
   const state = beginFight(

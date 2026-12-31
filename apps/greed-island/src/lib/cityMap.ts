@@ -1,4 +1,4 @@
-import { atlasDistricts, districtGap } from './atlasDistricts'
+import { atlasDistricts, districtGap } from '@black-whale/island-kit/atlasDistricts'
 import { cityAvenueAt } from './cityAvenues'
 import {
   cityAtLandmark,
@@ -15,15 +15,15 @@ import {
   doriasTrailArrival,
   soufrabiCoastalArrival,
   type Point,
-} from './geography'
-import { offset } from './placeLayout'
+} from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { outerGroundAt } from './outerCityWorld'
 import { outerCityNetwork } from './outerCityNetwork'
-import { buildings } from './settlementLayout'
+import { buildings } from '@black-whale/island-kit/settlementLayout'
 import { distance } from './terrain'
 import { convertedHouse, urbanLots, urbanPlotAt, urbanWardAt } from './urbanLayout'
 import { townPlans } from './urbanPlans'
-import { buildingPassage } from './worldPassages'
+import { buildingPassage } from '@black-whale/island-kit/worldPassages'
 
 type MapBuilding = {
   center: Point

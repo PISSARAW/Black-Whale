@@ -3,7 +3,7 @@ import { usesTouchLayout } from '../touchLayout'
 import type { WardrobeEdition } from '../expeditionWardrobe'
 import type { TourCharacter } from '../tourCharacters'
 import { makeAdventurer } from './adventurer'
-import { disposeMeshes } from './disposeMeshes'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 
 function pedestal() {
   const group = new THREE.Group()

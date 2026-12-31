@@ -1,5 +1,5 @@
 import { approximate } from './wordMatch'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 export type EntryKind = 'place' | 'character' | 'object' | 'event' | 'ability'
 export interface ShipEntry {

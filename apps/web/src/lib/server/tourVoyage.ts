@@ -1,6 +1,6 @@
 import { curatedChronology, hasVoyageTime } from '@black-whale/domain'
 import catalogue from '../../../../../data/events/events.json'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { shipHourOf, type StampedTime } from '$lib/tour/hour'
 import type { CastPayload, TourVestige } from '$lib/tour/cast/types'
 import type { VoyageLog } from '$lib/tour/voyageLog'

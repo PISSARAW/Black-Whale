@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { hatsuFor } from './hatsu/registry'
-import { COHORT_REACH } from './halkenburgCollective'
-import { readyCohort, updateEntity } from './preparationWorld'
-import { COHORT_WILL_FRAMES } from './preparationTuning'
-import { interceptProjectileWorld } from './projectileInterception'
-import { projectileProfile } from './projectiles'
-import { arenaObjects } from './arenaActions'
-import { EMPTY_INPUT, type FightProjectile, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { COHORT_REACH } from '@black-whale/clash/halkenburgCollective'
+import { readyCohort, updateEntity } from '@black-whale/clash/preparationWorld'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { interceptProjectileWorld } from '@black-whale/clash/projectileInterception'
+import { projectileProfile } from '@black-whale/clash/projectiles'
+import { arenaObjects } from '@black-whale/clash/arenaActions'
+import { EMPTY_INPUT, type FightProjectile, type FightState } from '@black-whale/clash/types'
 
 function cohortDuel(): FightState {
   const state = beginFight(

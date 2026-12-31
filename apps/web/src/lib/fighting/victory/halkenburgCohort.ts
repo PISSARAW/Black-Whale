@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { buildHumanFigure } from '../../tour/humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import type { VictoryContext } from './types'
 import type { HalkenburgPose } from './halkenburgBow'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function supporter(index: number) {
   const model = buildHumanFigure({

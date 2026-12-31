@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { ExpressionFaceRig } from '../../../src/lib/tour/expressions/faceRig'
+import type { ExpressionFaceRig } from '@black-whale/scene-kit/tour/expressions/faceRig'
 
 const slices = 22
 

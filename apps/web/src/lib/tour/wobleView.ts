@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressWobleArchitecture } from './wobleArchitecture'
 import { dressWobleFurniture } from './wobleFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const WOBLE_PREFIX = 'tier-1-royal-residential-sector-room-1014'
 export const WOBLE_BEDROOM = `${WOBLE_PREFIX}-bedroom`

@@ -1,17 +1,32 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { createFightEnvironment } from './fightEnvironment'
-import { luiniAction, luiniAnchor } from './luiniSpatial'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { luiniAction, luiniAnchor } from '@black-whale/clash/luiniSpatial'
 import { luiniPhasePresentation } from './luiniPresentation'
-import { preparationCheck } from './preparationRequirements'
-import { preparedActionReady } from './preparationActions'
-import { interactWithPreparation, advancePreparation } from './preparationSimulation'
-import { updateEntity } from './preparationWorld'
+import { preparationCheck } from '@black-whale/clash/preparationRequirements'
+import { preparedActionReady } from '@black-whale/clash/preparationActions'
+import {
+  interactWithPreparation,
+  advancePreparation,
+} from '@black-whale/clash/preparationSimulation'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
 import { fightSpecialPresentation } from './fightSpecialPresentation'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(player: FighterId = 'luini', opponent: FighterId = 'hisoka') {
   const environment = createFightEnvironment({

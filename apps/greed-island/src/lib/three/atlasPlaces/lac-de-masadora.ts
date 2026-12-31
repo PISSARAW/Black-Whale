@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { lake } from '../../geography'
-import { atlasKit } from '../atlasKit'
+import { lake } from '@black-whale/island-kit/geography'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 // Manga, ch. 134 p. 117. Les points suivent le contour utilisé par geography.ts.
 const shore = lake.map(([x, y]) => new THREE.Vector2((x - 369) * 0.72, (y - 539) * 0.72))

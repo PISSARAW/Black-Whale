@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { deviceAi } from './deviceAi'
-import { deviceNavigation } from './deviceNavigation'
-import { deviceEntity, changeDevice } from './physicalDevices'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { deviceAi } from '@black-whale/clash/deviceAi'
+import { deviceNavigation } from '@black-whale/clash/deviceNavigation'
+import { deviceEntity, changeDevice } from '@black-whale/clash/physicalDevices'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function setup(): FightState {
   const base = beginFight(

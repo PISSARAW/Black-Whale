@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { performAttack } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { attackData } from './frameData'
-import { strikeSilhouette } from './fightStrikeSilhouette'
-import { strikePresentationFrame } from './fightStrikeRhythm'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAttack } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { attackData } from '@black-whale/clash/frameData'
+import { strikeSilhouette } from '@black-whale/clash/fightStrikeSilhouette'
+import { strikePresentationFrame } from '@black-whale/clash/fightStrikeRhythm'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s has distinct preparation, contact and release inside its existing timing',

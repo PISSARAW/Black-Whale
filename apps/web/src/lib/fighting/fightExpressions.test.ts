@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightExpressionTarget } from './fightExpressions'
-import { fightFaceRig, suspendFightExpression } from './fightExpressionRig'
-import { fightReplayHash } from './fightReplayHash'
-import { moveForSlot } from './movesets'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightExpressionTarget } from '@black-whale/clash/fightExpressions'
+import { fightFaceRig, suspendFightExpression } from '@black-whale/clash/fightExpressionRig'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { BASELINE_FIGHTERS } from './combatBaseline'
-import type { ArcadeFighter, FighterId } from './types'
+import type { ArcadeFighter, FighterId } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

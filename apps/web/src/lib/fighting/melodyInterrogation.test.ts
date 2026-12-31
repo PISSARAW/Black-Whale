@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { advanceMelodyHearing } from './melodyHearing'
-import { melodyQuestionOptions, SPEECH_PULSE_FRAMES } from './melodyInterrogation'
-import { privatePvpState } from './pvp/view'
-import { singleCombatArsenalAi } from './singleCombatAi'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { FightSide, FightState } from './types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { advanceMelodyHearing } from '@black-whale/clash/melodyHearing'
+import { melodyQuestionOptions, SPEECH_PULSE_FRAMES } from '@black-whale/clash/melodyInterrogation'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { singleCombatArsenalAi } from '@black-whale/clash/singleCombatAi'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(createFight('melody', 'hisoka', { mode: 'versus-local' }))

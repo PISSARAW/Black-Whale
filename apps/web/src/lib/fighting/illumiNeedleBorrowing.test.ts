@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { equippedDolphin } from './dolphinBorrowing'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { expireHistoricalMatter } from './historicalMatterClock'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
 import { needleCommand, needleFrames } from './illumiNeedleFaceTestSetup'
-import { privatePvpState } from './pvp/view'
-import type { FightState } from './types'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { FightState } from '@black-whale/clash/types'
 
 function setup(): FightState {
   const base = beginFight(

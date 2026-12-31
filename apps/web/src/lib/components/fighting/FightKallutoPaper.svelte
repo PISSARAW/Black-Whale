@@ -8,10 +8,10 @@
     paperAvailable,
     hasPlantedPaper,
     paperCommandReady,
-  } from '$lib/fighting/kallutoPaper'
-  import { paperListening } from '$lib/fighting/kallutoListening'
-  import type { PaperCommand } from '$lib/fighting/kallutoPaper'
-  import type { FightNenZone, FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/kallutoPaper'
+  import { paperListening } from '@black-whale/clash/kallutoListening'
+  import type { PaperCommand } from '@black-whale/clash/kallutoPaper'
+  import type { FightNenZone, FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let paused: boolean

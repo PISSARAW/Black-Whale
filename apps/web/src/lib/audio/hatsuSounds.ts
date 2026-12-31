@@ -19,7 +19,7 @@
  * `hatsu/`. This file stays the one address the walk calls.
  */
 
-export type { Held } from './hatsu/synth'
+export type { Held } from '@black-whale/scene-kit/audio/hatsu/synth'
 export type { HatsuAudioSignature } from './hatsu/signature'
 
 export { hatsuAudioSignature, playHatsuActivationSignature } from './hatsu/signature'

@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import type { Ship } from './blueprint'
-import type { Polygon } from './types'
+import type { Polygon } from '@black-whale/scene-kit/tour/types'
 
 type Vec3 = [number, number, number]
 export interface RoyalDrawing {

@@ -1,23 +1,34 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { FIXED_STEP, hurtboxes } from './frameData'
-import { motionOf, PREJUMP_FRAMES, steerFighter } from './fighterMovement'
-import { performGumSpringStep } from './gumSpringStep'
-import { strikeDefender } from './combatDamage'
-import { BISCUIT_TRUE_FORM_GUARD_KNOCKBACK, WALL_REBOUND_VELOCITY_Y } from './characterMovementTech'
-import { DASH_BRAKE_MIN_FRAME, SWAY_FRAMES, SWAY_UPPER_SHIFT } from './movementTech'
-import { movementTechPose } from './movementTechPoses'
-import { aiBackSwayInput, aiWakeupInput } from './movementTechAi'
-import { DELAYED_WAKEUP_FRAMES, UKEMI_ROLL_FRAMES, UKEMI_ROLL_SPEED } from './wakeupMovement'
-import { physicalCombatProfileFor } from './physicalCombatProfiles'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { FIXED_STEP, hurtboxes } from '@black-whale/clash/frameData'
+import { motionOf, PREJUMP_FRAMES, steerFighter } from '@black-whale/clash/fighterMovement'
+import { performGumSpringStep } from '@black-whale/clash/gumSpringStep'
+import { strikeDefender } from '@black-whale/clash/combatDamage'
+import {
+  BISCUIT_TRUE_FORM_GUARD_KNOCKBACK,
+  WALL_REBOUND_VELOCITY_Y,
+} from '@black-whale/clash/characterMovementTech'
+import {
+  DASH_BRAKE_MIN_FRAME,
+  SWAY_FRAMES,
+  SWAY_UPPER_SHIFT,
+} from '@black-whale/clash/movementTech'
+import { movementTechPose } from '@black-whale/clash/movementTechPoses'
+import { aiBackSwayInput, aiWakeupInput } from '@black-whale/clash/movementTechAi'
+import {
+  DELAYED_WAKEUP_FRAMES,
+  UKEMI_ROLL_FRAMES,
+  UKEMI_ROLL_SPEED,
+} from '@black-whale/clash/wakeupMovement'
+import { physicalCombatProfileFor } from '@black-whale/clash/physicalCombatProfiles'
 import {
   EMPTY_INPUT,
   type ArcadeFighter,
   type FightInput,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 const step = (state: FightState, input: Partial<FightInput> = {}) =>
   tickFight(state, { ...EMPTY_INPUT, ...input }, FIXED_STEP + 1e-9)

@@ -1,6 +1,10 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
-import { stride, WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '../../src/lib/tour/humanWalk'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import {
+  stride,
+  WALK_STRIDE_METRES,
+  WALK_STRIDE_SECONDS,
+} from '@black-whale/scene-kit/tour/humanWalk'
 import { face, ease, performer, type Mouth, type Performer } from './cast'
 import { handAt } from './greeting'
 import { touch } from './wormMotion'

@@ -1,6 +1,6 @@
 import { followThrough } from './recoveryStep'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { clashAuraFlow, usesClashNen } from './clashNen'
 import { advanceIntentDrive } from './intentDrive'
 import { advanceAirMovement } from './airMovement'

@@ -1,4 +1,4 @@
-import type { FightSide, FightState } from '../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { FightHudMode } from './hudMode'
 
 export interface OpaqueHudSidesInput {

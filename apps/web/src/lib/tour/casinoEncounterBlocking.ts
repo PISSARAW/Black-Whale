@@ -1,6 +1,6 @@
 import { CASINO_SPACE } from './casinoLayout'
 import type { MangaCastStaging } from './mangaViewModel'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const CASINO_PERCH = `${CASINO_SPACE}-gaming-table-04`
 export const CASINO_PERCH_HEIGHT = 2.2

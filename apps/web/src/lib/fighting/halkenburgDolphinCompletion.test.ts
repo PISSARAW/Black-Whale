@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
 import { soulDuel, shootSoul } from './halkenburgSoulTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { createKurapika } from './kurapika'
-import { recordDolphinEffects, dolphinIsBusy } from './kurapikaDolphin'
-import type { FightState } from './types'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { recordDolphinEffects, dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import type { FightState } from '@black-whale/clash/types'
 
 it('classifies an accomplished consciousness exchange independently of maintained Dolphin counters', () => {
   const before = soulDuel()

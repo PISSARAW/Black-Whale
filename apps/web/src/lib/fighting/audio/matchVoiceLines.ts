@@ -1,5 +1,5 @@
-import { fightFormat } from '../formats'
-import type { FightState } from '../types'
+import { fightFormat } from '@black-whale/clash/formats'
+import type { FightState } from '@black-whale/clash/types'
 
 const FINISH_LINES = {
   knockout: 'knockout',

@@ -1,5 +1,5 @@
 import type { RoomAppearance } from './roomAppearanceTypes'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const CINEPLEX_HALL: RoomAppearance = {
   floor: 0x72515b,

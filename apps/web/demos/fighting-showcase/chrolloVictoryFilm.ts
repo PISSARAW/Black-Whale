@@ -16,19 +16,7 @@ export function createChrolloVictoryFilm() {
   film.until(() => film.state.opponent.aura >= 99.9, 600)
   film.held.opponent = {}
   film.advance()
-  for (
-    let i = 0;
-    film.state.opponent.chrolloBook?.pages[film.state.opponent.chrolloBook.page] !==
-      'sun-and-moon' && i < 4;
-    i++
-  )
-    film.book('backSpecial')
-  if (!film.state.opponent.chrolloBook?.open) film.book('downSpecial')
-  if (!film.state.player.hatsuEffects.sunMark) {
-    film.close('opponent')
-    film.hit('opponent', 'neutralSpecial')
-    film.until(() => film.free('player') && film.free('opponent'))
-  }
+  prepareSun(film)
   for (let hit = 0; film.state.player.health > 48 && hit < 40; hit++) {
     film.until(() => film.free('player') && film.free('opponent'))
     film.close('opponent')
@@ -38,14 +26,7 @@ export function createChrolloVictoryFilm() {
   film.until(() => film.state.opponent.aura >= 99.9, 600)
   film.held.opponent = {}
   film.advance()
-  // The native Moon cast needs the Sun/Moon bookmark and a closed book.
-  if (!film.state.opponent.chrolloBook?.open) film.book('downSpecial')
-  if (film.state.opponent.chrolloBook?.bookmark === 'sun-and-moon') film.book('downSpecial')
-  film.book('downSpecial')
-  film.until(() => film.free('player') && film.free('opponent'))
-  film.close('opponent')
-  if (!film.state.player.hatsuEffects.sunMark || film.state.opponent.chrolloBook?.open)
-    throw new Error('Sun mark and closed bookmarked book required before the Moon')
+  prepareMoon(film)
   const start = film.states.length
   film.hit('opponent', 'finisher')
   film.until(() => film.state.phase === 'finished')
@@ -101,4 +82,30 @@ export function createChrolloVictoryFilm() {
       },
     },
   }
+}
+
+function prepareSun(film: ReturnType<typeof createMangaShowcase>) {
+  for (
+    let i = 0;
+    film.state.opponent.chrolloBook?.pages[film.state.opponent.chrolloBook.page] !==
+      'sun-and-moon' && i < 4;
+    i++
+  )
+    film.book('backSpecial')
+  if (!film.state.opponent.chrolloBook?.open) film.book('downSpecial')
+  if (!film.state.player.hatsuEffects.sunMark) {
+    film.close('opponent')
+    film.hit('opponent', 'neutralSpecial')
+    film.until(() => film.free('player') && film.free('opponent'))
+  }
+}
+function prepareMoon(film: ReturnType<typeof createMangaShowcase>) {
+  // The native Moon cast needs the Sun/Moon bookmark and a closed book.
+  if (!film.state.opponent.chrolloBook?.open) film.book('downSpecial')
+  if (film.state.opponent.chrolloBook?.bookmark === 'sun-and-moon') film.book('downSpecial')
+  film.book('downSpecial')
+  film.until(() => film.free('player') && film.free('opponent'))
+  film.close('opponent')
+  if (!film.state.player.hatsuEffects.sunMark || film.state.opponent.chrolloBook?.open)
+    throw new Error('Sun mark and closed bookmarked book required before the Moon')
 }

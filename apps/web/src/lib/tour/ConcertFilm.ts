@@ -1,11 +1,11 @@
 import type * as Three from 'three'
-import type { HumanFigure } from './humanFigure'
+import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import type { SceneRuntime } from './TourRenderer'
 import type { ConcertPerformance } from './melodyConcert'
 import { isClashConcertActor } from './clashConcertAudience'
 import { concertLandscapeHeight, type ConcertLandscapeSpec } from './concertLandscapeWalk'
-import type { Vec2 } from './types'
-import type { AnimatedHuman } from './humanAnimation'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 import { frameConcertCover } from './concertCover'
 
 function flutePhrasing(rig: AnimatedHuman, seconds: number): void {

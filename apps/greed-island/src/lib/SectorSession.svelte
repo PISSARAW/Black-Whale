@@ -7,7 +7,7 @@
   import type { Book } from './cards/book'
   import type { FieldProp } from './cards/effects/state'
   import type { TourCharacter } from './tourCharacters'
-  import { visitDestination } from './worldPassages'
+  import { visitDestination } from '@black-whale/island-kit/worldPassages'
   import type { Control, walkSector } from './three/sectors/walkSector'
 
   let {

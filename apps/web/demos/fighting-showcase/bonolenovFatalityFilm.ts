@@ -1,20 +1,21 @@
+import { showcaseDuel, weakenWithHeavy } from './showcaseDuel'
 import timing from '../../src/lib/fighting/victory/bonolenovTiming.json'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** The demo earns its verdict with a complete native dance and homing Jupiter. */
 export function createBonolenovFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'franklin',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'heavens-arena'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('bonolenov', options, {
+    target: 'franklin',
+    stageId: 'heavens-arena',
+  })
   f.cut({
-    player: side === 'player' ? 'bonolenov' : target,
-    opponent: side === 'player' ? target : 'bonolenov',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'BONOLENOV — LE DERNIER MOUVEMENT',
@@ -23,11 +24,7 @@ export function createBonolenovFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let i = 0; f.state[loser].health > 48 && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  weakenWithHeavy(f, side, 48)
   function recharge() {
     f.ready(side)
     f.held[side] = { down: true, aura: true }

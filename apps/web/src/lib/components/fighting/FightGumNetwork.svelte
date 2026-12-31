@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { ownsBungeeGum } from '$lib/fighting/bungeeAccess'
-  import { gumCommandReady, performGumNetworkCommand } from '$lib/fighting/bungeeCommands'
-  import { gumNetwork, ownedGumLinks, selectedGumLink } from '$lib/fighting/bungeeNetwork'
+  import { ownsBungeeGum } from '@black-whale/clash/bungeeAccess'
+  import { gumCommandReady, performGumNetworkCommand } from '@black-whale/clash/bungeeCommands'
+  import { gumNetwork, ownedGumLinks, selectedGumLink } from '@black-whale/clash/bungeeNetwork'
   import { gumLimbLabel, gumLinkLabel } from '$lib/fighting/bungeeLabels'
-  import { GUM_LIMBS, MAX_GUM_LINKS } from '$lib/fighting/bungeeTypes'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { GUM_LIMBS, MAX_GUM_LINKS } from '@black-whale/clash/bungeeTypes'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

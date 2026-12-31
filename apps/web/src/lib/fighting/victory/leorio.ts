@@ -5,7 +5,7 @@ import { createLeorioPunches } from './leorioPunches'
 import { createLeorioRoof } from './leorioRoof'
 import { createLeorioImpacts } from './leorioEffects'
 import { victoryPortrait, victoryShot, victoryWide } from './camera'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export function leorioVictoryCamera(context: VictoryContext) {
   const { age, hero, victim } = context

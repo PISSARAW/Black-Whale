@@ -1,8 +1,8 @@
 import { createLaplaceRevealFilm } from './film'
-import { futureVisibleState } from '../../src/lib/fighting/parallelFuturePresentation'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 import type { CinematicFrame } from '../../src/lib/fighting/cinematicTrack'
-import type { FightSide } from '../../src/lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 
 export const warningStage = 'tserriednich-salon' as const
 const film = createLaplaceRevealFilm({ counter: false, projectedShot: true })

@@ -1,5 +1,5 @@
 import { allocate, createBook, type Book } from '../book'
-import { shiso } from '../../geography'
+import { shiso } from '@black-whale/island-kit/geography'
 import { dispelWithNecklace, useObject, type ObjectContext } from '../objects'
 import { inspectByRival } from '../spellAttacks'
 import { cast } from '../spells'

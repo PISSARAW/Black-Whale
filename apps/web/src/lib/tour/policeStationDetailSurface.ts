@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const POLICE_GRANITE = 0x7a838b
 export const POLICE_GRANITE_DARK = 0x4d535a

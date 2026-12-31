@@ -7,23 +7,29 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { activeHitbox, attackData } from './frameData'
-import { FIXED_STEP } from './fightClock'
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
 import {
   canUseFightHatsu,
   hatsuDamageFactor,
   hatsuDefenceFactor,
   hatsuSourceFor,
   triggerHatsu,
-} from './hatsu'
-import { billHatsu } from './hatsu/bill'
-import { canUseMovesetMove, finisherReady, moveById, moveForSlot, movesetFor } from './movesets'
-import { applyAuraContext } from './nen'
+} from '@black-whale/clash/hatsu'
+import { billHatsu } from '@black-whale/clash/hatsu/bill'
+import {
+  canUseMovesetMove,
+  finisherReady,
+  moveById,
+  moveForSlot,
+  movesetFor,
+} from '@black-whale/clash/movesets'
+import { applyAuraContext } from '@black-whale/clash/nen'
 import { fightSpecialPresentation } from './fightSpecialPresentation'
-import { createKurapika } from './kurapika'
-import { dolphinCanUse, stealableChainMove } from './kurapikaDolphin'
-import { chooseMovesetAttack } from './movesetAi'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { dolphinCanUse, stealableChainMove } from '@black-whale/clash/kurapikaDolphin'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
 import {
   EMPTY_INPUT,
   type FighterId,
@@ -31,7 +37,7 @@ import {
   type FightSide,
   type FightState,
   type MoveAction,
-} from './types'
+} from '@black-whale/clash/types'
 
 function fight(player: FighterId = 'bill', opponent: FighterId = 'hisoka'): FightState {
   const state = beginFight(

@@ -21,7 +21,7 @@
  * themselves, so a fitting you can see is the fitting lighting the floor under
  * it — the same bargain `fittingHeight` settles for the ceiling.
  */
-import type { Polygon, Space, SpaceCategory, Tier, Vec2 } from './types'
+import type { Polygon, Space, SpaceCategory, Tier, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { ceilingLamps } from './geometry'
 import { diningHallLamplight } from './diningHallLighting'
 import { camillaLamplight } from './camillaLighting'

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { bodyPlan } from './fightBodyMotion'
-import { createFightState } from './fightState'
-import { motionOf, PREJUMP_FRAMES } from './fighterMovement'
-import { keyPoseSource, keyPoseTimeline } from './keyPoseMoves'
-import { keyFrameOf, sampleTimeline } from './keyPoseTimeline'
-import { moveForSlot } from './movesets'
-import { COMBAT_NORMALS } from './secondFiveNormals'
-import type { ArcadeFighter } from './types'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { createFightState } from '@black-whale/clash/fightState'
+import { motionOf, PREJUMP_FRAMES } from '@black-whale/clash/fighterMovement'
+import { keyPoseSource, keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { keyFrameOf, sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { COMBAT_NORMALS } from '@black-whale/clash/secondFiveNormals'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const FIGHTERS = ['franklin', 'machi', 'illumi', 'kalluto', 'bonolenov'] as const
 const context = { seconds: 1, progress: 0.5 }

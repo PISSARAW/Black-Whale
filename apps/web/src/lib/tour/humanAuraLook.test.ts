@@ -7,9 +7,9 @@ import {
   type NenTechniqueAction,
 } from '@black-whale/nen-engine'
 import type { Apparition } from './apparitions'
-import { buildHumanFigure } from './humanFigure'
-import type { HumanZone } from './humanAura'
-import { placeRenFlame } from './humanAuraFlames'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import type { HumanZone } from '@black-whale/scene-kit/tour/humanAura'
+import { placeRenFlame } from '@black-whale/scene-kit/tour/humanAuraFlames'
 
 const glow = (colour: number, opacity: number) =>
   new MeshBasicMaterial({ color: colour, opacity, transparent: opacity < 1 })
@@ -23,8 +23,7 @@ function figure(...actions: NenTechniqueAction<HumanZone>[]) {
 function figureSeenBy(
   observerGyo: boolean,
   actions: NenTechniqueAction<HumanZone>[],
-  aura?: 'zetsu' | 'none',
-  awakened = true,
+  { aura, awakened = true }: { aura?: 'zetsu' | 'none'; awakened?: boolean } = {},
 ) {
   const nen = actions.reduce(
     (state, action) => transitionNen(state, action).state,
@@ -55,7 +54,7 @@ const named = (root: THREE.Object3D, prefix: string) => {
 
 describe('the aura as a skin on the body', () => {
   it('keeps the body opaque underneath a transparent Zetsu trace', () => {
-    const root = figureSeenBy(true, [{ type: 'ZETSU' }], 'zetsu')
+    const root = figureSeenBy(true, [{ type: 'ZETSU' }], { aura: 'zetsu' })
     const torso = root.children[0]!.children.find(
       (child) => child.type === 'Group' && child.position.y > 1,
     ) as THREE.Group | undefined
@@ -89,15 +88,17 @@ describe('the aura as a skin on the body', () => {
   })
 
   it('wears nothing in Zetsu to a visitor not in Gyo', () => {
-    expect(named(figureSeenBy(false, [{ type: 'ZETSU' }], 'zetsu'), 'nen-skin-')).toHaveLength(0)
+    expect(
+      named(figureSeenBy(false, [{ type: 'ZETSU' }], { aura: 'zetsu' }), 'nen-skin-'),
+    ).toHaveLength(0)
   })
 
   /** What tells a Nen user hiding in Zetsu apart from a person with no aura. */
   it('shows Gyo the trace of a declared user holding Zetsu, and nothing on anyone else', () => {
     expect(
-      named(figureSeenBy(true, [{ type: 'ZETSU' }], 'zetsu'), 'nen-skin-zetsu').length,
+      named(figureSeenBy(true, [{ type: 'ZETSU' }], { aura: 'zetsu' }), 'nen-skin-zetsu').length,
     ).toBeGreaterThan(5)
-    const nobody = figureSeenBy(true, [{ type: 'ZETSU' }], 'none')
+    const nobody = figureSeenBy(true, [{ type: 'ZETSU' }], { aura: 'none' })
     expect(named(nobody, 'nen-skin-')).toHaveLength(0)
   })
 })
@@ -105,14 +106,17 @@ describe('the aura as a skin on the body', () => {
 describe('a visitor whose nodes are still shut', () => {
   /** Wing's Ren on Gon and Killua: a weight in the air, and nothing to see. */
   it('bends the air around a raised aura without drawing any of it', () => {
-    const root = figureSeenBy(false, [{ type: 'REN' }], undefined, false)
+    const root = figureSeenBy(false, [{ type: 'REN' }], { aura: undefined, awakened: false })
     expect(root.getObjectByName('nen-aura-glass')).toBeDefined()
     expect(named(root, 'nen-skin-')).toHaveLength(0)
     expect(root.getObjectByName('nen-ren-flame')).toBeUndefined()
   })
 
   it('feels nothing of an aura veiled with In', () => {
-    const root = figureSeenBy(false, [{ type: 'REN' }, { type: 'IN', on: true }], undefined, false)
+    const root = figureSeenBy(false, [{ type: 'REN' }, { type: 'IN', on: true }], {
+      aura: undefined,
+      awakened: false,
+    })
     expect(root.getObjectByName('nen-aura-glass')).toBeUndefined()
   })
 })

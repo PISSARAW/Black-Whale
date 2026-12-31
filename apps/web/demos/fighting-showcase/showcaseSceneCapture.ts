@@ -21,6 +21,11 @@ export function captureShowcaseScene(options: {
   let renders = 0
   let drawingDetail = false
   let restoreCamera: (() => void) | null = null
+  function restoreView() {
+    restoreFace?.()
+    restoreCrush?.()
+    restoreCamera?.()
+  }
   Scene.prototype.onBeforeRender = function (_renderer, scene, camera) {
     if (drawingDetail) return
     const frame = options.camera()
@@ -29,9 +34,7 @@ export function captureShowcaseScene(options: {
       camera instanceof PerspectiveCamera &&
       scene.getObjectByName('fight-collision-boxes')
     ) {
-      restoreFace?.()
-      restoreCrush?.()
-      restoreCamera?.()
+      restoreView()
       restoreCamera = applyCinematicFrame(camera, frame)
       restoreAura = options.ranged ? presentRangedAura(scene) : null
       restoreCrush = presentCatsCrush(scene, options.spectacle?.())

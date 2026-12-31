@@ -1,4 +1,4 @@
-import { bodyPlan } from './fightBodyMotion'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import {
@@ -9,18 +9,23 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { attackData, activeHitbox } from './frameData'
-import { hatsuDamageFactor } from './hatsu'
-import { hatsuFor } from './hatsu/registry'
-import { finisherReady, moveById, moveForSlot, movesetFor } from './movesets'
-import { animatePadailleWeapon } from './padailleFigure'
-import { padailleKeyedMove } from './padaillePoses'
+} from '@black-whale/clash/engine'
+import { attackData, activeHitbox } from '@black-whale/clash/frameData'
+import { hatsuDamageFactor } from '@black-whale/clash/hatsu'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { finisherReady, moveById, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { animatePadailleWeapon } from '@black-whale/clash/padailleFigure'
+import { padailleKeyedMove } from '@black-whale/clash/padaillePoses'
 import { padaillePresentation } from './padaillePresentation'
-import { padailleMoveAvailable, type PadailleTool } from './padailleWeapon'
-import { buildFightFigure } from './fighterFigure'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+import { padailleMoveAvailable, type PadailleTool } from '@black-whale/clash/padailleWeapon'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 const DIRECTIONS: Record<PadailleTool, Partial<FightInput>> = {
   hammer: {},

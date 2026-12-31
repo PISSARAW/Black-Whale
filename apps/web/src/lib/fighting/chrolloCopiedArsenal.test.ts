@@ -1,10 +1,10 @@
-import { toggleEmperorTime } from './kurapikaActions'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { attackData } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(page: 'hisoka:neutralSpecial' | 'hisoka:downSpecial'): FightState {
   const state = beginFight(

@@ -1,7 +1,7 @@
 import { PointLight, type Vector3 } from 'three'
 import { casinoHisokaOnFloor, casinoPrinceClear } from '$lib/tour/casinoEncounterBlocking'
 import { CASINO_STAIR_ROOM } from '$lib/tour/casinoLayout'
-import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
+import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 import type { DoorGroupWithAnimators } from '$lib/tour/doorView'
 import type { AnimatedDoor } from '$lib/tour/doorAnimator'
 import { ease, eyeTarget, filmActor, mix, peak, type Actor } from './actors'

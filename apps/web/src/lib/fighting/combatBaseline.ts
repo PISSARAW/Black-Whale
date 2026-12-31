@@ -1,7 +1,7 @@
-import { createFightState } from './fightState'
-import { toggleChrolloBookmark } from './chrolloBook'
-import { setTrainingDummy, setTrainingResources } from './trainingSession'
-import type { FightState } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { setTrainingDummy, setTrainingResources } from '@black-whale/clash/trainingSession'
+import type { FightState } from '@black-whale/clash/types'
 
 export const BASELINE_VERSION = 1
 export const BASELINE_SEED = 0x434c4153

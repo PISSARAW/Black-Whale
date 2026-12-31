@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 
 function ankleFromHip(
   chain: { leg: THREE.Object3D; knee: THREE.Object3D; shoe: THREE.Object3D },

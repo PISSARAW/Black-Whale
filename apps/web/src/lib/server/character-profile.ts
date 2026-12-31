@@ -142,12 +142,7 @@ interface CharacterHistoryRecord {
   }>
 }
 
-/** Normalises one catalogue entry, attaching the abilities that point at it. */
-export function buildCharacterProfile(
-  jsonCharacter: CatalogCharacterRecord,
-  abilities: AbilityRecord[],
-  firstVisibleChapter: number | null,
-): CharacterProfile {
+function profileIdentity(jsonCharacter: CatalogCharacterRecord) {
   return {
     id: jsonCharacter.id,
     slug: jsonCharacter.id,
@@ -156,7 +151,11 @@ export function buildCharacterProfile(
     identity: jsonCharacter.identity || null,
     shipLocation: jsonCharacter.shipLocation || null,
     factionId: jsonCharacter.factionId || null,
-    firstVisibleChapter,
+  }
+}
+
+function profileHistory(jsonCharacter: CatalogCharacterRecord) {
+  return {
     description: jsonCharacter.description || null,
     biography: jsonCharacter.biography || [],
     abilitiesAndPowers: jsonCharacter.abilitiesAndPowers || null,
@@ -165,6 +164,19 @@ export function buildCharacterProfile(
     mangaAppearances: jsonCharacter.mangaAppearances || [],
     battles: jsonCharacter.battles || [],
     competitions: jsonCharacter.competitions || [],
+  }
+}
+
+/** Normalises one catalogue entry, attaching the abilities that point at it. */
+export function buildCharacterProfile(
+  jsonCharacter: CatalogCharacterRecord,
+  abilities: AbilityRecord[],
+  firstVisibleChapter: number | null,
+): CharacterProfile {
+  return {
+    ...profileIdentity(jsonCharacter),
+    firstVisibleChapter,
+    ...profileHistory(jsonCharacter),
     abilities: abilities.filter(
       (ability) =>
         ability.ownerId === jsonCharacter.id || ability.userIds?.includes(jsonCharacter.id),

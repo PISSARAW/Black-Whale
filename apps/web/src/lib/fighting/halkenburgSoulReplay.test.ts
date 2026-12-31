@@ -1,16 +1,14 @@
+import { expectReplayMatches } from './fightReplayAssertions'
 import { describe, expect, it } from 'vitest'
 import { soulDuel, shootSoul } from './halkenburgSoulTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
 import { applyPvpCommand } from './pvp/commands'
-import { privatePvpState } from './pvp/view'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { createReplayRecorder } from './fightReplayRecorder'
-import { createReplayPlayer } from './fightReplayPlayer'
-import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
-import type { ReplayPacket } from './fightReplayTypes'
-import type { FightSide } from './types'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightSide } from '@black-whale/clash/types'
 
 describe('a transferred consciousness commands its host through the real network and replay entry points', () => {
   it.each([
@@ -52,14 +50,10 @@ describe('a transferred consciousness commands its host through the real network
         const next = executeReplayPacket(state, packet)
         recorder.append(state, packet, next)
         state = next
-        if (frame === 1) expect(state[victim].halkenburgSoul?.victimAwake).toBe(true)
-        if (frame === 8) expect(state[victim].halkenburgSoul?.victimAwake).toBe(false)
+        if (frame === 1 || frame === 8)
+          expect(state[victim].halkenburgSoul).toMatchObject({ victimAwake: frame === 1 })
       }
-      const replay = createReplayPlayer(decodeFightReplay(JSON.stringify(recorder.snapshot())))
-      for (let frame = 0; frame < 40 && !replay.done; frame++) replay.advance(0.05, 2)
-      expect(replay.error).toBe('')
-      expect(replay.done).toBe(true)
-      expect(fightReplayHash(replay.state)).toBe(fightReplayHash(state))
+      expectReplayMatches(recorder.snapshot(), state, 40)
     },
   )
   it.each<FightSide>(['player', 'opponent'])(
@@ -101,11 +95,7 @@ describe('a transferred consciousness commands its host through the real network
         state = next
       }
       expect((state[host].x - start) * (direction === 'right' ? 1 : -1)).toBeGreaterThan(0)
-      const replay = createReplayPlayer(decodeFightReplay(JSON.stringify(recorder.snapshot())))
-      for (let frame = 0; frame < 40 && !replay.done; frame++) replay.advance(0.05, 2)
-      expect(replay.error).toBe('')
-      expect(replay.done).toBe(true)
-      expect(fightReplayHash(replay.state)).toBe(fightReplayHash(state))
+      expectReplayMatches(recorder.snapshot(), state, 40)
     },
   )
 })

@@ -12,7 +12,7 @@
  * this file, and the Hatsu voices in `hatsu/` still reach the same graph.
  */
 
-export type { Graph, Note } from './ambient/mixer'
+export type { Graph, Note } from '@black-whale/scene-kit/audio/ambient/mixer'
 
 export {
   ambientMuffled,
@@ -20,7 +20,7 @@ export {
   midiToHz,
   setAmbientMuffled,
   voice,
-} from './ambient/mixer'
+} from '@black-whale/scene-kit/audio/ambient/mixer'
 export {
   ambientPlaying,
   ambientWasEnabled,

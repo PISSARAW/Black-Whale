@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { buildArena } from './arena'
 import { buildNavGraph, shortestPath, type NavGraph } from './navmesh'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** A line of three rooms: A — B — C. */
 function chain(): NavGraph {

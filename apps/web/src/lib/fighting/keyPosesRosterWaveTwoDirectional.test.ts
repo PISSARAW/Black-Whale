@@ -1,12 +1,11 @@
+import { expectDirectionalPoses } from './keyPoseExpectations'
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { bodyPlan } from './fightBodyMotion'
-import { keyPoseSource, keyPoseTimeline } from './keyPoseMoves'
-import { ROSTER_WAVE_TWO_FIGHTERS } from './keyPosesRosterWaveTwo'
-import { ROSTER_WAVE_TWO_DIRECTIONAL_SLOTS } from './keyPosesRosterWaveTwoDirectional'
-import { authoredStrikeDirection } from './physicalStrikeDirections'
-import { moveForSlot } from './movesets'
-import { rosterKeyPoses } from './rosterKeyPoses'
+import { createFightState } from '@black-whale/clash/fightState'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { keyPoseSource, keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { ROSTER_WAVE_TWO_FIGHTERS } from '@black-whale/clash/keyPosesRosterWaveTwo'
+import { ROSTER_WAVE_TWO_DIRECTIONAL_SLOTS } from '@black-whale/clash/keyPosesRosterWaveTwoDirectional'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { fighterMotionScore } from './rosterMotionScorecard'
 
 describe('roster motion wave two directional attacks', () => {
@@ -28,25 +27,7 @@ describe('roster motion wave two directional attacks', () => {
 
   it('separates compression, forward drive and backward braking from generated poses', () => {
     for (const id of ROSTER_WAVE_TWO_FIGHTERS) {
-      const contact = (slot: (typeof ROSTER_WAVE_TWO_DIRECTIONAL_SLOTS)[number]) =>
-        keyPoseTimeline(id, slot)!.find(({ phase, at }) => phase === 'active' && at === 0)!.pose
-      if (authoredStrikeDirection(id, 'forwardHeavy')) {
-        expect(contact('lowLight').root?.[1] ?? 0, id).toBeLessThanOrEqual(0)
-        expect(contact('forwardHeavy').root?.[2] ?? 0, id).toBeGreaterThanOrEqual(0)
-        expect(contact('backHeavy').root?.[2], id).toBeLessThan(0)
-        continue
-      }
-      const generated = (slot: (typeof ROSTER_WAVE_TWO_DIRECTIONAL_SLOTS)[number]) =>
-        rosterKeyPoses(id)[slot]!.find(({ phase, at }) => phase === 'active' && at === 0)!.pose
-      expect(contact('lowLight').leadKnee?.[0], id).toBeGreaterThan(
-        (generated('lowLight').leadKnee?.[0] ?? 0) + 0.25,
-      )
-      expect(contact('forwardHeavy').root?.[2], id).toBeGreaterThan(
-        (generated('forwardHeavy').root?.[2] ?? 0) + 0.04,
-      )
-      expect(contact('backHeavy').root?.[2], id).toBeLessThan(
-        (generated('backHeavy').root?.[2] ?? 0) - 0.025,
-      )
+      expectDirectionalPoses(id, true)
     }
   })
 

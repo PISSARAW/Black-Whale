@@ -1,6 +1,6 @@
 import { BallroomDirector } from './ballroomDirector'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FightSide, MoveSlot } from '../../src/lib/fighting/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FightSide, MoveSlot } from '@black-whale/clash/types'
 
 export class LongBallroomDirector extends BallroomDirector {
   reserve(side: FightSide, minimum = 65) {

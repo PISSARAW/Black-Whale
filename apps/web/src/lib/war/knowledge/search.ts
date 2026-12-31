@@ -1,4 +1,4 @@
-import { foldSearch, searchWords } from '$lib/search/text'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 import { groups, nameOf, type Evidence, type Witness } from './types'
 const ignored = new Set(
   (

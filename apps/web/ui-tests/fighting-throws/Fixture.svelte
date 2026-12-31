@@ -4,11 +4,11 @@
   import { onDestroy } from 'svelte'
   import { Box3, Scene, Vector3, type PerspectiveCamera } from 'three'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
-  import { beginFight, createFight } from '$lib/fighting/engine'
-  import { confirmedThrow } from '$lib/fighting/throwCinematic'
-  import type { FightSide, FightState } from '$lib/fighting/types'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { humanAnimationRig, type AnimatedHuman } from '$lib/tour/humanAnimation'
+  import { beginFight, createFight } from '@black-whale/clash/engine'
+  import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { humanAnimationRig, type AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
   let state = beginFight(createFight('hisoka', 'kurapika', { mode: 'versus-local' }))
   let comfort = defaultFightComfort()
   let paused = false
@@ -66,10 +66,7 @@
     })
     audit = {
       frame: state.frame,
-      phase: camera.userData.throwCinematic?.phase ?? null,
-      performance: camera.userData.throwCinematic?.performance ?? null,
-      powered: camera.userData.throwCinematic?.powered ?? false,
-      shot: camera.userData.throwCinematic?.shot ?? null,
+      ...cinematicSnapshot(camera),
       effects,
       camera: camera.position.toArray(),
       bodies,
@@ -154,6 +151,15 @@
     },
   })
   reset()
+  function cinematicSnapshot(camera: PerspectiveCamera) {
+    const cinematic = camera.userData.throwCinematic
+    return {
+      phase: cinematic?.phase ?? null,
+      performance: cinematic?.performance ?? null,
+      powered: cinematic?.powered ?? false,
+      shot: cinematic?.shot ?? null,
+    }
+  }
 </script>
 
 <FightStage

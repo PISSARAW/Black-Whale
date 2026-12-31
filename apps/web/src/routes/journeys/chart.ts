@@ -1,6 +1,6 @@
 import { previewTitle } from './narrative'
 import type { Stage } from './journeyReader'
-import type { Polygon, Vec2 } from '$lib/tour/types'
+import type { Polygon, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export function box(points: Polygon) {
   const x = points.map((p) => p[0]),

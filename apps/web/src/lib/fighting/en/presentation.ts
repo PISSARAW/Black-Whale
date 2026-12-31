@@ -1,5 +1,5 @@
-import type { ArcadeFighter } from '../types'
-import { enProfile } from './profiles'
+import type { ArcadeFighter } from '@black-whale/clash/types'
+import { enProfile } from '@black-whale/clash/en/profiles'
 const copy = {
   fr: {
     catalogue: 'Mention du catalogue sans scène qualifiée · En désactivé dans Clash',

@@ -1,7 +1,7 @@
-import type { CombatRoute } from './combatRoutes'
-import { canGuard } from './fightActorState'
-import { moveById } from './movesets'
-import type { FightState } from './types'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
+import { canGuard } from '@black-whale/clash/fightActorState'
+import { moveById } from '@black-whale/clash/movesets'
+import type { FightState } from '@black-whale/clash/types'
 
 /** A contextual variation fulfills the authored slot only for its own fighter. */
 export function combatRouteContactId(moveId: string | undefined): string | undefined {

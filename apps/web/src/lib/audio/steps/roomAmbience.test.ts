@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import type { RoomSoundProfile } from '$lib/tour/roomSound'
 
-import { buildRoomAmbience, orientRoomAmbience, settleRoomAmbience } from './roomAmbience'
+import {
+  buildRoomAmbience,
+  orientRoomAmbience,
+  settleRoomAmbience,
+} from '@black-whale/scene-kit/audio/steps/roomAmbience'
 
 function fakeContext() {
   const connect = () => undefined

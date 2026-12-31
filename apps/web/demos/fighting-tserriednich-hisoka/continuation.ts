@@ -1,6 +1,6 @@
 import { Mesh, TubeGeometry } from 'three'
 import { casinoHisokaPerched } from '$lib/tour/casinoEncounterBlocking'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { buildUncoveredTserriednich } from '$lib/fighting/victory/tserriednichLikeness'
 import { ease, eyeTarget, mix, peak, type Actor } from './actors'
 import { mark } from './casino'

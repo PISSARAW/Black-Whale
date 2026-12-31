@@ -46,3 +46,23 @@ export function advanceIntel(
   }
   return next
 }
+
+export function summarizeContacts(
+  intel: Record<string, StrategyIntel>,
+  turn: number,
+  { friendlyIds, presences }: { friendlyIds: string[]; presences: WorldState['presences'] },
+) {
+  const friendly = new Set(friendlyIds)
+  const locations = new Set(friendlyIds.map((id) => presences[id]?.locationId))
+  const observed = Object.values(intel).filter(
+    (sighting) => sighting.observedTurn === turn && !friendly.has(sighting.entityId),
+  )
+  return {
+    discoveries: observed.length,
+    hostileContacts: new Set(
+      observed
+        .filter((sighting) => locations.has(sighting.locationId))
+        .map((sighting) => sighting.locationId),
+    ).size,
+  }
+}

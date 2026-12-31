@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { attackData } from './frameData'
-import type { ArcadeFighter } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { attackData } from '@black-whale/clash/frameData'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 function firing(facing: 1 | -1): ArcadeFighter {

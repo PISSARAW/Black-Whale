@@ -4,7 +4,7 @@ import { theShip, floorOf, type TierPlan } from './blueprint'
 import { disposeBanquetDetails } from './banquetDetailBuilder'
 import { buildPrincesQuartersDetails, isPrincesCorridor } from './princesQuartersView'
 import { buildWobleDetails } from './wobleView'
-import type { Doorway } from './types'
+import type { Doorway } from '@black-whale/scene-kit/tour/types'
 
 // The collision grid cannot see decorative meshes. Probe their actual triangles.
 function checkThreshold(root: THREE.Group, door: Doorway, floor: number) {

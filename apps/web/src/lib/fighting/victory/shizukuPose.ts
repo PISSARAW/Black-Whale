@@ -3,7 +3,7 @@ import type { VictoryActor, VictoryContext } from './types'
 import { visibleVictoryBounds } from './bodyBounds'
 import { localToHead } from './pose'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   SHIZUKU_BLOOD,
   SHIZUKU_CLEAN,

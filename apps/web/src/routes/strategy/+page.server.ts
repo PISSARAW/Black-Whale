@@ -7,7 +7,7 @@ import { STRATEGY_ABILITY_IDS_BY_CHARACTER } from '$lib/strategy/hatsu'
 import { messagesFor } from '$lib/i18n'
 import { parsePathname } from '$lib/i18n/config'
 import type { PageServerLoad } from './$types'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 
 export const load: PageServerLoad = localizedLoad(
   async ({ url, cookies, setHeaders }: Parameters<PageServerLoad>[0]) => {

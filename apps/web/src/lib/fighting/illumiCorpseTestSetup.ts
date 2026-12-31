@@ -1,9 +1,9 @@
-import { beginFight, createFight } from './engine'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
 import { mapFrames } from './dowsingMapTestSetup'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
-import type { FightSide, FightState, FighterId } from './types'
+import type { FightSide, FightState, FighterId } from '@black-whale/clash/types'
 
 export function corpseSetup(side: FightSide = 'player', id: FighterId = 'illumi'): FightState {
   const base = beginFight(

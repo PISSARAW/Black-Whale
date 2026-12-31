@@ -1,9 +1,13 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FightState } from './types'
-import { nenImpactBodyPlan, nenConstraintPlan, recordNenImpact } from './nenImpactResponse'
-import { createFightReactionPresentation } from './fightReactionPresentation'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import {
+  nenImpactBodyPlan,
+  nenConstraintPlan,
+  recordNenImpact,
+} from '@black-whale/clash/nenImpactResponse'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
 
 const tick = (state: FightState) =>
   tickFight(state, EMPTY_INPUT, { dt: 1 / 60, ai: false, opponentInput: EMPTY_INPUT })

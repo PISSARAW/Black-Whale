@@ -2,7 +2,7 @@
   import { t } from '$lib/i18n'
   import { onMount } from 'svelte'
   import { crossingsOn, type Crossing, type Ship, type TierPlan } from '$lib/tour/blueprint'
-  import type { Space, Tier, Vec2 } from '$lib/tour/types'
+  import type { Space, Tier, Vec2 } from '@black-whale/scene-kit/tour/types'
   import TourPlanViewport from './TourPlanViewport.svelte'
   import { roomPhoto } from '$lib/photos'
   import { tourWords } from '$lib/tour/workspaceWords'

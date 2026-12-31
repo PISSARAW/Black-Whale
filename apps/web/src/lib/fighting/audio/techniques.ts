@@ -1,5 +1,5 @@
-import { hatsuAudioGraph } from '$lib/audio/ambient/mixer'
-import { rush, startsAt, swept } from '$lib/audio/hatsu/synth'
+import { hatsuAudioGraph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
 
 /** Combat-specific gestures complement the site's existing one-shots. */
 export function needleCast(): void {

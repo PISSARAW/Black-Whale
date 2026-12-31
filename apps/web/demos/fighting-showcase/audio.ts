@@ -1,4 +1,4 @@
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import { compactOfflineAutomation } from './offlineAutomation'
 
 /** Schedule the actual game sound director against a virtual offline audio clock. */

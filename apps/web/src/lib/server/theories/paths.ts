@@ -1,5 +1,5 @@
 import { theories } from './catalog'
-import { foldSearch } from '../../search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 // Version one is immutable. New editions and language switches keep the same slug.
 const paths = new Map(

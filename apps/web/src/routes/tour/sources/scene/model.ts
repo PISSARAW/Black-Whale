@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { ceilingOf, floorOf, type TierPlan } from '$lib/tour/blueprint'
-import type { Space, Vec2, Structure } from '$lib/tour/types'
+import type { Space, Vec2, Structure } from '@black-whale/scene-kit/tour/types'
 import { appearanceOf, authoredStructureColourOf } from '$lib/tour/roomAppearance'
 import { buildBurialChamberDetails, BURIAL_SPACE } from '$lib/tour/burialChamberView'
 import { finishDeckSteps } from '$lib/tour/deckBuildSteps'

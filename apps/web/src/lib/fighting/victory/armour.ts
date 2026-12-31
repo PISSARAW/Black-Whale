@@ -1,7 +1,7 @@
 import { Quaternion, Vector3 } from 'three'
 import type { Object3D } from 'three'
 import type { VictoryContext } from './types'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function followArmour(
   context: VictoryContext,

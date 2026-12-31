@@ -1,4 +1,4 @@
-import { disposeExpressionEffects } from './expressions/faceEffects'
+import { disposeExpressionEffects } from '@black-whale/scene-kit/tour/expressions/faceEffects'
 import type * as Three from 'three'
 import type { PortalRenderer } from './PortalRenderer'
 

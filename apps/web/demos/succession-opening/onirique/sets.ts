@@ -1,9 +1,9 @@
 import * as T from 'three'
-import type { HumanPose } from '$lib/tour/humanAnimation'
+import type { HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
 import { filmActor } from '../../fighting-tserriednich-hisoka/actors'
-import type { Point } from '../../kakin-princes/shots'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { humanHandRig, type HumanHandPose } from '$lib/tour/humanHandRig'
+import type { Point } from '../../../src/lib/scenery/princes/shots'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
 import { box, cameraTrack, flat, receiveLight, stage, vec, type CameraMark } from '../stage'
 
 export const ease = T.MathUtils.smoothstep

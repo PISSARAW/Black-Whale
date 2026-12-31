@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../../src/lib/tour/humanAnimation'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { ease, face, type Performer } from '../cast'
 import { frame, v } from '../escapeCamera'
 import { kachoStage, playKacho } from '../kachoArrival'

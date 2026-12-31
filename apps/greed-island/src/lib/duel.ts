@@ -3,7 +3,7 @@ import type { IslandNen } from './islandNen'
 import type { Hatsu, NenCast } from './nenHatsu'
 import { distance, stepToward, walk, continuousSurface, type Point } from './terrain'
 
-import { practiceField, practiceOpponent } from './placeLayout'
+import { practiceField, practiceOpponent } from '@black-whale/island-kit/placeLayout'
 
 export const duelCentre = practiceField
 export const opponentHome = practiceOpponent

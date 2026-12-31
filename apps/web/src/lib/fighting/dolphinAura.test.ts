@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performCookie, COOKIE_SUMMON_COST } from './cookie'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinArsenalOptions } from './dolphinArsenal'
-import { stolenAuraActor, restoreStolenAura } from './dolphinSupply'
-import { abilityCategoryEfficiency, fightCategoryEfficiency } from './nenCategories'
-import { moveForSlot } from './movesets'
-import { applyAuraContext, nenDamageFactor } from './nen'
-import { voluntaryNenAvailable } from './nenAccess'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performCookie, COOKIE_SUMMON_COST } from '@black-whale/clash/cookie'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { dolphinArsenalOptions } from '@black-whale/clash/dolphinArsenal'
+import { stolenAuraActor, restoreStolenAura } from '@black-whale/clash/dolphinSupply'
+import {
+  abilityCategoryEfficiency,
+  fightCategoryEfficiency,
+} from '@black-whale/clash/nenCategories'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { applyAuraContext, nenDamageFactor } from '@black-whale/clash/nen'
+import { voluntaryNenAvailable } from '@black-whale/clash/nenAccess'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 function ready(aura = 50, source: FighterId = 'hisoka'): FightState {
   const base = beginFight(

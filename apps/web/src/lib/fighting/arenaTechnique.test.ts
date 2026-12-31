@@ -1,17 +1,27 @@
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { predatorPrey, preyIsLive } from './predatorPrey'
-import { advanceBlinky } from './blinkyFrames'
-import { attackData } from './frameData'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { predatorPrey, preyIsLive } from '@black-whale/clash/predatorPrey'
+import { advanceBlinky } from '@black-whale/clash/blinkyFrames'
+import { attackData } from '@black-whale/clash/frameData'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { performArenaAction, arenaObjects } from './arenaActions'
-import { ARENA_TECHNIQUES } from './arenaTechnique'
-import { advanceArena, collideArenaBodies, interceptArenaProjectile } from './arenaSimulation'
-import { interactWithPreparation } from './preparationSimulation'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
-import { projectileProfile } from './projectiles'
-import { futureVisibleState } from './parallelFuturePresentation'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArenaAction, arenaObjects } from '@black-whale/clash/arenaActions'
+import { ARENA_TECHNIQUES } from '@black-whale/clash/arenaTechnique'
+import {
+  advanceArena,
+  collideArenaBodies,
+  interceptArenaProjectile,
+} from '@black-whale/clash/arenaSimulation'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
+import { projectileProfile } from '@black-whale/clash/projectiles'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
 
 function duel(id: FighterId = 'hisoka', target: FighterId = 'theta') {
   const state = beginFight(

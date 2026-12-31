@@ -7,7 +7,7 @@ import { createBashoFire } from './bashoFire'
 import { createBashoAura } from './bashoAura'
 import { bashoInk } from './bashoInk'
 import { BASHO_TIMING as T } from './bashoTrack'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function quoteExpression(context: VictoryContext) {
   const { age, hero } = context

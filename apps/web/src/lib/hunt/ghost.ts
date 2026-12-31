@@ -1,5 +1,5 @@
-import type { Vec2 } from '../tour/types'
-import type { HuntReplayV3 } from './replay'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
+import type { HuntReplayV3, RecordedHuntAction } from './replay'
 import type { Apparition } from '../tour/apparitions'
 
 export interface GhostFrame {
@@ -12,32 +12,10 @@ export interface GhostFrame {
 export function ghostAt(
   replay: HuntReplayV3,
   at: number,
-  location: number | { stage: number; rooms: ReadonlySet<string> } = 0,
+  location: GhostLocation = 0,
 ): GhostFrame | null {
   if (replay.duration !== undefined && at > replay.duration) return null
-  const stage = typeof location === 'number' ? location : location.stage
-  let before: { at: number; position: Vec2; heading: number; spaceId: string | null } | null = null
-  let after: { at: number; position: Vec2; heading: number; spaceId: string | null } | null = null
-  let nen: 'ten' | 'zetsu' = 'ten'
-
-  for (const entry of replay.actions) {
-    if (entry.action.type === 'ZETSU' && entry.at <= at) nen = nen === 'ten' ? 'zetsu' : 'ten'
-    if ((entry.stage ?? 0) !== stage) continue
-    if (entry.action.type !== 'WALKED' || !entry.action.player.position) continue
-    const space = entry.action.player.spaceId
-    if (typeof location !== 'number' && (!space || !location.rooms.has(space))) continue
-    const frame = {
-      at: entry.at,
-      position: entry.action.player.position as Vec2,
-      heading: entry.action.player.heading ?? 0,
-      spaceId: entry.action.player.spaceId ?? null,
-    }
-    if (entry.at <= at) before = frame
-    else {
-      after = frame
-      break
-    }
-  }
+  const { before, after, nen } = framesAt(replay, at, location)
   if (!before) return null
   if (!after || after.at === before.at)
     return { position: before.position, heading: before.heading, nen, spaceId: before.spaceId }
@@ -72,4 +50,44 @@ export function ghostFigure(
     hidden: false,
     human: { role: 'fighter', pose: 'walk', aura: frame.nen, identity: 'previous-run' },
   }
+}
+
+type GhostLocation = number | { stage: number; rooms: ReadonlySet<string> }
+type Sample = Omit<GhostFrame, 'nen'> & { at: number }
+
+function framesAt(replay: HuntReplayV3, at: number, location: GhostLocation) {
+  let before: Sample | null = null
+  let after: Sample | null = null
+  let nen: 'ten' | 'zetsu' = 'ten'
+
+  for (const entry of replay.actions) {
+    if (entry.action.type === 'ZETSU' && entry.at <= at) nen = nen === 'ten' ? 'zetsu' : 'ten'
+
+    const frame = sample(entry, location)
+    if (!frame) continue
+    if (entry.at <= at) before = frame
+    else {
+      after = frame
+      break
+    }
+  }
+
+  return { before, after, nen }
+}
+
+function sample(entry: RecordedHuntAction, location: GhostLocation): Sample | null {
+  const stage = typeof location === 'number' ? location : location.stage
+  if ((entry.stage ?? 0) !== stage) return null
+  if (entry.action.type !== 'WALKED' || !entry.action.player.position) return null
+  if (!inRoom(location, entry.action.player.spaceId)) return null
+  return {
+    at: entry.at,
+    position: entry.action.player.position as Vec2,
+    heading: entry.action.player.heading ?? 0,
+    spaceId: entry.action.player.spaceId ?? null,
+  }
+}
+
+function inRoom(location: GhostLocation, space: string | undefined | null) {
+  return typeof location === 'number' || Boolean(space && location.rooms.has(space))
 }

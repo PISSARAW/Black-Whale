@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack } from '../engine'
-import { resolveMeleePair } from '../combatImpact'
-import { updateControlledFighter } from '../duelStep/actors'
-import { EMPTY_INPUT } from '../types'
-import type { ArcadeFighter, FightSide, FightState } from '../types'
-import { resolveAllKameoContacts } from './contacts'
-import { mergeDuel, projectDuel } from './projection'
-import { withKameos } from './state'
-import type { KameoSlot } from './types'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
+import { resolveMeleePair } from '@black-whale/clash/combatImpact'
+import { updateControlledFighter } from '@black-whale/clash/duelStep/actors'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import { resolveAllKameoContacts } from '@black-whale/clash/kameos/contacts'
+import { mergeDuel, projectDuel } from '@black-whale/clash/kameos/projection'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 const slotOf = (state: FightState, side: FightSide = 'player') => state.kameos?.[side] as KameoSlot
 

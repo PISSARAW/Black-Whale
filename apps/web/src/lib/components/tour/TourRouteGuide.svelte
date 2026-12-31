@@ -14,7 +14,7 @@
     TSERRIEDNICH_ROUTE_SOURCES,
     type TserriednichRouteStep,
   } from '$lib/tour/tserriednichRoute'
-  import type { Vec2 } from '$lib/tour/types'
+  import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
   interface Props {
     currentSpaceId: string | null

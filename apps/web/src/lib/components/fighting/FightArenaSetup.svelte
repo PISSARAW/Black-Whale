@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
+  import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
   export let environment: FightEnvironment
   export let language: 'fr' | 'en'
   export let onEnvironment: (environment: FightEnvironment) => void

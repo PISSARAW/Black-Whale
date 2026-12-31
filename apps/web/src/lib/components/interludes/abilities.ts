@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { buildMangaPropApparition } from '../../tour/apparitionMangaPropView'
-import { buildSupportBeastApparition } from '../../tour/apparitionSupportBeastView'
-import { buildGuardianApparition } from '../../tour/apparitionGuardianView'
+import { buildMangaPropApparition } from '@black-whale/scene-kit/tour/apparitionMangaPropView'
+import { buildSupportBeastApparition } from '@black-whale/scene-kit/tour/apparitionSupportBeastView'
+import { buildGuardianApparition } from '@black-whale/scene-kit/tour/apparitionGuardianView'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'
 

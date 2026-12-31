@@ -1,7 +1,7 @@
-import { createThrowCinematic } from './throwCinematic'
+import { createThrowCinematic } from '@black-whale/clash/throwCinematic'
 import { throwBodyPosition, thrownVisualFighter } from './throwCinematicMotion'
 import type { VictoryFrame } from './victory/playback'
-import type { ArcadeFighter, FightSide, FightState } from './types'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
 
 interface BasePresentation {
   position: (state: FightState, side: FightSide) => { x: number; y: number }

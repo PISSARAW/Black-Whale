@@ -1,4 +1,4 @@
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { NenState } from '../hunt/nen/states'
 import {
   castHatsu,
@@ -329,14 +329,6 @@ function reduceAction(state: InfiltrationState, action: InfiltrationAction): Inf
         ...state,
         player: { ...state.player, nen: state.player.nen === 'zetsu' ? 'ten' : 'zetsu' },
       }
-    case 'COPY':
-    case 'VERIFY':
-    case 'GAIN_TRUST':
-    case 'FOLLOW':
-    case 'PLANT':
-    case 'ESCORT':
-    case 'PERFORM_DUTY':
-      return executeMissionAction(state, action.type)
     case 'CONVINCE_WITNESS':
       return convinceWitness(state, action.proof)
     case 'SUBMIT_INTELLIGENCE':
@@ -344,7 +336,34 @@ function reduceAction(state: InfiltrationState, action: InfiltrationAction): Inf
     case 'DIVERT':
       return divert(state)
     case 'ANSWER':
-      return answerChallenge(state, 'optionId' in action ? action.optionId : action.answer)
+      return answerChallenge(state, answerId(action))
+    case 'EXTRACT':
+      return extract(state)
+    case 'ARENA_ESCAPE_RESOLVED':
+      return resolveArenaEscape(state, action.result)
+
+    default:
+      return reduceHatsu(state, action)
+  }
+}
+
+type HatsuAction = Extract<
+  InfiltrationAction,
+  {
+    type:
+      | 'SELECT_HATSU'
+      | 'CAST_HATSU'
+      | 'CONFIGURE_HATSU'
+      | 'TARGET_HATSU'
+      | 'SCOUT_MOVE'
+      | 'SCOUT_RECALL'
+  }
+>
+function reduceHatsu(
+  state: InfiltrationState,
+  action: HatsuAction | { type: MissionObjectiveAction },
+): InfiltrationState {
+  switch (action.type) {
     case 'SELECT_HATSU':
       return selectHatsu(state, action.id)
     case 'CAST_HATSU':
@@ -363,26 +382,31 @@ function reduceAction(state: InfiltrationState, action: InfiltrationAction): Inf
           targetSpaceId: action.spaceId ?? state.hatsu.targetSpaceId,
         },
       }
-    case 'SCOUT_MOVE': {
-      const moved = moveLittleEye(state, {
-        position: action.position,
-        spaceId: action.spaceId,
-        visibleToGuard: action.visibleToGuard,
-      })
-      return moved === state || !moved.hatsu.scout?.active
-        ? moved
-        : recordMissionEvidence(
-            { ...moved, authorConfirmed: state.authorConfirmed },
-            missionObjectiveForEvidence(state, { source: state.hatsu.id, spaceId: action.spaceId }),
-          )
-    }
+
+    case 'SCOUT_MOVE':
+      return scoutMove(state, action)
     case 'SCOUT_RECALL':
       return recallLittleEye(state)
-    case 'EXTRACT':
-      return extract(state)
-    case 'ARENA_ESCAPE_RESOLVED':
-      return resolveArenaEscape(state, action.result)
+    default:
+      return executeMissionAction(state, action.type)
   }
+}
+
+function scoutMove(
+  state: InfiltrationState,
+  action: Extract<InfiltrationAction, { type: 'SCOUT_MOVE' }>,
+): InfiltrationState {
+  const moved = moveLittleEye(state, {
+    position: action.position,
+    spaceId: action.spaceId,
+    visibleToGuard: action.visibleToGuard,
+  })
+  return moved === state || !moved.hatsu.scout?.active
+    ? moved
+    : recordMissionEvidence(
+        { ...moved, authorConfirmed: state.authorConfirmed },
+        missionObjectiveForEvidence(state, { source: state.hatsu.id, spaceId: action.spaceId }),
+      )
 }
 
 /** Resolves the last security cordon after an identified infiltrator enters Arena. */
@@ -458,4 +482,8 @@ function extract(state: InfiltrationState): InfiltrationState {
 
 export function addTrace(state: InfiltrationState, trace: Trace): InfiltrationState {
   return { ...state, traces: [...state.traces, trace] }
+}
+
+function answerId(action: Extract<InfiltrationAction, { type: 'ANSWER' }>) {
+  return 'optionId' in action ? action.optionId : action.answer
 }

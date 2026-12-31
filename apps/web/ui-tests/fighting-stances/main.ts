@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import { createFightState } from '$lib/fighting/fightState'
-import { buildFightFigure } from '$lib/fighting/fighterFigure'
-import { bodyPlan, fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { disposeMountedVisitHatsu } from '$lib/fighting/visitHatsuModel'
-import type { FighterId } from '$lib/fighting/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import type { FighterId } from '@black-whale/clash/types'
 
 const renderer = new THREE.WebGLRenderer({
   canvas: document.querySelector('canvas')!,

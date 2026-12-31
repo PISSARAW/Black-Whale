@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
 import { accent } from './openingInvitationMotion'
-import { buildRehearsal } from './rehearsal'
+import { buildRehearsal } from '../../../src/lib/scenery/meteor-city/rehearsal'
 import { box } from './openingSet'
 import { express, reach, stillFeet } from './openingScreeningDay'
 import type { Troupe, TroupeActor } from './openingTroupeBeginningsCamera'

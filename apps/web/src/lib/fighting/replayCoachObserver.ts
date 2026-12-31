@@ -1,9 +1,9 @@
 import { guardAlternative, incomingContact } from './replayGuardProbe'
-import { attackPhase, otherSide } from './frameData'
+import { attackPhase, otherSide } from '@black-whale/clash/frameData'
 import { visibleRecovery, coachTransitionSupported } from './replayCoachPerception'
 import { probeRecoveryResponse } from './replayCoachProbe'
 import { COACH_MAX_FINDINGS, COACH_MAX_PROBES, type ReplayCoachFinding } from './replayCoachTypes'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 interface Window {
   key: string

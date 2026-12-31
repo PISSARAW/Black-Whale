@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { type DuelView } from '../duel'
-import { groundPoint } from '../geography'
+import { groundPoint } from '@black-whale/island-kit/geography'
 import type { Footstep } from '../footsteps'
 import { type IslandEffect } from '../interactionEffect'
 import { type Expedition } from '../island'

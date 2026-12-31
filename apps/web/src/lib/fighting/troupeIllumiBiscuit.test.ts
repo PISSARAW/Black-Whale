@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { EMPTY_INPUT, type ArcadeFighter } from './types'
-import { bodyMemoryWeak, rememberBodyHit } from './bodyMemory'
-import { applyAuraContext, focusAttackRyu } from './nen'
-import { nenOutputCapacity } from './nenBudget'
-import { resolveContextInput } from './contextInput'
-import { strikeDefender } from './combatDamage'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type ArcadeFighter } from '@black-whale/clash/types'
+import { bodyMemoryWeak, rememberBodyHit } from '@black-whale/clash/bodyMemory'
+import { applyAuraContext, focusAttackRyu } from '@black-whale/clash/nen'
+import { nenOutputCapacity } from '@black-whale/clash/nenBudget'
+import { resolveContextInput } from '@black-whale/clash/contextInput'
+import { strikeDefender } from '@black-whale/clash/combatDamage'
 import {
   advanceTroupeUpgrades,
   applyMachiCombatSuture,
@@ -20,7 +20,7 @@ import {
   placeMachiInTripwire,
   plantMachiTrackingThread,
   pullMachiTrackedTarget,
-} from './troupeUpgrades'
+} from '@black-whale/clash/troupeUpgrades'
 import {
   applyBiscuitInterRoundCare,
   applyIllumiMotorParasite,
@@ -29,7 +29,7 @@ import {
   implantIllumiNeedleOrder,
   removeIllumiNeedle,
   toggleBiscuitForm,
-} from './illumiBiscuitUpgrades'
+} from '@black-whale/clash/illumiBiscuitUpgrades'
 
 describe('5-fighter upgrades: Machi, Phinks, Franklin, Illumi, Biscuit', () => {
   it('Machi sutures wounds without erasing strain; In-tripwire cuts runners; tracking thread pulls', () => {

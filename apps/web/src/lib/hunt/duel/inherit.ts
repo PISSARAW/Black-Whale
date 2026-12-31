@@ -15,7 +15,7 @@ import type { AuraPool } from '../aura'
 import { entravesUnderfoot, springEntraves } from '../nen/entrave'
 import { liveOf, type Ledger, type Placement } from '../nen/placed'
 import { initialDuelState, type DuelState } from './state'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface Contact {
   /** The hunter's reservoir as the hunt left it. The player's comes from the ledger. */

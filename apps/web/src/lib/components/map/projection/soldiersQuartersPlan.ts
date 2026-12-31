@@ -1,7 +1,7 @@
 import { theShip } from '$lib/tour/blueprint'
 import { structureFootprint } from '$lib/tour/geometry'
 import { SOLDIERS_QUARTERS } from '$lib/tour/royalArmyRoomsStyle'
-import type { Polygon, Vec2 } from '$lib/tour/types'
+import type { Polygon, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const point = ([x, z]: Vec2) => ({ x: 50 + (x - 25) * 20, y: 125 + (z - 19.5) * 20 })

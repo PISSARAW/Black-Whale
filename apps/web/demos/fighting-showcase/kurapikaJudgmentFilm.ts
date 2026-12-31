@@ -1,24 +1,25 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { toggleEmperorTime } from '../../src/lib/fighting/kurapikaActions'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
-import { troupeMember } from '../../src/lib/fighting/troupeMembership'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { troupeMember } from '@black-whale/clash/troupeMembership'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Judgment implantation does not kill; a deliberate forbidden Nen input must trigger the verdict. */
 export function createKurapikaJudgmentFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const side = options.side ?? 'player',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const target = options.target ?? 'hisoka',
-    stageId = options.stageId ?? 'whale-hold'
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('kurapika', options, {
+    target: 'hisoka',
+    stageId: 'whale-hold',
+  })
   if (troupeMember(target))
     throw new Error('This showcase is for non-Troupe Judgment Chain targets')
   const f = new ContinuousDirector()
   f.cut({
-    player: side === 'player' ? 'kurapika' : target,
-    opponent: side === 'player' ? target : 'kurapika',
+    player,
+    opponent,
     stageId,
     gap: 5,
     title: 'KURAPIKA — LA DERNIÈRE CONDITION',

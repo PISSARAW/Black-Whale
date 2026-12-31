@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { createSiteSearch } from './siteSearch'
 import { loadSearchCatalog } from './siteSearchCatalog'
 

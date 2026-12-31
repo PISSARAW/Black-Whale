@@ -13,7 +13,7 @@
 import { fullPool, poolOf, type AuraPool } from '../aura'
 import type { Rng } from '../random'
 import { seedRng } from '../random'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type BodyZone = 'head' | 'torso' | 'arms' | 'legs'
 

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import type { prepareSalassaIntervention } from './openingSalassaIntervenes'
 
 const { smoothstep } = THREE.MathUtils

@@ -4,7 +4,7 @@ import {
   encodeRollbackWire,
   type RollbackWire,
 } from '$lib/fighting/pvp/rollback/codec'
-import type { FightSide } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 
 /** What the relay needs from a socket; `ws` and the tests both provide it. */
 export interface RelaySocket {

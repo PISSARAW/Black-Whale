@@ -1,9 +1,9 @@
 import { Box3, Vector3 } from 'three'
 import type { Object3D } from 'three'
-import { fighterDefinition } from '../roster'
-import type { FighterId } from '../types'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import type { FighterId } from '@black-whale/clash/types'
 import type { VictoryActor } from './types'
-import { keepHumanFigure } from '$lib/tour/humanConstraints'
+import { keepHumanFigure } from '@black-whale/scene-kit/tour/humanConstraints'
 
 export function victoryActor(root: Object3D, id: FighterId): VictoryActor {
   const head =

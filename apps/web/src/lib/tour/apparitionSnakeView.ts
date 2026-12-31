@@ -1,7 +1,7 @@
 import type { Object3D } from 'three'
 import { type Apparition } from './apparitions'
-import type { BasicApparitionContext } from './apparitionBasicView'
-import { buildGelSnakeHead } from './gelSnakeHead'
+import type { BasicApparitionContext } from '@black-whale/scene-kit/tour/apparitionBasicView'
+import { buildGelSnakeHead } from '@black-whale/scene-kit/tour/gelSnakeHead'
 
 const SNAKE_BEADS = 26
 

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { canAskDowsing, currentDowsingQuestion } from '$lib/fighting/dowsingRules'
-  import { voiceAvailable } from '$lib/fighting/kallutoListening'
-  import { DOWSING_TEXT_LENGTH } from '$lib/fighting/dowsingTypes'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { canAskDowsing, currentDowsingQuestion } from '@black-whale/clash/dowsingRules'
+  import { voiceAvailable } from '@black-whale/clash/kallutoListening'
+  import { DOWSING_TEXT_LENGTH } from '@black-whale/clash/dowsingTypes'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

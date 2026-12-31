@@ -1,23 +1,82 @@
-export function checkReviews({ catalogue, assert, scene, elements, find }) {
+import { checkTimeRanges } from './check-time-ranges.mjs'
+
+export function checkReviews(context) {
+  const reviewed = checkAudit(context)
+  checkReviewFilters(context)
+  const secondPass = checkSecondPass(context, reviewed)
+  checkOffsetExamples(context, secondPass)
+  const third = checkPassages(context, secondPass)
+  checkBackwardProjection(context)
+  const fourth = checkLinkups(context, third)
+  const fifth = checkConnections(context, fourth)
+  const sixth = checkFollowups(context, fifth)
+  const seventh = checkWitnesses(context, sixth)
+  const eighth = checkIntervals(context, seventh)
+  checkInventory(context, eighth)
+  checkSynchronization(context)
+}
+
+function checkAuditTiming(assert, scene, r) {
+  const { previous, offset, example, note } = r.audit
+  assert(previous[1] - previous[0] > 3600 && note.length > 40, r.id)
+  if (offset) {
+    assert(offset.lo <= offset.hi && scene(offset.origin).day === r.day, r.id)
+    if (r.model) assert(r.recheck && r.audit.kind === 'scenario', r.id)
+  }
+  if (example != null) {
+    const m = r.model ?? r
+    assert(m.lo <= example && example <= m.hi, r.id)
+  }
+}
+function checkConnectionBounds(assert, r) {
+  const [lo, hi] = r.connection.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.connection.text.length > 60, r.id)
+  if (!r.follow && m.hi - m.lo <= 3600) assert(r.day === 12 && r.audit.example != null, r.id)
+}
+function checkWitnessCue(assert, elements, r) {
+  const cue = r.witness.cue
+  if (!cue) return
+  assert(
+    cue.lines.some(([name, l, u]) => name === cue.title && l === 0 && u === 0),
+    r.id,
+  )
+  elements.origin.value = 'cue-' + r.id
+  elements.originTime.value = '23:50'
+  elements.originTime.oninput()
+  assert.equal(elements.projection.children.length, 2 + cue.lines.length)
+  for (const [name, l, u] of cue.lines) assert(name && l <= u, r.id)
+  if (r.id === '397.0')
+    assert(elements.projection.children.at(-1).textContent.includes('J+1 00:05'))
+}
+function checkAnchor(assert, r, m) {
+  const v = r.anchorCheck
+  assert(
+    v.previous[1] - v.previous[0] > 3600 &&
+      v.previous[0] <= m.lo &&
+      v.previous[1] >= m.hi &&
+      v.text.length > 80,
+    r.id,
+  )
+  for (const [name, l, h] of [...(v.parts ?? []), ...(v.times ?? [])])
+    assert(name && Number.isInteger(l) && l <= h && h < 86400, r.id)
+}
+
+function checkAudit({ assert, scene, catalogue }) {
   // Regression checks for the 123-scene review and its independent relative clocks.
   const reviewed = catalogue.filter((r) => r.audit)
   assert.equal(reviewed.length, 123)
   for (const r of reviewed) {
-    const { previous, offset, example, note } = r.audit
-    assert(previous[1] - previous[0] > 3600 && note.length > 40, r.id)
-    if (offset) {
-      assert(offset.lo <= offset.hi && scene(offset.origin).day === r.day, r.id)
-      if (r.model) assert(r.recheck && r.audit.kind === 'scenario', r.id)
-    }
-    if (example != null) {
-      const m = r.model ?? r
-      assert(m.lo <= example && example <= m.hi, r.id)
-    }
+    checkAuditTiming(assert, scene, r)
     for (const p of r.audit.peers)
       for (const id of p.ids) {
         assert(scene(id).people.includes(p.person) && scene(id).day === r.day, r.id)
       }
   }
+  return reviewed
+}
+
+function checkReviewFilters({ assert, scene, elements, find }) {
   for (const [filter, n] of Object.entries({
     audit: 123,
     bound: 3,
@@ -86,6 +145,9 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
   assert.equal(elements.results.children.length, 12)
   assert.equal(scene('398.2').lo, 0)
+}
+
+function checkSecondPass({ assert, scene, elements }, reviewed) {
   const secondPass = reviewed.filter((r) => r.recheck)
   assert.equal(secondPass.length, 70)
   for (const r of secondPass) {
@@ -109,7 +171,10 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   elements.newgain.onclick()
   assert.equal(elements.results.children.length, 11)
   console.log('Passe précédente des 70 scènes vérifiée.')
+  return secondPass
+}
 
+function checkOffsetExamples({ assert, scene }, secondPass) {
   for (const r of secondPass) {
     const offset = r.audit.offset
     if (!r.model || !offset || r.audit.example == null) continue
@@ -118,7 +183,9 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   }
   assert.equal(scene('400.3').linkup.previous[0], 13 * 3600 + 30 * 60 - 110)
   assert.equal(scene('400.3').model.lo - scene('400.2').model.lo, scene('400.2').reading.max + 600)
+}
 
+function checkPassages({ assert, scene, elements, find }, secondPass) {
   const third = secondPass.filter((r) => r.passage)
   assert.equal(third.length, 59)
   assert.equal(third.filter((r) => r.reading).length, 48)
@@ -149,7 +216,10 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   console.log(
     '59 fiches contrôlées, 11 simulations supplémentaires, 48 fenêtres avant la passe suivante.',
   )
+  return third
+}
 
+function checkBackwardProjection({ assert, scene, elements }) {
   elements.margin.value = '15'
   elements.sweep.value = '11:45'
   elements.sweep.oninput()
@@ -162,7 +232,9 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   elements.sweep.value = '12:05'
   elements.sweep.oninput()
   assert.equal(elements.backward.children.length, 0)
+}
 
+function checkLinkups({ assert, scene, elements }, third) {
   const fourth = third.filter((r) => r.linkup)
   assert.equal(fourth.length, 48)
   assert.equal(fourth.filter((r) => r.reading).length, 38)
@@ -181,15 +253,15 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   elements.fourthgain.onclick()
   assert.equal(elements.results.children.length, 6)
   console.log('48 fiches vérifiées, 6 simulations supplémentaires et 42 fenêtres encore larges.')
+  return fourth
+}
 
+function checkConnections({ assert, scene, elements, find }, fourth) {
   const fifth = fourth.filter((r) => r.connection)
   assert.equal(fifth.length, 42)
   assert.equal(fifth.filter((r) => r.reading).length, 33)
   for (const r of fifth) {
-    const [lo, hi] = r.connection.previous,
-      m = r.model ?? r
-    assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.connection.text.length > 60, r.id)
-    if (!r.follow && m.hi - m.lo <= 3600) assert(r.day === 12 && r.audit.example != null, r.id)
+    checkConnectionBounds(assert, r)
   }
   elements.fifth.onclick()
   assert.equal(elements.results.children.length, 42)
@@ -215,7 +287,10 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   console.log(
     '42 scènes, 3 simulations du J12, 39 plages ouvertes. Quatre repères locaux vérifiés.',
   )
+  return fifth
+}
 
+function checkFollowups({ assert, scene, elements }, fifth) {
   const sixth = fifth.filter((r) => r.follow)
   assert.equal(sixth.length, 39)
   assert.equal(sixth.filter((r) => r.reading).length, 32)
@@ -243,7 +318,10 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
     )
   }
   console.log('39 fiches contrôlées, 5 simulations liées au J10 et 34 plages encore larges.')
+  return sixth
+}
 
+function checkWitnesses({ assert, scene, elements }, sixth) {
   const seventh = sixth.filter((r) => r.witness)
   assert.equal(seventh.length, 34)
   assert.equal(seventh.filter((r) => r.witness.cue).length, 27)
@@ -252,19 +330,7 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
       m = r.model ?? r
     assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.witness.text.length > 60, r.id)
     assert.equal(!!r.witness.strike, !r.interval && m.hi - m.lo <= 3600, r.id)
-    const cue = r.witness.cue
-    if (!cue) continue
-    assert(
-      cue.lines.some(([name, l, u]) => name === cue.title && l === 0 && u === 0),
-      r.id,
-    )
-    elements.origin.value = 'cue-' + r.id
-    elements.originTime.value = '23:50'
-    elements.originTime.oninput()
-    assert.equal(elements.projection.children.length, 2 + cue.lines.length)
-    for (const [name, l, u] of cue.lines) assert(name && l <= u, r.id)
-    if (r.id === '397.0')
-      assert(elements.projection.children.at(-1).textContent.includes('J+1 00:05'))
+    checkWitnessCue(assert, elements, r)
   }
   elements.seventh.onclick()
   assert.equal(elements.results.children.length, 34)
@@ -276,7 +342,10 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   console.log(
     '34 fiches, 27 repères relatifs, 2 simulations avant la reprise des 32 plages larges.',
   )
+  return seventh
+}
 
+function checkIntervals({ assert, scene, elements, find }, seventh) {
   const eighth = seventh.filter((r) => r.interval)
   elements.eighth.onclick()
   assert.equal(elements.results.children.length, 32)
@@ -285,16 +354,7 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
     const { previous, text, cue } = r.interval
     const m = r.model ?? r
     assert(previous[0] <= m.lo && m.hi <= previous[1] && text.length > 80, r.id)
-    const v = r.anchorCheck
-    assert(
-      v.previous[1] - v.previous[0] > 3600 &&
-        v.previous[0] <= m.lo &&
-        v.previous[1] >= m.hi &&
-        v.text.length > 80,
-      r.id,
-    )
-    for (const [name, l, h] of [...(v.parts ?? []), ...(v.times ?? [])])
-      assert(name && Number.isInteger(l) && l <= h && h < 86400, r.id)
+    checkAnchor(assert, r, m)
     if (!cue) continue
     elements.origin.value = 'cue-' + r.id
     elements.originTime.value = '00:00'
@@ -317,6 +377,10 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   console.log(
     '32 fiches contrôlées, 25 passages de Livres et 7 nouveaux calculs relatifs. 31 plages avant la passe suivante.',
   )
+  return eighth
+}
+
+function checkInventory({ assert, scene, elements, find }, eighth) {
   const inventory = scene('404.0')
   assert.equal(inventory.lo, 13 * 3600)
   assert.equal(inventory.hi, 86399)
@@ -335,6 +399,9 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
     eighth.filter((r) => (r.sync?.previous[1] ?? r.model?.hi) < r.anchorCheck.previous[1]).length,
     6,
   )
+}
+
+function checkSynchronization({ assert, scene, elements, find, catalogue }) {
   elements.sync.onclick()
   assert.equal(elements.results.children.length, 31)
   const batch31 = catalogue.filter((r) => r.sync)
@@ -342,11 +409,7 @@ export function checkReviews({ catalogue, assert, scene, elements, find }) {
   for (const r of batch31) {
     const { previous, parts, times, text } = r.sync
     assert(previous[1] - previous[0] > 3600 && text.length > 90, r.id)
-    for (const [name, l, h] of [...parts, ...times])
-      assert(
-        name && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, { parts, times })
   }
   const salkov = scene('386.7')
   assert.equal(salkov.lo, 0)

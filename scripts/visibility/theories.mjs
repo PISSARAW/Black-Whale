@@ -66,63 +66,65 @@ function targets(data, locale) {
   return [...creators, ...theories]
 }
 
-export async function campaign(mode, fetcher, countries) {
-  if (mode === 'hunter-earth') {
-    return [
-      [
-        'world',
-        '/earth',
-        'carte interactive du monde Hunter x Hunter',
-        'Hunter x Hunter interactive world map',
-        'Où explorer le monde de Hunter × Hunter sur une carte interactive ?',
-        'Where can I explore the world of Hunter × Hunter on an interactive map?',
-      ],
-      [
-        'globe',
-        '/earth',
-        'Hunter Earth globe 3D',
-        'Hunter Earth 3D globe',
-        'Que permet de faire le globe 3D de Hunter Earth ?',
-        'What can I do with the Hunter Earth 3D globe?',
-      ],
-      [
-        'scale',
-        '/earth/guide',
-        'Hunter Earth échelle des cartes',
-        'Hunter Earth map scale',
-        'Peut-on comparer les distances entre les plans de villes de Hunter Earth ?',
-        'Can I compare distances across city maps in Hunter Earth?',
-      ],
-    ].flatMap(([key, path, fr, en, promptFr, promptEn]) =>
-      ['fr', 'en'].map((locale) => ({
-        id: 'hunter-earth/' + key + '/' + locale,
-        topic: 'hunter-earth',
-        locale,
-        query: locale === 'fr' ? fr : en,
-        prompt: locale === 'fr' ? promptFr : promptEn,
-        target: site + (locale === 'fr' ? '/fr' : '') + path,
-      })),
-    )
+function earthPanel() {
+  return [
+    [
+      'world',
+      '/earth',
+      'carte interactive du monde Hunter x Hunter',
+      'Hunter x Hunter interactive world map',
+      'Où explorer le monde de Hunter × Hunter sur une carte interactive ?',
+      'Where can I explore the world of Hunter × Hunter on an interactive map?',
+    ],
+    [
+      'globe',
+      '/earth',
+      'Hunter Earth globe 3D',
+      'Hunter Earth 3D globe',
+      'Que permet de faire le globe 3D de Hunter Earth ?',
+      'What can I do with the Hunter Earth 3D globe?',
+    ],
+    [
+      'scale',
+      '/earth/guide',
+      'Hunter Earth échelle des cartes',
+      'Hunter Earth map scale',
+      'Peut-on comparer les distances entre les plans de villes de Hunter Earth ?',
+      'Can I compare distances across city maps in Hunter Earth?',
+    ],
+  ].flatMap(([key, path, fr, en, promptFr, promptEn]) =>
+    ['fr', 'en'].map((locale) => ({
+      id: 'hunter-earth/' + key + '/' + locale,
+      topic: 'hunter-earth',
+      locale,
+      query: locale === 'fr' ? fr : en,
+      prompt: locale === 'fr' ? promptFr : promptEn,
+      target: site + (locale === 'fr' ? '/fr' : '') + path,
+    })),
+  )
+}
+
+const tourPanels = new Map([
+  ['portuguese-tour', portugueseTour],
+  ['portuguese-variants', portugueseVariants],
+  ['spanish-tour', spanishTour],
+  ['spanish-variants', spanishVariants],
+  ['arabic-tour', arabicTour],
+  ['arabic-variants', arabicVariants],
+])
+
+function countriesFor(mode, countries) {
+  for (const [name, locale] of [
+    ['portuguese-countries', 'pt'],
+    ['spanish-countries', 'es'],
+    ['arabic-countries', 'ar'],
+  ]) {
+    if (mode === name) return countryPanel(countries, locale)
+    if (mode?.startsWith(name + ':')) return countryPanel(mode.slice(name.length + 1), locale)
   }
-  if (mode === 'portuguese-tour') return portugueseTour
-  if (mode === 'portuguese-variants') return portugueseVariants
-  if (mode === 'portuguese-countries') return countryPanel(countries, 'pt')
-  if (mode?.startsWith('portuguese-countries:'))
-    return countryPanel(mode.slice('portuguese-countries:'.length), 'pt')
-  if (mode === 'spanish-tour') return spanishTour
-  if (mode === 'spanish-variants') return spanishVariants
-  if (mode === 'spanish-countries' || mode?.startsWith('spanish-countries:'))
-    return countryPanel(
-      mode.split(':').slice(1).join(':') || (mode.includes(':') ? '' : countries),
-      'es',
-    )
-  if (mode === 'arabic-countries') return countryPanel(countries)
-  if (mode?.startsWith('arabic-countries:'))
-    return countryPanel(mode.slice('arabic-countries:'.length))
-  if (mode === 'arabic-tour') return arabicTour
-  if (mode === 'arabic-variants') return arabicVariants
-  if (!mode || mode === 'questions') return panel
-  if (!['theories', 'all'].includes(mode)) throw Error('Unknown visibility panel')
+}
+
+async function theoryPairs(fetcher) {
   const [fr, en] = await Promise.all(
     ['fr', 'en'].map(async (locale) => {
       const url = site + (locale === 'fr' ? '/fr' : '') + '/theories/catalog.json'
@@ -141,5 +143,15 @@ export async function campaign(mode, fetcher, countries) {
     byId.delete(key)
     return [item, other]
   })
+  return pairs
+}
+export async function campaign(mode, fetcher, countries) {
+  if (mode === 'hunter-earth') return earthPanel()
+  if (tourPanels.has(mode)) return tourPanels.get(mode)
+  const selected = countriesFor(mode, countries)
+  if (selected) return selected
+  if (!mode || mode === 'questions') return panel
+  if (!['theories', 'all'].includes(mode)) throw Error('Unknown visibility panel')
+  const pairs = await theoryPairs(fetcher)
   return mode === 'all' ? [...panel, ...pairs] : pairs
 }

@@ -7,7 +7,7 @@ import { pointInPolygon, closestPointOnSegment } from './geometry'
 import { crowdCircuits, passengerAt } from './crowdFlow'
 import { CrowdView, crowdLimit, type CrowdFrame } from './crowdView'
 import type { BuiltTierView } from './TierView'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const fourth = ship.plans.get('tier-4')!

@@ -1,11 +1,14 @@
-import { beginFight, createFight, tickFight } from '../engine'
-import { FIGHT_FPS, FIXED_STEP } from '../fightClock'
-import { createFightEnvironment } from '../fightEnvironment'
-import { EMPTY_INPUT, type FightState } from '../types'
-import { frontierBeat } from './chrolloPlan/phases'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIGHT_FPS, FIXED_STEP } from '@black-whale/clash/fightClock'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { frontierBeat } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/phases'
 import { historicalEnvironment, historicalSeats } from './historicalSetup'
-import { historicalWindow, type HistoricalStartRequest } from './library'
-import { DEATH_MATCH_FORMAT } from './loadout'
+import {
+  historicalWindow,
+  type HistoricalStartRequest,
+} from '@black-whale/clash/heavensDeathMatch/library'
+import { DEATH_MATCH_FORMAT } from '@black-whale/clash/heavensDeathMatch/loadout'
 
 const MAX_PREPARATION_FRAMES = FIGHT_FPS * 240
 

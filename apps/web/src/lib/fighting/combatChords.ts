@@ -1,4 +1,4 @@
-import type { FightInput, MoveAction } from './types'
+import type { FightInput, MoveAction } from '@black-whale/clash/types'
 
 export type CombatChordResult =
   { kind: 'action'; action: MoveAction | 'ranged' } | { kind: 'burst' } | null

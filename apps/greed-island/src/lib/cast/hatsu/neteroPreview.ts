@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { HumanAnimationLayer } from '$lib/tour/humanAnimation'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
 import {
   beam,
   orb,

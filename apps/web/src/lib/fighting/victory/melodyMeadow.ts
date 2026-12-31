@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { MelodyVictoryPose } from './melodyPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { melodySpringHorizon } from './melodyHorizon'
 
 const seed = (n: number) => {

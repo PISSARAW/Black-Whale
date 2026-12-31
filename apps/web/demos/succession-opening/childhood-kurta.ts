@@ -1,10 +1,10 @@
 import * as T from 'three'
 import { contactPatch } from './onirique/contact'
-import { humanHandRig, type HumanHandPose } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { kurapikaLock } from '$lib/tour/kurapikaGeometry'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { kurapikaLock } from '@black-whale/scene-kit/tour/kurapikaGeometry'
 import { child, flat } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 import { gold } from './childhoodMontage'
 
 function piping(parent: T.Object3D, points: Point[], colour = gold) {

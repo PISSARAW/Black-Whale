@@ -8,7 +8,7 @@ import {
   distanceToBoundary,
   structureFootprint,
 } from '$lib/tour/geometry'
-import type { Doorway, Space, Vec2 } from '$lib/tour/types'
+import type { Doorway, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { lights, setMaterial } from './photography'
 
 function geometry(positions: Float32Array, colors?: Float32Array) {

@@ -26,7 +26,7 @@ import {
   vocabularyOf,
   worthAsking,
 } from '$lib/tour/looseSearch'
-import type { OllamaQuestion } from './ollama'
+import type { OllamaQuestion } from '@black-whale/archive/server/ollama'
 
 export type Interpretation =
   | { status: 'ok'; keywords: string[] }

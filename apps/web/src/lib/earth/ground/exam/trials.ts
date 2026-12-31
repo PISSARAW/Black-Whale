@@ -15,14 +15,22 @@ export function tunnel(p: SetPiece) {
       const a = ((i + 0.5) * Math.PI) / 22
       const x = Math.cos(a),
         y = Math.sin(a)
-      p.box([x * 7.9, y * 7.9, z], [0.36, 1.18, 6.03], i % 2 ? 0x535f46 : 0x46523e, [0, 0, a])
-      p.box([x * 7.56, y * 7.56, z - 3], [0.41, 1.14, 0.33], 0x303935, [0, 0, a])
+      p.add('box', [x * 7.9, y * 7.9, z], {
+        size: [0.36, 1.18, 6.03],
+        color: i % 2 ? 0x535f46 : 0x46523e,
+        rotation: [0, 0, a],
+      })
+      p.add('box', [x * 7.56, y * 7.56, z - 3], {
+        size: [0.41, 1.14, 0.33],
+        color: 0x303935,
+        rotation: [0, 0, a],
+      })
     }
     for (const s of [-1, 1]) {
       for (const h of [2.26, 3.04, 5.1]) {
         const x = s * Math.sqrt(49 - h * h)
-        p.beam([x, h, z - 3], [x, h, z + 3], 0.34, iron)
-        p.beam([x, h, z - 2.95], [x, h, z - 2.65], 0.405, 0x596257)
+        p.beam([x, h, z - 3], [x, h, z + 3], { radius: 0.34, color: iron })
+        p.beam([x, h, z - 2.95], [x, h, z - 2.65], { radius: 0.405, color: 0x596257 })
       }
       p.box([s * 4.9, 5.35, z], [0.24, 0.26, 1.26], 0xff642d)
     }
@@ -41,7 +49,7 @@ function gutters(p: SetPiece) {
       p.box([side * 6.2, 0.025, z], [0.78, 0.05, 5.48], iron)
       for (let i = 0; i < 12; i++)
         p.box([side * 6.2, 0.062, z - 2.56 + i * 0.46], [0.76, 0.05, 0.08], 0x758070)
-      p.add('round', [side * 5.67, 4.52, z], [0.15, 0.15, 0.15], 0xff5d2b)
+      p.add('round', [side * 5.67, 4.52, z], { size: [0.15, 0.15, 0.15], color: 0xff5d2b })
     }
   }
 }
@@ -64,22 +72,24 @@ export function hotel(p: SetPiece) {
   p.box([0, 12, 0], [36, 0.5, 40], 0xd4bf96)
   for (let i = -2; i <= 2; i++) {
     p.box([0, 11.57, i * 7], [34, 0.39, 0.56], wood)
-    for (const x of [-10, 0, 10]) p.add('pole', [x, 11.2, i * 7], [1.4, 0.28, 1.4], 0xfff6d4)
+    for (const x of [-10, 0, 10])
+      p.add('pole', [x, 11.2, i * 7], { size: [1.4, 0.28, 1.4], color: 0xfff6d4 })
   }
   for (const x of [-5, 5]) {
     p.box([x, 2.7, 19], [3.57, 5.4, 0.3], wood)
     p.box([x, 2.8, 18.79], [3.16, 4.87, 0.17], 0x99624a)
-    p.add('round', [x + 0.89, 2.45, 18.6], [0.14, 0.14, 0.14], 0xe7be62)
+    p.add('round', [x + 0.89, 2.45, 18.6], { size: [0.14, 0.14, 0.14], color: 0xe7be62 })
   }
 }
 function column(p: SetPiece, x: number, z: number) {
-  p.add('pole', [x, 5.23, z], [0.56, 10.46, 0.56], 0x254842)
-  for (const h of [0.48, 0.91, 9.7, 10.21]) p.add('pole', [x, h, z], [0.72, 0.24, 0.72], 0xc99545)
+  p.add('pole', [x, 5.23, z], { size: [0.56, 10.46, 0.56], color: 0x254842 })
+  for (const h of [0.48, 0.91, 9.7, 10.21])
+    p.add('pole', [x, h, z], { size: [0.72, 0.24, 0.72], color: 0xc99545 })
 }
 export function tower(p: SetPiece) {
   p.limit = (x, z) => Math.hypot(x, z) < 48 && Math.hypot(x, z) > 6.7
-  p.add('pole', [0, -22.05, 0], [52, 44, 52], 0x9e7856)
-  p.add('pole', [0, -0.17, 0], [51.8, 0.34, 51.8], 0xd7b481)
+  p.add('pole', [0, -22.05, 0], { size: [52, 44, 52], color: 0x9e7856 })
+  p.add('pole', [0, -0.17, 0], { size: [51.8, 0.34, 51.8], color: 0xd7b481 })
   const shaft = new T.Mesh(
     new T.CylinderGeometry(6.1, 6.1, 59, 80),
     new T.MeshLambertMaterial({ color: 0xc69473 }),
@@ -92,28 +102,26 @@ export function tower(p: SetPiece) {
     const y = 0.74 + j * 1.47
     for (let i = 0; i < 16; i++) {
       const a = (tau * (i + j * 0.5)) / 16
-      p.box([6.094 * Math.sin(a), y, 6.094 * Math.cos(a)], [0.035, 1.46, 0.035], 0x946852, [
-        0,
-        a,
-        0,
-      ])
+      p.add('box', [6.094 * Math.sin(a), y, 6.094 * Math.cos(a)], {
+        size: [0.035, 1.46, 0.035],
+        color: 0x946852,
+        rotation: [0, a, 0],
+      })
     }
   }
   for (let i = 0; i < 80; i++) {
     const a = (i * tau) / 80
     for (let j = 0; j <= 40; j++)
-      p.box([6.1 * Math.sin(a), j * 1.475, 6.1 * Math.cos(a)], [0.49, 0.029, 0.04], 0x976f59, [
-        0,
-        a,
-        0,
-      ])
+      p.add('box', [6.1 * Math.sin(a), j * 1.475, 6.1 * Math.cos(a)], {
+        size: [0.49, 0.029, 0.04],
+        color: 0x976f59,
+        rotation: [0, a, 0],
+      })
     const r = 46 + hash(i, 8) * 2
-    p.add(
-      'leaf',
-      [r * Math.sin(a), 0.33, r * Math.cos(a)],
-      [3, 1 + hash(i, 7) * 3, 3],
-      i % 2 ? 0x4e803e : 0x6d953a,
-    )
+    p.add('leaf', [r * Math.sin(a), 0.33, r * Math.cos(a)], {
+      size: [3, 1 + hash(i, 7) * 3, 3],
+      color: i % 2 ? 0x4e803e : 0x6d953a,
+    })
   }
   roof(p)
 }

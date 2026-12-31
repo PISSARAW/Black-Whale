@@ -1,8 +1,8 @@
 import * as T from 'three'
 import { box, corridor, interior, type Build } from './tourArchitecture'
 import { visitor } from './tourGallery'
-import { besideArenaStair, makeSet } from './set'
-import type { Point } from './types'
+import { besideArenaStair, makeSet } from '../../src/lib/scenery/arena/set'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 export type BroadcastFrame = { picture: string; caption: string }
 

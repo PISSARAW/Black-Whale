@@ -1,6 +1,6 @@
 import * as T from 'three'
-import type { HumanAnimationLayer } from '$lib/tour/humanAnimation'
-import { createVisitHatsuModel } from '../../../../../web/src/lib/fighting/visitHatsuModel'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import {
   block,
   orb,

@@ -1,7 +1,7 @@
 import { floorOf, type TierPlan } from './blueprint'
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { ARMY_FRAME } from './royalArmyConferenceDetailSurface'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface WallContext {
   into: BanquetDetailBuilder

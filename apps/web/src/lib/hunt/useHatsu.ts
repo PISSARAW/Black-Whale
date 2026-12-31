@@ -1,5 +1,5 @@
 import { planHatsuCast } from '../nen/cast'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { PARALLEL_FUTURE_WINDOW_SECONDS } from '@black-whale/ability-modules'
 import { openFuture, readDowsing, type HuntHatsuState } from './hatsu'
 import { plannedMove } from './hunter/royalTactics'

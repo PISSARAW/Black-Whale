@@ -1,20 +1,27 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { toggleEmperorTime } from './kurapikaActions'
-import { createPassageClock } from './passagePresentation'
-import { createPassageAccentScene } from './passageAccentScene'
-import { createVoconteDoorScene } from './voconteDoorScene'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { createPassageClock } from '@black-whale/clash/passagePresentation'
+import { createPassageAccentScene } from '@black-whale/clash/passageAccentScene'
+import { createVoconteDoorScene } from '@black-whale/clash/voconteDoorScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { interactWithPreparation } from './preparationSimulation'
-import { defaultFightComfort } from './fightComfort'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FighterId,
   type FightSide,
   type FightState,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide = 'player'): FightState {
   const s = beginFight(
@@ -39,8 +46,10 @@ function duel(id: FighterId, side: FightSide = 'player'): FightState {
 function frames(
   s: FightState,
   count: number,
-  watch: (state: FightState) => void = () => {},
-  control?: { side: FightSide; input: FightInput },
+  {
+    watch = () => {},
+    control,
+  }: { watch?: (state: FightState) => void; control?: { side: FightSide; input: FightInput } } = {},
 ) {
   for (let i = 0; i < count; i++) {
     s = tickFight(s, control?.side === 'player' ? control.input : EMPTY_INPUT, {
@@ -74,7 +83,7 @@ describe('Luini and Voconte type 1 passage presentation', () => {
         clock(state)
         expect(camera.update(state).detail).toBeNull()
       }
-      s = frames(anchored, 18, watch)
+      s = frames(anchored, 18, { watch })
       expect(clock(s)).toEqual([])
       const departureAura = s[side].aura
       s = cast(s, side)
@@ -89,13 +98,13 @@ describe('Luini and Voconte type 1 passage presentation', () => {
         },
       ])
       expect(camera.update(s).detail).toBeNull()
-      s = frames(s, 18, watch)
+      s = frames(s, 18, { watch })
       const returnAura = s[side].aura
       s = cast(s, side)
       expect(s[side].aura).toBeCloseTo(returnAura - 20)
       expect(clock(s)[0].to?.x).toBe(originalX)
       expect(camera.update(s).detail).toBeNull()
-      s = frames(s, 18, watch)
+      s = frames(s, 18, { watch })
       s = frames(interactWithPreparation(s, side), 1)
       expect(clock(s)).toMatchObject([{ kind: 'close', source: 'luini' }])
       expect(camera.update(s).detail).toBeNull()
@@ -114,25 +123,31 @@ describe('Luini and Voconte type 1 passage presentation', () => {
       s = cast(s, side)
       expect(clock(s)).toEqual([])
       expect(camera.update(s).detail).toBeNull()
-      s = frames(s, 17, (n) => {
-        expect(clock(n)).toEqual([])
-        expect(camera.update(n).detail).toBeNull()
+      s = frames(s, 17, {
+        watch: (n) => {
+          expect(clock(n)).toEqual([])
+          expect(camera.update(n).detail).toBeNull()
+        },
       })
       s = frames(s, 1)
       expect(clock(s)).toMatchObject([{ kind: 'link', source: 'voconte', age: 0 }])
       const ages: number[] = [0]
-      s = frames(s, 30, (n) => {
-        for (const e of clock(n)) ages.push(e.age)
-        expect(camera.update(n).detail).toBeNull()
+      s = frames(s, 30, {
+        watch: (n) => {
+          for (const e of clock(n)) ages.push(e.age)
+          expect(camera.update(n).detail).toBeNull()
+        },
       })
       expect(ages).toEqual(Array.from({ length: 18 }, (_, i) => i))
       const closingAura = s[side].aura
       s = cast(s, side)
       expect(s[side].aura).toBeCloseTo(closingAura - 20)
       expect(clock(s)).toEqual([])
-      s = frames(s, 18, (n) => {
-        clock(n)
-        expect(camera.update(n).detail).toBeNull()
+      s = frames(s, 18, {
+        watch: (n) => {
+          clock(n)
+          expect(camera.update(n).detail).toBeNull()
+        },
       })
       expect(s.voconteDoors?.networks[side]?.active).toBe(false)
       expect(clock(s)[0].kind).toBe('close')
@@ -143,10 +158,13 @@ describe('Luini and Voconte type 1 passage presentation', () => {
         const clock = createPassageClock()
         let s = duel('voconte', side)
         clock(s)
-        s = frames(cast(s, side), 45, clock)
+        s = frames(cast(s, side), 45, { watch: clock })
         s = { ...s, [traveler]: { ...s[traveler], x: 29.95 } }
         clock(s)
-        s = frames(s, 1, () => {}, { side: traveler, input: { ...EMPTY_INPUT, right: true } })
+        s = frames(s, 1, {
+          watch: () => {},
+          control: { side: traveler, input: { ...EMPTY_INPUT, right: true } },
+        })
         const before = JSON.stringify(s),
           events = clock(s)
         expect(events).toMatchObject([
@@ -175,14 +193,17 @@ describe('Luini and Voconte type 1 passage presentation', () => {
     s = duel('voconte')
     clock(s)
     s = cast(s, 'player')
-    frames({ ...s, player: { ...s.player, attack: null, hitStun: 20 } }, 50, (n) =>
-      expect(clock(n)).toEqual([]),
-    )
+    frames({ ...s, player: { ...s.player, attack: null, hitStun: 20 } }, 50, {
+      watch: (n) => expect(clock(n)).toEqual([]),
+    })
     s = frames(cast(duel('voconte'), 'player'), 45)
     clock(s)
     s = { ...s, player: { ...s.player, x: 30.1 } }
     clock(s)
-    s = frames(s, 1, () => {}, { side: 'player', input: { ...EMPTY_INPUT, left: true } })
+    s = frames(s, 1, {
+      watch: () => {},
+      control: { side: 'player', input: { ...EMPTY_INPUT, left: true } },
+    })
     expect(clock(s)).toEqual([])
   })
   it('keeps the other owner’s actual link usable while one network closes', () => {
@@ -191,8 +212,8 @@ describe('Luini and Voconte type 1 passage presentation', () => {
     )
     const clock = createPassageClock()
     clock(s)
-    s = frames(cast(cast(s, 'player'), 'opponent'), 45, clock)
-    s = frames(cast(s, 'player'), 18, clock)
+    s = frames(cast(cast(s, 'player'), 'opponent'), 45, { watch: clock })
+    s = frames(cast(s, 'player'), 18, { watch: clock })
     expect(s.voconteDoors?.networks.player?.active).toBe(false)
     expect(s.voconteDoors?.networks.opponent?.active).toBe(true)
     const scene = new THREE.Scene(),
@@ -242,8 +263,8 @@ describe('Luini and Voconte type 1 passage presentation', () => {
       })
     const clock = createPassageClock()
     clock(s)
-    s = frames(use(s), 18, clock)
-    s = frames(use(s), 18, clock)
+    s = frames(use(s), 18, { watch: clock })
+    s = frames(use(s), 18, { watch: clock })
     expect(s.player.x).toBe(85)
     s = use(s)
     expect(s.player.x).toBe(20)
@@ -266,7 +287,7 @@ describe('Luini and Voconte type 1 passage presentation', () => {
     const framesScene = createVoconteDoorScene(options),
       effect = createPassageAccentScene(options)
     effect.sync(s, 0)
-    s = frames(cast(s, 'opponent'), 18, (n) => effect.sync(n, n.frame))
+    s = frames(cast(s, 'opponent'), 18, { watch: (n) => effect.sync(n, n.frame) })
     s = { ...s, opponent: { ...s.opponent, nen: { ...s.opponent.nen, in: true } } }
     framesScene.sync(s, 0)
     effect.sync(s, 0)

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { clashProfile, clashRoster, duelData } from './clash'
 import { opening } from '$lib/clash/timing'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 describe('Clash discovery', () => {
   it('exposes complete, distinct profiles in each language', () => {
     const roster = clashRoster(null, 'en')

@@ -7,7 +7,7 @@ import { dressPrincelyWallPanels } from './princelyWallPanels'
 import { dressPrincelyRoomGrid } from './princelyRoomGrid'
 import { dressTysonCheckerRug } from './tysonRug'
 import { dressTysonFurniture } from './tysonFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const TYSON_PREFIX = 'tier-1-royal-residential-sector-room-1006'
 export const TYSON_LIVING = `${TYSON_PREFIX}-living`

@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import { createCity, visibility } from '../../../routes/tour/meteor-city/city'
 import { areaFor, starts, lanes, inside, eyeHeight } from '../../../routes/tour/meteor-city/walking'
-import { createLighting } from '../../../../demos/sarasa/meteor-city/lighting'
-import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+import { createLighting } from '$lib/scenery/meteor-city/lighting'
+import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
 import type { Original } from './originals'
 import { sectors } from './sectors'
 

@@ -92,6 +92,14 @@ function evaluatePrecondition(
       ? { status: 'satisfied', reason: `${condition.subjectId} knows ${condition.expected}` }
       : { status: 'blocked', reason: `${condition.subjectId} does not know ${condition.expected}` }
   }
+  return evaluateAvailability(condition, context, decisionIds)
+}
+
+function evaluateAvailability(
+  condition: ReconstructionPrecondition,
+  context: CausalContext,
+  decisionIds: ReadonlySet<string>,
+): Pick<CausalNode, 'status' | 'reason'> {
   if (condition.kind === 'ability-available') {
     const owns =
       context.abilitiesByOwner[condition.subjectId]?.includes(condition.expected) ?? false

@@ -8,8 +8,8 @@
     type BaselineTerrain,
   } from '$lib/fighting/combatBaseline'
   import { EXCHANGE_TRIALS } from '$lib/fighting/exchangeStudy'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState } from '@black-whale/clash/types'
   export let language: 'fr' | 'en'
   export let onLaunch: (state: FightState) => void
   let fighter: BaselineFighter = 'kurapika'

@@ -1,6 +1,6 @@
 import type { Locale } from '$lib/i18n/config'
 import { SEARCH_CATEGORIES, SEARCH_KINDS, type SearchIntent } from '$lib/search/types'
-import type { OllamaQuestion } from './ollama'
+import type { OllamaQuestion } from '@black-whale/archive/server/ollama'
 import type { Asker } from './tourSearch'
 
 export function searchQuestion(query: string, locale: Locale): OllamaQuestion {

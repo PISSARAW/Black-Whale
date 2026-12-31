@@ -1,14 +1,14 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { bodyPlan } from './fightBodyMotion'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { createFightState } from './fightState'
-import { motionOf, PREJUMP_FRAMES } from './fighterMovement'
-import { attackData } from './frameData'
-import { keyPoseSource, keyPoseTimeline } from './keyPoseMoves'
-import { COMBAT_NORMALS } from './secondFiveNormals'
-import { createVisitWeaponScene } from './visitWeaponScene'
-import type { ArcadeFighter } from './types'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { createFightState } from '@black-whale/clash/fightState'
+import { motionOf, PREJUMP_FRAMES } from '@black-whale/clash/fighterMovement'
+import { attackData } from '@black-whale/clash/frameData'
+import { keyPoseSource, keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { COMBAT_NORMALS } from '@black-whale/clash/secondFiveNormals'
+import { createVisitWeaponScene } from '@black-whale/clash/visitWeaponScene'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const FIGHTERS = ['feitan', 'saiyu', 'theta', 'biscuit', 'phinks'] as const
 const context = { seconds: 1, progress: 0.5 }

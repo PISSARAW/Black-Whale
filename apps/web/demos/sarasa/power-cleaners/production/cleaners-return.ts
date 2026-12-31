@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { canyonX, summitY, summitZ } from './cleaners-cliff-set'
 import type { prepareCleanersCliff } from './cleaners-cliff'
 import type { prepareCleanersReveal } from './cleaners-reveal'

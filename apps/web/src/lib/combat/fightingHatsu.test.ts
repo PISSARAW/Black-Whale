@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 import { combatReducer } from './reducer'
 import { fightingHatsuRoute } from './fightingHatsu'
 import { initialCombatState, type CombatAction, type CombatState } from './types'

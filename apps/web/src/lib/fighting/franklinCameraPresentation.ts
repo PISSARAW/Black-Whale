@@ -1,7 +1,7 @@
-import { usesFranklinBarrage } from './franklinAttack'
-import { gyoSight } from './nenPerception'
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import { usesFranklinBarrage } from '@black-whale/clash/franklinAttack'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function volleyEvent(detail: CameraDetail, state: FightState) {
   if (detail.eventId === 'franklin.fire') return true

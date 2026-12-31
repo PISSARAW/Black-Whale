@@ -26,7 +26,7 @@
   import { t } from '$lib/i18n'
   import { reducedMotion } from '$lib/tour/comfort'
   import type { Exhibit } from '$lib/tour/exhibit'
-  import type { Provenance } from '$lib/tour/types'
+  import type { Provenance } from '@black-whale/scene-kit/tour/types'
 
   interface Props {
     /**

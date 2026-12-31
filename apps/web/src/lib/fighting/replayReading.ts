@@ -1,6 +1,6 @@
 import { admitsFightSetup, admitsFightState, type FightReadingLimit } from './readingLimit'
-import { decodeFightSnapshot } from './fightReplaySnapshot'
-import type { FightReplay } from './fightReplayTypes'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
 
 export function fightReplayIsReadable(replay: FightReplay, limit: FightReadingLimit) {
   if (limit.chapter === null) return true

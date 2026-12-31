@@ -1,23 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { beginFight, createFight, performThrow } from '../engine'
-import { createFightEnvironment } from '../fightEnvironment'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { confirmedThrow } from '../throwCinematic'
-import { buildFightFigure } from '../fighterFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { beginFight, createFight, performThrow } from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import { introBodyMotion } from '../presentation/introMotion'
-import { fightGroundContact, lowestBodyHeight } from '../fightGroundContact'
+import { fightGroundContact, lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import { throwBodyPosition, thrownVisualFighter } from '../throwCinematicMotion'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { createPreparationScene } from '../preparationScene'
-import { createCinematicPropsScene } from '../cinematicPropsScene'
-import { createMoonlightScene } from '../moonlightScene'
-import { createSecretWindowScene } from '../secretWindowScene'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
+import { createCinematicPropsScene } from '@black-whale/clash/cinematicPropsScene'
+import { createMoonlightScene } from '@black-whale/clash/moonlightScene'
+import { createSecretWindowScene } from '@black-whale/clash/secretWindowScene'
 import { createThrowSignatureScene } from './scene'
 import { prepareSeventh } from '../../../../ui-tests/fighting-throws/seventhPreparation'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from '../types'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 const ids = ['furykov', 'cluck', 'beyond', 'longhi', 'musse'] as const
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })

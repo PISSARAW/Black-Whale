@@ -37,7 +37,7 @@ import {
   type Reach,
   type ReadingTell,
 } from '$lib/tour/cast'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** What the page knows that the bodies need. */
 interface BodyContext {

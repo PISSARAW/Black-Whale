@@ -1,6 +1,6 @@
 import { itinerary } from './itinerary'
 import { beforeAll, afterAll, describe, expect, it } from 'vitest'
-import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
 import {
   areaFor,
   district,

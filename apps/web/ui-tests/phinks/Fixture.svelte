@@ -7,9 +7,9 @@
     performAttack,
     performMove,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { CYCLOTRON_ROTATION_FRAMES } from '$lib/fighting/phinksCyclotron'
-  import { EMPTY_INPUT, type AttackKind, type FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { CYCLOTRON_ROTATION_FRAMES } from '@black-whale/clash/phinksCyclotron'
+  import { EMPTY_INPUT, type AttackKind, type FightState } from '@black-whale/clash/types'
 
   let state = fresh()
   let language: 'fr' | 'en' = 'fr'

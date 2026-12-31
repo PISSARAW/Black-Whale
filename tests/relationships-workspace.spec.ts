@@ -124,7 +124,9 @@ test('synchronise a board with a second session and revoke its editing link', as
     await expect(peer.locator('.drawing')).toContainText('Autre piste')
     await expect(peer.locator('.palette')).toHaveCount(0)
     await peer.close()
-    await expect(page.locator('.participants')).toHaveCount(0)
+    await page.bringToFront()
+    // A disconnected stream can be detected on the next 12-second heartbeat.
+    await expect(page.locator('.participants')).toHaveCount(0, { timeout: 20000 })
   } finally {
     if (!peer.isClosed()) await peer.close()
     await modal.locator('.danger').click()

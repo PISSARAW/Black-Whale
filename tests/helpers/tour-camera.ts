@@ -94,14 +94,17 @@ export async function walkTour(page: Page, legs: readonly TourWalkLeg[]): Promis
 
       async function until(
         label: string,
-        accept: (frame: TourCameraSample) => boolean,
+        accept: (frame: TourCameraSample, progress: () => void) => boolean,
         timeout: number,
       ) {
-        const limit = performance.now() + timeout
+        let limit = performance.now() + timeout
+        const progress = () => {
+          limit = performance.now() + timeout
+        }
         let previous: TourCameraSample | null = null
         while (performance.now() < limit) {
           const frame = capture.current
-          if (frame && frame !== previous && accept(frame)) return
+          if (frame && frame !== previous && accept(frame, progress)) return
           previous = frame
           await new Promise(requestAnimationFrame)
         }
@@ -128,12 +131,19 @@ export async function walkTour(page: Page, legs: readonly TourWalkLeg[]): Promis
         const [x, z] = leg.at
         const tolerance = leg.tolerance ?? 0.18
         let previous = capture.current!.at
+        let closest = Infinity
         await until(
           leg.label,
-          (frame) => {
+          (frame, progress) => {
             const [dx, dz] = [frame.at[0] - x, frame.at[1] - z]
             const remaining = Math.hypot(dx, dz)
             if (remaining <= tolerance) return true
+            // Software rendering can take longer than 30 s to walk a leg.
+            // Only a new best distance renews the stall timer, never jitter at a wall.
+            if (remaining <= closest - 0.1) {
+              closest = remaining
+              progress()
+            }
             const step = distanceBetween(previous, frame.at)
             previous = frame.at
             const error = angleDifference(Math.atan2(dx, dz), frame.yaw)

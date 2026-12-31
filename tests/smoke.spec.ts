@@ -1,4 +1,5 @@
 import { expect, test } from 'playwright/test'
+import { openPage } from './helpers/open-page'
 
 /**
  * The floor under every refactor of ADR-001: if one of these fails, a
@@ -52,10 +53,14 @@ test.describe('smoke — public archive', () => {
     request,
   }) => {
     for (const path of ['/abilities/bungee-gum', '/fr/abilities/bungee-gum']) {
-      const response = await page.goto(path)
+      const response = await openPage(page, path)
       expect(response?.status()).toBe(200)
       await expect(page.locator('[data-ability-detail="bungee-gum"] h1')).toBeVisible()
       await expect(page.getByRole('heading', { name: /Sources/i })).toBeVisible()
+      await expect(page.locator('[data-ability-detail="bungee-gum"]')).toHaveAttribute(
+        'data-ready',
+        'true',
+      )
     }
 
     const llms = await request.get('/llms.txt')

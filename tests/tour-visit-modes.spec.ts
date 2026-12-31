@@ -7,8 +7,14 @@ const start = '/fr/tour?space=tier-1-banquet-hall&at=-3.6,3.9&heading=-0.08&pitc
 const camera = (page: Page) => page.evaluate(() => window.tourCameraCapture.current!)
 
 async function showControls(page: Page) {
-  await wakeTour(page)
-  await expect(page.locator('.tour-workspace')).not.toHaveClass(/\bidle\b/)
+  // Idle can begin between checking the wake button and reading the workspace.
+  const active = page.locator('.tour-workspace:not(.idle)')
+  await expect
+    .poll(async () => {
+      await wakeTour(page)
+      return active.isVisible()
+    })
+    .toBe(true)
 }
 
 async function activateVisitControl(button: Locator, touch: boolean) {

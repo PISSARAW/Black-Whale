@@ -40,7 +40,13 @@ export function normalized([lon, lat]: Point, outer = true, model = planet): Poi
   const frame = outer ? windowKm : humanKm
   return [0.5 + (lon * model.radiusKm) / frame.width, 0.5 - (lat * model.radiusKm) / frame.height]
 }
-export function distanceKm(a: Point, b: Point, outer = true, model = planet) {
+export function distanceKm(
+  a: Point,
+  b: Point,
+  options: boolean | { outer?: boolean; model?: typeof planet } = true,
+) {
+  const { outer = true, model = planet } =
+    typeof options === 'boolean' ? { outer: options } : options
   const [x, y] = spherical(a, outer, model),
     [u, v] = spherical(b, outer, model)
   const h = Math.sin((v - y) / 2) ** 2 + Math.cos(y) * Math.cos(v) * Math.sin((u - x) / 2) ** 2

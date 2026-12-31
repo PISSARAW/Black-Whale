@@ -33,7 +33,7 @@ describe('Community', () => {
       state.url = new URL(url)
       state.url.searchParams.set('salon', room)
       return render(Community, {
-        props: { data: data as import('../../routes/community/$types').PageData },
+        props: { data: data as unknown as import('../../routes/community/$types').PageData },
       })
     }
     const { head, body: networks } = directory('networks')

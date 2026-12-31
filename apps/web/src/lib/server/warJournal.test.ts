@@ -27,7 +27,7 @@ it('keeps the original source and the selected thread behind each headline', asy
   expect(stories.find((e) => e.story === 'mafia-war')!.journal.brief).toContain(
     'la guerre des mafias',
   )
-  expect(matches(entries, 'dechets 406').map((entry) => entry.number)).toEqual([406])
+  expect(matches(entries, 'dechets 406', true).map((entry) => entry.number)).toEqual([406])
 })
 
 it('does not merge stories or return future copy outside the reading window', async () => {

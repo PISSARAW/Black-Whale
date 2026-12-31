@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, opponentAttack, performAttack, tickFight } from './engine'
-import { projectileProfile, RANGED_AURA_COST } from './projectiles'
-import { EMPTY_INPUT, type FighterId, type FightInput, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  opponentAttack,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { projectileProfile, RANGED_AURA_COST } from '@black-whale/clash/projectiles'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightInput,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function advance(state: FightState, seconds: number, input: FightInput = EMPTY_INPUT): FightState {
   let next = state

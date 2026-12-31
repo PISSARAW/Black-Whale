@@ -32,6 +32,10 @@ async function selectWalkingDestination(page, site) {
   if ((await panel.getAttribute('open')) !== null) await press(toggle)
 }
 
+function hasReachedSite(current, site, distance) {
+  return distance <= 0.4 && (current.site === site || current.entrance === site)
+}
+
 export async function walkToSite(page, site, target) {
   await closeActivities(page)
   const before = await state(page)
@@ -49,7 +53,7 @@ export async function walkToSite(page, site, target) {
       movedAt = Date.now()
       last = current.position
     }
-    if (gap(last, target) <= 0.4 && (current.site === site || current.entrance === site)) {
+    if (hasReachedSite(current, site, gap(last, target))) {
       const trace = await page.evaluate((offset) => window.cardAudit.walked(offset), traceStart)
       assert.ok(
         trace.every((point, index) => gap(point, trace[index - 1] ?? before.position) < 3),

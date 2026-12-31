@@ -1,7 +1,7 @@
 import { ContinuousDirector } from './continuousDirector'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FightSide, FightState, MoveSlot } from '../../src/lib/fighting/types'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FightSide, FightState, MoveSlot } from '@black-whale/clash/types'
 
 export class RangedDuelDirector extends ContinuousDirector {
   close(side: FightSide, gap = 7.4) {
@@ -81,21 +81,10 @@ export class RangedDuelDirector extends ContinuousDirector {
   }
   observe(before: FightState) {
     super.observe(before)
-    for (const projectile of this.state.projectiles.filter(
-      (p) => !before.projectiles.some((old) => old.id === p.id),
-    ))
-      this.audit.push({
-        kind: projectile.remotePunch ? 'remote-launched' : 'bullet-launched',
-        second: this.states.length / 60,
-        id: projectile.id,
-        owner: projectile.owner,
-        gap: Math.abs(this.state.player.x - this.state.opponent.x),
-      })
+    this.recordLaunches(before)
     const impact = this.state.impact
     if (!impact || impact.sequence === before.impact?.sequence || !impact.projectileId) return
-    const projectile =
-      before.projectiles.find((p) => p.id === impact.projectileId) ??
-      this.state.projectiles.find((p) => p.id === impact.projectileId)
+    const projectile = this.impactProjectile(before, impact.projectileId)
     if (projectile?.remotePunch)
       this.audit.push({
         kind: 'remote-impact',
@@ -107,6 +96,24 @@ export class RangedDuelDirector extends ContinuousDirector {
         interruptedMove: before.opponent.attack?.moveId,
         franklinShotsFired: before.opponent.attack?.projectilesSpawned ?? 0,
       })
+  }
+  private recordLaunches(before: FightState) {
+    for (const projectile of this.state.projectiles.filter(
+      (p) => !before.projectiles.some((old) => old.id === p.id),
+    ))
+      this.audit.push({
+        kind: projectile.remotePunch ? 'remote-launched' : 'bullet-launched',
+        second: this.states.length / 60,
+        id: projectile.id,
+        owner: projectile.owner,
+        gap: Math.abs(this.state.player.x - this.state.opponent.x),
+      })
+  }
+  private impactProjectile(before: FightState, projectileId: number) {
+    const projectile =
+      before.projectiles.find((p) => p.id === projectileId) ??
+      this.state.projectiles.find((p) => p.id === projectileId)
+    return projectile
   }
   report() {
     const base = super.report()

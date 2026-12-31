@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { attackData } from './frameData'
-import { hatsuFor } from './hatsu'
-import { blinkyBloodReady, blinkyState } from './blinky'
-import { finisherReady, moveForSlot } from './movesets'
-import type { PreparedEntity } from './preparationTypes'
-import type { FightProjectile, FightSide, FightState, MoveSlot } from './types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { blinkyBloodReady, blinkyState } from '@black-whale/clash/blinky'
+import { finisherReady, moveForSlot } from '@black-whale/clash/movesets'
+import type { PreparedEntity } from '@black-whale/clash/preparationTypes'
+import type { FightProjectile, FightSide, FightState, MoveSlot } from '@black-whale/clash/types'
 
 /** Shizuku at 30 facing Hisoka at 45: the nozzle covers lanes 31 to 50. */
 function duel(): FightState {

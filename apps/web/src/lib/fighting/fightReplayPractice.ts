@@ -1,6 +1,6 @@
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
-declare module './types' {
+declare module '@black-whale/clash/types' {
   interface FightState {
     /** A local rehearsal is never a career result or an authoritative PvP match. */
     replayPractice?: { source: string; packet: number }

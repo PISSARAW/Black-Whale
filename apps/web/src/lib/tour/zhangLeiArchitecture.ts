@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { dressPrincelyWallPanels as wallPanelling } from './princelyWallPanels'
 import { floorOf, type TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface ArchitectureContext {
   THREE: typeof Three

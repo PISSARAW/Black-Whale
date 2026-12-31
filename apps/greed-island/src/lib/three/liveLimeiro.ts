@@ -1,8 +1,15 @@
 import * as THREE from 'three'
-import { banquetGallery as gallery, banquetSeats, limeiroCastle as plan } from '../grandInteriors'
-import { atlasKit } from './atlasKit'
+import {
+  banquetGallery as gallery,
+  banquetSeats,
+  limeiroCastle as plan,
+} from '@black-whale/island-kit/grandInteriors'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { build as buildChoiceAtlas } from './atlasPlaces/piece-choix-cartes'
-import { buildDwunRoom, buildReceptionHall } from './atlasPlaces/chateau-limeiro'
+import {
+  buildDwunRoom,
+  buildReceptionHall,
+} from '@black-whale/island-kit/three/atlasPlaces/chateau-limeiro'
 import { fitAtlasPiece, markAtlasModel } from './atlasPlacement'
 import { interiorPortal } from './interiorPortals'
 

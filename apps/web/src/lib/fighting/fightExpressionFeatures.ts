@@ -1,2 +1,2 @@
 /** Compatibility entry point; geometry and drawing are shared with Tour. */
-export * from '$lib/tour/expressions/faceFeatures'
+export * from '@black-whale/scene-kit/tour/expressions/faceFeatures'

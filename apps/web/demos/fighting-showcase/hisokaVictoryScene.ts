@@ -1,6 +1,6 @@
 import { presentVictoryTether } from './hisokaVictoryTether'
 import { Object3D, PerspectiveCamera, Quaternion, Scene, Vector3 } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import { applyCinematicFrame, type CinematicFrame } from './cinematicCamera'
 import { createVictoryCard } from './hisokaVictoryProps'
 import { naturalHisokaSmile } from './hisokaNaturalSmile'

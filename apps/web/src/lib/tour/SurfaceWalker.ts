@@ -8,7 +8,7 @@ import {
 } from './geometry'
 import { resolveMovement, wallsNear } from './navigation'
 import { banquetRails, type BanquetRail } from './banquetWalkLayout'
-import type { Structure, Vec2, WallSegment } from './types'
+import type { Structure, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { standingSurface } from './standingSurface'
 
 const STEP = 0.26

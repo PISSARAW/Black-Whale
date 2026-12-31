@@ -1,5 +1,5 @@
 import type { VictoryActor, VictoryContext } from './types'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { FUTURE_EYES_OPEN, FUTURE_SHOT, FUTURE_VERDICT } from './tserriednichTiming'
 
 function expression(

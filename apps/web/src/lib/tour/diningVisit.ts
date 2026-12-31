@@ -1,5 +1,5 @@
 import type { TourDetailTag } from './detailTag'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const DINING_VISIT = 'decks-4-5'
 export const DINING_VISIT_SPACES = {

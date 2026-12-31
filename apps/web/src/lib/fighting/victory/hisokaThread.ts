@@ -2,7 +2,7 @@ import { CatmullRomCurve3, Group, Mesh, MeshBasicMaterial, TubeGeometry, Vector3
 import type { VictoryDriver } from './types'
 import { createVictoryCard } from './card'
 import { createVictorySmile } from './smile'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import {
   fallVictoryVictim,
   localToHead,

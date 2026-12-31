@@ -5,14 +5,14 @@ import {
   saveFightComfort,
   effectiveFightComfort,
   comfortableImpact,
-} from './fightComfort'
+} from '@black-whale/clash/fightComfort'
 import { createHeldFightControl } from './heldFightControl'
 import { createQueuedFightActions } from '../../routes/fighting/fightingQueuedActions'
 import { sampleGamepad, type FightPad } from './fightGamepad'
-import { beginFight, createFight, tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { FIXED_STEP } from './fightClock'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function pad(buttons: number[]): FightPad {
   return {

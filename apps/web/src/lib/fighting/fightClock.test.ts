@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 // Load formats first: another entry order from engine.test.ts and formats.test.ts.
-import { fightFormat } from './formats'
-import { FIGHT_FPS, FIXED_STEP } from './frameData'
-import { beginFight, createFight, tickFight } from './engine'
-import { EMPTY_INPUT } from './types'
+import { fightFormat } from '@black-whale/clash/formats'
+import { FIGHT_FPS, FIXED_STEP } from '@black-whale/clash/frameData'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('fight clock initialization', () => {
   it.each([

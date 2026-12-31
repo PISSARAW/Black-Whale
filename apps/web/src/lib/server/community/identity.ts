@@ -1,4 +1,4 @@
-import { channels as internationalChannels } from '../theories/internationalVideos'
+import { channels as internationalChannels } from '@black-whale/archive/theories/internationalVideos'
 import type { Revision } from '../theories/registry'
 
 type Source = Revision['sources'][number]

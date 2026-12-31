@@ -3,7 +3,7 @@ import {
   isKurapikaGoldenHeavy,
   kurapikaGoldenHeavyAudioAccent,
   kurapikaGoldenHeavyImpact,
-} from './kurapikaGoldenHeavyImpact'
+} from '@black-whale/clash/kurapikaGoldenHeavyImpact'
 
 const base = {
   sparks: 14,

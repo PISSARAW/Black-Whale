@@ -15,8 +15,7 @@ const notes = read('reading/voyage.json')
 const french = read('reading/voyage-scenes.fr.json')
 const topics = files('reading/questions')
 
-export function gaps(chapter) {
-  const n = chapter.number
+function missingNotes(n) {
   const note = notes[n]
   const missing = []
   for (const key of ['en', 'fr', 'titleFr']) if (!note?.[key]?.trim()) missing.push(key)
@@ -24,6 +23,12 @@ export function gaps(chapter) {
     if (!['en', 'fr'].includes(edition.code) && !edition.notes?.[n]?.trim())
       missing.push(edition.code)
   }
+  return missing
+}
+
+export function gaps(chapter) {
+  const n = chapter.number
+  const missing = missingNotes(n)
   if (!chapter.timeline.length) missing.push('timeline')
   chapter.timeline.forEach(({ event }, index) => {
     if (!french[event]?.trim()) missing.push('scene-fr-' + (index + 1))
@@ -31,23 +36,31 @@ export function gaps(chapter) {
   return missing
 }
 
-export function audit() {
-  const errors = []
-  const numbers = new Set(chapters.map((c) => c.number))
+function checkChapterRange(numbers, errors) {
   if (numbers.size !== chapters.length || latest < 420 || !chapters.length)
     errors.push('Invalid chapter range')
   for (let n = 359; n <= latest; n++) if (!numbers.has(n)) errors.push('Missing chapter ' + n)
+}
+
+function checkGuideLanguagesAndTopics(errors) {
+  if (new Set(editions.map((e) => e.code)).size !== 12)
+    errors.push('Expected twelve guide languages')
+  if (topics.length < 25) errors.push('Missing topics')
+  for (const t of topics)
+    if (t.questions.length < 10) errors.push('Insufficient questions for ' + t.slug)
+}
+
+export function audit() {
+  const errors = []
+  const numbers = new Set(chapters.map((c) => c.number))
+  checkChapterRange(numbers, errors)
   for (const chapter of chapters) {
     const missing = gaps(chapter)
     if (missing.length) errors.push('Chapter ' + chapter.number + ' missing ' + missing.join(', '))
   }
   for (const n of Object.keys(notes))
     if (!numbers.has(Number(n))) errors.push('Unpublished chapter ' + n)
-  if (new Set(editions.map((e) => e.code)).size !== 12)
-    errors.push('Expected twelve guide languages')
-  if (topics.length < 25) errors.push('Missing topics')
-  for (const t of topics)
-    if (t.questions.length < 10) errors.push('Insufficient questions for ' + t.slug)
+  checkGuideLanguagesAndTopics(errors)
   return errors
 }
 

@@ -2,8 +2,8 @@ import { writable } from 'svelte/store'
 import { createFightTaps } from './fightTaps'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountFightingPage } from './fightingLifecycle'
-import { createFightState } from '$lib/fighting/fightState'
-import { EMPTY_INPUT } from '$lib/fighting/types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 vi.mock('./fightingEvents', () => ({ listenFightEvents: () => () => {} }))
 vi.mock('$lib/fighting/combatSchool', () => ({

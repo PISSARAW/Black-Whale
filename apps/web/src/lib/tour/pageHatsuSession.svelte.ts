@@ -40,7 +40,7 @@ import {
   refusedBeforeAwakening,
   saveAwakened,
 } from '$lib/tour/awakening'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { appendNenCause, type NenCause, type NenCauseEntry } from '$lib/tour/nenFeedback'
 import type { AuraPressure } from '$lib/tour/auraReserve'
 import type { NenRefusalCode } from '$lib/tour/nenRefusal'

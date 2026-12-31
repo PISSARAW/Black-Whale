@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { performBlackVoice } from './blackVoiceControl'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { performBlackVoice } from '@black-whale/clash/blackVoiceControl'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 // Projection safety of roster bodies: a guest death stays the guest's, and running the
 // pair resolution inside a projection never steps the enemy's clocks a second time.

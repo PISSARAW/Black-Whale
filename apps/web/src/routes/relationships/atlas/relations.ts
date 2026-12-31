@@ -1,4 +1,24 @@
-import type { Hop, Filter } from './graph'
+import type { Hop, Filter, Status } from './graph'
+
+export const uncertain = (s: Status) => ['disputed', 'inferred', 'reported'].includes(s)
+export function matches(hop: Hop, filter: Filter) {
+  const precise = specific(hop, filter)
+  if (precise !== undefined) return precise
+  const status = hop.edge.status
+  if (filter === 'official') return status === 'post'
+  if (filter === 'hidden') return ['secret', 'disputed', 'correction'].includes(status)
+  if (filter === 'uncertain') return uncertain(status) || status === 'correction'
+  if (filter === 'confirmed') return ['observed', 'post', 'correction', 'secret'].includes(status)
+  if (filter === 'leader')
+    return (
+      hop.node.kind === 'person' &&
+      /^(chef$|leader$|roi de|king of|présidente|chair|succession|kakin succession)/i.test(
+        hop.edge.label,
+      )
+    )
+  return filter === 'all' || hop.node.kind === filter
+}
+
 export function specific(h: Hop, filter: Filter) {
   const { edge, node } = h
   if (filter === 'fact' || filter === 'unaware') return knowledge(h, filter)

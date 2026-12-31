@@ -8,31 +8,31 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { activeHitbox, attackData } from './frameData'
-import { futureVisibleState } from './parallelFuturePresentation'
-import { FUTURE_PREPARATION_FRAMES } from './parallelFutureTypes'
-import { hatsuAvoidsImpact, hatsuDamageFactor } from './hatsu'
-import { finisherReady, moveForSlot } from './movesets'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { createVoconteDoorScene } from './voconteDoorScene'
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import { FUTURE_PREPARATION_FRAMES } from '@black-whale/clash/parallelFutureTypes'
+import { hatsuAvoidsImpact, hatsuDamageFactor } from '@black-whale/clash/hatsu'
+import { finisherReady, moveForSlot } from '@black-whale/clash/movesets'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { createVoconteDoorScene } from '@black-whale/clash/voconteDoorScene'
 import {
   advanceVoconteDoors,
   crossedDoor,
   DOOR_FRAMES,
   doorBodyPositions,
   transportDoorBodies,
-} from './voconteDoors'
-import { voconteAiSlots } from './vocontePresentation'
-import { projectHanzo, wakeHanzoBody } from './hanzoProjection'
+} from '@black-whale/clash/voconteDoors'
+import { voconteAiSlots } from '@black-whale/clash/vocontePresentation'
+import { projectHanzo, wakeHanzoBody } from '@black-whale/clash/hanzoProjection'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(player: FighterId = 'voconte', opponent: FighterId = 'hisoka'): FightState {
   const state = beginFight(

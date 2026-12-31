@@ -1,28 +1,40 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from '../engine'
-import { recordFightDeath } from '../fightDeaths'
-import { finishExpiredFight } from '../fightTimeout'
-import { resolveFightOutcome } from '../fightOutcome'
-import { PICKABLE_FIGHT_FORMATS, fightFormat } from '../formats'
-import type { FightState } from '../types'
-import { DEATH_MATCH_BEATS, DEATH_MATCH_CHAPTERS, puppetCensusWithin } from './acts'
+import { createFight } from '@black-whale/clash/engine'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+import { finishExpiredFight } from '@black-whale/clash/fightTimeout'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { PICKABLE_FIGHT_FORMATS, fightFormat } from '@black-whale/clash/formats'
+import type { FightState } from '@black-whale/clash/types'
+import {
+  DEATH_MATCH_BEATS,
+  DEATH_MATCH_CHAPTERS,
+  puppetCensusWithin,
+} from '@black-whale/clash/heavensDeathMatch/acts'
 import {
   DEATH_MATCH_GALLERY,
   chapterCheckpoint,
   decodeCheckpoint,
   encodeCheckpoint,
   gallerySequence,
-} from './checkpoints'
+} from '@black-whale/clash/heavensDeathMatch/checkpoints'
 import { deathMatchView, hisokaCopyEstimate, hisokaDeductions } from './knowledge'
-import { CANONICAL_DEATH_MATCH_PAGES, DEATH_MATCH_FORMAT } from './loadout'
+import {
+  CANONICAL_DEATH_MATCH_PAGES,
+  DEATH_MATCH_FORMAT,
+} from '@black-whale/clash/heavensDeathMatch/loadout'
 import {
   advanceDeathMatch,
   createDeathMatch,
   deathMatchComplete,
   nextCanonicalBeat,
-} from './scenario'
-import { CANONICAL_SCRIPT, deathMatchDigest, replayDeathMatch, scriptBefore } from './script'
-import { RESCUE_DELAY_FRAMES } from './verdict'
+} from '@black-whale/clash/heavensDeathMatch/scenario'
+import {
+  CANONICAL_SCRIPT,
+  deathMatchDigest,
+  replayDeathMatch,
+  scriptBefore,
+} from '@black-whale/clash/heavensDeathMatch/script'
+import { RESCUE_DELAY_FRAMES } from '@black-whale/clash/heavensDeathMatch/verdict'
 
 const fight = () => createFight('hisoka', 'chrollo', { formatId: DEATH_MATCH_FORMAT })
 const fighting = (state: FightState): FightState => ({ ...state, phase: 'fighting' })

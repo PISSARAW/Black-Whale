@@ -12,8 +12,8 @@ import {
   NOBUNAGA_FALL,
 } from './nobunagaTypes'
 import { victoryShot } from './camera'
-import { ease } from './resources'
-import { keepHumanFigure } from '$lib/tour/humanConstraints'
+import { ease } from '@black-whale/clash/victory/resources'
+import { keepHumanFigure } from '@black-whale/scene-kit/tour/humanConstraints'
 import { beginVictoryPose, rememberVictoryPose } from './poseContinuity'
 
 function nobunagaCamera(context: NobunagaContext, pose: NobunagaVictoryPose) {

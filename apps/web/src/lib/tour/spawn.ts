@@ -7,7 +7,7 @@ import {
   pointInPolygon,
   structureFootprint,
 } from './geometry'
-import type { Space, Structure, Vec2 } from './types'
+import type { Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const CINEPLEX_SCREEN = /^tier-3-cineplex-screen-\d$/
 

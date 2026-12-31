@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { recordSignatureClips } from './record'
 
   const clips = recordSignatureClips()

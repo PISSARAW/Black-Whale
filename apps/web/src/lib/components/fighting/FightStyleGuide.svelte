@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { styleMatchup } from '$lib/fighting/styleMatchups'
-  import type { FighterId } from '$lib/fighting/types'
+  import { styleMatchup } from '@black-whale/clash/styleMatchups'
+  import type { FighterId } from '@black-whale/clash/types'
   export let fighterId: FighterId
   export let language: 'fr' | 'en'
   $: matchup = styleMatchup(fighterId)

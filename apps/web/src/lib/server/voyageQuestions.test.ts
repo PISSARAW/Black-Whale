@@ -3,7 +3,7 @@ import { warPages } from '$lib/war/pages'
 import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
 import guide from '../../routes/guide/+page.svelte?raw'
 import { describe, it, expect, vi } from 'vitest'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { SITE_URL } from '$lib/seo/config'
 import {
   topics,

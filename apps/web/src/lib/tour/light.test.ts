@@ -10,7 +10,7 @@ import {
   lamplightOf,
   lampsOf,
 } from './light'
-import type { Space, SpaceCategory, Tier } from './types'
+import type { Space, SpaceCategory, Tier } from '@black-whale/scene-kit/tour/types'
 
 const ship = buildShip()
 

@@ -1,14 +1,18 @@
-import { createCombatRouteFight, combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { dashWindowOpen } from './dashCancel'
-import { comboAdmissionBody } from './comboAuraCost'
-import { performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { canStartFighterAttack } from './fighterAttacks'
-import { attackPhase } from './frameData'
-import { moveById, moveForAction, moveForSlot } from './movesets'
-import { signatureDirectionInput } from './alternateSignatureAttacks'
-import { performTrainingAction } from './trainingAction'
-import { setTrainingResources } from './trainingSession'
+import {
+  createCombatRouteFight,
+  combatRouteAction,
+  combatRouteInput,
+} from '@black-whale/clash/combatRouteFight'
+import { dashWindowOpen } from '@black-whale/clash/dashCancel'
+import { comboAdmissionBody } from '@black-whale/clash/comboAuraCost'
+import { performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { moveById, moveForAction, moveForSlot } from '@black-whale/clash/movesets'
+import { signatureDirectionInput } from '@black-whale/clash/alternateSignatureAttacks'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { setTrainingResources } from '@black-whale/clash/trainingSession'
 import { isMotionStep, motionStepFrame, type SignatureMotionStep } from './signatureMotionSteps'
 import {
   isLotStep,
@@ -24,7 +28,7 @@ import {
   type SignaturePreparationStep,
 } from './signatureCombos'
 import { dummyInput, futureStep, riposteStep } from './signatureComboSteps'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 /** Frames of the double tap: press, release, press. */
 const TAP_FRAMES = 3

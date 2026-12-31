@@ -114,16 +114,7 @@ export async function mergeDuplicateCharacters({
     if (!primary) continue
 
     for (const duplicate of group.filter((row) => row.id !== primary.id)) {
-      if (primary.originalBody && duplicate.originalBody) {
-        report(`Fusion impossible pour ${duplicate.slug} : les deux fiches possèdent un corps`)
-        continue
-      }
-      if (primary.originalConsciousness && duplicate.originalConsciousness) {
-        report(
-          `Fusion impossible pour ${duplicate.slug} : les deux fiches possèdent une conscience`,
-        )
-        continue
-      }
+      if (conflictingIdentity(primary, duplicate, report)) continue
       await prisma.$transaction(reassign(prisma, duplicate.id, primary.id))
       primary.originalBody ??= duplicate.originalBody
       primary.originalConsciousness ??= duplicate.originalConsciousness
@@ -171,4 +162,20 @@ export async function pruneGeneratedPassengerOrphans(
     pruned += 1
   }
   return pruned
+}
+
+function conflictingIdentity(
+  primary: DuplicateRow,
+  duplicate: DuplicateRow,
+  report: MergeDuplicates['report'],
+) {
+  if (primary.originalBody && duplicate.originalBody) {
+    report(`Fusion impossible pour ${duplicate.slug} : les deux fiches possèdent un corps`)
+    return true
+  }
+  if (primary.originalConsciousness && duplicate.originalConsciousness) {
+    report(`Fusion impossible pour ${duplicate.slug} : les deux fiches possèdent une conscience`)
+    return true
+  }
+  return false
 }

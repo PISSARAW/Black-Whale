@@ -1,10 +1,14 @@
 import * as THREE from 'three'
-import { addHumanHandRig, humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
+import { addHumanHandRig, humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { holdDinoBook, prepareDinoBook } from './openingFirstScriptBook'
-import { buildFounder, buildSupporting, type CastModel } from './cast/castModel'
-import { ensembleSupporting } from './cast/ensembleSupporting'
-import { foundersKuroro } from './cast/foundersKuroro'
+import {
+  buildFounder,
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { ensembleSupporting } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
+import { foundersKuroro } from '../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
 import { namedSupporting } from './cast/namedSupporting'
 import { accent, pacePaku } from './openingInvitationMotion'
 import { addInvitationActor } from './openingInvitationStreet'

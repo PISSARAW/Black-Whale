@@ -1,6 +1,6 @@
 import { bunzenVergeTrees } from '../bunzenApproach'
-import type { Point } from '../geography'
-import { atlasKit } from './atlasKit'
+import type { Point } from '@black-whale/island-kit/geography'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { worldPoint } from './terrainSurface'
 
 const foliage = ['#506c47', '#5b774e', '#687c4e', '#456246']

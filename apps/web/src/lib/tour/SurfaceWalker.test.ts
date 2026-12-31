@@ -3,7 +3,7 @@ import { theShip } from './blueprint'
 import { SurfaceWalker } from './SurfaceWalker'
 import { CASINO_STAIR_LANDING } from './casinoLayout'
 import { resolveMovement } from './navigation'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const plan = theShip().plans.get('tier-1')!
 

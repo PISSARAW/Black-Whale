@@ -1,14 +1,6 @@
 import { expect, test, type Page } from 'playwright/test'
 
-async function toggleFilter(page: Page, label: string) {
-  const dropdown = page.locator('.net-filter')
-  const compact = await dropdown.isVisible()
-  if (compact) await dropdown.click()
-  await page.locator('.net-legend button').filter({ hasText: label }).click()
-  if (compact && (await dropdown.getAttribute('aria-expanded')) === 'true') await dropdown.click()
-}
-
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 test('opens evidence, explores indirect ties and filters the map', async ({ page }) => {
   await page.goto('/fr/war?view=network&chapter=420')
   await expect(page.locator('.network-page[data-ready=true]')).toBeVisible()
@@ -25,7 +17,7 @@ test('opens evidence, explores indirect ties and filters the map', async ({ page
   await page.locator('.net-index-open').click()
   await page.locator('.net-depth button').last().click()
   await expect(page.locator('[data-node="prince-benjamin"]')).toBeVisible()
-  await toggleFilter(page, 'Alliance')
+  await toggleRelation(page, 'Alliance')
   await expect(page.locator('[data-node="prince-tubeppa"]')).toHaveCount(0)
   await page.locator('.net-full').click()
   await expect(page.locator('.network-page')).toHaveClass(/full/)
@@ -41,7 +33,7 @@ test('restores a saved route and its filters from a shareable URL', async ({ pag
   await dest.fill('Borksen')
   await dest.press('Enter')
   await expect(page.locator('.net-node.arrival')).toHaveText('Borksen')
-  await toggleFilter(page, 'Protection')
+  await toggleRelation(page, 'Protection')
   await page.locator('.net-zoom button').last().click()
   await page.locator('.net-save > button').click()
   await page.locator('#view-name').fill('Traversée')
@@ -57,7 +49,7 @@ test('restores a saved route and its filters from a shareable URL', async ({ pag
   await expect(page.locator('.net-node.arrival')).toHaveText('Borksen')
   await expect(page.locator('.net-zoom output')).toHaveText('125%')
   await expect(page.locator('.net-legend button').last()).toHaveAttribute('aria-pressed', 'false')
-  await toggleFilter(page, 'Rivalité')
+  await toggleRelation(page, 'Rivalité')
   await expect(page.locator('.net-message')).toContainText('Aucun chemin')
 })
 
@@ -101,6 +93,7 @@ test('navigates the phone view with a faction search and a chapter change', asyn
 
 test('opens the event shown by a thread and keeps the table usable without WebGL', async ({
   page,
+  isMobile,
 }) => {
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext
@@ -120,11 +113,11 @@ test('opens the event shown by a thread and keeps the table usable without WebGL
   await expect(page.locator('.net-proof').first()).toContainText('Protection de Woble')
   await page.keyboard.press('Escape')
   await expect(page.locator('.net-ledger')).toHaveCount(0)
-  const reading = page.locator('.net-reading')
-  if (await reading.isVisible()) await reading.click()
-  else {
-    await page.locator('.net-index-open').click()
-    await page.locator('.net-row').filter({ hasText: 'Oito' }).click()
+  await expect(page.locator('.net-reading')).toContainText('Message au continent')
+  if (isMobile) {
+    await page.getByRole('button', { name: /Kurapika · Oito.*Message au continent/ }).click()
+  } else {
+    await page.locator('.net-reading').click()
   }
   await expect(page.locator('.net-proof').first()).toContainText('Message au continent')
 })
@@ -148,6 +141,14 @@ test('keeps the connection handles clear of names on the phone table', async ({ 
   await page.locator('.net-depth button').last().click()
   await expect(page.locator('[data-node="prince-benjamin"]')).toBeVisible()
   await expect.poll(hidden).toEqual([])
-  await toggleFilter(page, 'Alliance')
+  await toggleRelation(page, 'Alliance')
   await expect(page.locator('[data-node="prince-tubeppa"]')).toHaveCount(0)
 })
+
+async function toggleRelation(page: Page, name: string) {
+  const filters = page.locator('.net-filter')
+  const compact = await filters.isVisible()
+  if (compact) await filters.click()
+  await page.locator('.net-legend').getByRole('button', { name, exact: true }).click()
+  if (compact && (await filters.getAttribute('aria-expanded')) === 'true') await filters.click()
+}

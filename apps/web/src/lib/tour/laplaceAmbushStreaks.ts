@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface StreakFrame {
   from: Vec2

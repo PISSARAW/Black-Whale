@@ -1,7 +1,7 @@
 import type { Scene, Group } from 'three'
 import { spawnFacing, spaceAt, theShip, type TierPlan } from '../../tour/blueprint'
 import { closestPointOnSegment } from '../../tour/geometry'
-import type { Space, Vec2 } from '../../tour/types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Point } from './metres'
 import { roomAt } from './shipRooms'
 import { levels, nearestSpace } from './shipPlan'

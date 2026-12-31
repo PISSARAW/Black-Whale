@@ -3,7 +3,7 @@ import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import type { TierPlan } from './blueprint'
 import { dressPrincelyRoomGrid } from './princelyRoomGrid'
 import { dressPrincelyWallPanels } from './princelyWallPanels'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface TserriednichArchitectureContext {
   THREE: typeof Three

@@ -2,14 +2,14 @@
   import * as THREE from 'three'
   import { onMount } from 'svelte'
   import FightStage from '../../src/lib/components/fighting/FightStage.svelte'
-  import { defaultFightComfort } from '../../src/lib/fighting/fightComfort'
-  import { fightFaceRig } from '../../src/lib/fighting/fightExpressionRig'
-  import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-  import { performTrainingAction } from '../../src/lib/fighting/trainingAction'
-  import { EMPTY_INPUT } from '../../src/lib/fighting/types'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import type { FighterId } from '../../src/lib/fighting/types'
-  import { FIGHT_EXPRESSION_PROFILES } from '../../src/lib/fighting/fightExpressionProfiles'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { fightFaceRig } from '@black-whale/clash/fightExpressionRig'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+  import { performTrainingAction } from '@black-whale/clash/trainingAction'
+  import { EMPTY_INPUT } from '@black-whale/clash/types'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import type { FighterId } from '@black-whale/clash/types'
+  import { FIGHT_EXPRESSION_PROFILES } from '@black-whale/clash/fightExpressionProfiles'
   const EXPRESSION_FIGHTERS = FIGHTING_ROSTER.map(({ id }) => id)
   import {
     emotionalCombatState,
@@ -137,14 +137,7 @@
       hash: fightReplayHash(state),
       frame: state.frame,
       actualPose: state.player.pose,
-      mode: rig?.mode,
-      drawnFighter: rig?.fighterId,
-      face: rig?.pose,
-      parts: {
-        eyes: rig?.eyes.map((part) => part.node.name),
-        mouth: rig?.mouth?.name,
-        nativeMouth: Boolean(rig?.nativeMouth),
-      },
+      ...faceDetails(rig),
       clip,
       intervals,
       geometries: renderer?.info.memory.geometries,
@@ -181,6 +174,18 @@
     frame = requestAnimationFrame(advance)
     return () => cancelAnimationFrame(frame)
   })
+  function faceDetails(rig: ReturnType<typeof actorRig>) {
+    return {
+      mode: rig?.mode,
+      drawnFighter: rig?.fighterId,
+      face: rig?.pose,
+      parts: {
+        eyes: rig?.eyes.map((part) => part.node.name),
+        mouth: rig?.mouth?.name,
+        nativeMouth: Boolean(rig?.nativeMouth),
+      },
+    }
+  }
 </script>
 
 <main>

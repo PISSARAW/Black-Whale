@@ -4,17 +4,17 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
 COPY apps/greed-island/package.json ./apps/greed-island/
 
-FROM workspace AS builder
-RUN pnpm --filter @black-whale/greed-island install --frozen-lockfile
-COPY apps/greed-island ./apps/greed-island
-COPY apps/web/src/lib ./apps/web/src/lib
 COPY packages ./packages
+
+FROM workspace AS builder
+RUN pnpm --filter @black-whale/greed-island... install --frozen-lockfile --ignore-scripts
+COPY apps/greed-island ./apps/greed-island
 COPY data ./data
 COPY docs/greed-island-cartes ./docs/greed-island-cartes
 RUN pnpm --filter @black-whale/greed-island build
 
 FROM workspace AS dependencies
-RUN pnpm --filter @black-whale/greed-island install --frozen-lockfile --prod --ignore-scripts
+RUN pnpm --filter @black-whale/greed-island... install --frozen-lockfile --prod --ignore-scripts
 
 FROM node:20-alpine AS runner
 WORKDIR /app

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { buildFightFigure } from '../src/lib/fighting/fighterFigure'
-import { createFightState } from '../src/lib/fighting/fightState'
-import { captureFootPlant, fightRigOf, type FightRig } from '../src/lib/fighting/fightRig'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { captureFootPlant, fightRigOf, type FightRig } from '@black-whale/clash/fightRig'
 const results = []
 for (const fighter of ['kurapika', 'hisoka', 'chrollo', 'benjamin'] as const) {
   const model = buildFightFigure({

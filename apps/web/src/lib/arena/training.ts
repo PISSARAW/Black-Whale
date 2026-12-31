@@ -1,7 +1,7 @@
 import type { CombatAction, CombatEvent, CombatState } from '../combat/types'
-import { formatFrameAdvantage, moveFrameAdvantage } from '../fighting/moveFrameAdvantage'
-import { moveById } from '../fighting/movesets'
-import type { FighterMove } from '../fighting/movesetTypes'
+import { formatFrameAdvantage, moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
+import { moveById } from '@black-whale/clash/movesets'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
 
 export const ARENA_LESSON_COUNT = 6
 

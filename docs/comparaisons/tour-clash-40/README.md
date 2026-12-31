@@ -2,10 +2,10 @@
 titre: Tour et Clash — comparaison des 40 personnages
 etage: 2
 couvre:
-  - apps/web/src/lib/tour/humanFigure.ts
-  - apps/web/src/lib/tour/humanModelFinish.ts
-  - apps/web/src/lib/fighting/fighterFigure.ts
-  - apps/web/src/lib/fighting/fightFaceReadability.ts
+  - packages/scene-kit/src/tour/humanFigure.ts
+  - packages/scene-kit/src/tour/humanModelFinish.ts
+  - packages/clash/src/lib/fighting/fighterFigure.ts
+  - packages/scene-kit/src/tour/fightFaceReadability.ts
   - apps/web/ui-tests/manga-cast/**
 depend-de:
   - docs/decision/adr-005-la-ressemblance.md

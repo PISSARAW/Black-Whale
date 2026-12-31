@@ -20,7 +20,7 @@ import {
   JUSTICE_HEARING,
   JUSTICE_WITNESS_SUITE,
 } from './justicePrivateRooms'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const JUSTICE_DEPUTY_OFFICE = 'tier-2-ministry-of-justice-deputy-office'
 export const JUSTICE_VISITATION = 'tier-2-ministry-of-justice-visitation'

@@ -1,7 +1,7 @@
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 export function needleFaceSetup(side: FightSide = 'player'): FightState {
   const state = beginFight(

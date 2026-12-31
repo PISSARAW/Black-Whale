@@ -1,5 +1,5 @@
 import { hash } from '../nature/field'
-import type { Solid } from './scene'
+import type { Solid } from './solids'
 
 // Interpretations at walking scale. The silhouettes are not survey data.
 type Triple = [number, number, number]

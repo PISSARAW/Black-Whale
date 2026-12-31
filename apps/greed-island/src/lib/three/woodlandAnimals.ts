@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { createCreatureModel } from '../bestiary/models'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 export function fieldHare(tint: string) {
   const kit = atlasKit()

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { CircleGeometry, Mesh, MeshBasicMaterial, Shape, ShapeGeometry } from 'three'
-import { captureFacePart } from './faceFeatures'
-import { aimExpressionPupil, captureExpressionPupil } from './eyeAperture'
+import { captureFacePart } from '@black-whale/scene-kit/tour/expressions/faceFeatures'
+import {
+  aimExpressionPupil,
+  captureExpressionPupil,
+} from '@black-whale/scene-kit/tour/expressions/eyeAperture'
 
 function portrait() {
   const aperture = new Shape()

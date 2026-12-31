@@ -1,6 +1,6 @@
 import type { TierPlan } from './blueprint'
 import { pointInPolygon } from './geometry'
-import type { Space, Vec2, Structure } from './types'
+import type { Space, Vec2, Structure } from '@black-whale/scene-kit/tour/types'
 import type { Point3 } from './banquetDetailBuilder'
 
 export interface BanquetWallRun {

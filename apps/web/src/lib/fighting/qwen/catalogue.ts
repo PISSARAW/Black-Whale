@@ -1,9 +1,9 @@
-import { FIGHTING_ROSTER } from '../roster'
-import { movesetFor } from '../movesets'
-import { enProfile } from '../en/profiles'
-import { NEN_PLANS } from './protocol'
-import type { FighterId } from '../types'
-import type { CombatObservation } from './protocol'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { movesetFor } from '@black-whale/clash/movesets'
+import { enProfile } from '@black-whale/clash/en/profiles'
+import { NEN_PLANS } from '@black-whale/clash/qwen/protocol'
+import type { FighterId } from '@black-whale/clash/types'
+import type { CombatObservation } from '@black-whale/clash/qwen/protocol'
 
 const fighters = new Set<string>(FIGHTING_ROSTER.map((fighter) => fighter.id))
 export function isQwenFighter(value: unknown): value is FighterId {

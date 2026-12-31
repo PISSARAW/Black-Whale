@@ -21,13 +21,18 @@ async function read(path: string, film: string, limit?: number) {
   } as unknown as Parameters<typeof main>[0])
 }
 
+function publishedPages(film: (typeof FILMS)[number]) {
+  const release = PUBLISHED_RELEASES[film.slug] ?? {}
+  const suffixes = secondaryTrailer(film, release) ? ['', '/trailer'] : ['']
+  return { release, suffixes }
+}
+
 describe('Cinema Markdown sources', () => {
   it.each(['en', 'fr'])('covers each main page and each distinct trailer in %s', async (locale) => {
     const prefix = locale === 'fr' ? '/fr' : ''
     let pages = 0
     for (const film of FILMS) {
-      const release = PUBLISHED_RELEASES[film.slug] ?? {}
-      const suffixes = secondaryTrailer(film, release) ? ['', '/trailer'] : ['']
+      const { release, suffixes } = publishedPages(film)
       for (const suffix of suffixes) {
         const path = prefix + '/cinema/' + film.slug + suffix
         const response = await read(path, film.slug)

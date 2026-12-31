@@ -1,5 +1,5 @@
-import { aspect, port, type Point } from './geography'
-import { offset } from './placeLayout'
+import { aspect, port, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { coastDistance } from './terrainField'
 
 function locateDock() {

@@ -2,7 +2,7 @@ import type { DeckDetails, Landing, RouteAtlas } from '$lib/shipRoutes'
 import { theShip } from '$lib/tour/blueprint'
 import { interiorPoint, pointInPolygon, structureFootprint } from '$lib/tour/geometry'
 import type { TierPlan } from '$lib/tour/blueprint'
-import type { Vec2, Link } from '$lib/tour/types'
+import type { Vec2, Link } from '@black-whale/scene-kit/tour/types'
 
 // Keep the blueprint's metre frame. Batch outlines by pen so a whole deck
 // needs only a handful of SVG paths, with no names or source notes attached.

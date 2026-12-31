@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { audioLevels, BUSES, setAudioLevel, type Bus } from '$lib/audio/output'
+  import { audioLevels, BUSES, setAudioLevel, type Bus } from '@black-whale/scene-kit/audio/output'
   import { stepsPlaying, toggleSteps } from '$lib/audio/steps'
   import { t } from '$lib/i18n'
 

@@ -1,5 +1,5 @@
 import type { BufferGeometry, Mesh, Object3D, ShaderMaterial } from 'three'
-import type { AuraPsychology } from './nenPsychology'
+import type { AuraPsychology } from '@black-whale/clash/nenPsychology'
 
 export interface RenExpression {
   pressure: number

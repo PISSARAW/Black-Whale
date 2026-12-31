@@ -1,10 +1,10 @@
-import { humanAnimationRig } from '../../tour/humanAnimation'
-import { fightGroundContact, lowestBodyHeight } from '../fightGroundContact'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightGroundContact, lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import type { VictoryContext } from './types'
 import type { VoconteLayout } from './voconteTrack'
 import { VOCONTE_FALL, VOCONTE_LANDING } from './voconteTrack'
 import { nativeVictoryFall, victoryFallTrajectory } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export function voconteFall(context: VictoryContext, layout: VoconteLayout) {
   const launch = { height: layout.elevation, velocityX: 60, velocityY: 0 }

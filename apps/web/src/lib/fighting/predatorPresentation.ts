@@ -1,8 +1,12 @@
-import { PREDATOR_ANALYSIS_FRAMES, predatorNenAvailable, predatorReady } from './predator'
-import { predatorPrey } from './predatorPrey'
-import { facetsFilled, PREDATOR_FACETS, type PredatorFacet } from './predatorSheet'
-import { predatorNenLocked } from './predatorSeal'
-import type { FightSide, FightState } from './types'
+import {
+  PREDATOR_ANALYSIS_FRAMES,
+  predatorNenAvailable,
+  predatorReady,
+} from '@black-whale/clash/predator'
+import { predatorPrey } from '@black-whale/clash/predatorPrey'
+import { facetsFilled, PREDATOR_FACETS, type PredatorFacet } from '@black-whale/clash/predatorSheet'
+import { predatorNenLocked } from '@black-whale/clash/predatorSeal'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function predatorSealLabel(frames: number): string {
   const seconds = Math.ceil(frames / 60)

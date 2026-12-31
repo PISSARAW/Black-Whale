@@ -1,6 +1,6 @@
 import { rulesFor, selfPart, targetPart, node, rig, type CameraRule } from './cinematicRules'
-import { chrolloManifestations } from './chrolloManifestations'
-import { actualSunMoonAttack } from './chrolloDetonation'
+import { chrolloManifestations } from '@black-whale/clash/chrolloManifestations'
+import { actualSunMoonAttack } from '@black-whale/clash/chrolloDetonation'
 
 export const CHROLLO_CAMERA_RULES = rulesFor('chrollo', [
   {

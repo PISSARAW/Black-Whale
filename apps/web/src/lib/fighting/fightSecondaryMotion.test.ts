@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { FIXED_STEP } from './fightClock'
-import { createSecondaryMotion, withSecondaryMotion } from './fightSecondaryMotion'
-import { NEUTRAL_POSE, type BodyPlan } from './fightPose'
-import type { ArcadeFighter, FighterId } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { createSecondaryMotion, withSecondaryMotion } from '@black-whale/clash/fightSecondaryMotion'
+import { NEUTRAL_POSE, type BodyPlan } from '@black-whale/clash/fightPose'
+import type { ArcadeFighter, FighterId } from '@black-whale/clash/types'
 
 function fighter(id: FighterId, patch: Partial<ArcadeFighter> = {}): ArcadeFighter {
   return { ...createFightState(id, 'hisoka').player, ...patch }

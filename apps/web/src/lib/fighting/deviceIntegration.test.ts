@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, tickFight } from './engine'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { deviceEntity, devicePosition } from './physicalDevices'
-import { deviceAi } from './deviceAi'
-import { createDeviceScene } from './deviceScene'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { deviceEntity, devicePosition } from '@black-whale/clash/physicalDevices'
+import { deviceAi } from '@black-whale/clash/deviceAi'
+import { createDeviceScene } from '@black-whale/clash/deviceScene'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 const id = (kind: string) => `player:device:${kind}`
 function setup(player: FighterId = 'hinrigh'): FightState {

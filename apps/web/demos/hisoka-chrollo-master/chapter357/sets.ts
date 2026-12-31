@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { block, flat } from '../set'
-import type { Point } from '../types'
+import { block, flat } from '../../../src/lib/scenery/arena/set'
+import type { Point } from '../../../src/lib/scenery/arena/types'
 import { MATTRESS, PARK_SAND_TOP, PILLOW } from './hisokaBlocking'
 import { brushedFace, cityBackdrop, lightPool, wheel } from './setDecor'
 import type { Shot357 } from './types'

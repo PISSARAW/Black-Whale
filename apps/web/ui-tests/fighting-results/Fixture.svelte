@@ -1,7 +1,7 @@
 <script lang="ts">
   import FightMatchOverlays from '$lib/components/fighting/FightMatchOverlays.svelte'
-  import { createFight, beginFight } from '$lib/fighting/engine'
-  import type { FightState } from '$lib/fighting/types'
+  import { createFight, beginFight } from '@black-whale/clash/engine'
+  import type { FightState } from '@black-whale/clash/types'
   let language: 'fr' | 'en' = 'fr'
   let scenario = 'victory'
   let action = ''
@@ -10,13 +10,12 @@
     const base = createFight('kurapika', 'hisoka', {
       mode: scenario === 'local' ? 'versus-local' : 'versus-ai',
     })
-    const winner =
-      scenario === 'draw' ? 'draw' : ['defeat', 'local'].includes(scenario) ? 'opponent' : 'player'
+    const winner = resultWinner()
     state = {
       ...base,
       phase: 'finished',
       winner,
-      matchWinner: ['round', 'draw'].includes(scenario) ? null : winner === 'draw' ? null : winner,
+      matchWinner: scenario === 'round' || winner === 'draw' ? null : winner,
       roundNumber: scenario === 'round' ? 1 : 3,
       roundsWon:
         scenario === 'round'
@@ -34,6 +33,13 @@
     action = 'Duel relancé'
   }
   showResult()
+  function resultWinner() {
+    return scenario === 'draw'
+      ? 'draw'
+      : ['defeat', 'local'].includes(scenario)
+        ? 'opponent'
+        : 'player'
+  }
 </script>
 
 <header class="fixture-controls">

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { createFight } from '../engine'
-import { FIGHTING_ROSTER } from '../roster'
-import { FIGHT_STAGES } from '../stages'
-import type { FightState, FighterId, FightSide } from '../types'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import type { FightState, FighterId, FightSide } from '@black-whale/clash/types'
 import { selectVictory, VICTORY_FIGHTERS } from './catalogue'
 import { createVictoryPlayback } from './playback'
 

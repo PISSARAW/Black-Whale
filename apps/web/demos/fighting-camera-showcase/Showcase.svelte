@@ -2,7 +2,7 @@
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { makeFilm } from './film'
   import { observeFraming } from './framing'
   import { makeLongFilm, sampleLong } from './longFilm'

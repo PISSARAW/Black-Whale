@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { pigeonFlock, pigeonSites } from '../limeiroWildlife'
 import { distance } from '../terrain'
 import { easeHeading } from './streetPerson'

@@ -8,6 +8,21 @@ type ChunkGraph = {
 // Never retain Rollup’s client graph through the adapter and compression phases.
 const cyclesByGraph = new WeakMap<ChunkGraph['getModuleInfo'], Map<string, string>>()
 
+function runtimeChunk(id: string, graph?: ChunkGraph) {
+  if (!graph) return undefined
+  let cycleChunks = cyclesByGraph.get(graph.getModuleInfo)
+  if (!cycleChunks) {
+    // Isolate both sides of the import boundary. An unassigned scene module
+    // can otherwise be emitted in the entry chunk, which imports Clash itself.
+    cycleChunks = new Map([
+      ...runtimeChunks(graph, /\/src\/lib\/fighting\/.*\.ts$/, 'clash-runtime'),
+      ...runtimeChunks(graph, /\/packages\/scene-kit\/src\/.*\.ts$/, 'scene-runtime'),
+    ])
+    cyclesByGraph.set(graph.getModuleInfo, cycleChunks)
+  }
+  return cycleChunks.get(id)
+}
+
 /** Cache boundaries follow data, locale dictionaries and Three.js subsystems. */
 export function manualChunks(id: string, graph?: ChunkGraph): string | undefined {
   const fragment = fragmentChunkName(id)
@@ -17,15 +32,8 @@ export function manualChunks(id: string, graph?: ChunkGraph): string | undefined
     return `interface-${id.endsWith('/fr.ts') ? 'fr' : 'en'}`
   if (/\/(?:packages\/nen-engine|node_modules\/@black-whale\/nen-engine)\//.test(id))
     return 'nen-engine'
-  if (graph) {
-    let cycleChunks = cyclesByGraph.get(graph.getModuleInfo)
-    if (!cycleChunks) {
-      cycleChunks = fightingGraphChunks(graph)
-      cyclesByGraph.set(graph.getModuleInfo, cycleChunks)
-    }
-    const cycle = cycleChunks.get(id)
-    if (cycle) return cycle
-  }
+  const cycle = runtimeChunk(id, graph)
+  if (cycle) return cycle
   const clash = clashChunkName(id)
   if (clash) return clash
   if (!id.includes('/three/src/')) return undefined
@@ -34,7 +42,7 @@ export function manualChunks(id: string, graph?: ChunkGraph): string | undefined
 }
 
 /**
- * Partition the combat graph without creating chunk-level import cycles.
+ * Partition a runtime graph without creating chunk-level import cycles.
  *
  * Catalogue-based grouping used to place mutually recursive modules in
  * separate files. Rollup could emit those files, but the browser then reached
@@ -42,8 +50,8 @@ export function manualChunks(id: string, graph?: ChunkGraph): string | undefined
  * components stay atomic here; the remaining DAG is packed only with modules
  * at the same dependency depth, so no packed chunk can point back to itself.
  */
-function fightingGraphChunks(graph: ChunkGraph): Map<string, string> {
-  const modules = [...graph.getModuleIds()].filter((id) => /\/src\/lib\/fighting\/.*\.ts$/.test(id))
+function runtimeChunks(graph: ChunkGraph, pattern: RegExp, prefix: string): Map<string, string> {
+  const modules = [...graph.getModuleIds()].filter((id) => pattern.test(id))
   const included = new Set(modules)
   const indexById = new Map<string, number>()
   const lowById = new Map<string, number>()
@@ -110,7 +118,7 @@ function fightingGraphChunks(graph: ChunkGraph): Map<string, string> {
   components.forEach((component, componentId) => {
     if (component.length > 1) {
       const anchor = component[0].split('/').at(-1)!.replace(/\.ts$/, '')
-      for (const id of component) found.set(id, `clash-runtime-cycle-${anchor}`)
+      for (const id of component) found.set(id, `${prefix}-cycle-${anchor}`)
       return
     }
     const depth = depths.get(componentId)!
@@ -131,7 +139,7 @@ function fightingGraphChunks(graph: ChunkGraph): Map<string, string> {
         bucket += 1
         bytes = 0
       }
-      found.set(id, `clash-runtime-${depth}-${bucket}`)
+      found.set(id, `${prefix}-${depth}-${bucket}`)
       bytes += size
     }
   }

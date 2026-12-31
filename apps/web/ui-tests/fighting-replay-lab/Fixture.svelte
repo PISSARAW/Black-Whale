@@ -5,8 +5,8 @@
   import FightHud from '$lib/components/fighting/FightHud.svelte'
   import FightReplays from '$lib/components/fighting/FightReplays.svelte'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { EMPTY_INPUT } from '$lib/fighting/types'
-  import type { ReplayFighter } from '$lib/fighting/fightReplayTypes'
+  import { EMPTY_INPUT } from '@black-whale/clash/types'
+  import type { ReplayFighter } from '@black-whale/clash/fightReplayTypes'
   import { fresh, distribution, benchmarkEngine } from './performance'
   let runtime = createFightMatchRuntime()
   let replays = runtime.replays

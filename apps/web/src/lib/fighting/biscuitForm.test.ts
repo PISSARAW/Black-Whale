@@ -1,12 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { activeHitbox, FIXED_STEP } from './frameData'
-import { hatsuDamageFactor, hatsuDefenceFactor, hatsuSourceFor } from './hatsu'
-import { isBiscuitTrueForm } from './biscuitForm'
-import { canUseMovesetMove, finisherReady, moveForSlot, movesetFor } from './movesets'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { activeHitbox, FIXED_STEP } from '@black-whale/clash/frameData'
+import { hatsuDamageFactor, hatsuDefenceFactor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { isBiscuitTrueForm } from '@black-whale/clash/biscuitForm'
+import {
+  canUseMovesetMove,
+  finisherReady,
+  moveForSlot,
+  movesetFor,
+} from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 const ready = () => beginFight(createFight('biscuit', 'biscuit', { mode: 'versus-local' }))
 

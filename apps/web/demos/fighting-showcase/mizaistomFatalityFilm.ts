@@ -1,20 +1,21 @@
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { CROSS_GAME_DISPLAY, CROSS_GAME_RESTRAINT } from '../../src/lib/fighting/crossGame'
+import { CROSS_GAME_DISPLAY, CROSS_GAME_RESTRAINT } from '@black-whale/clash/crossGame'
 import { MIZAISTOM_TIMING } from '../../src/lib/fighting/victory/mizaistomTrack'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 export function createMizaistomFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'zakuro',
-    stageId = options.stageId ?? 'supreme-court'
-  const loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('mizaistom', options, {
+    target: 'zakuro',
+    stageId: 'supreme-court',
+  })
   f.cut({
-    player: side === 'player' ? 'mizaistom' : target,
-    opponent: side === 'player' ? target : 'mizaistom',
+    player,
+    opponent,
     stageId,
     gap: 16,
     title: 'MIZAISTOM',
@@ -24,8 +25,7 @@ export function createMizaistomFilm(
   })
   f.advance()
   const health = [f.state.player.health, f.state.opponent.health]
-  const proofs = []
-  for (let i = 0; i < 2; i++) {
+  function testRestraint() {
     f.move(side, 'neutralSpecial')
     const warning = f.state[loser].crossGame?.phase === 'warning'
     f.advance(CROSS_GAME_DISPLAY + 1)
@@ -36,17 +36,24 @@ export function createMizaistomFilm(
     const harmless = health[0] === f.state.player.health && health[1] === f.state.opponent.health
     f.advance(CROSS_GAME_RESTRAINT + 1)
     const released = !f.state[loser].crossGame
-    if (!warning || !compliant || !violation || !noAttack || !harmless || !released)
-      throw new Error(
-        'Native Cross Game warning, disobedience and brief harmless restraint required',
-      )
-    proofs.push({ warning, compliant, violation, noAttack, harmless, released })
+
+    return { warning, compliant, violation, noAttack, harmless, released }
   }
-  for (let i = 0; f.state.phase === 'fighting' && i < 90; i++) {
-    f.until(() => f.free(side) && f.free(loser), 300)
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
+  function verifyRestraints() {
+    const proofs = []
+    for (let i = 0; i < 2; i++) {
+      const { warning, compliant, violation, noAttack, harmless, released } = testRestraint()
+      if (!warning || !compliant || !violation || !noAttack || !harmless || !released)
+        throw new Error(
+          'Native Cross Game warning, disobedience and brief harmless restraint required',
+        )
+      proofs.push({ warning, compliant, violation, noAttack, harmless, released })
+    }
+
+    return proofs
   }
+  const proofs = verifyRestraints()
+  finishWithHeavy(f, side, { attempts: 90, gap: 4, wait: 300 })
   if (f.state.winner !== side || f.state[loser].health !== 0)
     throw new Error('Native physical knockout required')
   return {

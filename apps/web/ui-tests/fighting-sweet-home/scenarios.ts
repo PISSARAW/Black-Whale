@@ -1,9 +1,9 @@
-import { beginFight, createFight, performAuraAttack } from '$lib/fighting/engine'
-import { attackData, otherSide } from '$lib/fighting/frameData'
-import { resolveFightImpacts } from '$lib/fighting/combatImpact'
-import { performSweetHomeCommand } from '$lib/fighting/sweetHomeArsenal'
-import { updateEntity } from '$lib/fighting/preparationWorld'
-import type { FightSide, FightState } from '$lib/fighting/types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { attackData, otherSide } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { performSweetHomeCommand } from '@black-whale/clash/sweetHomeArsenal'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export type SweetHomeScenario =
   | 'return'
@@ -39,7 +39,7 @@ export function createSweetHomeScenario(
       },
     ),
   )
-  const x = objects ? (owner === 'player' ? 25 : 82) : owner === 'player' ? 46 : 51
+  const x = objectPosition(owner, objects)
   let state: FightState = {
     ...base,
     [owner]: { ...base[owner], x, aura: 100, health: 60 },
@@ -102,4 +102,8 @@ export function prepareSweetHomeContact(
 }
 export function resolveSweetHomeContact(state: FightState, mode: SweetHomeScenario): FightState {
   return mode === 'stance' ? state : resolveFightImpacts(state, [])
+}
+
+function objectPosition(owner: FightSide, objects: boolean) {
+  return objects ? (owner === 'player' ? 25 : 82) : owner === 'player' ? 46 : 51
 }

@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, nextRound } from './engine'
+import { beginFight, createFight, nextRound } from '@black-whale/clash/engine'
 import { needleCommand, needleFrames } from './illumiNeedleFaceTestSetup'
-import { bodyLegFactor, bodyPartFunctional } from './bodyDamage'
-import { buildFightFigure } from './fighterFigure'
-import { applyAuraContext } from './nen'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { bodyLegFactor, bodyPartFunctional } from '@black-whale/clash/bodyDamage'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 import { selectInjury } from './injurySelection'
-import { validInjuryPreparation, type InjuryPreset } from './injuryPreparation'
-import { advanceGumProstheses } from './gumProstheses'
+import { validInjuryPreparation, type InjuryPreset } from '@black-whale/clash/injuryPreparation'
+import { advanceGumProstheses } from '@black-whale/clash/gumProstheses'
 
 function setup(side: FightSide = 'player', preset: InjuryPreset = 'face-and-neck'): FightState {
   const state = beginFight(

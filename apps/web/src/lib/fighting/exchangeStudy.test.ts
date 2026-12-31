@@ -5,11 +5,11 @@ import {
   recordExchangeNote,
   exchangeStudyReport,
 } from './exchangeStudy'
-import { beginFight, createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { fightReplayHash } from './fightReplayHash'
-import { movesetFor } from './movesets'
-import { REPLAY_RULESET } from './fightReplayTypes'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { movesetFor } from '@black-whale/clash/movesets'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
 
 describe('balance sessions compare actual character tools', () => {
   it.each(FIGHTING_ROSTER)('$name uses existing timings and personal counterplay', ({ id }) => {

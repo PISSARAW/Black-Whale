@@ -77,20 +77,36 @@ function network(c: City) {
   expect(seen.size).toBe(graph.size)
   return seen
 }
-function inspect(t: Building, others: Building[]) {
+function checkFoundation(t: Building) {
   const { block: b, left, top, w, h } = t.lot
   if (t.base !== b.z || t.w <= 0 || t.h <= 0) throw Error('Invalid foundation')
   if (t.x <= left || t.y <= top || t.x + t.w >= left + w || t.y + t.h >= top + h)
     throw Error('Setback violation')
+}
+function checkFrontage({ lot }: Building) {
+  const { block: b, left, top, w, h } = lot
   const a = b.front.a
   const aligned = (v: number, lo: number, span: number) =>
     Math.abs(v - lo) < 1e-6 || Math.abs(v - lo - span) < 1e-6
   if (!(x(a) === x(b.front.b) ? aligned(x(a), left, w) : aligned(y(a), top, h)))
     throw Error('No frontage')
+}
+function inspect(t: Building, others: Building[]) {
+  checkFoundation(t)
+  checkFrontage(t)
   for (const u of others) {
     if (t !== u && t.x < u.x + u.w && u.x < t.x + t.w && t.y < u.y + u.h && u.y < t.y + t.h)
       throw Error('Overlap')
   }
+}
+function checkPad(c: City, seen: ReadonlySet<number>, pad: City['pads'][number]) {
+  const { block: b, facility, houses } = pad
+  const levels = b.corners.map((i) => c.s.relief[i]!)
+  if (Math.min(...levels) < 0 || Math.max(...levels) !== b.z) throw Error('Unsupported pad')
+  if (!seen.has(b.front.a) || !c.roads.includes(b.front)) throw Error('Isolated block')
+  if (facility && houses.length) throw Error('Double occupancy')
+  if (facility === 'port') expect(c.s.relief[b.i - 1]).toBe(-1)
+  for (const h of houses) inspect(h, houses)
 }
 describe('Local plans', () => {
   it('keeps the same geometry across detail levels and repeated visits', () => {
@@ -104,14 +120,7 @@ describe('Local plans', () => {
     const seen = network(c)
     expect(c.pads.length).toBeGreaterThan(30)
     expect(new Set(c.pads.map((p) => p.block.i)).size).toBe(c.pads.length)
-    for (const { block: b, facility, houses } of c.pads) {
-      const levels = b.corners.map((i) => c.s.relief[i]!)
-      if (Math.min(...levels) < 0 || Math.max(...levels) !== b.z) throw Error('Unsupported pad')
-      if (!seen.has(b.front.a) || !c.roads.includes(b.front)) throw Error('Isolated block')
-      if (facility && houses.length) throw Error('Double occupancy')
-      if (facility === 'port') expect(c.s.relief[b.i - 1]).toBe(-1)
-      for (const h of houses) inspect(h, houses)
-    }
+    for (const pad of c.pads) checkPad(c, seen, pad)
     const hubs = [...c.hubs.values()]
     expect(hubs).toContain('station')
     expect(hubs).toContain('industry')

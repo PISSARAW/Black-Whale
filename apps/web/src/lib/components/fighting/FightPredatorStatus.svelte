@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { ownsPredator } from '$lib/fighting/predator'
+  import { ownsPredator } from '@black-whale/clash/predator'
   import { predatorStatus } from '$lib/fighting/predatorPresentation'
-  import { predatorNenLocked } from '$lib/fighting/predatorSeal'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { predatorNenLocked } from '@black-whale/clash/predatorSeal'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

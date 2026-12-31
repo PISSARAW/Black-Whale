@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { flat } from '../set'
+import { flat } from '../../../src/lib/scenery/arena/set'
 import { paintedTexture } from './setDecor'
 import { makeSkullSpider } from './spiderEmblem'
 import { arenaCentre, ease, rows, type FilmRoom357 } from './v6Sets'

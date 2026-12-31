@@ -1,4 +1,5 @@
-import { FIGHT_FPS } from '../../src/lib/fighting/fightClock'
+import { showcaseDuel } from './showcaseDuel'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
 import {
   SHIZUKU_VICTORY_DURATION,
   SHIZUKU_DROP,
@@ -14,22 +15,22 @@ import {
   SHIZUKU_CAUGHT,
 } from '../../src/lib/fighting/victory/shizukuTiming'
 import { ContinuousDirector } from './continuousDirector'
-import { exposedBlinkyWounds } from '../../src/lib/fighting/blinky'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { exposedBlinkyWounds } from '@black-whale/clash/blinky'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** The living target falls to native blood suction before any cosmetic corpse cleanup. */
 export function createShizukuFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'franklin',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'heavens-arena'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('shizuku', options, {
+    target: 'franklin',
+    stageId: 'heavens-arena',
+  })
   f.cut({
-    player: side === 'player' ? 'shizuku' : target,
-    opponent: side === 'player' ? target : 'shizuku',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'SHIZUKU — RIEN À SIGNALER',
@@ -38,18 +39,21 @@ export function createShizukuFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let i = 0; f.state[loser].health > 45 && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'forwardSpecial')
-    if (f.state[side].aura < 45) {
-      f.held[side] = { down: true, aura: true }
-      f.until(() => f.state[side].aura >= 99, 600)
-      f.held[side] = {}
-      f.advance()
+  function prepareWounds() {
+    for (let i = 0; f.state[loser].health > 45 && i < 65; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      f.close(side, 4)
+      f.hit(side, 'forwardSpecial')
+      if (f.state[side].aura < 45) {
+        f.held[side] = { down: true, aura: true }
+        f.until(() => f.state[side].aura >= 99, 600)
+        f.held[side] = {}
+        f.advance()
+      }
     }
+    f.until(() => f.free(side) && f.free(loser))
   }
-  f.until(() => f.free(side) && f.free(loser))
+  prepareWounds()
   const wounds = exposedBlinkyWounds(f.state[loser])
   for (let i = 0; f.state.phase === 'fighting' && i < 6; i++) {
     f.ready(side)

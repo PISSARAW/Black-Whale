@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { sampleGamepad, type FightPad } from '../fightGamepad'
-import { createFightState } from '../fightState'
-import { applyAuraContext } from '../nen'
+import { createFightState } from '@black-whale/clash/fightState'
+import { applyAuraContext } from '@black-whale/clash/nen'
 function pad(...held: number[]): FightPad {
   return {
     index: 0,

@@ -1,6 +1,6 @@
 import type { Vector3 } from 'three'
 import type { TierPlan } from './blueprint'
-import type { WallSegment } from './types'
+import type { WallSegment } from '@black-whale/scene-kit/tour/types'
 
 export interface EncounterScene {
   room?: string

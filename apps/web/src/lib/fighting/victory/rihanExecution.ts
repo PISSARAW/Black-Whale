@@ -4,7 +4,7 @@ import type { VictoryContext } from './types'
 import type { RihanPose } from './rihanPose'
 import { createFuturePistol } from './tserriednichExecution'
 import { RIHAN_TIMING } from './rihanPlan'
-import { ease, disposeVictoryObject } from './resources'
+import { ease, disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 function orientation(hand: T.Vector3, target: T.Vector3) {
   const vector = target.clone().sub(hand)

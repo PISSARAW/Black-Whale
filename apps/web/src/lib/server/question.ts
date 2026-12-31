@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { parseWorldQuestion, protectRooms } from './worldQuestion'
 
 const chapterPattern =

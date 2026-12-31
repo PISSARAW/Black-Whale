@@ -10,7 +10,7 @@ import {
   dressFluidDrumsEast,
   dressSecurityCheckpoint,
 } from './hangarEntranceEquipment'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const HANGAR_ENTRANCE_SPACE = 'tier-5-hangar-entrance'
 

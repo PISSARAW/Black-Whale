@@ -1,9 +1,9 @@
-import { performArsenalAction } from './arsenalExecution'
-import { arsenalOptions } from './retrospectiveArsenal'
-import { perceivedOpponentGap } from './opponentAwareness'
-import type { FightState } from './types'
-import type { AuraAttackOptions } from './auraAttackAction'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { perceivedOpponentGap } from '@black-whale/clash/opponentAwareness'
+import type { FightState } from '@black-whale/clash/types'
+import type { AuraAttackOptions } from '@black-whale/clash/auraAttackAction'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 /** Uses its own equipment and perceived distance; never reads an enemy reserve or forecast. */
 export function fourCombatAi(

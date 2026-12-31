@@ -2,7 +2,7 @@ import bookUrl from './raccord-page.png'
 import * as T from 'three'
 import { actor } from '../tome-0/cast'
 import { tourHands } from '../tome-0/hands'
-import { buildHumanFigure } from '$lib/tour/humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import { flat, receiveLight } from '../succession-opening/stage'
 import forest from './forest.png'
 const vec = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z),

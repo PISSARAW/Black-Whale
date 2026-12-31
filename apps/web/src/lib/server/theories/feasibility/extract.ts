@@ -1,5 +1,5 @@
 import { lookup, type Note, type Passage } from './llmLedger'
-import { readableEvent } from '../../eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { observation } from './observations'
 import { recognize, exactStatement } from './recognize'
 import type { indexMeasurements, Sample } from './evaluate'

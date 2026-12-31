@@ -32,7 +32,7 @@ function finalHand() {
   }
   return game
 }
-export function tableMove({ world }: Scene, action: string): Move {
+function prepareTable({ world }: Scene, action: string) {
   const all = Object.values(world.effects)
   const table = all.find((e) => e.attributes.game)
   const network = all.find((e) => e.attributes.memberIds)
@@ -40,6 +40,10 @@ export function tableMove({ world }: Scene, action: string): Move {
   if (table && ['stake', 'refuse-stake', 'settle'].includes(action))
     Object.assign(table.attributes, summariseGame(action === 'settle' ? finalHand() : offer()))
   const selected = ['infect', 'end-game'].includes(action) ? network : (member ?? table)
+  return { selected, table, member }
+}
+export function tableMove(scene: Scene, action: string): Move {
+  const { selected, table, member } = prepareTable(scene, action)
   return {
     action,
     targets: action === 'open-network' ? [] : ['person'],

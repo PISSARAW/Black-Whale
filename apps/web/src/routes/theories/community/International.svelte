@@ -1,6 +1,6 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import type { PageData } from './$types'
   let { videos, suffix }: { videos: PageData['videos']; suffix: string } = $props()
   const fr = $derived($locale === 'fr')

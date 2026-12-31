@@ -1,13 +1,13 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { Object3D } from 'three'
-import { keepHumanJoint } from '$lib/tour/humanJointLimits'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { groundVictoryActor } from './actors'
 import { createPhinksEffects } from './phinksEffects'
 import { createPhinksDisintegration } from './phinksDisintegration'
 import { createPhinksLook } from './victoryFilmLook'
 import { reachVictoryHand, turnVictoryChest } from './pose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import {
   PHINKS_CONTACT,
   PHINKS_DEBRIS_HIT,

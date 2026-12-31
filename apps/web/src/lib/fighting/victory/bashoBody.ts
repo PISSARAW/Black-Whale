@@ -1,9 +1,9 @@
-import { humanAnimationRig } from '../../tour/humanAnimation'
-import { applyFightPose, borrowFightRig } from '../fightRig'
-import type { Turn } from '../fightPose'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { applyFightPose, borrowFightRig } from '@black-whale/clash/fightRig'
+import type { Turn } from '@black-whale/clash/fightPose'
 import type { VictoryActor, VictoryContext } from './types'
 import { bashoBeat, BASHO_TIMING as T } from './bashoTrack'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function chest(context: VictoryContext, actor: VictoryActor, turn: Turn) {
   const human = humanAnimationRig(actor.root.children[0])

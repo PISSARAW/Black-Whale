@@ -1,4 +1,4 @@
-import { duelPit } from './geography'
+import { duelPit } from '@black-whale/island-kit/geography'
 import { recordStory } from './mainStory'
 import { distance } from './terrain'
 import type { DuelView } from './duel'

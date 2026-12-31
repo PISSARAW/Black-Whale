@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { toggleEmperorTime } from './kurapikaActions'
-import { gumObjectAnchors } from './gumObjectAnchors'
-import { reconcileGumObjectAnchors } from './gumObjectAnchorFrames'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import { finishPhysicalFrame } from './physicalFrameClocks'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { gumObjectAnchors } from '@black-whale/clash/gumObjectAnchors'
+import { reconcileGumObjectAnchors } from '@black-whale/clash/gumObjectAnchorFrames'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import { finishPhysicalFrame } from '@black-whale/clash/physicalFrameClocks'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function advance(state: FightState, count = 20): FightState {
   for (let index = 0; index < count; index++)
@@ -105,19 +105,7 @@ describe('object gum keeps the actual Hatsu’s provenance and material lifetime
     expect(gumObjectAnchors(maintained.player)).toHaveLength(1)
     const moved = { ...maintained, player: { ...maintained.player, x: 60.5 } }
     expect(attach(moved, 'arena:crate:66')).toBe(moved)
-    const ordered = performArsenalCommand(maintained, 'player', {
-      action: 'gum-anchor-object',
-      target: 'arena:crate:34',
-    })
-    expect(ordered.player.kurapika?.held?.used).toBe(true)
-    const stopped = performArsenalCommand(ordered, 'player', {
-      action: 'gum-anchor-release',
-      target: 'arena:crate:34',
-    })
-    const returned = advance(stopped, 2)
-    expect(returned.player.kurapika?.held).toBeNull()
-    expect(returned.opponent.stolenChainAbility).toBeUndefined()
-    expect(returned.player.kurapika?.emperorTime).toBe(true)
+    expectRelease(maintained)
   })
   it('cannot keep a connection when its conjured physical support expires, including in hitstop', () => {
     const source = copied()
@@ -161,3 +149,19 @@ describe('object gum keeps the actual Hatsu’s provenance and material lifetime
     expect(gumObjectAnchors(expired.player)).toHaveLength(0)
   })
 })
+
+function expectRelease(maintained: FightState) {
+  const ordered = performArsenalCommand(maintained, 'player', {
+    action: 'gum-anchor-object',
+    target: 'arena:crate:34',
+  })
+  expect(ordered.player.kurapika?.held?.used).toBe(true)
+  const stopped = performArsenalCommand(ordered, 'player', {
+    action: 'gum-anchor-release',
+    target: 'arena:crate:34',
+  })
+  const returned = advance(stopped, 2)
+  expect(returned.player.kurapika?.held).toBeNull()
+  expect(returned.opponent.stolenChainAbility).toBeUndefined()
+  expect(returned.player.kurapika?.emperorTime).toBe(true)
+}

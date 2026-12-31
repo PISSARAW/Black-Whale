@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { completePredatorSheet } from './predatorSheet'
-import { beginFight, createFight, performMove } from './engine'
+import { completePredatorSheet } from '@black-whale/clash/predatorSheet'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
 import {
   canUseMovesetMove,
   finisherReady,
@@ -12,9 +12,9 @@ import {
   WAVE_ONE_FIGHTERS,
   WAVE_THREE_FIGHTERS,
   WAVE_TWO_FIGHTERS,
-} from './movesets'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
-import { createBattlefield } from './preparationWorld'
+} from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
+import { createBattlefield } from '@black-whale/clash/preparationWorld'
 
 const opponentFor = (id: FighterId): FighterId => (id === 'hisoka' ? 'kurapika' : 'hisoka')
 
@@ -269,187 +269,201 @@ function assertCompleteMoveset(fighterId: FighterId): void {
 function withFinisherCondition(state: FightState): FightState {
   const player = state.player
   const opponent = state.opponent
-  switch (player.id) {
-    case 'kurapika':
-      return {
-        ...state,
-        player: {
-          ...player,
-          kurapika: { ...player.kurapika!, emperorTime: true },
-        },
-      }
-    case 'hisoka':
-      return {
-        ...state,
-        bungeeGum: {
-          owner: 'player',
-          target: 'opponent',
-          hidden: false,
-          retracting: false,
-        },
-      }
-    case 'chrollo':
-      return {
-        ...state,
-        player: {
-          ...player,
-          chrolloBook: {
-            ...player.chrolloBook!,
-            open: false,
-            bookmark: 'sun-and-moon',
+  return (
+    storyFinishers() ?? postureFinishers() ?? abilityFinishers() ?? { ...state, player, opponent }
+  )
+  function storyFinishers(): FightState | undefined {
+    switch (player.id) {
+      case 'kurapika':
+        return {
+          ...state,
+          player: {
+            ...player,
+            kurapika: { ...player.kurapika!, emperorTime: true },
           },
-        },
-      }
-    case 'benjamin':
-      return {
-        ...state,
-        player: {
-          ...player,
-          hatsuEffects: {
-            ...player.hatsuEffects,
-            baton: {
-              ...player.hatsuEffects.baton!,
-              card: {
-                id: 1,
-                owner: 'opponent',
-                fighterId: 'franklin',
-                x: 50,
-                y: 6.1,
-                velocityX: -70,
-                width: 0.6,
-                height: 0.24,
-                damage: 11,
-                hitstun: 13,
-                blockstun: 9,
-                hitstop: 5,
-                knockback: 2.2,
-                targetZone: 'torso',
-                shape: 'bullet',
-                colour: '#ffffff',
-                age: 0,
-                lifetime: 120,
-                matter: 'nen',
+        }
+      case 'hisoka':
+        return {
+          ...state,
+          bungeeGum: {
+            owner: 'player',
+            target: 'opponent',
+            hidden: false,
+            retracting: false,
+          },
+        }
+      case 'chrollo':
+        return {
+          ...state,
+          player: {
+            ...player,
+            chrolloBook: {
+              ...player.chrolloBook!,
+              open: false,
+              bookmark: 'sun-and-moon',
+            },
+          },
+        }
+      case 'benjamin':
+        return {
+          ...state,
+          player: {
+            ...player,
+            hatsuEffects: {
+              ...player.hatsuEffects,
+              baton: {
+                ...player.hatsuEffects.baton!,
+                card: {
+                  id: 1,
+                  owner: 'opponent',
+                  fighterId: 'franklin',
+                  x: 50,
+                  y: 6.1,
+                  velocityX: -70,
+                  width: 0.6,
+                  height: 0.24,
+                  damage: 11,
+                  hitstun: 13,
+                  blockstun: 9,
+                  hitstop: 5,
+                  knockback: 2.2,
+                  targetZone: 'torso',
+                  shape: 'bullet',
+                  colour: '#ffffff',
+                  age: 0,
+                  lifetime: 120,
+                  matter: 'nen',
+                },
               },
             },
           },
-        },
-      }
-    case 'feitan':
-      return {
-        ...state,
-        player: {
-          ...player,
-          health: 70,
-          hatsuEffects: {
-            ...player.hatsuEffects,
-            painPacker: {
-              injuries: 0,
-              packedDamage: 30,
-              armour: true,
-              sun: null,
-            },
-          },
-        },
-      }
-    case 'saiyu':
-      return withOpponentEffect(state, 'senseSeals', 3)
-    case 'biscuit':
-      return { ...state, player: { ...player, biscuitTrueForm: true } }
-    case 'franklin':
-      return { ...state, opponent: { ...opponent, health: 40 } }
-    case 'machi':
-      return {
-        ...state,
-        player: { ...player, x: opponent.x - 6 },
-        opponent: {
-          ...opponent,
-          machiThread: { owner: 'player', kind: 'bind', x: opponent.x, y: opponent.y },
-        },
-      }
-    case 'kalluto':
-      return {
-        ...state,
-        opponent: { ...opponent, plantedPaper: [{ owner: 'player', zone: 'torso' }] },
-      }
-    case 'shizuku':
-      return {
-        ...state,
-        opponent: { ...opponent, openWounds: 1, x: player.x + 12, y: 0 },
-      }
-    case 'mizaistom':
-      return withOpponentEffect(state, 'restrainedFrames', 60)
-    case 'hanzo':
-      return {
-        ...state,
-        player: {
-          ...player,
-          hanzoProjection: {
-            bodyX: player.x,
-            bodyFacing: player.facing,
-            bodyNen: player.nen,
-            startupFrames: 0,
-          },
-        },
-      }
-    case 'rihan':
-      return {
-        ...state,
-        bungeeGum: {
-          owner: 'opponent',
-          target: 'player',
-          hidden: false,
-          retracting: false,
-        },
-        player: {
-          ...player,
-          predator: {
-            watching: true,
-            known: ['bungee-gum'],
-            hunt: null,
-            sealFrames: 0,
-            successes: 0,
-            analysis: {
-              owner: 'opponent',
-              preyId: 'bungee-gum',
-              observedFrames: 180,
-              sheet: completePredatorSheet(),
-            },
-          },
-        },
-      }
-    case 'melody':
-      return withOpponentEffect(state, 'entrancedFrames', 60)
-    case 'camilla':
-      return { ...state, player: { ...player, health: 30 } }
-    case 'halkenburg':
-      return withOpponentEffect(
-        {
+        }
+      case 'feitan':
+        return {
           ...state,
-          battlefield: createBattlefield({
-            ...state.environment,
-            preparation: { mode: 'scenario', resources: [], cohorts: ['player'] },
-          }),
-          player: { ...player, hatsuEffects: { ...player.hatsuEffects, cohortWillFrames: 480 } },
-        },
-        'possessedFrames',
-        60,
-      )
-    case 'luini':
-      return withPlayerEffect(state, 'teleportDodges', 1)
-    case 'furykov':
-      return { ...state, player: { ...player, comboHits: 3 } }
-    case 'cluck':
-      return { ...state, opponent: { ...opponent, health: 40 } }
-    case 'sayird':
-      return { ...state, player: { ...player, comboHits: 2 } }
-    case 'terebellum':
-      return {
-        ...state,
-        player: { ...player, x: 46 },
-        opponent: { ...opponent, x: 51 },
-      }
-    default:
-      return { ...state, player, opponent }
+          player: {
+            ...player,
+            health: 70,
+            hatsuEffects: {
+              ...player.hatsuEffects,
+              painPacker: {
+                injuries: 0,
+                packedDamage: 30,
+                armour: true,
+                sun: null,
+              },
+            },
+          },
+        }
+    }
+    return undefined
+  }
+  function postureFinishers(): FightState | undefined {
+    switch (player.id) {
+      case 'saiyu':
+        return withOpponentEffect(state, 'senseSeals', 3)
+      case 'biscuit':
+        return { ...state, player: { ...player, biscuitTrueForm: true } }
+      case 'franklin':
+        return { ...state, opponent: { ...opponent, health: 40 } }
+      case 'machi':
+        return {
+          ...state,
+          player: { ...player, x: opponent.x - 6 },
+          opponent: {
+            ...opponent,
+            machiThread: { owner: 'player', kind: 'bind', x: opponent.x, y: opponent.y },
+          },
+        }
+      case 'kalluto':
+        return {
+          ...state,
+          opponent: { ...opponent, plantedPaper: [{ owner: 'player', zone: 'torso' }] },
+        }
+      case 'shizuku':
+        return {
+          ...state,
+          opponent: { ...opponent, openWounds: 1, x: player.x + 12, y: 0 },
+        }
+      case 'mizaistom':
+        return withOpponentEffect(state, 'restrainedFrames', 60)
+      case 'hanzo':
+        return {
+          ...state,
+          player: {
+            ...player,
+            hanzoProjection: {
+              bodyX: player.x,
+              bodyFacing: player.facing,
+              bodyNen: player.nen,
+              startupFrames: 0,
+            },
+          },
+        }
+    }
+    return undefined
+  }
+  function abilityFinishers(): FightState | undefined {
+    switch (player.id) {
+      case 'rihan':
+        return {
+          ...state,
+          bungeeGum: {
+            owner: 'opponent',
+            target: 'player',
+            hidden: false,
+            retracting: false,
+          },
+          player: {
+            ...player,
+            predator: {
+              watching: true,
+              known: ['bungee-gum'],
+              hunt: null,
+              sealFrames: 0,
+              successes: 0,
+              analysis: {
+                owner: 'opponent',
+                preyId: 'bungee-gum',
+                observedFrames: 180,
+                sheet: completePredatorSheet(),
+              },
+            },
+          },
+        }
+      case 'melody':
+        return withOpponentEffect(state, 'entrancedFrames', 60)
+      case 'camilla':
+        return { ...state, player: { ...player, health: 30 } }
+      case 'halkenburg':
+        return withOpponentEffect(
+          {
+            ...state,
+            battlefield: createBattlefield({
+              ...state.environment,
+              preparation: { mode: 'scenario', resources: [], cohorts: ['player'] },
+            }),
+            player: { ...player, hatsuEffects: { ...player.hatsuEffects, cohortWillFrames: 480 } },
+          },
+          'possessedFrames',
+          60,
+        )
+      case 'luini':
+        return withPlayerEffect(state, 'teleportDodges', 1)
+      case 'furykov':
+        return { ...state, player: { ...player, comboHits: 3 } }
+      case 'cluck':
+        return { ...state, opponent: { ...opponent, health: 40 } }
+      case 'sayird':
+        return { ...state, player: { ...player, comboHits: 2 } }
+      case 'terebellum':
+        return {
+          ...state,
+          player: { ...player, x: 46 },
+          opponent: { ...opponent, x: 51 },
+        }
+    }
+    return undefined
   }
 }
 

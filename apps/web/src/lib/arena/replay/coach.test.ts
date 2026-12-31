@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { initialCombatState } from '../../combat/reducer'
 import type { CombatEvent, CombatState } from '../../combat/types'
-import { moveForSlot } from '../../fighting/movesets'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { createArenaReplayCoachObserver } from './coach'
 import { scanReplayFrames } from './player'
 import { ARENA_REPLAY_VERSION, DEFAULT_REPLAY_MATCH, type ArenaReplay } from './types'

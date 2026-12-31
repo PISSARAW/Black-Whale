@@ -1,30 +1,26 @@
 import * as THREE from 'three'
-import type { HumanFigure } from '$lib/tour/humanFigure'
-import { buildFightFigure, fightFigureKey } from '../../../../../web/src/lib/fighting/fighterFigure'
-import { disposeMountedVisitHatsu } from '../../../../../web/src/lib/fighting/visitHatsuModel'
-import { fightWorldX, fightWorldY } from '../../../../../web/src/lib/fighting/fightCoordinates'
-import { fightBodyMotion } from '../../../../../web/src/lib/fighting/fightBodyMotion'
-import { createFightReactionPresentation } from '../../../../../web/src/lib/fighting/fightReactionPresentation'
-import { fightSceneReaction } from '../../../../../web/src/lib/fighting/sceneReaction'
+import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { fightSceneReaction } from '@black-whale/clash/sceneReaction'
 import {
   createFighterFacing,
   trackFightOpponent,
   updateFighterFacing,
-} from '../../../../../web/src/lib/fighting/fighterFacing'
-import { fightGroundContact } from '../../../../../web/src/lib/fighting/fightGroundContact'
+} from '@black-whale/clash/fighterFacing'
+import { fightGroundContact } from '@black-whale/clash/fightGroundContact'
 import {
   createStrideClocks,
   FIGHT_MODEL_POSES,
   transitionSecondsFor,
-} from '../../../../../web/src/lib/fighting/sceneMotion'
-import type {
-  ArcadeFighter,
-  FightSide,
-  FightState,
-} from '../../../../../web/src/lib/fighting/types'
-import { disposeMeshes } from '../../three/disposeMeshes'
-import type { buildCastClash } from '../clashModel'
-import { modelPaint } from '../tourModel'
+} from '@black-whale/clash/sceneMotion'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
+import type { buildCastClash } from '@black-whale/island-kit/cast/clashModel'
+import { modelPaint } from '@black-whale/island-kit/cast/tourModel'
 
 export type ClashCast = NonNullable<ReturnType<typeof buildCastClash>>
 

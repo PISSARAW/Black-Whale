@@ -1,7 +1,7 @@
-import type { HumanMotion } from '$lib/tour/humanAnimation'
+import type { HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
 import { placeSupportHand } from './supportHandContact'
-import { KAMEO_CATALOGUE } from './catalogue'
-import type { KameoSlot } from './types'
+import { KAMEO_CATALOGUE } from '@black-whale/clash/kameos/catalogue'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 /** Final contact follows the real head after its expressive turn, in either orientation. */
 export function tubeppaGlassesMotion(slot: KameoSlot): HumanMotion | undefined {

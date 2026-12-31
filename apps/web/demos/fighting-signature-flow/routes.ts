@@ -3,17 +3,17 @@ import {
   createSignatureFight,
   playSignatureCombo,
 } from '../../src/lib/fighting/signatureComboRunner'
-import { COMBAT_FIGHTERS } from '../../src/lib/fighting/combatRoutes'
-import { fighterDefinition } from '../../src/lib/fighting/roster'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import { fighterDefinition } from '@black-whale/clash/roster'
 import {
   activeHitbox,
   boxesOverlap,
   contactPoint,
   hurtboxes,
   type FightBox,
-} from '../../src/lib/fighting/frameData'
-import { fightWorldX, fightWorldY } from '../../src/lib/fighting/fightCoordinates'
-import type { FightState } from '../../src/lib/fighting/types'
+} from '@black-whale/clash/frameData'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
 
 /** The first active frame of one strike, measured in scene units. */
 export interface Strike {

@@ -1,5 +1,5 @@
 import { pointInPolygon, polygonsOverlap, structureFootprint } from '../tour/geometry'
-import type { Polygon, Space, Structure, Vec2 } from '../tour/types'
+import type { Polygon, Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { FIGHT_BODY_HALF_WIDTH } from './stageRoomCut'
 
 /**

@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
-import { defaultFightComfort } from './fightComfort'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
+import { createFightState } from '@black-whale/clash/fightState'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 import { fightFigureVisible } from './fightFigureVisibility'
-import { fightStance } from './fightStance'
-import { feitanIconicPlan, feitanWoundedPlan } from './feitanLocomotion'
+import { fightStance } from '@black-whale/clash/fightStance'
+import { feitanIconicPlan, feitanWoundedPlan } from '@black-whale/clash/feitanLocomotion'
 import { createFeitanSpeedScene } from './feitanSpeedScene'
-import { feitanIconicIdle, feitanSpeedBodyVisible, feitanWounded } from './feitanIdentity'
-import type { FightState } from './types'
+import {
+  feitanIconicIdle,
+  feitanSpeedBodyVisible,
+  feitanWounded,
+} from '@black-whale/clash/feitanIdentity'
+import type { FightState } from '@black-whale/clash/types'
 
 function dash(state: FightState, frame: number) {
   state.player.motion = {

@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import {
   advanceHistoricalCopies,
   copyHistoricalObject,
   GALLERY_FAKE_LIFETIME,
   stampHistoricalPuppet,
-} from './chrolloHistoricalObjects'
-import { advanceHistoricalEffects } from './chrolloHistoricalEffects'
-import { damageArenaObject } from './arenaSimulation'
-import { battleAppearance } from './battleCantabileRules'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { advanceHistoricalEffects } from '@black-whale/clash/chrolloHistoricalEffects'
+import { damageArenaObject } from '@black-whale/clash/arenaSimulation'
+import { battleAppearance } from '@black-whale/clash/battleCantabileRules'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const s = beginFight(

@@ -1,20 +1,21 @@
+import { showcaseDuel, weakenWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { hasPlantedPaper, selectPaperTarget } from '../../src/lib/fighting/kallutoPaper'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { hasPlantedPaper, selectPaperTarget } from '@black-whale/clash/kallutoPaper'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** A real hidden planting and guided paper stream must precede the cosmetic finishing scene. */
 export function createKallutoFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'franklin',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'vip-casino'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('kalluto', options, {
+    target: 'franklin',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'kalluto' : target,
-    opponent: side === 'player' ? target : 'kalluto',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'KALLUTO — LA DERNIÈRE DANSE DU PAPIER',
@@ -23,11 +24,7 @@ export function createKallutoFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let i = 0; f.state[loser].health > 65 && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  weakenWithHeavy(f, side, 65)
   f.until(() => f.free(side) && f.free(loser))
   f.state = selectPaperTarget(f.state, side, 'torso')
   f.held[side] = { conceal: true }

@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import type { SceneryKit } from './stageKit'
+import type { SceneryKit } from '@black-whale/clash/stageKit'
 
 type Part = Three.Mesh<Three.BufferGeometry, Three.MeshBasicMaterial>
 

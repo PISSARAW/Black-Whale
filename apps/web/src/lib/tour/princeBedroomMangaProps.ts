@@ -1,6 +1,6 @@
 import { ApartmentSurface } from './apartmentDetailSurface'
 import { dressApartmentFurniture } from './apartmentFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const DETAIL_SUFFIX = new RegExp(
   '-bedroom-(party-table|entertainment-console|television|clock-and-photos|' +

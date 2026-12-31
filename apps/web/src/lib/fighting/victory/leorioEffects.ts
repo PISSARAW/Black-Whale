@@ -10,7 +10,7 @@ import {
 } from 'three'
 import type { VictoryContext } from './types'
 import { LEORIO_CEILING, LEORIO_HITS, LEORIO_LAUNCH } from './leorioPose'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 export function createLeorioImpacts() {
   const root = new Group(),

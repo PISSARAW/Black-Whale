@@ -1,11 +1,11 @@
 import * as THREE from 'three'
-import { buildPadailleWeapon } from '$lib/fighting/padailleModel'
-import type { PadailleTool } from '$lib/fighting/padailleWeapon'
-import { buildGelSnakeStrike } from '$lib/tour/gelSnakeHead'
-import { addHanzoProjectionMantle } from '$lib/tour/mangaHanzoProjection'
-import { addBonolenovBattleArmor } from '$lib/tour/bonolenovBattleArmor'
-import type { HumanFigure, HumanFigureBuild } from '$lib/tour/humanFigure'
-import { modelPaint } from '../../../../../greed-island/src/lib/cast/tourModel'
+import { buildPadailleWeapon } from '@black-whale/clash/padailleModel'
+import type { PadailleTool } from '@black-whale/clash/padailleWeapon'
+import { buildGelSnakeStrike } from '@black-whale/scene-kit/tour/gelSnakeHead'
+import { addHanzoProjectionMantle } from '@black-whale/scene-kit/tour/mangaHanzoProjection'
+import { addBonolenovBattleArmor } from '@black-whale/scene-kit/tour/bonolenovBattleArmor'
+import type { HumanFigure, HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
+import { modelPaint } from '@black-whale/island-kit/cast/tourModel'
 
 export const prologue = { key: 'prologue', fr: 'Armure du Prologue', en: 'Prologue armour' }
 export const snake = { key: 'snake', fr: 'Bras-serpent', en: 'Snake arm' }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildShip } from './blueprint'
 import { CARPET, CARPET_ELEVATION, GRATING, PLATE, STONE, footingOf } from './footing'
-import type { SpaceCategory } from './types'
+import type { SpaceCategory } from '@black-whale/scene-kit/tour/types'
 
 const ship = buildShip()
 

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { islandDuelReturn, readIslandDuel } from './islandDuel'
-import { beginFight, performAttack, performMove } from './engine'
-import { moveForSlot } from './movesets'
-import { projectileProfile } from './projectiles'
-import { fighterDefinition } from './roster'
-import { createFightState, nextFightRound } from './fightState'
-import { finishByTime } from './fightTimeout'
-import { PICKABLE_FIGHT_FORMATS } from './formats'
-import { FIGHT_STAGES, fightStage } from './stages'
+import { beginFight, performAttack, performMove } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { projectileProfile } from '@black-whale/clash/projectiles'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { createFightState, nextFightRound } from '@black-whale/clash/fightState'
+import { finishByTime } from '@black-whale/clash/fightTimeout'
+import { PICKABLE_FIGHT_FORMATS } from '@black-whale/clash/formats'
+import { FIGHT_STAGES, fightStage } from '@black-whale/clash/stages'
 
 function launchUrl(origin = 'http://localhost:3004') {
   const url = new URL('http://localhost:3000/fr/fighting/island-duel')

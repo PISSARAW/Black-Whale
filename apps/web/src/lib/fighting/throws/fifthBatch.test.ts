@@ -7,24 +7,29 @@ import {
   performMove,
   performThrow,
   tickFight,
-} from '../engine'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { confirmedThrow } from '../throwCinematic'
-import { buildFightFigure } from '../fighterFigure'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { fightRigOf } from '../fightRig'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { commandMary } from '../bloodyMaryAction'
-import { beginPredatorAnalysis } from '../predator'
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { beginPredatorAnalysis } from '@black-whale/clash/predator'
 import { investigatePredator } from '../predatorFixtures'
 import { createPredatorScene } from '../predatorScene'
-import { createCamillaCatScene } from '../camillaCatScene'
-import { createCinematicPropsScene } from '../cinematicPropsScene'
-import { createMelodyFluteScene } from '../melodyFluteScene'
+import { createCamillaCatScene } from '@black-whale/clash/camillaCatScene'
+import { createCinematicPropsScene } from '@black-whale/clash/cinematicPropsScene'
+import { createMelodyFluteScene } from '@black-whale/clash/melodyFluteScene'
 import { createThrowFifthScene } from './fifthScene'
 import { directedThrowShot } from './camera'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from '../types'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 const glow = (color: number, opacity = 1) => new THREE.MeshBasicMaterial({ color, opacity })
 function advance(state: FightState, frames: number) {

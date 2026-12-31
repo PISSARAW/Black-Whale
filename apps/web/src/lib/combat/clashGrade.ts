@@ -1,5 +1,5 @@
-import { tieredComboScale } from '../fighting/comboDamageScale'
-import type { FighterMove } from '../fighting/movesetTypes'
+import { tieredComboScale } from '@black-whale/clash/comboDamageScale'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
 import { clashAttackFactor, clashDamageFactor, clashZone, criticalAuraStrike } from './clashNen'
 import type { BodyZone, FighterState, Impact } from './types'
 

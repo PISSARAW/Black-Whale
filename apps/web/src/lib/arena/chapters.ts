@@ -1,6 +1,6 @@
 import type { CampaignMission } from './campaign'
 import type { ArenaChallenge, ChallengeObjective } from './challenges/types'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 
 type Trial = Pick<
   CampaignMission,

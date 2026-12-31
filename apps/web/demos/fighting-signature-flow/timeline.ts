@@ -1,4 +1,4 @@
-import { fightWorldX, fightWorldY } from '../../src/lib/fighting/fightCoordinates'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 import { fitCinematicView, type CinematicFrame } from '../../src/lib/fighting/cinematicTrack'
 import type { Shot } from './chain'
 import { pairCentre } from './routes'

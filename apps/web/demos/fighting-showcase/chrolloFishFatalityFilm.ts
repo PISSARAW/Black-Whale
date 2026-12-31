@@ -1,19 +1,20 @@
+import { showcaseDuel, weakenWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** A native Sun/Moon knockout precedes the cosmetic fish combination. */
 export function createChrolloFishFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'vip-casino'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('chrollo', options, {
+    target: 'hisoka',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'chrollo' : target,
-    opponent: side === 'player' ? target : 'chrollo',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'CHROLLO — LE FESTIN DU SOLEIL ET DE LA LUNE',
@@ -22,11 +23,7 @@ export function createChrolloFishFatalityFilm(
     ren: false,
   })
   f.advance()
-  for (let attempts = 0; f.state[loser].health > 26 && attempts < 65; attempts++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  weakenWithHeavy(f, side, 26)
   f.until(() => f.free(side) && f.free(loser))
   f.close(side, 4)
   f.hit(side, 'neutralSpecial')

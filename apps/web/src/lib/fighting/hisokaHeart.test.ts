@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { recordFightDeath, resolvePostMortemDeaths } from './fightDeaths'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { recordFightDeath, resolvePostMortemDeaths } from '@black-whale/clash/fightDeaths'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(createFight('hisoka', 'chrollo', { mode: 'versus-local' }))

@@ -1,17 +1,20 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFightState } from './fightState'
-import { performAttack, tickFight } from './engine'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { createFightContactAlignment, fightContactSurface } from './fightContactAlignment'
-import { anatomicalContactZone, surfaceContactAt } from './fightSurfaceContact'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightStrikeLimb } from './fightStrikeLimb'
-import { fightRigOf } from './fightRig'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { EMPTY_INPUT, type FighterId } from './types'
-import { fightReplayHash } from './fightReplayHash'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAttack, tickFight } from '@black-whale/clash/engine'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import {
+  createFightContactAlignment,
+  fightContactSurface,
+} from '@black-whale/clash/fightContactAlignment'
+import { anatomicalContactZone, surfaceContactAt } from '@black-whale/clash/fightSurfaceContact'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightStrikeLimb } from '@black-whale/clash/fightStrikeLimb'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 const pairs: [FighterId, FighterId][] = [
   ['biscuit', 'bonolenov'],
@@ -24,17 +27,7 @@ const pairs: [FighterId, FighterId][] = [
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 it.each(pairs)('%s hits the same anatomical surface shown by its reaction and impact', (a, b) => {
   for (const facing of [1, -1] as const) {
-    let state = createFightState(a, b, { mode: 'versus-local', formatId: 'knockout' })
-    state = {
-      ...state,
-      phase: 'fighting',
-      player: { ...state.player, x: facing === 1 ? 44 : 50, facing },
-      opponent: { ...state.opponent, x: facing === 1 ? 50 : 44, facing: facing === 1 ? -1 : 1 },
-    }
-    state = performAttack(state, 'player', 'light')
-    for (let n = 0; n < 40 && !state.impact; n++)
-      state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, ai: false, opponentInput: EMPTY_INPUT })
-    expect(state.impact?.attacker).toBe('player')
+    const state = firstImpact(a, b, facing)
     const hash = fightReplayHash(state)
     const models = {
       player: buildFightFigure({ THREE, glow, fighter: state.player }),
@@ -80,3 +73,18 @@ it.each(pairs)('%s hits the same anatomical surface shown by its reaction and im
     expect(fightReplayHash(state)).toBe(hash)
   }
 })
+
+function firstImpact(a: FighterId, b: FighterId, facing: 1 | -1) {
+  let state = createFightState(a, b, { mode: 'versus-local', formatId: 'knockout' })
+  state = {
+    ...state,
+    phase: 'fighting',
+    player: { ...state.player, x: facing === 1 ? 44 : 50, facing },
+    opponent: { ...state.opponent, x: facing === 1 ? 50 : 44, facing: facing === 1 ? -1 : 1 },
+  }
+  state = performAttack(state, 'player', 'light')
+  for (let n = 0; n < 40 && !state.impact; n++)
+    state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, ai: false, opponentInput: EMPTY_INPUT })
+  expect(state.impact?.attacker).toBe('player')
+  return state
+}

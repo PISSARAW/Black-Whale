@@ -81,28 +81,24 @@ function findSubject(target: HTMLElement, pathname: string): ProphecySheet | nul
   const markerId = marker?.dataset.hatsuCharacter
   if (markerId && byId.has(markerId)) return byId.get(markerId) ?? null
 
-  const link =
-    target.closest<HTMLAnchorElement>('a[href*="/characters/"]') ??
-    target.querySelector<HTMLAnchorElement>('a[href*="/characters/"]')
-  const linked = link?.getAttribute('href')?.match(CHARACTER_PATH)?.[1]
-  if (linked) {
-    const sheet = byId.get(decodeURIComponent(linked))
-    if (sheet) return sheet
+  function passengerAt(path: string | undefined) {
+    const slug = path?.match(CHARACTER_PATH)?.[1]
+    return slug ? byId?.get(decodeURIComponent(slug)) : undefined
   }
-
-  const standing = pathname.match(CHARACTER_PATH)?.[1]
-  if (standing) {
-    const sheet = byId.get(decodeURIComponent(standing))
-    if (sheet) return sheet
+  function linkedPassenger() {
+    const link =
+      target.closest<HTMLAnchorElement>('a[href*="/characters/"]') ??
+      target.querySelector<HTMLAnchorElement>('a[href*="/characters/"]')
+    return passengerAt(link?.getAttribute('href') ?? undefined) ?? passengerAt(pathname)
   }
+  const sheet = linkedPassenger()
+  if (sheet) return sheet
 
-  const named = marker?.dataset.hatsuCharacterName ?? target.dataset.hatsuCharacterName
-  if (named) {
-    const sheet = byName.get(named.trim().toLowerCase())
-    if (sheet) return sheet
+  function byMarkerName() {
+    const named = marker?.dataset.hatsuCharacterName ?? target.dataset.hatsuCharacterName
+    return named ? (byName?.get(named.trim().toLowerCase()) ?? null) : null
   }
-
-  return null
+  return byMarkerName()
 }
 
 export function prophecySubjectFor(target: HTMLElement, pathname: string): ProphecySheet | null {

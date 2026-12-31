@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { beginFight, createFight } from './engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { panelReplayCommand, readPanelReplayCommand } from './fightReplayPanels'
-import { encodeReplay } from './clashReplayCodec'
-import { resetTraining, setTrainingResources } from './trainingSession'
-import { EMPTY_INPUT } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { panelReplayCommand, readPanelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { encodeReplay } from '@black-whale/clash/clashReplayCodec'
+import { resetTraining, setTrainingResources } from '@black-whale/clash/trainingSession'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 function replayToEnd(data: Parameters<typeof createReplayPlayer>[0]) {
   const player = createReplayPlayer(decodeFightReplay(JSON.stringify(data)))

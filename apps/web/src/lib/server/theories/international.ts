@@ -1,5 +1,5 @@
 import { theories } from './catalog'
-import { channels, videos } from './internationalVideos'
+import { channels, videos } from '@black-whale/archive/theories/internationalVideos'
 import { theoryPath } from './paths'
 import { registryAt } from './registry'
 

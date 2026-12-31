@@ -1,11 +1,11 @@
 import { Quaternion, Vector3 } from 'three'
 import type { VictoryActor, VictoryContext } from './types'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { groundVictoryActor } from './actors'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { applyFightPose, borrowFightRig } from '../fightRig'
-import type { Turn } from '../fightPose'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { applyFightPose, borrowFightRig } from '@black-whale/clash/fightRig'
+import type { Turn } from '@black-whale/clash/fightPose'
 
 /** Move the shoulders about the waist while the supporting feet stay in place. */
 export function turnVictoryChest(context: VictoryContext, actor: VictoryActor, turn: Turn): void {

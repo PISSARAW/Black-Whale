@@ -1,23 +1,38 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { advanceBiohazard } from './biohazardFrame'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { advanceBiohazard } from '@black-whale/clash/biohazardFrame'
 import {
   BIOHAZARD_CAPTURE,
   BIOHAZARD_COST,
   BIOHAZARD_GRACE,
   BIOHAZARD_TRANSFORM,
   createBiohazardInventory,
-} from './biohazard'
-import { interceptBiohazardProjectile, strikeBiohazardMelee } from './biohazardImpact'
-import { advanceProjectiles, projectileProfile } from './projectiles'
-import { bindBiohazard, pigeonCanCapture } from './biohazardCapture'
-import { moveForSlot, movesetFor } from './movesets'
-import { attackData } from './frameData'
-import { forceZetsu } from './nen'
-import { hatsuDamageFactor, hatsuDefenceFactor } from './hatsu'
-import { resolveFightOutcome } from './fightOutcome'
-import { recordFightDeath } from './fightDeaths'
-import { EMPTY_INPUT, type FightProjectile, type FightSide, type FightState } from './types'
+} from '@black-whale/clash/biohazard'
+import {
+  interceptBiohazardProjectile,
+  strikeBiohazardMelee,
+} from '@black-whale/clash/biohazardImpact'
+import { advanceProjectiles, projectileProfile } from '@black-whale/clash/projectiles'
+import { bindBiohazard, pigeonCanCapture } from '@black-whale/clash/biohazardCapture'
+import { moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { hatsuDamageFactor, hatsuDefenceFactor } from '@black-whale/clash/hatsu'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function ready(): FightState {
   const state = beginFight(

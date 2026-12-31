@@ -1,5 +1,5 @@
-import { beginFight, createFight } from '../../src/lib/fighting/engine'
-import type { FightSide, FightState } from '../../src/lib/fighting/types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function illumiFaceScenario(side: FightSide, pinned: boolean, close = false): FightState {
   const state = beginFight(

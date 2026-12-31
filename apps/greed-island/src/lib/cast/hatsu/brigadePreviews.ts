@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { createVisitHatsuModel } from '../../../../../web/src/lib/fighting/visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { paint, solid, windowBetween, type EffectBuilder } from './effectParts'
 
 export const battleSpear: EffectBuilder = ({ group }) => {

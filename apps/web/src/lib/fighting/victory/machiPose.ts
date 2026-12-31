@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { visibleVictoryBounds } from './bodyBounds'
 import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const MACHI_CAPTURE = 72
 export const MACHI_CUT = 282

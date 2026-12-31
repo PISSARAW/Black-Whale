@@ -1,14 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { TIERED_SUPER_FLOOR, tieredComboScale } from './comboDamageScale'
-import { cancelGrammarFor, DUEL_COMBO_FIGHTERS, hasCancelGrammar } from './duelComboProfiles'
-import { groundedComboStun } from './groundedComboStun'
-import { linkWindow, moveFrameAdvantage } from './moveFrameAdvantage'
-import { moveForSlot, movesetFor } from './movesets'
-import { setTrainingDummy } from './trainingSession'
-import type { FighterMove } from './movesetTypes'
-import { EMPTY_INPUT, type FightState, type FighterId, type MoveAction } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { TIERED_SUPER_FLOOR, tieredComboScale } from '@black-whale/clash/comboDamageScale'
+import {
+  cancelGrammarFor,
+  DUEL_COMBO_FIGHTERS,
+  hasCancelGrammar,
+} from '@black-whale/clash/duelComboProfiles'
+import { groundedComboStun } from '@black-whale/clash/groundedComboStun'
+import { linkWindow, moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
+import { moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type MoveAction,
+} from '@black-whale/clash/types'
 
 const GRAMMAR_FIGHTERS = DUEL_COMBO_FIGHTERS.filter(hasCancelGrammar)
 const slot = (id: string) => id.split(':')[1]
@@ -73,12 +82,21 @@ describe('tiered cancel grammar', () => {
     }
   })
 
-  it.each([
-    ['kurapika', 'forwardSpecial', 'chain-heel', 'scarlet-verdict-followup'],
-    ['benjamin', 'neutralSpecial', 'barracks-elbow', 'absolute-command-followup'],
-  ] as const)(
-    '%s: normal → special → super on hit, special on block',
-    (fighter, superSlot, signature, followup) => {
+  it.each(
+    (
+      [
+        ['kurapika', 'forwardSpecial', 'chain-heel', 'scarlet-verdict-followup'],
+        ['benjamin', 'neutralSpecial', 'barracks-elbow', 'absolute-command-followup'],
+      ] as const
+    ).map(([fighter, superSlot, signature, followup]) => ({
+      fighter,
+      superSlot,
+      signature,
+      followup,
+    })),
+  )(
+    '$fighter: normal → special → super on hit, special on block',
+    ({ fighter, superSlot, signature, followup }) => {
       const heavy = move(fighter, 'standingHeavy')
       expect(heavy.cancelInto.map(slot)).toEqual(['lowHeavy', 'forwardHeavy', superSlot, signature])
       expect(heavy.cancelOnBlockInto.map(slot)).toEqual(['lowHeavy', 'forwardHeavy'])

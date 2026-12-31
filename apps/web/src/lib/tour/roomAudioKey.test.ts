@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { Doorway } from './types'
+import type { Doorway } from '@black-whale/scene-kit/tour/types'
 import { roomAudioBasisKey, roomAudioKey } from './roomAudioKey'
 
 const door = (a: string, b: string, x: number): Doorway => ({

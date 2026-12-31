@@ -1,7 +1,7 @@
 import { introduction, resolvedCeremonyWinner } from '../presentation/ceremony'
-import type { HumanMotion } from '../../tour/humanAnimation'
-import type { ArcadeFighter, FightSide, FightState } from '../types'
-import type { CareerAppearance } from './types'
+import type { HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import type { CareerAppearance } from '@black-whale/clash/career/types'
 
 export function ceremonyText(state: FightState, language: 'fr' | 'en', side: FightSide): string {
   return introduction(state, language, side)

@@ -6,7 +6,7 @@ import { visibleVictoryBounds } from './bodyBounds'
 import { guardHand, guardIncoming, lowerGuardForProp } from './personalGuardStaging'
 import { localToHead } from './pose'
 import { nativeVictoryFall } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 const pulse = (age: number, peak: number) =>
   ease((age - peak + 24) / 24) * (1 - ease((age - peak) / 24))

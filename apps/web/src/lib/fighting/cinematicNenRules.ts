@@ -1,5 +1,5 @@
-import { activeEnRadius } from './en/access'
-import { enContacts, gyoSight } from './nenPerception'
+import { activeEnRadius } from '@black-whale/clash/en/access'
+import { enContacts, gyoSight } from '@black-whale/clash/nenPerception'
 import { rig, selfPart, targetPart } from './cinematicRules'
 import type { CameraRule } from './cinematicRules'
 

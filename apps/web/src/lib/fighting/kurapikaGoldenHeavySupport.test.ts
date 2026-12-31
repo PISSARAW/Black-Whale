@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { footIndex } from './fightPlantedPose'
-import { KURAPIKA_GOLDEN_HEAVY } from './kurapikaGoldenHeavy'
-import { kurapikaGoldenHeavySupport } from './kurapikaGoldenHeavySupport'
+import { createFightState } from '@black-whale/clash/fightState'
+import { footIndex } from '@black-whale/clash/fightPlantedPose'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
+import { kurapikaGoldenHeavySupport } from '@black-whale/clash/kurapikaGoldenHeavySupport'
 
 const frames = KURAPIKA_GOLDEN_HEAVY.frames
 

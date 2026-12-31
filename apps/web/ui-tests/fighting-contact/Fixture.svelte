@@ -3,11 +3,11 @@
   import * as THREE from 'three'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightTrainingOverlay from '$lib/components/fighting/FightTrainingOverlay.svelte'
-  import { createFightState } from '$lib/fighting/fightState'
-  import { moveForSlot } from '$lib/fighting/movesets'
+  import { createFightState } from '@black-whale/clash/fightState'
+  import { moveForSlot } from '@black-whale/clash/movesets'
   import { fightCollisionBoxes } from '$lib/fighting/fightCollisionBoxes'
-  import { fightWorldX, fightWorldY } from '$lib/fighting/fightCoordinates'
-  import type { FighterId, MoveSlot } from '$lib/fighting/types'
+  import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+  import type { FighterId, MoveSlot } from '@black-whale/clash/types'
   let state = {
     ...createFightState('kurapika', 'hisoka', { mode: 'training' }),
     phase: 'fighting' as const,
@@ -23,16 +23,7 @@
       renders++
     }
   }
-  export async function show(options: {
-    id: FighterId
-    facing: 1 | -1
-    slot?: MoveSlot
-    phase?: 'startup' | 'active' | 'recovery'
-    x?: number
-    jump?: boolean
-    crouch?: boolean
-    versus?: boolean
-  }) {
+  export async function show(options: ContactOptions) {
     const {
       id,
       facing,
@@ -44,57 +35,9 @@
       versus = false,
     } = options
     if (id !== state.player.id) latest = null
-    const fresh = createFightState(id, id === 'hisoka' ? 'chrollo' : 'hisoka', {
-      mode: versus ? 'versus-local' : 'training',
-      environment: { stageId: 'heavens-arena' },
-    })
-    state = {
-      ...fresh,
-      phase: 'fighting',
-      player: {
-        ...fresh.player,
-        facing,
-        x: facing === 1 ? x : 100 - x,
-        y: jump ? 6 : 0,
-        pose: jump ? 'jump' : 'idle',
-        crouching: crouch,
-      },
-      opponent: {
-        ...fresh.opponent,
-        x: facing === 1 ? x + 12 : 88 - x,
-        facing: facing === 1 ? -1 : 1,
-      },
-    }
+    positionFighters({ id, facing, versus, x, jump, crouch })
     if (slot) {
-      const move = moveForSlot(id, slot)!
-      const f = move.tuning
-      const frame =
-        phase === 'startup'
-          ? Math.floor(f.startup * 0.6)
-          : phase === 'active'
-            ? f.startup
-            : f.startup + f.active + Math.floor(f.recovery * 0.5)
-      state = {
-        ...state,
-        player: {
-          ...state.player,
-          pose: move.kind,
-          crouching: move.variant === 'low',
-          y: move.variant === 'air' ? 6 : state.player.y,
-          attack: {
-            moveId: move.id,
-            variant: move.variant,
-            kind: move.kind,
-            frame,
-            impacted: false,
-            auraCharged: false,
-            concealed: false,
-            hatsuSource: move.kind === 'special' ? id : null,
-            projectileSpawned: false,
-            reversal: false,
-          },
-        },
-      }
+      setAttack(id, slot, phase)
     }
     await tick()
     for (let frame = 0; !latest && frame < 600; frame++) await new Promise(requestAnimationFrame)
@@ -166,6 +109,77 @@
       width: rect.width,
       height: rect.height,
       dpr: renderer.getPixelRatio(),
+    }
+  }
+  type ContactOptions = {
+    id: FighterId
+    facing: 1 | -1
+    slot?: MoveSlot
+    phase?: 'startup' | 'active' | 'recovery'
+    x?: number
+    jump?: boolean
+    crouch?: boolean
+    versus?: boolean
+  }
+  function positionFighters({
+    id,
+    facing,
+    versus,
+    x,
+    jump,
+    crouch,
+  }: Required<Omit<ContactOptions, 'slot' | 'phase'>>) {
+    const fresh = createFightState(id, id === 'hisoka' ? 'chrollo' : 'hisoka', {
+      mode: versus ? 'versus-local' : 'training',
+      environment: { stageId: 'heavens-arena' },
+    })
+    state = {
+      ...fresh,
+      phase: 'fighting',
+      player: {
+        ...fresh.player,
+        facing,
+        x: facing === 1 ? x : 100 - x,
+        y: jump ? 6 : 0,
+        pose: jump ? 'jump' : 'idle',
+        crouching: crouch,
+      },
+      opponent: {
+        ...fresh.opponent,
+        x: facing === 1 ? x + 12 : 88 - x,
+        facing: facing === 1 ? -1 : 1,
+      },
+    }
+  }
+  function setAttack(id: FighterId, slot: MoveSlot, phase: ContactOptions['phase']) {
+    const move = moveForSlot(id, slot)!
+    const f = move.tuning
+    const frame =
+      phase === 'startup'
+        ? Math.floor(f.startup * 0.6)
+        : phase === 'active'
+          ? f.startup
+          : f.startup + f.active + Math.floor(f.recovery * 0.5)
+    state = {
+      ...state,
+      player: {
+        ...state.player,
+        pose: move.kind,
+        crouching: move.variant === 'low',
+        y: move.variant === 'air' ? 6 : state.player.y,
+        attack: {
+          moveId: move.id,
+          variant: move.variant,
+          kind: move.kind,
+          frame,
+          impacted: false,
+          auraCharged: false,
+          concealed: false,
+          hatsuSource: move.kind === 'special' ? id : null,
+          projectileSpawned: false,
+          reversal: false,
+        },
+      },
     }
   }
 </script>

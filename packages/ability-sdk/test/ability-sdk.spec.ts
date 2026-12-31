@@ -10,6 +10,7 @@ import {
 import {
   attach,
   canUseNen,
+  combine,
   defineAbility,
   elasticConnection,
   isAlive,
@@ -108,6 +109,17 @@ describe('condition builders', () => {
 })
 
 describe('effect builders', () => {
+  it('keeps the order and complete output of every combined effect', () => {
+    const ctx = context()
+    const first = elasticConnection()
+    const second = knowledgeGrant({ factId: 'location', state: 'BELIEVED', confidence: 0.7 })
+    const pair = combine(first, second)
+    expect(combine()(ctx)).toEqual([])
+    expect(combine(first)(ctx)).toEqual(first(ctx))
+    expect(pair(ctx)).toEqual([...first(ctx), ...second(ctx)])
+    expect(combine(pair, first, second)(ctx)).toEqual([...pair(ctx), ...first(ctx), ...second(ctx)])
+  })
+
   it('anchors an elastic connection to both ends', () => {
     const [event] = elasticConnection()(context())
     const effect = effectOf(event)

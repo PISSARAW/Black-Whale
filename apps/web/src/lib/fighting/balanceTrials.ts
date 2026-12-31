@@ -1,5 +1,5 @@
 import { probeGroundedExchange } from './exchangeProbe'
-import type { FighterId } from './types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export const pressureSlots = ['standingLight', 'lowLight'] as const
 export function balancePairs(ids: readonly FighterId[]) {

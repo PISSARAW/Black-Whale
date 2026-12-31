@@ -51,10 +51,14 @@ async function raiseRen(page: import('playwright/test').Page) {
 async function readyNenScene(page: import('playwright/test').Page) {
   const canvas = await ready(page)
   await expect(canvas).toHaveAttribute('data-engine', /three\.js/)
-  // Let the renderer publish the actual interior/visitor position while the
-  // one-second aura beat stays paused.
+  // WebKit can attach the canvas before its first draw. Advance the renderer
+  // in frame pairs, staying below the first one-second aura beat.
+  const loading = page.locator('.interlude')
   await page.clock.runFor(34)
-  await expect(page.locator('.interlude')).toHaveCount(0)
+  for (let frame = 1; frame < 14 && (await loading.count()); frame++) {
+    await page.clock.runFor(34)
+  }
+  await expect(loading).toHaveCount(0)
 }
 
 test.describe('the walk', () => {

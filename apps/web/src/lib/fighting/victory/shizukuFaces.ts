@@ -1,6 +1,6 @@
-import { drawFightFace, fightFaceRig } from '../fightExpressionRig'
-import { REST_FACE } from '../fightExpressions'
-import { ease } from './resources'
+import { drawFightFace, fightFaceRig } from '@black-whale/clash/fightExpressionRig'
+import { REST_FACE } from '@black-whale/clash/fightExpressions'
+import { ease } from '@black-whale/clash/victory/resources'
 import { SHIZUKU_BLOOD, SHIZUKU_CAUGHT, SHIZUKU_RELEASE } from './shizukuTiming'
 import type { VictoryContext } from './types'
 

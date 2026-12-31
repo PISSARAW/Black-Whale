@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { block, flat } from './set'
+import { block, flat } from '../../src/lib/scenery/arena/set'
 
 const object = (geometry: T.BufferGeometry, colour: number) => new T.Mesh(geometry, flat(colour))
 

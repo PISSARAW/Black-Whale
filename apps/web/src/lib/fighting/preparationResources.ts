@@ -1,4 +1,4 @@
-import type { PreparationResource } from './preparationTypes'
+import type { PreparationResource } from '@black-whale/clash/preparationTypes'
 
 /** Explicit scenario matter, shared by the visible setup, PvP and replays. */
 export const SCENARIO_RESOURCES: readonly {

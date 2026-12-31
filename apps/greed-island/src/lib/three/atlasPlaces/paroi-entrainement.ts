@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 type Point = readonly [number, number, number]
 type SceneKit = ReturnType<typeof atlasKit>

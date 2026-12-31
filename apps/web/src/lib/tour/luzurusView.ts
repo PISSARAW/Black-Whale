@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressLuzurusArchitecture } from './luzurusArchitecture'
 import { dressLuzurusFurniture } from './luzurusFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const LUZURUS_PREFIX = 'tier-1-royal-residential-sector-room-1007'
 export const LUZURUS_LIVING = `${LUZURUS_PREFIX}-living`

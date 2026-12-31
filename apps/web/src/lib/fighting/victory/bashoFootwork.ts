@@ -1,7 +1,7 @@
 import { Vector3 } from 'three'
-import { levelFightFoot } from '../fightFootContact'
-import { reachFightFoot } from '../fightFootReach'
-import { ease } from './resources'
+import { levelFightFoot } from '@black-whale/clash/fightFootContact'
+import { reachFightFoot } from '@black-whale/clash/fightFootReach'
+import { ease } from '@black-whale/clash/victory/resources'
 import type { VictoryActor } from './types'
 import { BASHO_TIMING as T } from './bashoTrack'
 

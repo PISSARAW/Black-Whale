@@ -2,7 +2,7 @@
   import { onMount, tick } from 'svelte'
   import FightStage from '../../src/lib/components/fighting/FightStage.svelte'
   import FightMatchOverlays from '../../src/lib/components/fighting/FightMatchOverlays.svelte'
-  import { futureVisibleState } from '../../src/lib/fighting/parallelFuturePresentation'
+  import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
   import { createLaplaceRevealFilm } from './film'
   const film = createLaplaceRevealFilm()
   let index = 0

@@ -4,15 +4,15 @@
     combatLessonsFor,
     combatRoute,
     type CombatFighter,
-  } from '$lib/fighting/combatRoutes'
+  } from '@black-whale/clash/combatRoutes'
   import { page } from '$app/stores'
   import { admitsRoute, admitsSignature } from '$lib/fighting/academyReading'
   import { admitsFighters } from '$lib/fighting/readingLimit'
   import type { CombatSchool } from '$lib/fighting/combatSchool'
-  import { moveForSlot } from '$lib/fighting/movesets'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { moveForSlot } from '@black-whale/clash/movesets'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   import { DEFAULT_WAKEUP, type WakeupSettings } from '$lib/fighting/combatWakeupPractice'
   import {
     WAKEUP_POSITIONS,

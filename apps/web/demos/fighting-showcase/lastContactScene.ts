@@ -1,7 +1,7 @@
 import { Box3, PerspectiveCamera, Quaternion, Scene, Vector3 } from 'three'
 import type { Object3D } from 'three'
 import { fitCinematicView } from '../../src/lib/fighting/cinematicTrack'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import type { CinematicFrame } from './cinematicCamera'
 import type { LastContactShot } from './lastContactTrack'
 import { ensureLastContactRoom } from './lastContactRoomScene'

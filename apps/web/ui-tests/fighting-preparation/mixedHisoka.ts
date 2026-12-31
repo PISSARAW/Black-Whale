@@ -1,14 +1,9 @@
-import {
-  beginFight,
-  createFight,
-  performAuraAttack,
-  tickFight,
-} from '../../src/lib/fighting/engine'
-import { performArsenalAction } from '../../src/lib/fighting/arsenalExecution'
-import { captureDolphinAura } from '../../src/lib/fighting/dolphinAura'
-import { createKurapika } from '../../src/lib/fighting/kurapika'
-import { EMPTY_INPUT, type FightState } from '../../src/lib/fighting/types'
-import type { ChrolloPage } from '../../src/lib/fighting/chrolloBook'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import type { ChrolloPage } from '@black-whale/clash/chrolloBook'
 
 export function mixedHisokaScenario(mode: 'book-texture' | 'loan-texture'): FightState {
   const initial = beginFight(createFight('chrollo', 'kurapika', { mode: 'versus-local' }))

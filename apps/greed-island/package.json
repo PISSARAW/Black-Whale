@@ -20,6 +20,10 @@
     "clean": "rimraf .svelte-kit build"
   },
   "dependencies": {
+    "@black-whale/clash": "workspace:*",
+    "@black-whale/island-kit": "workspace:*",
+    "@black-whale/nen-engine": "workspace:*",
+    "@black-whale/scene-kit": "workspace:*",
     "svelte": "^5.0.0",
     "three": "^0.185.1"
   },

@@ -3,7 +3,7 @@ import { get } from 'svelte/store'
 import { createSoloController } from './controller'
 import { createSoloFight } from './setup'
 import { newSoloRun, nextSoloRun, observeSoloRun } from './run'
-import { SOLO_ROUTES, SURVIVAL_FIGHTERS } from './catalogue'
+import { SOLO_ROUTES, SURVIVAL_FIGHTERS } from '@black-whale/clash/solo/catalogue'
 import { scoreSoloFrame, validSoloFrame } from './objectives'
 import {
   emptySoloSave,
@@ -13,13 +13,13 @@ import {
   SOLO_STORAGE,
 } from './storage'
 import { readSoloSave } from './validation'
-import { tickFight } from '../engine'
-import { toggleEmperorTime } from '../kurapikaActions'
-import { performTrainingAction } from '../trainingAction'
-import { FIGHTING_ROSTER } from '../roster'
-import { isCareerDuel } from '../career/eligibility'
-import { EMPTY_INPUT, type FightInput, type MoveAction } from '../types'
-import type { SoloMode, SoloRouteId, SoloRun } from './types'
+import { tickFight } from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { isCareerDuel } from '@black-whale/clash/career/eligibility'
+import { EMPTY_INPUT, type FightInput, type MoveAction } from '@black-whale/clash/types'
+import type { SoloMode, SoloRouteId, SoloRun } from '@black-whale/clash/solo/types'
 
 function memory() {
   const data = new Map<string, string>()

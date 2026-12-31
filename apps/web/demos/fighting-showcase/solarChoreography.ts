@@ -29,26 +29,7 @@ export function createSolarShowcase() {
     f.exchange('player')
     f.exchange('opponent')
   }
-  f.beat(
-    'Chaque blessure nourrit Pain Packer.',
-    'Le prince prend l’avantage. La douleur de Feitan devient sa réserve de puissance.',
-    ['PAIN PACKER', 'PRESSION', 'COMBOS'],
-  )
-  for (let i = 0; i < 5 && f.state.player.health > 85; i++) {
-    f.exchange('opponent')
-    if (i % 2 === 0) f.chain('player', ['lowLight', 'standingHeavy'])
-    f.exchange('opponent')
-  }
-  f.beat(
-    'Pain Packer : la douleur engagée.',
-    'Feitan revêt l’armure et prépare le soleil. Tserriednich cherche de l’espace.',
-    ['PAIN PACKER', 'ARMURE'],
-  )
-  f.hit('player', 'neutralSpecial')
-  f.ready('player')
-  for (let i = 0; Math.abs(f.state.player.x - f.state.opponent.x) < 32 && i < 120; i++)
-    f.retreat('opponent', 2)
-  f.ready('opponent')
+  prepareSun(f)
   f.beat(
     'Rising Sun. Laplace Devil.',
     'Le soleil se prépare. Le prince ferme les yeux et entre en Zetsu.',
@@ -97,4 +78,27 @@ export function createSolarShowcase() {
   )
   f.advance(70)
   return f
+}
+
+function prepareSun(f: SolarDirector) {
+  f.beat(
+    'Chaque blessure nourrit Pain Packer.',
+    'Le prince prend l’avantage. La douleur de Feitan devient sa réserve de puissance.',
+    ['PAIN PACKER', 'PRESSION', 'COMBOS'],
+  )
+  for (let i = 0; i < 5 && f.state.player.health > 85; i++) {
+    f.exchange('opponent')
+    if (i % 2 === 0) f.chain('player', ['lowLight', 'standingHeavy'])
+    f.exchange('opponent')
+  }
+  f.beat(
+    'Pain Packer : la douleur engagée.',
+    'Feitan revêt l’armure et prépare le soleil. Tserriednich cherche de l’espace.',
+    ['PAIN PACKER', 'ARMURE'],
+  )
+  f.hit('player', 'neutralSpecial')
+  f.ready('player')
+  for (let i = 0; Math.abs(f.state.player.x - f.state.opponent.x) < 32 && i < 120; i++)
+    f.retreat('opponent', 2)
+  f.ready('opponent')
 }

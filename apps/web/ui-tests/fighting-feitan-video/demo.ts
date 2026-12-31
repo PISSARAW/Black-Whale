@@ -1,19 +1,14 @@
-import {
-  beginFight,
-  createFight,
-  performAuraAttack,
-  tickFight,
-} from '../../src/lib/fighting/engine'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 const ROUTES: readonly MoveSlot[][] = [
   ['standingLight', 'standingHeavy', 'forwardLight', 'backHeavy', 'forwardSpecial'],
@@ -128,7 +123,7 @@ export function createFeitanDemo() {
   function record(before: number | undefined) {
     const feitan = frame >= 840 ? state.opponent : state.player
     if (feitan.attack?.moveId) moves.add(feitan.attack.moveId)
-    if (state.impact?.sequence !== before && state.impact && !state.impact.blocked) hits++
+    if (newHit(state, before)) hits++
     if (feitan.y > 0) jumps++
     if (feitan.motion?.dash) dashes++
     if (feitan.umbrellaFeintFrames) umbrellaFrames++
@@ -168,11 +163,7 @@ function movementInput(frame: number): FightInput {
   if (frame >= 145 && frame < 155) return { ...EMPTY_INPUT, down: true }
   if (frame >= 30 && frame < 66) return { ...EMPTY_INPUT, right: true }
   if (frame >= 66 && frame < 84) return { ...EMPTY_INPUT, left: true }
-  if (frame === 88 || (frame >= 90 && frame < 106)) return { ...EMPTY_INPUT, right: true }
-  if (frame === 116 || (frame >= 118 && frame < 132)) return { ...EMPTY_INPUT, left: true }
-  if (frame >= 136 && frame < 152) return { ...EMPTY_INPUT, right: true }
-  if (frame === 155) return { ...EMPTY_INPUT, jump: true }
-  return EMPTY_INPUT
+  return dashInput(frame)
 }
 
 function duelInput(state: FightState, frame: number): FightInput {
@@ -205,4 +196,16 @@ function titleFor(frame: number): string {
 
 function umbrellaTake(frame: number): boolean {
   return frame >= 480 && frame < 660
+}
+
+function newHit(state: FightState, previous: number | undefined) {
+  return state.impact && state.impact.sequence !== previous && !state.impact.blocked
+}
+
+function dashInput(frame: number): FightInput {
+  if (frame === 88 || (frame >= 90 && frame < 106)) return { ...EMPTY_INPUT, right: true }
+  if (frame === 116 || (frame >= 118 && frame < 132)) return { ...EMPTY_INPUT, left: true }
+  if (frame >= 136 && frame < 152) return { ...EMPTY_INPUT, right: true }
+  if (frame === 155) return { ...EMPTY_INPUT, jump: true }
+  return EMPTY_INPUT
 }

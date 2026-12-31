@@ -6,11 +6,14 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { createFranklinPresentationClock, franklinShotHand } from './franklinPresentation'
+} from '@black-whale/clash/engine'
+import {
+  createFranklinPresentationClock,
+  franklinShotHand,
+} from '@black-whale/clash/franklinPresentation'
 import { createCinematicDirector } from './cinematicDirector'
-import { franklinSalvo } from './franklinAttack'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { franklinSalvo } from '@black-whale/clash/franklinAttack'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const s = beginFight(

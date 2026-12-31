@@ -1,11 +1,11 @@
 import * as THREE from 'three'
 import { duelCentre, opponentHome, type Duel } from '../duel'
-import { offset } from '../placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import type { IslandNen } from '../islandNen'
 import { type FightPose, type makeAdventurer } from './adventurer'
 import { clashAura } from './clashAura'
 import { worldPoint } from './landscape'
-import { guideSign } from './props'
+import { guideSign } from '@black-whale/island-kit/three/props'
 
 type Actor = Awaited<ReturnType<typeof makeAdventurer>>
 type DuelPose = ReturnType<Duel['pose']>

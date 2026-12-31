@@ -1,4 +1,4 @@
-import type { FighterId, FightState, MoveSlot } from '../../../../../web/src/lib/fighting/types'
+import type { FighterId, FightState, MoveSlot } from '@black-whale/clash/types'
 import type { HatsuShot, EffectKind } from './sequences'
 import { gonPaperWindup } from './gonAccent'
 import { withBlinkyDebris, withYorknewBook } from './brigadeClashSetup'

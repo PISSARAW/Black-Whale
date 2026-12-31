@@ -1,6 +1,6 @@
-import { createVisitHatsuModel } from './visitHatsuModel'
-import type { EffectSceneOptions } from './fighterEffectScene'
-import type { HisokaFrames } from './hisokaPresentation'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { HisokaFrames } from '@black-whale/clash/hisokaPresentation'
 import type { Vector3, Mesh, Material } from 'three'
 
 /** Reuses the authored gum tube; vertices are deformed in place, never reallocated per frame. */

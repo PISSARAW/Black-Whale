@@ -7,12 +7,12 @@ import {
   stitchingFrames,
   severedPart,
 } from './machiReattachmentTestSetup'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
-import { dolphinIsBusy } from './kurapikaDolphin'
-import { equippedDolphin } from './dolphinBorrowing'
-import { advanceMachiReattachment } from './machiReattachment'
-import { privatePvpState } from './pvp/view'
-import type { FightSide } from './types'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
+import { advanceMachiReattachment } from '@black-whale/clash/machiReattachment'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { FightSide } from '@black-whale/clash/types'
 
 describe('a retained Nen Stitches application keeps the material and source conditions', () => {
   it.each<FightSide>(['player', 'opponent'])('uses one finite Dolphin operation for %s', (side) => {

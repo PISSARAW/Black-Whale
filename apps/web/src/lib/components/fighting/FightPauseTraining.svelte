@@ -4,7 +4,7 @@
   import FightLessons from './FightLessons.svelte'
   import FightResponseDiagnostics from './FightResponseDiagnostics.svelte'
   import FightLabSession from './FightLabSession.svelte'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   import type { CombatSchool } from '$lib/fighting/combatSchool'
   import type { ClashPractice } from '$lib/fighting/clashPractice'
   import type { FightLessonsController } from '$lib/fighting/fightLessonController'

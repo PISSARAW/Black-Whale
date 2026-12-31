@@ -1,7 +1,7 @@
 import { Vector3 } from 'three'
 import type { VictoryContext } from './types'
 import { crouchToVictoryTarget, localToHead, reachVictoryHand } from './pose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { poseIllumiVictim } from './illumiVictim'
 
 /** Native local skull coordinates keep each needle attached through kneeling and falling. */

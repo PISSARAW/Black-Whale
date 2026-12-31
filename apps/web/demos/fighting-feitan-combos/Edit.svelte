@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick, onMount } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { buildFilm, filmReport, FPS, INTRO, HOLD } from './film'
 
   const params = new URLSearchParams(location.search)

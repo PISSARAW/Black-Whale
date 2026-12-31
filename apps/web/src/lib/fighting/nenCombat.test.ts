@@ -1,26 +1,38 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performAuraAttack, tickFight } from './engine'
-import { FIXED_STEP, attackData } from './frameData'
-import { resolveFightImpacts } from './combatImpact'
-import { resolvedDamage } from './combatDamage'
-import { applyAuraContext, advanceNen, auraFlowRate, nenAttackFactor, nenDamageFactor } from './nen'
-import { SHU_BODY_SHARE, shuObject } from './nenAdvanced'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIXED_STEP, attackData } from '@black-whale/clash/frameData'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { resolvedDamage } from '@black-whale/clash/combatDamage'
+import {
+  applyAuraContext,
+  advanceNen,
+  auraFlowRate,
+  nenAttackFactor,
+  nenDamageFactor,
+} from '@black-whale/clash/nen'
+import { SHU_BODY_SHARE, shuObject } from '@black-whale/clash/nenAdvanced'
 import {
   FIGHT_CATEGORIES,
   abilityCategories,
   fightCategoryEfficiency,
   categoryPower,
-} from './nenCategories'
-import { abilityPower, fightAbility } from './nenAbility'
-import { advanceProjectileNen, commitProjectileNen } from './nenProjectiles'
-import { insideEn, enContacts, perceivesProjectile } from './nenPerception'
-import { toggleEmperorTime } from './kurapikaActions'
-import { createRisingSun } from './feitanSun'
-import { projectHanzo } from './hanzoProjection'
-import { scaleNenControl } from './nenHatsuEffects'
-import { planOpponentNen } from './opponentNenPlan'
-import { withDolphinIdentity } from './kurapikaDolphin'
-import { bungeeVisible } from './hisokaTechnique'
+} from '@black-whale/clash/nenCategories'
+import { abilityPower, fightAbility } from '@black-whale/clash/nenAbility'
+import { advanceProjectileNen, commitProjectileNen } from '@black-whale/clash/nenProjectiles'
+import { insideEn, enContacts, perceivesProjectile } from '@black-whale/clash/nenPerception'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { createRisingSun } from '@black-whale/clash/feitanSun'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import { scaleNenControl } from '@black-whale/clash/nenHatsuEffects'
+import { planOpponentNen } from '@black-whale/clash/opponentNenPlan'
+import { withDolphinIdentity } from '@black-whale/clash/kurapikaDolphin'
+import { bungeeVisible } from '@black-whale/clash/hisokaTechnique'
 import {
   EMPTY_INPUT,
   type ArcadeFighter,
@@ -28,7 +40,7 @@ import {
   type FightProjectile,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(player: FighterId = 'hisoka', opponent: FighterId = 'phinks'): FightState {
   const state = beginFight(

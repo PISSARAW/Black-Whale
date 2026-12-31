@@ -1,5 +1,5 @@
 import { nenDefenceFactor, type NenTechniqueState } from '@black-whale/nen-engine'
-import type { FightNenZone } from '../fighting/types'
+import type { FightNenZone } from '@black-whale/clash/types'
 import { ryuDistribution } from './ryu'
 import type { BodyZone, CombatSide, CombatState, FighterState } from './types'
 

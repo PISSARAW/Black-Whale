@@ -1,8 +1,9 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { isThetaBullet } from '../../src/lib/fighting/thetaFirearm'
+import { isThetaBullet } from '@black-whale/clash/thetaFirearm'
 import { THETA_TIMING } from '../../src/lib/fighting/victory/thetaPose'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Earn the verdict with the native physical pistol, without adding a personal Hatsu. */
 export function createThetaFilm(
@@ -12,14 +13,14 @@ export function createThetaFilm(
     stageId?: FightStageId
   } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'rihan',
-    stageId = options.stageId ?? 'vip-casino'
-  const loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('theta', options, {
+    target: 'rihan',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'theta' : target,
-    opponent: side === 'player' ? target : 'theta',
+    player,
+    opponent,
     stageId,
     gap: 12,
     title: 'THETA',

@@ -1,6 +1,9 @@
 import * as T from 'three'
-import { buildCrawlingApparition } from '../../tour/apparitionCrawlingView'
-import { buildMangaPropApparition, paperDoll } from '../../tour/apparitionMangaPropView'
+import { buildCrawlingApparition } from '@black-whale/scene-kit/tour/apparitionCrawlingView'
+import {
+  buildMangaPropApparition,
+  paperDoll,
+} from '@black-whale/scene-kit/tour/apparitionMangaPropView'
 import { guardianCoin } from './succession'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'

@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { startMelodyConcert } from './melodyConcert'
 
 const held = vi.hoisted(() => ({ graph: null as unknown }))
-vi.mock('./mixer', async (original) => ({
-  ...(await original<typeof import('./mixer')>()),
+vi.mock('@black-whale/scene-kit/audio/ambient/mixer', async (original) => ({
+  ...(await original<typeof import('@black-whale/scene-kit/audio/ambient/mixer')>()),
   hatsuAudioGraph: () => held.graph,
 }))
 

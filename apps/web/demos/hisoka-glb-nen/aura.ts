@@ -1,7 +1,7 @@
 import { AdditiveBlending, Color, ShaderMaterial, SkinnedMesh } from 'three'
-import { auraConcentration, concentrationShare } from '../../src/lib/fighting/nenConcentration'
-import type { ArcadeFighter, FightNenZone } from '../../src/lib/fighting/types'
-import { auraLayersFor, type AuraSight } from '../../src/lib/tour/auraSight'
+import { auraConcentration, concentrationShare } from '@black-whale/clash/nenConcentration'
+import type { ArcadeFighter, FightNenZone } from '@black-whale/clash/types'
+import { auraLayersFor, type AuraSight } from '@black-whale/scene-kit/tour/auraSight'
 
 const JOINTS = 32
 

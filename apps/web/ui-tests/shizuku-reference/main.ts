@@ -1,13 +1,18 @@
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { buildFightFigure } from '$lib/fighting/fighterFigure'
-import { fightBodyMotion } from '$lib/fighting/fightBodyMotion'
-import { fightWorldX, fightWorldY } from '$lib/fighting/fightCoordinates'
-import { createBlinkySuctionScene } from '$lib/fighting/blinkySuctionScene'
-import { attackData } from '$lib/fighting/frameData'
-import { moveForSlot } from '$lib/fighting/movesets'
-import { disposeMountedVisitHatsu } from '$lib/fighting/visitHatsuModel'
-import { EMPTY_INPUT, type FightSide, type FightState, type MoveSlot } from '$lib/fighting/types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { createBlinkySuctionScene } from '@black-whale/clash/blinkySuctionScene'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 const slots: (MoveSlot | 'blood')[] = [
   'standingLight',
@@ -75,20 +80,7 @@ function cast(s: FightState, slot: MoveSlot) {
   })
 }
 function snapshot(slot: MoveSlot | 'blood', phase: number) {
-  let s = beginFight(createFight('shizuku', 'phinks', { mode: 'versus-local' }))
-  const physical = slot !== 'blood' && moveForSlot('shizuku', slot)!.kind !== 'special'
-  const gap = physical || slot === 'blood' || slot === 'finisher' ? 6 : 20
-  s = {
-    ...s,
-    player: {
-      ...s.player,
-      x: 50 - (facing * gap) / 2,
-      facing,
-      aura: 100,
-      health: s.player.maxHealth,
-    },
-    opponent: { ...s.opponent, x: 50 + (facing * gap) / 2, facing: facing === 1 ? -1 : 1 },
-  }
+  let s = initialDuel(slot)
   if (slot === 'blood' || slot === 'finisher') {
     s = tick(cast(s, 'standingLight'), 60)
     for (let i = 0; i < 12; i++)
@@ -229,3 +221,21 @@ mirror.onclick = () => show(selected, facing === 1 ? -1 : 1)
 document.querySelector('#moves')!.append(mirror)
 Object.assign(window, { shizukuReference: { show, slots } })
 show()
+
+function initialDuel(slot: MoveSlot | 'blood') {
+  let s = beginFight(createFight('shizuku', 'phinks', { mode: 'versus-local' }))
+  const physical = slot !== 'blood' && moveForSlot('shizuku', slot)!.kind !== 'special'
+  const gap = physical || slot === 'blood' || slot === 'finisher' ? 6 : 20
+  s = {
+    ...s,
+    player: {
+      ...s.player,
+      x: 50 - (facing * gap) / 2,
+      facing,
+      aura: 100,
+      health: s.player.maxHealth,
+    },
+    opponent: { ...s.opponent, x: 50 + (facing * gap) / 2, facing: facing === 1 ? -1 : 1 },
+  }
+  return s
+}

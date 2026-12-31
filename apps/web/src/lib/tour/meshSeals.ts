@@ -1,6 +1,6 @@
 import { EPSILON } from './geometry'
 import type { BlindWall } from './blueprint'
-import type { Vec2, WallSegment } from './types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 /** Whether a wall segment runs along the stretch a seal keeps blind. */
 export function runsAlong(wall: WallSegment, blind: BlindWall): boolean {

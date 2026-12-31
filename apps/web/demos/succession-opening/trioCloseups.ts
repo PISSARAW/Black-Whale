@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { arenaHair, seatChrolloDetails } from './closeupHair'
 import { filmActor } from '../fighting-tserriednich-hisoka/actors'
-import type { Point } from '../kakin-princes/shots'
-import { humanHandRig, type HumanHandPose } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import type { Point } from '../../src/lib/scenery/princes/shots'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { box, emperorEyes, flat, receiveLight, stage, vec, type Stage } from './stage'
 
 type Cast = ReturnType<typeof filmActor>

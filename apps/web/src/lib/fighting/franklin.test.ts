@@ -1,21 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { activeHitbox, attackData } from './frameData'
-import { canUseRangedAttack, spawnRangedProjectiles } from './projectiles'
-import { canUseMovesetMove, finisherReady, moveForSlot } from './movesets'
-import { resolveFightImpacts } from './combatImpact'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { franklinSalvo } from './franklinAttack'
-import { franklinShotHand } from './franklinPresentation'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { canUseRangedAttack, spawnRangedProjectiles } from '@black-whale/clash/projectiles'
+import { canUseMovesetMove, finisherReady, moveForSlot } from '@black-whale/clash/movesets'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { franklinSalvo } from '@black-whale/clash/franklinAttack'
+import { franklinShotHand } from '@black-whale/clash/franklinPresentation'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

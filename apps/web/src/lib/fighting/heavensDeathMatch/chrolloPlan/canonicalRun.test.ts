@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { puppetCensus } from '../puppets/census'
-import { advanceDeathMatch } from '../scenario'
-import { deathMatchDigest } from '../script'
-import { RESCUE_DELAY_FRAMES } from '../verdict'
-import { frontierBeat } from './phases'
-import { stepDeathMatchWorld } from './simulate'
-import { createDeathMatchWorld, type DeathMatchWorld } from './world'
+import { puppetCensus } from '@black-whale/clash/heavensDeathMatch/puppets/census'
+import { advanceDeathMatch } from '@black-whale/clash/heavensDeathMatch/scenario'
+import { deathMatchDigest } from '@black-whale/clash/heavensDeathMatch/script'
+import { RESCUE_DELAY_FRAMES } from '@black-whale/clash/heavensDeathMatch/verdict'
+import { frontierBeat } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/phases'
+import { stepDeathMatchWorld } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/simulate'
+import {
+  createDeathMatchWorld,
+  type DeathMatchWorld,
+} from '@black-whale/clash/heavensDeathMatch/chrolloPlan/world'
 
 /** Both hierarchical plans play the deterministic canonical reconstruction. */
 function canonicalRun(limit: number): { world: DeathMatchWorld; frames: number } {

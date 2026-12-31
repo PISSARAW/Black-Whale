@@ -2,7 +2,13 @@ import { CASINO_CHASE, casinoSector, type PursuitMap } from './pursuitMap'
 import { theShip, type TierPlan } from '../tour/blueprint'
 import { closestPointOnSegment, pointInPolygon, structureWalls } from '../tour/geometry'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import type { Polygon, Space, Structure, Vec2, WallSegment } from '../tour/types'
+import type {
+  Polygon,
+  Space,
+  Structure,
+  Vec2,
+  WallSegment,
+} from '@black-whale/scene-kit/tour/types'
 import { lineOfSightClear } from '../combat/resolve'
 
 export const BANQUET_HALL_ID = 'tier-1-banquet-hall'

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { createFightTouchPad } from '$lib/fighting/fightTouchDirection'
-  import type { FightInput } from '$lib/fighting/types'
+  import type { FightInput } from '@black-whale/clash/types'
   export let language: 'fr' | 'en'
   export let onControl: (key: keyof FightInput, active: boolean) => void
   let element: HTMLDivElement

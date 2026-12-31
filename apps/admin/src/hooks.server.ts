@@ -1,6 +1,6 @@
 import type { Handle, HandleServerError } from '@sveltejs/kit'
 import { ADMIN_SESSION_COOKIE, verifySession } from '$lib/server/session'
-import { describeError, errorReference, log } from '$lib/server/log'
+import { describeError, errorReference, log } from '@black-whale/archive/server/log'
 
 function harden(response: Response): Response {
   response.headers.set('x-content-type-options', 'nosniff')

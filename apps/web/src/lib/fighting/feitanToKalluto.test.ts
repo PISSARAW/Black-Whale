@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { bodyMemoryWeak, rememberBodyHit } from './bodyMemory'
-import { recordFightInjuries } from './feitanPain'
-import { resolvedDamage } from './combatDamage'
-import { FIGHT_FPS } from './fightClock'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { bodyMemoryWeak, rememberBodyHit } from '@black-whale/clash/bodyMemory'
+import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+import { resolvedDamage } from '@black-whale/clash/combatDamage'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
 import {
   absorbSweetHomeRightHand,
   advanceFeitanTerebellumUpgrades,
   feitanBodyMemoryChargeFactor,
   transferSweetHomeLeftHand,
-} from './feitanTerebellumUpgrades'
+} from '@black-whale/clash/feitanTerebellumUpgrades'
 import {
   advanceShizukuHanzoKallutoUpgrades,
   applyBlinkyForcedHemorrhage,
@@ -23,8 +23,8 @@ import {
   KALLUTO_CONFETTI_CUT_THRESHOLD,
   kallutoDollRevealsOpponent,
   scatterKallutoConfetti,
-} from './shizukuHanzoKallutoUpgrades'
-import type { FightState } from './types'
+} from '@black-whale/clash/shizukuHanzoKallutoUpgrades'
+import type { FightState } from '@black-whale/clash/types'
 
 describe('5-fighter upgrades: Feitan, Terebellum, Shizuku, Hanzo, Kalluto', () => {
   it('Feitan charges Pain Packer from real damage without an invented limb multiplier', () => {

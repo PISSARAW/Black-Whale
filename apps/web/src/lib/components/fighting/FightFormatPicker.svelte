@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { PICKABLE_FIGHT_FORMATS, type FightFormatId } from '$lib/fighting/formats'
-  import { HEALTH_PER_BAR } from '$lib/fighting/health'
+  import { PICKABLE_FIGHT_FORMATS, type FightFormatId } from '@black-whale/clash/formats'
+  import { HEALTH_PER_BAR } from '@black-whale/clash/health'
 
   export let selected: FightFormatId
   export let language: 'fr' | 'en'

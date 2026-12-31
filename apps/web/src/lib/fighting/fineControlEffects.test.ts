@@ -1,15 +1,20 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { createMachiThreadScene } from './machiThreadScene'
-import { createKallutoPaperScene } from './kallutoScene'
-import { createBloodyMaryScene } from './bloodyMaryScene'
-import { createProjectileScene } from './projectileScene'
-import { buildFightFigure } from './fighterFigure'
-import { controlHand } from './fineControlAnchors'
-import { commandMary } from './bloodyMaryAction'
-import { defaultFightComfort } from './fightComfort'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { createMachiThreadScene } from '@black-whale/clash/machiThreadScene'
+import { createKallutoPaperScene } from '@black-whale/clash/kallutoScene'
+import { createBloodyMaryScene } from '@black-whale/clash/bloodyMaryScene'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { controlHand } from '@black-whale/clash/fineControlAnchors'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId): FightState {
   const s = beginFight(createFight(id, 'hisoka', { mode: 'versus-local', formatId: 'knockout' }))

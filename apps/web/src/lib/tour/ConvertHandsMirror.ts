@@ -1,10 +1,14 @@
 import type * as Three from 'three'
 import { Reflector } from 'three/addons/objects/Reflector.js'
-import { buildHumanFigure, type HumanFigure, type HumanFigureBuild } from './humanFigure'
-import { humanHandRig } from './humanHandRig'
-import { reachHumanLimb, type LimbChain } from './humanLimbReach'
+import {
+  buildHumanFigure,
+  type HumanFigure,
+  type HumanFigureBuild,
+} from '@black-whale/scene-kit/tour/humanFigure'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb, type LimbChain } from '@black-whale/scene-kit/tour/humanLimbReach'
 import type { HeldSkillHunter } from './SkillHunterView'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const CONVERT_HANDS_MIRROR_AT: Vec2 = [0.85, 3.8]
 const REFLECTION_LAYER = 25

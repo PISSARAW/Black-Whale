@@ -1,6 +1,6 @@
 import { theShip } from '$lib/tour/blueprint'
 import { interiorPoint, polygonArea, structureFootprint } from '$lib/tour/geometry'
-import type { Space, Vec2 } from '$lib/tour/types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { onStage, passages } from './itinerary'
 import type { Actor, Frame } from './model'
 

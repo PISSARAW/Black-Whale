@@ -5,7 +5,7 @@ import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
 import { JusticeBureauSurface } from './justiceBureauDetailSurface'
 import { dressInterrogationTable, dressVisitorChair } from './justiceBureauFurniture'
-import type { Space, Structure, WallSegment } from './types'
+import type { Space, Structure, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 export const JUSTICE_WITNESS_SUITE = 'tier-2-ministry-of-justice-witness-protection'
 export const JUSTICE_HEARING = 'tier-2-ministry-of-justice-interrogation'

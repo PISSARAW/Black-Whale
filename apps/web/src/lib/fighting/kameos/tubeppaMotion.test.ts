@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, tickFight } from '../engine'
-import { buildFightFigure } from '../fighterFigure'
-import { fightFaceRig } from '../fightExpressionRig'
-import { fightReplayHash } from '../fightReplayHash'
-import { EMPTY_INPUT, type FightInput, type FightState } from '../types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightFaceRig } from '@black-whale/clash/fightExpressionRig'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 import { createKameoScene } from './scene'
-import { withKameos } from './state'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import { tubeppaAnimation } from './tubeppaMotion'
-import type { KameoSlot } from './types'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({

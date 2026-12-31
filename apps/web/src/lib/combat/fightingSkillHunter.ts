@@ -1,5 +1,5 @@
-import { moveForSlot } from '../fighting/movesets'
-import type { MoveSlot } from '../fighting/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { MoveSlot } from '@black-whale/clash/types'
 import { resolveFightingBlinky } from './fightingBlinky'
 import { addPersistentNenEffect } from './effects'
 import { castHatsu, type HatsuCast } from './hatsuCast'

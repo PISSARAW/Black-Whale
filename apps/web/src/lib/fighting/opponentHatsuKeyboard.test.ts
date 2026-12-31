@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { dispatchOpponentKey, resetKeyboardChords } from '../../routes/fighting/fightingKeyboard'
 
 it('triggers P2 Hatsu on-press (no negative edge) while tracking held hatsu state', () => {

@@ -21,10 +21,10 @@ it('covers the 18 Reddit proposals and preserves both existing discussions', asy
     expect(registryAt(theories, current.chapter - 1, id)).toEqual([])
     const refs = await theoryReferences(id, 420)
     expect(refs?.characters.length, id).toBeGreaterThan(1)
-    for (const { review } of reviewedHypothesesAt(entry, 420, () => null)) {
+    reviewedHypothesesAt(entry, 420, () => null).forEach(({ review }) => {
       expect(review?.reason.fr, id).toBeTruthy()
       expect(review?.objection.fr, id).toBeTruthy()
-    }
+    })
   }
   expect(posts.size).toBe(15)
   expect((await theoryReferences('bw-034', 420))?.characters.map((c) => c.path)).toContain(

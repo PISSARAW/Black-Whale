@@ -27,32 +27,35 @@ export function stageKurapikaFatality(scene: Scene, age: number) {
       node.visible = v
     })
   }
-  for (const root of [hero, victim]) {
-    save(root)
-    const h = root === hero ? head : enemyHead
-    const chest = root.getObjectByName('fight-chest')!
-    for (const node of [chest, chest.parent!, h]) {
-      save(node)
-      node.rotation.set(0, 0, 0)
-    }
-    const figure = chest.parent!
-    const rest = restFigures.get(figure) ?? figure.position.clone()
-    restFigures.set(figure, rest)
-    figure.position.copy(rest)
-    chest.position.set(0, 0, 0)
-    for (const side of ['left', 'right'])
-      for (const joint of ['shoulder', 'elbow', 'hand', 'hip', 'knee']) {
-        const node = root.getObjectByName(`${joint}-${side}`)!
+  function resetPoses() {
+    for (const root of [hero, victim]) {
+      save(root)
+      const h = root === hero ? head : enemyHead
+      const chest = root.getObjectByName('fight-chest')!
+      for (const node of [chest, chest.parent!, h]) {
         save(node)
         node.rotation.set(0, 0, 0)
       }
-    root.traverse((node) => {
-      if (node.name.startsWith('nen-')) {
-        save(node)
-        node.visible = false
-      }
-    })
+      const figure = chest.parent!
+      const rest = restFigures.get(figure) ?? figure.position.clone()
+      restFigures.set(figure, rest)
+      figure.position.copy(rest)
+      chest.position.set(0, 0, 0)
+      for (const side of ['left', 'right'])
+        for (const joint of ['shoulder', 'elbow', 'hand', 'hip', 'knee']) {
+          const node = root.getObjectByName(`${joint}-${side}`)!
+          save(node)
+          node.rotation.set(0, 0, 0)
+        }
+      root.traverse((node) => {
+        if (node.name.startsWith('nen-')) {
+          save(node)
+          node.visible = false
+        }
+      })
+    }
   }
+  resetPoses()
   const lift = ease((age - 150) / 65) * 0.95
   const fall = ease((age - 285) / 45)
   const snap = ease((age - 235) / 20)
@@ -74,8 +77,11 @@ export function stageKurapikaFatality(scene: Scene, age: number) {
     victim.getObjectByName(`hip-${side}`)!.rotation.x = 0.12 + struggle * direction
     victim.getObjectByName(`knee-${side}`)!.rotation.x = 0.23 + fall * (direction > 0 ? 0.25 : 0.05)
   }
-  if (age < 75 || age >= 360) victim.visible = false
-  if (age >= 90 && age < 200) hero.visible = false
+  function applyVisibility() {
+    if (age < 75 || age >= 360) victim.visible = false
+    if (age >= 90 && age < 200) hero.visible = false
+  }
+  applyVisibility()
   hero.updateWorldMatrix(true, true)
   victim.updateWorldMatrix(true, true)
   const feet = ['left', 'right'].map((side) => hero.getObjectByName(`knee-${side}`)!.children[1])

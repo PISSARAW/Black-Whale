@@ -2,10 +2,10 @@ import { Vector3, type Object3D, type PerspectiveCamera } from 'three'
 import type { IntroLandmarkBounds } from '../presentation/introLandmarks'
 import { introInFrame } from '../presentation/introFreeCamera'
 import { throwDetailAnchors } from './cameraAnchors'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightSide } from '../types'
-import { throwPerformance } from './catalogue'
-import { sampleThrowCamera, throwSmooth } from './sample'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightSide } from '@black-whale/clash/types'
+import { throwPerformance } from '@black-whale/clash/throws/catalogue'
+import { sampleThrowCamera, throwSmooth } from '@black-whale/clash/throws/sample'
 
 type Models = Record<FightSide, { model: { turns: Object3D } }>
 export interface ThrowShot {

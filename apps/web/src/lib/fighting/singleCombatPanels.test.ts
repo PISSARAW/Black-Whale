@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import Window from '$lib/components/fighting/FightSecretWindowStatus.svelte'
 import Melody from '$lib/components/fighting/FightMelodyStatus.svelte'
-import { beginFight, createFight } from './engine'
-import type { FightState } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import type { FightState } from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

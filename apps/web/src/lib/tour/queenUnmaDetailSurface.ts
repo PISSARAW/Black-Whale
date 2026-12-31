@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const UNMA_WOOD = 0x75654f
 export const UNMA_LIGHT_WOOD = 0x8a6c4f

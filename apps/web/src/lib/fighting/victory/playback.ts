@@ -1,8 +1,8 @@
 import { writable } from 'svelte/store'
-import type { FightState } from '../types'
+import type { FightState } from '@black-whale/clash/types'
 import { selectVictory, VICTORY_DURATION, type VictorySelection } from './catalogue'
-import { createSunMoonVictoryWitness } from '../chrolloDetonation'
-import { throwVictoryDelay } from '../throwCinematic'
+import { createSunMoonVictoryWitness } from '@black-whale/clash/chrolloDetonation'
+import { throwVictoryDelay } from '@black-whale/clash/throwCinematic'
 
 export interface VictoryFrame extends VictorySelection {
   elapsed: number

@@ -4,7 +4,7 @@ import { groundVictoryActor } from './actors'
 import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
 import { nativeVictoryFall } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const HANZO_CONTACT = 216
 export const HANZO_DEATH = 360

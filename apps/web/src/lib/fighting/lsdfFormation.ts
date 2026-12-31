@@ -1,7 +1,7 @@
 import { Group, InstancedMesh, Matrix4, Mesh } from 'three'
 import type { MeshBasicMaterial } from 'three'
-import { mergeHumanDetails } from '$lib/tour/humanDetailGeometry'
-import { buildLsdfGuard } from '$lib/tour/apparitionLsdfView'
+import { mergeHumanDetails } from '@black-whale/scene-kit/tour/humanDetailGeometry'
+import { buildLsdfGuard } from '@black-whale/scene-kit/tour/apparitionLsdfView'
 
 type Context = Pick<Parameters<typeof buildLsdfGuard>[0], 'THREE' | 'glow'>
 

@@ -1,7 +1,7 @@
-import { activeHitbox, hurtboxes, type FightBox } from './frameData'
-import { interpolatedPosition } from './fightInterpolation'
-import { perceivesProjectile } from './nenPerception'
-import type { FightSide, FightState } from './types'
+import { activeHitbox, hurtboxes, type FightBox } from '@black-whale/clash/frameData'
+import { interpolatedPosition } from '@black-whale/clash/fightInterpolation'
+import { perceivesProjectile } from '@black-whale/clash/nenPerception'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export interface FightCollisionBox {
   kind: 'hurt' | 'hit' | 'projectile'

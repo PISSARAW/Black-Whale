@@ -41,10 +41,7 @@ export function selectEvent<E extends SelectableEvent>(
   events: E[],
   request: EventSelectionRequest = {},
 ): EventSelection<E> {
-  const byId = request.eventId
-    ? (events.find((event) => event.id === request.eventId) ??
-      events.find((event) => event.sourceId === request.eventId))
-    : undefined
+  const byId = findById(events, request.eventId)
 
   const bySequence =
     !byId && request.sequence !== undefined && request.sequence !== null
@@ -72,4 +69,9 @@ function findLast<T>(items: T[], predicate: (item: T) => boolean): T | undefined
     if (item !== undefined && predicate(item)) return item
   }
   return undefined
+}
+
+function findById<E extends SelectableEvent>(events: E[], id: EventSelectionRequest['eventId']) {
+  if (!id) return undefined
+  return events.find((event) => event.id === id) ?? events.find((event) => event.sourceId === id)
 }

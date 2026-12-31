@@ -1,12 +1,17 @@
 import { expect, it } from 'vitest'
-import { attackShares, dashImpulse, exchangeStyle, travelAt } from './exchangeStyle'
-import { advanceFighterAttack, startFighterAttack } from './fighterAttacks'
-import { createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { COMBAT_ROUTES } from './combatRoutes'
-import { moveForSlot } from './movesets'
-import { attackData } from './frameData'
-import type { FighterId } from './types'
+import {
+  attackShares,
+  dashImpulse,
+  exchangeStyle,
+  travelAt,
+} from '@black-whale/clash/exchangeStyle'
+import { advanceFighterAttack, startFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { COMBAT_ROUTES } from '@black-whale/clash/combatRoutes'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { attackData } from '@black-whale/clash/frameData'
+import type { FighterId } from '@black-whale/clash/types'
 
 const ids = FIGHTING_ROSTER.map((f) => f.id)
 it('keeps forty different basic lesson sets and forty different ground rhythms', () => {

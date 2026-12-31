@@ -1,6 +1,6 @@
 import { Box3, CatmullRomCurve3, Mesh, TubeGeometry, Vector3 } from 'three'
 import type { Group, MeshBasicMaterial, Object3D } from 'three'
-import type { VisitHatsuModel } from '../visitHatsuModel'
+import type { VisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { visibleVictoryBounds } from './bodyBounds'
 
 function placeCentre(node: Object3D, target: Vector3) {

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { blueprint, buildShip } from '../../tour/blueprint'
-import type { Space } from '../../tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 /**
  * The hand-drawn room plans, held to the blueprint the way the deck plans are.

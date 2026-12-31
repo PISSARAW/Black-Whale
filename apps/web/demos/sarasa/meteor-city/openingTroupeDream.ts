@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { buildSupporting } from './cast/castModel'
+import { buildSupporting } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { namedSupporting } from './cast/namedSupporting'
 import { churchStepFrame, setChurchFeet } from './openingChurchSteps'
 import { addInvitationActor } from './openingInvitationStreet'
@@ -14,7 +14,7 @@ import {
   roomMarks,
   salassaWorkshopChair,
 } from './openingTroupeWorkshop'
-import { buildSearchForest } from './searchForest'
+import { buildSearchForest } from '../../../src/lib/scenery/meteor-city/searchForest'
 
 type Voice = readonly (number | undefined)[]
 const { smoothstep } = THREE.MathUtils

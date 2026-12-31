@@ -1,5 +1,5 @@
 import type { FightPad, PadAction } from './fightGamepad'
-import type { FightInput } from './types'
+import type { FightInput } from '@black-whale/clash/types'
 
 export const RIGHT_STICK_ACTIONS = ['ranged', 'throw', 'onIntent', 'context'] as const
 export type RightStickLayout = (typeof RIGHT_STICK_ACTIONS)[number][]

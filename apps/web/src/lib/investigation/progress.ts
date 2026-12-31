@@ -78,12 +78,7 @@ export function parseProgress(raw: string | null, caseId: string): Investigation
           : 100,
       askedQuestionKeys: stringArray(value.askedQuestionKeys),
       confrontationKeys: stringArray(value.confrontationKeys),
-      activeTab: isInvestigationTab(value.activeTab) ? value.activeTab : 'evidence',
-      activeSubjectId: typeof value.activeSubjectId === 'string' ? value.activeSubjectId : null,
-      replaySecond:
-        typeof value.replaySecond === 'number' && Number.isFinite(value.replaySecond)
-          ? Math.max(0, Math.min(11, Math.round(value.replaySecond)))
-          : 0,
+      ...parseView(value),
       witnessDispositions: parseWitnessDispositions(value.witnessDispositions),
       log: Array.isArray(value.log) ? value.log.filter(isLogEntry).slice(-30) : [],
     }
@@ -165,4 +160,17 @@ function isLogEntry(value: unknown): value is InvestigationLogEntry {
       entry.kind === 'VERDICT' ||
       entry.kind === 'HATSU')
   )
+}
+
+function parseView(
+  value: Partial<InvestigationProgress>,
+): Pick<InvestigationProgress, 'activeTab' | 'activeSubjectId' | 'replaySecond'> {
+  return {
+    activeTab: isInvestigationTab(value.activeTab) ? value.activeTab : 'evidence',
+    activeSubjectId: typeof value.activeSubjectId === 'string' ? value.activeSubjectId : null,
+    replaySecond:
+      typeof value.replaySecond === 'number' && Number.isFinite(value.replaySecond)
+        ? Math.max(0, Math.min(11, Math.round(value.replaySecond)))
+        : 0,
+  }
 }

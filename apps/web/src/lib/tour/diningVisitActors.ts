@@ -2,7 +2,7 @@ import type { Apparition } from './apparitions'
 import { floorOf, type Ship } from './blueprint'
 import { DINING_VISIT_SPACES as spaces } from './diningVisit'
 import type { TourWorldMode } from './simulation/mode'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface Routine {
   id: string

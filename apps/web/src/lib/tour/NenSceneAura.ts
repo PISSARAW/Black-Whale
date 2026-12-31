@@ -13,9 +13,9 @@ import {
   fluxVertexShader,
   tenFragmentShader,
   tenVertexShader,
-} from './auraShaders'
+} from '@black-whale/scene-kit/tour/auraShaders'
 
-import { visitorAuraGeometry, visitorAuraMaterial } from './visitorAura'
+import { visitorAuraGeometry, visitorAuraMaterial } from '@black-whale/scene-kit/tour/visitorAura'
 
 type ThreeModule = typeof import('three')
 
@@ -145,7 +145,6 @@ export class NenSceneAura {
     // EN
     this.#enUniforms = {
       tDepth: { value: null },
-      u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
       // Both are overwritten from the camera every frame — see `update` — so
       // these only have to be the walk's own planes for the first one.
       u_cameraNear: { value: 0.15 },
@@ -242,106 +241,10 @@ export class NenSceneAura {
     this.#zetsu.visible = false
     this.#flux.visible = false
     this.#en.visible = false
-    this.#autopilot.visible = Boolean(autopilot)
-    if (autopilot) {
-      const { at, seconds: age, calm, pov } = autopilot
-      this.#autopilot.position.set(at[0], ground + 0.04, at[1])
-      const surge = calm ? 0 : Math.exp(-age * 3.8) * Math.min(1, age * 18)
-      this.#autopilot.scale.set(0.9 + surge * 0.4, 0.9 + surge * 0.15, 0.9 + surge * 0.4)
-      const uniforms = this.#autopilot.material.uniforms
-      uniforms.u_time.value = calm ? 0 : age
-      uniforms.u_opacity.value = 0.23 + surge * 0.31
-      uniforms.u_povFalloff.value = pov ? camera.projectionMatrix.elements[0] : 0
-    }
+    this.#showAutopilot(frame, camera)
 
     const active = state.mode !== 'zetsu'
-    // The resting skin, put away at the visitor's request. Only the last branch
-    // below can reach it — a Ten carrying a Ko or a Ryu is a flux, and On and
-    // Ken are both Ren — so this one flag is the whole of what is hidden.
-    const restingHidden = frame.hideResting === true && isAuraAtRest(state)
-    const isFlux =
-      active && (state.ko !== null || Object.values(state.ryu).some((v) => (v || 0) > 0))
-
-    if (!active && !autopilot) {
-      this.#zetsu.visible = true
-      // minor wobble
-      const mat = this.#zetsu.material as Three.MeshPhysicalMaterial
-      mat.ior = 1.02 + Math.sin(seconds * 2.0) * 0.02
-    } else if (state.on && !autopilot) {
-      this.#on.visible = true
-      ;(this.#on.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
-      ;(this.#on.material as Three.ShaderMaterial).uniforms.u_opacity.value = intensity
-    } else if (isFlux && !autopilot) {
-      this.#flux.visible = true
-      this.#fluxUniforms.u_time.value = seconds
-
-      const rootPos = this.#root.position
-      // Convert camera local offsets to world coordinates for nodes
-      const headPos = rootPos
-        .clone()
-        .add(new this.#THREE.Vector3(0, 0.02, -0.25).applyQuaternion(camera.quaternion))
-      const torsoPos = rootPos
-        .clone()
-        .add(new this.#THREE.Vector3(0, -0.62, -0.42).applyQuaternion(camera.quaternion))
-      const handLPos = rootPos
-        .clone()
-        .add(new this.#THREE.Vector3(-0.27, -0.48, -0.62).applyQuaternion(camera.quaternion))
-      const handRPos = rootPos
-        .clone()
-        .add(new this.#THREE.Vector3(0.27, -0.48, -0.62).applyQuaternion(camera.quaternion))
-      const footLPos = rootPos
-        .clone()
-        .add(new this.#THREE.Vector3(-0.2, -1.45, -0.35).applyQuaternion(camera.quaternion))
-      const footRPos = rootPos
-        .clone()
-        .add(new this.#THREE.Vector3(0.2, -1.45, -0.35).applyQuaternion(camera.quaternion))
-
-      const nodes = [headPos, torsoPos, handLPos, handRPos, footLPos, footRPos, rootPos, rootPos]
-      const ints = Array(8).fill(0.0)
-
-      if (state.ko) {
-        if (state.ko === 'head') ints[0] = 5.0
-        if (state.ko === 'torso') ints[1] = 5.0
-        if (state.ko === 'hands') {
-          ints[2] = 5.0
-          ints[3] = 5.0
-        }
-        if (state.ko === 'feet') {
-          ints[4] = 5.0
-          ints[5] = 5.0
-        }
-      } else {
-        ints[0] = state.ryu.head || 0
-        ints[1] = state.ryu.torso || 0
-        ints[2] = state.ryu.hands || 0
-        ints[3] = state.ryu.hands || 0
-        ints[4] = state.ryu.feet || 0
-        ints[5] = state.ryu.feet || 0
-      }
-
-      this.#fluxUniforms.u_nodes.value = nodes
-      this.#fluxUniforms.u_intensities.value = ints
-    } else if (state.mode === 'ren' && !state.ken && !autopilot) {
-      // Ren holds for as long as it is held, and it looks like Ren the whole
-      // time. It used to fade into a Ten-coloured shell over thirty seconds,
-      // which was the presentation deciding on its own that an aura the visitor
-      // never lowered had come down — the engine's state said `ren` throughout,
-      // and everybody else aboard kept seeing Ren. On is the same case, and gets
-      // the same answer above: `transitionNen` is the only thing that ends
-      // either of them.
-      this.#ren.visible = true
-      ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
-      ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_opacity.value = intensity
-    } else if (!restingHidden && !autopilot) {
-      this.#ten.visible = true
-      ;(this.#ten.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
-      // Ken can just be a slightly scaled Ten for now
-      if (state.ken) {
-        this.#ten.scale.set(1.2, 1.2, 1.2)
-      } else {
-        this.#ten.scale.set(1.0, 1.0, 1.0)
-      }
-    }
+    if (!autopilot) this.#showMode(state, camera, { frame, intensity })
 
     if (active && state.en !== null) {
       this.#en.visible = true
@@ -362,6 +265,114 @@ export class NenSceneAura {
         0.22 + Math.sin(seconds * 6 + index) * 0.055
     }
 
+    this.#updateInteractions(seconds)
+  }
+
+  #showAutopilot({ autopilot, ground }: NenAuraFrame, camera: Three.PerspectiveCamera) {
+    this.#autopilot.visible = Boolean(autopilot)
+    if (autopilot) {
+      const { at, seconds: age, calm, pov } = autopilot
+      this.#autopilot.position.set(at[0], ground + 0.04, at[1])
+      const surge = calm ? 0 : Math.exp(-age * 3.8) * Math.min(1, age * 18)
+      this.#autopilot.scale.set(0.9 + surge * 0.4, 0.9 + surge * 0.15, 0.9 + surge * 0.4)
+      const uniforms = this.#autopilot.material.uniforms
+      uniforms.u_time.value = calm ? 0 : age
+      uniforms.u_opacity.value = 0.23 + surge * 0.31
+      uniforms.u_povFalloff.value = pov ? camera.projectionMatrix.elements[0] : 0
+    }
+  }
+  #showMode(
+    state: NenTechniqueState,
+    camera: Three.PerspectiveCamera,
+    { frame, intensity }: { frame: NenAuraFrame; intensity: number },
+  ) {
+    const { seconds } = frame
+    const active = state.mode !== 'zetsu'
+    // The resting skin, put away at the visitor's request. Only the last branch
+    // below can reach it — a Ten carrying a Ko or a Ryu is a flux, and On and
+    // Ken are both Ren — so this one flag is the whole of what is hidden.
+    const restingHidden = frame.hideResting === true && isAuraAtRest(state)
+    const isFlux = this.#hasFlux(state)
+    if (!active) {
+      this.#zetsu.visible = true
+      // minor wobble
+      const mat = this.#zetsu.material as Three.MeshPhysicalMaterial
+      mat.ior = 1.02 + Math.sin(seconds * 2.0) * 0.02
+    } else if (state.on) {
+      this.#on.visible = true
+      ;(this.#on.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
+      ;(this.#on.material as Three.ShaderMaterial).uniforms.u_opacity.value = intensity
+    } else if (isFlux) {
+      this.#updateFlux(state, camera, seconds)
+    } else if (state.mode === 'ren' && !state.ken) {
+      // Ren holds for as long as it is held, and it looks like Ren the whole
+      // time. It used to fade into a Ten-coloured shell over thirty seconds,
+      // which was the presentation deciding on its own that an aura the visitor
+      // never lowered had come down — the engine's state said `ren` throughout,
+      // and everybody else aboard kept seeing Ren. On is the same case, and gets
+      // the same answer above: `transitionNen` is the only thing that ends
+      // either of them.
+      this.#ren.visible = true
+      ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
+      ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_opacity.value = intensity
+    } else if (!restingHidden) {
+      this.#ten.visible = true
+      ;(this.#ten.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
+      // Ken can just be a slightly scaled Ten for now
+      if (state.ken) {
+        this.#ten.scale.set(1.2, 1.2, 1.2)
+      } else {
+        this.#ten.scale.set(1.0, 1.0, 1.0)
+      }
+    }
+  }
+  #hasFlux(state: NenTechniqueState) {
+    return state.ko !== null || Object.values(state.ryu).some((v) => (v || 0) > 0)
+  }
+  #updateFlux(state: NenTechniqueState, camera: Three.PerspectiveCamera, seconds: number) {
+    this.#flux.visible = true
+    this.#fluxUniforms.u_time.value = seconds
+
+    const rootPos = this.#root.position
+    // Convert camera local offsets to world coordinates for nodes
+    const headPos = rootPos
+      .clone()
+      .add(new this.#THREE.Vector3(0, 0.02, -0.25).applyQuaternion(camera.quaternion))
+    const torsoPos = rootPos
+      .clone()
+      .add(new this.#THREE.Vector3(0, -0.62, -0.42).applyQuaternion(camera.quaternion))
+    const handLPos = rootPos
+      .clone()
+      .add(new this.#THREE.Vector3(-0.27, -0.48, -0.62).applyQuaternion(camera.quaternion))
+    const handRPos = rootPos
+      .clone()
+      .add(new this.#THREE.Vector3(0.27, -0.48, -0.62).applyQuaternion(camera.quaternion))
+    const footLPos = rootPos
+      .clone()
+      .add(new this.#THREE.Vector3(-0.2, -1.45, -0.35).applyQuaternion(camera.quaternion))
+    const footRPos = rootPos
+      .clone()
+      .add(new this.#THREE.Vector3(0.2, -1.45, -0.35).applyQuaternion(camera.quaternion))
+
+    const nodes = [headPos, torsoPos, handLPos, handRPos, footLPos, footRPos, rootPos, rootPos]
+    const power = (zone: 'head' | 'torso' | 'hands' | 'feet') => {
+      if (state.ko) return state.ko === zone ? 5 : 0
+      return state.ryu[zone] || 0
+    }
+    const ints = [
+      power('head'),
+      power('torso'),
+      power('hands'),
+      power('hands'),
+      power('feet'),
+      power('feet'),
+      0,
+      0,
+    ]
+    this.#fluxUniforms.u_nodes.value = nodes
+    this.#fluxUniforms.u_intensities.value = ints
+  }
+  #updateInteractions(seconds: number) {
     for (let index = this.#interactions.length - 1; index >= 0; index--) {
       const effect = this.#interactions[index]
       const age = seconds - Number(effect.userData.started)
@@ -405,13 +416,17 @@ export class NenSceneAura {
 
   dispose(scene: Three.Scene) {
     scene.remove(this.#root, this.#world)
+    // Ten, Ren, On, Zetsu and the flux reuse a single cylinder.
+    const geometry = new Set<Three.BufferGeometry>()
     for (const root of [this.#root, this.#world])
       root.traverse((part) => {
         const mesh = part as Three.Mesh
-        mesh.geometry?.dispose()
+        if (mesh.geometry) geometry.add(mesh.geometry)
         const material = mesh.material as Three.Material | undefined
         material?.dispose()
       })
-    this.#auraGeom.dispose()
+    for (const shape of geometry) shape.dispose()
+    this.#shu.clear()
+    this.#interactions.length = 0
   }
 }

@@ -20,7 +20,7 @@
 import { doorwayOf } from '../apparitions'
 import type { Ship } from '../blueprint'
 import { interiorPoint } from '../geometry'
-import type { Space, Vec2 } from '../types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { seedOf, stationIn } from './stations'
 import type { Costume } from './types'
 

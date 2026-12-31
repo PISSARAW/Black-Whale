@@ -1,5 +1,5 @@
 import type { Library, Question } from './library.server'
-import { foldSearch, searchWords } from '$lib/search/text'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 export type { Library, Folder, Question, Sources } from './library.server'
 export type Filter = 'person' | 'faction' | 'place' | 'chapter'
 export type Filters = Record<Filter, string>

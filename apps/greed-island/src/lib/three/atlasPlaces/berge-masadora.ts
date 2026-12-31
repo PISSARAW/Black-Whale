@@ -1,7 +1,7 @@
-import { storeAtlasHouse } from '../atlasHouseRegistry'
+import { storeAtlasHouse } from '@black-whale/island-kit/three/atlasHouseRegistry'
 import * as THREE from 'three'
-import { approachShoreX as shoreX } from '../../atlasDistricts'
-import { atlasKit } from '../atlasKit'
+import { approachShoreX as shoreX } from '@black-whale/island-kit/atlasDistricts'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 type Point = [number, number, number]
 

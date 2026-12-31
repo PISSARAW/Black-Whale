@@ -1,5 +1,5 @@
 import type { Scene } from 'three'
-import { fightFaceRig } from '../../src/lib/fighting/fightExpressionRig'
+import { fightFaceRig } from '@black-whale/clash/fightExpressionRig'
 
 /** Inspect once after measurement, never add a per-frame facial traversal. */
 export function expressionProof(scene?: Scene) {

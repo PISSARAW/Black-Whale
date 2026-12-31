@@ -23,8 +23,7 @@ const baseline = async () => {
 function add(
   archive: Archive,
   id: string,
-  chapter: number,
-  verdict: Point['assessment']['verdict'],
+  { chapter, verdict }: { chapter: number; verdict: Point['assessment']['verdict'] },
 ) {
   const list = archive.series[id]
   const point = structuredClone(list.at(-1)!)
@@ -82,9 +81,9 @@ describe('Chapter 420 prospective validation', () => {
   })
   it('pairs scores with later stable outcomes, once, at disclosure rather than scene date', async () => {
     const archive = await baseline()
-    add(archive, 'bw-001', 421, 'confirmed')
-    add(archive, 'bw-001', 422, 'confirmed')
-    add(archive, 'bw-003', 422, 'refuted')
+    add(archive, 'bw-001', { chapter: 421, verdict: 'confirmed' })
+    add(archive, 'bw-001', { chapter: 422, verdict: 'confirmed' })
+    add(archive, 'bw-003', { chapter: 422, verdict: 'refuted' })
     expect(report(archive, 420).count).toBe(0)
     expect(report(archive, 421)).toMatchObject({ count: 1, confirmed: 1, pending: 137 })
     const audit = report(archive)
@@ -104,13 +103,13 @@ describe('Chapter 420 prospective validation', () => {
   })
   it('never counts a reversal, withdrawal, conflict, missing proof or retroactive verdict', async () => {
     const archive = await baseline()
-    add(archive, 'bw-001', 421, 'confirmed')
-    add(archive, 'bw-001', 422, 'refuted')
-    add(archive, 'bw-002', 421, 'confirmed')
-    add(archive, 'bw-002', 422, 'open')
-    add(archive, 'bw-003', 421, 'conflict')
-    add(archive, 'bw-004', 421, 'confirmed').assessment.claims = []
-    add(archive, 'bw-005', 420, 'refuted')
+    add(archive, 'bw-001', { chapter: 421, verdict: 'confirmed' })
+    add(archive, 'bw-001', { chapter: 422, verdict: 'refuted' })
+    add(archive, 'bw-002', { chapter: 421, verdict: 'confirmed' })
+    add(archive, 'bw-002', { chapter: 422, verdict: 'open' })
+    add(archive, 'bw-003', { chapter: 421, verdict: 'conflict' })
+    add(archive, 'bw-004', { chapter: 421, verdict: 'confirmed' }).assessment.claims = []
+    add(archive, 'bw-005', { chapter: 420, verdict: 'refuted' })
     const audit = report(archive)
     expect(audit).toMatchObject({ pending: 133, count: 0, excluded: 5, brier: null })
     expect(audit.rows.filter((x) => x.state !== 'pending').map((x) => x.state)).toEqual([
@@ -128,7 +127,7 @@ describe('Chapter 420 prospective validation', () => {
     const edited = theories.map((t) =>
       t.id === 'bw-002' ? { ...t, versions: t.versions.map((v) => ({ ...v, hypotheses: [] })) } : t,
     )
-    add(archive, 'bw-003', 421, 'confirmed').version = 2
+    add(archive, 'bw-003', { chapter: 421, verdict: 'confirmed' }).version = 2
     const audit = prospectiveAt(edited, { chapter: 421, archive, locks })!
     expect(audit).toMatchObject({ pending: 135, count: 0, excluded: 3, total: 138 })
     expect(audit.rows.filter((x) => x.state !== 'pending').map((x) => x.state)).toEqual([

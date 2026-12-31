@@ -7,15 +7,15 @@ import {
   performMove,
   tickFight,
   nextRound,
-} from './engine'
-import { commandMary } from './bloodyMaryAction'
-import { advanceBloodyMary } from './bloodyMaryFrame'
-import { MARY_SCOUT_LIFE, maryState, type MaryCommand } from './bloodyMary'
-import { activeHitbox, attackData } from './frameData'
-import { preyIsLive, predatorPrey } from './predatorPrey'
-import { hatsuFor } from './hatsu/registry'
-import { finisherReady, movesetFor } from './movesets'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { advanceBloodyMary } from '@black-whale/clash/bloodyMaryFrame'
+import { MARY_SCOUT_LIFE, maryState, type MaryCommand } from '@black-whale/clash/bloodyMary'
+import { activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { preyIsLive, predatorPrey } from '@black-whale/clash/predatorPrey'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { finisherReady, movesetFor } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const base = beginFight(

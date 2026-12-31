@@ -7,23 +7,28 @@ import {
   performThrow,
   tickFight,
   performAuraAttack,
-} from '../engine'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { createFightEnvironment } from '../fightEnvironment'
-import { createPreparationScene } from '../preparationScene'
-import { createLuiniPassageScene } from '../luiniPassageScene'
-import { performLuiniCommand } from '../luiniArsenal'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { fightRigOf } from '../fightRig'
-import { buildFightFigure } from '../fighterFigure'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { confirmedThrow } from '../throwCinematic'
-import { askLynchQuestion } from '../lynchAction'
-import { privateLynchReplies } from '../lynchInterrogation'
-import { throwCohortReady, gelThrowNenAvailable } from './sixthConditions'
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
+import { createLuiniPassageScene } from '@black-whale/clash/luiniPassageScene'
+import { performLuiniCommand } from '@black-whale/clash/luiniArsenal'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { askLynchQuestion } from '@black-whale/clash/lynchAction'
+import { privateLynchReplies } from '@black-whale/clash/lynchInterrogation'
+import { throwCohortReady, gelThrowNenAvailable } from '@black-whale/clash/throws/sixthConditions'
 import { createThrowSixthScene } from './sixthScene'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from '../types'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 function advance(state: FightState, frames: number) {

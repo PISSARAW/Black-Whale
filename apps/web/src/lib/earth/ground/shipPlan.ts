@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { spaceAt, theShip, type TierPlan } from '../../tour/blueprint'
 import { distanceToBoundary, interiorPoint } from '../../tour/geometry'
-import type { Space, Vec2 } from '../../tour/types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Point } from './metres'
 import { smooth } from '../urban/approach'
 

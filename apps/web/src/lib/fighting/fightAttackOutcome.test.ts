@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { attackData } from './frameData'
+import { attackData } from '@black-whale/clash/frameData'
 import {
   physicalAttackOutcome,
   physicalAttackOutcomePose,
   type PhysicalAttackOutcome,
-} from './fightAttackOutcome'
-import { bodyPlan } from './fightBodyMotion'
-import { createFightState } from './fightState'
+} from '@black-whale/clash/fightAttackOutcome'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { createFightState } from '@black-whale/clash/fightState'
 import { MOTION_AUDIT_SLOTS } from './rosterMotionScorecard'
-import { moveForSlot } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
-import type { ArcadeFighter, FighterId, MoveSlot } from './types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { ArcadeFighter, FighterId, MoveSlot } from '@black-whale/clash/types'
 
 function attacking(id: FighterId, slot: MoveSlot, outcome: PhysicalAttackOutcome) {
   const fighter = createFightState(id, 'hisoka').player

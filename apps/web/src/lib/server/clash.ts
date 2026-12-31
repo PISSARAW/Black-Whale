@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import { movesetFor } from '$lib/fighting/movesets'
-import type { FighterId } from '$lib/fighting/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { movesetFor } from '@black-whale/clash/movesets'
+import type { FighterId } from '@black-whale/clash/types'
 import type { Locale } from '$lib/i18n/config'
 
 type Visibility = readonly FighterId[] | null

@@ -181,6 +181,10 @@ function situational(scene: Scene, action: string, active: EffectInstance[]) {
       holdingBreath: false,
       carrierId: 'person',
     }
+  return triggerFacts(action, active)
+}
+
+function triggerFacts(action: string, active: EffectInstance[]) {
   if (action === 'detonate') return { marksTouching: true, otherEffectId: active[1]?.id }
   if (action === 'narrow-down')
     return { guidingNumber: active[0]?.attributes.guidingNumber, retryReady: true }

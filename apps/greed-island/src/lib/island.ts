@@ -17,16 +17,22 @@ import {
   rubicuta,
   shiso,
   soufrabi,
-} from './geography'
-import { antokibaCard, castleGate, castleGoal, masadoraCard, offset } from './placeLayout'
-import { shopFixtures } from './shopInteriors'
-import { grandInterior } from './grandInteriors'
-import { caveRoom } from './relativeTerrain'
+} from '@black-whale/island-kit/geography'
+import {
+  antokibaCard,
+  castleGate,
+  castleGoal,
+  masadoraCard,
+  offset,
+} from '@black-whale/island-kit/placeLayout'
+import { shopFixtures } from '@black-whale/island-kit/shopInteriors'
+import { grandInterior } from '@black-whale/island-kit/grandInteriors'
+import { caveRoom } from '@black-whale/island-kit/relativeTerrain'
 import { distance, walkable, type Point } from './terrain'
 import { visitRoomAt } from './worldBuildings'
 import { restoreUrbanPoint } from './urbanInterior'
 import { urbanDoor, urbanPlotAt, urbanRoomAt } from './urbanLayout'
-import { worldSites } from './worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 import {
   clearLegacyCityPosition,
   outerCity,

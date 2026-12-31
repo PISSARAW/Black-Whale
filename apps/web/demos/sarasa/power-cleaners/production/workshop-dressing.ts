@@ -15,8 +15,8 @@ import {
 } from '../models/geometry'
 import { debris, market, repairs } from '../models/sets'
 import { grafino, motorcycle, wristSwitch } from '../models/machines'
-import { buildCastModel } from '../../meteor-city/cast/castModel'
-import type { HumanProfile } from '$lib/tour/humanProfiles'
+import { buildCastModel } from '../../../../src/lib/scenery/meteor-city/cast/castModel'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import {
   amber,
   beam,

@@ -1,5 +1,5 @@
 import { rankedJourneys } from './shipRouting'
-import type { SpaceCategory, Vec2 } from './tour/types'
+import type { SpaceCategory, Vec2 } from '@black-whale/scene-kit/tour/types'
 import {
   inspectJourney,
   reachableLocations,

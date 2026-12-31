@@ -1,6 +1,6 @@
 import { hatsuAudioGraph, midiToHz, type Graph } from '../ambient'
 
-import { rush, startsAt, swept } from './synth'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
 
 const DIRGE_BEAT = 60 / 40
 const DIRGE_BAR = DIRGE_BEAT * 4

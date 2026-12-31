@@ -1,10 +1,15 @@
 <script lang="ts">
   import type { makeAtlasViewer } from '../three/atlasViewer'
   import { loadCastModel, usesCreatureModel } from './castModel'
-  import type { CastModelMode } from './tourModel'
-  import type { CastCharacter } from './types'
+  import type { CastModelMode } from '@black-whale/island-kit/cast/tourModel'
+  import type { CastCharacter } from '@black-whale/island-kit/cast/types'
   import type { HatsuPlayback } from './hatsu/playback'
-  import { castNenMode, castNenTechniques, hasCastTen, type CastNenMode } from './ten'
+  import {
+    castNenMode,
+    castNenTechniques,
+    hasCastTen,
+    type CastNenMode,
+  } from '@black-whale/island-kit/cast/ten'
 
   let { character, version }: { character: CastCharacter; version: number } = $props()
   let mode = $state<CastModelMode>('tour')
@@ -101,7 +106,7 @@
     void Promise.all([
       loadCastModel(options),
       import('../three/atlasViewer'),
-      import('../three/disposeMeshes'),
+      import('@black-whale/island-kit/three/disposeMeshes'),
     ])
       .then(([result, { makeAtlasViewer }, { disposeMeshes }]) => {
         const { root, origin: source } = result

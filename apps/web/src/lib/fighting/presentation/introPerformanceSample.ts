@@ -1,5 +1,5 @@
-import { lerpPose, type FightPose } from '../fightPose'
-import { rightHandedPose } from '../fightHandedPose'
+import { lerpPose, type FightPose } from '@black-whale/clash/fightPose'
+import { rightHandedPose } from '@black-whale/clash/fightHandedPose'
 import type { IntroCameraKey, IntroPerformance } from './introPerformanceTypes'
 
 export const introProgress = (value: number) => Math.max(0, Math.min(1, value))

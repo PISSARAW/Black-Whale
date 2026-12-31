@@ -4,8 +4,13 @@
   import FightArenaStatus from '$lib/components/fighting/FightArenaStatus.svelte'
   import FightPreparationStatus from '$lib/components/fighting/FightPreparationStatus.svelte'
   import FightArenaSetup from '$lib/components/fighting/FightArenaSetup.svelte'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-  import { EMPTY_INPUT, type FightInput, type FightSide, type FighterId } from '$lib/fighting/types'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+  import {
+    EMPTY_INPUT,
+    type FightInput,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
   import { movementKeys, opponentMovementKeys } from '../../src/routes/fighting/fightingKeys'
   let environment = { arenaInteractions: true }
   let state = beginFight(createFight('hisoka', 'machi', { mode: 'versus-local', environment }))

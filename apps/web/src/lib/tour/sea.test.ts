@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { buildShip } from './blueprint'
-import { SEA_DECKS, WATERLINE, seaOffset, seaOutside, submerged } from './sea'
+import {
+  SEA_DECKS,
+  WATERLINE,
+  seaOffset,
+  seaOutside,
+  submerged,
+} from '@black-whale/scene-kit/tour/sea'
 
 /**
  * The sea is a canon claim before it is a mix decision, so the first three tests

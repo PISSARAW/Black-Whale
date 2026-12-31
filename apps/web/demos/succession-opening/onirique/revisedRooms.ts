@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { box, flat } from '../stage'
 import {
   amber,
@@ -18,7 +18,7 @@ import {
 } from './sets'
 import { branchDrawing } from './ritual'
 import { morenaCard } from './morenaCards'
-import { kurapikaLock } from '$lib/tour/kurapikaGeometry'
+import { kurapikaLock } from '@black-whale/scene-kit/tour/kurapikaGeometry'
 import { paperDoor } from './revisedTapes'
 
 export { vhsTrail } from './revisedTapes'

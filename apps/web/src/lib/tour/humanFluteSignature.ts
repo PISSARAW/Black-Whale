@@ -1,4 +1,4 @@
-import type { Hang, Placed } from './humanSignatureGarments'
+import type { Hang, Placed } from '@black-whale/scene-kit/tour/humanSignatureGarments'
 
 export function buildFluteSignature({ THREE, body, paint }: Hang): void {
   const flute = body({

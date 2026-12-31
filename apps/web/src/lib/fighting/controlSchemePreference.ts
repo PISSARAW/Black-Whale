@@ -1,5 +1,5 @@
-import type { ControlScheme, ControlSchemes } from './controlScheme'
-import type { FightMode } from './types'
+import type { ControlScheme, ControlSchemes } from '@black-whale/clash/controlScheme'
+import type { FightMode } from '@black-whale/clash/types'
 
 const STORAGE_KEY = 'black-whale:fighting-control-scheme:v1'
 

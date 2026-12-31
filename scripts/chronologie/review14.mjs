@@ -102,23 +102,30 @@ export function review14(rows) {
     220 + 60,
     330 + 600,
   ])
-  // Keep the 11:45 inspection hypothesis. Shift the same transmitter clock
-  // for all three events, never the independent 09:00 course boundary.
-  const [short, long] = get('398.1').recheck.reversion
-  const noon = get('406.2').lo
-  const baseLo = noon - 900 - long - 900,
-    baseHi = noon - 1 - short + 900
-  for (const r of [play, look, maze]) {
-    const lower = r === maze ? null : get('411.4').lo + (r === look ? 4 : 0)
-    const deltaLo = lower === null ? r.model.lo - baseLo : null
-    const deltaHi = r.model.hi - baseHi - (r === play ? 32 : 0)
-    r.review14.rewind = { lower, deltaLo, deltaHi }
-    for (const m of [0, 5, 15, 30]) {
-      const l = lower ?? noon - 900 - long - m * 60 + deltaLo,
-        h = noon - 1 - short + m * 60 + deltaHi
-      time(r, 'J12 · inspection à partir de 11 h 45, transformation de 2 h ± ' + m + ' min', [l, h])
+  function applyInspectionMargins() {
+    // Keep the 11:45 inspection hypothesis. Shift the same transmitter clock
+    // for all three events, never the independent 09:00 course boundary.
+    const [short, long] = get('398.1').recheck.reversion
+    const noon = get('406.2').lo
+    const baseLo = noon - 900 - long - 900,
+      baseHi = noon - 1 - short + 900
+    for (const r of [play, look, maze]) {
+      const lower = r === maze ? null : get('411.4').lo + (r === look ? 4 : 0)
+      const deltaLo = lower === null ? r.model.lo - baseLo : null
+      const deltaHi = r.model.hi - baseHi - (r === play ? 32 : 0)
+      r.review14.rewind = { lower, deltaLo, deltaHi }
+      for (const m of [0, 5, 15, 30]) {
+        const l = lower ?? noon - 900 - long - m * 60 + deltaLo,
+          h = noon - 1 - short + m * 60 + deltaHi
+        time(r, 'J12 · inspection à partir de 11 h 45, transformation de 2 h ± ' + m + ' min', [
+          l,
+          h,
+        ])
+      }
     }
   }
+
+  applyInspectionMargins()
   const judge = note(
     '412.2',
     'Traduction · ch. 412, p. 16 et suivantes',

@@ -1,6 +1,6 @@
 import type * as THREE from 'three'
 import { cameraClearance } from './cameraClearance'
-import type { Vec2, WallSegment } from '$lib/tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 const SPRINT_FOV = 4
 const FOV_EASE = 0.25

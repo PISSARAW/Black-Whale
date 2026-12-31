@@ -1,5 +1,8 @@
 import type { Group, Object3D } from 'three'
-import { humanAnimationRig, registerHumanAnimationRig } from './humanAnimation'
+import {
+  humanAnimationRig,
+  registerHumanAnimationRig,
+} from '@black-whale/scene-kit/tour/humanAnimation'
 
 /** A projected body has its own joints; never constrain the original through a clone. */
 export function registerHumanClone(

@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { focusNenZone } from './nenAdvanced'
-import { releaseFocusedAura, applyAuraContext, focusAttackRyu } from './nen'
-import { advanceNenTransfer, nenTransferFrames } from './nenTransfer'
-import { EMPTY_INPUT } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { releaseFocusedAura, applyAuraContext, focusAttackRyu } from '@black-whale/clash/nen'
+import { advanceNenTransfer, nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s carries outgoing aura into a different zone without teleporting it',

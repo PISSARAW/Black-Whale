@@ -1,11 +1,11 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
 import { initialFighter } from '../combat/types'
-import { buildHumanFigure } from '../tour/humanFigure'
-import { EYE_HEIGHT } from '../tour/sceneOptics'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { EYE_HEIGHT } from '@black-whale/scene-kit/tour/sceneOptics'
 import { arenaFighter } from './fighting'
 import { arenaSelfBody, EYES_FORWARD } from './selfBody'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 
 const glow = (colour: number) => new THREE.MeshBasicMaterial({ color: colour })
 const place = { spaceId: 'hall', tierId: 'T1', ground: 0 }

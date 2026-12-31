@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { fightGroundContact, lowestBodyHeight } from './fightGroundContact'
-import { trackFightOpponent, FIGHTER_FACING_ANGLE } from './fighterFacing'
-import { FIGHT_MODEL_POSES, transitionSecondsFor } from './sceneMotion'
-import { createFightState } from './fightState'
-import { FIGHTING_ROSTER } from './roster'
-import type { ArcadeFighter } from './types'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightGroundContact, lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
+import { trackFightOpponent, FIGHTER_FACING_ANGLE } from '@black-whale/clash/fighterFacing'
+import { FIGHT_MODEL_POSES, transitionSecondsFor } from '@black-whale/clash/sceneMotion'
+import { createFightState } from '@black-whale/clash/fightState'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

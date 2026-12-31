@@ -1,8 +1,8 @@
-import { movesetFor } from '$lib/fighting/movesets'
+import { movesetFor } from '@black-whale/clash/movesets'
 import { isQwenFighter } from '$lib/fighting/qwen/catalogue'
-import { validArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
+import { validArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { utilityKey } from '$lib/fighting/qwen/utilities'
-import type { CombatObservation } from '$lib/fighting/qwen/protocol'
+import type { CombatObservation } from '@black-whale/clash/qwen/protocol'
 
 export function validCombatObservation(value: unknown): value is CombatObservation {
   if (!value || typeof value !== 'object') return false

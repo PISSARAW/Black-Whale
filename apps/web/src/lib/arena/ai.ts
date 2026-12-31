@@ -10,7 +10,7 @@ import { readAura } from '../combat/perception'
 import { lineOfSightClear, STRIKE_RANGE } from '../combat/resolve'
 import { combatReducer } from '../combat/reducer'
 import { BODY_ZONES, type BodyZone, type CombatState } from '../combat/types'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 import { aiKoZone, aiOpeningSlot, continueAiCombo } from './aiCombo'
 
 const THINK_EVERY = 0.45
@@ -64,9 +64,19 @@ export function advanceArena(
   if (decision && needsPursuit(ticked)) return pursue(ticked)
   ticked = finishPursuit(ticked, decision)
   if (!canTrack(ticked, decision)) return searchSector(ticked, decision)
+
+  return chooseAction(ticked, decision, { doctrine, cadence, fighterId, ...mind, onSighting })
+}
+
+function chooseAction(
+  ticked: CombatState,
+  decision: boolean,
+  options: ArenaDecisionOptions & Pick<ArenaOpponentOptions, 'onSighting'>,
+): CombatState {
+  const { fighterId, difficulty, onSighting } = options
   const combo = fighterId ? continueAiCombo(ticked, fighterId, difficulty) : null
   if (!combo && !decision) return ticked
-  const next = combo ?? decide(ticked, { doctrine, cadence, fighterId, ...mind })
+  const next = combo ?? decide(ticked, options)
   if (onSighting) {
     const sighting = observeDecision(ticked, next)
     if (sighting) onSighting(sighting)
@@ -92,7 +102,6 @@ interface ArenaDecisionOptions {
 }
 
 function decide(state: CombatState, options: ArenaDecisionOptions): CombatState {
-  const { doctrine, cadence, fighterId } = options
   const ai = state.opponent
   if (ai.condition !== 'ready') return state
   if (ai.intent) return state
@@ -108,12 +117,8 @@ function decide(state: CombatState, options: ArenaDecisionOptions): CombatState 
     state.player.position[1] - ai.position[1],
   ] as const
   const gap = Math.hypot(delta[0], delta[1])
-  const tactic = tacticalDecision(state, options, gap)
-  if (tactic) return tactic.tactics?.plan === null ? attack(tactic, options, true) : tactic
-  if (shouldCastHatsu(state, doctrine, gap)) {
-    const cast = doctrineCast(state, doctrine, fighterId)
-    if (state.legacyHatsu || cast !== state) return cast
-  }
+  const tactic = chooseTactic(state, options, gap)
+  if (tactic) return tactic
   if (gap > STRIKE_RANGE - 0.2) {
     const weave = Math.floor(state.clock / 2) % 2 === 0 ? 0.42 : -0.42
     return combatReducer(state, {
@@ -123,6 +128,21 @@ function decide(state: CombatState, options: ArenaDecisionOptions): CombatState 
     })
   }
 
+  return closeCombat(state, options)
+}
+
+function chooseTactic(state: CombatState, options: ArenaDecisionOptions, gap: number) {
+  const { doctrine, fighterId } = options
+  const tactic = tacticalDecision(state, options, gap)
+  if (tactic) return tactic.tactics?.plan === null ? attack(tactic, options, true) : tactic
+  if (shouldCastHatsu(state, doctrine, gap)) {
+    const cast = doctrineCast(state, doctrine, fighterId)
+    if (state.legacyHatsu || cast !== state) return cast
+  }
+}
+
+function closeCombat(state: CombatState, options: ArenaDecisionOptions) {
+  const { cadence } = options
   let current = combatReducer(state, { type: 'MOVE', side: 'opponent', vector: [0, 0] })
   const playerReading = readAura(state.opponent, state.player)
   if (playerReading.feintZone) {
@@ -151,6 +171,11 @@ function decide(state: CombatState, options: ArenaDecisionOptions): CombatState 
   }
   const zone = openZone(reading.guard, Math.floor(current.clock / cadence))
 
+  return chooseStrike(current, options, zone)
+}
+
+function chooseStrike(current: CombatState, options: ArenaDecisionOptions, zone: BodyZone) {
+  const { doctrine, cadence, fighterId } = options
   if (current.player.recoveryWindow <= 0 && Math.floor(current.clock / THINK_EVERY) % 4 === 0) {
     if (doctrine === 'deceiver') {
       current = combatReducer(current, { type: 'IN', side: 'opponent', on: true })
@@ -210,9 +235,7 @@ function rememberObservedStrike(
   const event = state.lastEvent
   if (!event || event.attacker !== 'player' || event.at === state.opponentMemory.observedEventAt)
     return state
-  const concealed = state.legacySight
-    ? state.player.in && !state.opponent.gyo
-    : !canSeeNen(state, 'opponent')
+  const concealed = strikeConcealed(state)
   if (!concealed && !state.legacyTactics) state = learn(state, event, options)
   const zones = concealed
     ? state.opponentMemory.zones
@@ -295,4 +318,8 @@ function doctrineCast(state: CombatState, doctrine: OpponentDoctrine, fighterId?
     effect: OPPONENT_DOCTRINES[doctrine].hatsu,
     zone: openZone(reading.guard, Math.floor(state.clock / THINK_EVERY)),
   })
+}
+
+function strikeConcealed(state: CombatState) {
+  return state.legacySight ? state.player.in && !state.opponent.gyo : !canSeeNen(state, 'opponent')
 }

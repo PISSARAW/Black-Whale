@@ -1,7 +1,7 @@
 import type { TourWorldMode } from './mode'
 import { createNenTechniqueState, type NenTechniqueState } from '@black-whale/nen-engine'
 import type { NenCategory } from '@black-whale/domain'
-import { createTourNenEnvironment, type TourNenEnvironment } from './nenEnvironment'
+import { createTourNenEnvironment, type TourNenEnvironment } from './nenTargets'
 
 export const TOUR_NEN_PROFILE_VERSION = 1 as const
 

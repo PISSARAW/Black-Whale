@@ -6,7 +6,21 @@ import { expect, test, type Page } from 'playwright/test'
  * session token, this covers the wiring around it.
  */
 const ADMIN = process.env.BLACK_WHALE_E2E_ADMIN_URL ?? 'http://127.0.0.1:4174'
-const PASSWORD = process.env.ADMIN_PASSWORD ?? 'admin'
+const PASSWORD = process.env.BLACK_WHALE_E2E_ADMIN_PASSWORD ?? process.env.ADMIN_PASSWORD ?? 'admin'
+
+// Only this suite, and only its loopback HTTPS server, uses a self-signed certificate.
+const localHttps = /^https:\/\/127\.0\.0\.1:\d+$/.test(ADMIN)
+test.use({ ignoreHTTPSErrors: localHttps })
+
+// Chrome accepts Secure cookies on loopback. Playwright's HTTP URL filter
+// excludes those cookies on 127.0.0.1, so inspect the browser's own cookie jar.
+async function adminSession(page: Page) {
+  const host = new URL(ADMIN).hostname
+  const cookies = await page.context().cookies()
+  return cookies.find(
+    (cookie) => cookie.name === 'bw_admin_session' && cookie.domain === host && cookie.path === '/',
+  )
+}
 
 async function signIn(page: Page) {
   await page.goto(`${ADMIN}/characters`)
@@ -30,41 +44,43 @@ test.describe('smoke — back-office', () => {
     await page.getByRole('button', { name: /se connecter/i }).click()
 
     await expect(page).toHaveURL(/\/login/)
-    const cookies = await page.context().cookies(ADMIN)
-    expect(cookies.find((cookie) => cookie.name === 'bw_admin_session')).toBeUndefined()
+    expect(await adminSession(page)).toBeUndefined()
   })
 
   test('lets the right password in and lands on the page that was asked for', async ({ page }) => {
     await signIn(page)
-    const session = (await page.context().cookies(ADMIN)).find(
-      (cookie) => cookie.name === 'bw_admin_session',
-    )
+    const session = await adminSession(page)
     expect(session?.httpOnly).toBe(true)
     expect(session?.sameSite).toBe('Strict')
+    if (localHttps) expect(session?.secure).toBe(true)
   })
 
   test('ends one admin session on the server and keeps the other session active', async ({
     page,
     browser,
-    playwright,
   }) => {
     const other = await browser.newPage()
     await signIn(page)
     await signIn(other)
-    const original = await playwright.request.newContext({
+    // Keep an independent browser copy of the pre-logout session. It must
+    // stop working even though the logout response cannot clear its cookie.
+    const original = await browser.newPage({
       storageState: await page.context().storageState(),
     })
     try {
-      await expect(await original.get(`${ADMIN}/api/characters`)).toBeOK()
+      const characters = `${ADMIN}/api/characters`
+      expect((await original.goto(characters))?.status()).toBe(200)
       await page.getByRole('button', { name: 'Déconnexion' }).click()
       await expect(page).toHaveURL(`${ADMIN}/login`)
-      const afterLogout = await original.get(`${ADMIN}/api/characters`)
-      expect(afterLogout.status()).toBe(401)
-      await expect(await other.request.get(`${ADMIN}/api/characters`)).toBeOK()
+      expect(await adminSession(page)).toBeUndefined()
+      expect(await adminSession(original)).toBeDefined()
+      expect((await original.goto(characters))?.status()).toBe(401)
+      const otherStatus = await other.evaluate(async (url) => (await fetch(url)).status, characters)
+      expect(otherStatus).toBe(200)
       await other.getByRole('button', { name: 'Déconnexion' }).click()
       await expect(other).toHaveURL(`${ADMIN}/login`)
     } finally {
-      await original.dispose()
+      await original.close()
       await other.close()
     }
   })

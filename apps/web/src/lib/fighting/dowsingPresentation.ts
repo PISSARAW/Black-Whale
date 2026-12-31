@@ -1,4 +1,4 @@
-import type { DowsingReading } from './dowsingTypes'
+import type { DowsingReading } from '@black-whale/clash/dowsingTypes'
 export function dowsingIndication(reading: DowsingReading, language: 'fr' | 'en'): string {
   if (reading.inconclusive)
     return language === 'fr'

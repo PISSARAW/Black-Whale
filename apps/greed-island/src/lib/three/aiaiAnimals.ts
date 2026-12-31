@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 export function edgeSquirrel(second: boolean) {
   const kit = atlasKit()

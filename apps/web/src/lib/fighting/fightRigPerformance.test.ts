@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { fightBodyMotion } from './fightBodyMotion'
-import { captureFootPlant, fightRigOf, type FightRig } from './fightRig'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { captureFootPlant, fightRigOf, type FightRig } from '@black-whale/clash/fightRig'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

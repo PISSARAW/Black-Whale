@@ -1,9 +1,12 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import type { CastModel } from './cast/castModel'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { playReveal, revealCamera } from './openingReveal'
 import { animateKuroroRun, kuroroPathAt } from './kuroroRun'
 import { crossedBlows, tableauCamera, tableauImpact, tableauStart } from './openingFightTableau'

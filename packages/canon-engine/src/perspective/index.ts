@@ -1,6 +1,6 @@
 import {
   isActiveAt,
-  type SubjectiveFact,
+  type OrderedEvent,
   type PerspectiveState,
   type PerspectiveRequest,
   type PerspectiveDifference,
@@ -9,6 +9,10 @@ import {
 import type { PrismaClient } from '@black-whale/database'
 import type { IIdentityEngine } from '../identity/index.js'
 import type { IKnowledgeEngine, KnowledgeQuery } from '../knowledge/index.js'
+
+import { domainBody } from '../identity/mapping.js'
+import { comparePerspectiveFacts, knownFacts } from './facts.js'
+export { comparePerspectiveFacts } from './facts.js'
 
 // ──────────────────────────────────────────────
 // Interface
@@ -29,40 +33,15 @@ export interface IPerspectiveEngine {
 
 export class PerspectiveEngine implements IPerspectiveEngine {
   constructor(
-    private readonly prisma: PrismaClient,
+    private readonly prisma: Pick<
+      PrismaClient,
+      'narrativeEvent' | 'consciousness' | 'body' | 'presence'
+    >,
     private readonly identityEngine: IIdentityEngine,
     private readonly knowledgeEngine: IKnowledgeEngine,
   ) {}
 
-  async buildPerspective(request: PerspectiveRequest): Promise<PerspectiveState> {
-    const targetEvent = await this.prisma.narrativeEvent.findUnique({
-      where: { id: request.eventId },
-      include: { chapter: true },
-    })
-
-    if (!targetEvent) throw new Error(`Event ${request.eventId} not found`)
-
-    // SPOILER FILTER:
-    // If the targetEvent happens after the spoilerLimit, we must throw or clamp the event.
-    // In this basic implementation, we just throw if the user is requesting an event past their spoiler limit.
-    if (targetEvent.chapter.number > request.spoilerLimit) {
-      throw new Error(
-        `Spoiler limit exceeded: Event ${request.eventId} is from chapter ${targetEvent.chapter.number}, but limit is ${request.spoilerLimit}`,
-      )
-    }
-
-    const revealedThroughChapter = Math.min(
-      request.revealedThroughChapter ?? targetEvent.chapter.number,
-      request.spoilerLimit,
-    )
-
-    // 1. Identify the Observer's location and identity
-    const query: KnowledgeQuery = {
-      observerId: request.observerCharacterId,
-      eventId: request.eventId,
-      revealedThroughChapter,
-    }
-
+  private async resolveObserver(request: PerspectiveRequest) {
     let currentBody: Body | null = null
     let currentConsciousnessId: string | undefined = undefined
     let currentBodyOwnerCharacterId: string | undefined = undefined
@@ -85,15 +64,8 @@ export class PerspectiveEngine implements IPerspectiveEngine {
         const originalBody = await this.prisma.body.findUnique({
           where: { originalCharacterId: request.observerCharacterId },
         })
-        if (originalBody) {
-          currentBody = {
-            id: originalBody.id,
-            originalCharacterId: originalBody.originalCharacterId ?? undefined,
-            label: originalBody.label,
-            bodyType: originalBody.bodyType as Body['bodyType'],
-            firstVisibleEventId: originalBody.firstVisibleEventId,
-          }
-        }
+
+        if (originalBody) currentBody = domainBody(originalBody)
       }
 
       if (currentBody) {
@@ -106,62 +78,24 @@ export class PerspectiveEngine implements IPerspectiveEngine {
         apparentCharacterId = resolvedIdentity.perceivedAs ?? currentBody.originalCharacterId
         isDissonant = resolvedIdentity.isDissonant
       }
-    } catch (e) {
+    } catch {
       // Perspective construction must remain usable for incomplete legacy data.
     }
 
-    const [trueFacts, knowledge, beliefs] = await Promise.all([
-      this.knowledgeEngine.getTrueFacts(request.eventId, undefined, revealedThroughChapter),
-      this.knowledgeEngine.getKnowledgeOf(query),
-      this.knowledgeEngine.getBeliefsOf(query),
-    ])
-
-    const beliefsBySubject = new Map<string, SubjectiveFact>()
-    const factsBySubject = new Map<string, typeof trueFacts>()
-    for (const fact of trueFacts) {
-      if (fact.truthStatus !== 'CONFIRMED') continue
-      const key = assertionKey(fact)
-      const matching = factsBySubject.get(key)
-      if (matching) matching.push(fact)
-      else factsBySubject.set(key, [fact])
+    return {
+      currentBody,
+      currentConsciousnessId,
+      currentBodyOwnerCharacterId,
+      apparentCharacterId,
+      isDissonant,
     }
-    for (const belief of beliefs) {
-      const key = assertionKey(belief)
-      if (beliefsBySubject.has(key)) continue
-      const facts = factsBySubject.get(key) ?? []
-      const assessment = facts.some((fact) => sameValue(fact.value, belief.believedValue))
-        ? 'corroborated'
-        : facts.length > 0
-          ? 'contradicted'
-          : 'unverified'
-      beliefsBySubject.set(key, {
-        kind: 'belief',
-        id: belief.id,
-        subjectType: belief.subjectType,
-        subjectId: belief.subjectId,
-        predicate: belief.predicate,
-        value: belief.believedValue,
-        assessment,
-        truthStatus: assessment === 'contradicted' ? 'CONTESTED' : undefined,
-        sourceEventId: belief.sourceEventId,
-        fromEventId: belief.fromEventId,
-      })
-    }
+  }
 
-    const knowledgeByFact = new Map(knowledge.map((state) => [state.factId, state]))
-    const subjectiveFacts: SubjectiveFact[] = [...beliefsBySubject.values()]
-    for (const fact of trueFacts) {
-      if (beliefsBySubject.has(assertionKey(fact))) continue
-      const state = knowledgeByFact.get(fact.id)
-      if (state?.epistemicState !== 'KNOWN' && state?.epistemicState !== 'BELIEVED') continue
-      subjectiveFacts.push({
-        ...fact,
-        kind: 'editorial',
-        epistemicState: state.epistemicState,
-        acquisitionEventId: state.acquisitionEventId,
-      })
-    }
-
+  private async surroundings(
+    currentBody: Body | null,
+    targetEvent: OrderedEvent,
+    revealedThroughChapter: number,
+  ) {
     // Direct perception is spatial, not epistemic: an observer sees bodies in
     // the same active location even when no Fact/KnowledgeState rows are seeded.
     const allBodyPresences = await this.prisma.presence.findMany({
@@ -185,6 +119,56 @@ export class PerspectiveEngine implements IPerspectiveEngine {
         ? [currentBody.id]
         : []
 
+    return {
+      visibleBodies,
+      knownLocations: observerPresence?.locationId ? [observerPresence.locationId] : [],
+    }
+  }
+
+  async buildPerspective(request: PerspectiveRequest): Promise<PerspectiveState> {
+    const targetEvent = await this.prisma.narrativeEvent.findUnique({
+      where: { id: request.eventId },
+      include: { chapter: true },
+    })
+
+    if (!targetEvent) throw new Error(`Event ${request.eventId} not found`)
+
+    if (targetEvent.chapter.number > request.spoilerLimit) {
+      throw new Error(
+        `Spoiler limit exceeded: Event ${request.eventId} is from chapter ${targetEvent.chapter.number}, but limit is ${request.spoilerLimit}`,
+      )
+    }
+
+    const revealedThroughChapter = Math.min(
+      request.revealedThroughChapter ?? targetEvent.chapter.number,
+      request.spoilerLimit,
+    )
+
+    const query: KnowledgeQuery = {
+      observerId: request.observerCharacterId,
+      eventId: request.eventId,
+      revealedThroughChapter,
+    }
+
+    const {
+      currentBody,
+      currentConsciousnessId,
+      currentBodyOwnerCharacterId,
+      apparentCharacterId,
+      isDissonant,
+    } = await this.resolveObserver(request)
+    const [trueFacts, knowledge, beliefs] = await Promise.all([
+      this.knowledgeEngine.getTrueFacts(request.eventId, undefined, revealedThroughChapter),
+      this.knowledgeEngine.getKnowledgeOf(query),
+      this.knowledgeEngine.getBeliefsOf(query),
+    ])
+
+    const subjectiveFacts = knownFacts(trueFacts, knowledge, beliefs)
+    const { visibleBodies, knownLocations } = await this.surroundings(
+      currentBody,
+      targetEvent,
+      revealedThroughChapter,
+    )
     const explicitlyKnownCharacterIds = subjectiveFacts
       .filter(
         (fact) =>
@@ -208,7 +192,8 @@ export class PerspectiveEngine implements IPerspectiveEngine {
       },
       visibleBodies,
       knownCharacters,
-      knownLocations: observerPresence?.locationId ? [observerPresence.locationId] : [],
+
+      knownLocations,
       knownEvents: [],
       knownFacts: subjectiveFacts,
       beliefs: beliefs,
@@ -231,73 +216,4 @@ export class PerspectiveEngine implements IPerspectiveEngine {
 
     return comparePerspectiveFacts(leftState.knownFacts, rightState.knownFacts)
   }
-}
-
-type ComparableFact = Pick<SubjectiveFact, 'subjectId' | 'subjectType' | 'predicate' | 'value'> &
-  Partial<Pick<SubjectiveFact, 'assessment'>>
-
-function assertionKey({ subjectType, subjectId, predicate }: Omit<ComparableFact, 'value'>) {
-  return JSON.stringify([subjectType, subjectId, predicate])
-}
-
-function sameValue(left: unknown, right: unknown): boolean {
-  if (left === right) return true
-  if (Array.isArray(left) || Array.isArray(right)) {
-    return (
-      Array.isArray(left) &&
-      Array.isArray(right) &&
-      left.length === right.length &&
-      left.every((value, index) => sameValue(value, right[index]))
-    )
-  }
-  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false
-  const rightFields = right as Record<string, unknown>
-  const fields = Object.entries(left)
-  return (
-    fields.length === Object.keys(right).length &&
-    fields.every(
-      ([key, value]) =>
-        Object.prototype.hasOwnProperty.call(right, key) && sameValue(value, rightFields[key]),
-    )
-  )
-}
-
-export function comparePerspectiveFacts(
-  left: readonly ComparableFact[],
-  right: readonly ComparableFact[],
-): PerspectiveDifference[] {
-  const leftByKey = new Map(left.map((fact) => [assertionKey(fact), fact]))
-  const rightByKey = new Map(right.map((fact) => [assertionKey(fact), fact]))
-  const keys = new Set([...leftByKey.keys(), ...rightByKey.keys()])
-  const differences: PerspectiveDifference[] = []
-
-  for (const key of keys) {
-    const leftFact = leftByKey.get(key)
-    const rightFact = rightByKey.get(key)
-    const fact = leftFact ?? rightFact!
-    if (
-      leftFact &&
-      rightFact &&
-      sameValue(leftFact.value, rightFact.value) &&
-      leftFact.assessment === rightFact.assessment
-    )
-      continue
-
-    differences.push({
-      subjectId: fact.subjectId,
-      subjectType: fact.subjectType,
-      predicate: fact.predicate,
-      dimension: 'BELIEF',
-      leftValue: leftFact ? leftFact.value : null,
-      rightValue: rightFact ? rightFact.value : null,
-      differenceType: !leftFact
-        ? 'RIGHT_ONLY'
-        : !rightFact
-          ? 'LEFT_ONLY'
-          : sameValue(leftFact.value, rightFact.value)
-            ? 'CONFIDENCE_GAP'
-            : 'CONTRADICTION',
-    })
-  }
-  return differences
 }

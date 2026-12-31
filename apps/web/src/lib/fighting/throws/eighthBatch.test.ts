@@ -1,21 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { beginFight, createFight, performThrow, tickFight } from '../engine'
-import { createFightEnvironment } from '../fightEnvironment'
-import { confirmedThrow } from '../throwCinematic'
-import { buildFightFigure } from '../fighterFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { beginFight, createFight, performThrow, tickFight } from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import { introBodyMotion } from '../presentation/introMotion'
-import { fightGroundContact, lowestBodyHeight } from '../fightGroundContact'
+import { fightGroundContact, lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import { throwBodyPosition, thrownVisualFighter } from '../throwCinematicMotion'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { createPreparationScene } from '../preparationScene'
-import { createVoconteDoorScene } from '../voconteDoorScene'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
+import { createVoconteDoorScene } from '@black-whale/clash/voconteDoorScene'
 import { createLsdfScene } from '../lsdfScene'
 import { createThrowSignatureScene } from './scene'
 import { prepareEighth } from '../../../../ui-tests/fighting-throws/eighthPreparation'
-import type { PadailleTool } from '../padailleWeapon'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from '../types'
+import type { PadailleTool } from '@black-whale/clash/padailleWeapon'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 const ids = ['padaille', 'sayird', 'terebellum', 'voconte', 'yokotani'] as const
 const glow = (color: number, opacity = 1) => new THREE.MeshBasicMaterial({ color, opacity })

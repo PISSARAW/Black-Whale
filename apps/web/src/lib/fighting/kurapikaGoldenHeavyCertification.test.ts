@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { bodyPlan } from './fightBodyMotion'
-import { addPoses, FIGHT_JOINTS } from './fightPose'
-import { sampleTimeline } from './keyPoseTimeline'
-import { KURAPIKA_GOLDEN_HEAVY_TIMELINE } from './keyPosesKurapikaGoldenHeavy'
-import { KURAPIKA_GOLDEN_HEAVY } from './kurapikaGoldenHeavy'
+import { createFightState } from '@black-whale/clash/fightState'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { addPoses, FIGHT_JOINTS } from '@black-whale/clash/fightPose'
+import { sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { KURAPIKA_GOLDEN_HEAVY_TIMELINE } from '@black-whale/clash/keyPosesKurapikaGoldenHeavy'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
 import {
   goldenHeavyCertificationCases,
   goldenHeavyCertificationDrawCount,
   goldenHeavyReviewSeconds,
 } from './kurapikaGoldenHeavyCertification'
-import { kurapikaGoldenHeavyOutcomePose } from './kurapikaGoldenHeavyOutcome'
-import { kurapikaGoldenHeavySupport } from './kurapikaGoldenHeavySupport'
+import { kurapikaGoldenHeavyOutcomePose } from '@black-whale/clash/kurapikaGoldenHeavyOutcome'
+import { kurapikaGoldenHeavySupport } from '@black-whale/clash/kurapikaGoldenHeavySupport'
 
 const frames = KURAPIKA_GOLDEN_HEAVY.frames
 

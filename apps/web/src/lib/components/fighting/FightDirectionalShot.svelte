@@ -1,6 +1,6 @@
 <script lang="ts">
   import { directionalComboShot } from '$lib/fighting/directionalComboCamera'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let intensity: number
   $: shot = intensity > 0 ? directionalComboShot(state) : undefined

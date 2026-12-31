@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { humanHandRig, type HumanHandPose } from '$lib/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
 import { ease, type Actor } from '../succession-opening/onirique/sets'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 import { box } from '../succession-opening/stage'
 
 export function reach(

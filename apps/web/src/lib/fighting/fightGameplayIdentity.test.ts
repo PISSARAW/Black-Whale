@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { createFightState } from './fightState'
-import { movesetFor } from './movesets'
-import type { ArcadeFighter, MoveSlot } from './types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { createFightState } from '@black-whale/clash/fightState'
+import { movesetFor } from '@black-whale/clash/movesets'
+import type { ArcadeFighter, MoveSlot } from '@black-whale/clash/types'
 
 const glow = (color: number, opacity = 1) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })
@@ -43,15 +43,7 @@ describe('P19 gameplay-camera identity lock', () => {
       expect(part.geometry).toBe(duplicate.geometry)
       expect(part.geometry.userData.gameplayIdentity).toBe(true)
     }
-    expect(first.root.getObjectByName('kurapika-camera-lock-left')?.parent?.name).toBe(
-      'kurapika-head',
-    )
-    expect(first.root.getObjectByName('kurapika-camera-lapel-left')?.parent?.name).toBe('torso')
-    expect(first.root.getObjectByName('kurapika-camera-chain-band')?.parent?.name).toBe(
-      'hand-right',
-    )
-    for (const side of ['left', 'right'])
-      expect(first.root.getObjectByName(`kurapika-jacket-seam-${side}`)?.parent?.name).toBe('torso')
+    expectAttachments(first.root)
   })
 
   it('retains a three-pixel major axis through all physical attacks and both facings', () => {
@@ -123,4 +115,12 @@ function projectedMajorAxis(part: THREE.Object3D, camera: THREE.Camera): number 
   const height =
     (Math.max(...points.map((point) => point.y)) - Math.min(...points.map((p) => p.y))) * 280
   return Math.max(width, height)
+}
+
+function expectAttachments(root: THREE.Object3D) {
+  expect(root.getObjectByName('kurapika-camera-lock-left')?.parent?.name).toBe('kurapika-head')
+  expect(root.getObjectByName('kurapika-camera-lapel-left')?.parent?.name).toBe('torso')
+  expect(root.getObjectByName('kurapika-camera-chain-band')?.parent?.name).toBe('hand-right')
+  for (const side of ['left', 'right'])
+    expect(root.getObjectByName(`kurapika-jacket-seam-${side}`)?.parent?.name).toBe('torso')
 }

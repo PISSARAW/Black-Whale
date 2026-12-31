@@ -1,5 +1,5 @@
-import { fightAcceptsCommands } from '$lib/fighting/fightOutcome'
-import type { FightState } from '$lib/fighting/types'
+import { fightAcceptsCommands } from '@black-whale/clash/fightOutcome'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Input attempts belong to the next simulated frame; focus/reset discards them. */
 export function createQueuedFightActions() {

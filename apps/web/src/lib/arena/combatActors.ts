@@ -1,14 +1,14 @@
 import type { FighterState } from '../combat/types'
-import type { FighterDefinition } from '../fighting/types'
+import type { FighterDefinition } from '@black-whale/clash/types'
 import type { Apparition } from '../tour/apparitions'
-import type { HumanExpression } from '../tour/humanAppearance'
+import type { HumanExpression } from '@black-whale/scene-kit/tour/humanAppearance'
 import type { ArenaCombatMotion } from './presentation'
 
 interface OpponentActorOptions {
   fighter: FighterDefinition
   state: FighterState
   motion: ArenaCombatMotion
-  contact?: import('../tour/humanContact').HumanContact
+  contact?: import('@black-whale/scene-kit/tour/humanContact').HumanContact
   intentVisible: boolean
   ground: number
   spaceId: string

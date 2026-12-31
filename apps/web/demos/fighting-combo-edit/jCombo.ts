@@ -1,17 +1,17 @@
-import { beginFight, createFight, performMove, tickFight } from '../../src/lib/fighting/engine'
-import { prepareCombatRoute, type CombatRouteSetup } from '../../src/lib/fighting/combatRouteSetup'
-import { WAKEUP_LESSONS } from '../../src/lib/fighting/wakeupLessons'
-import { fighterDefinition } from '../../src/lib/fighting/roster'
-import { moveById, moveForSlot } from '../../src/lib/fighting/movesets'
-import { auraConcentration } from '../../src/lib/fighting/nenConcentration'
-import type { DirectionalEnding } from '../../src/lib/fighting/directionalChain'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { prepareCombatRoute, type CombatRouteSetup } from '@black-whale/clash/combatRouteSetup'
+import { WAKEUP_LESSONS } from '@black-whale/clash/wakeupLessons'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { moveById, moveForSlot } from '@black-whale/clash/movesets'
+import { auraConcentration } from '@black-whale/clash/nenConcentration'
+import type { DirectionalEnding } from '@black-whale/clash/directionalChain'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightNenZone,
   type FightState,
   type FighterId,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 export interface ComboImpact {
   at: number
@@ -140,6 +140,19 @@ class Take {
   }
 }
 
+function tryKo(base: Take, action: 'heavy' | 'light', delay: number): Take | null {
+  const take = base.clone()
+  take.focus = {}
+  take.tick(delay)
+  const before = take.state.player.attack
+  take.press({ aura: true }, { key: action === 'heavy' ? 'Ko K' : 'Ko J', technique: 'ko', action })
+  const started = take.state.player.attack
+  if (!started || started === before || !started.auraCharged) return null
+  for (let i = 0; i < 50 && take.impacts.length < 4; i++) take.tick()
+  if (take.impacts.length === 4 && take.impacts[3].hits >= 4) return take
+  return null
+}
+
 /**
  * A Ko strike only follows when the engine lets it connect: a Ko on the first J is a
  * critical knockdown that ends the chain, so Ko is tried after the directional finish.
@@ -147,18 +160,8 @@ class Take {
 function koFollowUp(base: Take): Take | null {
   for (const action of ['heavy', 'light'] as const)
     for (let delay = 0; delay < 40; delay += 2) {
-      const take = base.clone()
-      take.focus = {}
-      take.tick(delay)
-      const before = take.state.player.attack
-      take.press(
-        { aura: true },
-        { key: action === 'heavy' ? 'Ko K' : 'Ko J', technique: 'ko', action },
-      )
-      const started = take.state.player.attack
-      if (!started || started === before || !started.auraCharged) continue
-      for (let i = 0; i < 50 && take.impacts.length < 4; i++) take.tick()
-      if (take.impacts.length === 4 && take.impacts[3].hits >= 4) return take
+      const take = tryKo(base, action, delay)
+      if (take) return take
     }
   return null
 }
@@ -169,6 +172,16 @@ const FINISH_SLOT = {
   close: 'backHeavy',
   carry: 'forwardHeavy',
 } as const
+
+function finishRecovery(final: Take) {
+  final.focus = {}
+  for (let i = 0; i < 170; i++) {
+    final.tick()
+    const p = final.state.player
+    if (i > 46 && !p.attack && final.state.opponent.y <= 0 && final.state.opponent.hitStun === 0)
+      break
+  }
+}
 
 /** J (Ko) → J (Ryu) → direction + J (Ryu), entered through performMove like a player. */
 export function jCombo(id: FighterId, ending: DirectionalEnding, opponent?: FighterId): ComboClip {
@@ -196,13 +209,7 @@ export function jCombo(id: FighterId, ending: DirectionalEnding, opponent?: Figh
   take.waitHits(3)
   const extended = koFollowUp(take)
   const final = extended ?? take
-  final.focus = {}
-  for (let i = 0; i < 170; i++) {
-    final.tick()
-    const p = final.state.player
-    if (i > 46 && !p.attack && final.state.opponent.y <= 0 && final.state.opponent.hitStun === 0)
-      break
-  }
+  finishRecovery(final)
   const concentration = final.states.map((s) => auraConcentration(s.player)?.technique)
   const start = Math.max(0, final.presses[0].at - 8)
   const shift = <T extends { at: number }>(list: T[]) =>

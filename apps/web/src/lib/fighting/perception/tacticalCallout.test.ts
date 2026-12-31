@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { rememberBodyHit } from '../bodyMemory'
-import { createFightState } from '../fightState'
-import type { FightImpact } from '../types'
+import { rememberBodyHit } from '@black-whale/clash/bodyMemory'
+import { createFightState } from '@black-whale/clash/fightState'
+import type { FightImpact } from '@black-whale/clash/types'
 import { resolveImpactCallout } from './tacticalCallout'
 
 function makeImpact(overrides: Partial<FightImpact> = {}): FightImpact {

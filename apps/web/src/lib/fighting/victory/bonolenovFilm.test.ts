@@ -1,10 +1,10 @@
 import { expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createFight } from '../engine'
-import { buildFightFigure } from '../fighterFigure'
-import { defaultFightComfort } from '../fightComfort'
-import { emptyBattleCantabile } from '../battleCantabileTypes'
-import type { FightState } from '../types'
+import { createFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { emptyBattleCantabile } from '@black-whale/clash/battleCantabileTypes'
+import type { FightState } from '@black-whale/clash/types'
 import { createVictoryRenderer } from './renderer'
 import { selectVictory } from './catalogue'
 import { createBonolenovFatalityFilm } from '../../../../demos/fighting-showcase/bonolenovFatalityFilm'
@@ -53,23 +53,17 @@ it.each(['franklin', 'biscuit'] as const)(
     })
     const dispose = [...shared].map((geometry) => vi.spyOn(geometry, 'dispose'))
     let impactX = 0
-    try {
-      for (const age of [0, 27, 66, 148, 204, 288, 374, 395, 396, 404, 412, 425, 456, 540]) {
-        const restore = renderer.apply({
-          state,
-          models,
-          comfort: defaultFightComfort(),
-          frame: { ...selectVictory(state)!, active: true, elapsed: age / 60 },
-        })!
-        const audit = scene.userData.bonolenovVictory
-        const costume = scene.getObjectByName('bonolenov-victory-prologue')!
-        const spear = costume.getObjectByName('bonolenov-prologue-spear')!
-        const dust = scene
-          .getObjectByName('bonolenov-last-movement')!
-          .children.at(-1) as THREE.InstancedMesh
-        const imprint = scene.getObjectByName('bonolenov-sunken-slabs')!
-        const bandages = models.player.getObjectByName('signature-bandages')!
-        const nativeSpear = models.player.getObjectByName('bonolenov-prologue-spear')
+    function expectShot(age: number) {
+      const audit = scene.userData.bonolenovVictory
+      const costume = scene.getObjectByName('bonolenov-victory-prologue')!
+      const spear = costume.getObjectByName('bonolenov-prologue-spear')!
+      const dust = scene
+        .getObjectByName('bonolenov-last-movement')!
+        .children.at(-1) as THREE.InstancedMesh
+      const imprint = scene.getObjectByName('bonolenov-sunken-slabs')!
+      const bandages = models.player.getObjectByName('signature-bandages')!
+      const nativeSpear = models.player.getObjectByName('bonolenov-prologue-spear')
+      function expectCostume() {
         expect(bandages.visible).toBe(age < 12 || age >= 241)
         if (nativeSpear) expect(nativeSpear.visible).toBe(false)
         if (age >= 12 && age < 204) {
@@ -79,6 +73,40 @@ it.each(['franklin', 'biscuit'] as const)(
             target === 'biscuit' && age < 106,
           )
         }
+      }
+      function expectContact() {
+        expect(audit.shot).toBe('impact')
+        const head = models.opponent.getObjectByName('face-mouth')!.parent!
+        const look = head.getWorldPosition(new THREE.Vector3())
+        const sphere = scene.getObjectByName('bonolenov-victory-jupiter')!
+        const contact = new THREE.Vector3().fromArray(audit.contact)
+        sphere.updateWorldMatrix(true, false)
+        const ray = new THREE.Raycaster(
+          contact.clone().add(new THREE.Vector3(1, 0, 0)),
+          new THREE.Vector3(-1, 0, 0),
+        )
+        expect(ray.intersectObject(sphere)[0]?.point.distanceTo(contact)).toBeLessThan(0.003)
+        const fromCamera = new THREE.Raycaster(
+          camera.position,
+          look.clone().sub(camera.position).normalize(),
+          0,
+          camera.position.distanceTo(look),
+        )
+        const sightline = fromCamera.intersectObject(sphere)
+        expect(
+          sightline,
+          JSON.stringify({
+            look: look.toArray(),
+            centre: audit.centre,
+            camera: camera.position.toArray(),
+            radius: audit.surfaceRadius,
+            contact: audit.contact,
+          }),
+        ).toHaveLength(0)
+        expect(audit.crushed).toBe(0)
+        impactX = audit.rivalX
+      }
+      function expectApproach() {
         if (age === 204) expect(audit.surfaceRadius).toBe(0)
         if (age === 288) expect(models.player.visible).toBe(false)
         if (age === 374) expect(audit.shot).toBe('last-step')
@@ -87,48 +115,30 @@ it.each(['franklin', 'biscuit'] as const)(
           expect(audit.shot).toBe('impact')
           expect(models.opponent.position.z).toBeGreaterThan(0.2)
         }
-        if (age === 396) {
-          expect(audit.shot).toBe('impact')
-          const head = models.opponent.getObjectByName('face-mouth')!.parent!
-          const look = head.getWorldPosition(new THREE.Vector3())
-          const sphere = scene.getObjectByName('bonolenov-victory-jupiter')!
-          const contact = new THREE.Vector3().fromArray(audit.contact)
-          sphere.updateWorldMatrix(true, false)
-          const ray = new THREE.Raycaster(
-            contact.clone().add(new THREE.Vector3(1, 0, 0)),
-            new THREE.Vector3(-1, 0, 0),
-          )
-          expect(ray.intersectObject(sphere)[0]?.point.distanceTo(contact)).toBeLessThan(0.003)
-          const fromCamera = new THREE.Raycaster(
-            camera.position,
-            look.clone().sub(camera.position).normalize(),
-            0,
-            camera.position.distanceTo(look),
-          )
-          const sightline = fromCamera.intersectObject(sphere)
-          expect(
-            sightline,
-            JSON.stringify({
-              look: look.toArray(),
-              centre: audit.centre,
-              camera: camera.position.toArray(),
-              radius: audit.surfaceRadius,
-              contact: audit.contact,
-            }),
-          ).toHaveLength(0)
-          expect(audit.crushed).toBe(0)
-          impactX = audit.rivalX
-        }
-        if (age > 396) expect(audit.rivalX).toBe(impactX)
-        if (age === 412)
-          expect([audit.shot, imprint.visible, dust.count]).toEqual(['floor', true, 0])
-        if (age === 425) expect(dust.count).toBeGreaterThan(0)
-        if (age === 540)
-          expect([models.player.visible, costume.visible, imprint.visible]).toEqual([
-            true,
-            false,
-            true,
-          ])
+      }
+      expectCostume()
+      expectApproach()
+      if (age === 396) expectContact()
+      if (age > 396) expect(audit.rivalX).toBe(impactX)
+      if (age === 412) expect([audit.shot, imprint.visible, dust.count]).toEqual(['floor', true, 0])
+      if (age === 425) expect(dust.count).toBeGreaterThan(0)
+      if (age === 540)
+        expect([models.player.visible, costume.visible, imprint.visible]).toEqual([
+          true,
+          false,
+          true,
+        ])
+      return nativeSpear
+    }
+    try {
+      for (const age of [0, 27, 66, 148, 204, 288, 374, 395, 396, 404, 412, 425, 456, 540]) {
+        const restore = renderer.apply({
+          state,
+          models,
+          comfort: defaultFightComfort(),
+          frame: { ...selectVictory(state)!, active: true, elapsed: age / 60 },
+        })!
+        const nativeSpear = expectShot(age)
         restore()
         expect(scene.children).toEqual([scenery, models.player, models.opponent])
         expect(scene.userData.bonolenovVictory).toBeUndefined()

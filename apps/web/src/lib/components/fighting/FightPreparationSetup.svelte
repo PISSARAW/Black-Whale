@@ -1,17 +1,17 @@
 <script lang="ts">
   import { page } from '$app/stores'
-  import { createFightState } from '$lib/fighting/fightState'
+  import { createFightState } from '@black-whale/clash/fightState'
   import FightInjurySetup from './FightInjurySetup.svelte'
   import FightDoorSetup from './FightDoorSetup.svelte'
   import FightHinrighKitSetup from './FightHinrighKitSetup.svelte'
   import { SCENARIO_RESOURCES } from '$lib/fighting/preparationResources'
-  import { EMPTY_PREPARATION } from '$lib/fighting/preparationWorld'
+  import { EMPTY_PREPARATION } from '@black-whale/clash/preparationWorld'
   import { REQUIREMENT_LABELS } from '$lib/fighting/preparationPresentation'
-  import { preparationCheck } from '$lib/fighting/preparationRequirements'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
-  import type { FightPreparation, PreparationResource } from '$lib/fighting/preparationTypes'
-  import type { FighterId, FightSide } from '$lib/fighting/types'
+  import { preparationCheck } from '@black-whale/clash/preparationRequirements'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
+  import type { FightPreparation, PreparationResource } from '@black-whale/clash/preparationTypes'
+  import type { FighterId, FightSide } from '@black-whale/clash/types'
 
   export let environment: FightEnvironment
   export let player: FighterId

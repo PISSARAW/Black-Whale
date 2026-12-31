@@ -20,7 +20,7 @@ import { boarding } from './boarding'
 import { buildDoorDetails } from '../../tour/doorView'
 import { disposeBanquetDetails } from '../../tour/banquetDetailBuilder'
 import type { Point } from './metres'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { smooth } from '../urban/approach'
 
 function walkable(plan: TierPlan) {

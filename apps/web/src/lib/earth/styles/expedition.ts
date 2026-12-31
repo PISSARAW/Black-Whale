@@ -1,8 +1,5 @@
 import { track } from '../journey/sail'
-import {
-  offshoreRing,
-  onward,
-} from '../../../../../../packages/canon-compiler/src/geography/atlas/voyage'
+import { offshoreRing, onward } from '@black-whale/canon-compiler/atlas/voyage'
 import { corridors } from '../journey/corridors'
 import type { Atlas } from '../types'
 import type { Project } from '../sphere'

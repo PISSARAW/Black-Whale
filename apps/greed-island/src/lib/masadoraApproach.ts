@@ -1,4 +1,4 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 export const masadoraTrailTrees = [
   { center: { x: 118.75, y: 318.8 }, height: 3.8 },

@@ -5,7 +5,7 @@
  * so no import outside this folder changes. Pure declarations — the pieces it
  * is built from, and the empty value, live in `worldPieces.ts`.
  */
-import type { Vec2, Structure } from '../types'
+import type { Vec2, Structure } from '@black-whale/scene-kit/tour/types'
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
 import type { TourEyeMode, TourDoubleMode, TourOwlMode } from './modes'
 import type { Decipher, Fabrication } from '../decipher'

@@ -26,7 +26,7 @@ import { dogmanStreet, troupeMonitor, wangArchive } from './tourRemoteCast'
 import { remoteWitness, spectatorRooms } from './tourWitnessRooms'
 import { makeGyoPlate } from './tourGyo'
 import { performanceCaption, setPerformance } from './tourPerformance'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 type View = [string, Point, Point, number, Point?]
 const ambienceViews: Record<number, View> = {

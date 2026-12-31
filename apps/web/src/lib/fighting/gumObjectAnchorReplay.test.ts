@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { executeReplayPacket } from './fightReplayCommands'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
-import { packReplayInput } from './fightReplayInput'
-import { gumObjectAnchorAi } from './gumObjectAnchorAi'
-import { canAttachGumObject, gumObjectAnchors } from './gumObjectAnchors'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { ReplayPacket } from './fightReplayTypes'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { gumObjectAnchorAi } from '@black-whale/clash/gumObjectAnchorAi'
+import { canAttachGumObject, gumObjectAnchors } from '@black-whale/clash/gumObjectAnchors'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 function duel(): FightState {
   const base = beginFight(
@@ -42,15 +42,18 @@ describe('object attachments through real AI and replay commands', () => {
       expect(after).not.toBe(state)
       packet([0, 0, 0, [panelReplayCommand(state, after)]])
     }
+    function approachCrate() {
+      const walking = packReplayInput({ ...EMPTY_INPUT, right: true })
+      for (let index = 0; index < 40; index++) packet([1 / 60, 0, walking, []])
+      const jumping = packReplayInput({ ...EMPTY_INPUT, right: true, jump: true })
+      for (let index = 0; index < 240 && state.player.x < 59.5; index++)
+        packet([1 / 60, jumping, 0, []])
+      for (let index = 0; index < 100 && state.player.y > 0; index++) packet([1 / 60, 0, 0, []])
+    }
     command('player', { action: 'gum-anchor-attach', target: 'arena:crate:34' })
     command('opponent', { action: 'gum-anchor-attach', target: 'arena:crate:66' })
     for (let index = 0; index < 20; index++) packet([1 / 60, 0, 0, []])
-    const walking = packReplayInput({ ...EMPTY_INPUT, right: true })
-    for (let index = 0; index < 40; index++) packet([1 / 60, 0, walking, []])
-    const jumping = packReplayInput({ ...EMPTY_INPUT, right: true, jump: true })
-    for (let index = 0; index < 240 && state.player.x < 59.5; index++)
-      packet([1 / 60, jumping, 0, []])
-    for (let index = 0; index < 100 && state.player.y > 0; index++) packet([1 / 60, 0, 0, []])
+    approachCrate()
     const secondCrate = 'arena:crate:66'
     for (let index = 0; index < 100 && !canAttachGumObject(state, 'player', secondCrate); index++) {
       const towardCrate = packReplayInput({

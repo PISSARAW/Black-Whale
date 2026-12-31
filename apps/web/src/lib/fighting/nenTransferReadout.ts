@@ -1,5 +1,5 @@
-import { ZONE_NAMES } from './nenCombat/reading'
-import type { ArcadeFighter } from './types'
+import { ZONE_NAMES } from '@black-whale/clash/nenCombat/reading'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 /** Private destination, never inferred from the last saved distribution. */
 export function nenTransferReadout(fighter: ArcadeFighter, language: 'fr' | 'en') {

@@ -1,4 +1,4 @@
-import type { Structure, Vec2 } from './types'
+import type { Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const CASINO_SPACE = 'tier-1-vip-casino'
 export const CASINO_APPROACH = 'tier-1-vvip-casino-approach'

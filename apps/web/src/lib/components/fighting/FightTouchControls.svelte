@@ -9,9 +9,9 @@
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
   import { moveInputHint } from '$lib/fighting/fightControlHints'
   import { fightSpecialPresentation } from '$lib/fighting/fightSpecialPresentation'
-  import { moveForSlot, movesetFor } from '$lib/fighting/movesets'
-  import { projectileProfile } from '$lib/fighting/projectiles'
-  import type { AttackKind, FightInput, FightState } from '$lib/fighting/types'
+  import { moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+  import { projectileProfile } from '@black-whale/clash/projectiles'
+  import type { AttackKind, FightInput, FightState } from '@black-whale/clash/types'
   import './fightTouchControls.css'
   export let state: FightState
   export let onMoves: (() => void) | undefined = undefined

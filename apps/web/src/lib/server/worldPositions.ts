@@ -1,4 +1,4 @@
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { deckNote } from './deckReview'
 import { shipMoments } from './shipMoments'
 import { synchronizedPositions } from './synchronizedPositions'

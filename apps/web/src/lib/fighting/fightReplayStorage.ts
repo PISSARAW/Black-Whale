@@ -1,4 +1,4 @@
-import type { SavedFightReplay } from './fightReplayTypes'
+import type { SavedFightReplay } from '@black-whale/clash/fightReplayTypes'
 import { decodeFightReplay } from './fightReplayCodec'
 
 const DATABASE = 'black-whale-fighting-replays'

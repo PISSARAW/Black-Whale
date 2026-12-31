@@ -1,8 +1,8 @@
 import { render } from 'svelte/server'
 import { expect, it, vi } from 'vitest'
 import FightNenReadout from '../components/fighting/FightNenReadout.svelte'
-import { createFightState } from './fightState'
-import { focusNenZone } from './nenAdvanced'
+import { createFightState } from '@black-whale/clash/fightState'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

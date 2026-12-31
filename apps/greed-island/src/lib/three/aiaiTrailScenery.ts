@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { aiaiTrailTrees } from '../aiaiPromenade'
-import { aiaiPromenadeGate, aspect } from '../geography'
-import { atlasKit } from './atlasKit'
+import { aiaiPromenadeGate, aspect } from '@black-whale/island-kit/geography'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { worldPoint } from './terrainSurface'
 
 const foliage = ['#586c43', '#6f7a4c', '#687e54', '#536749']

@@ -8,9 +8,9 @@ import {
   playSignatureCombo,
   type SignatureDummy,
 } from '../../src/lib/fighting/signatureComboRunner'
-import { tickFight } from '../../src/lib/fighting/engine'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { EMPTY_INPUT, type FightState, type FighterId } from '../../src/lib/fighting/types'
+import { tickFight } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 /** One recorded demonstration: every simulated frame and the step attempted on it. */
 export interface SignatureClip {

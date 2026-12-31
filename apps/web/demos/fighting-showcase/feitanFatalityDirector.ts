@@ -1,7 +1,7 @@
 import { ContinuousDirector } from './continuousDirector'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FightSide, FightState, MoveSlot } from '../../src/lib/fighting/types'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FightSide, FightState, MoveSlot } from '@black-whale/clash/types'
 
 export class FeitanFatalityDirector extends ContinuousDirector {
   execute(side: FightSide, slot: MoveSlot, charged = false) {

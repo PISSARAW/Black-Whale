@@ -9,7 +9,7 @@ import {
 } from '../apps/web/src/lib/fighting/commandQualification'
 import { referenceSources } from './combat-reference-files'
 import { probeRecoveryLink } from '../apps/web/src/lib/fighting/linkQualification'
-import { REPLAY_RULESET } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import { REPLAY_RULESET } from '../packages/clash/src/lib/fighting/fightReplayTypes'
 
 const output = resolve(
   process.env.CLASH_QUALIFICATION_OUTPUT ?? 'output/clash-command-qualification',

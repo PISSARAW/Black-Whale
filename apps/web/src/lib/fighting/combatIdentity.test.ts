@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { combatIdentityOf, combatMindControlsBody } from './combatIdentity'
-import { captureDolphinAura } from './dolphinAura'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { combatIdentityOf, combatMindControlsBody } from '@black-whale/clash/combatIdentity'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
 
 describe('combat identity graph', () => {
   it('separates body, mind, Nen and Hatsu ownership for execution adapters', () => {

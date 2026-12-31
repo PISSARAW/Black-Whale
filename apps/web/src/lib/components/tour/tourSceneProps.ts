@@ -1,63 +1,63 @@
-import TourSceneFallback from './TourSceneFallback.svelte'
-import { type ComponentProps } from 'svelte'
-import {
-  type NenTechnique,
-  type NenTechniqueAction,
-  type NenTechniqueState,
-} from '@black-whale/nen-engine'
+import type TourSceneFallback from './TourSceneFallback.svelte'
+import type { ComponentProps } from 'svelte'
+import type { NenTechnique, NenTechniqueAction, NenTechniqueState } from '@black-whale/nen-engine'
 import type { Ship } from '$lib/tour/blueprint'
-import { type TourWorld } from '$lib/tour/hatsu'
-import { type Apparition, type TourFlash } from '$lib/tour/apparitions'
-import { type GrimmelPossession } from '$lib/tour/grimmel'
-import { type EyeFeed } from '$lib/tour/morena'
+import type { TourWorld } from '$lib/tour/hatsu'
+import type { Apparition, TourFlash } from '$lib/tour/apparitions'
+import type { GrimmelPossession } from '$lib/tour/grimmel'
+import type { EyeFeed } from '$lib/tour/morena'
 import type { ConcertPerformance } from '$lib/tour/melodyConcert'
 import type { LaplaceTimeline } from '$lib/tour/laplaceTimeline'
-import { type TourDetailTag } from '$lib/tour/detailTag'
-import { type ThirdPersonCamera } from './TourCameraPlacement'
-import { type ConvertHandsCast } from '$lib/tour/ConvertHandsGesture'
-import { type GhostwriterCue } from '$lib/tour/LovelyGhostwriterView'
-import { type SkillHunterPropCue } from '$lib/tour/SkillHunterPropView'
-import { type GalleryFakeCast } from '$lib/tour/galleryFake'
-import { type WalkPose } from '$lib/tour/walkPose'
-import type { GangwayPresentation } from '$lib/tour/gangwayLockdownView'
-import { type ShipHour } from '$lib/tour/hour'
-import { type RoomDetailMode } from '$lib/tour/TierView'
-import { type NenOutcome } from '$lib/tour/nenPress'
+import type { ThirdPersonCamera } from './TourCameraPlacement'
+import type { ConvertHandsCast } from '$lib/tour/ConvertHandsGesture'
+import type { GhostwriterCue } from '$lib/tour/LovelyGhostwriterView'
+import type { SkillHunterPropCue } from '$lib/tour/SkillHunterPropView'
+import type { GalleryFakeCast } from '$lib/tour/galleryFake'
+import type { WalkPose } from '$lib/tour/walkPose'
+import type { ShipHour } from '$lib/tour/hour'
+import type { RoomDetailMode } from '$lib/tour/TierView'
+import type { NenOutcome } from '$lib/tour/nenPress'
 import type { NenCauseEntry } from '$lib/tour/nenFeedback'
-import type { Link, Space, Structure, Vec2, WallSegment } from '$lib/tour/types'
-export interface Props {
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
+import type { SceneOutputs, JumpView } from './tourSceneBindings'
+
+export interface WalkSettings {
   ship: Ship
-  /** The deck being walked. Two-way: stairs change it from inside. */
-  tierId: string
-  /** The space the visitor currently stands in. */
-  currentSpace?: Space | null
-  availableLink?: { link: Link; to: string } | null
   deckTransitions?: boolean
-  /** Whether the chapter 419 gangway is currently extended. */
-  retractableGangwayOpen?: boolean
   gangwayLockdown?: boolean
-  gangwayPresentation?: GangwayPresentation
   guidedRoute?: boolean
-  /** Set to jump the visitor somewhere; cleared once honoured. */
-  jumpTo?: string | null
+  /** Live eye displacement owned by a game, such as an Arena jump arc. */
+  eyeHeightOffset?: number
+  /** Presentation-only yaw and pitch impulse owned by the active game. */
+  cameraImpulse?: Vec2
+  /** Optional shoulder camera owned by a game layered over the walk. */
+  thirdPerson?: ThirdPersonCamera | null
+  onWalkPose?: (pose: WalkPose) => void
+  /** Freezes movement and scene shortcuts while a modal owned by the page is open. */
+  inputDisabled?: boolean
+  movementDisabled?: boolean
   /**
-   * Where in that space to land, for the one arrival that has a point rather
-   * than a room: Halkenburg's arrow puts the visitor where it fell.
+   * Where the visitor has sat down, if they have.
+   *
+   * The walk is a walk, and one thing aboard is not: Morena's game is played
+   * sitting at a table opposite the person dealing it. Sat down, the legs
+   * stop answering — no keys, no stick, no stairs — and the head keeps
+   * looking around, which is the whole of what a seated body still does. The
+   * eye drops to `eye` metres above the deck, because a chair is the reason
+   * the table is at chin height.
+   *
+   * `null` everywhere else, and the walk is unchanged by it.
    */
-  jumpAt?: Vec2 | null
-  /** Optional facing for a jump owned by a game rather than a doorway. */
-  jumpHeading?: number | null
-  /** Optional vertical angle for a jump authored from a manga panel. */
-  jumpPitch?: number | null
-  /** Optional camera height for an aerial manga plan. */
-  jumpEyeHeight?: number | null
-  jumpCameraDistance?: number | null
-  /** Published rooms to draw when an aerial plan excludes inferred connectors. */
-  jumpVisibleSpaceIds?: readonly string[] | null
-  /** Whether the pointer is captured, so the page can say how to get out. */
-  engaged?: boolean
-  /** Whether the walk is being driven by touch. */
-  touch?: boolean
+  seated?: { at: Vec2; heading: number; eye: number } | null
+  /** Moving solids supplied by a game layered over the walk. */
+  collisionWalls?: WallSegment[]
+  /** Mode-owned injury or boost applied to ordinary walking pace. */
+  drive?: import('./sceneDrive').SceneDrive
+  paceMultiplier?: number
+  staggered?: boolean
+}
+
+export interface SceneLabels {
   /** Labels for the on-screen controls a touchscreen gets. */
   touchLabels: { move: string; cast: string }
   /** Labels for silencing and restoring the walk audio. */
@@ -69,18 +69,15 @@ export interface Props {
    * rather than for a key. `null` when there is nothing to take.
    */
   touchUseLabel?: string | null
-  /** Where the visitor stands, for the mini-map. */
-  position?: Vec2
-  /** Which way they face, in radians, for the mini-map cone. */
-  heading?: number
-  /** Vertical camera angle, exposed for games whose reticle targets body height. */
-  lookPitch?: number
-  /** Live eye displacement owned by a game, such as an Arena jump arc. */
-  eyeHeightOffset?: number
-  /** Presentation-only yaw and pitch impulse owned by the active game. */
-  cameraImpulse?: Vec2
-  /** Optional shoulder camera owned by a game layered over the walk. */
-  thirdPerson?: ThirdPersonCamera | null
+  french?: boolean
+  /** Shown while three.js and the first deck are being prepared. */
+  loadingLabel: string
+  /** Shown instead of the walk when the browser cannot give us WebGL. */
+  unsupportedLabel: string
+  fallbackActions?: ComponentProps<typeof TourSceneFallback>['actions']
+}
+
+export interface NenSettings {
   /**
    * What Nen is currently doing to the ship. The scene is the only thing that
    * draws it; `$lib/tour/hatsu` is the only thing that decides it.
@@ -95,13 +92,6 @@ export interface Props {
   /** Lets a mode replace the Tour keyboard vocabulary with its own shared control scheme. */
   keyboardNen?: boolean
   modeKeyboard?: boolean
-  onWalkPose?: (pose: WalkPose) => void
-  laplace?: LaplaceTimeline
-  laplaceAmbush?: boolean
-  /** Freezes movement and scene shortcuts while a modal owned by the page is open. */
-  inputDisabled?: boolean
-  movementDisabled?: boolean
-  concert?: ConcertPerformance
   auraReserve?: number
   receiveEchoes?: (echoes: import('$lib/tour/nenEchoes').Echo[]) => void
   /** Visible-but-disabled principles for modes that intentionally implement a subset. */
@@ -110,6 +100,14 @@ export interface Props {
   onNenChange?: (action: NenTechniqueAction) => NenOutcome
   /** Canonical F delegated to a mode when it is not a scene-object action. */
   onPhysicalNenAction?: () => void
+  nenCauses?: readonly NenCauseEntry[]
+  /** Gyo mode toggle */
+  gyoMode?: boolean
+  /** Whether the visitor's nodes are open. Before that, aura is only a pressure. */
+  awakened?: boolean
+}
+
+export interface CastSettings {
   /**
    * The one technique that is an event rather than a thing, and the count of
    * how many have been cast.
@@ -178,6 +176,74 @@ export interface Props {
   /** Give that order. Called instead of a cast when the wheel lands on it. */
   onOrder?: () => void
   /**
+   * Fired when the visitor takes hold of what is down the reticle.
+   *
+   * A click, or a tap that went nowhere. What it means is entirely the page's:
+   * the scene knows it was card `hand-joker` and nothing whatever about what
+   * playing a Joker does.
+   */
+  onPick?: (id: string) => void
+  /**
+   * Whether a click with the pointer held is a cast.
+   *
+   * It is, on the walk: the reticle is where the aura goes and the mouse is
+   * the only thing pointing anywhere. At Morena's table it is not — the mouse
+   * is how a card is chosen, and a technique spent by a stray click on the
+   * wood would be the game playing itself. F still casts in both places.
+   */
+  castOnClick?: boolean
+  onCast?: (
+    spaceId: string | null,
+    solidId: string | null,
+    hand: 'first' | 'second' | 'third',
+  ) => void
+  /** Standard H-key entry point, separate from clicks and physical F actions. */
+  onHatsu?: (
+    spaceId: string | null,
+    solidId: string | null,
+    hand: 'first' | 'second' | 'third',
+  ) => void
+  /** Exceptional abilities which remain usable after entering Zetsu. */
+  hatsuAllowedInZetsu?: boolean
+  /** Abilities, such as Parallel Future, which cannot be activated before Zetsu. */
+  hatsuRequiresZetsu?: boolean
+  /**
+   * Whether the technique in hand is one that throws a thread.
+   *
+   * Machi's stitches mend, and the walk has nothing torn in it that a visitor
+   * can reach on foot — so what the thread is for here is reaching it: it
+   * takes hold of whatever is down the reticle and pulls. The cast itself
+   * goes through `onCast` exactly as every other one does; this only says
+   * that the walk should also swing.
+   */
+  swings?: boolean
+  /**
+   * Whether the technique in hand pulls its own user along the strand.
+   *
+   * Bungee Gum's propulsion, and the reason it is not `swings`: the gum aimed
+   * at a thing brings the *thing* in, and only the gum aimed at nothing turns
+   * round and brings the visitor. So this rides the same arc Machi's thread
+   * rides — the ship has one way of carrying a body across a gap and there is
+   * no reason to draw a second — but only on the cast with the reticle empty,
+   * which is the one the rules answer with `gum-propulsion`.
+   */
+  propels?: boolean
+  /**
+   * The body the visitor has a filament on, and where it is standing.
+   *
+   * Bungee Gum on a person is a hold in `cast/` rather than `TourWorld.gum` —
+   * the walk keeps what is done to people apart from what is done to the ship
+   * on purpose — so the far end of the strand is handed in rather than looked
+   * up. `null` while nobody is stuck, which is most of the walk.
+   */
+  gumOn?: { spaceId: string; at: Vec2 } | null
+}
+
+export interface RoomSettings {
+  laplace?: LaplaceTimeline
+  laplaceAmbush?: boolean
+  concert?: ConcertPerformance
+  /**
    * Paint the deck in what it is worth as evidence rather than in what its
    * rooms are for: the reveal. It changes nothing about the ship — the same
    * walls, the same solids — only what the surfaces say about themselves.
@@ -185,19 +251,6 @@ export interface Props {
   reveal?: boolean
   /** Context-specific room dressing for a mode that reuses the tour renderer. */
   roomDetailMode?: RoomDetailMode
-  /**
-   * Where the visitor has sat down, if they have.
-   *
-   * The walk is a walk, and one thing aboard is not: Morena's game is played
-   * sitting at a table opposite the person dealing it. Sat down, the legs
-   * stop answering — no keys, no stick, no stairs — and the head keeps
-   * looking around, which is the whole of what a seated body still does. The
-   * eye drops to `eye` metres above the deck, because a chair is the reason
-   * the table is at chin height.
-   *
-   * `null` everywhere else, and the walk is unchanged by it.
-   */
-  seated?: { at: Vec2; heading: number; eye: number } | null
   /**
    * Things to draw that the ship is not holding.
    *
@@ -209,16 +262,8 @@ export interface Props {
   freeCrowd?: boolean
   extras?: Apparition[]
   landingActors?: (tierId: string, spaceId: string) => Apparition[]
-  /** Moving solids supplied by a game layered over the walk. */
-  collisionWalls?: WallSegment[]
   /** Named canonical bodies by room; sound may react without drawing a crowd. */
   roomOccupancy?: Readonly<Record<string, number>>
-  /** Mode-owned injury or boost applied to ordinary walking pace. */
-  drive?: import('./sceneDrive').SceneDrive
-  paceMultiplier?: number
-  nenCauses?: readonly NenCauseEntry[]
-  staggered?: boolean
-  french?: boolean
   /**
    * What a camera the page has put in the room is looking at.
    *
@@ -255,39 +300,20 @@ export interface Props {
    */
   tint?: number | null
   /**
-   * The `id` of the extra down the reticle, mirrored out.
+   * What time it is aboard, at the event the walk is projecting.
    *
-   * The room and the solid are found by walking the floor plan, which is what
-   * a wall is: a line on a deck. A card is not on the deck plan at all — it is
-   * eleven centimetres of table, and the only honest way to ask which one a
-   * seated visitor is looking at is to trace the ray at it. So this is the one
-   * thing in the walk that is picked rather than computed, and only the things
-   * the page marked `pick` are in the running.
+   * Two windows in three hundred and fourteen spaces read this and nothing
+   * else does — an unlit corridor is black at every hour by construction. The
+   * hour itself is not worked out here: it is arbitrated on the server, off
+   * the same voyage clock `/ship` reads, so the sky behind the bay agrees with
+   * the people the same projection put in the rooms. See `$lib/tour/hour`.
    */
-  aimedExtra?: string | null
-  /**
-   * Fired when the visitor takes hold of what is down the reticle.
-   *
-   * A click, or a tap that went nowhere. What it means is entirely the page's:
-   * the scene knows it was card `hand-joker` and nothing whatever about what
-   * playing a Joker does.
-   */
-  onPick?: (id: string) => void
-  /**
-   * Whether a click with the pointer held is a cast.
-   *
-   * It is, on the walk: the reticle is where the aura goes and the mouse is
-   * the only thing pointing anywhere. At Morena's table it is not — the mouse
-   * is how a card is chosen, and a technique spent by a stray click on the
-   * wood would be the game playing itself. F still casts in both places.
-   */
-  castOnClick?: boolean
-  /** The room down the reticle, mirrored out for the read-out. */
-  aimedAt?: Space | null
-  /** The solid down the reticle, for the techniques that work on solids. */
-  aimedSolidAt?: Structure | null
-  /** A sourced visual surface under the reticle; never treated as a movable solid. */
-  aimedDetailAt?: TourDetailTag | null
+  hour?: ShipHour
+  closedVents?: readonly string[]
+  inspectLight?: boolean
+}
+
+export interface ContactSettings {
   /**
    * Fired when the visitor casts on what they are facing.
    *
@@ -310,27 +336,17 @@ export interface Props {
   chainPrisoner?: string | null
   chainTarget?: { sequence: number; id: string } | null
   onChainContact?: (sequence: number, arrived: boolean) => void
+}
+
+export interface GrimmelSettings {
   grimmelActive?: boolean
   grimmelCanCast?: boolean
   grimmelPossession?: GrimmelPossession | null
   grimmelBodyName?: string
   onGrimmelImpact?: (possession: GrimmelPossession) => void
-  fireGrimmel?: (() => void) | null
-  onCast?: (
-    spaceId: string | null,
-    solidId: string | null,
-    hand: 'first' | 'second' | 'third',
-  ) => void
-  /** Standard H-key entry point, separate from clicks and physical F actions. */
-  onHatsu?: (
-    spaceId: string | null,
-    solidId: string | null,
-    hand: 'first' | 'second' | 'third',
-  ) => void
-  /** Exceptional abilities which remain usable after entering Zetsu. */
-  hatsuAllowedInZetsu?: boolean
-  /** Abilities, such as Parallel Future, which cannot be activated before Zetsu. */
-  hatsuRequiresZetsu?: boolean
+}
+
+export interface WorldEvents {
   /** Fired whenever the visitor sets foot in a different space. */
   onArrive?: (spaceId: string | null) => void
   /**
@@ -395,63 +411,20 @@ export interface Props {
    */
   onCoin?: (spaceId: string) => void
   /**
-   * Whether the technique in hand is one that throws a thread.
-   *
-   * Machi's stitches mend, and the walk has nothing torn in it that a visitor
-   * can reach on foot — so what the thread is for here is reaching it: it
-   * takes hold of whatever is down the reticle and pulls. The cast itself
-   * goes through `onCast` exactly as every other one does; this only says
-   * that the walk should also swing.
-   */
-  swings?: boolean
-  /**
-   * Whether the technique in hand pulls its own user along the strand.
-   *
-   * Bungee Gum's propulsion, and the reason it is not `swings`: the gum aimed
-   * at a thing brings the *thing* in, and only the gum aimed at nothing turns
-   * round and brings the visitor. So this rides the same arc Machi's thread
-   * rides — the ship has one way of carrying a body across a gap and there is
-   * no reason to draw a second — but only on the cast with the reticle empty,
-   * which is the one the rules answer with `gum-propulsion`.
-   */
-  propels?: boolean
-  /**
-   * The body the visitor has a filament on, and where it is standing.
-   *
-   * Bungee Gum on a person is a hold in `cast/` rather than `TourWorld.gum` —
-   * the walk keeps what is done to people apart from what is done to the ship
-   * on purpose — so the far end of the strand is handed in rather than looked
-   * up. `null` while nobody is stuck, which is most of the walk.
-   */
-  gumOn?: { spaceId: string; at: Vec2 } | null
-  /**
    * Asked, on the same arrival, where Fugetsu's tunnel comes out — or `null`
    * when the visitor did not step into either of its ends.
    */
   onWorm?: (spaceId: string | null, arrivedFrom: string | null) => string | null
-  /**
-   * What time it is aboard, at the event the walk is projecting.
-   *
-   * Two windows in three hundred and fourteen spaces read this and nothing
-   * else does — an unlit corridor is black at every hour by construction. The
-   * hour itself is not worked out here: it is arbitrated on the server, off
-   * the same voyage clock `/ship` reads, so the sky behind the bay agrees with
-   * the people the same projection put in the rooms. See `$lib/tour/hour`.
-   */
-  hour?: ShipHour
-  /** Shown while three.js and the first deck are being prepared. */
-  loadingLabel: string
-  /** Shown instead of the walk when the browser cannot give us WebGL. */
-  unsupportedLabel: string
-  unavailable?: boolean
-  fallbackActions?: ComponentProps<typeof TourSceneFallback>['actions']
-  /** Optional bindable for capturing the pure canvas */
-  closedVents?: readonly string[]
-  inspectLight?: boolean
-  studio?: import('$lib/tour/photoStudio').PhotoStudio | null
-  takeScreenshot?: (() => Promise<Blob | null>) | null
-  /** Gyo mode toggle */
-  gyoMode?: boolean
-  /** Whether the visitor's nodes are open. Before that, aura is only a pressure. */
-  awakened?: boolean
 }
+
+export type SceneSettings = WalkSettings &
+  SceneLabels &
+  NenSettings &
+  CastSettings &
+  RoomSettings &
+  ContactSettings &
+  GrimmelSettings &
+  WorldEvents
+
+/** Preserve the flat Svelte API at the boundary, with independent contracts inside. */
+export type Props = SceneSettings & SceneOutputs & JumpView

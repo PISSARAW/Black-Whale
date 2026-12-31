@@ -3,8 +3,8 @@ import { humanHandRig } from '$film/tour/humanHandRig'
 import { humanHandRig as tourHand } from '$filmTour/tour/humanHandRig'
 import { attachArticulations } from './chapter357/articulations'
 import type { makeFilmFigure } from './filmCast'
-import type { Action, Role, Shot } from './types'
-import { groundAt } from './set'
+import type { Action, Role, Shot } from '../../src/lib/scenery/arena/types'
+import { groundAt } from '../../src/lib/scenery/arena/set'
 import { contactShadow } from './lighting'
 
 type Model = ReturnType<typeof makeFilmFigure>

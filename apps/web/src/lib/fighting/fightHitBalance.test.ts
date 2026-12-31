@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { performAuraAttack, tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { physicalHitPose, type PhysicalHit } from './fightHitResponse'
-import { EMPTY_INPUT, type FighterId } from './types'
-import { fightReplayHash } from './fightReplayHash'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { physicalHitPose, type PhysicalHit } from '@black-whale/clash/fightHitResponse'
+import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 function twoContacts(id: FighterId) {
   let state = createFightState(id, 'mizaistom', { mode: 'versus-local', formatId: 'knockout' })

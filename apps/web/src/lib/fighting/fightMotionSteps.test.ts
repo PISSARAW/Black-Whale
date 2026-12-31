@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { createLocomotionInertia } from './fightLocomotionInertia'
-import { createSecondaryMotion } from './fightSecondaryMotion'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import { FIXED_STEP } from './fightClock'
-import type { BodyPlan, FightPose } from './fightPose'
+import { createFightState } from '@black-whale/clash/fightState'
+import { createLocomotionInertia } from '@black-whale/clash/fightLocomotionInertia'
+import { createSecondaryMotion } from '@black-whale/clash/fightSecondaryMotion'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import type { BodyPlan, FightPose } from '@black-whale/clash/fightPose'
 
 const base = createFightState('bill', 'gel').player
 const timing = (frame: number) => ({ frame, seconds: frame * FIXED_STEP, frozen: false })

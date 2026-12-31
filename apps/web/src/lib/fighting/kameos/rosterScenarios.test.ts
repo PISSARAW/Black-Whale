@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { KAMEO_COMBO_LESSONS } from './comboLessons'
+import { KAMEO_COMBO_LESSONS } from '@black-whale/clash/kameos/comboLessons'
 import { runKameoComboScenario } from './comboScenarios'
-import { KAMEO_IDS } from './catalogue'
-import { COMBAT_FIGHTERS, combatRoutesFor, combatLessonsFor } from '../combatRoutes'
-import { movesetFor } from '../movesets'
+import { KAMEO_IDS } from '@black-whale/clash/kameos/catalogue'
+import { COMBAT_FIGHTERS, combatRoutesFor, combatLessonsFor } from '@black-whale/clash/combatRoutes'
+import { movesetFor } from '@black-whale/clash/movesets'
 
 describe('roster support boundaries', () => {
   it.each(COMBAT_FIGHTERS)('%s: support lessons preserve the native combo catalogue', (fighter) => {

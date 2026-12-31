@@ -1,12 +1,12 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove } from './engine'
-import { attackData, activeHitbox } from './frameData'
-import { buildFightFigure } from './fighterFigure'
-import { createVisitWeaponScene } from './visitWeaponScene'
-import { animateServiceHandgun } from './serviceHandgun'
-import { meleeWeaponContact } from './meleeWeaponContact'
-import { EMPTY_INPUT, type ArcadeFighter } from './types'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { attackData, activeHitbox } from '@black-whale/clash/frameData'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createVisitWeaponScene } from '@black-whale/clash/visitWeaponScene'
+import { animateServiceHandgun } from '@black-whale/clash/serviceHandgun'
+import { meleeWeaponContact } from '@black-whale/clash/meleeWeaponContact'
+import { EMPTY_INPUT, type ArcadeFighter } from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 

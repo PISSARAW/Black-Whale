@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 const dome = { width: 2.85, height: 3.24, depth: 1.94 }
 const opening = { radius: 0.66, spring: 1.08 }

@@ -3,17 +3,17 @@
   import FightStage from '$lib/components/fighting/FightStage.svelte'
   import FightMatchOverlays from '$lib/components/fighting/FightMatchOverlays.svelte'
   import { applyReplayCommand } from '$lib/fighting/fightReplayCommands'
-  import type { PerceivedResultAction } from '$lib/fighting/futurePerceptionResults'
+  import type { PerceivedResultAction } from '@black-whale/clash/futurePerceptionResults'
   import {
     beginFight,
     createFight,
     performAttack,
     performMove,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { beginFutureDivergence } from '$lib/fighting/parallelFutureAbility'
-  import { futureVisibleState } from '$lib/fighting/parallelFuturePresentation'
-  import { EMPTY_INPUT, type AttackKind, type FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { beginFutureDivergence } from '@black-whale/clash/parallelFutureAbility'
+  import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+  import { EMPTY_INPUT, type AttackKind, type FightState } from '@black-whale/clash/types'
 
   let state = beginFight(
     createFight('tserriednich', 'hisoka', { mode: 'versus-local', formatId: 'knockout' }),

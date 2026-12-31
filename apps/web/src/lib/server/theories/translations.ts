@@ -36,7 +36,7 @@ import {
   theoryEditionFor,
   type TheoryEdition,
 } from '../../i18n/theoryPath'
-import { foldSearch } from '../../search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { Revision } from './registry'
 
 const dictionary: Record<string, string> = content

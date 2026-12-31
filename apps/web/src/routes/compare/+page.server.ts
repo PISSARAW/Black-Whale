@@ -6,7 +6,7 @@ import { publicCharacterWhere } from '$lib/server/character-visibility'
 import { resolveComparisonSelection } from '$lib/server/compare-selection'
 import { prisma } from '$lib/server/db'
 import { localizedLoad } from '$lib/server/localized-load'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 import { perspectiveEngine } from '$lib/server/perspectives'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { PageServerLoad } from './$types'
@@ -84,6 +84,51 @@ async function loadComparisonPerspectives(
   }
 }
 
+type Selection = ReturnType<typeof resolveComparisonSelection>
+type Events = Awaited<ReturnType<typeof comparisonEvents>>
+type ComparisonWorld = Awaited<ReturnType<typeof loadComparisonWorld>>
+
+function compareAtEvent(events: Events, selection: Selection, maxChapter: number | undefined) {
+  const event = events.find(({ id }) => id === selection.selectedEventId)
+  const moment = event
+    ? { event, revealedThroughChapter: maxChapter ?? event.chapter.number }
+    : null
+  return { event, moment, chapter: event?.chapter.number ?? events.at(-1)?.chapter.number ?? null }
+}
+
+function visibleViewport(
+  sync: Selection['sync'],
+  worldState: ComparisonWorld['worldState'] | null,
+) {
+  return {
+    ...sync,
+    zone: worldState?.locations.some(({ slug }) => slug === sync.zone) ? sync.zone : '',
+    subject: worldState?.bodies.some(
+      ({ id, originalCharacterId }) => id === sync.subject || originalCharacterId === sync.subject,
+    )
+      ? sync.subject
+      : '',
+  }
+}
+
+async function comparisonContext(
+  moment: ComparisonMoment | null,
+  selection: Selection,
+  { events, characterIds }: { events: Events; characterIds: Set<string> },
+) {
+  const [world, facts] = await Promise.all([
+    moment ? loadComparisonWorld(moment, characterIds) : null,
+    moment && selection.compareCanonical ? loadComparisonFacts(moment) : [],
+  ])
+  const worldState = world?.worldState ?? null
+  const subjectVisible = world
+    ? visibleComparisonSubject(world, characterIds, new Set(events.map(({ id }) => id)))
+    : () => false
+  const positions =
+    worldState && selection.compareCanonical ? buildCanonicalPositions(worldState) : {}
+  return { worldState, facts: facts.filter(subjectVisible), subjectVisible, positions }
+}
+
 export const load = localizedLoad(async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
   if (!PUBLIC_FEATURES.compare) throw error(404, 'Not found')
 
@@ -93,25 +138,16 @@ export const load = localizedLoad(async ({ cookies, url }: Parameters<PageServer
     comparisonEvents(maxChapter),
   ])
   const selection = resolveComparisonSelection(url.searchParams, { characters, events })
-  const event = events.find(({ id }) => id === selection.selectedEventId)
+  const { event, moment, chapter } = compareAtEvent(events, selection, maxChapter)
   const characterIds = new Set(characters.map(({ id }) => id))
   const left = characterIds.has(selection.selectedLeft) ? selection.selectedLeft : ''
   const right = characterIds.has(selection.selectedRight) ? selection.selectedRight : ''
-  const moment = event
-    ? { event, revealedThroughChapter: maxChapter ?? event.chapter.number }
-    : null
-
-  const [world, facts] = await Promise.all([
-    moment ? loadComparisonWorld(moment, characterIds) : null,
-    moment && selection.compareCanonical ? loadComparisonFacts(moment) : [],
-  ])
-  const worldState = world?.worldState ?? null
-  const subjectVisible = world
-    ? visibleComparisonSubject(world, characterIds, new Set(events.map(({ id }) => id)))
-    : () => false
+  const { worldState, facts, subjectVisible, positions } = await comparisonContext(
+    moment,
+    selection,
+    { events, characterIds },
+  )
   const perspectives = await loadComparisonPerspectives({ left, right }, moment, subjectVisible)
-  const positions =
-    worldState && selection.compareCanonical ? buildCanonicalPositions(worldState) : {}
 
   return {
     characters,
@@ -122,24 +158,13 @@ export const load = localizedLoad(async ({ cookies, url }: Parameters<PageServer
     ...perspectives,
     compareCanonical: selection.compareCanonical,
     canonicalTruth: {
-      facts: facts.filter(subjectVisible),
+      facts,
       positions,
-      chapter: event?.chapter.number ?? events.at(-1)?.chapter.number ?? null,
+      chapter,
       restrictedBySpoiler: maxChapter ?? null,
     },
     worldState,
-    sync: {
-      ...selection.sync,
-      zone: worldState?.locations.some(({ slug }) => slug === selection.sync.zone)
-        ? selection.sync.zone
-        : '',
-      subject: worldState?.bodies.some(
-        ({ id, originalCharacterId }) =>
-          id === selection.sync.subject || originalCharacterId === selection.sync.subject,
-      )
-        ? selection.sync.subject
-        : '',
-    },
+    sync: visibleViewport(selection.sync, worldState),
     spoilerLimit: maxChapter ?? null,
   }
 }) satisfies PageServerLoad

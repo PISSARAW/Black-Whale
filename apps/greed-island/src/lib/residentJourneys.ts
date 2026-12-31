@@ -5,7 +5,7 @@ import { outerSideStreets } from './outerStreetPlan'
 import { clearActorRoute, nearbyActorGround, openGround } from './localPatrol'
 import { distance, routeThroughStreets, type Point } from './terrain'
 import { urbanWards } from './urbanPlans'
-import { visitDestination } from './worldPassages'
+import { visitDestination } from '@black-whale/island-kit/worldPassages'
 
 type Resident = readonly [name: string, phase: number, hello: string, reply: string]
 type Route = readonly Resident[]

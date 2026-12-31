@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/components/game/mode-hud.css'
   import type { Crossing, TierPlan } from '$lib/tour/blueprint'
-  import type { Space, Vec2 } from '$lib/tour/types'
+  import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
   import TourMinimap from './TourMinimap.svelte'
 
   interface DeckOption {

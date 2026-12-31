@@ -1,4 +1,4 @@
-import { log } from './log'
+import { log } from '@black-whale/archive/server/log'
 import type { Cookies } from '@sveltejs/kit'
 import { readDataFile } from './data-files'
 import { readSpoilerLimit } from './spoiler'

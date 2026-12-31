@@ -2,13 +2,13 @@ import * as THREE from 'three'
 import { digits, type BiscuitLesson, type TrialInput } from '../biscuitTraining'
 import { expeditionCastAppearance } from '../cast/expeditionLook'
 import type { WardrobeEdition } from '../expeditionWardrobe'
-import { buildCastHuman, modelPaint } from '../cast/tourModel'
+import { buildCastHuman, modelPaint } from '@black-whale/island-kit/cast/tourModel'
 import type { ForestMove } from '../cards/quests/sorenForest'
 import type { TourCharacterId } from '../tourCharacters'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import type { HumanPose, HumanMotion } from '$lib/tour/humanAnimation'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { disposeMeshes } from './disposeMeshes'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import type { HumanPose, HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 import { sorenProfile } from './sorenLook'
 
 export type EncounterReaction = {
@@ -34,25 +34,10 @@ export type Encounter = { character: TourCharacterId } & (
 
 const biscuitId = 'biscuit-krueger-bisky'
 
-type SceneFigure = {
-  root: THREE.Group
-  turns: THREE.Object3D
-  joints: { hands: readonly THREE.Object3D[] }
-  animate: ReturnType<typeof buildHumanFigure>['animate']
-}
-
-// Vite deduplicates Three across Greed Island and the shared Tour rigs.
-const buildSceneFigure = buildHumanFigure as unknown as (
-  options: Omit<Parameters<typeof buildHumanFigure>[0], 'THREE' | 'glow'> & {
-    THREE: typeof THREE
-    glow: ReturnType<typeof modelPaint>
-  },
-) => SceneFigure
-
 function castFigure(id: string, edition: WardrobeEdition) {
   const appearance = expeditionCastAppearance(id, edition)
   if (!appearance) throw new Error(`Tenue de l’expédition introuvable pour ${id}`)
-  return buildCastHuman(appearance).figure as unknown as SceneFigure
+  return buildCastHuman(appearance).figure
 }
 
 function sorenFigure() {
@@ -69,7 +54,7 @@ function sorenFigure() {
     hidden: false,
     human: { role: 'witness', identity: 'soren', pose: 'idle', aura: 'none' },
   }
-  return buildSceneFigure({
+  return buildHumanFigure({
     THREE,
     seen,
     glow: modelPaint(),

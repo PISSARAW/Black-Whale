@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const DARK_STONE = 0x3d352c
 const PILASTER_STONE = 0x857a6e

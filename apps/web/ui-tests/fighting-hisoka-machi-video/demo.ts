@@ -4,9 +4,9 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from '../../src/lib/fighting/engine'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
+} from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { signatureCombo, signatureHits } from '../../src/lib/fighting/signatureCombos'
 import {
   createSignatureFight,
@@ -18,7 +18,7 @@ import {
   type FightSide,
   type FightState,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 const HISOKA_ROUTES: readonly MoveSlot[][] = [
   ['standingLight', 'standingHeavy', 'forwardLight'],
@@ -114,10 +114,7 @@ export function createHisokaMachiDemo() {
   }
 
   function scriptedCommands() {
-    if (frame === 54 || frame === 224) throwHisokaCard()
-    if (frame === 118 || frame === 198) attack('opponent', 'standingHeavy')
-    if (frame >= 138 && frame < 280) sparringCombo()
-
+    sparringCommands()
     if (frame === 315) hisokaSpecial('neutralSpecial')
     if (frame === 390) {
       state = { ...state, opponent: { ...state.opponent, x: 72 } }
@@ -131,6 +128,14 @@ export function createHisokaMachiDemo() {
     if (frame === 615) hisokaSpecial('downSpecial')
     if (frame === 720 || frame === 810) attack('opponent', 'standingHeavy')
 
+    closingAttacks()
+  }
+  function sparringCommands() {
+    if (frame === 54 || frame === 224) throwHisokaCard()
+    if (frame === 118 || frame === 198) attack('opponent', 'standingHeavy')
+    if (frame >= 138 && frame < 280) sparringCombo()
+  }
+  function closingAttacks() {
     if (frame === 930 || (frame > 930 && frame % 112 === 0)) attack('player', 'standingHeavy')
     if (frame >= 990 && frame % 170 === 0) state = performAttack(state, 'player', 'ranged')
   }
@@ -153,7 +158,7 @@ export function createHisokaMachiDemo() {
   function record(previousImpact: number | undefined, previousCards: number) {
     const hisoka = frame < 900 ? state.player : state.opponent
     if (hisoka.attack?.moveId) moves.add(hisoka.attack.moveId)
-    if (state.impact?.sequence !== previousImpact && state.impact && !state.impact.blocked) hits++
+    if (newHit(state, previousImpact)) hits++
     cards += Math.max(
       0,
       state.projectiles.filter((shot) => shot.fighterId === 'hisoka' && shot.shape === 'card')
@@ -262,4 +267,8 @@ function titleFor(frame: number): string {
   if (frame < 600) return '2 / Bungee Gum · Attache, traction et propulsion'
   if (frame < 900) return '3 / Texture Surprise reste un masque, pas un soin'
   return '4 / Lecture réelle · Retrait, retour et duel piloté par l’IA'
+}
+
+function newHit(state: FightState, previous: number | undefined) {
+  return state.impact && state.impact.sequence !== previous && !state.impact.blocked
 }

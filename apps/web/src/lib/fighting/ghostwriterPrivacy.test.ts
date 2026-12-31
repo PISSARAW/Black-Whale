@@ -5,10 +5,10 @@ import {
   fortuneSheet,
   FORTUNE_SHEET_ID,
 } from './ghostwriterTestSetup'
-import { performArsenalCommand, arsenalOptions } from './retrospectiveArsenal'
-import { privatePvpState } from './pvp/view'
-import { ghostwriterAi } from './ghostwriterAi'
-import type { FightSide } from './types'
+import { performArsenalCommand, arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { ghostwriterAi } from '@black-whale/clash/ghostwriterAi'
+import type { FightSide } from '@black-whale/clash/types'
 
 describe('an unwritten fortune is not leaked as combat information or automatic memory', () => {
   it.each<FightSide>(['player', 'opponent'])(

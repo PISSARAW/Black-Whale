@@ -1,6 +1,6 @@
-import { humanAnimationRig } from '../../tour/humanAnimation'
-import { applyFightPose, borrowFightRig } from '../fightRig'
-import type { Turn } from '../fightPose'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { applyFightPose, borrowFightRig } from '@black-whale/clash/fightRig'
+import type { Turn } from '@black-whale/clash/fightPose'
 import type { VictoryActor, VictoryContext } from './types'
 
 export function lynchTorso(context: VictoryContext, actor: VictoryActor, chest: Turn) {

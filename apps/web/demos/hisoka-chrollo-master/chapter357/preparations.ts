@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { block, flat } from '../set'
+import { block, flat } from '../../../src/lib/scenery/arena/set'
 import { makeFilmFigure } from '../filmCast'
 import { performer, type Performer } from '../../without-you-opening/cast'
 import { touch } from '../../without-you-opening/wormMotion'

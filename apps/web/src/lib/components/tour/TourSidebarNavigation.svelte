@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { visitWords } from '$lib/tour/visitWords'
   import VisitModePicker from './VisitModePicker.svelte'
   import { visitWalk } from '$lib/tour/visitWalk.svelte'
@@ -66,11 +67,15 @@
       class="plan-button"
       aria-label={$tourWords.plans}
       title={$tourWords.plans + ' (M)'}
-      onclick={props.onOpenPlan}
+      onclick={dialogTrigger(props.onOpenPlan)}
     >
       <WalkIcon name="plan" /><span>{$tourWords.plans}</span>
     </button>
-    <button aria-label={$t.tour.find.open} title={$t.tour.find.open} onclick={props.onOpenFinder}>
+    <button
+      aria-label={$t.tour.find.open}
+      title={$t.tour.find.open}
+      onclick={dialogTrigger(props.onOpenFinder)}
+    >
       <WalkIcon name="find" /><span>{$t.tour.find.open}</span>
     </button>
   </div>

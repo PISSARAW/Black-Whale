@@ -1,5 +1,5 @@
 import type { CombatState, CombatSetup, MatchOutcome } from '../combat/types'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { lineOfSightClear } from '../combat/resolve'
 import { CASINO_CHASE, roomAt, type PursuitMap } from './pursuitMap'
 import { distance } from './sceneGeometry'

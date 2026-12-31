@@ -6,59 +6,12 @@ import { gameTime, type FieldProp } from '../effects/state'
 import { questsById } from './catalogue'
 import { runExercise } from './exercises'
 import { forestCard, forestChallengeAt, forestLead } from './sorenForest'
-import type { PilotLeg, Quest } from './steps'
+import type { Quest, QuestProgress } from './steps'
 
-export type QuestProgress = {
-  index: number
-  due?: number
-  rewardKey?: number
-  journeys?: PilotLeg[]
-}
+export type { QuestProgress } from './steps'
+export { recordPilotJourney, recordQuestPrize, restoreQuests } from './journal'
+
 export type ProgressAtSite = { progress?: QuestProgress; step?: Quest['steps'][number] }
-
-export function restoreQuests(input: Record<string, unknown>) {
-  const progress: Record<string, QuestProgress> = {}
-  for (const [id, value] of Object.entries(input)) {
-    const quest = questsById.get(id)
-    if (!quest || !value || typeof value !== 'object') continue
-    const saved = value as Partial<QuestProgress>
-    if (
-      typeof saved.index !== 'number' ||
-      !Number.isInteger(saved.index) ||
-      saved.index < 0 ||
-      saved.index > quest.steps.length
-    )
-      continue
-    const state: QuestProgress = { index: saved.index }
-    const restoreTimers = () => {
-      const current = quest.steps[state.index]
-      if (
-        (current?.kind === 'wait' || current?.deadline) &&
-        Number.isSafeInteger(saved.due) &&
-        saved.due! > 0
-      ) {
-        state.due = saved.due
-      }
-      if (
-        state.index === quest.steps.length &&
-        Number.isSafeInteger(saved.rewardKey) &&
-        saved.rewardKey! > 0
-      ) {
-        state.rewardKey = saved.rewardKey
-      }
-    }
-    restoreTimers()
-    const restoreManifest = () => {
-      if (id === '041' && Array.isArray(saved.journeys))
-        state.journeys = [
-          ...new Set(saved.journeys.filter((leg) => leg === 'accompanied' || leg === 'return')),
-        ]
-    }
-    restoreManifest()
-    progress[id] = state
-  }
-  return progress
-}
 
 export function questProgress(book: Book, quest: Quest): ProgressAtSite {
   const progress = book.quests[quest.id]
@@ -78,25 +31,6 @@ export function beginQuest(book: Book, quest: Quest, site: string) {
   if (book.outside || quest.steps[0].site !== site || book.quests[quest.id]) return ''
   book.quests[quest.id] = { index: 0 }
   return `Quête ouverte · ${titleOf(quest.id)}.`
-}
-
-export function recordPilotJourney(
-  book: Book,
-  spell: string,
-  { from, target, followers = 0 }: { from: string | undefined; target: string; followers?: number },
-) {
-  const progress = book.quests['041']
-  if (!progress) return
-  const accompanied =
-    progress.index === 2 && spell === '1039' && from === '12' && target === '18' && followers > 0
-  const returned = progress.index === 3 && spell === '1009' && from === '18' && target === '13'
-  const recordLeg = () => {
-    if (accompanied || returned) {
-      const leg: PilotLeg = accompanied ? 'accompanied' : 'return'
-      progress.journeys = [...new Set([...(progress.journeys ?? []), leg])]
-    }
-  }
-  recordLeg()
 }
 
 export function clearQuestMarkers(book: Book) {
@@ -211,23 +145,6 @@ export function waitForQuest(
   const remaining = progress.due - gameTime(book.field, now)
   if (remaining > 0) waitInField(book, remaining)
   return nextStep(book, quest, { now })
-}
-
-export function recordQuestPrize(
-  book: Book,
-  id: string,
-  { kind, key }: { kind: 'slots' | 'contest'; key: number },
-) {
-  const quest = questsById.get(id)
-  if (
-    !quest ||
-    quest.steps.length !== 1 ||
-    quest.steps[0].kind !== kind ||
-    book.quests[id]?.rewardKey ||
-    !book.pending.some((copy) => copy.id === id && copy.key === key)
-  )
-    return
-  book.quests[id] = { index: 1, rewardKey: key }
 }
 
 function expiredReward(book: Book, quest: Quest) {

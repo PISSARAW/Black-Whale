@@ -1,9 +1,9 @@
 import type { PerspectiveCamera, Object3D, Vector3, Quaternion } from 'three'
 import { introLandmarkBounds, type IntroLandmarkBounds } from './presentation/introLandmarks'
-import type { ThrowCinematicFrame } from './throwCinematic'
-import { throwCinematicPhase } from './throwCinematic'
-import type { FightSide, FightState } from './types'
-import { fightWorldX } from './fightCoordinates'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import { throwCinematicPhase } from '@black-whale/clash/throwCinematic'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 import { directedThrowShot, fitThrowShot } from './throws/camera'
 import { throwEquipmentBounds } from './throws/cameraAnchors'
 

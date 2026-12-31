@@ -1,5 +1,5 @@
-import type { Graph } from '$lib/audio/ambient/mixer'
-import { startsAt } from '$lib/audio/hatsu/synth'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { startsAt } from '@black-whale/scene-kit/audio/hatsu/synth'
 import atlas from './speechAtlas.json'
 
 export type VoiceLocale = keyof typeof atlas.locales

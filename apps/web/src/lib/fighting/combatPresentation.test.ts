@@ -9,9 +9,9 @@ import { initialLessonProgress } from './fightLessonState'
 import { fightLesson } from './fightLessons'
 import { createCombatSchool } from './combatSchool'
 import { createClashPractice } from './clashPractice'
-import { beginFight, createFight, performMove } from './engine'
-import { moveForSlot } from './movesets'
-import type { MoveSlot } from './types'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { MoveSlot } from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

@@ -5,7 +5,7 @@ import { dressCamillaArchitecture } from './camillaArchitecture'
 import { CamillaSurface } from './camillaDetailSurface'
 import { dressCamillaFurniture } from './camillaFurniture'
 import { dressCamillaPicture } from './camillaPictures'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { buildCamillaApartmentDetails, CAMILLA_PRIVATE_SPACES } from './camillaApartmentView'
 
 export const CAMILLA_ROOM_1002 = 'tier-1-royal-residential-sector-room-1002'

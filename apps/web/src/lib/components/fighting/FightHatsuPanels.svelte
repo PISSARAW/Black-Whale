@@ -2,22 +2,25 @@
   import FightRetrospectiveArsenal from './FightRetrospectiveArsenal.svelte'
   import FightChrolloLiveBook from './FightChrolloLiveBook.svelte'
   import FightKurapikaLiveChains from './FightKurapikaLiveChains.svelte'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { observeFightCommand } from '$lib/fighting/commandFeedback'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { observeFightCommand } from '@black-whale/clash/commandFeedback'
   import FightKallutoPaper from './FightKallutoPaper.svelte'
-  import { selectPaperTarget, selectPaperCommand } from '$lib/fighting/kallutoPaper'
-  import { speakBattleWords } from '$lib/fighting/battleConversation'
-  import { runOutsideEasterEgg } from '$lib/fighting/easterEggs'
+  import { selectPaperTarget, selectPaperCommand } from '@black-whale/clash/kallutoPaper'
+  import { speakBattleWords } from '@black-whale/clash/battleConversation'
+  import { runOutsideEasterEgg } from '@black-whale/clash/easterEggs'
 
   import FightBashoPoem from './FightBashoPoem.svelte'
   import FightMoonlightPanel from './FightMoonlightPanel.svelte'
   import FightBloodyMary from './FightBloodyMary.svelte'
-  import { composeBashoPoem } from '$lib/fighting/bashoAction'
-  import { commandMary } from '$lib/fighting/bloodyMaryAction'
-  import { offerMoonlightContract, respondMoonlightContract } from '$lib/fighting/moonlightContract'
-  import type { AuraAttackOptions } from '$lib/fighting/auraAttackAction'
-  import type { FightSide, FightState } from '$lib/fighting/types'
-  import type { ReplayCommand } from '$lib/fighting/fightReplayTypes'
+  import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+  import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+  import {
+    offerMoonlightContract,
+    respondMoonlightContract,
+  } from '@black-whale/clash/moonlightContract'
+  import type { AuraAttackOptions } from '@black-whale/clash/auraAttackAction'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
+  import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let paused: boolean

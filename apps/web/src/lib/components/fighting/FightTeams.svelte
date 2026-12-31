@@ -3,7 +3,7 @@
   import FightTeamBattle from './FightTeamBattle.svelte'
   import FightTeamSelection from './FightTeamSelection.svelte'
   import { createTeamFight } from '$lib/fighting/teamMatch'
-  import { FIGHT_STAGES } from '$lib/fighting/stages'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   import {
     defaultTeamDraft,
     readTeamDraft,
@@ -11,7 +11,7 @@
     validTeamDraft,
     type DraftStorage,
   } from '$lib/fighting/teams/draft'
-  import type { FighterId, FightSide, FightState } from '$lib/fighting/types'
+  import type { FighterId, FightSide, FightState } from '@black-whale/clash/types'
   export let language: 'fr' | 'en'
   let draft = defaultTeamDraft(),
     state: FightState | null = null,

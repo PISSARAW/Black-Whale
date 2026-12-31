@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressKachoArchitecture } from './kachoArchitecture'
 import { dressKachoFurniture } from './kachoFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const KACHO_PREFIX = 'tier-1-royal-residential-sector-room-1010'
 export const KACHO_LIVING = `${KACHO_PREFIX}-living`

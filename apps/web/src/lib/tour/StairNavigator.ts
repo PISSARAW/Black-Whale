@@ -2,7 +2,7 @@ import { floorOf, type Ship } from './blueprint'
 import { DINING_VISIT_SPACES } from './diningVisit'
 import { CASINO_APPROACH } from './casinoLayout'
 import { isCasinoSpiralLink } from './casinoSpiralLayout'
-import type { Link, Structure, Vec2 } from './types'
+import type { Link, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface JumpArrival {
   at?: Vec2

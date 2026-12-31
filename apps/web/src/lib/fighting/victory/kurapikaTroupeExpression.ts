@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 /** Skin lids mask the upper iris instead of stretching the original face or mouth. */
 export function createKurapikaTroupeExpression() {

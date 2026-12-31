@@ -4,7 +4,7 @@ import { NOBUNAGA_ENTRY, NOBUNAGA_CONTACT } from './nobunagaTypes'
 import { visibleVictoryBounds } from './bodyBounds'
 import { groundVictoryActor } from './actors'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { placeAtNobunagaBoundary } from './nobunagaBoundary'
 
 export function nobunagaVictoryPose(context: NobunagaContext) {

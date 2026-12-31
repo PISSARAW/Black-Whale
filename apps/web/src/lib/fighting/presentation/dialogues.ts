@@ -1,4 +1,4 @@
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 
 type Lines = readonly [string, string, string, string]
 /** Original Clash writing: introduction FR/EN, victory FR/EN. No manga quotations. */

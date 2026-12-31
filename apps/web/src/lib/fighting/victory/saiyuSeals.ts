@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { SaiyuVictoryPose } from './saiyuPose'
 import { SAIYU_CONTACTS } from './saiyuPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function glyph(kind: number, color: number) {
   const root = new THREE.Group()

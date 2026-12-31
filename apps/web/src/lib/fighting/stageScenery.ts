@@ -2,10 +2,10 @@ import { buildStageBackground } from './stageBackground'
 import type { StageBackgroundContext } from './stageBackgroundTypes'
 import { buildShisoPrairie } from './stageShisoPrairie'
 import { buildHeavensArenaScenery } from './stageHeavensArena'
-import type { FightScenery, SceneryKit } from './stageKit'
-import { fightStage, type FightStageId } from './stages'
+import type { FightScenery, SceneryKit } from '@black-whale/clash/stageKit'
+import { fightStage, type FightStageId } from '@black-whale/clash/stages'
 
-export type { FightScenery, SceneryKit } from './stageKit'
+export type { FightScenery, SceneryKit } from '@black-whale/clash/stageKit'
 
 /** The backdrop Clash shipped with: the ribs of the hull and one porthole. */
 function buildHoldScenery(kit: SceneryKit): FightScenery {

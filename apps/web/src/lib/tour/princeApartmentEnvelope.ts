@@ -8,7 +8,7 @@ import { dressApartmentUtilities } from './apartmentUtilities'
 import { dressPrinceBedroomDecor } from './princeBedroomDecor'
 import { dressPrinceBedroomMangaProp, isPrinceBedroomMangaFixture } from './princeBedroomMangaProps'
 import { isPrinceApartmentSpace } from './princeApartmentAppearance'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const COMMON_SUFFIX = new RegExp(
   '-(bedroom-bed-01|bedroom-cabinet-02|bedroom-cabinet-03|living-cabinet-06|' +

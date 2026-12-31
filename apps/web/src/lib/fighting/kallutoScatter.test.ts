@@ -1,16 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight, nextRound } from './engine'
-import { paperCommandReady } from './kallutoPaper'
-import { availablePaperScatter, ownedPaperScatters } from './kallutoScatter'
-import { advancePaperScatters } from './kallutoScatterFrame'
-import { activePaperOwner } from './kallutoSurveillance'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { catchBungeeObject } from './hisokaCatch'
-import { swallowPaperScatter } from './kallutoScatterVacuum'
-import { createPaperScatterScene } from './kallutoScatterScene'
-import { privatePvpState } from './pvp/view'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  tickFight,
+  nextRound,
+} from '@black-whale/clash/engine'
+import { paperCommandReady } from '@black-whale/clash/kallutoPaper'
+import { availablePaperScatter, ownedPaperScatters } from '@black-whale/clash/kallutoScatter'
+import { advancePaperScatters } from '@black-whale/clash/kallutoScatterFrame'
+import { activePaperOwner } from '@black-whale/clash/kallutoSurveillance'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { catchBungeeObject } from '@black-whale/clash/hisokaCatch'
+import { swallowPaperScatter } from '@black-whale/clash/kallutoScatterVacuum'
+import { createPaperScatterScene } from '@black-whale/clash/kallutoScatterScene'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import * as THREE from 'three'
-import { EMPTY_INPUT, type FightState } from './types'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function advance(state: FightState, count = 80): FightState {
   for (let index = 0; index < count; index++)

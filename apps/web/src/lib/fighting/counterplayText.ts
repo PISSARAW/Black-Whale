@@ -1,4 +1,4 @@
-import type { CounterplayKind } from './fightCounterplay'
+import type { CounterplayKind } from '@black-whale/clash/fightCounterplay'
 
 export const COUNTERPLAY_TEXT: Record<CounterplayKind, readonly [string, string]> = {
   heat: [

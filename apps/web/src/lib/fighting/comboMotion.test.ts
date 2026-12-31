@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { attackData } from './frameData'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { buildFightFigure } from './fighterFigure'
-import { duelBridge, flowThroughBridge } from './duelAttackBridges'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { franklinBarrageMotion } from './franklinBarrageMotion'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { duelBridge, flowThroughBridge } from '@black-whale/clash/duelAttackBridges'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { franklinBarrageMotion } from '@black-whale/clash/franklinBarrageMotion'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 function duel(id: FighterId) {

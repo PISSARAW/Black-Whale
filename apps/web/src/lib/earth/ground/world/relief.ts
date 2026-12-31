@@ -1,9 +1,6 @@
 import { Shape, Mesh, MeshLambertMaterial, ExtrudeGeometry } from 'three'
-import {
-  azian,
-  yorbian,
-} from '../../../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
-import { powers } from '../../../../../../../packages/canon-compiler/src/geography/atlas/powers'
+import { azian, yorbian } from '@black-whale/canon-compiler/atlas/mainlands'
+import { powers } from '@black-whale/canon-compiler/atlas/powers'
 import { type SetPiece, iron } from '../exam/kit'
 import { gilt, ink } from '../york/city'
 const regions = [yorbian, azian, ...powers]
@@ -29,5 +26,5 @@ export function relief(p: SetPiece, id: number) {
     p.box([4, 1.98 + s * 1.35, -26.86], [4.46, 0.08, 0.07], gilt)
     p.box([4 + s * 2.18, 1.98, -26.86], [0.08, 2.73, 0.07], gilt)
   }
-  p.block(4, -27, 2.4, 0.51)
+  p.block([4, -27], [2.4, 0.51])
 }

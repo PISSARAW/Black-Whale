@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { box } from './props'
+import { box } from '@black-whale/island-kit/three/props'
 
 type Door = { axis: 'x' | 'z'; x: number; z: number; opening: number; height: number }
 type Profile = { ceiling: number; wall: THREE.Material; trim: THREE.Material }

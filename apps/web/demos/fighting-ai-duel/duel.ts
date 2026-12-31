@@ -1,6 +1,6 @@
 import { createHisokaAgent, type HisokaDecision } from './hisokaAgent'
-import { createFight, tickFight, performAuraAttack } from '../../src/lib/fighting/engine'
-import { performArsenalAction } from '../../src/lib/fighting/arsenalExecution'
+import { createFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
 import {
   createReplayRecorder,
   type FightReplayRecorder,
@@ -10,16 +10,12 @@ import {
   executeReplayPacket,
   initialReplayState,
 } from '../../src/lib/fighting/fightReplayCommands'
-import { panelReplayCommand } from '../../src/lib/fighting/fightReplayPanels'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { decodeFightReplay } from '../../src/lib/fighting/fightReplayCodec'
-import type {
-  FightReplay,
-  ReplayCommand,
-  ReplayPacket,
-} from '../../src/lib/fighting/fightReplayTypes'
-import type { FightState, FightSide } from '../../src/lib/fighting/types'
+import type { FightReplay, ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 /** Native Machi CPU vs a player-side reactive Hisoka agent, through legal commands only. */
 export function simulateAiDuel(seed = 20261118) {

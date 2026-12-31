@@ -1,0 +1,339 @@
+.world-compass {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  align-self: start;
+  height: 2.35rem;
+  overflow: hidden;
+  border-bottom: 1px solid #fff6d259;
+  color: #fff7dd;
+  mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+  filter: drop-shadow(0 1px 3px #000);
+}
+
+.world-compass::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 0.55rem;
+  background: var(--accent);
+}
+.world-compass span {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 0.32rem;
+  border-left: 1px solid #fff6d275;
+}
+.world-compass .cardinal {
+  bottom: 0.55rem;
+  border: 0;
+  height: auto;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+.world-compass i {
+  position: absolute;
+  top: 0.05rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--accent);
+}
+
+.world-notices {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--hud-top) + 6.5rem);
+  left: var(--hud-gap);
+  max-width: min(calc(100vw - 2 * var(--hud-gap)), 26rem);
+  padding: 0.25rem 1.8rem 0.25rem 0.25rem;
+  background: var(--hud-wall);
+  border: 1px solid var(--edge);
+  border-left: 2px solid var(--accent);
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.world-notices p {
+  margin: 0;
+  max-width: none;
+  padding: 0.35rem;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+.world-notices button[aria-label='Fermer la notification'] {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.world-notices:not(:has(p)) {
+  display: none;
+}
+.game-shell .mouse-control {
+  z-index: 1;
+  top: auto;
+  bottom: 4.1rem;
+  left: var(--hud-gap);
+}
+.game-shell .survey-control {
+  z-index: 1;
+  top: auto;
+  bottom: 4.1rem;
+  left: calc(var(--hud-gap) + 9.5rem);
+}
+.game-shell .map-panel {
+  right: var(--hud-gap);
+  top: calc(var(--hud-top) + 3.15rem);
+  z-index: 5;
+}
+.game-shell .map-panel[open] {
+  width: min(28rem, calc(100vw - 2 * var(--hud-gap)));
+  max-height: min(68dvh, 38rem);
+}
+.game-shell .map-panel:not([open]) > summary {
+  display: none;
+}
+.game-shell .map-panel > div {
+  width: 100%;
+}
+.game-shell .scene-interaction {
+  z-index: 2;
+  right: auto;
+  left: 50%;
+  bottom: 6rem;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--hud-gap));
+  transform: translateX(-50%);
+}
+.game-shell .action {
+  border-color: var(--edge);
+  background: var(--hud-wall);
+  color: var(--paper);
+}
+.game-shell .action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.game-shell .scene-loading {
+  inset: auto auto calc(50% - 1rem) 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.game-shell .sector-pad {
+  z-index: 2;
+  bottom: 4.3rem;
+  left: var(--hud-gap);
+  right: auto;
+}
+
+.game-shell .field-controls {
+  bottom: var(--hud-top);
+  left: var(--hud-gap);
+  width: min(29rem, calc(100% - 2 * var(--hud-gap)));
+}
+.game-shell .field-controls:has(.field-panel) {
+  z-index: 6;
+}
+.game-shell .field-buttons {
+  width: auto;
+  pointer-events: none;
+}
+.game-shell .field-buttons > * {
+  pointer-events: auto;
+}
+.game-shell .field-buttons button {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 0.4rem 0.68rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.24rem;
+  background: var(--hud-wall);
+  color: var(--paper);
+}
+.game-shell .field-buttons button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.game-shell .field-buttons .field-object {
+  border-color: #ffba798a;
+}
+.game-shell .field-panel {
+  max-height: min(62dvh, 38rem);
+  color-scheme: light;
+  padding: 0.85rem;
+  border-radius: 0.35rem;
+  background: #f0eddd;
+}
+.game-shell .field-panel > header {
+  position: sticky;
+  top: -0.85rem;
+  z-index: 1;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  background: #f0eddd;
+}
+
+.game-shell .nen,
+.game-shell .duel {
+  position: absolute;
+  z-index: 2;
+  right: var(--hud-gap);
+  width: min(22rem, calc(100vw - 2 * var(--hud-gap)));
+  padding: 0.55rem 0.68rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.24rem;
+  background: var(--hud-wall);
+}
+
+.game-shell .nen {
+  bottom: var(--hud-top);
+}
+.game-shell .nen p:empty {
+  display: none;
+}
+.game-shell .duel {
+  right: auto;
+  bottom: 9.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.game-shell .sector-session > header {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--hud-top) + 4rem);
+  right: var(--hud-gap);
+  padding: 0;
+}
+.game-shell .sector-view .overlay {
+  top: auto;
+  left: 50%;
+  bottom: 6rem;
+  transform: translateX(-50%);
+  text-wrap: balance;
+  text-align: center;
+}
+.game-shell .sector-reference {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--hud-top) + 6.5rem);
+  right: var(--hud-gap);
+  width: min(30rem, calc(100% - 2 * var(--hud-gap)));
+  margin: 0;
+}
+.game-shell .sector-reference > summary {
+  width: fit-content;
+  margin-left: auto;
+}
+.game-shell .sector-info {
+  margin-top: 0.35rem;
+  max-height: 63dvh;
+  overflow-y: auto;
+  border: 1px solid var(--edge);
+  border-radius: 0.24rem;
+  background: var(--hud-wall);
+}
+.game-shell .map-stage {
+  min-height: 100dvh;
+  padding: 5.5rem var(--hud-gap) 8rem;
+}
+.game-shell .outside-screen {
+  position: relative;
+  top: 7rem;
+  width: min(46rem, calc(100% - 2rem));
+  margin: 0 auto;
+  background: var(--surface);
+}
+
+.game-menu {
+  width: min(44rem, calc(100% - 1.4rem));
+  max-height: calc(100dvh - 1.4rem);
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 0.35rem;
+  color: var(--paper);
+  background: #171f19;
+  box-shadow: 0 1.7rem 5rem #0009;
+}
+
+.game-menu::backdrop {
+  background: #101710b8;
+  backdrop-filter: blur(7px);
+}
+.game-menu-head,
+.game-menu-tabs,
+.game-menu-body {
+  padding: 0.85rem clamp(0.8rem, 4vw, 1.6rem);
+}
+.game-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 1.3rem;
+}
+.game-menu-head h2 {
+  margin: 0;
+  font: 400 clamp(2.2rem, 5vw, 3.5rem) / 1 var(--display);
+}
+.game-menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--edge);
+}
+.game-menu-tabs button {
+  border-color: transparent;
+  background: transparent;
+}
+.game-menu-tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+.game-menu-body {
+  padding-bottom: 1.4rem;
+}
+.game-menu-body > a {
+  margin: 0 0.5rem 0.5rem 0;
+}
+.game-menu-body .collection {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.game-menu-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+.game-menu-actions .reset {
+  color: #f0c3a5;
+}
+.game-menu-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.game-bindings {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.game-bindings div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.8fr) 1fr;
+  gap: 0.9rem;
+  padding-block: 0.58rem;
+  border-bottom: 1px solid var(--edge);
+}
+.game-bindings dd {
+  margin: 0;
+  color: #d3dbca;
+}

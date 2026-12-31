@@ -3,7 +3,7 @@ import type { NobunagaContext } from './nobunagaTypes'
 import type { NobunagaVictoryPose } from './nobunagaPose'
 import { reachNobunagaHand } from './nobunagaPose'
 import { NOBUNAGA_ENTRY, NOBUNAGA_CONTACT, NOBUNAGA_SHEATH } from './nobunagaTypes'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function bladeGeometry() {
   const outline = new THREE.Shape()

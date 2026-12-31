@@ -1,6 +1,6 @@
 import { FIGHT_CURRICULUM, type LessonId } from './fightLessons'
 import { admitsFighters, admitsKameo, type FightReadingLimit } from './readingLimit'
-import type { CombatRoute } from './combatRoutes'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
 import type { SignatureCombo } from './signatureCombos'
 
 const LESSON_CHAPTERS: Partial<Record<LessonId, number>> = {

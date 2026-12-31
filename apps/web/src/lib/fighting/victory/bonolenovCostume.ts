@@ -1,9 +1,9 @@
 import * as THREE from 'three'
-import type { HumanFigure } from '../../tour/humanFigure'
+import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import type { VictoryContext } from './types'
-import { addBonolenovBattleArmor } from '../../tour/bonolenovBattleArmor'
+import { addBonolenovBattleArmor } from '@black-whale/scene-kit/tour/bonolenovBattleArmor'
 import timing from './bonolenovTiming.json'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export function createBonolenovCostume() {
   const root = new THREE.Group(),

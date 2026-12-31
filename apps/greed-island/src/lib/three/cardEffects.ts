@@ -9,7 +9,7 @@ import {
   type FieldProp,
   type FieldState,
 } from '../cards/effects/state'
-import { disposeMeshes } from './disposeMeshes'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 import { distance, type Point } from '../terrain'
 import { appearanceParts } from './materialAvatar'
 import { wearableModels } from './materialEquipment'

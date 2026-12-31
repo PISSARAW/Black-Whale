@@ -12,7 +12,7 @@ import {
   type QuestionCard,
   type TableKind,
 } from '@black-whale/ability-modules'
-import { describeError, log } from '$lib/server/log'
+import { describeError, log } from '@black-whale/archive/server/log'
 import { rateLimit } from '$lib/server/rateLimit'
 import { simulationStore } from '$lib/server/simulations'
 import { readSpoilerLimit } from '$lib/server/spoiler'

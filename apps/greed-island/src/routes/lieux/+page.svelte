@@ -5,7 +5,7 @@
   import { atlasCategories, atlasPlaces, hasAtlasModel, loadAtlasModel } from '$lib/atlasModels'
   import sectorModels from '$lib/assets/sector-models.json'
   import type { makeAtlasViewer } from '$lib/three/atlasViewer'
-  import { worldSites } from '$lib/worldPassages'
+  import { worldSites } from '@black-whale/island-kit/worldPassages'
 
   const groupedPlaces = atlasCategories.map((label, index) => ({
     label,
@@ -41,7 +41,11 @@
       return
     }
 
-    Promise.all([pending, import('$lib/three/atlasViewer'), import('$lib/three/disposeMeshes')])
+    Promise.all([
+      pending,
+      import('$lib/three/atlasViewer'),
+      import('@black-whale/island-kit/three/disposeMeshes'),
+    ])
       .then(([{ build }, { makeAtlasViewer }, { disposeMeshes }]) => {
         if (!active) return
         let model

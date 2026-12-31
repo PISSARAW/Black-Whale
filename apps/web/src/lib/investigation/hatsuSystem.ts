@@ -71,42 +71,25 @@ export function resolveInvestigationHatsu(
       { id: 'countermeasure', met: !countered },
     ],
   })
-  const tone =
-    !usable || rule.outcome === 'forbidden'
-      ? 'forbidden'
-      : rule.outcome === 'evidence' || rule.outcome === 'corroboration'
-        ? 'success'
-        : 'limited'
-  const title = countered
-    ? msg.countered
-    : rule.outcome === 'forbidden'
-      ? msg.usageDenied
-      : !affordable || !auraAffordable
-        ? msg.impossibleCost
-        : rule.outcome === 'corroboration'
-          ? msg.corroboratedSignal
-          : rule.outcome === 'evidence'
-            ? msg.conclusiveAnalysis
-            : msg.limitedResult
-
+  const state = { affordable, auraAffordable, countered }
   return {
     key,
     ruleId: rule.id,
     usable,
-    title,
-    finding: findingFor(rule, { affordable, auraAffordable, countered }, msg),
+    title: titleFor(rule, state, msg),
+    finding: findingFor(rule, state, msg),
     evidenceIds: usable ? rule.evidenceIds : [],
     missingEvidenceIds,
     lifeHours: usable ? rule.lifeHours : 0,
     auraCost: usable ? rule.auraCost : 0,
     countered,
-    tone,
+    tone: toneFor(rule, usable),
   }
 }
 
 function findingFor(
   rule: InvestigationHatsuRule,
-  state: { affordable: boolean; auraAffordable: boolean; countered: boolean },
+  state: Availability,
   msg: Messages['investigation']['hatsu'],
 ) {
   if (state.countered) return msg.countermeasureActive
@@ -116,4 +99,23 @@ function findingFor(
   if (rule.outcome === 'limited') return msg.confirmsLimits
   if (rule.outcome === 'corroboration') return msg.reinforcesInfo
   return msg.revealsCompatibleElements
+}
+
+type Availability = { affordable: boolean; auraAffordable: boolean; countered: boolean }
+
+function toneFor(rule: InvestigationHatsuRule, usable: boolean): HatsuResolution['tone'] {
+  if (!usable || rule.outcome === 'forbidden') return 'forbidden'
+  return rule.outcome === 'evidence' || rule.outcome === 'corroboration' ? 'success' : 'limited'
+}
+
+function titleFor(
+  rule: InvestigationHatsuRule,
+  state: Availability,
+  msg: Messages['investigation']['hatsu'],
+) {
+  if (state.countered) return msg.countered
+  if (rule.outcome === 'forbidden') return msg.usageDenied
+  if (!state.affordable || !state.auraAffordable) return msg.impossibleCost
+  if (rule.outcome === 'corroboration') return msg.corroboratedSignal
+  return rule.outcome === 'evidence' ? msg.conclusiveAnalysis : msg.limitedResult
 }

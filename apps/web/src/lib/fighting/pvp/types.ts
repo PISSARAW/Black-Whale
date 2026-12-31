@@ -1,11 +1,11 @@
-import type { FightEnvironment } from '../fightEnvironment'
-import type { FightFormatId } from '../formats'
-import type { FightSide, FighterId, MoveAction, FightNenZone } from '../types'
-import type { BlinkyCommand, BlinkyTarget } from '../blinky'
-import type { PaperCommand } from '../kallutoPaper'
-import type { MaryCommand } from '../bloodyMary'
-import type { LynchQuestionId } from '../lynchTypes'
-import { REPLAY_RULESET } from '../fightReplayTypes'
+import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
+import type { FightFormatId } from '@black-whale/clash/formats'
+import type { FightSide, FighterId, MoveAction, FightNenZone } from '@black-whale/clash/types'
+import type { BlinkyCommand, BlinkyTarget } from '@black-whale/clash/blinky'
+import type { PaperCommand } from '@black-whale/clash/kallutoPaper'
+import type { MaryCommand } from '@black-whale/clash/bloodyMary'
+import type { LynchQuestionId } from '@black-whale/clash/lynchTypes'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
 
 // 7: one round Burst resource and its appended rollback input bit.
 export const PVP_RULESET = `clash-pvp-7:${REPLAY_RULESET}`
@@ -17,14 +17,14 @@ export interface PvpSetup {
   formatId: FightFormatId
   environment: FightEnvironment
   /** Omitted when no camp has a kameo, so such a setup hashes as before. */
-  kameos?: import('../kameos/state').KameoPicks
+  kameos?: import('@black-whale/clash/kameos/state').KameoPicks
 }
 /** A seat is supplied by its authenticated session, never by a client command. */
 export type PvpCommand =
-  | { kind: 'arsenal'; command: import('../retrospectiveTypes').ArsenalCommand }
+  | { kind: 'arsenal'; command: import('@black-whale/clash/retrospectiveTypes').ArsenalCommand }
   | { kind: 'move'; action: MoveAction | 'ranged'; input: number }
   | { kind: 'emperor' | 'call' }
-  | { kind: 'offer'; clause?: import('../moonlightClauses').MoonlightClauseId }
+  | { kind: 'offer'; clause?: import('@black-whale/clash/moonlightClauses').MoonlightClauseId }
   | { kind: 'easter'; slot: 1 | 2 | 3 | 4 }
   | { kind: 'battle'; moveId: string }
   | { kind: 'talk'; words: string }
@@ -82,7 +82,7 @@ export interface PvpView {
   snapshot: string
   snapshotHash: string
   disconnectedSide: FightSide | null
-  practice?: import('../career/types').MatchPractice
+  practice?: import('@black-whale/clash/career/types').MatchPractice
   names?: Partial<Record<FightSide, string>>
   ranking?: 'counted' | 'pending' | 'unranked'
 }

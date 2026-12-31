@@ -1,6 +1,6 @@
 import { Mesh, PerspectiveCamera, Scene } from 'three'
 import type { Material, Object3D, ShaderMaterial } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import { applyCinematicFrame, type CinematicFrame } from './cinematicCamera'
 import { stageFeitanFatality, solarEase } from './feitanFatalityPose'
 import { feitanFatalityCamera } from './feitanFatalityCamera'
@@ -28,15 +28,7 @@ export function captureFeitanFatality(
     if (frame.age >= 0) {
       const pose = stageFeitanFatality(scene, frame.age)
       restores.push(pose.restore, fatalityLighting(scene, pose))
-      for (const name of ['rising-sun:player', 'solar-heat:player']) {
-        const native = scene.getObjectByName(name)
-        if (!native) continue
-        const visible = native.visible
-        native.visible = false
-        restores.push(() => {
-          native.visible = visible
-        })
-      }
+      hideNativeEffects(scene, restores)
       if (frame.age >= 285)
         pose.victim.traverse((node: Object3D) => {
           if (!(node instanceof Mesh)) return
@@ -85,4 +77,16 @@ export function captureFeitanFatality(
     renders++
   }
   return { ready: () => renders > 3, audit: () => audit }
+}
+
+function hideNativeEffects(scene: Scene, restores: Array<() => void>) {
+  for (const name of ['rising-sun:player', 'solar-heat:player']) {
+    const native = scene.getObjectByName(name)
+    if (!native) continue
+    const visible = native.visible
+    native.visible = false
+    restores.push(() => {
+      native.visible = visible
+    })
+  }
 }

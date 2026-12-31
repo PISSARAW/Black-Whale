@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { princeApartmentPlan } from '$lib/components/map/projection/princeApartmentPlan'
 import { theShip, validateBlueprint } from './blueprint'
-import { PRINCE_APARTMENT_PARTITIONS } from './princeApartmentPlans'
+import { PRINCE_APARTMENT_PARTITIONS } from '@black-whale/scene-kit/tour/princeApartmentPlans'
 
 const ship = theShip()
 

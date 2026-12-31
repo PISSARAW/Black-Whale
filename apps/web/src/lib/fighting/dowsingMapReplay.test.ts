@@ -5,12 +5,12 @@ import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { parsePvpSetup, parsePvpPacket } from './pvp/protocol'
-import { privatePvpState } from './pvp/view'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { ReplayPacket } from './fightReplayTypes'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 describe('map location crosses replay and P2 boundaries without an injected result', () => {
   it('accepts the real scenario plan and preserves the canonical searched body in P2 prediction', () => {

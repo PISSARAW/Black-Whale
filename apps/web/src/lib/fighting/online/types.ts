@@ -1,4 +1,4 @@
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 import type { PvpSession } from '../pvp/types'
 import type { ClashTournament } from '../career/tournament'
 

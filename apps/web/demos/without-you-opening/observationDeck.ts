@@ -6,7 +6,7 @@ import { MANGA_OBSERVATION_DECK_VIEWS } from '../../src/lib/tour/mangaObservatio
 import { OBSERVATION_DECK } from '../../src/lib/tour/observationDeckView'
 import { qualityProfile } from '../../src/lib/tour/quality'
 import { TierView } from '../../src/lib/tour/TierView'
-import type { Structure } from '../../src/lib/tour/types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { ease, performer } from './cast'
 
 export const observationStart = 2.25

@@ -7,7 +7,7 @@ import { questions } from './arenaQuestions'
 import { theoryPath } from './paths'
 import { historyAt, type Archive } from './history'
 import type { registryAt } from './registry'
-import type { Evidence } from './plausibility'
+import type { Evidence } from '@black-whale/archive/theories/plausibility'
 
 type Entry = ReturnType<typeof registryAt>[number]
 type Copy = { fr: string; en: string }

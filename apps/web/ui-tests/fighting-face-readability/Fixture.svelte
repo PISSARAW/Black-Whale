@@ -1,19 +1,19 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import * as THREE from 'three'
-  import { buildFightFigure } from '$lib/fighting/fighterFigure'
-  import { createFightState } from '$lib/fighting/fightState'
-  import { fightBodyMotion } from '$lib/fighting/fightBodyMotion'
+  import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+  import { createFightState } from '@black-whale/clash/fightState'
+  import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
   import {
     trackFightOpponent,
     FIGHTER_FACE_ANGLE,
     FIGHTER_FACING_ANGLE,
-  } from '$lib/fighting/fighterFacing'
+  } from '@black-whale/clash/fighterFacing'
   import { createFightRenderer } from '$lib/fighting/fightRenderer'
-  import { fightPixelRatio, type FightGraphics } from '$lib/fighting/fightGraphics'
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-  import type { FighterId } from '$lib/fighting/types'
-  import type { HumanFigure } from '$lib/tour/humanFigure'
+  import { fightPixelRatio, type FightGraphics } from '@black-whale/clash/fightGraphics'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import type { FighterId } from '@black-whale/clash/types'
+  import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
   let canvas: HTMLCanvasElement
   let first: FighterId = 'kurapika'
   let second: FighterId = 'hisoka'

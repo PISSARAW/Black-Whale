@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { GUM_PROSTHESIS_COLOUR } from '$lib/fighting/gumProsthesisAppearance'
+import { GUM_PROSTHESIS_COLOUR } from '@black-whale/clash/gumProsthesisAppearance'
 
 const yAxis = new T.Vector3(0, 1, 0)
 const gumGeometry = new T.CylinderGeometry(0.0037, 0.0041, 1, 9)

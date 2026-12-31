@@ -1,18 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { createFightEnvironment } from './fightEnvironment'
-import { preparationCheck } from './preparationRequirements'
-import { enContacts } from './nenPerception'
-import { interactWithPreparation, advancePreparation } from './preparationSimulation'
-import { controlledEntities, preparedActionReady } from './preparationActions'
-import { createBattlefield, readyCohort, updateEntity } from './preparationWorld'
-import { canActivateLsdf, advanceLsdf } from './lsdf'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinCanUse, withDolphinIdentity } from './kurapikaDolphin'
-import { resolveSweetHomeImpact } from './sweetHomeImpact'
-import { attackData } from './frameData'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
-import type { PreparationResource } from './preparationTypes'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { preparationCheck } from '@black-whale/clash/preparationRequirements'
+import { enContacts } from '@black-whale/clash/nenPerception'
+import {
+  interactWithPreparation,
+  advancePreparation,
+} from '@black-whale/clash/preparationSimulation'
+import { controlledEntities, preparedActionReady } from '@black-whale/clash/preparationActions'
+import { createBattlefield, readyCohort, updateEntity } from '@black-whale/clash/preparationWorld'
+import { canActivateLsdf, advanceLsdf } from '@black-whale/clash/lsdf'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { dolphinCanUse, withDolphinIdentity } from '@black-whale/clash/kurapikaDolphin'
+import { resolveSweetHomeImpact } from '@black-whale/clash/sweetHomeImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
+import type { PreparationResource } from '@black-whale/clash/preparationTypes'
 
 function duel(
   player: FighterId,

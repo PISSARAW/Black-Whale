@@ -4,9 +4,9 @@ import {
   performAttack,
   performMove,
   tickFight,
-} from '$lib/fighting/engine'
-import { otherSide } from '$lib/fighting/frameData'
-import { EMPTY_INPUT, type FightSide, type FightState } from '$lib/fighting/types'
+} from '@black-whale/clash/engine'
+import { otherSide } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 export type PhinksScenario =
   'rotations' | 'hit' | 'one-turn' | 'block' | 'miss' | 'interrupted' | 'partial' | 'ordinary'

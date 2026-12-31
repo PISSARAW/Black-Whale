@@ -1,7 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths'
-  import type { FighterId } from '$lib/fighting/types'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import type { FighterId } from '@black-whale/clash/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   export let id: FighterId
   $: model = fighterDefinition(id).modelId
   $: source =

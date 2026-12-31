@@ -3,7 +3,7 @@
   import PvpDuel from '../../src/routes/fighting/pvp/PvpDuel.svelte'
   import { createPvpClient, type PvpClient } from '$lib/fighting/pvp/client'
   import { PVP_RULESET, pvpSessionKey } from '$lib/fighting/pvp/types'
-  import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+  import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
   import '../../src/routes/fighting/pvp/pvp.css'
   let client: PvpClient | null = null
   let autoConnect = false,

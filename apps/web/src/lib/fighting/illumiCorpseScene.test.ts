@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createPreparationScene } from './preparationScene'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
 import { bookCorpseSetup, corpseEntry } from './illumiCorpseTestSetup'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
 import { mapFrames } from './dowsingMapTestSetup'
-import { expireHistoricalMatter } from './historicalMatterClock'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
 
 describe('physical corpse needles stay on the actual shared head', () => {
   it('keeps one articulated body, leaves metal visible after Nen ends, then removes that same assembly', () => {

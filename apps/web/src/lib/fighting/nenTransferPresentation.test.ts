@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { auraConcentration } from './nenConcentration'
-import { createConcentrationClock, RYU_VISUAL_TRANSFER_FRAMES } from './nenConcentrationClock'
-import { withNenCommitment } from './nenCommitment'
-import { focusNenZone } from './nenAdvanced'
-import { releaseFocusedAura } from './nen'
-import { advanceNenTransfer } from './nenTransfer'
-import { createFightState } from './fightState'
-import type { BodyPlan } from './fightPose'
+import { auraConcentration } from '@black-whale/clash/nenConcentration'
+import {
+  createConcentrationClock,
+  RYU_VISUAL_TRANSFER_FRAMES,
+} from '@black-whale/clash/nenConcentrationClock'
+import { withNenCommitment } from '@black-whale/clash/nenCommitment'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { releaseFocusedAura } from '@black-whale/clash/nen'
+import { advanceNenTransfer } from '@black-whale/clash/nenTransfer'
+import { createFightState } from '@black-whale/clash/fightState'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
 
 describe('Ryu transfer presentation', () => {
   it('keeps the visible allocation moving monotonically after the gameplay transfer ends', () => {

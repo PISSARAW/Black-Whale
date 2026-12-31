@@ -1,12 +1,12 @@
 import { loadReadingKnowledgeGraph } from './reading-knowledge'
 import { readDataFile } from './data-files'
 import { visiblePeople, type WindowFilters } from './warPeople'
-import { eventRevealChapter, readableEvent } from './eventReveals'
+import { eventRevealChapter, readableEvent } from '@black-whale/archive/server/eventReveals'
 import { earlyAccounts, type Scene } from './warAccounts'
 import { laterAccounts } from './warLaterAccounts'
 import { storylines } from '$lib/reading/storylines'
 import type { Archive, Evidence, Item, Witness } from '$lib/war/knowledge/types'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 const factions: Record<string, string> = {
   kurapika: 'woble',

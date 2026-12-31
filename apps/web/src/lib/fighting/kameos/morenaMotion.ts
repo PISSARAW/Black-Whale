@@ -1,9 +1,9 @@
-import type { HumanAnimationLayer, HumanMotion } from '$lib/tour/humanAnimation'
-import type { FightPose } from '../fightPose'
+import type { HumanAnimationLayer, HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { FightPose } from '@black-whale/clash/fightPose'
 import { supportAnimation, type SupportChoreography } from './supportAnimation'
 import { placeSupportHand } from './supportHandContact'
 import { morenaHairMotion } from './morenaHairMotion'
-import type { KameoSlot } from './types'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 const COMPOSED: FightPose = {
   chest: [0.01, -0.16, 0.015],

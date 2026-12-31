@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { askOllama, ollamaConfig } from './ollama'
+import { askOllama, ollamaConfig } from '@black-whale/archive/server/ollama'
 import { createInterpreter, interpreterQuestion, parseKeywords } from './tourSearch'
 
 const reply = (keywords: string[]) => JSON.stringify({ keywords })

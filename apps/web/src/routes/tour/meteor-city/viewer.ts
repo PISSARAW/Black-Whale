@@ -21,8 +21,8 @@ import {
   type Start,
   type Area,
 } from './walking'
-import { createLighting } from '../../../../demos/sarasa/meteor-city/lighting'
-import type { LOCATIONS, Shot } from '../../../../demos/sarasa/meteor-city/locations'
+import { createLighting } from '$lib/scenery/meteor-city/lighting'
+import type { LOCATIONS, Shot } from '$lib/scenery/meteor-city/locations'
 
 type Place = (typeof LOCATIONS)[number]
 const movement = new Map([

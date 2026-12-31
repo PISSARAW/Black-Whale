@@ -10,7 +10,7 @@ import {
   JUSTICE_WOOD,
   JusticeBureauSurface,
 } from './justiceBureauDetailSurface'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface ArchitectureOptions {
   THREE: typeof Three

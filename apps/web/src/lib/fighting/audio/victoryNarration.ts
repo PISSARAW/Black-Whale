@@ -1,4 +1,4 @@
-import { FIGHT_FPS } from '../fightClock'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
 import type { VictoryFrame } from '../victory/playback'
 import type { VoiceLocale } from './speechSamples'
 import atlas from './descriptionAtlas.json'

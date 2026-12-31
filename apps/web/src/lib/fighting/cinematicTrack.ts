@@ -1,6 +1,6 @@
 import { PerspectiveCamera, Vector3 } from 'three'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
-import type { ArcadeFighter, FightSide, FightState } from './types'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
 
 export interface CinematicFrame {
   x: number

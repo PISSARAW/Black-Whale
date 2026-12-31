@@ -1,21 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import { COMBAT_FIGHTERS, COMBAT_ROUTES, combatRoute } from './combatRoutes'
-import { createCombatRouteFight, combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { attackPhase } from './frameData'
-import { comboChoices } from './comboChoices'
-import { selectedGumLink } from './bungeeNetwork'
-import { setTrainingDummy } from './trainingSession'
-import { whiffPunishReady } from './combatWhiffPractice'
+import { COMBAT_FIGHTERS, COMBAT_ROUTES, combatRoute } from '@black-whale/clash/combatRoutes'
+import {
+  createCombatRouteFight,
+  combatRouteAction,
+  combatRouteInput,
+} from '@black-whale/clash/combatRouteFight'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { selectedGumLink } from '@black-whale/clash/bungeeNetwork'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { whiffPunishReady } from '@black-whale/clash/combatWhiffPractice'
 import { routeHitsBefore } from './combatRouteContacts'
-import { rosterPhysicalBranch } from './rosterComboBranches'
+import { rosterPhysicalBranch } from '@black-whale/clash/rosterComboBranches'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 type Inputs = { player?: Partial<FightInput>; opponent?: Partial<FightInput> }
 

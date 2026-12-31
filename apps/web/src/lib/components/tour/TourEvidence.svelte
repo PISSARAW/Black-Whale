@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { t, link } from '$lib/i18n'
-  import type { Space } from '$lib/tour/types'
+  import type { Space } from '@black-whale/scene-kit/tour/types'
   import type { TierPlan } from '$lib/tour/blueprint'
   import { viewsForSpace } from '$lib/tour/mangaViews'
   import { evidenceInk } from '$lib/tour/canonEvidence'

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { describeError, errorReference, log } from './log'
+import { describeError, errorReference, log } from '@black-whale/archive/server/log'
 
 afterEach(() => {
   vi.restoreAllMocks()

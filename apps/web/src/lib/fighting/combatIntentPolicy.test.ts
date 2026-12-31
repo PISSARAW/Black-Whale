@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, opponentAttack } from './engine'
+import { beginFight, createFight, opponentAttack } from '@black-whale/clash/engine'
 import { createFastController } from './qwen/execution'
-import { FIGHTING_ROSTER } from './roster'
-import { moveCounterplayOpponent } from './counterplayOpponent'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { moveCounterplayOpponent } from '@black-whale/clash/counterplayOpponent'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s obeys recovery in both native and reactive control without granting a resource',

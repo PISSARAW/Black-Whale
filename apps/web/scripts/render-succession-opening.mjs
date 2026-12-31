@@ -37,10 +37,9 @@ const server = await createServer({
   logLevel: 'error',
 })
 
-async function processFrames(page, cuts, { lossless, from, until }) {
-  const target = path.join(destination, 'black-whale-opening-tour.mp4')
+function frameEncoder(target, lossless) {
   const soundtrack = audio ? ['-i', audio, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'copy'] : []
-  const ffmpeg = spawn(
+  return spawn(
     'ffmpeg',
     [
       '-v',
@@ -75,6 +74,10 @@ async function processFrames(page, cuts, { lossless, from, until }) {
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
   )
+}
+async function processFrames(page, cuts, { lossless, from, until }) {
+  const target = path.join(destination, 'black-whale-opening-tour.mp4')
+  const ffmpeg = frameEncoder(target, lossless)
   const finished = once(ffmpeg, 'close')
   const errors = []
   ffmpeg.stdin.on('error', (error) => errors.push(error))

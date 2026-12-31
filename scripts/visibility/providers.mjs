@@ -69,7 +69,7 @@ function matches(link, target) {
   return !target || new URL(link).pathname === new URL(target).pathname
 }
 
-function organic(data, target) {
+function organicRows(data) {
   const rows = data.organic_results
   if (
     data.error ||
@@ -78,6 +78,11 @@ function organic(data, target) {
     !rows.length
   )
     throw Error('Missing results')
+  return rows
+}
+
+function organic(data, target) {
+  const rows = organicRows(data)
   let rank = null,
     url = null
   for (const result of rows) {

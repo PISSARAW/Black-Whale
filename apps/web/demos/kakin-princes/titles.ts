@@ -1,4 +1,4 @@
-import type { Shot } from './shots'
+import type { Shot } from '../../src/lib/scenery/princes/shots'
 
 const paper = '#f5ecda'
 const gold = '#d8b684'

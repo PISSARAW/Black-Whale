@@ -1,9 +1,9 @@
-import { keepHumanJoint } from '$lib/tour/humanJointLimits'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
 import { Matrix4, Quaternion, Vector3 } from 'three'
 import type { VictoryContext, GunPose } from './types'
 import { reachVictoryHand, turnVictoryHero, victimTorso } from './pose'
 import { positionFranklinFingers } from './fingers'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { franklinAccent, FRANKLIN_FALL, FRANKLIN_PORTRAIT } from './franklinTiming'
 import { nativeVictoryFall } from './nativeFall'
 

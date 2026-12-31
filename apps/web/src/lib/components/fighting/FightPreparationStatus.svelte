@@ -5,10 +5,10 @@
     REQUIREMENT_LABELS,
     ENTITY_LABELS,
   } from '$lib/fighting/preparationPresentation'
-  import { preparationInteractionTarget } from '$lib/fighting/preparationSimulation'
-  import { controlledEntities } from '$lib/fighting/preparationActions'
-  import { liveEntity } from '$lib/fighting/preparationWorld'
-  import type { FightState, FightSide, FightInput } from '$lib/fighting/types'
+  import { preparationInteractionTarget } from '@black-whale/clash/preparationSimulation'
+  import { controlledEntities } from '@black-whale/clash/preparationActions'
+  import { liveEntity } from '@black-whale/clash/preparationWorld'
+  import type { FightState, FightSide, FightInput } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

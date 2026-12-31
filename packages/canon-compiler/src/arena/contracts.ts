@@ -1,3 +1,4 @@
+import { missingCatalogueEntries } from '../catalogueModules.js'
 import type { ArenaContract, NenAbilityModule } from '@black-whale/nen-engine'
 import type { Catalogue } from '@black-whale/contracts'
 
@@ -61,14 +62,12 @@ export function compileArenaContracts({ modules, catalogue }: ContractsInput): C
     contracts.push({ id: ability.id, ...arena })
   }
 
-  for (const module of modules) {
-    if (
-      module.manifest.arena &&
-      !catalogue.abilities.some((ability) => ability.id === module.manifest.id)
-    ) {
-      problems.push(`${module.manifest.id}: no entry in data/abilities/abilities.json`)
-    }
-  }
+  problems.push(
+    ...missingCatalogueEntries(
+      modules.filter((module) => module.manifest.arena),
+      catalogue,
+    ),
+  )
 
   return { contracts, problems }
 }

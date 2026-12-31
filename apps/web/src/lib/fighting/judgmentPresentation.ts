@@ -1,6 +1,6 @@
-import { judgmentClauses, selectedJudgmentClauses } from './judgmentRules'
-import type { JudgmentClause } from './judgmentRules'
-import type { ArcadeFighter } from './types'
+import { judgmentClauses, selectedJudgmentClauses } from '@black-whale/clash/judgmentRules'
+import type { JudgmentClause } from '@black-whale/clash/judgmentRules'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const LABELS: Record<JudgmentClause, [string, string]> = {
   'no-disclosure': ['Secret conservé', 'No disclosure'],

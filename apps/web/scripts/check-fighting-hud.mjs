@@ -69,53 +69,65 @@ try {
         if (document.documentElement.scrollWidth > innerWidth + 1)
           issues.push('horizontal page overflow')
         const root = document.querySelector('.fixture')
-        for (const element of root.querySelectorAll('*')) {
-          if (
-            element.clientWidth &&
-            element.scrollWidth > element.clientWidth + 2 &&
-            getComputedStyle(element).overflowX === 'visible'
-          ) {
-            issues.push(`overflow: ${element.className || element.tagName}`)
+        function detectOverflow() {
+          for (const element of root.querySelectorAll('*')) {
+            if (
+              element.clientWidth &&
+              element.scrollWidth > element.clientWidth + 2 &&
+              getComputedStyle(element).overflowX === 'visible'
+            ) {
+              issues.push(`overflow: ${element.className || element.tagName}`)
+            }
           }
         }
+
+        detectOverflow()
         const hud = root.querySelector('.hud').getBoundingClientRect()
         const training = root.querySelector('.training-frame-data')
         if (training && overlap(hud, training.getBoundingClientRect()))
           issues.push('training data overlaps HUD')
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-        const text = []
-        while (walker.nextNode()) {
-          const node = walker.currentNode
-          if (!node.textContent.trim()) continue
-          const range = document.createRange()
-          range.selectNodeContents(node)
-          for (const rect of range.getClientRects()) {
-            const visible = {
-              left: rect.left,
-              right: rect.right,
-              top: rect.top,
-              bottom: rect.bottom,
-            }
-            for (
-              let parent = node.parentElement;
-              parent && parent !== root;
-              parent = parent.parentElement
-            ) {
-              const style = getComputedStyle(parent)
-              const bounds = parent.getBoundingClientRect()
-              if (style.overflowX !== 'visible') {
-                visible.left = Math.max(visible.left, bounds.left)
-                visible.right = Math.min(visible.right, bounds.right)
-              }
-              if (style.overflowY !== 'visible') {
-                visible.top = Math.max(visible.top, bounds.top)
-                visible.bottom = Math.min(visible.bottom, bounds.bottom)
-              }
-            }
-            if (visible.right - visible.left > 1 && visible.bottom - visible.top > 1)
-              text.push({ rect: visible, value: node.textContent.trim().slice(0, 50) })
+        function visibleBounds(node, rect) {
+          const visible = {
+            left: rect.left,
+            right: rect.right,
+            top: rect.top,
+            bottom: rect.bottom,
           }
+          for (
+            let parent = node.parentElement;
+            parent && parent !== root;
+            parent = parent.parentElement
+          ) {
+            const style = getComputedStyle(parent)
+            const bounds = parent.getBoundingClientRect()
+            if (style.overflowX !== 'visible') {
+              visible.left = Math.max(visible.left, bounds.left)
+              visible.right = Math.min(visible.right, bounds.right)
+            }
+            if (style.overflowY !== 'visible') {
+              visible.top = Math.max(visible.top, bounds.top)
+              visible.bottom = Math.min(visible.bottom, bounds.bottom)
+            }
+          }
+          return visible
         }
+        function visibleText() {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+          const text = []
+          while (walker.nextNode()) {
+            const node = walker.currentNode
+            if (!node.textContent.trim()) continue
+            const range = document.createRange()
+            range.selectNodeContents(node)
+            for (const rect of range.getClientRects()) {
+              const visible = visibleBounds(node, rect)
+              if (visible.right - visible.left > 1 && visible.bottom - visible.top > 1)
+                text.push({ rect: visible, value: node.textContent.trim().slice(0, 50) })
+            }
+          }
+          return text
+        }
+        const text = visibleText()
         for (let i = 0; i < text.length; i++) {
           for (let j = i + 1; j < text.length; j++) {
             if (overlap(text[i].rect, text[j].rect))

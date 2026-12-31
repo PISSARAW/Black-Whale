@@ -69,23 +69,30 @@ export function decodeStrategySave(serialized: string | null): StrategySaveV2 | 
   if (!serialized || new TextEncoder().encode(serialized).length > MAX_STRATEGY_SAVE_BYTES)
     return null
   try {
-    const parsed = JSON.parse(serialized) as Partial<StrategySaveV2> & Partial<LegacyStrategySave>
+    const parsed = JSON.parse(serialized) as Partial<StrategySaveV2> | Partial<LegacyStrategySave>
     if (parsed.version === 1) return migrateLegacy(parsed as LegacyStrategySave)
-    const scenario = parsed.scenarioId ? strategyScenarioById(parsed.scenarioId) : null
-    if (
-      parsed.version !== 2 ||
-      !scenario ||
-      parsed.scenarioContentVersion !== scenario.contentVersion ||
-      !parsed.seed ||
-      !parsed.baseEventId ||
-      !parsed.selectedFactionId ||
-      !isPlayableScenarioFaction(parsed.selectedFactionId, scenario) ||
-      !validTurns(parsed.turns, scenario.maxTurns)
-    )
-      return null
-    const save = parsed as StrategySaveV2
-    return strategyChecksum(replayPayload(save)) === save.checksum ? save : null
+    return currentSave(parsed as Partial<StrategySaveV2>)
   } catch {
     return null
   }
+}
+
+function currentSave(parsed: Partial<StrategySaveV2>) {
+  const scenario = parsed.scenarioId ? strategyScenarioById(parsed.scenarioId) : null
+  if (
+    parsed.version !== 2 ||
+    !scenario ||
+    parsed.scenarioContentVersion !== scenario.contentVersion ||
+    !parsed.seed ||
+    !parsed.baseEventId ||
+    !parsed.selectedFactionId ||
+    !isPlayableScenarioFaction(parsed.selectedFactionId, scenario) ||
+    !validTurns(parsed.turns, scenario.maxTurns)
+  )
+    return null
+  return verifiedSave(parsed as StrategySaveV2)
+}
+
+function verifiedSave(save: StrategySaveV2) {
+  return strategyChecksum(replayPayload(save)) === save.checksum ? save : null
 }

@@ -6,7 +6,7 @@
   import { arcadeHref, ladder, runOf } from '$lib/arena/arcade'
   import { loadArenaProfile } from '$lib/arena/profile'
   import { arenaFighter } from '$lib/arena/fighting'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   let { fighterId = $bindable() }: { fighterId: FighterId } = $props()
   let run = $state(runOf())
   const fr = $derived($locale === 'fr')

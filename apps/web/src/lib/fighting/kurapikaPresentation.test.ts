@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { toggleEmperorTime } from './kurapikaActions'
-import { createKurapikaPresentationClock } from './kurapikaPresentation'
-import { createKurapikaEffectScene } from './kurapikaEffectScene'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { createKurapikaPresentationClock } from '@black-whale/clash/kurapikaPresentation'
+import { createKurapikaEffectScene } from '@black-whale/clash/kurapikaEffectScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { buildFightFigure } from './fighterFigure'
-import { defaultFightComfort } from './fightComfort'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function fresh(side: FightSide = 'player'): FightState {
   const state = beginFight(
@@ -27,8 +27,10 @@ function fresh(side: FightSide = 'player'): FightState {
 function advance(
   state: FightState,
   count: number,
-  observe: (state: FightState) => unknown = () => {},
-  guard: FightSide | null = null,
+  {
+    observe = () => {},
+    guard = null,
+  }: { observe?: (state: FightState) => unknown; guard?: FightSide | null } = {},
 ) {
   for (let i = 0; i < count; i++) {
     state = tickFight(state, guard === 'player' ? { ...EMPTY_INPUT, guard: true } : EMPTY_INPUT, {
@@ -88,10 +90,12 @@ describe('Kurapika type 1 and type 2 presentation', () => {
       expect(clock(started)[side].jail).toBeNull()
       let captures = 0
       const target = side === 'player' ? 'opponent' : 'player'
-      const state = advance(started, 60, (state) => {
-        const detail = camera.update(state).detail
-        if (state[target].chainJail) expect(detail?.eventId).toBe('kurapika.jail')
-        if (clock(state)[side].jail === 0) captures++
+      const state = advance(started, 60, {
+        observe: (state) => {
+          const detail = camera.update(state).detail
+          if (state[target].chainJail) expect(detail?.eventId).toBe('kurapika.jail')
+          if (clock(state)[side].jail === 0) captures++
+        },
       })
       expect(state[target].chainJail?.owner).toBe(side)
       expect(captures).toBe(1)
@@ -104,12 +108,10 @@ describe('Kurapika type 1 and type 2 presentation', () => {
     const initial = fresh()
     const clock = createKurapikaPresentationClock(initial)
     const values: unknown[] = []
-    const blocked = advance(
-      cast(initial, 'player', 'jail'),
-      50,
-      (state) => values.push(clock(state).player.jail),
-      'opponent',
-    )
+    const blocked = advance(cast(initial, 'player', 'jail'), 50, {
+      observe: (state) => values.push(clock(state).player.jail),
+      guard: 'opponent',
+    })
     expect(blocked.opponent.chainJail).toBeUndefined()
     expect(values.every((value) => value === null)).toBe(true)
     const other = beginFight(createFight('kurapika', 'theta', { mode: 'versus-local' }))
@@ -125,16 +127,18 @@ describe('Kurapika type 1 and type 2 presentation', () => {
     const clock = createKurapikaPresentationClock(initial)
     let drain = 0,
       stolen = 0
-    const state = advance(cast(initial, 'player', 'steal'), 100, (state) => {
-      const frames = clock(state).player
-      if (frames.drain === 0) {
-        drain++
-        expect(state.opponent.drainingChain?.owner).toBe('player')
-      }
-      if (frames.steal === 0) {
-        stolen++
-        expect(state.player.kurapika?.held).toBeTruthy()
-      }
+    const state = advance(cast(initial, 'player', 'steal'), 100, {
+      observe: (state) => {
+        const frames = clock(state).player
+        if (frames.drain === 0) {
+          drain++
+          expect(state.opponent.drainingChain?.owner).toBe('player')
+        }
+        if (frames.steal === 0) {
+          stolen++
+          expect(state.player.kurapika?.held).toBeTruthy()
+        }
+      },
     })
     expect(drain).toBe(1)
     expect(stolen).toBe(1)
@@ -149,14 +153,16 @@ describe('Kurapika type 1 and type 2 presentation', () => {
     const clock = createKurapikaPresentationClock(state)
     const health = state.opponent.health
     let shown = false
-    state = advance(cast(state, 'player', 'judgment'), 60, (state) => {
-      clock(state)
-      const detail = director.update(state).detail
-      if (detail?.eventId === 'kurapika.judgment') {
-        expect(detail.labelFr).toContain('Nen interdit')
-        expect(detail.labelFr).toContain('Communication avec la Brigade interdite')
-        shown = true
-      }
+    state = advance(cast(state, 'player', 'judgment'), 60, {
+      observe: (state) => {
+        clock(state)
+        const detail = director.update(state).detail
+        if (detail?.eventId === 'kurapika.judgment') {
+          expect(detail.labelFr).toContain('Nen interdit')
+          expect(detail.labelFr).toContain('Communication avec la Brigade interdite')
+          shown = true
+        }
+      },
     })
     expect(shown).toBe(true)
     expect(state.opponent.judgmentChain?.owner).toBe('player')
@@ -169,13 +175,13 @@ describe('Kurapika type 1 and type 2 presentation', () => {
     director.update(initial)
     let state = cast(initial, 'player', 'dowsing')
     expect(director.update(state).detail).toBeNull()
-    advance(state, 60, (state) => expect(director.update(state).detail).toBeNull())
+    advance(state, 60, { observe: (state) => expect(director.update(state).detail).toBeNull() })
     state = { ...initial, player: { ...initial.player, health: initial.player.health - 40 } }
     const healing = createCinematicDirector()
     healing.update(state)
-    state = advance(cast(state, 'player', 'heal'), 65, (state) =>
-      expect(healing.update(state).detail).toBeNull(),
-    )
+    state = advance(cast(state, 'player', 'heal'), 65, {
+      observe: (state) => expect(healing.update(state).detail).toBeNull(),
+    })
     expect(state.player.health).toBeGreaterThan(initial.player.health - 40)
     const major = createCinematicDirector()
     major.update(initial)

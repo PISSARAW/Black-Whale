@@ -1,6 +1,6 @@
 import type { Placement } from './stage'
-import { offset } from '../../placeLayout'
-import { commonHouse } from '../../civicInteriors'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { commonHouse } from '@black-whale/island-kit/civicInteriors'
 import type { Book } from '../book'
 import type { FieldProp } from './state'
 

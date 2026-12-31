@@ -1,4 +1,4 @@
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { RoomAppearance } from './roomAppearanceTypes'
 /** Pale panels and carved furnishings read from the ink values of ch. 403 p. 10; colours interpreted. */
 export function queenUnmaAppearanceOf(

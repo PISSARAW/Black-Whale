@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { HINRIGH_KNIVES } from '$lib/fighting/hinrighKnives'
+  import { HINRIGH_KNIVES } from '@black-whale/clash/hinrighKnives'
   import {
     BIOHAZARD_CAPTURE,
     BIOHAZARD_TRANSFORM,
     biohazardAuthority,
-  } from '$lib/fighting/biohazard'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/biohazard'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

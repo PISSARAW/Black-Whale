@@ -1,6 +1,6 @@
 import { Box3 } from 'three'
 import type { VictoryContext } from './types'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { groundVictoryActor } from './actors'
 import { bashoBodies } from './bashoBody'
 import {

@@ -1,5 +1,5 @@
 import type { TierPlan } from './blueprint'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const HALL = 'tier-5-central-dining-hall'
 const CUSTOM = new Set(['service-counter', 'menu-board', 'dispensers'].map((id) => `${HALL}-${id}`))

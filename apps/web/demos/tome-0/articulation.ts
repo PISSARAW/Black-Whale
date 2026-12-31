@@ -1,6 +1,9 @@
 import * as T from 'three'
-import { createExpressionFace, drawExpressionFace } from '../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../src/lib/tour/expressions/types'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import score from './articulation.txt?raw'
 import tracks from './speech.json'
 

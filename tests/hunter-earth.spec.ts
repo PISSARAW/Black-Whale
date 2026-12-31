@@ -2,7 +2,11 @@ import { expect, test, type Locator, type Page } from 'playwright/test'
 
 // Mobile WebKit has no mouse wheel. Exercise the globe's keyboard controls
 // there, keeping native wheel input on desktop and the same final zoom.
-async function zoomGlobe(page: Page, globe: Locator, mobile: boolean, delta: number) {
+async function zoomGlobe(
+  page: Page,
+  globe: Locator,
+  { mobile, delta }: { mobile: boolean; delta: number },
+) {
   if (mobile) {
     for (let i = 0; i < 5; i++) await globe.press(delta < 0 ? '+' : '-')
     return
@@ -88,13 +92,13 @@ test('continuous zoom reaches the street and reverses without a dialog', async (
   await expect(meter).toHaveText(/31.3/)
   const globe = panel.locator('.stage > canvas')
   const before = await panel.locator('.descent canvas').elementHandle()
-  await zoomGlobe(page, globe, isMobile, -220)
+  await zoomGlobe(page, globe, { mobile: isMobile, delta: -220 })
   await expect(meter).toHaveText(/100.0/, { timeout: 20000 })
   await expect(panel.getByText(/Street · 0 m/)).toBeVisible()
   expect(errors).toEqual([])
   await expect(page.getByRole('dialog')).toHaveCount(0)
   expect(await before!.evaluate((el) => el.isConnected)).toBe(true)
-  await zoomGlobe(page, globe, isMobile, 200)
+  await zoomGlobe(page, globe, { mobile: isMobile, delta: 200 })
   await expect(meter).toHaveText(/Globe ×23.7/, { timeout: 20000 })
   expect(await before!.evaluate((el) => el.isConnected)).toBe(true)
 })
@@ -184,12 +188,12 @@ for (const [place, zoom, street, source] of [
     await panel.getByRole('button', { name: place + ' ↗', exact: true }).click()
     const meter = panel.locator('.meter')
     await expect(meter).toHaveText('Globe ×' + zoom)
-    await zoomGlobe(page, globe, isMobile, -230)
+    await zoomGlobe(page, globe, { mobile: isMobile, delta: -230 })
     await expect(panel.locator('.street small')).toHaveText(street + ' · 0 m', { timeout: 20000 })
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(panel.locator('.street canvas')).toHaveAttribute('data-source', source)
     await expect(panel.getByText(/Rendu indisponible/)).toHaveCount(0)
-    await zoomGlobe(page, globe, isMobile, 200)
+    await zoomGlobe(page, globe, { mobile: isMobile, delta: 200 })
     await expect(meter).toHaveText(/Globe ×23.7/)
     expect(errors).toEqual([])
   })

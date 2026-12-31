@@ -109,7 +109,7 @@ describe('admin handle', () => {
   it('fails closed with private headers if the session store cannot be read', async () => {
     const { handle, createSession } = await loadHandle()
     const { hasAdminSession } = await import('$lib/server/session-store')
-    const { log } = await import('$lib/server/log')
+    const { log } = await import('@black-whale/archive/server/log')
     const cookie = await createSession()
     const logger = vi.spyOn(log, 'error').mockImplementation(() => {})
     vi.mocked(hasAdminSession).mockRejectedValueOnce(new Error('test session store failure'))

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import type { Creator, Write } from './types'
   import Icon from './Icon.svelte'
   let {

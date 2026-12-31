@@ -1,10 +1,10 @@
 <script lang="ts">
   import FightGumNetwork from './FightGumNetwork.svelte'
-  import { ownedGumLinks } from '$lib/fighting/bungeeNetwork'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { observeFightCommand } from '$lib/fighting/commandFeedback'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { ownedGumLinks } from '@black-whale/clash/bungeeNetwork'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { observeFightCommand } from '@black-whale/clash/commandFeedback'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let side: FightSide = 'player'

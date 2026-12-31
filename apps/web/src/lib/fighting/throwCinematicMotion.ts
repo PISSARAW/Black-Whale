@@ -1,8 +1,8 @@
 import { balancedThrowPose } from './throws/balance'
-import { bodyPlan, type BodyMotionOptions } from './fightBodyMotion'
-import { lerpPose, type BodyPlan, type FightPose } from './fightPose'
-import type { ArcadeFighter, FightSide, FightState } from './types'
-import type { ThrowCinematicFrame } from './throwCinematic'
+import { bodyPlan, type BodyMotionOptions } from '@black-whale/clash/fightBodyMotion'
+import { lerpPose, type BodyPlan, type FightPose } from '@black-whale/clash/fightPose'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 import { signatureThrowPlan, signatureThrowPosition } from './throws/motion'
 
 type Position = { x: number; y: number; z?: number }

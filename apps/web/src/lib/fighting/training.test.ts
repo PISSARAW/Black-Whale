@@ -1,16 +1,20 @@
-import { performTrainingAction as performMove } from './trainingAction'
+import { performTrainingAction as performMove } from '@black-whale/clash/trainingAction'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { resetTraining, setTrainingDummy, setTrainingResources } from './trainingSession'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import {
+  resetTraining,
+  setTrainingDummy,
+  setTrainingResources,
+} from '@black-whale/clash/trainingSession'
 import {
   playTrainingRecording,
   toggleTrainingRecording,
   setTrainingLoop,
-} from './trainingRecording'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
-import { trainingCanAct } from './trainingMeasurement'
-import { attackData, attackTotal } from './frameData'
+} from '@black-whale/clash/trainingRecording'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
+import { trainingCanAct } from '@black-whale/clash/trainingMeasurement'
+import { attackData, attackTotal } from '@black-whale/clash/frameData'
 
 function lab(): FightState {
   return resetTraining(

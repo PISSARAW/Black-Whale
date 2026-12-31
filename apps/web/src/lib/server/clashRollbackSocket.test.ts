@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import WebSocket from 'ws'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
 import { decodeRollbackWire, encodeRollbackWire } from '$lib/fighting/pvp/rollback/codec'
 import { referenceChecksum } from '$lib/fighting/pvp/rollback/loopback'
@@ -9,7 +9,7 @@ import { longDuel, script } from '$lib/fighting/pvp/rollback/sessionFixture'
 import { RollbackSocketClient } from '$lib/fighting/pvp/rollback/socketClient'
 import { clashPvpRegistry } from './clashPvp'
 import { CLASH_SOCKET_PATH, CLASH_SOCKET_PROTOCOL, handleClashUpgrade } from './clashRollbackSocket'
-import type { FightSide } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 
 let server: Server
 let base = ''

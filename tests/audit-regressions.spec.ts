@@ -1,4 +1,5 @@
 import { expect, test, type Page } from 'playwright/test'
+import { openPage } from './helpers/open-page'
 
 async function cap(page: Page, chapter: number, url = page.url()) {
   await page
@@ -64,7 +65,8 @@ test('the 3D source index and register discard a future room, its chapter and bo
 
 test('game menus, operation links and direct visits unlock together', async ({ page, baseURL }) => {
   await cap(page, 359, baseURL)
-  await page.goto('/fr/tour/modes', { waitUntil: 'networkidle' })
+  await openPage(page, '/fr/tour/modes')
+  await page.waitForLoadState('networkidle')
   await expect(page.locator('.hub-menu')).toBeVisible()
   await expect(
     page.locator('main a[href*="/tour/meteor-city"], main a[href$="/strategy"]'),
@@ -81,7 +83,7 @@ test('game menus, operation links and direct visits unlock together', async ({ p
     expect((await page.request.get(path)).status()).toBe(200)
   }
   await cap(page, 363)
-  await page.goto('/fr/strategy')
+  await openPage(page, '/fr/strategy')
   await expect(page).toHaveTitle(/Stratégie/)
   await expect(page.locator('main a[href*="scenario="]')).toHaveCount(1)
   await expect(page.locator('.faction-options strong')).toHaveText([
@@ -144,8 +146,7 @@ test('the knowledge card and its graph describe the same fact in each language',
     ['/fr', 'est le 1er prince de la famille Hui Guo Rou'],
     ['', 'is the 1st Prince of the Hui Guo Rou family'],
   ]) {
-    await page.goto(prefix + '/knowledge/kurapika')
-    await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
+    await openPage(page, prefix + '/knowledge/kurapika')
     await expect(page.locator('.entries')).toContainText(statement)
     await expect(page.locator('.predicate').first()).toHaveText(statement)
   }

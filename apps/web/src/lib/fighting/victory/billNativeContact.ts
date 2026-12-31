@@ -1,10 +1,10 @@
 import { Raycaster, Vector3 } from 'three'
-import { attackData } from '../frameData'
-import { moveById } from '../movesets'
-import type { ArcadeFighter } from '../types'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveById } from '@black-whale/clash/movesets'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 import type { VictoryContext } from './types'
 import { visibleVictoryBounds } from './bodyBounds'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 /** Retarget only the actor's distance/depth; all native joint angles and attack clocks stay intact. */
 export function fitBillNativeContact(context: VictoryContext, fighter: ArcadeFighter) {

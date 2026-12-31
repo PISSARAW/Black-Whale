@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { kinds, type Kind, type Story } from '../../routes/discover/feed/feed'
 export type Item = Omit<Story, 'id' | 'creator' | 'image' | 'kind'> & {
   token: string

@@ -1,12 +1,17 @@
-import { tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { seesCombatBody } from './fightCounterplay'
-import { otherSide } from './frameData'
-import { moveById } from './movesets'
-import { followUpPhysicsFor } from './moveFollowUpPhysics'
-import { privatePvpState } from './pvp/view'
-import { hiddenByTerrain } from './terrainSight'
-import { EMPTY_INPUT, type FightImpact, type FightSide, type FightState } from './types'
+import { tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+import { otherSide } from '@black-whale/clash/frameData'
+import { moveById } from '@black-whale/clash/movesets'
+import { followUpPhysicsFor } from '@black-whale/clash/moveFollowUpPhysics'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { hiddenByTerrain } from '@black-whale/clash/terrainSight'
+import {
+  EMPTY_INPUT,
+  type FightImpact,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 export function incomingContact(hit: FightImpact, side: FightSide) {
   return (

@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Apparition } from './apparitions'
-import { humanStateKey } from './humanFigure'
-import { humanProfile, humanProportions, profileFrameShape } from './humanProfiles'
-import { mangaLikeness } from './mangaLikeness'
+import { humanStateKey } from '@black-whale/scene-kit/tour/humanFigure'
+import {
+  humanProfile,
+  humanProportions,
+  profileFrameShape,
+} from '@black-whale/scene-kit/tour/humanProfiles'
+import { mangaLikeness } from '@black-whale/scene-kit/tour/mangaLikeness'
 
 function person(identity: string, role: NonNullable<Apparition['human']>['role']): Apparition {
   return {

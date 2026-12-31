@@ -1,8 +1,12 @@
 import { pursuitCameraActive } from './pursuitCamera'
-import { attackData } from './frameData'
-import { DIRECTIONAL_LAUNCH_SPEED, isAirPursuit, type DirectionalEnding } from './directionalChain'
-import type { CameraDetail } from './cinematicTypes'
-import type { ArcadeFighter, FightState } from './types'
+import { attackData } from '@black-whale/clash/frameData'
+import {
+  DIRECTIONAL_LAUNCH_SPEED,
+  isAirPursuit,
+  type DirectionalEnding,
+} from '@black-whale/clash/directionalChain'
+import type { CameraDetail } from '@black-whale/clash/cinematicTypes'
+import type { ArcadeFighter, FightState } from '@black-whale/clash/types'
 
 const PROFILES: Record<
   DirectionalEnding,

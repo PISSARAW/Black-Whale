@@ -6,10 +6,13 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { createHisokaPresentationClock, type HisokaFrames } from './hisokaPresentation'
+} from '@black-whale/clash/engine'
+import {
+  createHisokaPresentationClock,
+  type HisokaFrames,
+} from '@black-whale/clash/hisokaPresentation'
 import { createCinematicDirector } from './cinematicDirector'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const s = beginFight(

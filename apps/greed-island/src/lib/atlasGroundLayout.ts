@@ -1,5 +1,5 @@
-import { offset } from './placeLayout'
-import { worldSites } from './worldPassages'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 
 type GroundPatch = {
   entry: string

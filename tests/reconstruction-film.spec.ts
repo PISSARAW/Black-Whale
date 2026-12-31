@@ -4,6 +4,13 @@ import { expect, test, type Page } from 'playwright/test'
 function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true })
 }
+
+async function readyScene(page: Page) {
+  await expect(page).toHaveURL((url) => url.searchParams.has('event'))
+  await expect(page.locator('.tour-stage canvas')).toBeVisible()
+  await expect(page.locator('.tour-stage .loading')).toHaveCount(0)
+}
+
 const errors = new WeakMap<Page, string[]>()
 test.beforeEach(async ({ page }) => {
   const messages: string[] = []
@@ -17,9 +24,7 @@ test.beforeEach(async ({ page }) => {
       messages.push(message.text())
   })
   await page.goto('/fr/reconstruction')
-  await expect(page).toHaveURL((url) => url.searchParams.has('event'))
-  await expect(page.locator('.tour-stage canvas')).toBeVisible()
-  await expect(page.locator('.tour-stage .loading')).toHaveCount(0)
+  await readyScene(page)
 })
 test.afterEach(({ page }) => {
   expect(errors.get(page)).toEqual([])
@@ -62,13 +67,18 @@ test('restores a shared cut, then keeps the viewer’s local changes on reload',
   const url = await page.locator('input[readonly]').inputValue()
   expect(url).toContain('#cut=')
   await page.goto(url)
+  await readyScene(page)
+  await expect(page.locator('.controls .exit')).toContainText('1/1')
   await page.reload()
+  await readyScene(page)
   await expect(page.locator('.controls .exit')).toContainText('1/1')
   await button(page, 'Montage').click()
   await button(page, 'Remplacer mon montage local').click()
   await expect(page).toHaveURL((url) => !url.hash)
   await button(page, '+ Ajouter le plan').click()
+  await expect(page.locator('.shot')).toHaveCount(2)
   await page.reload()
+  await readyScene(page)
   await button(page, 'Montage').click()
   await expect(page.locator('.shot')).toHaveCount(2)
   await button(page, 'Lire le montage').click()
@@ -125,6 +135,7 @@ test('restricts a mobile first-person replay to the observer and restores canon'
 
 test('replans a journey, keeps the original story and follows the escort on mobile', async ({
   page,
+  isMobile,
 }) => {
   // First check the full route strip, then follow the escort on a phone below.
   await page.setViewportSize({ width: 1024, height: 768 })
@@ -146,10 +157,23 @@ test('replans a journey, keeps the original story and follows the escort on mobi
   await button(page, 'Comparer les deux scènes').click()
   const trip = page.getByRole('slider', { name: 'Position dans le trajet' })
   await expect(trip).toHaveValue('0')
-  await button(page, 'Étape suivante').click()
-  await expect(page.locator('.route .here')).toHaveAccessibleName(/^Étape 2 ·/)
+  const next = button(page, 'Étape suivante')
+  if (isMobile) await next.tap()
+  else await next.click()
+  await expect(trip).not.toHaveValue('0')
+  const step = page.locator('.views .feed').last().locator('.legend small').first()
+  await expect(step).toBeVisible()
+  await expect(step).toHaveText(/^2\/\d+ · Arrivée dans /)
   await expect(page.locator('.views .feed').last()).toContainText(name)
-  await button(page, 'Arrivée').click()
+  // The compact layout replaces individual route buttons with the journey slider.
+  if (isMobile) await page.setViewportSize({ width: 844, height: 390 })
+  await expect(page.locator('.route .here')).toHaveAccessibleName(/^Étape 2 ·/)
+  const arrival = button(page, 'Arrivée')
+  await expect(arrival).toBeInViewport({ ratio: 1 })
+  if (isMobile) await arrival.tap()
+  else await arrival.click()
+  await expect(arrival).toBeDisabled()
+  await expect(step).toHaveText(/^\d+\/\d+ · Arrivée$/)
   await expect(page.locator('.views .feed').last()).toContainText('Arrivée')
   await page.setViewportSize({ width: 390, height: 844 })
   await button(page, 'Départ').click()

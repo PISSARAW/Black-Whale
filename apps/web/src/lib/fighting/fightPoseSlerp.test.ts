@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure } from '$lib/tour/humanFigure'
-import { lerpPose, scalePose } from './fightPose'
-import { interpolateJointTurn } from './fightPoseSlerp'
-import { applyProceduralClavicles, clavicleOffset } from './fightClavicle'
-import { applyFightPose, borrowFightRig, fightRigOf, resetFightRig } from './fightRig'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { lerpPose, scalePose } from '@black-whale/clash/fightPose'
+import { interpolateJointTurn } from '@black-whale/clash/fightPoseSlerp'
+import { applyProceduralClavicles, clavicleOffset } from '@black-whale/clash/fightClavicle'
+import {
+  applyFightPose,
+  borrowFightRig,
+  fightRigOf,
+  resetFightRig,
+} from '@black-whale/clash/fightRig'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 
 const glow = (colour: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color: colour, opacity, transparent: opacity < 1 })

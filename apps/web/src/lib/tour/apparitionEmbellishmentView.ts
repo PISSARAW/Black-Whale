@@ -1,6 +1,6 @@
 import type { Object3D } from 'three'
 import { BLOOM_HEART, BLOOM_LEAF, type Apparition } from './apparitions'
-import type { BasicApparitionContext } from './apparitionBasicView'
+import type { BasicApparitionContext } from '@black-whale/scene-kit/tour/apparitionBasicView'
 
 type Builder = (seen: Apparition, context: BasicApparitionContext) => Object3D | null
 

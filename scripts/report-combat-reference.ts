@@ -1,7 +1,7 @@
 import { mkdir, readFile, access } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
-import { combatRoutesFor } from '../apps/web/src/lib/fighting/combatRoutes'
-import { moveForSlot } from '../apps/web/src/lib/fighting/movesets'
+import { combatRoutesFor } from '../packages/clash/src/lib/fighting/combatRoutes'
+import { moveForSlot } from '../packages/clash/src/lib/fighting/movesets'
 import {
   BASELINE_VERSION,
   BASELINE_SEED,
@@ -11,7 +11,7 @@ import {
 } from '../apps/web/src/lib/fighting/combatBaseline'
 import { runBaselineRoute } from '../apps/web/src/lib/fighting/combatBaselineRoutes'
 import { runBaselineSituation } from '../apps/web/src/lib/fighting/combatBaselineSituations'
-import { REPLAY_RULESET, REPLAY_VERSION } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import { REPLAY_RULESET, REPLAY_VERSION } from '../packages/clash/src/lib/fighting/fightReplayTypes'
 import { PVP_RULESET } from '../apps/web/src/lib/fighting/pvp/types'
 import { EXCHANGE_TRIALS } from '../apps/web/src/lib/fighting/exchangeStudy'
 import {

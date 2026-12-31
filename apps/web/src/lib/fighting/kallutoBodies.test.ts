@@ -1,17 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight, nextRound } from './engine'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  tickFight,
+  nextRound,
+} from '@black-whale/clash/engine'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
 import { teamAssistBlock } from './teams/availability'
-import { paperDolls, activePaperOwner, paperMarksAt, makePaperDoll } from './kallutoSurveillance'
-import { capturePaperDollSpeech, paperOwnerListening } from './kallutoSpeech'
-import { paperListening, speakPaperWords } from './kallutoListening'
-import { hasPlantedPaper } from './kallutoPaper'
-import { privatePvpState } from './pvp/view'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { createChrolloBook, addChrolloPage } from './chrolloBook'
-import { EMPTY_INPUT, type FightState } from './types'
+import {
+  paperDolls,
+  activePaperOwner,
+  paperMarksAt,
+  makePaperDoll,
+} from '@black-whale/clash/kallutoSurveillance'
+import { capturePaperDollSpeech, paperOwnerListening } from '@black-whale/clash/kallutoSpeech'
+import { paperListening, speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { hasPlantedPaper } from '@black-whale/clash/kallutoPaper'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { createChrolloBook, addChrolloPage } from '@black-whale/clash/chrolloBook'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function advance(state: FightState, count = 80): FightState {
   for (let index = 0; index < count; index++)

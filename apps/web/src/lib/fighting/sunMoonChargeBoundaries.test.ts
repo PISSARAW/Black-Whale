@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { decodeFightReplay } from './fightReplayCodec'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { parsePvpPacket } from './pvp/protocol'
-import { privatePvpState } from './pvp/view'
-import type { FightSide } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import type { FightSide } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 for (const side of ['player', 'opponent'] as const) {
   describe(`Sun and Moon application boundaries for ${side}`, () => {

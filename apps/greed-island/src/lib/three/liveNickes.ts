@@ -1,8 +1,13 @@
 import * as THREE from 'three'
-import { nickes, nickesDais, nickesGrade, nickesSections } from '../narrativeInteriors'
-import { offset } from '../placeLayout'
-import { atlasKit } from './atlasKit'
-import { guideSign } from './props'
+import {
+  nickes,
+  nickesDais,
+  nickesGrade,
+  nickesSections,
+} from '@black-whale/island-kit/narrativeInteriors'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import { foundationHeight, seededRandom, worldPoint } from './terrainSurface'
 
 type Section = (typeof nickesSections)[number]

@@ -6,15 +6,15 @@ import {
   signatureHits,
 } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { dashCancel } from './dashCancel'
-import { ACCEL_HEAT_MAX } from './accelCancel'
-import { throwImmune } from './throwRules'
-import { comboAuraCost } from './comboAuraCost'
-import { ELASTIC_HOLD_FRAMES, advanceElasticHold } from './elasticHold'
-import { performTrainingAction } from './trainingAction'
-import { tickFight } from './engine'
-import { interpolatedPosition } from './fightInterpolation'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState } from './types'
+import { dashCancel } from '@black-whale/clash/dashCancel'
+import { ACCEL_HEAT_MAX } from '@black-whale/clash/accelCancel'
+import { throwImmune } from '@black-whale/clash/throwRules'
+import { comboAuraCost } from '@black-whale/clash/comboAuraCost'
+import { ELASTIC_HOLD_FRAMES, advanceElasticHold } from '@black-whale/clash/elasticHold'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { interpolatedPosition } from '@black-whale/clash/fightInterpolation'
+import { EMPTY_INPUT, type ArcadeFighter, type FightState } from '@black-whale/clash/types'
 
 describe('signature combos are true combos through real commands', () => {
   for (const combo of SIGNATURE_COMBOS)

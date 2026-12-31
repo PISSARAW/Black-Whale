@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { exposedBlinkyWounds } from './blinky'
-import { advanceGumArsenal } from './hisokaArsenal'
-import { arsenalProjectilePresentation } from './retrospectivePresentation'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { exposedBlinkyWounds } from '@black-whale/clash/blinky'
+import { advanceGumArsenal } from '@black-whale/clash/hisokaArsenal'
+import { arsenalProjectilePresentation } from '@black-whale/clash/retrospectivePresentation'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

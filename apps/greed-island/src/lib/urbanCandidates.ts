@@ -1,4 +1,4 @@
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { type UrbanLot, urbanFloorRise } from './urbanFootprints'
 import { type UrbanWard } from './urbanPlans'
 type Candidate = {

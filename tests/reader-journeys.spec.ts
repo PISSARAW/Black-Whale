@@ -77,7 +77,7 @@ for (const [language, copy] of Object.entries(languages)) {
       await expect(page.locator('main a[href$="/cinema/morenas-game"]')).toHaveCount(0)
     })
 
-    test('timeline to map to 3D and back at the same event', async ({ page }) => {
+    test('timeline to map to 3D and back at the same event', async ({ page, hasTouch }) => {
       await page.goto(copy.prefix + '/timeline#event-' + banquet)
       await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
       await page.locator(`#event-${banquet} a`).first().click()
@@ -88,7 +88,12 @@ for (const [language, copy] of Object.entries(languages)) {
       const event = map.searchParams.get('eventId')
       expect(event).toBeTruthy()
 
-      await page.locator('.timeline-toggle').click()
+      await page.locator('#svelte-announcer').waitFor({ state: 'attached' })
+      const toggle = page.locator('.timeline-toggle')
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      if (hasTouch) await toggle.tap()
+      else await toggle.click()
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true')
       const hour = (await page.locator('#ship-timeline-events > p').textContent())?.trim()
       expect(hour).toBeTruthy()
 

@@ -14,7 +14,7 @@ import {
   stepScout,
   type WorldStep,
 } from '$lib/tour/pageWorldSteps'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export function scarletWashOf(
   world: TourWorld,

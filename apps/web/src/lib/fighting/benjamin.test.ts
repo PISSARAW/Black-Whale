@@ -1,15 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createBenjaminBaton } from './benjaminBaton'
-import { createBenjaminEffectScene } from './benjaminEffectScene'
-import { benjaminKeyedMove } from './benjaminPoses'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { attackData, attackTotal } from './frameData'
-import { hatsuDamageFactor, hatsuSourceFor } from './hatsu'
-import { canUseMovesetMove, finisherReady, moveForSlot } from './movesets'
-import { canUseRangedAttack, spawnRangedProjectiles } from './projectiles'
-import { resolveFightImpacts } from './combatImpact'
-import { EMPTY_INPUT, type FightProjectile, type FightSide, type FightState } from './types'
+import { createBenjaminBaton } from '@black-whale/clash/benjaminBaton'
+import { createBenjaminEffectScene } from '@black-whale/clash/benjaminEffectScene'
+import { benjaminKeyedMove } from '@black-whale/clash/benjaminPoses'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { attackData, attackTotal } from '@black-whale/clash/frameData'
+import { hatsuDamageFactor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { canUseMovesetMove, finisherReady, moveForSlot } from '@black-whale/clash/movesets'
+import { canUseRangedAttack, spawnRangedProjectiles } from '@black-whale/clash/projectiles'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 const BULLET: FightProjectile = {
   id: 1,

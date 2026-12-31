@@ -1,7 +1,7 @@
 import { DINING_VISIT_SPACES, DINING_VISIT_STAIR } from './diningVisit'
 import type { AnimatedDoor } from './doorAnimator'
 import type { BuiltTierView } from './TierView'
-import type { Link, Vec2 } from './types'
+import type { Link, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const { passage, landing } = DINING_VISIT_SPACES
 type Crossing = { link: Link; to: string }

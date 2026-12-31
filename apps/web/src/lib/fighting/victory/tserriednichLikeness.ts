@@ -13,7 +13,7 @@ import {
 } from 'three'
 import type { Object3D } from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 function princeStubble(head: Object3D) {
   const face = head.getObjectByName('manga-face')

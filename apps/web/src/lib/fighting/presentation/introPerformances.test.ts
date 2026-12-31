@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { createFight } from '../engine'
-import { FIGHTING_ROSTER } from '../roster'
-import { rightHandedPose } from '../fightHandedPose'
-import { fightWorldX } from '../fightCoordinates'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { rightHandedPose } from '@black-whale/clash/fightHandedPose'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 import { INTRO_PERFORMANCES, introPerformance } from './introPerformances'
 import { sampleIntroCamera, sampleIntroPose } from './introPerformanceSample'
 import { applyIntroFreeCamera, introActorHeight, introInFrame } from './introFreeCamera'
 import { applyPresentationCamera } from './introCamera'
-import type { Turn } from '../fightPose'
+import type { Turn } from '@black-whale/clash/fightPose'
 
 function expectTurn(actual: Turn | undefined, expected: Turn) {
   expected.forEach((value, index) => expect(actual?.[index]).toBeCloseTo(value, 10))

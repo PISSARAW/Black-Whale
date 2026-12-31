@@ -1,5 +1,5 @@
-import { createFight } from './engine'
-import type { FightState, FighterId } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import type { FightState, FighterId } from '@black-whale/clash/types'
 import type { FightControls } from '../../routes/fighting/fightingControls'
 import { coarsePointer } from './controlSchemePreference'
 

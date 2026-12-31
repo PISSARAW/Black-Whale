@@ -5,7 +5,7 @@ import { humanProfile, type HumanProfile } from '$filmTour/tour/humanProfiles'
 import { mangaChestSurface } from '$filmTour/tour/mangaBody'
 import { kurapikaSurfacePanel, type Point3 } from '$filmTour/tour/kurapikaGeometry'
 import { filmJoints } from '../filmCast'
-import { flat } from '../set'
+import { flat } from '../../../src/lib/scenery/arena/set'
 import { kortopiHair, machiHair, shalnarkHair } from './troupeHair'
 
 type Troupe357 = 'machi' | 'shalnark' | 'kortopi'

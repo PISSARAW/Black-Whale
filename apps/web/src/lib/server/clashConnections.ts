@@ -1,5 +1,5 @@
-import { fighterDefinition } from '$lib/fighting/roster'
-import type { FighterId } from '$lib/fighting/types'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import type { FighterId } from '@black-whale/clash/types'
 import { characterPicks } from '$lib/cinema/social.server'
 import { NEN_ARCHIVE_ENTRIES } from '$lib/nen/archive'
 import { readDataFile } from './data-files'

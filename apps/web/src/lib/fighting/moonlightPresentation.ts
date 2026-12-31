@@ -1,5 +1,5 @@
-import { moonlightCanOffer } from './moonlightContract'
-import type { FightState } from './types'
+import { moonlightCanOffer } from '@black-whale/clash/moonlightContract'
+import type { FightState } from '@black-whale/clash/types'
 
 export function moonlightPresentation(state: FightState, language: 'fr' | 'en') {
   return {

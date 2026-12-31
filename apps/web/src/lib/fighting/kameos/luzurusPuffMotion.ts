@@ -1,6 +1,6 @@
 import { Float32BufferAttribute, type BufferGeometry, type Mesh, type Object3D } from 'three'
-import type { HumanMotion } from '$lib/tour/humanAnimation'
-import type { KameoSlot } from './types'
+import type { HumanMotion } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 
 const GEOMETRIES = new WeakMap<BufferGeometry, BufferGeometry>()
 const ACTORS = new WeakMap<Object3D, Mesh[]>()

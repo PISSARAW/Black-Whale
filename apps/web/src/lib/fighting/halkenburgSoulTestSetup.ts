@@ -1,6 +1,6 @@
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { COHORT_WILL_FRAMES } from './preparationTuning'
-import { EMPTY_INPUT, type FightState, type FightSide } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
 
 export function soulDuel(side: FightSide = 'player', seed = 0): FightState {
   const base = beginFight(

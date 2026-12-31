@@ -1,7 +1,7 @@
 <script lang="ts">
   import OnlineLibrary from './OnlineLibrary.svelte'
   import { onMount } from 'svelte'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import {
     deckName,
     firstDeck,

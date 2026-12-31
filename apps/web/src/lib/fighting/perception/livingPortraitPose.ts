@@ -1,6 +1,6 @@
-import { createFightState } from '../fightState'
-import { fightExpressionTarget, type FightFacePose } from '../fightExpressions'
-import type { ArcadeFighter, FighterId } from '../types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightExpressionTarget, type FightFacePose } from '@black-whale/clash/fightExpressions'
+import type { ArcadeFighter, FighterId } from '@black-whale/clash/types'
 import type { HealthEstimateTier, LivingPortraitMood } from './opponentHudView'
 
 const TIER_LABELS: Record<HealthEstimateTier, [string, string]> = {

@@ -38,7 +38,7 @@ export function furniture(p: District, x: number, z: number) {
   }
   for (const h of [0.56, 0.8, 1.01])
     p.box([x, h, z - (h > 0.6 ? 0.24 : 0)], [1.94, 0.13, h > 0.6 ? 0.08 : 0.54], 0x926144)
-  p.add('pole', [x + 1.63, 0.48, z], [0.28, 0.82, 0.28], steel)
-  p.add('pole', [x + 1.63, 0.92, z], [0.31, 0.09, 0.31], 0x657377)
-  p.add('pole', [x + 1.63, 0.97, z], [0.22, 0.025, 0.22], 0x192425)
+  p.add('pole', [x + 1.63, 0.48, z], { size: [0.28, 0.82, 0.28], color: steel })
+  p.add('pole', [x + 1.63, 0.92, z], { size: [0.31, 0.09, 0.31], color: 0x657377 })
+  p.add('pole', [x + 1.63, 0.97, z], { size: [0.22, 0.025, 0.22], color: 0x192425 })
 }

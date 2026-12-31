@@ -3,7 +3,7 @@ import type { Material, MeshBasicMaterial, Object3D } from 'three'
 import type { VictoryContext } from './types'
 import type { MachiVictoryPose } from './machiPose'
 import { MACHI_CUT, MACHI_STITCH, MACHI_REJOIN, MACHI_UNPICK } from './machiPose'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function sectionMaterial(
   source: Material,

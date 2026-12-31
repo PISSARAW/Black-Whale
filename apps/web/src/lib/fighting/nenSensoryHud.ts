@@ -1,9 +1,9 @@
-import { BODY_MEMORY_HIT_THRESHOLD } from './bodyMemory'
-import { beyondSaturatesGyo, thetaPortraitHidesStress } from './finalFiveUpgrades'
-import { nenBodyOutput, readNenBudget } from './nenBudget'
-import { nenMentalFatigueRatio, readNenCognitiveLoad } from './nenCognitiveLoad'
-import { MAX_NEN_PSYCHOLOGY } from './nenPsychology'
-import type { ArcadeFighter, FightSide, FightState } from './types'
+import { BODY_MEMORY_HIT_THRESHOLD } from '@black-whale/clash/bodyMemory'
+import { beyondSaturatesGyo, thetaPortraitHidesStress } from '@black-whale/clash/finalFiveUpgrades'
+import { nenBodyOutput, readNenBudget } from '@black-whale/clash/nenBudget'
+import { nenMentalFatigueRatio, readNenCognitiveLoad } from '@black-whale/clash/nenCognitiveLoad'
+import { MAX_NEN_PSYCHOLOGY } from '@black-whale/clash/nenPsychology'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
 
 export type LimbRingTint = 'normal' | 'amber' | 'crimson' | 'venom'
 

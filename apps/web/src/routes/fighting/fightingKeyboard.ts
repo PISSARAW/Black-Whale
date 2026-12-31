@@ -1,5 +1,5 @@
 import { createCombatChordTracker } from '$lib/fighting/combatChords'
-import type { FightInput, FightMode, MoveAction } from '$lib/fighting/types'
+import type { FightInput, FightMode, MoveAction } from '@black-whale/clash/types'
 import { attackKeys, opponentAttackKeys, opponentMovementKeys } from './fightingKeys'
 import { isDisplayInput } from './fightingPageHelpers'
 

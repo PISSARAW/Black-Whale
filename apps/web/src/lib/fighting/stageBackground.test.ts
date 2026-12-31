@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { hasLikeness } from '../tour/humanProfiles'
+import { hasLikeness } from '@black-whale/scene-kit/tour/humanProfiles'
 import { buildStageBackground } from './stageBackground'
 import {
   backgroundParticipants,
@@ -10,10 +10,10 @@ import {
 import { STAGE_BACKGROUND_SCENES } from './stageBackgroundScenes'
 import { buildBackgroundItem } from './stageBackgroundItems'
 import { BACKGROUND_GLYPHS } from './stageBackgroundGlyphs'
-import { FIGHT_STAGES } from './stages'
-import { createFightState } from './fightState'
-import type { SceneryKit } from './stageKit'
-import type { FightState } from './types'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import { createFightState } from '@black-whale/clash/fightState'
+import type { SceneryKit } from '@black-whale/clash/stageKit'
+import type { FightState } from '@black-whale/clash/types'
 
 function kit(): SceneryKit {
   return {

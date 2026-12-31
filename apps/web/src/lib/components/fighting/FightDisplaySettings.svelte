@@ -2,11 +2,11 @@
   import { useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
   import FightComfortSettings from './FightComfortSettings.svelte'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   export let comfort = defaultFightComfort()
   import { onMount } from 'svelte'
-  import { fightFormat } from '$lib/fighting/formats'
-  import type { FightFormatId } from '$lib/fighting/formats'
+  import { fightFormat } from '@black-whale/clash/formats'
+  import type { FightFormatId } from '@black-whale/clash/formats'
 
   export let language: 'fr' | 'en'
   export let formatId: FightFormatId

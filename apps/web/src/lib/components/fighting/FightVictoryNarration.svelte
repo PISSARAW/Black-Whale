@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { sharedAudioContext } from '$lib/audio/context'
-  import { outputBus } from '$lib/audio/output'
+  import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+  import { outputBus } from '@black-whale/scene-kit/audio/output'
   import { loadVoiceBank, type VoiceLocale } from '$lib/fighting/audio/speechSamples'
   import { createVictoryNarration } from '$lib/fighting/audio/victoryNarration'
-  import type { FightAudioSettings } from '$lib/fighting/audio/settings'
+  import type { FightAudioSettings } from '@black-whale/clash/audio/settings'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
 
   export let frame: VictoryFrame | null

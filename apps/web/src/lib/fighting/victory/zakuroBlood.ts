@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { VictoryContext } from './types'
 import type { ZakuroPose } from './zakuroPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createZakuroBlood() {
   const root = new T.Group()

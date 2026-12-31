@@ -1,8 +1,8 @@
 import { MathUtils } from 'three'
-import { GUM_CAST_FRAMES } from '$lib/fighting/bungeeTypes'
-import { FIGHT_FPS } from '$lib/fighting/fightClock'
-import { gumResuscitationJointAngles } from '$lib/fighting/gumResuscitationPresentation'
-import { GUM_RESUSCITATION_FRAMES } from '$lib/fighting/gumResuscitationRules'
+import { GUM_CAST_FRAMES } from '@black-whale/clash/bungeeTypes'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
+import { gumResuscitationJointAngles } from '@black-whale/clash/gumResuscitationPresentation'
+import { GUM_RESUSCITATION_FRAMES } from '@black-whale/clash/gumResuscitationRules'
 import type { Actor357, Pose357, Repair357 } from './types'
 import timing from './powerTiming.json'
 

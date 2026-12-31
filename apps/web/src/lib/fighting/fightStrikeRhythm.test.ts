@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { performAttack } from './engine'
-import { strikePresentationFrame } from './fightStrikeRhythm'
-import { attackData } from './frameData'
-import { FIGHTING_ROSTER } from './roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAttack } from '@black-whale/clash/engine'
+import { strikePresentationFrame } from '@black-whale/clash/fightStrikeRhythm'
+import { attackData } from '@black-whale/clash/frameData'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s preserves contact and total duration with a continuous follow-through',

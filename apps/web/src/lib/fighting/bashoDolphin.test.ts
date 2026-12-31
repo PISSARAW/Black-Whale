@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { performArsenalAction } from './arsenalExecution'
-import { toggleEmperorTime } from './kurapikaActions'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_ATTESTED_POEMS, BASHO_WRITING_COST } from './bashoPoem'
-import { loanedBashoCanWrite } from './bashoDolphin'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { BASHO_ATTESTED_POEMS, BASHO_WRITING_COST } from '@black-whale/clash/bashoPoem'
+import { loanedBashoCanWrite } from '@black-whale/clash/bashoDolphin'
 import { applyPvpCommand } from './pvp/commands'
 import { parsePvpPacket } from './pvp/protocol'
-import { EMPTY_INPUT, type FightState } from './types'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function frames(state: FightState, count: number): FightState {
   for (let index = 0; index < count; index++)

@@ -1,13 +1,9 @@
-import {
-  askOllama,
-  ollamaConfig,
-  type OllamaConfig,
-} from '../../../../../web/src/lib/server/ollama'
+import { askOllama, ollamaConfig, type OllamaConfig } from '@black-whale/archive/server/ollama'
 import {
   assessClaim,
   assessTheory,
   type Evidence,
-} from '../../../../../web/src/lib/server/theories/plausibility'
+} from '@black-whale/archive/theories/plausibility'
 import { searchArchive, checkArchive, type Archive } from './archive'
 import type { Config } from './sources'
 

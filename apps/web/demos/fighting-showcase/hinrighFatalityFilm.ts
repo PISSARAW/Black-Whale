@@ -1,19 +1,20 @@
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** The native engine proves the real carried cuff, harmless capture and physical verdict. */
 export function createHinrighFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const loser = side === 'player' ? 'opponent' : 'player'
-  const target = options.target ?? 'padaille',
-    stageId = options.stageId ?? 'vip-casino'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('hinrigh', options, {
+    target: 'padaille',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'hinrigh' : target,
-    opponent: side === 'player' ? target : 'hinrigh',
+    player,
+    opponent,
     stageId,
     gap: 28,
     title: 'HINRIGH — PIÈCE À CONVICTION',
@@ -28,11 +29,7 @@ export function createHinrighFatalityFilm(
   f.until(() => Boolean(f.state[loser].biohazardRestraint), 180)
   const capture = f.state[loser].biohazardRestraint?.owner === side
   const harmless = f.state[loser].health === health
-  for (let i = 0; f.state.phase === 'fighting' && i < 60; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 60, gap: 4 })
   if (!inventory || !capture || !harmless || f.state.winner !== side)
     throw new Error(
       `Native Biohazard capture and physical victory required: ${JSON.stringify({ inventory, capture, harmless, winner: f.state.winner })}`,

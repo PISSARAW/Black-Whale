@@ -7,7 +7,7 @@ import { readSpoilerLimit } from '$lib/server/spoiler'
 import { rateLimit } from '$lib/server/rateLimit'
 import { cachePolicyFor } from '$lib/server/httpCache'
 import { resolveCanonPublication } from '$lib/server/canon-publication'
-import { describeError, errorReference, log } from '$lib/server/log'
+import { describeError, errorReference, log } from '@black-whale/archive/server/log'
 import { LOCALE_TAGS, parsePathname } from '$lib/i18n/config'
 
 // Simulation branches are created and mutated by unauthenticated visitors and

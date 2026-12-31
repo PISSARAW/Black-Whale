@@ -1,17 +1,17 @@
-import { beginFight, createFight } from '../../src/lib/fighting/engine'
-import { attackPhase } from '../../src/lib/fighting/frameData'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { attackPhase } from '@black-whale/clash/frameData'
 import { executeReplayPacket } from '../../src/lib/fighting/fightReplayCommands'
 import { createReplayRecorder } from '../../src/lib/fighting/fightReplayRecorder'
-import { localPerspective } from '../../src/lib/fighting/pvp/view'
-import { trainingCanAct } from '../../src/lib/fighting/trainingMeasurement'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
+import { localPerspective } from '@black-whale/clash/pvp/view'
+import { trainingCanAct } from '@black-whale/clash/trainingMeasurement'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
 import {
   EMPTY_INPUT,
   type FighterId,
   type FightSide,
   type FightState,
-} from '../../src/lib/fighting/types'
-import type { ReplayCommand, ReplayPacket } from '../../src/lib/fighting/fightReplayTypes'
+} from '@black-whale/clash/types'
+import type { ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 /** A real low heavy is guarded, then either left unanswered or actually punished.
  * Initial positions are explicit lab premises; contacts and timings are never forced. */
@@ -46,7 +46,7 @@ export function coachFixtureReplay(
   const responder = options.punished ? enemy : side
   const guard = packReplayInput({ ...EMPTY_INPUT, guard: true, down: !options.highGuard })
   const down = packReplayInput({ ...EMPTY_INPUT, down: true })
-  for (let index = 0; index < 90; index++) {
+  function commandsAt(index: number) {
     const commands: ReplayCommand[] = []
     if (index === 15)
       commands.push({ kind: 'move', side: activeSide, action: 'heavy', input: down })
@@ -60,12 +60,20 @@ export function coachFixtureReplay(
       answered = true
       commands.push({ kind: 'move', side: responder, action: 'light', input: 0 })
     }
+    return commands
+  }
+  function replayPacket(commands: ReplayCommand[]) {
     const packet: ReplayPacket = [
       (options.batch ?? 1) / 60,
       responder === 'player' ? guard : 0,
       responder === 'opponent' ? guard : 0,
       commands,
     ]
+    return packet
+  }
+  for (let index = 0; index < 90; index++) {
+    const commands = commandsAt(index)
+    const packet = replayPacket(commands)
     const after = executeReplayPacket(state, packet)
     recorder.append(state, packet, after)
     state = after

@@ -5,9 +5,9 @@ import { expect, it, vi, afterAll } from 'vitest'
 import ScenarioFacts from './ScenarioFacts.svelte'
 import { scenarioParameters } from './scenarioFields'
 import { ABILITY_PRESENTATIONS } from './abilityPresentations.gen'
-import { variants } from '../../../../../packages/ability-modules/test/variantScenes'
-import { expectedOutcomes } from '../../../../../packages/ability-modules/test/expectedOutcomes'
-import { prepared, type Encode } from '../../../../../packages/ability-modules/test/preparedScene'
+import { variants } from '@black-whale/ability-modules/testing/variantScenes'
+import { expectedOutcomes } from '@black-whale/ability-modules/testing/expectedOutcomes'
+import { prepared, type Encode } from '@black-whale/ability-modules/testing/preparedScene'
 
 import { page } from '$app/stores'
 vi.mock('$app/stores', async () => {

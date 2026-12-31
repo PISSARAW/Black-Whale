@@ -1,6 +1,6 @@
 import type { PageData } from '../$types'
 import { storylines, type Storyline } from '$lib/reading/storylines'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { SvelteURLSearchParams } from 'svelte/reactivity'
 import type { Range } from '$lib/war/knowledge/types'
 export type Panel = Extract<PageData['panel'], { view: 'recap' }>

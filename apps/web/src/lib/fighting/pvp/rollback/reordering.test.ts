@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { RollbackSession } from './session'
 import { longDuel } from './sessionFixture'
 import { stepPvpFrame, IDLE_SEAT } from './frameInput'
-import { fightReplayHash } from '../../fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 it('holds the most recent known direction across a hole and settles without a spurious rollback', () => {
   const initial = longDuel('bill', 'theta')

@@ -4,19 +4,19 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from '../../src/lib/fighting/engine'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
-import { combatRoute } from '../../src/lib/fighting/combatRoutes'
-import { combatRouteAction, combatRouteInput } from '../../src/lib/fighting/combatRouteFight'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
+} from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { combatRoute } from '@black-whale/clash/combatRoutes'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 const SPEED_START = 90
 const BLADE_START = 240
@@ -96,14 +96,7 @@ export function createFeitanSaiyuDemo(portrait = false) {
         opponent: { ...state.opponent, x: 62 },
       }
     }
-    if (portrait && frame >= BLADE_START && frame < UMBRELLA_START) playCombo()
-    if (!portrait && frame >= BLADE_START && frame < UMBRELLA_START && frame % 46 === 0)
-      strike(
-        'player',
-        (['standingLight', 'standingHeavy', 'lowHeavy'] as const)[
-          Math.floor((frame - BLADE_START) / 46) % 3
-        ],
-      )
+    bladeCommands()
     if (frame === UMBRELLA_START && !umbrellaStarted) {
       state = performArsenalCommand(state, 'player', { action: 'umbrella-feint' })
       umbrellaStarted = Boolean(state.player.umbrellaFeintFrames)
@@ -113,6 +106,20 @@ export function createFeitanSaiyuDemo(portrait = false) {
       spikeFired = Boolean(state.player.attack)
     }
     if (frame === UMBRELLA_START + 110) strike('player', 'forwardSpecial')
+    painPackerCommands()
+  }
+  function bladeCommands() {
+    if (frame < BLADE_START || frame >= UMBRELLA_START) return
+    if (portrait) return playCombo()
+    if (frame % 46 === 0)
+      strike(
+        'player',
+        (['standingLight', 'standingHeavy', 'lowHeavy'] as const)[
+          Math.floor((frame - BLADE_START) / 46) % 3
+        ],
+      )
+  }
+  function painPackerCommands() {
     if (frame === ARMOUR_START && !armourCommanded) {
       const next = performMove({ state, side: 'player', action: 'special' })
       armourCommanded = next !== state
@@ -157,13 +164,15 @@ export function createFeitanSaiyuDemo(portrait = false) {
             moveId: move.id,
             auraCharged: false,
           })
-    const started = next.player.attack?.moveId
-    if (
-      next.player.attack !== state.player.attack &&
-      (started === move.id || (slot === 'backHeavy' && started === 'feitan:shadowless-blade'))
-    )
-      routeStep++
+    if (startedComboMove(next, slot, move.id)) routeStep++
     state = next
+  }
+  function startedComboMove(next: FightState, slot: MoveSlot, id: string) {
+    const started = next.player.attack?.moveId
+    return (
+      next.player.attack !== state.player.attack &&
+      (started === id || (slot === 'backHeavy' && started === 'feitan:shadowless-blade'))
+    )
   }
 
   function record() {
@@ -174,10 +183,14 @@ export function createFeitanSaiyuDemo(portrait = false) {
       if ([2, 3, 7].includes(actor.motion.dash.frame)) counters.hidden++
     }
     if (actor.umbrellaFeintFrames) counters.umbrella++
-    const pain = actor.hatsuEffects.painPacker
-    if ((pain?.injuries ?? 0) >= 20 && !pain?.armour) counters.wounded++
-    if (pain?.armour) counters.armour++
-    if (pain?.sun) {
+    recordPain()
+  }
+  function recordPain() {
+    const pain = state.player.hatsuEffects.painPacker
+    if (!pain) return
+    if (pain.injuries >= 20 && !pain.armour) counters.wounded++
+    if (pain.armour) counters.armour++
+    if (pain.sun) {
       counters.sun++
       if (pain.sun.scored.includes('opponent')) counters.heat++
     }
@@ -221,9 +234,9 @@ export function createFeitanSaiyuDemo(portrait = false) {
 
 function inputFor(frame: number): FightInput {
   if (frame < SPEED_START) return EMPTY_INPUT
-  if (frame === 94 || (frame >= 98 && frame < 114)) return { ...EMPTY_INPUT, right: true }
-  if (frame === 126 || (frame >= 130 && frame < 146)) return { ...EMPTY_INPUT, left: true }
-  if (frame === 158 || (frame >= 162 && frame < 178)) return { ...EMPTY_INPUT, right: true }
+  if (dashFrame(frame, 94)) return { ...EMPTY_INPUT, right: true }
+  if (dashFrame(frame, 126)) return { ...EMPTY_INPUT, left: true }
+  if (dashFrame(frame, 158)) return { ...EMPTY_INPUT, right: true }
   if (frame === 182) return { ...EMPTY_INPUT, jump: true }
   if (frame >= BLADE_START && frame < WOUND_START && frame % 46 > 25)
     return { ...EMPTY_INPUT, right: true }
@@ -245,4 +258,8 @@ function titleFor(frame: number): string {
   if (frame < ARMOUR_START) return '5 / La douleur devient menace'
   if (frame < SUN_START) return '6 / Pain Packer · armure du supplice'
   return '7 / Rising Sun · le tombeau brûle'
+}
+
+function dashFrame(frame: number, start: number) {
+  return frame === start || (frame >= start + 4 && frame < start + 20)
 }

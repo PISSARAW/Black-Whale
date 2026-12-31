@@ -1,6 +1,5 @@
 import { PrismaClient, NarrativeImportance } from '@prisma/client'
 import fs from 'fs/promises'
-import path from 'path'
 
 const prisma = new PrismaClient()
 
@@ -22,26 +21,17 @@ const getModelingLevel = (tier: number | null): number => {
   return 3
 }
 
-async function main() {
-  console.log('Seeding all characters from JSON...')
+type SeedCharacter = {
+  id: string
+  canonicalName: string
+  aliases?: string[]
+  description?: string
+  canonStatus?: string
+  shipLocation?: { tier?: number }
+  firstAppearanceChapterId?: string
+}
 
-  // Read the JSON file
-  // Use absolute path from the Black-Whale project root
-  const charactersPath = path.join(
-    '/Users',
-    'henripissa',
-    'Documents',
-    'GitHub.nosync',
-    'Black-Whale',
-    'data',
-    'characters',
-    'characters.json',
-  )
-  const charactersData = await fs.readFile(charactersPath, 'utf-8')
-  const characters = JSON.parse(charactersData)
-
-  console.log(`Found ${characters.length} characters in JSON file`)
-
+async function seedChapters(characters: SeedCharacter[]) {
   // Get or create chapters
   const uniqueChapterIds = new Set<string>()
 
@@ -93,6 +83,61 @@ async function main() {
 
   console.log(`Total chapters available: ${chapterMap.size}`)
 
+  return chapterMap
+}
+
+async function firstAppearance(char: SeedCharacter, chapterMap: Map<string, string>) {
+  // Get firstVisibleEventId
+  let firstVisibleEventId: string | undefined
+  if (char.firstAppearanceChapterId) {
+    const chapterDbId = chapterMap.get(char.firstAppearanceChapterId)
+    if (chapterDbId) {
+      // Find the first event for this chapter
+      const firstEvent = await prisma.narrativeEvent.findFirst({
+        where: { chapterId: chapterDbId },
+        orderBy: { sequence: 'asc' },
+      })
+      if (firstEvent) {
+        firstVisibleEventId = firstEvent.id
+      } else {
+        // Create an event if none exists
+        const newEvent = await prisma.narrativeEvent.create({
+          data: {
+            chapterId: chapterDbId,
+            sequence: 1,
+            title: `Appearance of ${char.canonicalName}`,
+            summary: `${char.canonicalName} first appears`,
+          },
+        })
+        firstVisibleEventId = newEvent.id
+      }
+    }
+  }
+
+  if (!firstVisibleEventId) {
+    // Use first event from first chapter as fallback
+    const fallbackEvent = await prisma.narrativeEvent.findFirst({
+      orderBy: { sequence: 'asc' },
+    })
+    if (fallbackEvent) {
+      firstVisibleEventId = fallbackEvent.id
+    }
+  }
+
+  return firstVisibleEventId
+}
+
+async function main() {
+  console.log('Seeding all characters from JSON...')
+
+  const charactersPath = new URL('../../../data/characters/characters.json', import.meta.url)
+  const charactersData = await fs.readFile(charactersPath, 'utf-8')
+  const characters = JSON.parse(charactersData) as SeedCharacter[]
+
+  console.log(`Found ${characters.length} characters in JSON file`)
+
+  const chapterMap = await seedChapters(characters)
+
   // Seed all characters
   let createdCount = 0
   let skippedCount = 0
@@ -107,43 +152,7 @@ async function main() {
       continue
     }
 
-    // Get firstVisibleEventId
-    let firstVisibleEventId: string | undefined
-    if (char.firstAppearanceChapterId) {
-      const chapterDbId = chapterMap.get(char.firstAppearanceChapterId)
-      if (chapterDbId) {
-        // Find the first event for this chapter
-        const firstEvent = await prisma.narrativeEvent.findFirst({
-          where: { chapterId: chapterDbId },
-          orderBy: { sequence: 'asc' },
-        })
-        if (firstEvent) {
-          firstVisibleEventId = firstEvent.id
-        } else {
-          // Create an event if none exists
-          const newEvent = await prisma.narrativeEvent.create({
-            data: {
-              chapterId: chapterDbId,
-              sequence: 1,
-              title: `Appearance of ${char.canonicalName}`,
-              summary: `${char.canonicalName} first appears`,
-            },
-          })
-          firstVisibleEventId = newEvent.id
-        }
-      }
-    }
-
-    if (!firstVisibleEventId) {
-      // Use first event from first chapter as fallback
-      const fallbackEvent = await prisma.narrativeEvent.findFirst({
-        orderBy: { sequence: 'asc' },
-      })
-      if (fallbackEvent) {
-        firstVisibleEventId = fallbackEvent.id
-      }
-    }
-
+    const firstVisibleEventId = await firstAppearance(char, chapterMap)
     if (!firstVisibleEventId) {
       console.error(`Cannot create character ${char.id}: no firstVisibleEventId`)
       continue

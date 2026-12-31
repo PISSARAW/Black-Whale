@@ -1,5 +1,5 @@
 import type { TourCastInput, TourCastResult, TourWorld } from './cast/types'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { RESERVE_MAX, type AuraPressure } from './auraReserve'
 
 export interface Treatment {

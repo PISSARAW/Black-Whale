@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 function surface(size: [number, number], background: string) {
   const canvas = typeof document === 'undefined' ? null : document.createElement('canvas')

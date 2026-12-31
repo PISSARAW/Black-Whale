@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Fog, Group, Scene, Vector4 } from 'three'
 import type { WebGLRenderer } from 'three'
-import { createFight } from './engine'
+import { createFight } from '@black-whale/clash/engine'
 import { createCinematicDetailScene } from './cinematicDetailScene'
 import type { CameraDetail } from './cinematicDirector'
 

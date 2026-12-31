@@ -4,10 +4,10 @@
     HINRIGH_KIT_SLOTS,
     HINRIGH_KIT_USERS,
     type HinrighKitItem,
-  } from '$lib/fighting/hinrighKit'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightPreparation } from '$lib/fighting/preparationTypes'
-  import type { FighterId, FightSide } from '$lib/fighting/types'
+  } from '@black-whale/clash/hinrighKit'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightPreparation } from '@black-whale/clash/preparationTypes'
+  import type { FighterId, FightSide } from '@black-whale/clash/types'
 
   export let preparation: FightPreparation
   export let fighters: Record<FightSide, FighterId>

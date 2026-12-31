@@ -1,6 +1,6 @@
-import { bodyGyoZone } from './bodyGyo'
-import { ZONE_NAMES } from './reading'
-import type { ArcadeFighter } from '../types'
+import { bodyGyoZone } from '@black-whale/clash/nenCombat/bodyGyo'
+import { ZONE_NAMES } from '@black-whale/clash/nenCombat/reading'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 export function bodyGyoCopy(fighter: ArcadeFighter, language: 'fr' | 'en') {
   if (fighter.gyoLow && fighter.nen.gyo)
     return language === 'fr'

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, tickFight, performAuraAttack } from './engine'
+import { beginFight, tickFight, performAuraAttack } from '@black-whale/clash/engine'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { performArsenalAction } from './arsenalExecution'
-import { EMPTY_INPUT, type FightState } from './types'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function setup(): FightState {
   return beginFight(

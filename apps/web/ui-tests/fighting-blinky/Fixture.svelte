@@ -9,12 +9,12 @@
     performAttack,
     performAuraAttack,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { designateBlinkyTarget } from '$lib/fighting/blinky'
-  import { performArenaAction } from '$lib/fighting/arenaActions'
-  import { attackData } from '$lib/fighting/frameData'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { designateBlinkyTarget } from '@black-whale/clash/blinky'
+  import { performArenaAction } from '@black-whale/clash/arenaActions'
+  import { attackData } from '@black-whale/clash/frameData'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
   const names = {
     objects: 'Shizuku · Aspiration d’objet',
     arena: 'Shizuku · Aspiration du décor',

@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { catalogue } from '../catalogue.server'
 import { generate } from '../urban/city'
 import { local, node, distance } from './metres'
+import { district } from './scene'
 import { arrive } from './arrival'
 import { streetscape, contains } from './doors'
 import { move, clear } from './move'
@@ -12,6 +13,18 @@ import { conflict } from '../history/conflicts'
 import { journeys } from '../history/transits'
 import { bundle } from '../journey/bundle.server'
 describe('Walking and time', () => {
+  it('places timber and urban roofs above their own building footprints', () => {
+    for (const id of ['he-038', 'he-047']) {
+      const city = generate(id)
+      const home = local(city)[0]!
+      const solids = district(city, [home])
+      expect(solids[0]).toEqual({ ...home.box, base: 0, height: 0.54, color: '#b3a68f' })
+      const roof = solids.find((part) => part.color === (id === 'he-038' ? '#745239' : '#65747b'))
+      expect(roof?.base).toBeCloseTo(3.74 + (home.floors - 1) * 3 + 0.35)
+      expect(roof?.w).toBeCloseTo(id === 'he-038' ? home.box.w + 1.4 : home.box.w * 0.35)
+    }
+  })
+
   const full = catalogue(null, true)
   it.each(full.directory!.filter((e) => e.kind === 'city'))(
     'walks through each front door and back in $name',

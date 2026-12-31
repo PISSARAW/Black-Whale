@@ -1,5 +1,5 @@
 import type { Filter, Graph, Hop, RecordNode } from './graph'
-import { matches, route } from './graph'
+import { matches } from './relations'
 import { revisions } from './review'
 export type QueryPlan = {
   focus?: string
@@ -69,6 +69,27 @@ function inRange(h: Hop, opts: Range) {
 export function candidatesFor(graph: Graph, id: string, opts: Range) {
   return (graph.links.get(id) ?? []).filter((r) => inRange(r, opts))
 }
+
+// Traversing an event means shared evidence, not a personal alliance.
+export function route(
+  graph: Graph,
+  start: string,
+  options: { end: string; strict: boolean; from?: number; until?: number; omit?: string },
+) {
+  const seen = new Set([start])
+  const queue = [{ id: start, path: [] as Hop[] }]
+  for (const row of queue) {
+    if (row.id === options.end) return row.path
+    for (const hop of graph.links.get(row.id) ?? []) {
+      if (seen.has(hop.node.id)) continue
+      if (excluded(hop, options)) continue
+      seen.add(hop.node.id)
+      queue.push({ id: hop.node.id, path: [...row.path, hop] })
+    }
+  }
+  return null
+}
+
 export function journey(graph: Graph, query: QueryPlan, strict: boolean) {
   if (!query.focus || !query.end || query.negative) return null
   if (query.filter !== 'all')

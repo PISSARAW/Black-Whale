@@ -1,4 +1,4 @@
-import { foldSearch, searchWords } from '$lib/search/text'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 import type { Locale } from '$lib/i18n/config'
 
 const resources = [

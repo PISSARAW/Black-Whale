@@ -3,15 +3,19 @@ import { performance } from 'node:perf_hooks'
 const base = 'http://localhost:3000/hunter/games?scope='
 const scopes = ['rarity', 'boards']
 const samples = []
+function validateResponse(scope, data) {
+  if (scope === 'rarity' && (!data.counts || !data.players)) throw new Error('Invalid distribution')
+  if (scope === 'boards' && !Array.isArray(data.monthly)) throw new Error('Invalid leaderboard')
+  if (data.me || data.friends || data.rooms || data.awards)
+    throw new Error('Unexpected account data')
+}
+
 async function hit(scope) {
   const start = performance.now()
   const res = await fetch(base + scope, { signal: AbortSignal.timeout(30000) })
   if (!res.ok) throw new Error(scope + ' ' + res.status)
   const data = await res.json()
-  if (scope === 'rarity' && (!data.counts || !data.players)) throw new Error('Invalid distribution')
-  if (scope === 'boards' && !Array.isArray(data.monthly)) throw new Error('Invalid leaderboard')
-  if (data.me || data.friends || data.rooms || data.awards)
-    throw new Error('Unexpected account data')
+  validateResponse(scope, data)
   return performance.now() - start
 }
 for (const scope of scopes) await hit(scope)

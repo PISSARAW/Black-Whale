@@ -1,10 +1,10 @@
-import { fighterDefinition } from './roster'
-import { movesetFor } from './movesets'
-import { fightingStyle } from './fightStyles'
-import { styleMatchup } from './styleMatchups'
-import { REPLAY_RULESET } from './fightReplayTypes'
-import type { FighterId, FightSide, FightState } from './types'
-import type { TrainingPosition, TrainingSettings } from './trainingTypes'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import { movesetFor } from '@black-whale/clash/movesets'
+import { fightingStyle } from '@black-whale/clash/fightStyles'
+import { styleMatchup } from '@black-whale/clash/styleMatchups'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
+import type { FighterId, FightSide, FightState } from '@black-whale/clash/types'
+import type { TrainingPosition, TrainingSettings } from '@black-whale/clash/trainingTypes'
 
 export interface ExchangeTrial {
   id: string

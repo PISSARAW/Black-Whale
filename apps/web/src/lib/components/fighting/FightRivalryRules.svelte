@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { activeRivalryRules } from '$lib/fighting/rivalryRules'
-  import type { FightState } from '$lib/fighting/types'
+  import { activeRivalryRules } from '@black-whale/clash/rivalryRules'
+  import type { FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

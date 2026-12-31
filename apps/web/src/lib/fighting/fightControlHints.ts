@@ -1,7 +1,7 @@
 import { getContext } from 'svelte'
 import { readable, type Readable } from 'svelte/store'
 import { defaultBindings, type KeyboardBindings } from './fightInputBindings'
-import type { FightSide } from './types'
+import type { FightSide } from '@black-whale/clash/types'
 
 export const FIGHT_CONTROLS_CONTEXT = 'black-whale:fighting-controls'
 export function useFightBindings(): Readable<KeyboardBindings> {

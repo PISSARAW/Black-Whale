@@ -3,11 +3,16 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performAttack, tickFight } from '$lib/fighting/engine'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { BIRD_WINGS, BIRD_TETHER } from '$lib/tour/apparitionBasicView'
-  import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from '$lib/fighting/types'
+  import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { BIRD_WINGS, BIRD_TETHER } from '@black-whale/scene-kit/tour/apparitionBasicView'
+  import {
+    EMPTY_INPUT,
+    type FightState,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
   const names = {
     growth: 'Bill · Erigeron',
     mission: 'Cluck · Pigeon en mission',
@@ -47,9 +52,7 @@
       events: root.userData.events,
       visible: root.visible ? root.children.filter((n) => n.visible).length : 0,
       plant: seed?.getObjectByName('growth')?.scale.toArray(),
-      bird: bird?.visible ?? false,
-      wings: bird?.getObjectByName(BIRD_WINGS)?.children.map((n) => n.rotation.z),
-      tether: bird?.getObjectByName(BIRD_TETHER)?.visible ?? false,
+      ...birdDetails(bird),
       cookie: cookie?.visible ?? false,
       cookiePose: cookie
         ? [
@@ -91,15 +94,7 @@
       opponent: { ...s.opponent, x: resources.length ? 75 : 49, aura: 75 },
     }
     if (mode === 'delivery') {
-      s = performAttack(s, place, 'special')
-      const destination = s.battlefield!.entities.find(
-        (e) => e.kind === 'delivery' && e.owner === place,
-      )!
-      for (let i = 0; i < 200; i++) {
-        const bird = s.battlefield!.entities.find((e) => e.id === `${place}:bird`)!
-        if (Math.abs(bird.x - destination.x) <= 0.41) break
-        s = frames(s, 1)
-      }
+      s = deliver(s, place)
     }
     return s
   }
@@ -174,6 +169,25 @@
     clearInterval(interval)
     Scene.prototype.onAfterRender = previousAfterRender
   })
+  function birdDetails(bird: ReturnType<Scene['getObjectByName']>) {
+    return {
+      bird: bird?.visible ?? false,
+      wings: bird?.getObjectByName(BIRD_WINGS)?.children.map((n) => n.rotation.z),
+      tether: bird?.getObjectByName(BIRD_TETHER)?.visible ?? false,
+    }
+  }
+  function deliver(s: FightState, place: FightSide) {
+    s = performAttack(s, place, 'special')
+    const destination = s.battlefield!.entities.find(
+      (e) => e.kind === 'delivery' && e.owner === place,
+    )!
+    for (let i = 0; i < 200; i++) {
+      const bird = s.battlefield!.entities.find((e) => e.id === `${place}:bird`)!
+      if (Math.abs(bird.x - destination.x) <= 0.41) break
+      s = frames(s, 1)
+    }
+    return s
+  }
 </script>
 
 <main>

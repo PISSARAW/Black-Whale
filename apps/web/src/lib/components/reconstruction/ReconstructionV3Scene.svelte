@@ -15,7 +15,7 @@
   import { playHatsuActivationSignature } from '$lib/audio/hatsuSounds'
   import { locale, t } from '$lib/i18n'
   import { displayName } from '$lib/utils/displayNames'
-  import type { Space, Structure, Vec2 } from '$lib/tour/types'
+  import type { Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
   interface Props {
     abilityId: string

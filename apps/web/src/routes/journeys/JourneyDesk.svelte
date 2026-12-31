@@ -17,7 +17,7 @@
   import { lastRead, remember } from './bookmark'
   import Story from './Story.svelte'
   import { roster, entryFor } from './track'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import './catalogue.css'
   import './desk.css'
 

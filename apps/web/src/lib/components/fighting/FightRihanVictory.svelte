@@ -1,6 +1,6 @@
 <script lang="ts">
   import { rihanPlan } from '$lib/fighting/victory/rihanPlan'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   export let target: FighterId
   export let elapsed: number
   export let language: 'fr' | 'en'

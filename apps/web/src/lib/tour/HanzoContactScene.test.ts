@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { HanzoContactScene } from './HanzoContactScene'
-import { buildHumanFigure } from './humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 
 describe('Hanzo’s room 1013 exercise', () => {
   it('only recalls the double once Biscuit reaches the sleeping body', () => {

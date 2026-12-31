@@ -3,12 +3,29 @@ import {
   projectMapScene,
   type EntityRef,
   type ProposedWorldEvent,
+  type WorldBranch,
   type WorldEvent,
   type WorldState,
 } from '@black-whale/canon-engine'
-import { SimulationEngine, type SimulationMode, type SimulationStepResult } from './engine.js'
+import { SimulationEngine, type SimulationStepResult } from './engine.js'
+import {
+  boundedId,
+  SimulationInputError,
+  type CreateSimulationInput,
+  type SimulationActionInput,
+} from './input.js'
 
-export class SimulationInputError extends Error {}
+export {
+  parseCreateSimulationInput,
+  parseSimulationActionInput,
+  SIMULATION_ACTION_TYPES,
+  SIMULATION_MODES,
+  SimulationInputError,
+  type CreateSimulationInput,
+  type SimulationActionInput,
+  type SimulationActionType,
+} from './input.js'
+
 export class SimulationNotFoundError extends Error {}
 
 /** The result of a Nen activation, as the store needs to consume it. */
@@ -44,33 +61,6 @@ export interface SimulationStorePorts {
   ): Promise<AbilityExecutionResult>
 }
 
-export const SIMULATION_MODES: readonly SimulationMode[] = [
-  'strict-canon',
-  'rule-compatible',
-  'sandbox',
-]
-export const SIMULATION_ACTION_TYPES = ['ACTIVATE_ABILITY', 'MOVE_ENTITY'] as const
-
-export type SimulationActionType = (typeof SIMULATION_ACTION_TYPES)[number]
-
-export interface CreateSimulationInput {
-  parentEventId: string
-  mode: SimulationMode
-  ownerId?: string
-}
-
-export interface SimulationActionInput {
-  actionType: SimulationActionType
-  payload: Record<string, unknown>
-}
-
-// Branches are created and mutated by unauthenticated visitors of the public
-// site, so every identifier is length-capped and the free-form action payload is
-// bounded in both key count and serialised size.
-const MAX_ID_LENGTH = 128
-const MAX_PAYLOAD_KEYS = 32
-const MAX_PAYLOAD_BYTES = 8 * 1024
-
 /**
  * Branches are throwaway visitor artefacts: anything older than the TTL is
  * deleted (rows and snapshots cascade), which keeps the database from growing
@@ -85,66 +75,6 @@ const BRANCH_TTL_MS = 24 * 60 * 60 * 1000
  * keeps process memory bounded; only simulation branches are evicted.
  */
 const MAX_RESIDENT_BRANCHES = 24
-
-function boundedId(value: unknown, field: string): string {
-  if (typeof value !== 'string' || value.length === 0) {
-    throw new SimulationInputError(`${field} is required`)
-  }
-  if (value.length > MAX_ID_LENGTH) {
-    throw new SimulationInputError(`${field} must be at most ${MAX_ID_LENGTH} characters`)
-  }
-  return value
-}
-
-export function parseCreateSimulationInput(raw: unknown): CreateSimulationInput {
-  if (typeof raw !== 'object' || raw === null) {
-    throw new SimulationInputError('A simulation payload object is required')
-  }
-  const input = raw as Record<string, unknown>
-  const mode = input['mode']
-  if (!SIMULATION_MODES.includes(mode as SimulationMode)) {
-    throw new SimulationInputError(`mode must be one of ${SIMULATION_MODES.join(', ')}`)
-  }
-  const ownerId = input['ownerId']
-  return {
-    parentEventId: boundedId(input['parentEventId'], 'parentEventId'),
-    mode: mode as SimulationMode,
-    ownerId: ownerId === undefined || ownerId === null ? undefined : boundedId(ownerId, 'ownerId'),
-  }
-}
-
-export function parseSimulationActionInput(raw: unknown): SimulationActionInput {
-  if (typeof raw !== 'object' || raw === null) {
-    throw new SimulationInputError('A simulation action object is required')
-  }
-  const input = raw as Record<string, unknown>
-  const actionType = input['actionType']
-  if (!SIMULATION_ACTION_TYPES.includes(actionType as SimulationActionType)) {
-    throw new SimulationInputError(`Unsupported simulation action: ${String(actionType)}`)
-  }
-
-  const payload = input['payload']
-  if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) {
-    throw new SimulationInputError('payload must be a plain object')
-  }
-  if (Object.keys(payload).length > MAX_PAYLOAD_KEYS) {
-    throw new SimulationInputError(`payload must contain at most ${MAX_PAYLOAD_KEYS} keys`)
-  }
-  let serialised: string
-  try {
-    serialised = JSON.stringify(payload)
-  } catch {
-    throw new SimulationInputError('payload must be serialisable')
-  }
-  if (Buffer.byteLength(serialised) > MAX_PAYLOAD_BYTES) {
-    throw new SimulationInputError(`payload must be at most ${MAX_PAYLOAD_BYTES} bytes`)
-  }
-
-  return {
-    actionType: actionType as SimulationActionType,
-    payload: payload as Record<string, unknown>,
-  }
-}
 
 /** The effect an event acts upon, when it acts upon one. */
 function touchedEffectId(event: WorldEvent): string | undefined {
@@ -170,7 +100,7 @@ export class SimulationStore {
   private readonly applying = new Set<string>()
 
   constructor(
-    private readonly prisma: PrismaClient,
+    private readonly prisma: Pick<PrismaClient, 'worldBranch' | '$transaction'>,
     private readonly ports: SimulationStorePorts,
   ) {}
 
@@ -187,6 +117,19 @@ export class SimulationStore {
       baseState,
     )
 
+    this.applying.add(branch.id)
+    try {
+      await this.persistBranch(branch)
+      return branch
+    } catch (error) {
+      this.engine.dropBranch(branch.id)
+      throw error
+    } finally {
+      this.releaseBranch(branch.id)
+    }
+  }
+
+  private async persistBranch(branch: WorldBranch) {
     await this.prisma.$transaction(async (transaction) => {
       await transaction.worldBranch.upsert({
         where: { id: 'canon' },
@@ -196,7 +139,7 @@ export class SimulationStore {
           name: 'Canonical timeline',
           kind: 'CANON',
           rulePolicy: 'STRICT_CANON',
-          forkEventId: input.parentEventId,
+          forkEventId: branch.forkCursor.eventId,
         },
       })
       await transaction.worldBranch.create({
@@ -206,7 +149,7 @@ export class SimulationStore {
           kind: branch.kind,
           rulePolicy: branch.rulePolicy,
           parentBranchId: 'canon',
-          forkEventId: input.parentEventId,
+          forkEventId: branch.forkCursor.eventId,
           ownerId: branch.ownerId,
           createdAt: new Date(branch.createdAt),
         },
@@ -220,13 +163,16 @@ export class SimulationStore {
         },
       })
     })
-
-    this.evictResidentBranches(branch.id)
-    return branch
   }
 
   async getBranchState(branchId: string) {
-    await this.ensureLoaded(branchId)
+    if (this.engine.listBranches().some(({ id }) => id === branchId)) {
+      return this.readBranch(branchId)
+    }
+    return this.restoreBranch(branchId)
+  }
+
+  private readBranch(branchId: string) {
     return {
       branch: this.engine.getBranch(branchId),
       snapshot: this.engine.getBranchState(branchId),
@@ -244,7 +190,7 @@ export class SimulationStore {
     try {
       return await this.applyStep(branchId, input)
     } finally {
-      this.applying.delete(branchId)
+      this.releaseBranch(branchId)
     }
   }
 
@@ -316,8 +262,7 @@ export class SimulationStore {
   }
 
   private async getState(branchId: string): Promise<WorldState> {
-    await this.ensureLoaded(branchId)
-    return this.engine.getBranchState(branchId)
+    return (await this.getBranchState(branchId)).snapshot
   }
 
   /**
@@ -335,35 +280,24 @@ export class SimulationStore {
     for (const branch of expired) this.engine.dropBranch(branch.id)
   }
 
-  /**
-   * Keeps only the most recent simulation branches resident. Every dropped
-   * branch is rehydratable from its latest world-state projection, so eviction
-   * is invisible beyond the next read paying a database round-trip.
-   */
-  private evictResidentBranches(exceptId: string): void {
-    const residents = this.engine
-      .listBranches()
-      .filter(
-        (branch) =>
-          branch.kind === 'SIMULATION' && branch.id !== exceptId && !this.applying.has(branch.id),
-      )
-      .sort((left, right) => left.createdAt.localeCompare(right.createdAt))
-    for (const branch of residents.slice(
-      0,
-      Math.max(0, residents.length - MAX_RESIDENT_BRANCHES),
-    )) {
-      this.engine.dropBranch(branch.id)
-    }
+  private releaseBranch(branchId: string) {
+    this.applying.delete(branchId)
+    this.evictResidentBranches(branchId)
   }
 
-  private async ensureLoaded(branchId: string): Promise<void> {
-    try {
-      this.engine.getBranchState(branchId)
-      return
-    } catch {
-      // Not resident in this process: rehydrate from the latest projection.
-    }
+  /** Count every simulation, but never evict a pending write or the requested branch. */
+  private evictResidentBranches(exceptId: string): void {
+    const residents = this.engine.listBranches().filter(({ kind }) => kind === 'SIMULATION')
+    const excess = residents.length - MAX_RESIDENT_BRANCHES
+    if (excess <= 0) return
+    const oldest = residents
+      .filter(({ id }) => id !== exceptId && !this.applying.has(id))
+      .sort((left, right) => left.createdAt.localeCompare(right.createdAt))
+      .slice(0, excess)
+    for (const { id } of oldest) this.engine.dropBranch(id)
+  }
 
+  private async restoreBranch(branchId: string) {
     const stored = await this.prisma.worldBranch.findUnique({
       where: { id: branchId },
       include: {
@@ -392,6 +326,9 @@ export class SimulationStore {
       },
       snapshot,
     )
+    this.evictResidentBranches(branchId)
+    // Take the copy before another concurrent read can evict this branch.
+    return this.readBranch(branchId)
   }
 
   private async persistStep(

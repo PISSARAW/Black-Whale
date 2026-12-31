@@ -57,9 +57,9 @@ it.each([
   model.dispose()
 })
 it.each([
-  [67, 3.48, 4, 16, 2.3],
-  [81, 0, 2.6, 14, 2.6],
-])('connects the stair landings at %i', async (id, u, start, end, scale) => {
+  { id: 67, u: 3.48, start: 4, end: 16, scale: 2.3 },
+  { id: 81, u: 0, start: 2.6, end: 14, scale: 2.6 },
+])('connects the stair landings at $id', async ({ id, u, start, end, scale }) => {
   const { model } = await load(id)
   const x = u * scale
   let last = model.floor!({ x, z: start * scale })

@@ -5,7 +5,7 @@ import {
   POLICE_STONE,
   POLICE_WATER,
 } from './policeStationDetailSurface'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface FountainOptions {
   into: BanquetDetailBuilder

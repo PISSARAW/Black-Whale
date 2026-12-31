@@ -19,7 +19,7 @@ import {
   worthRouting,
   type AskedTopic,
 } from '$lib/tour/cast/askRouting'
-import type { OllamaQuestion } from './ollama'
+import type { OllamaQuestion } from '@black-whale/archive/server/ollama'
 import type { Asker } from './tourSearch'
 
 export type Routing =

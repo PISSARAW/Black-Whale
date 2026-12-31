@@ -1,5 +1,5 @@
-import { aspect, rockyArea, type Point } from './geography'
-import { offset } from './placeLayout'
+import { aspect, rockyArea, type Point } from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { seededRandom } from './seededRandom'
 import { coastDistance } from './terrainField'
 

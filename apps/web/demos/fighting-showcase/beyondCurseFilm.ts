@@ -1,6 +1,7 @@
+import { finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 import type { BeyondCurseCarrier } from '../../src/lib/fighting/victory/beyondCurseSelection'
 import { BEYOND_CURSE_PRINCES } from '../../src/lib/fighting/victory/beyondCurseSelection'
 import { BEYOND_CURSE_TIMING } from '../../src/lib/fighting/victory/beyondCursePose'
@@ -14,11 +15,16 @@ export function createBeyondCurseFilm(
   } = {},
 ) {
   const f = new ContinuousDirector()
-  const side = options.side ?? 'player'
-  const loser = side === 'player' ? 'opponent' : 'player'
-  const carrier = options.carrier ?? 'furykov',
-    prince = options.prince ?? 'benjamin'
-  const stageId = options.stageId ?? 'whale-hold'
+  function castDuel() {
+    const side = options.side ?? 'player'
+    const loser: FightSide = side === 'player' ? 'opponent' : 'player'
+    const carrier = options.carrier ?? 'furykov',
+      prince = options.prince ?? 'benjamin'
+    const stageId = options.stageId ?? 'whale-hold'
+
+    return { side, loser, carrier, prince, stageId }
+  }
+  const { side, loser, carrier, prince, stageId } = castDuel()
   f.cut({
     player: side === 'player' ? prince : carrier,
     opponent: side === 'player' ? carrier : prince,
@@ -30,11 +36,7 @@ export function createBeyondCurseFilm(
     ren: false,
   })
   f.advance()
-  for (let i = 0; f.state.phase === 'fighting' && i < 90; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 90, gap: 4 })
   const physicalKnockout =
     f.state.winner === side && f.state[loser].health === 0 && f.state.finishReason === 'knockout'
   if (!physicalKnockout) throw new Error('Beyond cinematic requires a native princely knockout')

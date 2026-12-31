@@ -3,20 +3,20 @@
   import { mapScenario } from './maps'
   import { mixedHisokaScenario } from './mixedHisoka'
   import { prosthesisScenario } from './prostheses'
-  import type { InjuryPreset } from '$lib/fighting/injuryPreparation'
+  import type { InjuryPreset } from '@black-whale/clash/injuryPreparation'
   import { documentScenario, documentSnapshot } from './documents'
   import { illumiFaceScenario, illumiFaceSnapshot, illumiBookFaceScenario } from './illumiFaces'
   import FightKallutoReceivers from '$lib/components/fighting/FightKallutoReceivers.svelte'
   import FightKallutoSupplies from '$lib/components/fighting/FightKallutoSupplies.svelte'
-  import { paperDolls, activePaperOwner } from '$lib/fighting/kallutoSurveillance'
-  import { ownedPaperScatters } from '$lib/fighting/kallutoScatter'
+  import { paperDolls, activePaperOwner } from '@black-whale/clash/kallutoSurveillance'
+  import { ownedPaperScatters } from '@black-whale/clash/kallutoScatter'
   import { createTeamFight, requestTeamAssist } from '$lib/fighting/teamMatch'
   import FightRetrospectiveArsenal from '$lib/components/fighting/FightRetrospectiveArsenal.svelte'
   import FightSecretWindowStatus from '$lib/components/fighting/FightSecretWindowStatus.svelte'
-  import { speakPaperWords } from '$lib/fighting/kallutoListening'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { toggleEmperorTime } from '$lib/fighting/kurapikaActions'
+  import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightPreparationSetup from '$lib/components/fighting/FightPreparationSetup.svelte'
   import FightPreparationStatus from '$lib/components/fighting/FightPreparationStatus.svelte'
@@ -26,11 +26,19 @@
     performAttack,
     performAuraAttack,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { createFightEnvironment, type FightEnvironment } from '$lib/fighting/fightEnvironment'
+  } from '@black-whale/clash/engine'
+  import {
+    createFightEnvironment,
+    type FightEnvironment,
+  } from '@black-whale/clash/fightEnvironment'
   import { fightSpecialPresentation } from '$lib/fighting/fightSpecialPresentation'
-  import { EMPTY_INPUT, type FightInput, type FighterId, type FightSide } from '$lib/fighting/types'
-  import type { PreparationResource } from '$lib/fighting/preparationTypes'
+  import {
+    EMPTY_INPUT,
+    type FightInput,
+    type FighterId,
+    type FightSide,
+  } from '@black-whale/clash/types'
+  import type { PreparationResource } from '@black-whale/clash/preparationTypes'
 
   let player: FighterId = 'bill'
   let opponent: FighterId = 'hisoka'

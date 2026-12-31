@@ -4,9 +4,9 @@
   import FightVictoryOverlay from '../../src/lib/components/fighting/FightVictoryOverlay.svelte'
   import { createKurapikaTroupeFilm } from './kurapikaTroupeFilm'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import { troupeMember } from '../../src/lib/fighting/troupeMembership'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { troupeMember } from '@black-whale/clash/troupeMembership'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   const query = new URLSearchParams(location.search)
   const target =
     FIGHTING_ROSTER.find(

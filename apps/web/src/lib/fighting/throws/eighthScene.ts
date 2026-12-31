@@ -1,11 +1,11 @@
-import { padailleNenActive } from '../padailleWeapon'
-import { sweetHomeAvailable } from '../sweetHomeContacts'
-import { lsdfCanPersist } from '../lsdf'
-import { DOOR_FRAMES } from '../voconteDoors'
-import { entitiesFor, liveEntity } from '../preparationWorld'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import { padailleNenActive } from '@black-whale/clash/padailleWeapon'
+import { sweetHomeAvailable } from '@black-whale/clash/sweetHomeContacts'
+import { lsdfCanPersist } from '@black-whale/clash/lsdf'
+import { DOOR_FRAMES } from '@black-whale/clash/voconteDoors'
+import { entitiesFor, liveEntity } from '@black-whale/clash/preparationWorld'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Existing anatomy and preparation only: no tool, wound transfer, teleport or guard attack is created. */
 export function createThrowEighthScene(options: EffectSceneOptions) {

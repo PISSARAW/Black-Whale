@@ -1,5 +1,5 @@
-import { fightContactStyle } from '../fightContactStyle'
-import type { FightSoundEvent } from './events'
+import { fightContactStyle } from '@black-whale/clash/fightContactStyle'
+import type { FightSoundEvent } from '@black-whale/clash/audio/events'
 
 export type CommentaryLine =
   | 'comment-parry'

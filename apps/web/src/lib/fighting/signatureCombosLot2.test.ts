@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { isErigeronAction } from './billSupport'
-import { halkenburgShotConditionsHold } from './halkenburgCollective'
-import { predatorReady } from './predator'
-import { readyCohort } from './preparationWorld'
+import { isErigeronAction } from '@black-whale/clash/billSupport'
+import { halkenburgShotConditionsHold } from '@black-whale/clash/halkenburgCollective'
+import { predatorReady } from '@black-whale/clash/predator'
+import { readyCohort } from '@black-whale/clash/preparationWorld'
 import { signatureCombo } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
 

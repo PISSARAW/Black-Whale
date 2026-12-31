@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { FightState } from '../../src/lib/fighting/types'
-  import { catsNamePhase } from '../../src/lib/fighting/camillaCat'
+  import type { FightState } from '@black-whale/clash/types'
+  import { catsNamePhase } from '@black-whale/clash/camillaCat'
   export let state: FightState
   const labels = {
     summon: 'LE NEN SURVIT À LA MORT',

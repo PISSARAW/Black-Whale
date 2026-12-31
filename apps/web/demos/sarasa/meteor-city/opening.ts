@@ -1,10 +1,13 @@
 import * as THREE from 'three'
-import { buildFounder } from './cast/castModel'
-import { foundersKuroro } from './cast/foundersKuroro'
-import { foundersUvo } from './cast/foundersUvo'
+import { buildFounder } from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { foundersKuroro } from '../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
+import { foundersUvo } from '../../../src/lib/scenery/meteor-city/cast/foundersUvo'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import { makeDumpSet, tape } from './openingSet'
 import {
   childrenCut,

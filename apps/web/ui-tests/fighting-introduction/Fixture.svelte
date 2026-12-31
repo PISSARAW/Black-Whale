@@ -2,13 +2,13 @@
   import { get } from 'svelte/store'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
   import FightMatchOverlays from '$lib/components/fighting/FightMatchOverlays.svelte'
-  import { createFight, beginFight, tickFight } from '$lib/fighting/engine'
-  import { FIXED_STEP } from '$lib/fighting/fightClock'
-  import { withKameos } from '$lib/fighting/kameos/state'
-  import { DEFAULT_FIGHT_AUDIO } from '$lib/fighting/audio/settings'
+  import { createFight, beginFight, tickFight } from '@black-whale/clash/engine'
+  import { FIXED_STEP } from '@black-whale/clash/fightClock'
+  import { withKameos } from '@black-whale/clash/kameos/state'
+  import { DEFAULT_FIGHT_AUDIO } from '@black-whale/clash/audio/settings'
   import { clashCareer } from '$lib/fighting/career/profile'
-  import type { CareerAppearance } from '$lib/fighting/career/types'
-  import { EMPTY_INPUT, type FighterId } from '$lib/fighting/types'
+  import type { CareerAppearance } from '@black-whale/clash/career/types'
+  import { EMPTY_INPUT, type FighterId } from '@black-whale/clash/types'
   let state = duel()
   let audioSettings = { ...DEFAULT_FIGHT_AUDIO }
   let paused = false

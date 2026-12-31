@@ -13,7 +13,7 @@ import {
   dressMagistrateBench,
   dressSpeakerPodium,
 } from './supremeCourtFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const SUPREME_COURT_SPACE = 'tier-1-supreme-court'
 

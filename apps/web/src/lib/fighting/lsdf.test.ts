@@ -6,15 +6,15 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData, FIXED_STEP } from './frameData'
-import { hatsuAvoidsImpact, triggerHatsu } from './hatsu'
-import { advanceLsdf, canActivateLsdf } from './lsdf'
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData, FIXED_STEP } from '@black-whale/clash/frameData'
+import { hatsuAvoidsImpact, triggerHatsu } from '@black-whale/clash/hatsu'
+import { advanceLsdf, canActivateLsdf } from '@black-whale/clash/lsdf'
 import { lsdfFighterVisible } from './lsdfPresentation'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { FightFormatId } from './formats'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { FightFormatId } from '@black-whale/clash/formats'
 
 function scenario(owner: FightSide = 'player', formatId: FightFormatId = 'knockout'): FightState {
   const state = beginFight(

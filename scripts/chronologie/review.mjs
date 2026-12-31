@@ -233,6 +233,26 @@ export function review(rows) {
     ]),
   )
   propagate(times, routes)
+  applyScenarioTimes(times, get)
+  recordRoutes(routes, times, get)
+  const trio = ['hinrigh-biganduffno', 'lynch-fullbokko', 'zakuro-custard']
+  get('390.2').people = trio
+  get('390.4').people = trio.slice(1)
+  get('390.5').people = trio.slice(0, 1)
+  get('392.1').title = 'Lynch tente de frapper Bonolenov déguisé en Hisoka. Il la neutralise.'
+  get('398.0').people.push('phinks-magcub', 'feitan-portor', 'keni-wang')
+  get('398.2').place = 'Tier 2 supposé · pièce aux sept portes'
+  get('406.2').place = 'Tier 3 - place de l’escalier central'
+  get('406.3').place = get('406.2').place
+  get('418.3').people = ['prince-tserriednich']
+  get('417.4').place = 'Rapport · trajet antérieur vers le niveau 2, lieu de transmission inconnu'
+  get('386.5').people = [...ben, 'prince-luzurus', 'basho']
+  get('405.2').tier = '3'
+  get('375.1').basis = 'Borne indicative'
+  get('404.1').basis = 'Recoupement'
+  for (const r of cohort) completeAudit(r)
+}
+function applyScenarioTimes(times, get) {
   for (const [id, t] of times) {
     const r = get(id)
     if (r.audit?.kind === 'scenario') {
@@ -242,6 +262,9 @@ export function review(rows) {
     if (r.audit && ['bound', 'scenario'].includes(r.audit.kind))
       r.audit.example = Math.floor((t.lo + t.hi) / 2)
   }
+}
+
+function recordRoutes(routes, times, get) {
   for (const [left, right, min, max, detail] of routes) {
     const u = times.get(left),
       v = times.get(right)
@@ -259,37 +282,23 @@ export function review(rows) {
         })
     }
   }
-  const trio = ['hinrigh-biganduffno', 'lynch-fullbokko', 'zakuro-custard']
-  get('390.2').people = trio
-  get('390.4').people = trio.slice(1)
-  get('390.5').people = trio.slice(0, 1)
-  get('392.1').title = 'Lynch tente de frapper Bonolenov déguisé en Hisoka. Il la neutralise.'
-  get('398.0').people.push('phinks-magcub', 'feitan-portor', 'keni-wang')
-  get('398.2').place = 'Tier 2 supposé · pièce aux sept portes'
-  get('406.2').place = 'Tier 3 - place de l’escalier central'
-  get('406.3').place = get('406.2').place
-  get('418.3').people = ['prince-tserriednich']
-  get('417.4').place = 'Rapport · trajet antérieur vers le niveau 2, lieu de transmission inconnu'
-  get('386.5').people = [...ben, 'prince-luzurus', 'basho']
-  get('405.2').tier = '3'
-  get('375.1').basis = 'Borne indicative'
-  get('404.1').basis = 'Recoupement'
-  for (const r of cohort) {
-    assert(r.audit, 'Fiche manquante ' + r.id)
-    if (r.audit.kind === 'open' && r.model) r.audit.kind = 'scenario'
-    const m = r.model ?? r
-    assert(r.lo <= m.lo && m.lo <= m.hi && m.hi <= r.hi, r.id)
-    // Only short continuous excerpts get a clock. Do not interpolate across cuts.
-    if (
-      r.reading &&
-      !r.reading.clock &&
-      m.hi - m.lo <= 3600 &&
-      !['386.5', '386.6', '389.5', '390.5', '391.0', '388.1', '384.1', '384.2'].includes(r.id)
-    ) {
-      r.reading.clock = r.reading.offsets.map(([l, u, , y]) => [
-        m.lo + Math.floor(l),
-        m.hi + Math.ceil(u + y),
-      ])
-    }
+}
+
+function completeAudit(r) {
+  assert(r.audit, 'Fiche manquante ' + r.id)
+  if (r.audit.kind === 'open' && r.model) r.audit.kind = 'scenario'
+  const m = r.model ?? r
+  assert(r.lo <= m.lo && m.lo <= m.hi && m.hi <= r.hi, r.id)
+  // Only short continuous excerpts get a clock. Do not interpolate across cuts.
+  if (
+    r.reading &&
+    !r.reading.clock &&
+    m.hi - m.lo <= 3600 &&
+    !['386.5', '386.6', '389.5', '390.5', '391.0', '388.1', '384.1', '384.2'].includes(r.id)
+  ) {
+    r.reading.clock = r.reading.offsets.map(([l, u, , y]) => [
+      m.lo + Math.floor(l),
+      m.hi + Math.ceil(u + y),
+    ])
   }
 }

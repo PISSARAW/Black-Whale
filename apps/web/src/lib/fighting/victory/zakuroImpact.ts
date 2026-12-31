@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject } from './resources'
-import { fightStage } from '../stages'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
+import { fightStage } from '@black-whale/clash/stages'
 
 export function createZakuroImpact() {
   const root = new T.Group(),

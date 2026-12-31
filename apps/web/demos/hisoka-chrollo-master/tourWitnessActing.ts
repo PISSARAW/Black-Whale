@@ -12,9 +12,9 @@ import {
   upperBody,
   wrist,
 } from './tourWitnessPose'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 import { coverJoints } from './tourJointFinishes'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 const ease = T.MathUtils.smoothstep
 const seat = { seat: 0x555057, legs: 0x39353c, size: 0.6 }

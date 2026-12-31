@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { planet } from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+  import { planet } from '@black-whale/canon-compiler/atlas/planet'
   import { onMount } from 'svelte'
   import type { Atlas, XY } from '../types'
   import type { Viewer } from '../viewer'

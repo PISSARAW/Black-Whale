@@ -1,9 +1,9 @@
 <script lang="ts">
   import { useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import { arenaTechnique } from '$lib/fighting/arenaTechnique'
-  import { arenaObjects } from '$lib/fighting/arenaActions'
-  import type { FightState, FightSide, FightInput } from '$lib/fighting/types'
+  import { arenaTechnique } from '@black-whale/clash/arenaTechnique'
+  import { arenaObjects } from '@black-whale/clash/arenaActions'
+  import type { FightState, FightSide, FightInput } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

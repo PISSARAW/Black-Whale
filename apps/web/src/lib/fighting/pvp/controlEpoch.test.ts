@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
 import { ClashPvpRegistry } from '$lib/server/clashPvp'
-import { createFightEnvironment } from '../fightEnvironment'
-import { FIGHTING_ROSTER } from '../roster'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { createPvpClient } from './client'
 import { readPvpInputReceipt } from './inputReceipt'
 import { parsePvpControlUpload } from './controlUpload'
 import { PVP_RULESET, pvpSessionKey, type PvpInputPacket } from './types'
-import type { FighterId, FightSide } from '../types'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
 
 function session(fighter: FighterId = 'hisoka', side: FightSide = 'player') {
   let now = 1000,

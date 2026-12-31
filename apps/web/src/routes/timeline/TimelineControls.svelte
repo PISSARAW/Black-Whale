@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import type { Snippet } from 'svelte'
   import { t, locale } from '$lib/i18n'
   import TimelineIntro from '$lib/reading/TimelineIntro.svelte'
@@ -161,7 +162,7 @@
       </select>
     </label>
     {#if comparing}
-      <button onclick={() => onpanel('compare')} aria-haspopup="dialog">
+      <button onclick={dialogTrigger(() => onpanel('compare'))} aria-haspopup="dialog">
         <ShipIcon name="character" />{fr ? 'Modifier' : 'Edit'}
       </button>
       <button
@@ -184,11 +185,11 @@
         ><span class="short">{fr ? 'Retour' : 'Back'}</span>
       </button>
     {:else}
-      <button onclick={() => onpanel('parallel')} aria-haspopup="dialog">
+      <button onclick={dialogTrigger(() => onpanel('parallel'))} aria-haspopup="dialog">
         <ShipIcon name="layers" />{fr ? 'Intrigues' : 'Storylines'}
       </button>
       <button
-        onclick={() => onpanel('follow')}
+        onclick={dialogTrigger(() => onpanel('follow'))}
         class:active={filters.some((f) => f.key?.startsWith('character:'))}
         aria-haspopup="dialog"
         title={fr ? 'Suivre un personnage' : 'Follow a character'}
@@ -197,7 +198,7 @@
       </button>
       <button
         class="compare-action"
-        onclick={() => onpanel('compare')}
+        onclick={dialogTrigger(() => onpanel('compare'))}
         aria-haspopup="dialog"
         title={fr ? 'Comparer les parcours' : 'Compare journeys'}
       >

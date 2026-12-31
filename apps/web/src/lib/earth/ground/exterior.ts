@@ -2,7 +2,7 @@ import { features, harbour } from './profiles'
 import { hash } from '../nature/field'
 import type { GroundKind } from '../terrain'
 import type { City } from '../urban/city'
-import { prism, type Solid } from './scene'
+import { prism, type Solid } from './solids'
 
 export function openAir(kind: GroundKind) {
   return ['woods', 'deck', 'desert', 'marsh', 'tree', 'tower', 'palace'].includes(kind)

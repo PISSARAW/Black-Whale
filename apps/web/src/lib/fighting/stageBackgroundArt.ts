@@ -1,6 +1,6 @@
 import type { Texture } from 'three'
-import type { SceneryKit } from './stageKit'
-import type { HumanProfile } from '../tour/humanProfiles'
+import type { SceneryKit } from '@black-whale/clash/stageKit'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { BACKGROUND_GLYPHS } from './stageBackgroundGlyphs'
 import type { StageBackgroundDefinition } from './stageBackgroundTypes'
 import type { BackgroundMedium } from './stageBackgroundSceneTypes'

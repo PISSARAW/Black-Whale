@@ -1,4 +1,4 @@
-import type { CameraDetail } from './cinematicTypes'
+import type { CameraDetail } from '@black-whale/clash/cinematicTypes'
 
 /** The observed application, never a later prepared choice, names this shot. */
 export function needleFaceCamera(detail: CameraDetail, mode?: string): CameraDetail {

@@ -1,6 +1,11 @@
-import { FIGHTING_ROSTER } from '../roster'
-import { FIGHT_STAGES } from '../stages'
-import { CAREER_STORAGE, emptyCareer, type CareerMatch, type CareerProfile } from './types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import {
+  CAREER_STORAGE,
+  emptyCareer,
+  type CareerMatch,
+  type CareerProfile,
+} from '@black-whale/clash/career/types'
 import { record } from '../pvp/protocol'
 
 const isNumber = (value: unknown) =>

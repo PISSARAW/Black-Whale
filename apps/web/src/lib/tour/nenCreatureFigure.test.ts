@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three'
 import * as THREE from 'three'
-import { isNenCreatureKind, styleNenCreature } from './nenCreatureFigure'
+import { isNenCreatureKind, styleNenCreature } from '@black-whale/scene-kit/tour/nenCreatureFigure'
 
 describe('Nen creature figure', () => {
   it('covers beasts used by the tour and Morena without styling props or people', () => {

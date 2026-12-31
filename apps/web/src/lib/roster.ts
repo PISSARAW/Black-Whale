@@ -74,6 +74,17 @@ function searchableText(parts: Array<string | null | undefined>): string {
 const HUNTER_ROLE = /\b(hunter|zodiaque)\b/
 const GUARD_ROLE = /\b(garde|guard|protecteur|soldat|soldier|securite)\b/
 
+function catalogueRole(subject: FactionSubject, catalogued: CatalogCharacter | undefined) {
+  const factionId = catalogued?.factionId || ''
+  const roleText = searchableText([
+    subject.slug,
+    subject.description,
+    catalogued?.description,
+    catalogued?.shipLocation?.role,
+  ])
+  return { factionId, roleText }
+}
+
 /**
  * Which filter chips a character belongs to at a given point in the story.
  *
@@ -93,13 +104,7 @@ export function resolveFactionTags(
   }
 
   const catalogued = catalogIndex.get(subject.canonicalName)
-  const factionId = catalogued?.factionId || ''
-  const roleText = searchableText([
-    subject.slug,
-    subject.description,
-    catalogued?.description,
-    catalogued?.shipLocation?.role,
-  ])
+  const { factionId, roleText } = catalogueRole(subject, catalogued)
 
   if (catalogued?.id.startsWith('prince-')) tags.add('princes')
   if (factionId === 'phantom-troupe') tags.add('spider')

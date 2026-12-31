@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { halkenburgMode } from '$lib/fighting/halkenburgSoulTypes'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState, FightSide } from '$lib/fighting/types'
+  import { halkenburgMode } from '@black-whale/clash/halkenburgSoulTypes'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState, FightSide } from '@black-whale/clash/types'
   import FightHalkenburgChain from './FightHalkenburgChain.svelte'
   export let state: FightState
   export let side: FightSide

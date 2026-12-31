@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import type { buildHumanFigure } from '$lib/tour/humanFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 
 // Small, static details belonging to the current beat, disposed with the cast.
 type Figure = ReturnType<typeof buildHumanFigure>

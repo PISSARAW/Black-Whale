@@ -1,5 +1,5 @@
-import { cyclotronCanAct, CYCLOTRON_ROTATION_AURA } from './phinksCyclotron'
-import type { FightState } from './types'
+import { cyclotronCanAct, CYCLOTRON_ROTATION_AURA } from '@black-whale/clash/phinksCyclotron'
+import type { FightState } from '@black-whale/clash/types'
 
 export function cyclotronPresentation(state: FightState, language: 'fr' | 'en') {
   const fighter = state.player

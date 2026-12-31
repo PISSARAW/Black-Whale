@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-  import type { FighterId, FightState } from '$lib/fighting/types'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import type { FighterId, FightState } from '@black-whale/clash/types'
   import FightScene from './FightScene.svelte'
   export let language: 'fr' | 'en'
   let fighter: FighterId = 'kurapika'
@@ -10,7 +10,7 @@
   let failure = false
   async function preview() {
     failure = false
-    loading = import('$lib/fighting/engine')
+    loading = import('@black-whale/clash/engine')
       .then(({ createFight }) => {
         state = createFight(fighter, fighter)
       })

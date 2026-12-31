@@ -1,7 +1,7 @@
 <script lang="ts">
   import { moveResponse } from '$lib/fighting/moveResponse'
-  import type { FighterId } from '$lib/fighting/types'
-  import type { FighterMove } from '$lib/fighting/movesetTypes'
+  import type { FighterId } from '@black-whale/clash/types'
+  import type { FighterMove } from '@black-whale/clash/movesetTypes'
   export let fighterId: FighterId
   export let move: FighterMove
   export let language: 'fr' | 'en'

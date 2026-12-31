@@ -205,8 +205,7 @@ async function compileCharacter({
 
   const { events, locations, records } = world
   const requested = chapterNumber(entry.firstAppearanceChapterId)
-  const firstEvent =
-    requested === null ? await events.ensure(BOARDING_CHAPTER) : await events.ensure(requested)
+  const firstEvent = await events.ensure(requested ?? BOARDING_CHAPTER)
 
   const created = !records.has(entry.id)
   const record = await upsertCharacter({ prisma, entry, firstEvent })
@@ -223,13 +222,18 @@ async function compileCharacter({
   }
 
   const tally: CharacterTally = {
-    charactersCreated: created ? 1 : 0,
+    charactersCreated: Number(created),
     trajectoriesSynced: 0,
     mortalitiesReconciled: 0,
     positionsAlreadyCovered: 0,
     presences: NO_CHANGES,
   }
-  const hasTrajectory = (entry.mapTrajectory?.length ?? 0) > 0
+
+  const { death, reconciled } = entry.temporalIdentityManaged
+    ? { death: null, reconciled: 0 }
+    : await syncMortality({ prisma, entry, world }, identity)
+  tally.mortalitiesReconciled = reconciled
+  if (entry.temporalIdentityManaged) tally.positionsAlreadyCovered = 1
 
   // `temporalIdentityManaged` means the identity pass owns this body's history
   // — which consciousness rides it, when it dies, where the corpse goes — and
@@ -237,9 +241,7 @@ async function compileCharacter({
   // it. A `mapTrajectory` is not an inference though: it is an explicitly
   // authored route, and skipping it left the princes in their apartments
   // through scenes that happen elsewhere.
-  if (entry.temporalIdentityManaged) {
-    tally.positionsAlreadyCovered = 1
-    if (!hasTrajectory) return tally
+  if (entry.mapTrajectory?.length) {
     tally.presences = await syncTrajectory({
       prisma,
       entry,
@@ -249,27 +251,7 @@ async function compileCharacter({
     return tally
   }
 
-  const chapterOfDeath = deathChapter(entry)
-  const death = chapterOfDeath === null ? null : await events.ensure(chapterOfDeath)
-  if (death) {
-    const pinned = await events.resolve(entry.mapPresenceUntilChapterId)
-    const diedAt = pinned?.chapter.number === chapterOfDeath ? pinned : death
-    tally.mortalitiesReconciled = await reconcileMortality({
-      prisma,
-      bodyId: identity.bodyId,
-      bounds: { first: identity.firstEvent, death: diedAt },
-    })
-  }
-
-  if (hasTrajectory) {
-    tally.presences = await syncTrajectory({
-      prisma,
-      entry,
-      world: { events, locations, bodyId: identity.bodyId },
-    })
-    tally.trajectoriesSynced = 1
-    return tally
-  }
+  if (entry.temporalIdentityManaged) return tally
 
   const bounds = await positionBounds({
     entry,
@@ -285,6 +267,26 @@ async function compileCharacter({
     entry,
     world: { locations, bodyId: identity.bodyId, location, bounds },
   })
-  tally.positionsAlreadyCovered = tally.presences.created === 0 ? 1 : 0
+  tally.positionsAlreadyCovered = Number(tally.presences.created === 0)
   return tally
+}
+
+async function syncMortality(
+  { prisma, entry, world: { events } }: CompileCharacter,
+  identity: Awaited<ReturnType<typeof ensureIdentity>>,
+) {
+  let reconciled = 0
+  const chapterOfDeath = deathChapter(entry)
+  const death = chapterOfDeath === null ? null : await events.ensure(chapterOfDeath)
+  if (death) {
+    const pinned = await events.resolve(entry.mapPresenceUntilChapterId)
+    const diedAt = pinned?.chapter.number === chapterOfDeath ? pinned : death
+    reconciled = await reconcileMortality({
+      prisma,
+      bodyId: identity.bodyId,
+      bounds: { first: identity.firstEvent, death: diedAt },
+    })
+  }
+
+  return { death, reconciled }
 }

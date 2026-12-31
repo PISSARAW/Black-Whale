@@ -8,7 +8,7 @@ import {
   DINING_VISIT_UPPER_LANE,
   DINING_VISIT_LOWER_LANE,
 } from './diningVisit'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface Sign {
   at: Vec2

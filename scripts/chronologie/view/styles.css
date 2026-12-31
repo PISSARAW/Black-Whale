@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f5f0;
+  color: #142e38;
+  font: 16px/1.5 system-ui;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 14px 4vw;
+}
+header {
+  background: #102e39;
+  color: #fff;
+  padding: 20px 5vw;
+}
+header div {
+  max-width: 1080px;
+  margin: auto;
+}
+h1 {
+  font: normal clamp(36px, 5vw, 54px)/1.1 Georgia;
+  margin: 12px 0;
+}
+small,
+b,
+a {
+  color: #08685f;
+}
+header small {
+  color: #8fdbca;
+  letter-spacing: 3px;
+}
+p {
+  max-width: 80ch;
+}
+form,
+article {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+label,
+small {
+  font-size: 13px;
+  font-weight: 600;
+}
+select,
+input,
+button {
+  font: inherit;
+  background: white;
+  border: 1px solid #c0ccc9;
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: #12675d;
+  color: white;
+}
+form {
+  align-items: end;
+}
+article {
+  grid-template-columns: 185px 1fr 30%;
+  padding: 18px 0;
+  border-top: 1px solid #ccd5d2;
+}
+details {
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  color: #43646d;
+}
+strong {
+  font-variant-numeric: tabular-nums;
+}
+em {
+  color: #99401e;
+  font-style: normal;
+}
+#count {
+  margin: 22px 0;
+  font-weight: 600;
+}
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+nav button {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  article {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+.audit {
+  border-left: 3px solid #197569;
+  padding: 8px 14px;
+  background: #e8f1ed;
+  margin: 10px 0;
+}
+.audit p {
+  margin: 4px 0;
+}
+.hint {
+  font-size: 14px;
+  color: #425962;
+}
+#lab {
+  background: #e8f1ed;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+#lab label {
+  display: block;
+  margin: 10px 0;
+  max-width: 660px;
+}
+.audit a {
+  display: inline-block;
+  margin-top: 8px;
+}
+.pill {
+  display: block;
+  font-weight: 650;
+  color: #10685f;
+}
+.peer {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+#coverage {
+  font-size: 17px;
+}
+#lab select {
+  max-width: 100%;
+}
+article > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1060px) {
+  form {
+    grid-template-columns: 1fr 1fr 1fr 1.3fr 1.7fr 1.1fr;
+  }
+}
+@media (max-width: 1059px) {
+  form {
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  }
+}
+#filters label {
+  min-width: 0;
+}
+#filters input,
+#filters select {
+  min-width: 0;
+}

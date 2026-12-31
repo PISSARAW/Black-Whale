@@ -1,10 +1,13 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
-import { humanHandRig, type HumanHandPose } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import { buildSupporting, type CastModel } from './cast/castModel'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import {
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { namedSupporting } from './cast/namedSupporting'
 import { holdDinoBook, prepareDinoBook } from './openingFirstScriptBook'
 import { makeRangerPages } from './openingFirstScriptRoom'

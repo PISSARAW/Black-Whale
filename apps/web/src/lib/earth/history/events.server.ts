@@ -1,6 +1,6 @@
 import raw from '../../../../../../data/events/events.json'
 import { buildWorldTimeline, type WorldTimeEvent } from '@black-whale/world-model'
-import { readableEvent } from '../../server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 export const lastChapter = Math.max(...raw.map((e) => e.chapter))
 export function visibleEvents(cap: number) {
   const chapter = cap === Infinity ? lastChapter : cap

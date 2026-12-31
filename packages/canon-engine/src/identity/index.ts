@@ -1,3 +1,4 @@
+import { domainBody, domainConsciousness } from './mapping.js'
 import type { PrismaClient } from '@black-whale/database'
 import { compareEventOrder, isActiveAt, type Body, type Consciousness } from '@black-whale/domain'
 
@@ -30,7 +31,12 @@ export interface IIdentityEngine {
 // ──────────────────────────────────────────────
 
 export class IdentityEngine implements IIdentityEngine {
-  constructor(private readonly prisma: PrismaClient) {}
+  constructor(
+    private readonly prisma: Pick<
+      PrismaClient,
+      'narrativeEvent' | 'body' | 'bodyOccupancy' | 'appearanceState'
+    >,
+  ) {}
 
   async resolveIdentity(bodyId: string, eventId: string): Promise<IdentityResolutionResult> {
     const targetEvent = await this.prisma.narrativeEvent.findUnique({
@@ -87,27 +93,9 @@ export class IdentityEngine implements IIdentityEngine {
       consciousness && body.originalCharacterId !== consciousness.originCharacterId
 
     // Map Prisma models to Domain models
-    const domainBody: Body = {
-      id: body.id,
-      originalCharacterId: body.originalCharacterId ?? undefined,
-      label: body.label,
-      bodyType: body.bodyType as Body['bodyType'],
-      firstVisibleEventId: body.firstVisibleEventId,
-    }
-
-    const domainConsciousness: Consciousness | null = consciousness
-      ? {
-          id: consciousness.id,
-          originCharacterId: consciousness.originCharacterId ?? undefined,
-          label: consciousness.label,
-          consciousnessType: consciousness.consciousnessType as Consciousness['consciousnessType'],
-          firstVisibleEventId: consciousness.firstVisibleEventId,
-        }
-      : null
-
     return {
-      body: domainBody,
-      consciousness: domainConsciousness,
+      body: domainBody(body),
+      consciousness: domainConsciousness(consciousness),
       perceivedAs,
       isDissonant: !!isDissonant,
     }
@@ -135,14 +123,7 @@ export class IdentityEngine implements IIdentityEngine {
 
     if (!occupancy?.body) return null
 
-    const body = occupancy.body
-    return {
-      id: body.id,
-      originalCharacterId: body.originalCharacterId ?? undefined,
-      label: body.label,
-      bodyType: body.bodyType as Body['bodyType'],
-      firstVisibleEventId: body.firstVisibleEventId,
-    }
+    return domainBody(occupancy.body)
   }
 
   async track(

@@ -1,6 +1,6 @@
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { performTrainingAction } from './trainingAction'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 /**
  * Steps of a signature combo that are not the player's own strikes (signatureCombos.ts):

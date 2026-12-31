@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { animateChrolloBook } from './chrolloFigure'
-import { forceZetsu } from './nen'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { animateChrolloBook } from '@black-whale/clash/chrolloFigure'
+import { forceZetsu } from '@black-whale/clash/nen'
 
 describe('Bandit’s Secret on the fighting rig', () => {
   it.each([1, -1] as const)(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
 import {
   CHROLLO_DECK_PRESETS,
   addChrolloPage,
@@ -7,10 +7,10 @@ import {
   isSlotRevealed,
   selectChrolloSlot,
   toggleChrolloBookmark,
-} from './chrolloBook'
-import { canStartFighterAttack } from './fighterAttacks'
-import { applyAuraContext, nenAttackFactor } from './nen'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/chrolloBook'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { applyAuraContext, nenAttackFactor } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const DT = 1 / 60
 

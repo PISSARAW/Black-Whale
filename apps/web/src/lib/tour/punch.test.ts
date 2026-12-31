@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PUNCH_STEP, punchRuns } from './punch'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /** A deck with a well cut out of it: floor everywhere except 8 m ≤ x < 12 m. */
 const withAWell = (at: Vec2) => at[0] < 8 || at[0] >= 12

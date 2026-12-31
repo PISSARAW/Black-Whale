@@ -3,24 +3,24 @@ import {
   createCombatRouteFight,
   combatRouteAction,
   combatRouteInput,
-} from '$lib/fighting/combatRouteFight'
-import type { CombatRoute } from '$lib/fighting/combatRoutes'
-import { canStartFighterAttack } from '$lib/fighting/fighterAttacks'
-import { moveForSlot } from '$lib/fighting/movesets'
-import { tickFight } from '$lib/fighting/engine'
+} from '@black-whale/clash/combatRouteFight'
+import type { CombatRoute } from '@black-whale/clash/combatRoutes'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { tickFight } from '@black-whale/clash/engine'
 import { applyPvpCommand } from '$lib/fighting/pvp/commands'
-import { packReplayInput, unpackReplayInput } from '$lib/fighting/fightReplayInput'
-import { EMPTY_INPUT, type FightSide, type FightState } from '$lib/fighting/types'
+import { packReplayInput, unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 import { guardInput, mirrorNetworkFight, type ImpactIntent } from './impactNetworkLab'
 import { createCombatSchool } from '$lib/fighting/combatSchool'
-import type { CombatFighter } from '$lib/fighting/combatRoutes'
+import type { CombatFighter } from '@black-whale/clash/combatRoutes'
 import type { PvpCommand } from '$lib/fighting/pvp/types'
 import {
   recoveryFinishReady,
   recoveryFinishStep,
   routeHitsBefore,
 } from '$lib/fighting/combatRouteContacts'
-import { INPUT_BUFFER_FRAMES } from '$lib/fighting/fightClock'
+import { INPUT_BUFFER_FRAMES } from '@black-whale/clash/fightClock'
 
 function routeCommand(options: {
   route: CombatRoute

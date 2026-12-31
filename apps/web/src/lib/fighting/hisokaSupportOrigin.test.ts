@@ -1,16 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { createKurapika } from './kurapika'
-import { captureDolphinAura } from './dolphinAura'
-import { CHROLLO_TURN, type ChrolloPage } from './chrolloBook'
-import { advanceGumArsenal } from './hisokaArsenal'
-import { physicalHandOccupancy } from './deviceHands'
-import { exposedBlinkyWounds } from './blinky'
-import { dismissDolphinGum, dolphinIsBusy } from './kurapikaDolphin'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { captureDolphinAura } from '@black-whale/clash/dolphinAura'
+import { CHROLLO_TURN, type ChrolloPage } from '@black-whale/clash/chrolloBook'
+import { advanceGumArsenal } from '@black-whale/clash/hisokaArsenal'
+import { physicalHandOccupancy } from '@black-whale/clash/deviceHands'
+import { exposedBlinkyWounds } from '@black-whale/clash/blinky'
+import { dismissDolphinGum, dolphinIsBusy } from '@black-whale/clash/kurapikaDolphin'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(side: FightSide, page: ChrolloPage = 'hisoka:neutralSpecial'): FightState {
   const lender = side === 'player' ? 'opponent' : 'player'

@@ -1,12 +1,16 @@
 import * as Three from 'three'
-import type { SceneryKit } from '../../stageKit'
-import { headsOf } from '../crowd/heads'
-import { crowdInstances, type CrowdInstance } from '../crowd/lod'
-import type { CrowdState } from '../crowd/types'
-import { buildHumanFigure, type HumanFigure, type HumanLook } from '../../../tour/humanFigure'
-import { humanProfile } from '../../../tour/humanProfiles'
-import { humanAnimationRig, type HumanPose } from '../../../tour/humanAnimation'
-import type { Vec3 } from '../stands/geometry'
+import type { SceneryKit } from '@black-whale/clash/stageKit'
+import { headsOf } from '@black-whale/clash/heavensDeathMatch/crowd/heads'
+import { crowdInstances, type CrowdInstance } from '@black-whale/clash/heavensDeathMatch/crowd/lod'
+import type { CrowdState } from '@black-whale/clash/heavensDeathMatch/crowd/types'
+import {
+  buildHumanFigure,
+  type HumanFigure,
+  type HumanLook,
+} from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { humanAnimationRig, type HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { Vec3 } from '@black-whale/clash/heavensDeathMatch/stands/geometry'
 
 /** Clothes of the Heavens Arena crowd, the palette the drawn blocks used. */
 export const CROWD_PALETTE = [0x6f5a4c, 0x8a6d5a, 0x4d5b70, 0x7a4040, 0x5d6b4a, 0x9a8a72, 0x3f4656]

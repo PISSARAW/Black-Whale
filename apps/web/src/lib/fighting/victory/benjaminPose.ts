@@ -1,4 +1,4 @@
-import { keepHumanJoint } from '$lib/tour/humanJointLimits'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
 import { Matrix4, Quaternion, Vector3 } from 'three'
 import type { Object3D } from 'three'
 import type { VictoryContext } from './types'
@@ -10,7 +10,7 @@ import {
   victimTorso,
 } from './pose'
 import { groundVictoryActor } from './actors'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { victoryActorShot, victoryPortrait, victoryShot } from './camera'
 
 /** The striking surface is the anatomical LEFT palm, including when P2 wins. */

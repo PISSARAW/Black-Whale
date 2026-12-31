@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { visibleVictoryBounds } from './bodyBounds'
 import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const KALLUTO_ATTACH = 84
 export const KALLUTO_STORM = 282

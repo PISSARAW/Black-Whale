@@ -1,6 +1,6 @@
-import { type XYZ } from './forms'
+import { type XYZ } from '../../src/lib/scenery/kurta/forms'
 import {
-  O,
+  type O,
   water,
   novel,
   refuge,

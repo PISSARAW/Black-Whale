@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { floorOf, type TierPlan } from './blueprint'
 import { CASINO_LOWER_HALL } from './casinoLayout'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 
 const STONE = 0xb3a38e
 const CREAM = 0xd9ceb8

@@ -51,11 +51,11 @@ describe('Markdown for short editions', () => {
         for (const row of entries) {
           if ('slug' in page) expect(body).toContain(row.markdown)
           else expect(body).toContain(data.creators.find((c) => c.slug === row.creator)!.markdown)
-          for (const s of row.sources) {
+          row.sources.forEach((s) => {
             expect(body).toContain(s.url)
             expect(body).toContain(s.published)
             if (s.credit) expect(body).toContain(translationFor(tag)?.(s.credit.en) ?? s.credit.en)
-          }
+          })
         }
       }
     },

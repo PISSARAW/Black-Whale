@@ -294,6 +294,10 @@ try {
     return lottery(ctx, id)
   }
 
+  function aimInput(spec) {
+    return { target: spec.target ?? '', detail: spec.detail ?? '' }
+  }
+
   function execute(test, source, spec) {
     const { context: ctx, book } = test
     let aiming
@@ -315,8 +319,7 @@ try {
         else return completeAim(ctx, aiming, step)
       }
     }
-    if (aiming?.input)
-      return completeAim(ctx, aiming, { target: spec.target ?? '', detail: spec.detail ?? '' })
+    if (aiming?.input) return completeAim(ctx, aiming, aimInput(spec))
     const choice = sceneArtifacts(book, ctx.sector).find(
       (item) => item.choice?.value === spec.target,
     )
@@ -433,8 +436,10 @@ try {
   await verifyCardRules(load, rig)
   console.log('Refus, plafonds, échéances et combinaisons vérifiés.')
   if (process.env.GREED_QUEST_FIXTURES) {
-    const { visitDestination } = await server.ssrLoadModule('/src/lib/worldPassages.ts')
-    const { sectorEntrances } = await server.ssrLoadModule('/src/lib/sectorEntrances.ts')
+    const { visitDestination } = await server.ssrLoadModule('@black-whale/island-kit/worldPassages')
+    const { sectorEntrances } = await server.ssrLoadModule(
+      '@black-whale/island-kit/sectorEntrances',
+    )
     const { cityArrival } = await server.ssrLoadModule('/src/lib/townRoads.ts')
     const sites = new Set(quests.flatMap(({ steps }) => steps.map(({ site }) => site)))
     for (const site of [

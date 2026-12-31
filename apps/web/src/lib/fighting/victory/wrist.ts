@@ -1,5 +1,5 @@
 import { Quaternion, type Object3D } from 'three'
-import { keepHumanJoint } from '$lib/tour/humanJointLimits'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
 
 /** Share weapon orientation between forearm pronation and wrist, without moving a bone endpoint. */
 export function aimCinematicWrist(wrist: Object3D, world: Quaternion): void {

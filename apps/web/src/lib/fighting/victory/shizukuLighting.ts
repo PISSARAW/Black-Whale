@@ -1,7 +1,7 @@
 import { Color, Fog, Mesh, MeshBasicMaterial, PlaneGeometry, ShaderMaterial, Vector3 } from 'three'
 import type { Material, Object3D } from 'three'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 const night = new Color(0x101724)
 const stageTint = new Color(0x91a7c2)

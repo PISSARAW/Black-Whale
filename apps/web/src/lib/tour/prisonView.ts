@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { floorOf, type TierPlan } from './blueprint'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { PrisonFixture } from './prisonFixture'
 import {

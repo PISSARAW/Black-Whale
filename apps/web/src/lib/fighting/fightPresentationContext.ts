@@ -1,15 +1,15 @@
 import { getContext } from 'svelte'
-import { attackPoseFraction, createAttackTravel } from './fightAttackTravel'
-import { closeFightPosition } from './fightCloseSpacing'
+import { attackPoseFraction, createAttackTravel } from '@black-whale/clash/fightAttackTravel'
+import { closeFightPosition } from '@black-whale/clash/fightCloseSpacing'
 import { withThrowPresentation } from './throwPresentationLayer'
-import { deathMatchBodyPosition } from './heavensDeathMatch/fightBridge'
+import { deathMatchBodyPosition } from '@black-whale/clash/heavensDeathMatch/fightBridge'
 import {
   FIGHT_VISUAL_PREDICTION,
   responsiveFightPosition,
   visualFighter,
   type ReadFightVisualPrediction,
 } from './fightVisualPrediction'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function createFightPresentation() {
   const read = getContext<ReadFightVisualPrediction>(FIGHT_VISUAL_PREDICTION) ?? (() => null)

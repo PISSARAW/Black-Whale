@@ -1,13 +1,13 @@
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { comboMasterMonitoring } from '../comboMasterAvailability'
-import { secretWindowVisibleTo } from '../secretWindow'
-import { voluntaryNenAvailable } from '../nenAccess'
-import { chainAbilitySealed } from '../kurapika'
-import { entitiesFor } from '../preparationWorld'
-import { moonlightPartiesVisible } from '../moonlightParties'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightSide, FightState } from '../types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { comboMasterMonitoring } from '@black-whale/clash/comboMasterAvailability'
+import { secretWindowVisibleTo } from '@black-whale/clash/secretWindow'
+import { voluntaryNenAvailable } from '@black-whale/clash/nenAccess'
+import { chainAbilitySealed } from '@black-whale/clash/kurapika'
+import { entitiesFor } from '@black-whale/clash/preparationWorld'
+import { moonlightPartiesVisible } from '@black-whale/clash/moonlightParties'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /** Witness existing preparation; never summon, sign, reveal or move an ability for a throw. */
 export function createThrowSeventhScene(options: EffectSceneOptions) {

@@ -1,27 +1,11 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from '../fighterFigure'
-import { createFight } from '../engine'
-import { fightBodyMotion } from '../fightBodyMotion'
-import { defaultFightComfort } from '../fightComfort'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { createVictoryRenderer } from './renderer'
 import { selectVictory } from './catalogue'
+import { createVictoryDuel, snapshot } from './victoryTestKit'
 import { sayirdTrack, SAYIRD_HITS } from './sayirdTrack'
 import { createSayirdFilm } from '../../../../demos/fighting-showcase/sayirdFilm'
-
-function snapshot(root: THREE.Object3D) {
-  const all: unknown[] = []
-  root.traverse((node) =>
-    all.push([
-      node.uuid,
-      ...node.position.toArray(),
-      ...node.quaternion.toArray(),
-      ...node.scale.toArray(),
-      node.visible,
-    ]),
-  )
-  return JSON.stringify(all)
-}
 
 it.each(['franklin', 'kalluto', 'sayird'] as const)(
   'uses a real small host, six native hits and a native fall against %s',
@@ -36,25 +20,7 @@ it.each(['franklin', 'kalluto', 'sayird'] as const)(
       'standingHeavy',
     ])
     for (const side of ['player', 'opponent'] as const) {
-      const state = {
-        ...createFight(
-          side === 'player' ? 'sayird' : target,
-          side === 'player' ? target : 'sayird',
-        ),
-        phase: 'finished' as const,
-        winner: side,
-      }
-      const build = (fighter: typeof state.player) => {
-        const model = buildFightFigure({
-          THREE,
-          glow: (color, opacity = 1) =>
-            new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 }),
-          fighter,
-        })
-        model.animate(0, 'idle', { motion: fightBodyMotion({ fighter, seconds: 0, progress: 0 }) })
-        return model.root
-      }
-      const models = { player: build(state.player), opponent: build(state.opponent) }
+      const { state, models } = createVictoryDuel('sayird', target, side)
       const scene = new THREE.Scene(),
         scenery = new THREE.Group(),
         camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.03, 50)

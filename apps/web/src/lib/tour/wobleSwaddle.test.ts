@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { buildBasicApparition } from './apparitionBasicView'
-import type { HumanLook } from './humanFigure'
+import { buildBasicApparition } from '@black-whale/scene-kit/tour/apparitionBasicView'
+import type { HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
 import { zhangLeiStaging } from './mangaZhangLeiViews'
-import { PUBLIC_WOBLE_ID, WOBLE_ID } from './wobleSwaddle'
+import { PUBLIC_WOBLE_ID, WOBLE_ID } from '@black-whale/scene-kit/tour/wobleSwaddle'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 

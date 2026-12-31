@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { applyAuraContext } from './nen'
-import { focusNenZone } from './nenAdvanced'
-import { nenComboDecision } from './nenComboDecision'
-import { focusCommand } from './nenFocusCommand'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FighterId, type MoveSlot } from './types'
-import { preparedNenDestinations } from './nenPreparedBranches'
-import { moveForSlot } from './movesets'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { nenComboDecision } from '@black-whale/clash/nenComboDecision'
+import { focusCommand } from '@black-whale/clash/nenFocusCommand'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT, type FighterId, type MoveSlot } from '@black-whale/clash/types'
+import { preparedNenDestinations } from '@black-whale/clash/nenPreparedBranches'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 const openingSlots: Partial<Record<FighterId, MoveSlot>> = {
   hisoka: 'standingHeavy',

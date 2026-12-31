@@ -5,7 +5,7 @@ import { ApartmentSurface } from './apartmentDetailSurface'
 import { buildApartmentReconstruction } from './apartmentReconstruction'
 import { dressMarayamArchitecture } from './marayamArchitecture'
 import { dressMarayamFurniture } from './marayamFurniture'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const MARAYAM_PREFIX = 'tier-1-royal-residential-sector-room-1013'
 export const MARAYAM_BEDROOM = `${MARAYAM_PREFIX}-bedroom`

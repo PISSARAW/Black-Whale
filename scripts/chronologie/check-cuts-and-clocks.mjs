@@ -1,5 +1,20 @@
 import { replayEdges } from './replay61.mjs'
-export function checkCutsAndClocks({ scene, assert, elements, find, catalogue }) {
+import { checkTimeRanges, checkReviewWindow } from './check-time-ranges.mjs'
+
+export function checkCutsAndClocks(context) {
+  checkConditionalCuts(context)
+  checkSweepMargins(context)
+  checkRoom302(context)
+  const linked = checkLinkedTimes(context)
+  checkCamillaTimes(context, linked)
+  checkLynchTimes(context, linked)
+  checkCasinoTimes(context, linked)
+  const next = checkNegotiation(context)
+  checkReplayTimes(context, next)
+  checkReplayEdges(context)
+}
+
+function checkConditionalCuts({ assert, scene, elements, find }) {
   for (const [id, next] of [
     ['377.0', '377.1'],
     ['386.1', '386.2'],
@@ -29,27 +44,16 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(!find('9', '09:56', { query: 'Salut', tier: '2', precision: 'gain16' }).length)
   elements.simulate.checked = false
   assert(!find('9', '09:56', { query: 'remerciement', tier: '2', precision: 'gain16' }).length)
+}
+
+function checkSweepMargins({ assert, scene, elements, find, catalogue }) {
   elements.batch14.onclick()
   assert.equal(elements.results.children.length, 14)
   elements.gain14.onclick()
   assert.equal(elements.results.children.length, 1)
   const batch14 = catalogue.filter((r) => r.review14)
   assert.equal(batch14.filter((r) => r.reading).length, 9)
-  for (const r of batch14) {
-    const v = r.review14
-    assert(
-      v.previous[1] - v.previous[0] > 3600 &&
-        v.source &&
-        v.text.length > 90 &&
-        v.parts.length + v.times.length,
-      r.id,
-    )
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
-  }
+  for (const r of batch14) checkReviewWindow(assert, r.id, r.review14)
   elements.sweep.value = '11:45'
   for (const margin of [0, 5, 15, 30]) {
     elements.margin.value = String(margin)
@@ -75,27 +79,16 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   elements.simulate.checked = false
   assert(!find('12', '10:04', { query: 'Beyond', tier: '1', precision: 'gain14' }).length)
   console.log('14 fiches vérifiées, un raccord avant la passe suivante.')
+}
+
+function checkRoom302({ assert, scene, elements, find, catalogue }) {
   elements.batch13.onclick()
   assert.equal(elements.results.children.length, 13)
   elements.gain13.onclick()
   assert.equal(elements.results.children.length, 1)
   const batch13 = catalogue.filter((r) => r.review13)
   assert.equal(batch13.filter((r) => r.reading).length, 9)
-  for (const r of batch13) {
-    const v = r.review13
-    assert(
-      v.previous[1] - v.previous[0] > 3600 &&
-        v.source &&
-        v.text.length > 90 &&
-        v.parts.length + v.times.length,
-      r.id,
-    )
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
-  }
+  for (const r of batch13) checkReviewWindow(assert, r.id, r.review13)
   const room302 = scene('378.0'),
     test302 = room302.review13
   const [departure, begin, end, order, finish, report, interview, arrival] = test302.witness.map(
@@ -131,7 +124,9 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
     find('4', '07:00', { query: 'Morena', tier: '3', precision: 'gain13' }).includes('Ch. 378.0'),
   )
   console.log('13 scènes contrôlées, une hypothèse au J4 et 12 fenêtres encore larges.')
+}
 
+function checkLinkedTimes({ assert, scene, elements, catalogue }) {
   elements.batch12.onclick()
   assert.equal(elements.results.children.length, 12)
   const batch12 = catalogue.filter((r) => r.review12)
@@ -140,11 +135,7 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
     const v = r.review12
     assert(v.previous[1] - v.previous[0] > 3600 && v.source && v.text.length > 90, r.id)
     assert(v.parts.length + v.times.length)
-    for (const [label, l, h] of [...v.parts, ...v.times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, v)
   }
   assert.equal(scene('373.1').reading.total, '8–37 s')
   assert.equal(scene('373.2').audit.offset.lo, 38)
@@ -174,16 +165,15 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(testLinked('maze', '')[0].includes('Indiquez'))
   assert.deepEqual(testLinked('', ''), all12)
   console.log('12 scènes vérifiées, contraintes croisées du J12 et séquence de la 1002 contrôlées.')
+  return { batch12, all12, testLinked }
+}
 
+function checkCamillaTimes({ assert, scene, find, catalogue }, { batch12, all12 }) {
   assert.equal(catalogue.filter((r) => r.second12).length, 12)
   for (const r of batch12) {
     const { parts, times } = r.second12
     assert(parts.length + times.length > 0)
-    for (const [label, l, h] of [...parts, ...times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, { parts, times })
   }
   assert.equal(find('2', '14:00', { query: 'Camilla', tier: '1', precision: 'batch12' }).length, 3)
   assert.equal(find('2', '19:00', { query: 'Camilla', tier: '1', precision: 'batch12' }).length, 0)
@@ -195,16 +185,14 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(all12[0].endsWith('09:33:48') && all12[1].endsWith('09:34:06'))
   assert(all12[5].endsWith('10:26:30'))
   console.log('Deuxième lecture des 12 scènes et horaires de la 1001 vérifiés.')
+}
 
+function checkLynchTimes({ assert, elements, catalogue }, { batch12, all12, testLinked }) {
   assert.equal(catalogue.filter((r) => r.third12).length, 12)
   for (const r of batch12) {
     const { source, text, parts, times } = r.third12
     assert(source && text && parts.length + times.length, r.id)
-    for (const [label, l, h] of [...parts, ...times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, { parts, times })
   }
   elements.origin.value = 'post-373'
   elements.originTime.value = '15:00'
@@ -227,16 +215,17 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   elements.lynch12.checked = false
   assert.deepEqual(testLinked('', ''), all12)
   console.log('Troisième lecture des 12 scènes, tir au poste et dialogue sur Lynch vérifiés.')
+}
 
+function checkCasinoTimes(
+  { assert, scene, elements, find, catalogue },
+  { batch12, all12, testLinked },
+) {
   assert.equal(catalogue.filter((r) => r.fourth12).length, 12)
   for (const r of batch12) {
     const { source, text, parts, times } = r.fourth12
     assert(source && text && parts.length + times.length, r.id)
-    for (const [label, l, h] of [...parts, ...times])
-      assert(
-        label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
-        r.id,
-      )
+    checkTimeRanges(assert, r.id, { parts, times })
   }
   assert.deepEqual(Array.from(scene('395.0').connection.before), [411, 920])
   assert(all12[2].startsWith('09:14:40 – 10:08:08'))
@@ -254,7 +243,9 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(!find('12', '10:08', { query: '', tier: '1', precision: 'batch12' }).includes('Ch. 405.1'))
   assert(find('12', '', { query: '', tier: '1', precision: 'batch12' }).includes('Ch. 405.1'))
   console.log('Quatrième lecture vérifiée, caméra et casino contrôlés aux minutes limites.')
+}
 
+function checkNegotiation({ assert, scene, elements, find, catalogue }) {
   elements.next420.onclick()
   assert.equal(elements.results.children.length, 61)
   const next = catalogue.filter((r) => Number.parseInt(r.id) >= 407)
@@ -297,7 +288,10 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(!find('12', '14:14', { query: '', tier: '', precision: 'next420' }).includes('Ch. 409.0'))
   assert(scene('409.0').links.some((l) => l.includes('409.1 → 409.0')))
   console.log('61 scènes des chapitres 407 à 420, négociation et simultanéité du tir vérifiées.')
+  return next
+}
 
+function checkReplayTimes({ assert, elements }, next) {
   elements.replay61.onclick()
   assert.equal(elements.results.children.length, 61)
   for (const r of next) {
@@ -305,6 +299,9 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
     assert(note.length > 50 && lo <= example && example <= hi, r.id)
     if (r.id !== '414.1') assert(previous[0] <= lo && hi <= previous[1], r.id)
   }
+}
+
+function checkReplayEdges({ assert, scene, elements, find }) {
   for (const [a, b, low, high = Infinity] of replayEdges) {
     for (const key of ['lo', 'example', 'hi']) {
       const delay = scene(b).replay[key] - scene(a).replay[key]

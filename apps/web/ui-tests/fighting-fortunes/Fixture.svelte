@@ -3,9 +3,9 @@
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightRetrospectiveArsenal from '$lib/components/fighting/FightRetrospectiveArsenal.svelte'
   import { ghostwriterSetup, fortuneFrames, fortuneSheet } from '$lib/fighting/ghostwriterTestSetup'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { performAuraAttack } from '$lib/fighting/engine'
-  import type { FightSide } from '$lib/fighting/types'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { performAuraAttack } from '@black-whale/clash/engine'
+  import type { FightSide } from '@black-whale/clash/types'
   let side: FightSide = 'player'
   let state = ghostwriterSetup()
   export async function prepare(mode: 'person' | 'portrait', nextSide: FightSide) {

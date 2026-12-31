@@ -1,6 +1,12 @@
 import { hatsuAudioGraph } from '../ambient'
 
-import { type Held, noiseBuffer, rush, startsAt, swept } from './synth'
+import {
+  type Held,
+  noiseBuffer,
+  rush,
+  startsAt,
+  swept,
+} from '@black-whale/scene-kit/audio/hatsu/synth'
 // The requiem is written music rather than a loop, but it runs until it is
 // stopped and `stopEveryHatsuLoop` is what stops everything that runs.
 import { stopRequiem } from './music'

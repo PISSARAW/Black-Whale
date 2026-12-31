@@ -1,5 +1,5 @@
 import { ContinuousDirector } from './continuousDirector'
-import { CYCLOTRON_ROTATION_FRAMES } from '../../src/lib/fighting/phinksCyclotron'
+import { CYCLOTRON_ROTATION_FRAMES } from '@black-whale/clash/phinksCyclotron'
 import {
   PHINKS_CONTACT,
   PHINKS_DEBRIS_HIT,

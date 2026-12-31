@@ -3,7 +3,7 @@ import { attachment, makePerformer, placePerformer, type Performer } from './act
 import { contactShadow, placeShadow } from './lighting'
 import { makeProp, placeProp } from './props'
 import { smooth } from './motion'
-import type { Action, Aura, Point, Shot } from './types'
+import type { Action, Aura, Point, Shot } from '../../src/lib/scenery/arena/types'
 
 type Mark = [number, number, number, number]
 type Beat = [number, Action, number, number?, number?]

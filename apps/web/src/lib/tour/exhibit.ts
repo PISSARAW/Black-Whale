@@ -27,7 +27,7 @@ import type { Ship } from './blueprint'
 import { extentOf } from './describe'
 import { structureFootprint } from './geometry'
 import type { ReconstructionRole, TourDetailTag } from './detailTag'
-import type { Provenance, Space, Structure, StructureKind } from './types'
+import type { Provenance, Space, Structure, StructureKind } from '@black-whale/scene-kit/tour/types'
 
 /** How the card is worded, in the language being read. */
 export interface ExhibitWords {

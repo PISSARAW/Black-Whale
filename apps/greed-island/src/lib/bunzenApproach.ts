@@ -1,4 +1,4 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 export const bunzenVergeTrees = [
   { center: { x: 89.2, y: 253.3 }, height: 3.2 },

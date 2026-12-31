@@ -1,10 +1,16 @@
+import { expect, test, type Locator, type Page } from 'playwright/test'
 import { wakeTour } from './helpers/tour-toolbar'
-import { expect, test, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 
 const start = '/fr/tour?space=tier-1-banquet-hall&at=-3.6,3.9&heading=-0.08&pitch=-0.12'
 const camera = (page: Page) => page.evaluate(() => window.tourCameraCapture.current!)
+
+async function showControls(page: Page) {
+  await wakeTour(page)
+  await expect(page.locator('.tour-workspace')).not.toHaveClass(/\bidle\b/)
+}
+
 async function observe(page: Page) {
   const canvas = page.locator('#tour-stage-container canvas[data-engine]').first()
   await canvas.waitFor({ state: 'visible', timeout: 90000 })
@@ -12,41 +18,38 @@ async function observe(page: Page) {
   await page.waitForFunction(
     () => window.tourCameraCapture.current?.spaceId === 'tier-1-banquet-hall',
   )
+  await showControls(page)
   return canvas
 }
 async function choose(page: Page, name: string) {
-  await wakeTour(page)
+  await showControls(page)
   await page.locator('.choose').press('Enter')
   await page.locator('.visit-picker').getByRole('button', { name, exact: true }).click()
   await expect(page.locator('.choose')).toContainText(name)
 }
 
-async function pinch(page: Page) {
-  await page
-    .locator('#tour-stage-container canvas[data-engine]')
-    .first()
-    .evaluate((canvas) => {
-      for (const [type, gap] of [
-        ['touchstart', 42],
-        ['touchmove', 80],
-        ['touchend', 0],
-      ] as const) {
-        const touches = gap
-          ? [-gap, gap].map((x, identifier) => ({
-              identifier,
-              target: canvas,
-              clientX: 195 + x,
-              clientY: 448,
-            }))
-          : []
-        canvas.dispatchEvent(
-          Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
-            touches,
-            changedTouches: touches,
-          }),
-        )
-      }
-    })
+async function pinch(canvas: Locator) {
+  // Playwright's touchscreen API supports single taps only.
+  await canvas.evaluate((surface) => {
+    const { x, y, width, height } = surface.getBoundingClientRect()
+    const points = (gap: number) =>
+      [-gap, gap].map((dx, identifier) => ({
+        identifier,
+        target: surface,
+        clientX: x + width / 2 + dx,
+        clientY: y + height / 2,
+      }))
+    const gesture = (type: string, touches: TouchInit[], changedTouches = touches) =>
+      surface.dispatchEvent(
+        Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+          touches,
+          changedTouches,
+        }),
+      )
+    gesture('touchstart', points(42))
+    gesture('touchmove', points(80))
+    gesture('touchend', [], points(80))
+  })
 }
 
 test.beforeEach(async ({ page }) => {
@@ -61,7 +64,7 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   const exit = page.locator('.directions .exit').first()
   await expect(exit).toBeVisible()
   await expect(exit).toHaveAccessibleName(/\d+ m$/)
-  if (isMobile) await pinch(page)
+  if (isMobile) await pinch(canvas)
   else {
     await page.mouse.move(640, 500)
     await expect(page.locator('.destination-ring')).toBeVisible()
@@ -70,10 +73,10 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await expect.poll(async () => (await camera(page)).fov).toBeLessThan(original.fov - 3)
   expect((await camera(page)).at).toEqual(original.at)
   await expect(page.locator('.stop')).toHaveCount(0)
-  await wakeTour(page)
+  await showControls(page)
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).press('Enter')
   await expect(exit).toHaveCount(0)
-  await wakeTour(page)
+  await showControls(page)
   await page.locator('.choose').press('Enter')
   await page.getByRole('button', { name: 'Réinitialiser le zoom' }).click()
   await page.locator('.visit-picker').getByRole('button', { name: 'Street View' }).click()
@@ -85,15 +88,16 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await observe(page)
   await expect(page.locator('.choose')).toContainText('Street View')
   await expect(page.locator('.directions')).toHaveCount(0)
-  await wakeTour(page)
+  await showControls(page)
   await page.getByRole('button', { name: 'Afficher les flèches', exact: true }).press('Enter')
   await expect(exit).toBeVisible()
-  await wakeTour(page)
+  await showControls(page)
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).press('Enter')
   await choose(page, 'Épuré')
   await expect(page.locator('.locator')).toBeHidden()
-  // The dialog returns focus to its opener. Keyboard focus keeps the toolbar open.
-  await page.locator('.choose').blur()
+  // Idle mode preserves keyboard controls while focus remains in the toolbar.
+  await canvas.focus()
+  await expect(canvas).toBeFocused()
   await expect(page.locator('.wake')).toBeVisible({ timeout: 15000 })
   if (isMobile) await canvas.tap({ position: { x: 190, y: 560 } })
   else await page.mouse.move(620, 520)
@@ -110,10 +114,15 @@ test('interactive split plan, destinations and museum stops', async ({ page, isM
   const canvas = await observe(page)
   const full = (await canvas.boundingBox())!
   await choose(page, 'Street View')
-  await wakeTour(page)
-  await page.locator('.nearby').press('Enter')
+  await showControls(page)
+  const nearby = page.locator('.nearby')
+  if (isMobile) await nearby.tap()
+  else await nearby.click()
   const places = page.locator('.nearby-dialog .place')
   await expect(places.first()).toContainText(/\d+ m/)
+  await page.keyboard.press('Escape')
+  await expect(nearby).toBeFocused()
+  await nearby.press('Enter')
   await places.first().click()
   await expect(page.locator('button.stop b')).toBeVisible()
   await expect.poll(async () => Math.abs((await camera(page)).yaw + 0.08)).toBeGreaterThan(0.03)

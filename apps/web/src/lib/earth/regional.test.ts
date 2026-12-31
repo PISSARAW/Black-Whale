@@ -3,16 +3,11 @@ import { catalogue } from './catalogue.server'
 import { regionalPixels } from './regional'
 import { baselines, dimensions } from './measurements'
 import { corridors } from './journey/corridors'
-import { distanceKm } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
-import { plot } from '../../../../../packages/canon-compiler/src/geography/atlas/projection'
-import { members } from '../../../../../packages/canon-compiler/src/geography/atlas/mitene'
-import { greed, islands } from '../../../../../packages/canon-compiler/src/geography/atlas/islands'
-import {
-  locate,
-  toHuman,
-  outerAtlas,
-  land,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/world'
+import { distanceKm } from '@black-whale/canon-compiler/atlas/planet'
+import { plot } from '@black-whale/canon-compiler/atlas/projection'
+import { members } from '@black-whale/canon-compiler/atlas/mitene'
+import { greed, islands } from '@black-whale/canon-compiler/atlas/islands'
+import { locate, toHuman, outerAtlas, land } from '@black-whale/canon-compiler/atlas/world'
 const at = (n: number) => plot(regionalPixels[n]!)
 const km = (a: number, b: number) => distanceKm(at(a), at(b), false)
 const full = catalogue(null, true)

@@ -5,7 +5,7 @@ import {
   type CombatSetup,
   type CombatState,
 } from '../combat/types'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export const PARITY_TICK_RATE = 60
 /** Allows one 60 Hz integration step of drift between Arena seconds and Clash frames. */

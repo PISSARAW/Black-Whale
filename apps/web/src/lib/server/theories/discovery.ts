@@ -1,5 +1,5 @@
 import { readDataFile, type CatalogCharacter, type CatalogFaction } from '../data-files'
-import { videos } from './internationalVideos'
+import { videos } from '@black-whale/archive/theories/internationalVideos'
 import { mysteriesAt } from './mysteries'
 import type { historyAt } from './history'
 import type { Revision } from './registry'

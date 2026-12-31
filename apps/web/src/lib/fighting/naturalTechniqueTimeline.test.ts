@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { attackData } from './frameData'
-import { bodyPlan } from './fightBodyMotion'
-import { FIGHT_JOINTS, type FightPose } from './fightPose'
-import { createFightState } from './fightState'
-import { moveForSlot } from './movesets'
-import type { ArcadeFighter, FighterId, MoveSlot } from './types'
+import { attackData } from '@black-whale/clash/frameData'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { FIGHT_JOINTS, type FightPose } from '@black-whale/clash/fightPose'
+import { createFightState } from '@black-whale/clash/fightState'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { ArcadeFighter, FighterId, MoveSlot } from '@black-whale/clash/types'
 
 const FLUID_MOVES: ReadonlyArray<readonly [FighterId, MoveSlot]> = [
   ['gel', 'downSpecial'],

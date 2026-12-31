@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
+import { referenceSource } from './reference-source.mjs'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const focus = process.env.HUMAN_MODELS_FOCUS === 'kurapika'
@@ -18,18 +18,18 @@ const server = await createServer({
           name: 'original-shared-models',
           load(id) {
             const relative = path.relative(root, id)
-            const original = [
-              'apps/web/src/lib/tour/humanFigure.ts',
-              'apps/web/src/lib/tour/humanHead.ts',
-              'apps/web/src/lib/tour/humanHair.ts',
-              'apps/web/src/lib/tour/humanLimbs.ts',
-              'apps/web/src/lib/fighting/fightFigureEyes.ts',
+            const models = [
+              'packages/scene-kit/src/tour/humanFigure.ts',
+              'packages/scene-kit/src/tour/humanHead.ts',
+              'packages/scene-kit/src/tour/humanHair.ts',
+              'packages/scene-kit/src/tour/humanLimbs.ts',
+              'packages/clash/src/lib/fighting/fightFigureEyes.ts',
             ]
-            if (original.includes(relative))
-              return execFileSync('git', ['show', `HEAD:${relative}`], {
-                cwd: root,
-                encoding: 'utf8',
-              })
+            if (!models.includes(relative)) return
+            const former = relative
+              .replace('packages/scene-kit/src/', 'apps/web/src/lib/')
+              .replace('packages/clash/', 'apps/web/')
+            return referenceSource(root, 'HEAD', { current: relative, former })
           },
         },
       ]

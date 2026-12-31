@@ -1,5 +1,5 @@
 import { onTerrain } from './pursuitMap'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { CombatState } from '../combat/types'
 import type { ReplayCommand } from './replay/types'
 

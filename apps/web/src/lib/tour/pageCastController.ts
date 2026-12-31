@@ -10,7 +10,7 @@ import {
   performTourCast,
   type CastHand,
 } from '$lib/tour/pageCasting'
-import type { Space, Vec2 } from '$lib/tour/types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import {
   aimedSolidId,
   aimedTargetId,

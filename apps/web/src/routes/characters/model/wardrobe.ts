@@ -1,23 +1,26 @@
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import type { HumanAppearance } from '$lib/tour/humanAppearance'
-import { humanProfile } from '$lib/tour/humanProfiles'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import type { HumanAppearance } from '@black-whale/scene-kit/tour/humanAppearance'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { wardrobeFor } from '$lib/tour/cast/wardrobe'
-import { twinWardrobe } from '$lib/tour/mangaTwinWardrobe'
-import { biscuitTrueFormProfile, shapeBiscuitTrueForm } from '$lib/fighting/biscuitFigure'
-import { syncPainPackerRig } from '$lib/fighting/painPackerRig'
-import { buildPainPackerModel, PAIN_PACKER_JOINTS } from '$lib/tour/painPackerModel'
-import { PAIN } from '$lib/tour/painPackerParts'
-import type { Palette } from '$lib/fighting/presentation/collection'
-import { castClashDefinition } from '../../../../../greed-island/src/lib/cast/clashIdentity'
-import { islandCast } from '../../../../../greed-island/src/lib/cast/catalogue'
-import { hasVisualAppearance } from '../../../../../greed-island/src/lib/cast/preferredEdition'
-import { editionDetails } from '../../../../../greed-island/src/lib/cast/editionLooks'
+import { twinWardrobe } from '@black-whale/scene-kit/tour/mangaTwinWardrobe'
+import { biscuitTrueFormProfile, shapeBiscuitTrueForm } from '@black-whale/clash/biscuitFigure'
+import { syncPainPackerRig } from '@black-whale/clash/painPackerRig'
+import {
+  buildPainPackerModel,
+  PAIN_PACKER_JOINTS,
+} from '@black-whale/scene-kit/tour/painPackerModel'
+import { PAIN } from '@black-whale/scene-kit/tour/painPackerParts'
+import type { Palette } from '@black-whale/clash/presentation/collection'
+import { castClashDefinition } from '@black-whale/island-kit/cast/clashIdentity'
+import { islandCast } from '@black-whale/island-kit/cast/catalogue'
+import { hasVisualAppearance } from '@black-whale/island-kit/cast/preferredEdition'
+import { editionDetails } from '@black-whale/island-kit/cast/editionLooks'
 import {
   buildCastHuman,
   modelPaint,
   type CastModelOptions,
-} from '../../../../../greed-island/src/lib/cast/tourModel'
+} from '@black-whale/island-kit/cast/tourModel'
 import {
   formPaint,
   dressTourForm,
@@ -28,7 +31,7 @@ import {
   snake,
   tools,
 } from './sharedForms'
-import { castHumanLook, castHumanProfile } from '../../../../../greed-island/src/lib/cast/humanLook'
+import { castHumanLook, castHumanProfile } from '@black-whale/island-kit/cast/humanLook'
 
 export type Subject = { id: string; role?: string | null; restricted: boolean; fr: boolean }
 export type Outfit = {

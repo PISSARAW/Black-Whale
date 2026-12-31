@@ -1,7 +1,7 @@
 import { restoreField } from './effects/state'
 import { createBook, freeCapacity, type Book, type Copy } from './book'
 import { cardsByNumber } from './catalogue'
-import { restoreQuests } from './quests/progress'
+import { restoreQuests } from './quests/journal'
 import { restoreRivalLife, roamingRival } from './rivalCircuit'
 
 function record(input: unknown): Record<string, unknown> {

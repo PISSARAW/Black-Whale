@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import type { IllumiVictoryPose } from './illumiPose'
 import { illumiNeedleAnchor } from './illumiPose'
 import { ILLUMI_IMPLANT, ILLUMI_NEEDLES } from './illumiVictim'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createIllumiVictoryNeedles() {
   const root = new THREE.Group()

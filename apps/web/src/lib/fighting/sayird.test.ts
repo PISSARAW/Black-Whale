@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { hatsuFor, hatsuSourceFor } from './hatsu'
-import { chainAbilitySealed } from './kurapika'
-import { toggleEmperorTime } from './kurapikaActions'
-import { dolphinCanUse, returnChainAbility, stealableChainMove } from './kurapikaDolphin'
-import { canUseMovesetMove, moveById, moveForSlot, movesetFor } from './movesets'
-import { LITTLE_EYE } from './outsideDuelAbility'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { hatsuFor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { chainAbilitySealed } from '@black-whale/clash/kurapika'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import {
+  dolphinCanUse,
+  returnChainAbility,
+  stealableChainMove,
+} from '@black-whale/clash/kurapikaDolphin'
+import { canUseMovesetMove, moveById, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { LITTLE_EYE } from '@black-whale/clash/outsideDuelAbility'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function duel(thief: FightSide = 'player'): FightState {
   const state = beginFight(

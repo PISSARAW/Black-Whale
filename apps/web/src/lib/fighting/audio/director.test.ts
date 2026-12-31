@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { beginFight, createFight } from '../engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 
 const audio = vi.hoisted(() => {
   const param = () => ({ value: 0, setTargetAtTime: vi.fn() })
@@ -35,8 +35,11 @@ const audio = vi.hoisted(() => {
   }
 })
 
-vi.mock('$lib/audio/context', () => ({ sharedAudioContext: () => audio.context }))
-vi.mock('./mixer', () => ({ createFightMix: audio.createMix, continuousVoice: audio.continuous }))
+vi.mock('@black-whale/scene-kit/audio/context', () => ({ sharedAudioContext: () => audio.context }))
+vi.mock('@black-whale/clash/audio/mixer', () => ({
+  createFightMix: audio.createMix,
+  continuousVoice: audio.continuous,
+}))
 vi.mock('./play', () => ({ playFightSound: audio.play }))
 
 import { createFightAudioDirector, DEFAULT_FIGHT_AUDIO } from './director'

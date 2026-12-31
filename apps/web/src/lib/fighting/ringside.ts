@@ -1,14 +1,14 @@
 import { observeFightSize } from './fightSceneResize'
 import { rememberDuel } from './duelStill'
 import { backlight } from './ringArt'
-import type { ArcadeFighter, FightState } from './types'
+import type { ArcadeFighter, FightState } from '@black-whale/clash/types'
 import { loadFightStage } from './loadFightStage'
-import { buildFightFigure } from './fighterFigure'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { addPoses, type BodyPlan } from './fightPose'
-import { disposeMountedVisitHatsu } from './visitHatsuModel'
-import { fighterAuraHex } from './auraColours'
-import { readFightComfort } from './fightComfort'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { addPoses, type BodyPlan } from '@black-whale/clash/fightPose'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
+import { readFightComfort } from '@black-whale/clash/fightComfort'
 
 type Stage = NonNullable<Awaited<ReturnType<typeof loadFightStage>>>
 type View = { canvas: HTMLCanvasElement; state: FightState; painted: () => void }

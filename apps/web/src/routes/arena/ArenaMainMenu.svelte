@@ -7,7 +7,7 @@
   import './exhibition.css'
   import { DEFAULT_ARENA_FIGHTER, DEFAULT_ARENA_OPPONENT } from '$lib/arena/fighting'
   import { BANQUET_HALL_ID, type ArenaTerrainId } from '$lib/arena/terrain'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   import { link, locale, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
 

@@ -1,9 +1,9 @@
-import { canUseMovesetMove, moveById } from './movesets'
+import { canUseMovesetMove, moveById } from '@black-whale/clash/movesets'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { holdVoicePhone } from './blackVoiceGear'
-import { chrolloHatsu } from './hatsu/chrollo'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { holdVoicePhone } from '@black-whale/clash/blackVoiceGear'
+import { chrolloHatsu } from '@black-whale/clash/hatsu/chrollo'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function ready(side: FightSide, moon = false): FightState {
   const state = beginFight(createFight('chrollo', 'chrollo', { mode: 'versus-local' }))

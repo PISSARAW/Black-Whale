@@ -1,5 +1,5 @@
-import { FIGHTING_ROSTER } from '../roster'
-import type { FightState } from '../types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FightState } from '@black-whale/clash/types'
 
 const FIGHTERS = new Set(FIGHTING_ROSTER.map(({ id }) => id))
 

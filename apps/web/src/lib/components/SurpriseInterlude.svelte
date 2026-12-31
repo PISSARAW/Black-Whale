@@ -1,8 +1,8 @@
 <script lang="ts">
   import { beforeNavigate, goto } from '$app/navigation'
   import { onMount } from 'svelte'
-  import { resumeSharedContext, sharedAudioContext } from '$lib/audio/context'
-  import { audioLevel } from '$lib/audio/output'
+  import { resumeSharedContext, sharedAudioContext } from '@black-whale/scene-kit/audio/context'
+  import { audioLevel } from '@black-whale/scene-kit/audio/output'
   import { locale, parsePathname, t } from '$lib/i18n'
   import { surpriseDestination } from './interludes/loading'
   import PageInterlude from './PageInterlude.svelte'

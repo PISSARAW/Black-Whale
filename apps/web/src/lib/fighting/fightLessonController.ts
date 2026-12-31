@@ -9,7 +9,7 @@ import {
   observeLesson,
   type LessonProgress,
 } from './fightLessonState'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 export function createFightLessons(reading = fullFightReading) {
   const curriculum = readableLessons(reading)

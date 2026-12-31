@@ -15,7 +15,7 @@
   import { locale, t } from '$lib/i18n'
   import { mainSceneSpace } from '$lib/reconstruction/sceneEntry'
   import { stationIn } from '$lib/tour/cast/stations'
-  import type { Space, Vec2 } from '$lib/tour/types'
+  import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
   let {
     frame,
@@ -32,7 +32,7 @@
   let jumpTo = $state<string | null>(null)
   let jumpAt = $state<Vec2 | null>(null)
   let aimedAt = $state<Space | null>(null)
-  let aimedSolidAt = $state<import('$lib/tour/types').Structure | null>(null)
+  let aimedSolidAt = $state<import('@black-whale/scene-kit/tour/types').Structure | null>(null)
   let hatsuWorld = $state<TourWorld>(EMPTY_WORLD)
   let hatsuReport = $state<TourReport | null>(null)
   let hatsuFlash = $state<(TourFlash & { seq: number }) | null>(null)

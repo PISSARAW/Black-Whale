@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
 import { createLessonFight, initialLessonProgress, observeLesson } from './fightLessonState'
 import { FIGHT_LESSONS, type LessonId } from './fightLessons'
 import {
@@ -20,8 +20,8 @@ import {
 } from './clashArcade'
 import { createClashPractice } from './clashPractice'
 import { createFightMatchRuntime } from './fightMatchRuntime'
-import { attackPhase } from './frameData'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function lesson(id: LessonId) {
   let state = createLessonFight(id)

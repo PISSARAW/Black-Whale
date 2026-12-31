@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest'
 import { readPosition, writePosition } from './mapPosition'
-import type { Polygon } from './types'
+import type { Polygon } from '@black-whale/scene-kit/tour/types'
 const space = {
   id: 'a',
   footprint: [

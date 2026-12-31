@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../../engine'
-import { fightReplayHash } from '../../fightReplayHash'
-import { packReplayInput } from '../../fightReplayInput'
-import { ROSTER_TECHNIQUES } from '../../rosterTechniqueDirection'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { ROSTER_TECHNIQUES } from '@black-whale/clash/rosterTechniqueDirection'
 import { AuthoritativeClashMatch } from '../serverMatch'
 import { IDLE_SEAT, stepPvpFrame, type PvpFrameInput, type PvpSeatFrame } from './frameInput'
-import { EMPTY_INPUT, type FightState, type FighterId } from '../../types'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 import type { PvpCommand } from '../types'
 
 const ROSTER = Object.keys(ROSTER_TECHNIQUES) as FighterId[]

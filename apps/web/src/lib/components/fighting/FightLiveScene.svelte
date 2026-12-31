@@ -9,10 +9,10 @@
   import FightFutureClock from './FightFutureClock.svelte'
   import { parallelFutureCamera, futureCameraDirection } from '$lib/fighting/parallelFutureCamera'
   import { futureDetailRect } from '$lib/fighting/cinematicDetailLayout'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { defaultAppearance, type CareerAppearance } from '$lib/fighting/career/types'
-  import type { FightState, FightSide } from '$lib/fighting/types'
-  import type { FightStageId } from '$lib/fighting/stages'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { defaultAppearance, type CareerAppearance } from '@black-whale/clash/career/types'
+  import type { FightState, FightSide } from '@black-whale/clash/types'
+  import type { FightStageId } from '@black-whale/clash/stages'
   export let victoryFrame: VictoryFrame | null = null
   export let introFrame: IntroFrame | null = null
   export let onSceneReady: () => void = () => {}

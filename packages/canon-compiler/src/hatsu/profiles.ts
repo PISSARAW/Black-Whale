@@ -1,3 +1,4 @@
+import { missingCatalogueEntries } from '../catalogueModules.js'
 import type { HatsuProfile, NenAbilityModule } from '@black-whale/nen-engine'
 import type { Catalogue } from '@black-whale/contracts'
 
@@ -54,11 +55,11 @@ export function compileHatsuProfiles({ modules, catalogue }: RegistryInput): Com
     }
 
     const ownerId = ability.ownerId
-    const owner = ownerId ? characterById.get(ownerId) : undefined
     if (!ownerId) {
       problems.push(`${id}: the catalogue entry names no ownerId`)
       continue
     }
+    const owner = characterById.get(ownerId)
     if (!owner) {
       problems.push(`${id}: ownerId "${ownerId}" is in no character of the catalogue`)
       continue
@@ -90,11 +91,7 @@ export function compileHatsuProfiles({ modules, catalogue }: RegistryInput): Com
     profiles.push({ id, name: ability.name, owner: owner.canonicalName, ...site })
   }
 
-  for (const module of modules) {
-    if (!catalogue.abilities.some((ability) => ability.id === module.manifest.id)) {
-      problems.push(`${module.manifest.id}: no entry in data/abilities/abilities.json`)
-    }
-  }
+  problems.push(...missingCatalogueEntries(modules, catalogue))
 
   return { profiles, problems }
 }

@@ -3,7 +3,7 @@ import type { Messages } from '$lib/i18n'
 import { guideCopy } from '$lib/guide/copy'
 import { tools } from '$lib/guide/tools'
 import { catalogue, sections } from '$lib/games/catalog'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { lessons } from './lessons'
 import type { PageData } from './$types'
 

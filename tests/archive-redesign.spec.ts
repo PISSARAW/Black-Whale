@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
 test('Clash links a filtered roster to frame data and a preselected simulator', async ({
   page,

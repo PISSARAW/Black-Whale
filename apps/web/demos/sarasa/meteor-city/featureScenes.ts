@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { addHumanHandRig, humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { buildMourningFlowers } from './cast/ensembleSupporting'
-import { buildCemetery } from './cemetery'
+import { addHumanHandRig, humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { buildMourningFlowers } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
+import { buildCemetery } from '../../../src/lib/scenery/meteor-city/cemetery'
 import {
   actorAt,
   faceOn,
@@ -12,14 +12,14 @@ import {
   type Mark,
   type Vec,
 } from './featureActors'
-import { buildNeighborhood } from './neighborhood'
+import { buildNeighborhood } from '../../../src/lib/scenery/meteor-city/neighborhood'
 import { prepareChurchWalk } from './openingChurchWalk'
 import { makeRangerPages } from './openingFirstScriptRoom'
 import { express, reach } from './openingScreeningDay'
 import { playHall, prepareHall } from './openingScreeningStart'
 import { box, monitor, tape } from './openingSet'
 import { prepareTroupeWorkshop, salassaWorkshopChair } from './openingTroupeWorkshop'
-import { buildSearchForest } from './searchForest'
+import { buildSearchForest } from '../../../src/lib/scenery/meteor-city/searchForest'
 
 export type CameraPlan = readonly [number, number, Vec, Vec, number, Vec?]
 export type SceneKey =

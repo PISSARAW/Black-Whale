@@ -35,11 +35,11 @@ export function kukuru(p: SetPiece, z: number) {
   g.setIndex(index)
   g.computeVertexNormals()
   p.root.add(new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })))
-  p.add('pole', [0, 82.6, z], [12.68, 1, 12.68], 0x423e49)
+  p.add('pole', [0, 82.6, z], { size: [12.68, 1, 12.68], color: 0x423e49 })
   cloudBelt(p, z)
 }
 export function coach(p: SetPiece, x: number, z: number) {
-  p.block(x, z, 1.87, 5.6)
+  p.block([x, z], [1.87, 5.6])
   p.box([x, 1.83, z], [3.3, 2.77, 10.48], 0xf3d79a)
   p.box([x, 3.28, z], [3.23, 0.22, 10.35], 0xe9b968)
   p.box([x, 1.12, z], [3.36, 0.53, 10.56], 0xa6322c)
@@ -49,18 +49,18 @@ export function coach(p: SetPiece, x: number, z: number) {
   for (const s of [-1, 1]) {
     for (let j = 0; j < 6; j++)
       p.box([x + s * 1.66, 2.32, z - 4.25 + j * 1.7], [0.06, 1.35, 1.51], glass)
-    p.add('round', [x + s * 1.25, 1.1, z - 5.35], [0.19, 0.19, 0.09], 0xffebbc)
+    p.add('round', [x + s * 1.25, 1.1, z - 5.35], { size: [0.19, 0.19, 0.09], color: 0xffebbc })
     for (const k of [-1, 1]) {
-      p.add('pole', [x + s * 1.55, 0.61, z + k * 3.63], [0.62, 0.38, 0.62], 0x242934, [
-        0,
-        0,
-        Math.PI / 2,
-      ])
-      p.add('pole', [x + s * 1.77, 0.61, z + k * 3.63], [0.33, 0.09, 0.33], 0xaab3b4, [
-        0,
-        0,
-        Math.PI / 2,
-      ])
+      p.add('pole', [x + s * 1.55, 0.61, z + k * 3.63], {
+        size: [0.62, 0.38, 0.62],
+        color: 0x242934,
+        rotation: [0, 0, Math.PI / 2],
+      })
+      p.add('pole', [x + s * 1.77, 0.61, z + k * 3.63], {
+        size: [0.33, 0.09, 0.33],
+        color: 0xaab3b4,
+        rotation: [0, 0, Math.PI / 2],
+      })
     }
   }
 }
@@ -73,13 +73,13 @@ function village(p: SetPiece) {
         y = p.floor(x, z),
         h = 3 + Math.floor(hash(i, j) * 3) * 2.65
       p.box([x, y + h / 2 - 0.48, z], [7.81, h + 1, 7.77], i % 2 ? 0xf0d4ae : 0xc7b9ac)
-      p.block(x, z, 4.2, 4.24)
+      p.block([x, z], [4.2, 4.24])
       for (const s of [-1, 1]) {
-        p.box([x + 2 * s, y + h + 0.92, z], [4.89, 0.34, 8.52], j % 2 ? 0x435768 : 0x914936, [
-          0,
-          0,
-          -s * 0.44,
-        ])
+        p.add('box', [x + 2 * s, y + h + 0.92, z], {
+          size: [4.89, 0.34, 8.52],
+          color: j % 2 ? 0x435768 : 0x914936,
+          rotation: [0, 0, -s * 0.44],
+        })
         for (let k = 1.86; k < h; k += 2.65)
           p.box([x + s * 2.39, y + k, z - 3.93], [1.35, 1.56, 0.16], glass)
       }
@@ -115,13 +115,13 @@ export function region(p: SetPiece) {
   kukuru(p, 199)
   village(p)
   coach(p, -3, 23)
-  p.sign([-3, 3.03, 17.66], 'DENTORA', 2.4, '#42332d', '#fff3ce')
+  p.sign([-3, 3.03, 17.66], 'DENTORA', { width: 2.4, bg: '#42332d', fg: '#fff3ce' })
   for (const x of [-1, 1]) {
     p.box([x * 4.68, 1.91, 17], [0.15, 3.82, 0.15], iron)
-    p.block(x * 4.68, 17, 0.29, 0.29)
+    p.block([x * 4.68, 17], [0.29, 0.29])
   }
   p.box([4.68, 3.41, 17], [3.55, 1.26, 0.15], iron)
-  p.sign([4.68, 3.41, 16.9], 'DENTORA', 3.44, '#1d5359', '#fff1d2')
+  p.sign([4.68, 3.41, 16.9], 'DENTORA', { width: 3.44, bg: '#1d5359', fg: '#fff1d2' })
   forestEdge(p)
   railing(p)
 }
@@ -145,7 +145,7 @@ function railing(p: SetPiece) {
       const z = -55 + i * 2.15,
         x = s * 4.51,
         y = p.floor(x, z)
-      p.add('pole', [x, y + 0.56, z], [0.09, 1.26, 0.09], wood)
-      p.beam([x, y + 1, z], [x, p.floor(x, z + 2.15) + 1, z + 2.15], 0.064, wood)
+      p.add('pole', [x, y + 0.56, z], { size: [0.09, 1.26, 0.09], color: wood })
+      p.beam([x, y + 1, z], [x, p.floor(x, z + 2.15) + 1, z + 2.15], { radius: 0.064, color: wood })
     }
 }

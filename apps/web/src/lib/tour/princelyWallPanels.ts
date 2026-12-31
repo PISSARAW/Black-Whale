@@ -1,7 +1,7 @@
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface PrincelyWallContext {
   into: BanquetDetailBuilder

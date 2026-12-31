@@ -7,11 +7,11 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from '../../src/lib/fighting/engine'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { toggleEmperorTime } from '../../src/lib/fighting/kurapikaActions'
-import { respondMoonlightContract } from '../../src/lib/fighting/moonlightContract'
-import { fighterDefinition } from '../../src/lib/fighting/roster'
+} from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { respondMoonlightContract } from '@black-whale/clash/moonlightContract'
+import { fighterDefinition } from '@black-whale/clash/roster'
 import { CINEMATIC_CATALOGUE } from '../../src/lib/fighting/cinematicCatalogue'
 import {
   EMPTY_INPUT,
@@ -20,7 +20,7 @@ import {
   type FightInput,
   type FighterId,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 export interface Frame {
   state: FightState
@@ -214,216 +214,217 @@ class Take {
   }
 }
 
+type ChapterSequence = (take: Take) => void
+const chapterSequences: Partial<Record<FighterId, ChapterSequence>> = {
+  kurapika(t) {
+    const before = t.state
+    t.state = toggleEmperorTime(t.state, 'player')
+    t.observe(before)
+    t.caption = 'Emperor Time — activation et yeux écarlates'
+    t.advance(100)
+    t.cast('neutralSpecial', 'Chain Jail — capture réelle de Chrollo', 110)
+  },
+  hisoka(t) {
+    t.cast('neutralSpecial', 'Bungee Gum — contact et attachement', 80)
+    t.cast('forwardSpecial', 'Bungee Gum — traction de la cible', 70)
+    t.cast('downSpecial', 'Texture Surprise — camouflage sur le tissu', 65)
+  },
+  chrollo(t) {
+    t.cast('neutralSpecial', 'Sun and Moon — pose du soleil', 65)
+    t.cast('downSpecial', 'Double Face — le marque-page libère la main', 50)
+    t.close()
+    t.cast('finisher', 'Sun and Moon — seconde marque et détonation', 85)
+  },
+  benjamin(t) {
+    t.cast('forwardSpecial', 'Secret Window — marquage de contact', 75)
+    t.cast('neutralSpecial', 'Air Blow — émission et impact', 100)
+  },
+  tserriednich(t) {
+    t.cast('neutralSpecial', 'Futur parallèle — fermeture des yeux et vision', 110)
+    t.cast('neutralSpecial', 'Futur parallèle — réouverture et divergence', 60)
+    t.advance(70, { right: true }, { left: true })
+  },
+  feitan(t) {
+    t.cast('neutralSpecial', 'Pain Packer — la blessure devient une armure', 100)
+    t.cast('finisher', 'Rising Sun — formation du soleil et chaleur', 180)
+  },
+  saiyu(t) {
+    t.cast('neutralSpecial', 'Mizaru — la vue est retirée au contact', 70)
+    t.cast('forwardSpecial', 'Kikazaru — l’ouïe est retirée au contact', 70)
+    t.cast('downSpecial', 'Iwazaru — la parole est retirée au contact', 100)
+  },
+  theta(t) {
+    t.attack('ranged', 'Pistolet — tir réel, puis impact')
+    t.advance(110)
+    t.attack('ranged', 'Pistolet — second tir')
+    t.advance(95)
+  },
+  biscuit(t) {
+    t.cast('neutralSpecial', 'Biscuit — révélation de la forme véritable', 110)
+    t.close()
+    t.attack('heavy', 'Forme véritable — impact au corps-à-corps')
+    t.advance(110)
+  },
+  phinks(t) {
+    t.cast('neutralSpecial', 'Ripper Cyclotron — rotations réellement accumulées', 130)
+    t.cast('finisher', 'Ripper Cyclotron — libération du poing chargé', 120)
+  },
+  franklin(t) {
+    t.cast('neutralSpecial', 'Double Machine Gun — rafale de balles de Nen', 105)
+    t.cast('forwardSpecial', 'Double Machine Gun — seconde rafale', 105)
+  },
+  machi(t) {
+    t.cast('neutralSpecial', 'Nen Stitches — suture de la blessure initiale', 65)
+    t.cast('forwardSpecial', 'Fil de Nen — liaison avec la cible', 70)
+    t.cast('downSpecial', 'Fil de Nen — ligature confirmée', 80)
+  },
+  illumi(t) {
+    t.cast('neutralSpecial', 'Needle People — implantation de l’aiguille', 70)
+    t.cast('forwardSpecial', 'Needle People — ordre de rapprochement', 45)
+    t.cast('backSpecial', 'Aiguilles — remodelage du visage', 125)
+  },
+  kalluto(t) {
+    t.cast('neutralSpecial', 'Papier — implantation du fragment', 80)
+    t.cast('backSpecial', 'Papier — poupée d’écoute', 60)
+    t.cast('forwardSpecial', 'Morsure du serpent — le papier converge sur la cible', 100)
+  },
+  bonolenov(t) {
+    t.cast('neutralSpecial', 'Battle Cantabile — danse et armure du Prologue', 100)
+    t.cast('finisher', 'Battle Cantabile — danse de Jupiter, puis impact', 170)
+  },
+  shizuku(t) {
+    t.attack('heavy', 'Blinky — coup physique et ouverture d’une plaie')
+    t.advance(70)
+    t.cast('finisher', 'Blinky — aspiration du sang par la plaie ouverte', 130)
+  },
+  hinrigh(t) {
+    t.cast('neutralSpecial', 'Biohazard — les menottes deviennent un animal', 150)
+    t.cast('downSpecial', 'Biohazard — rappel de l’objet', 65)
+  },
+  mizaistom(t) {
+    t.cast('neutralSpecial', 'Cross Game — avertissement jaune', 70)
+    t.caption = 'Cross Game — désobéissance puis confinement'
+    t.advance(130, {}, { left: true })
+  },
+  leorio(t) {
+    t.cast('neutralSpecial', 'Poing à distance — transmission, émergence et impact', 120)
+    t.cast('neutralSpecial', 'Poing à distance — second passage par la surface', 95)
+  },
+  hanzo(t) {
+    t.cast('neutralSpecial', 'Hanzo Skill 4 — séparation et double libre', 80)
+    t.caption = 'Hanzo Skill 4 — déplacement du double'
+    t.advance(28, { right: true, jump: true })
+    t.advance(28, { left: true, down: true })
+    t.cast('neutralSpecial', 'Hanzo Skill 4 — retour et réveil du corps', 80)
+  },
+  rihan(t) {
+    t.cast('neutralSpecial', 'Predator — veille', 1)
+    t.action('neutralSpecial', 'Hisoka fixe Bungee Gum sous les yeux de Rihan', 'opponent')
+    t.advance(45)
+    t.ready()
+    t.ready('opponent')
+    t.caption = 'Predator — étude de la portée et des déplacements'
+    t.advance(1, { left: true }, { jump: true })
+    t.advance(19, { left: true })
+    t.advance(10)
+    t.advance(1, { jump: true })
+    t.advance(250)
+  },
+  zakuro(t) {
+    t.cast('neutralSpecial', 'Bloody Mary — fil de sang et capture', 100)
+    t.cast('forwardSpecial', 'Bloody Mary — projection de la cible', 100)
+  },
+  melody(t) {
+    t.cast('neutralSpecial', 'Musique envoûtante — souffle et performance', 200)
+  },
+  basho(t) {
+    t.cast('neutralSpecial', 'Great Hiker — écriture et achèvement du poème', 130)
+    t.close()
+    t.attack('heavy', 'Great Hiker — le coup embrase réellement sa cible')
+    t.advance(130)
+  },
+  camilla(t) {
+    t.attack('heavy', 'Coup fatal — déclenchement de Cat’s Name', 'opponent')
+    t.advance(210)
+  },
+  halkenburg(t) {
+    t.cast('neutralSpecial', 'Grimmel — flèche de volonté et possession', 200)
+  },
+  gel(t) {
+    t.cast('neutralSpecial', 'Bras-serpent — extension, contact et rétraction', 110)
+    t.cast('forwardSpecial', 'Bras-serpent — nouvelle frappe', 100)
+  },
+  lynch(t) {
+    t.cast('neutralSpecial', 'Body and Soul — question posée à la cible', 55)
+    t.attack('heavy', 'Body and Soul — le coup fait entendre la réponse')
+    t.advance(110)
+  },
+  luini(t) {
+    t.cast('neutralSpecial', 'Téléportation — ancrage de la pièce préparée', 70)
+    t.advance(30, { right: true })
+    t.cast('neutralSpecial', 'Téléportation — retour effectif à la pièce', 100)
+  },
+  bill(t) {
+    t.cast('neutralSpecial', 'Erigeron — croissance de la graine touchée', 150)
+  },
+  furykov(t) {
+    t.cast('neutralSpecial', 'Combo Master — activation de la console', 65)
+    t.caption = 'L’adversaire prépare une attaque dissimulée avec In'
+    t.advance(30, {}, { hatsu: true })
+    t.action('neutralSpecial', 'Combo Master — lecture d’une manifestation adverse', 'opponent')
+    t.advance(130, {}, { conceal: true })
+  },
+  cluck(t) {
+    t.cast('neutralSpecial', 'Pigeon — prise de contrôle et mission de livraison', 200)
+  },
+  beyond(t) {
+    t.cast('forwardSpecial', 'Technique martiale — engagement et impact', 120)
+    t.close()
+    t.attack('heavy', 'Nen fondamental — frappe au corps-à-corps')
+    t.advance(85)
+  },
+  longhi(t) {
+    t.cast('neutralSpecial', 'Moonlight Act — première signature et offre', 75)
+    const before = t.state
+    t.state = respondMoonlightContract({ state: t.state, side: 'opponent', accept: true })
+    t.observe(before)
+    t.caption = 'Moonlight Act — seconde signature volontaire'
+    t.advance(90)
+    t.attack('light', 'Moonlight Act — violation du pacte et Zetsu imposé', 'opponent')
+    t.advance(120)
+  },
+  musse(t) {
+    t.cast('neutralSpecial', 'Secret Window — attachement du hibou', 100)
+    t.attack('light', 'Secret Window — surveillance d’une action adverse', 'opponent')
+    t.advance(100)
+  },
+  padaille(t) {
+    t.cast('neutralSpecial', 'Bras-outil — transformation et impact', 100)
+    t.cast('forwardSpecial', 'Bras-outil — changement d’outil', 100)
+  },
+  sayird(t) {
+    t.cast('neutralSpecial', 'Little Eye — prise de contrôle de l’animal', 180)
+  },
+  terebellum(t) {
+    t.action('neutralSpecial', 'Sweet Home — la main gauche établit le contact')
+    t.advance(3)
+    t.attack('heavy', 'Sweet Home — le coup adverse est transféré à son auteur', 'opponent')
+    t.advance(160)
+  },
+  voconte(t) {
+    t.cast('neutralSpecial', 'Door — connexion des seuils préparés', 65)
+    t.caption = 'Door — franchissement réel d’un seuil'
+    t.advance(130, { left: true })
+  },
+  yokotani(t) {
+    t.cast('neutralSpecial', 'LSDF — gardes invoqués contre l’intrus', 260)
+  },
+} satisfies Record<keyof typeof CINEMATIC_CATALOGUE, ChapterSequence>
+
 export function makeChapter(id: FighterId, spacious = false): Chapter {
   const t = new Take(id, spacious)
   t.advance(36)
-  switch (id) {
-    case 'kurapika': {
-      const before = t.state
-      t.state = toggleEmperorTime(t.state, 'player')
-      t.observe(before)
-      t.caption = 'Emperor Time — activation et yeux écarlates'
-      t.advance(100)
-      t.cast('neutralSpecial', 'Chain Jail — capture réelle de Chrollo', 110)
-      break
-    }
-    case 'hisoka':
-      t.cast('neutralSpecial', 'Bungee Gum — contact et attachement', 80)
-      t.cast('forwardSpecial', 'Bungee Gum — traction de la cible', 70)
-      t.cast('downSpecial', 'Texture Surprise — camouflage sur le tissu', 65)
-      break
-    case 'chrollo':
-      t.cast('neutralSpecial', 'Sun and Moon — pose du soleil', 65)
-      t.cast('downSpecial', 'Double Face — le marque-page libère la main', 50)
-      t.close()
-      t.cast('finisher', 'Sun and Moon — seconde marque et détonation', 85)
-      break
-    case 'benjamin':
-      t.cast('forwardSpecial', 'Secret Window — marquage de contact', 75)
-      t.cast('neutralSpecial', 'Air Blow — émission et impact', 100)
-      break
-    case 'tserriednich':
-      t.cast('neutralSpecial', 'Futur parallèle — fermeture des yeux et vision', 110)
-      t.cast('neutralSpecial', 'Futur parallèle — réouverture et divergence', 60)
-      t.advance(70, { right: true }, { left: true })
-      break
-    case 'feitan':
-      t.cast('neutralSpecial', 'Pain Packer — la blessure devient une armure', 100)
-      t.cast('finisher', 'Rising Sun — formation du soleil et chaleur', 180)
-      break
-    case 'saiyu':
-      t.cast('neutralSpecial', 'Mizaru — la vue est retirée au contact', 70)
-      t.cast('forwardSpecial', 'Kikazaru — l’ouïe est retirée au contact', 70)
-      t.cast('downSpecial', 'Iwazaru — la parole est retirée au contact', 100)
-      break
-    case 'theta':
-      t.attack('ranged', 'Pistolet — tir réel, puis impact')
-      t.advance(110)
-      t.attack('ranged', 'Pistolet — second tir')
-      t.advance(95)
-      break
-    case 'biscuit':
-      t.cast('neutralSpecial', 'Biscuit — révélation de la forme véritable', 110)
-      t.close()
-      t.attack('heavy', 'Forme véritable — impact au corps-à-corps')
-      t.advance(110)
-      break
-    case 'phinks':
-      t.cast('neutralSpecial', 'Ripper Cyclotron — rotations réellement accumulées', 130)
-      t.cast('finisher', 'Ripper Cyclotron — libération du poing chargé', 120)
-      break
-    case 'franklin':
-      t.cast('neutralSpecial', 'Double Machine Gun — rafale de balles de Nen', 105)
-      t.cast('forwardSpecial', 'Double Machine Gun — seconde rafale', 105)
-      break
-    case 'machi':
-      t.cast('neutralSpecial', 'Nen Stitches — suture de la blessure initiale', 65)
-      t.cast('forwardSpecial', 'Fil de Nen — liaison avec la cible', 70)
-      t.cast('downSpecial', 'Fil de Nen — ligature confirmée', 80)
-      break
-    case 'illumi':
-      t.cast('neutralSpecial', 'Needle People — implantation de l’aiguille', 70)
-      t.cast('forwardSpecial', 'Needle People — ordre de rapprochement', 45)
-      t.cast('backSpecial', 'Aiguilles — remodelage du visage', 125)
-      break
-    case 'kalluto':
-      t.cast('neutralSpecial', 'Papier — implantation du fragment', 80)
-      t.cast('backSpecial', 'Papier — poupée d’écoute', 60)
-      t.cast('forwardSpecial', 'Morsure du serpent — le papier converge sur la cible', 100)
-      break
-    case 'bonolenov':
-      t.cast('neutralSpecial', 'Battle Cantabile — danse et armure du Prologue', 100)
-      t.cast('finisher', 'Battle Cantabile — danse de Jupiter, puis impact', 170)
-      break
-    case 'shizuku':
-      t.attack('heavy', 'Blinky — coup physique et ouverture d’une plaie')
-      t.advance(70)
-      t.cast('finisher', 'Blinky — aspiration du sang par la plaie ouverte', 130)
-      break
-    case 'hinrigh':
-      t.cast('neutralSpecial', 'Biohazard — les menottes deviennent un animal', 150)
-      t.cast('downSpecial', 'Biohazard — rappel de l’objet', 65)
-      break
-    case 'mizaistom':
-      t.cast('neutralSpecial', 'Cross Game — avertissement jaune', 70)
-      t.caption = 'Cross Game — désobéissance puis confinement'
-      t.advance(130, {}, { left: true })
-      break
-    case 'leorio':
-      t.cast('neutralSpecial', 'Poing à distance — transmission, émergence et impact', 120)
-      t.cast('neutralSpecial', 'Poing à distance — second passage par la surface', 95)
-      break
-    case 'hanzo':
-      t.cast('neutralSpecial', 'Hanzo Skill 4 — séparation et double libre', 80)
-      t.caption = 'Hanzo Skill 4 — déplacement du double'
-      t.advance(28, { right: true, jump: true })
-      t.advance(28, { left: true, down: true })
-      t.cast('neutralSpecial', 'Hanzo Skill 4 — retour et réveil du corps', 80)
-      break
-    case 'rihan':
-      t.cast('neutralSpecial', 'Predator — veille', 1)
-      t.action('neutralSpecial', 'Hisoka fixe Bungee Gum sous les yeux de Rihan', 'opponent')
-      t.advance(45)
-      t.ready()
-      t.ready('opponent')
-      t.caption = 'Predator — étude de la portée et des déplacements'
-      t.advance(1, { left: true }, { jump: true })
-      t.advance(19, { left: true })
-      t.advance(10)
-      t.advance(1, { jump: true })
-      t.advance(250)
-      break
-    case 'zakuro':
-      t.cast('neutralSpecial', 'Bloody Mary — fil de sang et capture', 100)
-      t.cast('forwardSpecial', 'Bloody Mary — projection de la cible', 100)
-      break
-    case 'melody':
-      t.cast('neutralSpecial', 'Musique envoûtante — souffle et performance', 200)
-      break
-    case 'basho':
-      t.cast('neutralSpecial', 'Great Hiker — écriture et achèvement du poème', 130)
-      t.close()
-      t.attack('heavy', 'Great Hiker — le coup embrase réellement sa cible')
-      t.advance(130)
-      break
-    case 'camilla':
-      t.attack('heavy', 'Coup fatal — déclenchement de Cat’s Name', 'opponent')
-      t.advance(210)
-      break
-    case 'halkenburg':
-      t.cast('neutralSpecial', 'Grimmel — flèche de volonté et possession', 200)
-      break
-    case 'gel':
-      t.cast('neutralSpecial', 'Bras-serpent — extension, contact et rétraction', 110)
-      t.cast('forwardSpecial', 'Bras-serpent — nouvelle frappe', 100)
-      break
-    case 'lynch':
-      t.cast('neutralSpecial', 'Body and Soul — question posée à la cible', 55)
-      t.attack('heavy', 'Body and Soul — le coup fait entendre la réponse')
-      t.advance(110)
-      break
-    case 'luini':
-      t.cast('neutralSpecial', 'Téléportation — ancrage de la pièce préparée', 70)
-      t.advance(30, { right: true })
-      t.cast('neutralSpecial', 'Téléportation — retour effectif à la pièce', 100)
-      break
-    case 'bill':
-      t.cast('neutralSpecial', 'Erigeron — croissance de la graine touchée', 150)
-      break
-    case 'furykov':
-      t.cast('neutralSpecial', 'Combo Master — activation de la console', 65)
-      t.caption = 'L’adversaire prépare une attaque dissimulée avec In'
-      t.advance(30, {}, { hatsu: true })
-      t.action('neutralSpecial', 'Combo Master — lecture d’une manifestation adverse', 'opponent')
-      t.advance(130, {}, { conceal: true })
-      break
-    case 'cluck':
-      t.cast('neutralSpecial', 'Pigeon — prise de contrôle et mission de livraison', 200)
-      break
-    case 'beyond':
-      t.cast('forwardSpecial', 'Technique martiale — engagement et impact', 120)
-      t.close()
-      t.attack('heavy', 'Nen fondamental — frappe au corps-à-corps')
-      t.advance(85)
-      break
-    case 'longhi': {
-      t.cast('neutralSpecial', 'Moonlight Act — première signature et offre', 75)
-      const before = t.state
-      t.state = respondMoonlightContract({ state: t.state, side: 'opponent', accept: true })
-      t.observe(before)
-      t.caption = 'Moonlight Act — seconde signature volontaire'
-      t.advance(90)
-      t.attack('light', 'Moonlight Act — violation du pacte et Zetsu imposé', 'opponent')
-      t.advance(120)
-      break
-    }
-    case 'musse':
-      t.cast('neutralSpecial', 'Secret Window — attachement du hibou', 100)
-      t.attack('light', 'Secret Window — surveillance d’une action adverse', 'opponent')
-      t.advance(100)
-      break
-    case 'padaille':
-      t.cast('neutralSpecial', 'Bras-outil — transformation et impact', 100)
-      t.cast('forwardSpecial', 'Bras-outil — changement d’outil', 100)
-      break
-    case 'sayird':
-      t.cast('neutralSpecial', 'Little Eye — prise de contrôle de l’animal', 180)
-      break
-    case 'terebellum':
-      t.action('neutralSpecial', 'Sweet Home — la main gauche établit le contact')
-      t.advance(3)
-      t.attack('heavy', 'Sweet Home — le coup adverse est transféré à son auteur', 'opponent')
-      t.advance(160)
-      break
-    case 'voconte':
-      t.cast('neutralSpecial', 'Door — connexion des seuils préparés', 65)
-      t.caption = 'Door — franchissement réel d’un seuil'
-      t.advance(130, { left: true })
-      break
-    case 'yokotani':
-      t.cast('neutralSpecial', 'LSDF — gardes invoqués contre l’intrus', 260)
-      break
-  }
+  chapterSequences[id]?.(t)
   return t.finish()
 }
 export function makeFilm(spacious = false) {

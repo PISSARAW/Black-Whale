@@ -102,8 +102,8 @@ async function preparePage(server) {
   return { browser, page }
 }
 
-async function renderPlan(page, shot, canEncode) {
-  const dir =
+function planDirectory() {
+  return (
     alternateOutput ||
     path.join(
       output,
@@ -115,6 +115,11 @@ async function renderPlan(page, shot, canEncode) {
           ? 'comparaison-film'
           : 'prises-film',
     )
+  )
+}
+
+async function renderPlan(page, shot, canEncode) {
+  const dir = planDirectory()
   const extension = stills ? 'jpg' : 'h264'
   const file = path.join(dir, `${shot.id}.${extension}`)
   await mkdir(dir, { recursive: true })

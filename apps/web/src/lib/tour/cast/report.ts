@@ -4,7 +4,7 @@
  * Split out of `types.ts` under ADR-002; the façade there still re-exports it,
  * so no import outside this folder changes.
  */
-import type { Vec2, StructureKind } from '../types'
+import type { Vec2, StructureKind } from '@black-whale/scene-kit/tour/types'
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
 import type { TourEyeMode, TourDoubleMode, TourOwlMode, TourTune } from './modes'
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHTING_ROSTER } from './roster'
-import { beginFight, createFight, tickFight } from './engine'
-import { EMPTY_INPUT } from './types'
-import { fightReplayHash } from './fightReplayHash'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { responsiveFightPosition, visualFighter } from './fightVisualPrediction'
 
 describe('local input-to-render positions', () => {

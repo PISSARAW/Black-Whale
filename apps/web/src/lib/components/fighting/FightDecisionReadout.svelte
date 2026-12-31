@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { visibleCommandFeedback } from '$lib/fighting/commandFeedback'
+  import { visibleCommandFeedback } from '@black-whale/clash/commandFeedback'
   import { commandFeedbackText } from '$lib/fighting/commandFeedbackText'
   import { fightCommitments } from '$lib/fighting/fightCommitments'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   let side: FightSide = 'player'

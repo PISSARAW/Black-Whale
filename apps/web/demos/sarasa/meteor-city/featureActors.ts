@@ -1,11 +1,15 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { buildFounder, buildSupporting, type CastModel } from './cast/castModel'
-import { ensembleSupporting } from './cast/ensembleSupporting'
-import { foundersKuroro } from './cast/foundersKuroro'
-import { foundersMachi } from './cast/foundersMachi'
-import { foundersUvo } from './cast/foundersUvo'
+import { createExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import {
+  buildFounder,
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { ensembleSupporting } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
+import { foundersKuroro } from '../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
+import { foundersMachi } from '../../../src/lib/scenery/meteor-city/cast/foundersMachi'
+import { foundersUvo } from '../../../src/lib/scenery/meteor-city/cast/foundersUvo'
 import { namedSupporting } from './cast/namedSupporting'
 import { pacePaku } from './openingInvitationMotion'
 import { addInvitationActor } from './openingInvitationStreet'

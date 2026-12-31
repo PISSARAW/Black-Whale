@@ -1,8 +1,8 @@
 import { StrategicDirector } from './strategicDirector'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { crossGameBusy } from '../../src/lib/fighting/crossGame'
-import type { FightSide, FightState, MoveSlot, FightInput } from '../../src/lib/fighting/types'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { crossGameBusy } from '@black-whale/clash/crossGame'
+import type { FightSide, FightState, MoveSlot, FightInput } from '@black-whale/clash/types'
 
 export class JudgmentDirector extends StrategicDirector {
   close(side: FightSide, gap = 8.0) {

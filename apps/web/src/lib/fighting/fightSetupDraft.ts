@@ -1,10 +1,14 @@
-import { FIGHTING_ROSTER } from './roster'
-import { PICKABLE_FIGHT_FORMATS, DEFAULT_FIGHT_FORMAT, type FightFormatId } from './formats'
-import { FIGHT_STAGES } from './stages'
-import { createFightEnvironment, type FightEnvironment } from './fightEnvironment'
-import type { FighterId, FightMode } from './types'
-import type { KameoPicks } from './kameos/state'
-import { parseKameoPicks, kameoSetupField } from './kameos/pvp'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  PICKABLE_FIGHT_FORMATS,
+  DEFAULT_FIGHT_FORMAT,
+  type FightFormatId,
+} from '@black-whale/clash/formats'
+import { FIGHT_STAGES } from '@black-whale/clash/stages'
+import { createFightEnvironment, type FightEnvironment } from '@black-whale/clash/fightEnvironment'
+import type { FighterId, FightMode } from '@black-whale/clash/types'
+import type { KameoPicks } from '@black-whale/clash/kameos/state'
+import { parseKameoPicks, kameoSetupField } from '@black-whale/clash/kameos/pvp'
 
 /** Rayxie uses local-versus simulation so only recorded inputs drive the opponent. */
 export type FightSelectionMode = FightMode | 'versus-rayxie'

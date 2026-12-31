@@ -1,8 +1,8 @@
-import type { PreparedEntity } from './preparationTypes'
+import type { PreparedEntity } from '@black-whale/clash/preparationTypes'
 import { rig, node, point } from './cinematicRules'
 import type { CameraSnapshot } from './cinematicSnapshot'
-import type { CameraAnchor, CameraEvent } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import type { CameraAnchor, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function event(
   state: FightState,

@@ -3,7 +3,10 @@ import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { REPLAY_RULESET, type FightReplay } from '../apps/web/src/lib/fighting/fightReplayTypes'
+import {
+  REPLAY_RULESET,
+  type FightReplay,
+} from '../packages/clash/src/lib/fighting/fightReplayTypes'
 
 export async function loadFrozenCombatTapes(directoryOverride?: string) {
   const directory = resolve(

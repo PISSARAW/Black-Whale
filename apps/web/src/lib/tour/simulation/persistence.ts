@@ -7,7 +7,7 @@ import {
   type TrainableNenCategory,
 } from './state'
 import type { NenCategory } from '@black-whale/domain'
-import { createTourNenEnvironment } from './nenEnvironment'
+import { createTourNenEnvironment } from './nenTargets'
 
 export const TOUR_SIMULATION_KEY = 'black-whale:tour:simulation:v1'
 export const MAX_TOUR_SIMULATION_BYTES = 500_000

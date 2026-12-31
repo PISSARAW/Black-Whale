@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit'
 import plans from '$lib/assets/sector-plans.json'
 
 import review from '$lib/relativeReview.json'
-import { worldSites } from '$lib/worldPassages'
+import { worldSites } from '@black-whale/island-kit/worldPassages'
 
 export const prerender = true
 

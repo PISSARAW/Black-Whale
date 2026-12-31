@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
-import { combatRouteAction, combatRouteInput, createCombatRouteFight } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveById, moveForSlot } from './movesets'
-import { comboChoices } from './comboChoices'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
+import {
+  combatRouteAction,
+  combatRouteInput,
+  createCombatRouteFight,
+} from '@black-whale/clash/combatRouteFight'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveById, moveForSlot } from '@black-whale/clash/movesets'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { EMPTY_INPUT, type FightState, type MoveSlot } from '@black-whale/clash/types'
 
 const FIGHTERS = ['hisoka', 'chrollo', 'feitan', 'phinks'] as const
 function tick(state: FightState) {

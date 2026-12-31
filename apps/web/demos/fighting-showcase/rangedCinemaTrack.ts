@@ -1,4 +1,4 @@
-import type { FightSide, FightState } from '../../src/lib/fighting/types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import { createCinematicTrack } from './cinematicCamera'
 
 export interface RangedCinemaShot {
@@ -15,27 +15,9 @@ export function createRangedCinemaTrack(states: FightState[]) {
     const punch = s.projectiles.find(
       (p) => p.remotePunch && p.age >= p.remotePunch.travelFrames - 3,
     )
-    const fire = s.opponent.attack
-    const incoming = s.impact && s.impact.sequence !== states[index - 1]?.impact?.sequence
-    const combo =
-      s.player.attack?.kind === 'light' ||
-      s.player.attack?.kind === 'heavy' ||
-      s.opponent.attack?.kind === 'light' ||
-      s.opponent.attack?.kind === 'heavy'
-    let wanted: RangedCinemaShot['kind'] = 'wide'
-    let side: FightSide = 'player'
-    if (punch) {
-      wanted = 'punch'
-      side = 'opponent'
-    } else if (fire && ['ranged', 'special'].includes(fire.kind)) {
-      wanted = fire.frame < 12 ? 'face' : fire.frame < 32 ? 'hands' : 'barrage'
-      side = 'opponent'
-    } else if (s.player.attack?.kind === 'special') wanted = 'floor'
-    else if (incoming && s.impact!.comboHits >= 2) {
-      wanted = 'face'
-      side = s.impact!.attacker
-    }
-    if (combo && !(incoming && s.impact!.comboHits >= 2)) wanted = 'wide'
+    const confirmed = comboHit(s, states[index - 1])
+    const selected = chooseShot(s, !!punch, confirmed)
+    const { side, wanted } = selected
     if (wanted !== 'wide' || index >= heldUntil) {
       const changed = wanted !== shot.kind || side !== shot.side
       shot = {
@@ -68,4 +50,39 @@ export function createRangedCinemaTrack(states: FightState[]) {
       camera: base.report,
     },
   }
+}
+
+function physicalCombo(s: FightState) {
+  const combo =
+    s.player.attack?.kind === 'light' ||
+    s.player.attack?.kind === 'heavy' ||
+    s.opponent.attack?.kind === 'light' ||
+    s.opponent.attack?.kind === 'heavy'
+  return combo
+}
+function chooseShot(s: FightState, punch: boolean, confirmed: boolean) {
+  const fire = s.opponent.attack
+  let wanted: RangedCinemaShot['kind'] = 'wide'
+  let side: FightSide = 'player'
+  if (punch) {
+    wanted = 'punch'
+    side = 'opponent'
+  } else if (fire && ['ranged', 'special'].includes(fire.kind)) {
+    wanted = firingShot(fire.frame)
+    side = 'opponent'
+  } else if (s.player.attack?.kind === 'special') wanted = 'floor'
+  else if (confirmed) {
+    wanted = 'face'
+    side = s.impact!.attacker
+  }
+  if (physicalCombo(s) && !confirmed) wanted = 'wide'
+  return { wanted, side }
+}
+function firingShot(frame: number): RangedCinemaShot['kind'] {
+  return frame < 12 ? 'face' : frame < 32 ? 'hands' : 'barrage'
+}
+function comboHit(s: FightState, before: FightState | undefined) {
+  return Boolean(
+    s.impact && s.impact.sequence !== before?.impact?.sequence && s.impact.comboHits >= 2,
+  )
 }

@@ -1,6 +1,6 @@
 import { MANGA_VIEWS } from '../../tour/mangaViews'
 import { spawnPoint, spawnFacing } from '../../tour/blueprint'
-import type { Space, Structure } from '../../tour/types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import type { Original } from './originals'
 import type { Point } from './metres'
 

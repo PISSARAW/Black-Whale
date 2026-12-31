@@ -20,7 +20,7 @@ test('Arena solo • menu, first exchange, verdict and rematch', async ({ page }
   await expect(enter).toBeVisible()
   const briefingMs = Date.now() - before
   await enter.click()
-  await expect(page.locator('canvas').first()).toBeVisible()
+  await expect(page.locator('canvas[aria-label][tabindex="0"]')).toBeVisible()
   const score = page.locator('[data-arena-distance]')
   const distance = async () => Number(await score.getAttribute('data-arena-distance'))
   const opening = await distance()

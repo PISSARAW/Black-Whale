@@ -1,6 +1,6 @@
 import { planIslandWalk } from '../islandWalk'
 import { nearbyActorGround, actorHeading, openGround } from '../localPatrol'
-import { offset } from '../placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance, walkable, type Point } from '../terrain'
 import type { Book } from './book'
 import { rivalStops, roamingRivals, type RivalLife } from './rivalCircuit'

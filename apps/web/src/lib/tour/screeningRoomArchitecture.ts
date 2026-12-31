@@ -1,6 +1,6 @@
 import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import type { TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import {
   SCREENING_STONE,
   SCREENING_GOLD_LEAF,

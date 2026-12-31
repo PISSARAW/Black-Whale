@@ -4,8 +4,8 @@
   import FightVictoryOverlay from '../../src/lib/components/fighting/FightVictoryOverlay.svelte'
   import { createCamillaFatalityFilm } from './camillaFatalityFilm'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   const query = new URLSearchParams(location.search)
   const target =
     FIGHTING_ROSTER.find((fighter) => fighter.id === query.get('target'))?.id ?? 'musse'

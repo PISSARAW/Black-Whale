@@ -101,35 +101,44 @@ export function createFranklinBarrageEffects(
         dummy.scale.setScalar(muzzle ? 1.1 - elapsed * 0.2 : 0)
         dummy.updateMatrix()
         flash.setMatrixAt(i, dummy.matrix)
-        const sinceImpact = shot.impact === null ? -1 : age - shot.impact
-        dummy.position.copy(target)
-        dummy.quaternion.identity()
-        const size = sinceImpact >= 0 && sinceImpact < 5 ? 0.075 * (1 - sinceImpact / 5) : 0
-        dummy.scale.set(size, size * 0.7, size)
-        dummy.updateMatrix()
-        hit.setMatrixAt(i, dummy.matrix)
-        dummy.position.copy(target).addScaledVector(front, 0.003)
-        dummy.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), front)
-        const mark = sinceImpact >= 0 && age < 420 ? 0.012 + (i % 3) * 0.003 : 0
-        dummy.scale.set(mark, mark * 0.75, mark * 0.25)
-        dummy.updateMatrix()
-        marks.setMatrixAt(i, dummy.matrix)
-        for (let j = 0; j < 7; j++) {
-          const a = j * 2.39996 + i,
-            t = Math.max(0, sinceImpact / 60)
-          dummy.position
-            .copy(target)
-            .add(
-              new Vector3(
-                -t * (0.6 + j * 0.13),
-                Math.sin(a) * t * 1.8 - t * t * 2,
-                Math.cos(a) * t * 1.4,
-              ),
-            )
-          dummy.scale.setScalar(sinceImpact >= 0 && sinceImpact < 24 && age < 420 ? 1 - t * 1.6 : 0)
+        function drawImpact() {
+          const sinceImpact = shot.impact === null ? -1 : age - shot.impact
+          dummy.position.copy(target)
+          dummy.quaternion.identity()
+          const size = sinceImpact >= 0 && sinceImpact < 5 ? 0.075 * (1 - sinceImpact / 5) : 0
+          dummy.scale.set(size, size * 0.7, size)
           dummy.updateMatrix()
-          sparks.setMatrixAt(i * 7 + j, dummy.matrix)
+          hit.setMatrixAt(i, dummy.matrix)
+          dummy.position.copy(target).addScaledVector(front, 0.003)
+          dummy.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), front)
+          const mark = sinceImpact >= 0 && age < 420 ? 0.012 + (i % 3) * 0.003 : 0
+          dummy.scale.set(mark, mark * 0.75, mark * 0.25)
+          dummy.updateMatrix()
+          marks.setMatrixAt(i, dummy.matrix)
+          return sinceImpact
         }
+        const sinceImpact = drawImpact()
+        function drawSparks() {
+          for (let j = 0; j < 7; j++) {
+            const a = j * 2.39996 + i,
+              t = Math.max(0, sinceImpact / 60)
+            dummy.position
+              .copy(target)
+              .add(
+                new Vector3(
+                  -t * (0.6 + j * 0.13),
+                  Math.sin(a) * t * 1.8 - t * t * 2,
+                  Math.cos(a) * t * 1.4,
+                ),
+              )
+            dummy.scale.setScalar(
+              sinceImpact >= 0 && sinceImpact < 24 && age < 420 ? 1 - t * 1.6 : 0,
+            )
+            dummy.updateMatrix()
+            sparks.setMatrixAt(i * 7 + j, dummy.matrix)
+          }
+        }
+        drawSparks()
       })
       for (const mesh of [tracer, aura, flash, hit, sparks, marks])
         mesh.instanceMatrix.needsUpdate = true

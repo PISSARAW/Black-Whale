@@ -1,18 +1,18 @@
-import { beginFight, createFight } from '../../src/lib/fighting/engine'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { createReplayRecorder } from '../../src/lib/fighting/fightReplayRecorder'
 import { executeReplayPacket } from '../../src/lib/fighting/fightReplayCommands'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
-import { setTrainingResources } from '../../src/lib/fighting/trainingSession'
-import type { ReplayCommand, ReplayPacket } from '../../src/lib/fighting/fightReplayTypes'
-import type { FightStageId } from '../../src/lib/fighting/stages'
-import { EMPTY_INPUT, type FighterId, type FightState } from '../../src/lib/fighting/types'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { setTrainingResources } from '@black-whale/clash/trainingSession'
+import type { ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightStageId } from '@black-whale/clash/stages'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 import {
   prepareStressState,
   stressCommands,
   stressInputs,
   type StressScenario,
 } from './stressScenario'
-import type { FightGraphics } from '../../src/lib/fighting/fightGraphics'
+import type { FightGraphics } from '@black-whale/clash/fightGraphics'
 
 export interface PerformanceScenario {
   fighter: FighterId
@@ -24,34 +24,7 @@ export interface PerformanceScenario {
 }
 /** One recorded tick per packet: browser cadence can change, the combat sequence cannot. */
 export function performanceTape(options: PerformanceScenario) {
-  let state = createFight(
-    options.fighter,
-    options.scenario === 'post-mortem'
-      ? 'benjamin'
-      : options.fighter === 'chrollo'
-        ? 'hisoka'
-        : 'chrollo',
-    {
-      mode: options.effects ? 'training' : 'versus-local',
-      formatId: 'knockout',
-      environment: {
-        stageId: options.stage,
-        arenaInteractions: false,
-        ...(options.scenario === 'guards'
-          ? { morenaPresent: true, unlawfulIntruders: { player: false, opponent: true } }
-          : {}),
-      },
-    },
-  )
-  state = { ...state, player: { ...state.player, x: 44 }, opponent: { ...state.opponent, x: 50 } }
-  if (options.effects)
-    for (const side of ['player', 'opponent'] as const)
-      state = setTrainingResources(state, side, {
-        aura: 100,
-        infiniteAura: true,
-        infiniteHealth: true,
-      })
-  state = prepareStressState(state, options.scenario)
+  let state = performanceState(options)
   const recorder = createReplayRecorder(state)!
   const first: ReplayPacket = [0, 0, 0, [{ kind: 'start' }]]
   let after = beginFight(state)
@@ -68,21 +41,7 @@ export function performanceTape(options: PerformanceScenario) {
       state = after
       commands = []
     }
-    const phase = Math.floor(tick / 120) % 8
-    const close = Math.abs(state.player.x - state.opponent.x) > 6
-    const input = {
-      ...EMPTY_INPUT,
-      right: close && state.player.x < state.opponent.x,
-      left: close && state.player.x > state.opponent.x,
-      jump: tick % 180 === 15,
-      down: tick % 160 > 140,
-      aura: options.effects && [2, 3, 4].includes(phase),
-      guard: phase === 3,
-      en: options.effects && phase === 5,
-      shu: options.effects && phase === 6,
-      gyo: options.effects && phase >= 5,
-      focusHands: options.effects && phase === 7,
-    }
+    const input = playerInput(state, tick, options)
     const opponent = {
       ...EMPTY_INPUT,
       guard: tick % 200 > 150,
@@ -122,4 +81,54 @@ function scenarioCommands(state: FightState, tick: number): ReplayCommand[] {
       input: 0,
     })
   return result
+}
+
+function performanceState(options: PerformanceScenario) {
+  let state = createFight(
+    options.fighter,
+    options.scenario === 'post-mortem'
+      ? 'benjamin'
+      : options.fighter === 'chrollo'
+        ? 'hisoka'
+        : 'chrollo',
+    {
+      mode: options.effects ? 'training' : 'versus-local',
+      formatId: 'knockout',
+      environment: {
+        stageId: options.stage,
+        arenaInteractions: false,
+        ...(options.scenario === 'guards'
+          ? { morenaPresent: true, unlawfulIntruders: { player: false, opponent: true } }
+          : {}),
+      },
+    },
+  )
+  state = { ...state, player: { ...state.player, x: 44 }, opponent: { ...state.opponent, x: 50 } }
+  if (options.effects)
+    for (const side of ['player', 'opponent'] as const)
+      state = setTrainingResources(state, side, {
+        aura: 100,
+        infiniteAura: true,
+        infiniteHealth: true,
+      })
+  state = prepareStressState(state, options.scenario)
+  return state
+}
+function playerInput(state: FightState, tick: number, options: PerformanceScenario) {
+  const phase = Math.floor(tick / 120) % 8
+  const close = Math.abs(state.player.x - state.opponent.x) > 6
+  const input = {
+    ...EMPTY_INPUT,
+    right: close && state.player.x < state.opponent.x,
+    left: close && state.player.x > state.opponent.x,
+    jump: tick % 180 === 15,
+    down: tick % 160 > 140,
+    aura: options.effects && [2, 3, 4].includes(phase),
+    guard: phase === 3,
+    en: options.effects && phase === 5,
+    shu: options.effects && phase === 6,
+    gyo: options.effects && phase >= 5,
+    focusHands: options.effects && phase === 7,
+  }
+  return input
 }

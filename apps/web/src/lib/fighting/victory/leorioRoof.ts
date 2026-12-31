@@ -15,7 +15,7 @@ import {
 } from 'three'
 import type { VictoryContext } from './types'
 import { LEORIO_CEILING } from './leorioPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 /** A temporary ceiling section continues the current arena, with its own disposable damage. */
 export function createLeorioRoof() {

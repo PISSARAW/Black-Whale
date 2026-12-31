@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { SearchCategory, SearchIntent, SearchKind } from '$lib/search/types'
 
 const KIND_WORDS: Array<[SearchKind, RegExp]> = [

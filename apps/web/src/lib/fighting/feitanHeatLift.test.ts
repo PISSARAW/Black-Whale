@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
+import { createFightState } from '@black-whale/clash/fightState'
 import { feitanHeatVictimLift } from './feitanHeatLift'
 
 describe('Rising Sun heat presentation', () => {

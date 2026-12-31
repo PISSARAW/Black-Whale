@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { BLACK_VOICE_CONTACT_MS } from './blackVoice'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
 const RETRACT_MS = 750
 const clamp = (x: number) => Math.min(1, Math.max(0, x))

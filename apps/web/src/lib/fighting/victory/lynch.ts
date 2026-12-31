@@ -5,7 +5,7 @@ import { lynchCamera } from './lynchCamera'
 import { createLynchImpacts } from './lynchImpacts'
 import { createLynchPlanEffects } from './lynchPlanEffects'
 import { LYNCH_TIMING as T } from './lynchTiming'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function lynchExpression(context: VictoryContext) {
   const { age, hero } = context

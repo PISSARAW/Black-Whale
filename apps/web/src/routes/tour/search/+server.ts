@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit'
 import { env } from '$env/dynamic/private'
 import { DEFAULT_LOCALE, isLocale } from '$lib/i18n/config'
-import { askOllama, ollamaConfig } from '$lib/server/ollama'
+import { askOllama, ollamaConfig } from '@black-whale/archive/server/ollama'
 import { rateLimit } from '$lib/server/rateLimit'
 import { createInterpreter } from '$lib/server/tourSearch'
 import type { RequestHandler } from './$types'

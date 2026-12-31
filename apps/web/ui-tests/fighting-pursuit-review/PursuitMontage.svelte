@@ -1,8 +1,8 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { defaultFightComfort, type FightComfort } from '$lib/fighting/fightComfort'
-  import type { FighterId } from '$lib/fighting/types'
+  import { defaultFightComfort, type FightComfort } from '@black-whale/clash/fightComfort'
+  import type { FighterId } from '@black-whale/clash/types'
   import { cornerRecovery, rosterPursuit, rosterPursuitIds } from './rosterScenarios'
 
   type Track = ReturnType<typeof rosterPursuit>

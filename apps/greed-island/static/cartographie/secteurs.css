@@ -1,0 +1,204 @@
+#gi-local-atlas {
+  --gia-green: var(--green, var(--viz-series-2));
+  --gia-water: var(--blue, var(--viz-series-1));
+  --gia-focus: var(--orange, var(--viz-series-3));
+  --gia-gap: calc(var(--font-size-base) * 0.75);
+  display: grid;
+  gap: var(--gia-gap);
+  min-width: 0;
+}
+#gi-local-atlas .gia-picker {
+  width: min(100%, 36em);
+  display: grid;
+  gap: calc(var(--font-size-base) * 0.25);
+}
+#gi-local-atlas h1,
+#gi-local-atlas h2,
+#gi-local-atlas p {
+  margin: 0;
+}
+#gi-local-atlas .gia-title,
+#gi-local-atlas .gia-evidence {
+  display: grid;
+  gap: calc(var(--font-size-base) * 0.25);
+}
+#gi-local-atlas #gia-preuve h3 {
+  margin: 0.5em 0;
+}
+#gi-local-atlas #gia-preuves {
+  display: grid;
+  gap: 0.45em;
+  padding-inline-start: 1.25em;
+  margin: 0 0 0.5em;
+}
+#gi-local-atlas .gia-map {
+  position: relative;
+  min-height: 290px;
+  height: clamp(290px, 49cqw, 430px);
+  width: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--gia-green) 10%, var(--background));
+}
+#gi-local-atlas .gia-map.single {
+  min-height: 140px;
+  height: 140px;
+  background: var(--muted);
+}
+#gi-local-atlas .gia-map.single .gia-grid,
+#gi-local-atlas .gia-legend.single li:not(:first-child) {
+  display: none;
+}
+#gi-local-atlas {
+  container-type: inline-size;
+}
+#gi-local-atlas .gia-map > svg,
+#gi-local-atlas #gia-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#gi-local-atlas .gia-grid {
+  fill: url(#gia-grid);
+}
+#gi-local-atlas .gia-grid-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 12%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+#gi-local-atlas .gia-hatch-line {
+  stroke: color-mix(in srgb, var(--foreground) 27%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+#gi-local-atlas path {
+  vector-effect: non-scaling-stroke;
+}
+#gi-local-atlas .gia-land {
+  fill: color-mix(in srgb, var(--gia-green) 15%, transparent);
+  stroke: color-mix(in srgb, var(--gia-green) 45%, transparent);
+  stroke-width: 1;
+}
+#gi-local-atlas .gia-shape-water {
+  fill: color-mix(in srgb, var(--gia-water) 24%, var(--background));
+  stroke: color-mix(in srgb, var(--gia-water) 70%, var(--background));
+  stroke-width: 1.2;
+}
+#gi-local-atlas .gia-shape-rock {
+  fill: url(#gia-hatch);
+  stroke: color-mix(in srgb, var(--foreground) 33%, transparent);
+  stroke-width: 1.1;
+}
+#gi-local-atlas .gia-contour {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 18%, transparent);
+  stroke-width: 1;
+}
+#gi-local-atlas .gia-wave {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gia-water) 55%, var(--background));
+  stroke-width: 1;
+}
+#gi-local-atlas .gia-route {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 69%, var(--background));
+  stroke-width: 1.8;
+}
+#gi-local-atlas .gia-route.dash {
+  stroke-dasharray: 6 4;
+}
+#gi-local-atlas .gia-route.cut,
+#gi-local-atlas .gia-route.sight {
+  stroke: color-mix(in srgb, var(--gia-water) 70%, var(--foreground));
+  stroke-dasharray: 1.2 4.2;
+  stroke-linecap: round;
+}
+#gi-local-atlas .gia-plot-node {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+#gi-local-atlas .gia-dot {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  background: var(--background);
+  border: 2px solid var(--foreground);
+  border-radius: 50%;
+}
+#gi-local-atlas .gia-dot.building,
+#gi-local-atlas .gia-dot.tower,
+#gi-local-atlas .gia-dot.gate,
+#gi-local-atlas .gia-dot.room {
+  border-radius: 2px;
+}
+#gi-local-atlas .gia-dot.unknown {
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-style: dashed;
+}
+#gi-local-atlas .gia-dot.water,
+#gi-local-atlas .gia-dot.shore {
+  border-color: color-mix(in srgb, var(--gia-water) 65%, var(--foreground));
+}
+#gi-local-atlas .gia-dot.selected {
+  background: var(--gia-focus);
+  border-color: var(--foreground);
+  outline: 2px solid var(--background);
+  outline-offset: 1px;
+}
+#gi-local-atlas .gia-plot-label {
+  position: absolute;
+  max-width: min(38cqw, 12em);
+  width: max-content;
+  padding: 0.15em 0.38em;
+  box-sizing: border-box;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  border-radius: 3px;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+#gi-local-atlas .gia-plot-label.selected {
+  font-weight: 500;
+  box-shadow: inset 0 -2px var(--gia-focus);
+}
+#gi-local-atlas .gia-legend,
+#gi-local-atlas .gia-sources {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em 1.15em;
+}
+#gi-local-atlas .gia-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+#gi-local-atlas .gia-swatch {
+  display: inline-block;
+  width: 1em;
+  border-top: 2px solid var(--foreground);
+}
+#gi-local-atlas .gia-swatch.focus {
+  width: 0.7em;
+  height: 0.7em;
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--gia-focus);
+}
+#gi-local-atlas .gia-swatch.dash {
+  border-top-style: dashed;
+}
+#gi-local-atlas .gia-swatch.cut {
+  border-top-style: dotted;
+  border-color: color-mix(in srgb, var(--gia-water) 70%, var(--foreground));
+}

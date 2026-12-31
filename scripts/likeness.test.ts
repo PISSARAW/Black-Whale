@@ -27,8 +27,8 @@ function listBetween(source: string, opening: string): string[] {
 
 const contracts = readFileSync(`${ROOT}packages/contracts/src/appearance.ts`, 'utf8')
 const walk = [
-  readFileSync(`${ROOT}apps/web/src/lib/tour/humanProfiles.ts`, 'utf8'),
-  readFileSync(`${ROOT}apps/web/src/lib/tour/humanFaceFeatures.ts`, 'utf8'),
+  readFileSync(`${ROOT}packages/scene-kit/src/tour/humanProfiles.ts`, 'utf8'),
+  readFileSync(`${ROOT}packages/scene-kit/src/tour/humanFaceFeatures.ts`, 'utf8'),
 ].join('\n')
 
 const PAIRS: ReadonlyArray<readonly [string, string, string]> = [

@@ -1,6 +1,6 @@
-import { storeAtlasHouse } from '../atlasHouseRegistry'
+import { storeAtlasHouse } from '@black-whale/island-kit/three/atlasHouseRegistry'
 import type * as THREE from 'three'
-import { atlasKit } from '../atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 export function build(onTerrain = false, openHouses = false): THREE.Group {
   const { root, box, tube, gable } = atlasKit()

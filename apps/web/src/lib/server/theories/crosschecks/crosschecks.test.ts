@@ -50,6 +50,23 @@ it('checks every pair without promoting common evidence to corroboration', async
   const violations: string[] = []
   expect(rows).toHaveLength(384)
   expect(rows.filter((p) => p.links.length)).toHaveLength(373)
+  type Link = ConnectedHypothesis['links'][number]
+  function checkLink(
+    ab: Link | undefined,
+    ba: Link | undefined,
+    { pair, common, dependent }: { pair: string; common: Link['common']; dependent: boolean },
+  ) {
+    if (!ab || !ba) throw Error(pair)
+    if (ab.kind === 'conflict' && dependent) violations.push(pair)
+    expect(ab.common).toEqual(common)
+    expect(ba.reason).toEqual(ab.reason)
+    expect(ba.kind).toBe(
+      ab.kind === 'requires' ? 'neededBy' : ab.kind === 'neededBy' ? 'requires' : ab.kind,
+    )
+    if (ab.theory !== ba.theory) across++
+    counts[ab.kind === 'neededBy' ? 'requires' : ab.kind]++
+  }
+
   for (const [i, a] of rows.entries()) {
     expect(needs[i].has(a.id)).toBe(false)
     for (let j = i + 1; j < rows.length; j++) {
@@ -66,15 +83,7 @@ it('checks every pair without promoting common evidence to corroboration', async
         if (dependent) indirect++
         continue
       }
-      if (!ab || !ba) throw Error(key(a.id, b.id))
-      if (ab.kind === 'conflict' && dependent) violations.push(key(a.id, b.id))
-      expect(ab.common).toEqual(common)
-      expect(ba.reason).toEqual(ab.reason)
-      expect(ba.kind).toBe(
-        ab.kind === 'requires' ? 'neededBy' : ab.kind === 'neededBy' ? 'requires' : ab.kind,
-      )
-      if (ab.theory !== ba.theory) across++
-      counts[ab.kind === 'neededBy' ? 'requires' : ab.kind]++
+      checkLink(ab, ba, { pair: key(a.id, b.id), common, dependent })
     }
   }
   expect(violations).toEqual([])

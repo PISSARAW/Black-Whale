@@ -12,7 +12,7 @@ import {
   pathBetween,
   snapshot,
 } from '$lib/war/network/model'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 
 const scope = { locale: 'fr', chapter: 420, since: 340, actor: '', room: '', query: '' } as const
 const at = (chapter: number) => network({ ...scope, chapter })

@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { activeHitbox } from './frameData'
-import { hatsuFor } from './hatsu'
-import { moveForSlot, movesetFor, finisherReady } from './movesets'
-import { MELODY_STARTUP } from './melodyRules'
-import { EMPTY_INPUT, type FightState, type FightSide, type FightInput } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { moveForSlot, movesetFor, finisherReady } from '@black-whale/clash/movesets'
+import { MELODY_STARTUP } from '@black-whale/clash/melodyRules'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FightInput,
+} from '@black-whale/clash/types'
 
 function ready(side: FightSide = 'player'): FightState {
   const base = beginFight(
@@ -24,8 +36,10 @@ function ready(side: FightSide = 'player'): FightState {
 function frames(
   state: FightState,
   count: number,
-  input = EMPTY_INPUT,
-  opponentInput = EMPTY_INPUT,
+  {
+    input = EMPTY_INPUT,
+    opponentInput = EMPTY_INPUT,
+  }: { input?: typeof EMPTY_INPUT; opponentInput?: typeof EMPTY_INPUT } = {},
 ): FightState {
   for (let i = 0; i < count; i++) state = tickFight(state, input, { dt: FIXED_STEP, opponentInput })
   return state
@@ -75,18 +89,24 @@ describe('Melody’s continuous music', () => {
     { coverEars: true },
   ])('interrupts the breath with input %j', (partial) => {
     const singing = frames(play(ready()), 30)
-    const stopped = frames(singing, 1, { ...EMPTY_INPUT, ...partial })
+    const stopped = frames(singing, 1, { input: { ...EMPTY_INPUT, ...partial } })
     expect(stopped.player.melodyPerformance).toBeUndefined()
     expect(stopped.opponent.hatsuEffects.entrancedFrames).toBe(0)
   })
 
   it('lets ordinary guard hear music, but ear covering trades guard and attacks for freedom', () => {
-    const singing = frames(play(ready()), 30, EMPTY_INPUT, { ...EMPTY_INPUT, guard: true })
+    const singing = frames(play(ready()), 30, {
+      input: EMPTY_INPUT,
+      opponentInput: { ...EMPTY_INPUT, guard: true },
+    })
     expect(singing.opponent.hatsuEffects.entrancedFrames).toBe(1)
-    const covered = frames(singing, 1, EMPTY_INPUT, {
-      ...EMPTY_INPUT,
-      coverEars: true,
-      guard: true,
+    const covered = frames(singing, 1, {
+      input: EMPTY_INPUT,
+      opponentInput: {
+        ...EMPTY_INPUT,
+        coverEars: true,
+        guard: true,
+      },
     })
     expect(covered.opponent.hatsuEffects.entrancedFrames).toBe(0)
     expect(covered.opponent.blocking).toBe(false)

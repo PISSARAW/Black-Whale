@@ -7,12 +7,12 @@ import {
   performMove,
   performThrow,
   tickFight,
-} from './engine'
-import { EMPTY_INPUT, type FightState } from './types'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData } from './frameData'
-import { moveById, moveForSlot } from './movesets'
-import { cancelGrammarFor } from './duelComboProfiles'
+} from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveById, moveForSlot } from '@black-whale/clash/movesets'
+import { cancelGrammarFor } from '@black-whale/clash/duelComboProfiles'
 
 function close(): FightState {
   const state = beginFight(createFight('kurapika', 'hisoka'))
@@ -99,11 +99,7 @@ describe('duel rules', () => {
         input: { ...EMPTY_INPUT, right: kind === 'special' },
       })
       expect(state.player.attack?.kind).toBe(kind)
-      let elapsed = 0
-      while ((state.impact?.sequence ?? 0) === sequence && elapsed++ < 60) {
-        state = step(state, 1)
-        if (kind !== 'light') expect(state.opponent.hitStun).toBeGreaterThan(0)
-      }
+      state = waitForNextImpact(state, sequence, kind)
       expect(state.impact?.kind).toBe(kind)
       expect(state.impact?.blocked).toBe(false)
     }
@@ -176,3 +172,12 @@ describe('duel rules', () => {
     expect(state.player.padailleTool).toBeUndefined()
   })
 })
+
+function waitForNextImpact(state: FightState, sequence: number, kind: string) {
+  let elapsed = 0
+  while ((state.impact?.sequence ?? 0) === sequence && elapsed++ < 60) {
+    state = step(state, 1)
+    if (kind !== 'light') expect(state.opponent.hitStun).toBeGreaterThan(0)
+  }
+  return state
+}

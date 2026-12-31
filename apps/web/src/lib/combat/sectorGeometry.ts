@@ -1,5 +1,5 @@
-import { closestPointOnSegment } from '../tour/geometry-math'
-import type { Vec2, WallSegment } from '../tour/types'
+import { closestPointOnSegment } from '@black-whale/scene-kit/tour/geometry-math'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import type { CombatState } from './types'
 import { lineOfSightClear } from './resolve'
 

@@ -1,5 +1,5 @@
 export async function checkCityInteriors() {
-  const { aspect } = await import('../src/lib/geography.ts')
+  const { aspect } = await import('@black-whale/island-kit/geography')
   const { urbanLots, urbanDoor, urbanFloorRise, convertedHouse } =
     await import('../src/lib/urbanLayout.ts')
   const { atlasHomeSites } = await import('../src/lib/atlasHomeSites.ts')
@@ -9,8 +9,8 @@ export async function checkCityInteriors() {
     await import('../src/lib/terrain.ts')
   const { groundHeight, urbanFloorHeight } = await import('../src/lib/three/terrainSurface.ts')
   const { restoreExpedition } = await import('../src/lib/island.ts')
-  const { buildings } = await import('../src/lib/settlementLayout.ts')
-  const { buildingPassage } = await import('../src/lib/worldPassages.ts')
+  const { buildings } = await import('@black-whale/island-kit/settlementLayout')
+  const { buildingPassage } = await import('@black-whale/island-kit/worldPassages')
   const { urbanSections } = await import('../src/lib/three/urbanSections.ts')
 
   function walk(from, target, bridgeOpen) {
@@ -36,10 +36,7 @@ export async function checkCityInteriors() {
     const move = (from, target) => walk(from, target, bridgeOpen)
     const furniture = urbanSections(lot)
     const { x } = roomFitting(lot)
-    let position = move(door, at(0, front))
-    for (let floor = 0; floor < lot.floors; floor++) {
-      position = move(position, floor ? at(aisle, rear) : at(aisle, front))
-      position = move(position, at(aisle, 0))
+    function checkFloor(position, floor) {
       const expected = urbanFloorHeight(lot) + floor * urbanFloorRise
       if (Math.abs(groundHeight(position) - expected) > 0.00001)
         throw Error('Hauteur du plancher incorrecte')
@@ -54,7 +51,9 @@ export async function checkCityInteriors() {
         )
       )
         throw Error('Mobilier manquant')
-      if (floor + 1 >= lot.floors) continue
+    }
+
+    function climb(position, floor) {
       position = move(position, at(aisle, front))
       position = move(position, at(axis, front))
       position = move(position, at(axis, (top + bottom) / 2))
@@ -63,6 +62,15 @@ export async function checkCityInteriors() {
       position = move(position, at(axis, rear))
       if (position.storey?.floor !== floor + 1 || position.storey.stair)
         throw Error('Palier surnuméraire ou inaccessible')
+      return position
+    }
+    let position = move(door, at(0, front))
+    for (let floor = 0; floor < lot.floors; floor++) {
+      position = move(position, floor ? at(aisle, rear) : at(aisle, front))
+      position = move(position, at(aisle, 0))
+      checkFloor(position, floor)
+      if (floor + 1 >= lot.floors) continue
+      position = climb(position, floor)
     }
     const exit = routeTo(position, door, bridgeOpen)
     if (!exit) throw Error('Aucun trajet de retour à la rue')
@@ -106,17 +114,22 @@ export async function checkCityInteriors() {
     return false
   }
 
-  const lots = urbanLots()
-  const byTown = {}
-  const sourceDoors = new Set(lots.filter((lot) => lot.historic).map((lot) => lot.entry))
-  for (const site of atlasHomeSites()) {
-    if (!sourceDoors.has('urban-centre-' + site.key)) throw Error('Bâtiment manquant · ' + site.key)
-  }
-  for (const site of buildings) {
-    if (site.kind !== 'wall' && !buildingPassage(site) && !convertedHouse(site)) {
-      throw Error('Façade fermée · ' + (site.label ?? JSON.stringify(site.center)))
+  function verifyBuildingAccess(lots) {
+    const sourceDoors = new Set(lots.filter((lot) => lot.historic).map((lot) => lot.entry))
+    for (const site of atlasHomeSites()) {
+      if (!sourceDoors.has('urban-centre-' + site.key))
+        throw Error('Bâtiment manquant · ' + site.key)
+    }
+    for (const site of buildings) {
+      if (site.kind !== 'wall' && !buildingPassage(site) && !convertedHouse(site)) {
+        throw Error('Façade fermée · ' + (site.label ?? JSON.stringify(site.center)))
+      }
     }
   }
+
+  const lots = urbanLots()
+  const byTown = {}
+  verifyBuildingAccess(lots)
   for (const lot of lots) {
     const door = urbanDoor(lot, Math.max(0.72, approachLength(lot) + 0.32))
     const bridgeOpen = !walkable(door, false)

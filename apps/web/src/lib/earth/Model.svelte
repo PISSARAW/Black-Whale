@@ -1,9 +1,6 @@
 <script lang="ts">
   import { daylight, clockText } from './life/solar'
-  import {
-    scenarios,
-    sphereModel,
-  } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+  import { scenarios, sphereModel } from '@black-whale/canon-compiler/atlas/planet'
   let day = 8
   let height = 100
   const models = scenarios.map((km) => sphereModel(km))

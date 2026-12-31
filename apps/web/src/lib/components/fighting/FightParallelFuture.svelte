@@ -2,10 +2,10 @@
   import {
     FUTURE_PREPARATION_FRAMES,
     FUTURE_WINDOW_FRAMES,
-  } from '$lib/fighting/parallelFutureTypes'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { showFuturePanel } from '$lib/fighting/futurePerception'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/parallelFutureTypes'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { showFuturePanel } from '@black-whale/clash/futurePerception'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

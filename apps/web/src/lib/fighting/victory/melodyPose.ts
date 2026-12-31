@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import { reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function closeEyes(context: VictoryContext, who: 'hero' | 'victim', amount: number) {
   for (const side of ['left', 'right']) {

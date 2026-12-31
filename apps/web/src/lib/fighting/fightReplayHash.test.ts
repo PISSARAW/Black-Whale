@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
-import { fightReplayHash } from './fightReplayHash'
-import { immutableFightSnapshot, immutableSnapshotDigest } from './immutableFightSnapshot'
-import type { FightState } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import {
+  immutableFightSnapshot,
+  immutableSnapshotDigest,
+} from '@black-whale/clash/immutableFightSnapshot'
+import type { FightState } from '@black-whale/clash/types'
 
 /** The previous on-disk replay algorithm: an independent compatibility oracle. */
 function legacyCanonical(value: unknown): string {

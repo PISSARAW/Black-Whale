@@ -1,4 +1,4 @@
-import coastline from '$lib/assets/contour.svg?raw'
+import coastline from '@black-whale/island-kit/assets/contour.svg?raw'
 
 export const prerender = true
 

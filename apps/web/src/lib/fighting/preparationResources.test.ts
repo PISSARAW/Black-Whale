@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { privatePvpState } from './pvp/view'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { mapFrames } from './dowsingMapTestSetup'
-import { arsenalOptions } from './retrospectiveArsenal'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
 import { SCENARIO_RESOURCE_IDS } from './preparationResources'
 import { parsePvpSetup } from './pvp/protocol'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import type { ReplayPacket } from './fightReplayTypes'
-import type { FightSide } from './types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightSide } from '@black-whale/clash/types'
 
 const preparation = {
   mode: 'scenario' as const,
@@ -140,24 +140,28 @@ describe('visible physical scenario resources survive network and replay validat
         62: { action: 'illumi-corpse-release', target: `${side}:corpse` },
         63: { action: 'judgment-return-hostage', target: `${side}:hostage` },
       }
-      for (let index = 0; index < 80; index++) {
-        const command = plan[index]
-        const preview = command ? needleCommand(state, command, side) : state
-        if (command) expect(preview).not.toBe(state)
-        const packet: ReplayPacket = [
-          1 / 60,
-          0,
-          0,
-          command ? [panelReplayCommand(state, preview)] : [],
-        ]
-        const next = executeReplayPacket(state, packet)
-        recorder.append(state, packet, next)
-        state = next
-        if (index === 60)
-          expect(
-            state.battlefield!.entities.find((entry) => entry.id === `${side}:corpse`)?.controller,
-          ).toMatchObject({ side, source: 'illumi' })
+      const recordNeedleSequence = () => {
+        for (let index = 0; index < 80; index++) {
+          const command = plan[index]
+          const preview = command ? needleCommand(state, command, side) : state
+          if (command) expect(preview).not.toBe(state)
+          const packet: ReplayPacket = [
+            1 / 60,
+            0,
+            0,
+            command ? [panelReplayCommand(state, preview)] : [],
+          ]
+          const next = executeReplayPacket(state, packet)
+          recorder.append(state, packet, next)
+          state = next
+          if (index === 60)
+            expect(
+              state.battlefield!.entities.find((entry) => entry.id === `${side}:corpse`)
+                ?.controller,
+            ).toMatchObject({ side, source: 'illumi' })
+        }
       }
+      recordNeedleSequence()
       const corpse = state.battlefield!.entities.find((entry) => entry.id === `${side}:corpse`)!
       expect(corpse.controller).toBeUndefined()
       expect(corpse.present).toBe(true)

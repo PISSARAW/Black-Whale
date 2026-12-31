@@ -2,15 +2,15 @@ import { get } from 'svelte/store'
 import { describe, expect, it } from 'vitest'
 import { createCareerProfile, fighterMastery } from './profile'
 import { readCareer, cleanCareerName } from './storage'
-import { CAREER_STORAGE, emptyCareer, type CareerMatch } from './types'
+import { CAREER_STORAGE, emptyCareer, type CareerMatch } from '@black-whale/clash/career/types'
 import { createCareerTracker } from './runtime'
 import { createMatchPractice } from './practice'
 import { createFightMatchRuntime } from '../fightMatchRuntime'
-import { beginFight, createFight } from '../engine'
-import { EMPTY_INPUT, type FightState } from '../types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 import { createReplayRecorder } from '../fightReplayRecorder'
 import { executeReplayPacket } from '../fightReplayCommands'
-import { fightReplayHash } from '../fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 const memory = () => {
   const values = new Map<string, string>()
@@ -129,7 +129,9 @@ describe('career observes actual referee states', () => {
     const initial = createFight('hisoka', 'theta', { mode: 'versus-local', formatId: 'knockout' })
     const recorder = createReplayRecorder(initial)!
     const packet = [1 / 60, 0, 0, [{ kind: 'start' }]] as const
-    const mutable = structuredClone(packet) as unknown as import('../fightReplayTypes').ReplayPacket
+    const mutable = structuredClone(
+      packet,
+    ) as unknown as import('@black-whale/clash/fightReplayTypes').ReplayPacket
     const after = executeReplayPacket(initial, mutable)
     recorder.append(initial, mutable, after)
     const runtime = createFightMatchRuntime(undefined, {

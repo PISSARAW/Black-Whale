@@ -1,9 +1,13 @@
 import type * as Three from 'three'
-import { buildHumanFigure, type HumanFigureBuild, type HumanLook } from './humanFigure'
-import { humanProfile } from './humanProfiles'
-import { mangaBiscuitTrueForm } from './mangaBiscuitProfile'
-import { shapeBiscuitTrueForm } from '$lib/fighting/biscuitFigure'
-import { reachHumanLimb } from './humanLimbReach'
+import {
+  buildHumanFigure,
+  type HumanFigureBuild,
+  type HumanLook,
+} from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { mangaBiscuitTrueForm } from '@black-whale/scene-kit/tour/mangaBiscuitProfile'
+import { shapeBiscuitTrueForm } from '@black-whale/clash/biscuitFigure'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 
 export type HanzoContactPhase = 'waiting' | 'approach' | 'reach' | 'touch' | 'returned'
 

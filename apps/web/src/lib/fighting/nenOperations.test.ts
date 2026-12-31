@@ -1,9 +1,13 @@
 import { expect, it } from 'vitest'
-import { createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { nenOperationCategory, nenOperationPower, nenTransmissionLifetime } from './nenOperations'
-import { fightAbility } from './nenAbility'
-import { categoryPower } from './nenCategories'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  nenOperationCategory,
+  nenOperationPower,
+  nenTransmissionLifetime,
+} from '@black-whale/clash/nenOperations'
+import { fightAbility } from '@black-whale/clash/nenAbility'
+import { categoryPower } from '@black-whale/clash/nenCategories'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s resolves mechanisms without altering conditions or identity',

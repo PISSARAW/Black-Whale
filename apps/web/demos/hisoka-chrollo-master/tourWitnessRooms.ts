@@ -5,7 +5,7 @@ import { portrait } from './tourRemoteCast'
 import { dressWitness, guestLooks } from './tourWitnessWardrobe'
 import { acting } from './tourWitnessActing'
 import { electronicsShop, hotelRoom, zoldyckRoom } from './tourWitnessLocations'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 type StandardInterior = 'hideout' | 'clinic' | 'apartment' | 'club'
 type Interior =

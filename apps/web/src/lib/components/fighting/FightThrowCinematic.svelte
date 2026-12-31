@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { confirmedThrow } from '$lib/fighting/throwCinematic'
-  import { throwPerformance } from '$lib/fighting/throws/catalogue'
-  import type { FightState } from '$lib/fighting/types'
-  import type { FightComfort } from '$lib/fighting/fightComfort'
+  import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+  import { throwPerformance } from '@black-whale/clash/throws/catalogue'
+  import type { FightState } from '@black-whale/clash/types'
+  import type { FightComfort } from '@black-whale/clash/fightComfort'
   export let state: FightState
   export let comfort: FightComfort
   export let language: 'fr' | 'en'

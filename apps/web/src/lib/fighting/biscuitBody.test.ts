@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { motionOf } from './fighterMovement'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { motionOf } from '@black-whale/clash/fighterMovement'
 import {
   BISCUIT_NATURAL_CHOREOGRAPHY,
   BISCUIT_NATURAL_STANCE,
   fighterMotionStyle,
   fighterStance,
-} from './biscuitBody'
-import { fightStance } from './fightStance'
-import { fightPhysicalProfile } from './fightPhysicalProfile'
-import { ROSTER_CHOREOGRAPHY } from './rosterChoreography'
-import { strikeSilhouette } from './fightStrikeSilhouette'
-import { performCookie } from './cookie'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/biscuitBody'
+import { fightStance } from '@black-whale/clash/fightStance'
+import { fightPhysicalProfile } from '@black-whale/clash/fightPhysicalProfile'
+import { ROSTER_CHOREOGRAPHY } from '@black-whale/clash/rosterChoreography'
+import { strikeSilhouette } from '@black-whale/clash/fightStrikeSilhouette'
+import { performCookie } from '@black-whale/clash/cookie'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const ready = (): FightState =>
   beginFight(createFight('biscuit', 'hisoka', { mode: 'versus-local' }))

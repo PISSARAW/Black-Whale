@@ -3,8 +3,8 @@ import type { AnimatedHuman } from '$film/tour/humanAnimation'
 import type { HumanProfile } from '$film/tour/humanProfiles'
 import { shell } from './tourCameoClothes'
 import { dressCameoHead } from './tourCameoHeads'
-import { flat } from './set'
-import type { Point } from './types'
+import { flat } from '../../src/lib/scenery/arena/set'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 const killuaHeight = 0.88
 

@@ -1,6 +1,6 @@
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
 import type { TourDetailTag } from './detailTag'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import {
   CHROME,
   STEEL_BRUSHED,

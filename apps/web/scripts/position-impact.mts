@@ -125,7 +125,7 @@ const status = {
 }
 const refs = new Map(data.events.map((e) => [e.id, e.chapter + '.' + e.sequence]))
 const effects: string[][] = []
-function testClock(simulate: boolean) {
+function calculateMoments(simulate: boolean) {
   const times = new Map<string, WorldMoment>()
   for (const m of timeline.moments) {
     const rows = anchors.get(m.eventId)
@@ -133,6 +133,10 @@ function testClock(simulate: boolean) {
     const time = bounds(rows, simulate)
     if (time) times.set(m.eventId, { ...m, time })
   }
+  return times
+}
+function testClock(simulate: boolean) {
+  const times = calculateMoments(simulate)
   const moments = timeline.moments.map((m) => times.get(m.eventId) ?? m)
   for (const target of times.values()) {
     if (timeline.details.has(target.eventId)) continue

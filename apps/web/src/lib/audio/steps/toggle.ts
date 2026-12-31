@@ -8,7 +8,7 @@ import {
   isMuffled,
   setCurrentGraph,
   setCurrentRoomKey,
-} from './graph'
+} from '@black-whale/scene-kit/audio/steps/graph'
 import { enterDeck } from './rooms'
 
 const ENABLED_KEY = 'black-whale:tour-sound'
@@ -57,7 +57,9 @@ export function releaseSteps() {
     // pulls on it, and the two convolvers and the hull stop being computed.
     // Let whatever is ringing ring out first, or the silence starts with a click.
     setTimeout(() => {
-      if (!currentGraph()) held.master.disconnect()
+      // A quick return creates a different master. The fading one still
+      // belongs to the previous walk and must leave the shared bus.
+      if (currentGraph() !== held) held.master.disconnect()
     }, 1200)
   }
   stepsPlaying.set(false)

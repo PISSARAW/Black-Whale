@@ -19,7 +19,7 @@ import { diningVisitActors } from './diningVisitActors'
 import { closestPointOnSegment, pointInPolygon } from './geometry'
 import { resolveMovement } from './navigation'
 import { StairNavigator, stairInteractionArrival } from './StairNavigator'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 

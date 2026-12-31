@@ -113,7 +113,7 @@ export function personalityForFaction(factionId: string): AIPersonality {
   return (['CAUTIOUS', 'AGGRESSIVE', 'OPPORTUNIST'] as const)[score]
 }
 
-export function generateFactionAIOperations(input: {
+interface FactionTurn {
   state: WorldState
   faction: StrategyFaction
   doctrine: StrategyDoctrine
@@ -127,7 +127,13 @@ export function generateFactionAIOperations(input: {
   seed: string
   scenario?: StrategyScenarioV2
   movementGraph: StrategyMovementGraph
-}): { events: ProposedWorldEvent[]; deniedLocations: string[]; hatsuActivations: number } {
+}
+
+export function generateFactionAIOperations(input: FactionTurn): {
+  events: ProposedWorldEvent[]
+  deniedLocations: string[]
+  hatsuActivations: number
+} {
   const random = seededScenarioRandom(input.seed)
   const entities = input.memberCharacterIds
     .map((id) => resolveControlledEntity(input.state, id))
@@ -148,71 +154,89 @@ export function generateFactionAIOperations(input: {
   const moveChance =
     scenarioMoveChance(input.turn, input.scenario) *
     (personality === 'AGGRESSIVE' ? 1.2 : personality === 'CAUTIOUS' ? 0.72 : 1)
+
+  const movement = { destinations, occupied, random }
   for (const entity of entities) {
-    const abilityId = (
-      input.state.abilitiesByOwner[entity.originalCharacterId ?? entity.id] ?? []
-    ).find((id) => Boolean(hatsuById(id)))
-    const profile = hatsuById(abilityId)
-    const sourceLocationId = input.state.presences[entity.id]?.locationId
-    const adapted = abilityId
-      ? strategyHatsuResolution({
-          abilityId,
-          sourceLocationId,
-          targetLocationId: sourceLocationId ?? input.destinationIds[0] ?? '',
-          confirmedHostilesAtTarget:
-            sourceLocationId && input.knownOpponentLocations.includes(sourceLocationId) ? 1 : 0,
-          eliminatedAllies: input.memberCharacterIds.filter((id) => {
-            const ally = resolveControlledEntity(input.state, id)
-            return ally && input.unitConditions[ally.id] === 'ELIMINATED'
-          }).length,
-          targetHasSpider: false,
-        })
-      : null
-    const usesHatsu =
-      profile && adapted?.accepted === true && (input.turn + entity.id.length) % 3 === 0
-    if (usesHatsu) {
+    const ability = planAbility(input, entity)
+    if (ability) {
       hatsuActivations += 1
-      const effects = adapted.effects
-      if (
-        (effects.includes('DENIAL') || effects.includes('GUARD')) &&
-        input.state.presences[entity.id]?.locationId
-      )
-        deniedLocations.push(input.state.presences[entity.id].locationId!)
-      if (effects.includes('MOBILITY') && input.knownOpponentLocations.length) {
-        events.push(
-          ...generateAIOperations(input.state, [entity.originalCharacterId ?? entity.id], {
-            destinationIds: [input.knownOpponentLocations[0]],
-            destinationTypes: input.destinationTypes,
-            moveChance: 1,
-            random: () => 0,
-          }),
-        )
+      if (ability.denied) deniedLocations.push(ability.denied)
+      if (ability.move !== undefined) {
+        events.push(...moveTo(input, entity, ability.move))
         continue
       }
     }
     if (random() >= moveChance) continue
-    const currentLocationId = input.state.presences[entity.id]?.locationId
-    const reachableDestinations = currentLocationId
-      ? destinations.filter((id) =>
-          Boolean(findStrategyRoute(input.movementGraph, { from: currentLocationId, to: id })),
-        )
-      : []
-    const destination = chooseStrategicDestination(input.doctrine, {
-      currentLocationId: input.state.presences[entity.id]?.locationId,
-      availableLocationIds: reachableDestinations,
-      occupiedLocationIds: occupied,
-      opposingLocationIds: input.knownOpponentLocations,
-      roll: random(),
-    })
-    if (!destination) continue
-    events.push(
-      ...generateAIOperations(input.state, [entity.originalCharacterId ?? entity.id], {
-        destinationIds: [destination],
-        destinationTypes: input.destinationTypes,
-        moveChance: 1,
-        random: () => 0,
-      }),
-    )
+    const destination = decideMove(input, entity, movement)
+    if (destination) events.push(...moveTo(input, entity, destination))
   }
   return { events, deniedLocations, hatsuActivations }
+}
+
+function resolveAbility(input: FactionTurn, entity: WorldEntity) {
+  const abilityId = (
+    input.state.abilitiesByOwner[entity.originalCharacterId ?? entity.id] ?? []
+  ).find((id) => Boolean(hatsuById(id)))
+  const profile = hatsuById(abilityId)
+  const sourceLocationId = input.state.presences[entity.id]?.locationId
+  const adapted = abilityId
+    ? strategyHatsuResolution({
+        abilityId,
+        sourceLocationId,
+        targetLocationId: sourceLocationId ?? input.destinationIds[0] ?? '',
+        confirmedHostilesAtTarget:
+          sourceLocationId && input.knownOpponentLocations.includes(sourceLocationId) ? 1 : 0,
+        eliminatedAllies: input.memberCharacterIds.filter((id) => {
+          const ally = resolveControlledEntity(input.state, id)
+          return ally && input.unitConditions[ally.id] === 'ELIMINATED'
+        }).length,
+        targetHasSpider: false,
+      })
+    : null
+
+  return { profile, adapted, sourceLocationId }
+}
+
+function planAbility(input: FactionTurn, entity: WorldEntity) {
+  const { profile, adapted, sourceLocationId } = resolveAbility(input, entity)
+  if (!profile || adapted?.accepted !== true || (input.turn + entity.id.length) % 3 !== 0)
+    return null
+  const { effects } = adapted
+  return {
+    denied: effects.includes('DENIAL') || effects.includes('GUARD') ? sourceLocationId : undefined,
+    move: effects.includes('MOBILITY') ? input.knownOpponentLocations[0] : undefined,
+  }
+}
+
+function decideMove(
+  input: FactionTurn,
+  entity: WorldEntity,
+  {
+    destinations,
+    occupied,
+    random,
+  }: { destinations: string[]; occupied: string[]; random: () => number },
+) {
+  const currentLocationId = input.state.presences[entity.id]?.locationId
+  const reachableDestinations = currentLocationId
+    ? destinations.filter((id) =>
+        Boolean(findStrategyRoute(input.movementGraph, { from: currentLocationId, to: id })),
+      )
+    : []
+  return chooseStrategicDestination(input.doctrine, {
+    currentLocationId: input.state.presences[entity.id]?.locationId,
+    availableLocationIds: reachableDestinations,
+    occupiedLocationIds: occupied,
+    opposingLocationIds: input.knownOpponentLocations,
+    roll: random(),
+  })
+}
+
+function moveTo(input: FactionTurn, entity: WorldEntity, destination: string) {
+  return generateAIOperations(input.state, [entity.originalCharacterId ?? entity.id], {
+    destinationIds: [destination],
+    destinationTypes: input.destinationTypes,
+    moveChance: 1,
+    random: () => 0,
+  })
 }

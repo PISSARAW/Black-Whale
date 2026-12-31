@@ -1,9 +1,14 @@
-import { canGuard } from './fightActorState'
-import { attackPhase } from './frameData'
-import { incomingTargetZone, perceivesAttack } from './nenCombat/aiReads'
-import { seesCombatBody } from './fightCounterplay'
-import { hiddenByTerrain } from './terrainSight'
-import { EMPTY_INPUT, type ArcadeFighter, type FightSide, type FightState } from './types'
+import { canGuard } from '@black-whale/clash/fightActorState'
+import { attackPhase } from '@black-whale/clash/frameData'
+import { incomingTargetZone, perceivesAttack } from '@black-whale/clash/nenCombat/aiReads'
+import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+import { hiddenByTerrain } from '@black-whale/clash/terrainSight'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 // Only an already requested relay can intervene. Guard consumes ordinary aura,
 // can fail and cannot hold the team slot past the regular approach deadline.

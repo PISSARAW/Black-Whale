@@ -1,5 +1,5 @@
 import { relationKey, relative } from './order'
-import { readableEvent } from '../../eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { measurements } from './measurements'
 import { canonQueries } from './canonQueries'
 import { queries } from './queries'

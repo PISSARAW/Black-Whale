@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { HumanAnimationLayer } from '$lib/tour/humanAnimation'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
 import { block, orb, paint, windowBetween, type CueFrame, type EffectBuilder } from './effectParts'
 
 export const galleryFake: EffectBuilder = ({ group }) => {

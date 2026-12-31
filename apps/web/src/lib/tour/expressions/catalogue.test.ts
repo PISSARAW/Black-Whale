@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { Group } from 'three'
-import { EXPRESSION_CATALOGUE, EXPRESSION_FAMILIES, expressionDefinition } from './catalogue'
-import { EXPRESSION_CONTROLS, EXPRESSION_REST } from './types'
+import {
+  EXPRESSION_CATALOGUE,
+  EXPRESSION_FAMILIES,
+  expressionDefinition,
+} from '@black-whale/scene-kit/tour/expressions/catalogue'
+import { EXPRESSION_CONTROLS, EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
 import {
   expressionEnvelope,
   registerExpressionOwner,
@@ -9,7 +13,7 @@ import {
   sampleHumanExpression,
   setFrameExpression,
   setHumanExpression,
-} from './expressionPlayer'
+} from '@black-whale/scene-kit/tour/expressions/expressionPlayer'
 
 const cue = { id: 'colere/furieux', fade: 0 }
 describe('complete expression catalogue', () => {

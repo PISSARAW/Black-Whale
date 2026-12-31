@@ -4,19 +4,19 @@
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
   import FightVictoryOverlay from '$lib/components/fighting/FightVictoryOverlay.svelte'
-  import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
+  import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
   import {
     CHROLLO_TURN,
     CHROLLO_USE,
     CHROLLO_BOOKMARK,
     CHROLLO_SECONDARY,
-  } from '$lib/fighting/chrolloBook'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { triggerHatsu } from '$lib/fighting/hatsu'
-  import { performHunterInterview } from '$lib/fighting/skillHunterAcquisition'
+  } from '@black-whale/clash/chrolloBook'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { triggerHatsu } from '@black-whale/clash/hatsu'
+  import { performHunterInterview } from '@black-whale/clash/skillHunterAcquisition'
   import { createVictoryPlayback } from '$lib/fighting/victory/playback'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
 
   type Mode =
     | 'book'
@@ -97,14 +97,7 @@
       [place]: { ...initial[place], x: 18, aura: 100, facing: 1 },
       [other]: { ...initial[other], x: 23, aura: 100, facing: -1 },
     }
-    if (mode === 'copy' || mode === 'puppet') s = close(page(s, 'gallery-fake', place), place)
-    if (mode === 'puppet') {
-      s = frames(performArsenalCommand(s, place, { action: 'history-use', target: other }), 19)
-      s = page(s, 'order-stamp', place)
-    }
-    if (mode === 'appearance') s = close(page(s, 'convert-hands', place), place)
-    if (mode === 'cloth') s = close(page(s, 'fun-fun-cloth', place), place)
-    if (mode === 'fish') s = page(s, 'indoor-fish', place)
+    s = prepareBook(s, mode, place)
     if (mode === 'control') s = frames(move(s, CHROLLO_TURN, place), 20)
     if (mode === 'detonation' || mode === 'decisive') {
       s = frames(move(s, CHROLLO_USE, place), 50)
@@ -141,9 +134,7 @@
     else if (selected === 'appearance')
       state = performArsenalCommand(state, side, { action: 'history-shape-swap' })
     else {
-      const target =
-        selected === 'puppet' ? state.battlefield?.entities.find((e) => e.copy)?.id : other
-      state = performArsenalCommand(state, side, { action: 'history-use', target })
+      useHistory(other)
     }
     playback.observe(state)
     await tick()
@@ -189,6 +180,23 @@
     clearInterval(interval)
     Scene.prototype.onAfterRender = previousAfterRender
   })
+  function prepareBook(s: FightState, mode: Mode, place: FightSide) {
+    const other = place === 'player' ? 'opponent' : 'player'
+    if (mode === 'copy' || mode === 'puppet') s = close(page(s, 'gallery-fake', place), place)
+    if (mode === 'puppet') {
+      s = frames(performArsenalCommand(s, place, { action: 'history-use', target: other }), 19)
+      s = page(s, 'order-stamp', place)
+    }
+    if (mode === 'appearance') s = close(page(s, 'convert-hands', place), place)
+    if (mode === 'cloth') s = close(page(s, 'fun-fun-cloth', place), place)
+    if (mode === 'fish') s = page(s, 'indoor-fish', place)
+    return s
+  }
+  function useHistory(other: FightSide) {
+    const target =
+      selected === 'puppet' ? state.battlefield?.entities.find((e) => e.copy)?.id : other
+    state = performArsenalCommand(state, side, { action: 'history-use', target })
+  }
 </script>
 
 <main>

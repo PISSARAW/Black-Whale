@@ -1,5 +1,5 @@
-import type { CommandFailure } from './commandFailure'
-import type { CommandFeedback } from './commandFeedback'
+import type { CommandFailure } from '@black-whale/clash/commandFailure'
+import type { CommandFeedback } from '@black-whale/clash/commandFeedback'
 
 const FAILURES: Record<CommandFailure, readonly [string, string]> = {
   phase: [

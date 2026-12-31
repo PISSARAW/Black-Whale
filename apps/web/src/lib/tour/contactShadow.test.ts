@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import type { ShaderMaterial } from 'three'
-import { CONTACT_LIFT, CONTACT_STRENGTH, contactShadow } from './contactShadow'
+import {
+  CONTACT_LIFT,
+  CONTACT_STRENGTH,
+  contactShadow,
+} from '@black-whale/scene-kit/tour/contactShadow'
 
 describe('contact shadow', () => {
   it('multiplies the floor rather than painting over it', () => {

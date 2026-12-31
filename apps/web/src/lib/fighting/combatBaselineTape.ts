@@ -1,12 +1,12 @@
 import { applyReplayCommand } from './fightReplayCommands'
-import { tickFight } from './engine'
-import { unpackReplayInput } from './fightReplayInput'
+import { tickFight } from '@black-whale/clash/engine'
+import { unpackReplayInput } from '@black-whale/clash/fightReplayInput'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import type { FightReplay, ReplayCommand, ReplayPacket } from './fightReplayTypes'
-import type { FightImpact, FightSide, FightState } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { FightReplay, ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightImpact, FightSide, FightState } from '@black-whale/clash/types'
 
 export interface BaselineContact extends FightImpact {
   frame: number

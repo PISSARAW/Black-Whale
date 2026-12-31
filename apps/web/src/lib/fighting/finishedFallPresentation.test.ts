@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { createFinishedFallPresentation } from './finishedFallPresentation'
-import { createFightState, nextFightRound } from './fightState'
-import { performMove, tickFight } from './engine'
-import { advanceAirborne } from './fighterMovement'
-import { fightReplayHash } from './fightReplayHash'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { createFightState, nextFightRound } from '@black-whale/clash/fightState'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { advanceAirborne } from '@black-whale/clash/fighterMovement'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function airborneKnockout(side: FightSide, velocityY = 35): FightState {
   const base = createFightState('kurapika', 'hisoka', { mode: 'versus-local' })

@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack } from './engine'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
 import { applyPvpCommand } from './pvp/commands'
-import { privatePvpState } from './pvp/view'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { executeReplayPacket } from './fightReplayCommands'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
-import type { ReplayPacket } from './fightReplayTypes'
-import type { FightState } from './types'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 function recordedDuel(far = false) {
   const base = beginFight(

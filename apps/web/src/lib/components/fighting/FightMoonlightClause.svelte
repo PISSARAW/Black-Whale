@@ -1,6 +1,6 @@
 <script lang="ts">
   import { moonlightClauseText } from '$lib/fighting/moonlightClauseText'
-  import type { MoonlightClauseId } from '$lib/fighting/moonlightClauses'
+  import type { MoonlightClauseId } from '@black-whale/clash/moonlightClauses'
 
   export let clause: MoonlightClauseId
   export let language: 'fr' | 'en'

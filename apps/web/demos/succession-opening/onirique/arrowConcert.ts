@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { pictureWidth as width, pictureHeight as height } from './pictureSize'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { surfaces } from '../../fighting-tserriednich-hisoka/stage'
 import { box, flat } from '../stage'
 import {

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { Group, Vector3 } from 'three'
-import { keepHumanJoint } from './humanJointLimits'
-import { reachHumanLimb } from './humanLimbReach'
+import { keepHumanJoint } from '@black-whale/scene-kit/tour/humanJointLimits'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 
 it('keeps the equivalent shoulder rotation across the Euler wrap', () => {
   const shoulder = new Group()

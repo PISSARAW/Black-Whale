@@ -1,6 +1,6 @@
 import { buildVillage } from './aube-v515-buildVillage.js'
 import { villageMorning } from './aube-v515-villageMorning.js'
-import { bend } from './terrain.ts'
+import { bend } from '../../src/lib/scenery/kurta/terrain.ts'
 const cache = new WeakMap(),
   { PI, sin, cos } = Math
 function props(T, world, t) {

@@ -1,23 +1,29 @@
-import { recoveryCounter } from '../recoveryCounterAction'
-import { personalApplicationReady } from '../nenApplicationRange'
-import { nenComboDecision, nenPhysicalOpener } from '../nenComboDecision'
-import { focusCommand } from '../nenFocusCommand'
-import { aiMoveInRange } from '../movesetAi'
-import { recoveryPunishOptions } from '../recoveryPunish'
-import { personalTacticalPlan } from '../nenTacticalIntent'
-import { comboChoices } from '../comboChoices'
-import { canAct } from '../fightActorState'
-import { canStartFighterAttack } from '../fighterAttacks'
-import { canUseMovesetMove, moveForSlot } from '../movesets'
-import { packReplayInput } from '../fightReplayInput'
-import { seesCombatBody } from '../fightCounterplay'
-import type { FighterMove } from '../movesetTypes'
-import type { ReplayCommand } from '../fightReplayTypes'
-import type { FightInput, FightSide, FightState, MoveAction, MoveSlot } from '../types'
-import type { TacticalPlan } from './protocol'
+import { recoveryCounter } from '@black-whale/clash/recoveryCounterAction'
+import { personalApplicationReady } from '@black-whale/clash/nenApplicationRange'
+import { nenComboDecision, nenPhysicalOpener } from '@black-whale/clash/nenComboDecision'
+import { focusCommand } from '@black-whale/clash/nenFocusCommand'
+import { aiMoveInRange } from '@black-whale/clash/movesetAi'
+import { recoveryPunishOptions } from '@black-whale/clash/recoveryPunish'
+import { personalTacticalPlan } from '@black-whale/clash/nenTacticalIntent'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { canAct } from '@black-whale/clash/fightActorState'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { seesCombatBody } from '@black-whale/clash/fightCounterplay'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import type {
+  FightInput,
+  FightSide,
+  FightState,
+  MoveAction,
+  MoveSlot,
+} from '@black-whale/clash/types'
+import type { TacticalPlan } from '@black-whale/clash/qwen/protocol'
 import { reflexInput } from './reflexes'
 import { plannedUtility } from './utilities'
-import type { ArsenalCommand } from '../retrospectiveTypes'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 export interface FastDecision {
   input: FightInput

@@ -1,13 +1,13 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { createFight } from '../engine'
-import { FIGHTING_ROSTER } from '../roster'
-import { buildFightFigure, fightFigureKey } from '../fighterFigure'
-import { fightReplayHash } from '../fightReplayHash'
-import { wardrobePalette, wardrobeProfile } from './wardrobe'
-import { defaultPreferences } from './collection'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { wardrobePalette, wardrobeProfile } from '@black-whale/clash/presentation/wardrobe'
+import { defaultPreferences } from '@black-whale/clash/presentation/collection'
 import { presentedFigures } from './figures'
-import { humanProfile } from '$lib/tour/humanProfiles'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 function geometry(root: THREE.Object3D) {
   const meshes: unknown[] = []

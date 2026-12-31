@@ -9,8 +9,8 @@ import {
   buildTserriednichApartmentDetails,
   TSERRIEDNICH_PRIVATE_SPACES,
 } from './tserriednichApartmentView'
-import type { Structure } from './types'
-import type { Space } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export const TSERRIEDNICH_ROOM_1004 = 'tier-1-royal-residential-sector-room-1004'
 export const TSERRIEDNICH_LIVING = 'tier-1-royal-residential-sector-room-1004-living'

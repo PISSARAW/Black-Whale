@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { shisoMarketGate } from '../geography'
+import { shisoMarketGate } from '@black-whale/island-kit/geography'
 import { shisoMarketPier, shisoMarketPosts } from '../shisoTrailEntry'
-import { offset } from '../placeLayout'
-import { atlasKit } from './atlasKit'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { groundPaving } from './pavedApproach'
 import { groundHeight, seededRandom, worldPoint } from './terrainSurface'
 

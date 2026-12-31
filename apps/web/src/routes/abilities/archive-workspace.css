@@ -1,0 +1,292 @@
+.bw-workspace.ability-archive {
+  --panel-pad: clamp(16px, 2.1vw, 26px);
+  --neutral: light-dark(#f3f5f8, #222f3e);
+  --accent-ink: light-dark(#182537, #f3f6fa);
+  & .bw-landscape img {
+    height: 125%;
+    object-position: 88% bottom;
+  }
+  &.earth .bw-landscape img {
+    height: min(114%, 104vw);
+    object-position: center;
+  }
+  &.scenic .bw-landscape img {
+    height: 100%;
+    object-position: center;
+  }
+  &.earth.scenic .bw-landscape img {
+    height: min(98%, 99vw);
+  }
+  & button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  & .archive-deck {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: clamp(0px, 100svh - var(--header-height) - 164px, 660px);
+    container-type: inline-size;
+  }
+  & .archive-list {
+    width: min(48.6%, 580px);
+    padding: 17px var(--panel-pad) 9px;
+    align-self: flex-start;
+  }
+  & .paper-heading,
+  .archive-filters,
+  .power-row,
+  .pick-power,
+  .archive-pager,
+  .detail-back,
+  .compare-actions,
+  .action-line,
+  .meter,
+  .stolen,
+  .power-status {
+    display: flex;
+    align-items: center;
+  }
+  & .paper-heading {
+    gap: 4px;
+    margin-bottom: 12px;
+    min-height: 38px;
+  }
+  & .paper-heading h1 {
+    flex: 1;
+    font-size: clamp(20px, 2.28vw, 26px);
+    font-weight: 690;
+    letter-spacing: -0.8px;
+  }
+  & .compare-toggle,
+  .detail-back button {
+    min-height: 40px;
+    padding: 0 6px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    gap: 6px;
+  }
+  & .fold-list {
+    margin-inline-end: -9px;
+  }
+  & .archive-filters {
+    gap: 7px;
+    min-height: 36px;
+    margin-bottom: 11px;
+  }
+  & .archive-filters label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--neutral);
+    border-radius: 24px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    min-width: 0;
+    position: relative;
+  }
+  & .archive-filters label:focus-within {
+    outline: 2px solid var(--blue);
+  }
+  & .archive-filters span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .archive-filters select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  & .archive-filters .bw-small {
+    height: 34px;
+    width: 34px;
+  }
+  & .power-rows {
+    padding-block: 5px;
+    border-block: 1px solid var(--line);
+  }
+  & .power-row {
+    margin-inline: -10px;
+    border-radius: 13px;
+    padding: 0 2px 0 10px;
+  }
+  & .power-row:hover {
+    background: var(--neutral);
+  }
+  & .power-row.chosen {
+    background: light-dark(#e2edff, #2b3c55);
+  }
+  & .chosen strong {
+    color: light-dark(#163d73, #e5f0ff);
+  }
+  & .pick-power {
+    min-width: 0;
+    flex: 1;
+    justify-content: flex-start;
+    gap: 13px;
+    border-radius: 12px;
+    min-height: clamp(65px, 7.8svh, 74px);
+    padding: 7px 0;
+  }
+  & .pick-power:hover {
+    background: transparent;
+  }
+  & .power-face {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    width: 39px;
+    height: 39px;
+    background: var(--pale);
+    color: var(--blue);
+  }
+  & .power-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transform: scale(1.23);
+    transform-origin: 50% 18%;
+    filter: saturate(0.77);
+  }
+  & .power-face .hisoka {
+    background: #aaa9a1;
+    transform: scale(1.31);
+    transform-origin: 51% top;
+  }
+  & .power-label {
+    min-width: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  & .power-label strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.32;
+    font-weight: 650;
+    letter-spacing: -0.35px;
+  }
+  & .power-label small {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-top: 3px;
+    color: var(--muted);
+  }
+  & .power-label small span {
+    margin-inline: 3px;
+  }
+  & .mark {
+    color: var(--blue);
+  }
+  & .mark[aria-pressed='false'] {
+    opacity: 0.47;
+    color: var(--muted);
+  }
+  & .mark:is(:hover, :focus-visible),
+  & .chosen .mark {
+    opacity: 1;
+  }
+  & .archive-pager {
+    min-height: 43px;
+    padding-top: 4px;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-right: -8px;
+  }
+  & .archive-pager span {
+    margin-right: auto;
+  }
+  & .previous svg {
+    transform: rotate(180deg);
+  }
+  & .power-detail {
+    width: min(37%, 420px);
+    overflow: hidden;
+  }
+  & .reopen {
+    align-self: flex-start;
+  }
+  & .recall {
+    max-width: calc(100% - 60px);
+    padding-left: 12px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  & .recall button:last-child {
+    width: 40px;
+  }
+  & .art-wrap,
+  .power-art {
+    position: relative;
+  }
+  & .power-art {
+    min-height: clamp(145px, 14.4vw, 176px);
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(115deg, #344d67, #121d2c 80%);
+  }
+  & .power-art .arena,
+  .still-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    object-position: center 49%;
+    z-index: -2;
+  }
+  & .still-image {
+    background: center / cover no-repeat;
+  }
+  & [data-scene='emperor-time'] .still-image {
+    background-size: 218% auto;
+    background-position: 100% 59%;
+  }
+  & [data-scene='texture-surprise'] .still-image {
+    background-size: 125%;
+    background-position: 50% 77%;
+  }
+  & [data-scene='melody-enchanting-music'] .still-image {
+    background-position: 50% 60%;
+  }
+  & .fighter {
+    position: absolute;
+    height: 132%;
+    width: auto;
+    max-height: none;
+    max-width: none;
+    left: 1%;
+    top: -4%;
+    z-index: -1;
+  }
+  & [data-scene='bungee-gum'] .fighter {
+    height: 142%;
+    transform: scaleX(-1);
+    top: -9%;
+    left: 0;
+  }
+  & [data-scene='skill-hunter'] .fighter {
+    height: 123%;
+    top: -3%;
+  }
+  & [data-scene='chain-jail'] .fighter {
+    height: 136%;
+    top: -7%;
+    left: -3%;
+  }
+  & [data-scene='ripper-cyclotron'] .fighter {
+    height: 147%;
+    top: -8%;
+    left: 4%;
+  }
+}

@@ -1,18 +1,22 @@
-import { combatRouteAction, combatRouteInput, relocatePreparedPaper } from './combatRouteFight'
-import { toggleChrolloBookmark } from './chrolloBook'
-import { attackPhase, hurtboxes } from './frameData'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { setTrainingDummy } from './trainingSession'
-import { packReplayInput } from './fightReplayInput'
-import type { ReplayCommand } from './fightReplayTypes'
+import {
+  combatRouteAction,
+  combatRouteInput,
+  relocatePreparedPaper,
+} from '@black-whale/clash/combatRouteFight'
+import { toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { attackPhase, hurtboxes } from '@black-whale/clash/frameData'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 export type WakeupReaction = 'guard' | 'jab' | 'tech' | 'wait'
 export type WakeupFollowup = 'strike' | 'throw' | 'bait'

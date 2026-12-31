@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { sceneryCameraFrame } from './stageCamera'
 import { biscuitCameraFrame } from './biscuitCamera'
-import { createFightState } from './fightState'
+import { createFightState } from '@black-whale/clash/fightState'
 
 const scenery = { framing: { minimumDistance: 14, lookY: 3 } }
 

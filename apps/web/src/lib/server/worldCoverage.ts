@@ -15,7 +15,7 @@ import { visiblePeople } from './warPeople'
 import { bodyEvidence } from './stateBody'
 import { socialEvidence } from './stateSocial'
 import { worldInformation } from './worldInformation'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 
 type Counts = Map<StateKind, Set<string>>
 const kinds = Object.keys(statePolicies) as StateKind[]

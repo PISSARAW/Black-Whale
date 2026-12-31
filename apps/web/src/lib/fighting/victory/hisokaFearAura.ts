@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { HISOKA_FEAR_DEATH } from './hisokaFearPanic'
 import type { VictoryContext } from './types'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createHisokaFearAura() {
   const root = new THREE.Group(),

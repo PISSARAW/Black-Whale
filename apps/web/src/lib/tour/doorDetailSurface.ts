@@ -2,7 +2,7 @@ import type { TierPlan } from './blueprint'
 import { floorOf } from './blueprint'
 import { pointInPolygon } from './geometry'
 import { openingHeights } from './openingHeights'
-import type { Doorway, Space, Vec2 } from './types'
+import type { Doorway, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
 
 export interface DoorPlacement {

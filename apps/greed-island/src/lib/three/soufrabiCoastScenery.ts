@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { aspect, type Point } from '../geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import { soufrabiCoastStones } from '../soufrabiApproach'
 import { coastDistance } from '../terrainField'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { groundHeight, oceanLevel, worldPoint } from './terrainSurface'
 
 type Kit = ReturnType<typeof atlasKit>

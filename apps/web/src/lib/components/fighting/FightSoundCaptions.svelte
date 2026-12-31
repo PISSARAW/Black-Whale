@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { newSoundRound } from '$lib/fighting/audio/events'
+  import { newSoundRound } from '@black-whale/clash/audio/events'
   import {
     retainSoundCaptions,
     soundCaptions,
     type SoundCaption,
     type TimedSoundCaption,
   } from '$lib/fighting/audio/soundCaptions'
-  import { saiyuAudioEnabled } from '$lib/fighting/saiyuSenses'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { saiyuAudioEnabled } from '@black-whale/clash/saiyuSenses'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

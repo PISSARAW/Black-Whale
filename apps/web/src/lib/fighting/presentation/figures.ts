@@ -1,7 +1,7 @@
-import type { buildFightFigure, fightFigureKey } from '../fighterFigure'
-import type { ArcadeFighter, FightState, FightSide } from '../types'
-import type { PresentationPreferences } from './collection'
-import { wardrobePalette } from './wardrobe'
+import type { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import type { ArcadeFighter, FightState, FightSide } from '@black-whale/clash/types'
+import type { PresentationPreferences } from '@black-whale/clash/presentation/collection'
+import { wardrobePalette } from '@black-whale/clash/presentation/wardrobe'
 type Build = typeof buildFightFigure
 /** Builders arrive from FightScene's dynamic import; this helper does not eagerly load rigs. */
 export function presentedFigures(options: {

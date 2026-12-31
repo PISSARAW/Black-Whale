@@ -1,29 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera } from 'three'
-import { beginFight, createFight, performMove, performThrow, tickFight } from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData } from './frameData'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performThrow,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
 import { createCombatCameraPhrase } from './combatCameraPhrase'
 import { dominantCameraAccent, REST_CAMERA_ACCENT } from './combatCameraAccent'
 import { createCombatCamera } from './combatCamera'
 import { createCinematicDirector } from './cinematicDirector'
-import { createCombatImpactShake } from './combatImpactShake'
-import { impactPresentation } from './fightImpactPresentation'
+import { createCombatImpactShake } from '@black-whale/clash/combatImpactShake'
+import { impactPresentation } from '@black-whale/clash/fightImpactPresentation'
 import { applyThrowCamera } from './throwCinematicCamera'
-import { confirmedThrow } from './throwCinematic'
-import { fightWorldX } from './fightCoordinates'
-import { FIGHTING_ROSTER } from './roster'
-import { WAKEUP_LESSONS } from './wakeupLessons'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { WAKEUP_LESSONS } from '@black-whale/clash/wakeupLessons'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function nativeChain(id: FighterId, side: FightSide = 'player', air = false) {
-  const rival = WAKEUP_LESSONS.find((x) => x.id === `${id}:wakeup-sweep`)!.wakeup!
-  const base = beginFight(
-    createFight(side === 'player' ? id : rival, side === 'player' ? rival : id, {
-      mode: 'versus-local',
-      formatId: 'knockout',
-    }),
-  )
+  const base = chainMatch(id, side)
   const facing = side === 'player' ? 1 : -1
   let state: FightState = {
     ...base,
@@ -41,12 +46,7 @@ function nativeChain(id: FighterId, side: FightSide = 'player', air = false) {
       state,
       side,
       action: 'light',
-      input: {
-        ...EMPTY_INPUT,
-        jump: air && count === 3,
-        right: !air && count === 3 && facing === 1,
-        left: !air && count === 3 && facing === -1,
-      },
+      input: chainInput(count, air, facing),
     })
     trace.push(state)
     for (let tick = 0; tick < 105 && (state.impact?.comboHits ?? 0) < count; tick++) {
@@ -245,3 +245,22 @@ it('hands a throw back to the updated combat frame instead of its entrance frame
   expect(camera.position.distanceTo(position)).toBeLessThan(0.001)
   expect(camera.quaternion.angleTo(rotation)).toBeLessThan(0.001)
 })
+
+function chainInput(count: number, air: boolean, facing: number) {
+  return {
+    ...EMPTY_INPUT,
+    jump: air && count === 3,
+    right: !air && count === 3 && facing === 1,
+    left: !air && count === 3 && facing === -1,
+  }
+}
+function chainMatch(id: FighterId, side: FightSide) {
+  const rival = WAKEUP_LESSONS.find((x) => x.id === `${id}:wakeup-sweep`)!.wakeup!
+  const base = beginFight(
+    createFight(side === 'player' ? id : rival, side === 'player' ? rival : id, {
+      mode: 'versus-local',
+      formatId: 'knockout',
+    }),
+  )
+  return base
+}

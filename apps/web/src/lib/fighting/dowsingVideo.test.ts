@@ -1,24 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight, nextRound } from './engine'
-import { performArsenalCommand, arsenalOptions } from './retrospectiveArsenal'
-import { toggleEmperorTime } from './kurapikaActions'
-import { advanceDowsing } from './dowsingAction'
-import { observePersonalEncounters } from './personalEncounters'
-import { dowsingAi } from './dowsingAi'
-import { speakPaperWords } from './kallutoListening'
-import { deviceEntity, changeDevice } from './physicalDevices'
-import { privatePvpState } from './pvp/view'
+import { beginFight, createFight, tickFight, nextRound } from '@black-whale/clash/engine'
+import { performArsenalCommand, arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { advanceDowsing } from '@black-whale/clash/dowsingAction'
+import { observePersonalEncounters } from '@black-whale/clash/personalEncounters'
+import { dowsingAi } from '@black-whale/clash/dowsingAi'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { deviceEntity, changeDevice } from '@black-whale/clash/physicalDevices'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { applyPvpCommand } from './pvp/commands'
 import { dowsingIndication } from './dowsingPresentation'
-import { fightReplayHash } from './fightReplayHash'
-import { encodeFightSnapshot, decodeFightSnapshot } from './fightReplaySnapshot'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function use(
   state: FightState,
   side: FightSide,
-  action: Parameters<typeof performArsenalCommand>[2]['action'],
-  target?: string,
+  {
+    action,
+    target,
+  }: { action: Parameters<typeof performArsenalCommand>[2]['action']; target?: string },
 ) {
   return performArsenalCommand(state, side, { action, target })
 }
@@ -48,18 +50,21 @@ function filmed(
     player: { ...state.player, x: side === 'player' ? 25 : 60, aura: 100 },
     opponent: { ...state.opponent, x: side === 'player' ? 40 : 75, aura: 100 },
   }
-  state = use(state, side, 'device-record', `${side}:device:camera`)
+  state = use(state, side, { action: 'device-record', target: `${side}:device:camera` })
   state = advance(state)
   state =
     intent === 'free'
       ? speakPaperWords(state, subject, 'Je connais la réponse.')
-      : use(state, subject, intent === 'lie' ? 'statement-lie' : 'statement-sincere', 'identity')
-  state = use(state, side, 'device-watch', `${side}:device:camera`)
+      : use(state, subject, {
+          action: intent === 'lie' ? 'statement-lie' : 'statement-sincere',
+          target: 'identity',
+        })
+  state = use(state, side, { action: 'device-watch', target: `${side}:device:camera` })
   state = toggleEmperorTime(state, side)
   return state
 }
 function read(state: FightState, side: FightSide = 'player') {
-  return use(state, side, 'dowsing-video', '0')
+  return use(state, side, { action: 'dowsing-video', target: '0' })
 }
 
 describe('Dowsing screens a real video with Emperor Time and actual prior familiarity', () => {
@@ -98,7 +103,9 @@ describe('Dowsing screens a real video with Emperor Time and actual prior famili
           ],
         },
       }
-      expect(use(state, side, 'dowsing-video', 'legacy-metadata-camera|1')).toBe(state)
+      expect(
+        use(state, side, { action: 'dowsing-video', target: 'legacy-metadata-camera|1' }),
+      ).toBe(state)
       expect(read(state, side)).toBe(state)
       const legitimate = {
         ...state,
@@ -264,8 +271,8 @@ describe('Dowsing screens a real video with Emperor Time and actual prior famili
   })
   it('records live structured answers, keeps statements voluntary and does not grant Nen to a speaker', () => {
     let state = filmed('player', 'sincere')
-    state = use(state, 'player', 'dowsing-ask', 'in')
-    state = use(state, 'opponent', 'dowsing-answer', 'lie')
+    state = use(state, 'player', { action: 'dowsing-ask', target: 'in' })
+    state = use(state, 'opponent', { action: 'dowsing-answer', target: 'lie' })
     expect(deviceEntity(state, 'player:device:camera')?.device?.words?.at(-1)?.deliberateLie).toBe(
       true,
     )
@@ -276,12 +283,12 @@ describe('Dowsing screens a real video with Emperor Time and actual prior famili
         arsenalSleep: { owner: 'player' as const, cause: 'cookie' as const },
       },
     }
-    expect(use(asleep, 'opponent', 'statement-lie', 'identity')).toBe(asleep)
+    expect(use(asleep, 'opponent', { action: 'statement-lie', target: 'identity' })).toBe(asleep)
     const on = {
       ...state,
       opponent: { ...state.opponent, nen: { ...state.opponent.nen, on: true } },
     }
-    const spoken = use(on, 'opponent', 'statement-sincere', 'nen')
+    const spoken = use(on, 'opponent', { action: 'statement-sincere', target: 'nen' })
     expect(deviceEntity(spoken, 'player:device:camera')?.device?.words?.at(-1)?.text).toContain(
       'on',
     )
@@ -289,19 +296,23 @@ describe('Dowsing screens a real video with Emperor Time and actual prior famili
   })
   it('distinguishes identical words spoken with different intent in the same frame', () => {
     let state = filmed('player', 'free')
-    state = use(state, 'opponent', 'statement-sincere', 'nen')
+    state = use(state, 'opponent', { action: 'statement-sincere', target: 'nen' })
     state = {
       ...state,
       opponent: { ...state.opponent, nen: { ...state.opponent.nen, mode: 'zetsu' } },
     }
-    state = use(state, 'opponent', 'statement-lie', 'nen')
-    state = use(state, 'player', 'device-watch', 'player:device:camera')
+    state = use(state, 'opponent', { action: 'statement-lie', target: 'nen' })
+    state = use(state, 'player', { action: 'device-watch', target: 'player:device:camera' })
     const words = state.player.devicePlayback!.words
     expect(words[1].text).toBe(words[2].text)
     expect(words[1].frame).toBe(words[2].frame)
     expect(words[1].sampleId).not.toBe(words[2].sampleId)
-    expect(use(state, 'player', 'dowsing-video', '1').player.dowsingReading?.swings).toBe(false)
-    expect(use(state, 'player', 'dowsing-video', '2').player.dowsingReading?.swings).toBe(true)
+    expect(
+      use(state, 'player', { action: 'dowsing-video', target: '1' }).player.dowsingReading?.swings,
+    ).toBe(false)
+    expect(
+      use(state, 'player', { action: 'dowsing-video', target: '2' }).player.dowsingReading?.swings,
+    ).toBe(true)
   })
   it('does not give a chain-only thief Emperor Time, and enforces a real Judgment violation', () => {
     const state = filmed()

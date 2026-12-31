@@ -16,7 +16,7 @@ function attempt(profile, fixture, path) {
   main.innerHTML = fixture
   document.body.append(main)
   const button = main.querySelector('button')
-  const app = mount(Effects, { target: document.body })
+  const app = mount(Effects, { target: document.body, props: { surface: nenSurface(path) } })
   activeHatsu.set(profile)
   flushSync()
   const event = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 8, clientY: 8 })
@@ -50,7 +50,7 @@ function sequence(kind, exercise) {
   const main = document.createElement('main')
   main.innerHTML = fixtures.slice(0, 3).join('')
   document.body.append(main)
-  const app = mount(Effects, { target: document.body })
+  const app = mount(Effects, { target: document.body, props: { surface: 'map' } })
   activeHatsu.set(HATSU_PROFILES.find((p) => p.kind === kind))
   flushSync()
   const buttons = [...main.querySelectorAll('button')]

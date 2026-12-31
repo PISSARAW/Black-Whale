@@ -34,7 +34,7 @@ test('Arena audio starts from a gesture and follows a rush into range', async ({
   const html = page.locator('html')
   await expect(html).not.toHaveAttribute('data-breath', 'yes')
   await enter.click()
-  await expect(page.locator('canvas')).toBeVisible({ timeout: 45000 })
+  await expect(page.locator('canvas[aria-label][tabindex="0"]')).toBeVisible({ timeout: 45000 })
   await expect(html).toHaveAttribute('data-room', 'yes')
   await expect(html).not.toHaveAttribute('data-duel-note', 'yes')
   if (isMobile) await page.getByRole('button', { name: /Rush/ }).tap()

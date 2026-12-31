@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 /** Board counts and timber hues interpret the bare wooden top in chapter 377. */
 export function centralVIPTableLayout(size: readonly [number, number]) {

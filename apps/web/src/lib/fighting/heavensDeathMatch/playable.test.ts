@@ -1,15 +1,15 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from '../engine'
-import { FIXED_STEP } from '../fightClock'
-import { createFightEnvironment } from '../fightEnvironment'
-import { EMPTY_INPUT, type FightState } from '../types'
-import { DEATH_MATCH_BEATS } from './acts'
-import { frontierBeat } from './chrolloPlan/phases'
-import { REFEREE_ID } from './chrolloPlan/world'
-import { decideHisokaInHall } from './hisokaPlan/hallTactics'
-import { replayDeathMatch, scriptBefore } from './script'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { DEATH_MATCH_BEATS } from '@black-whale/clash/heavensDeathMatch/acts'
+import { frontierBeat } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/phases'
+import { REFEREE_ID } from '@black-whale/clash/heavensDeathMatch/chrolloPlan/world'
+import { decideHisokaInHall } from '@black-whale/clash/heavensDeathMatch/hisokaPlan/hallTactics'
+import { replayDeathMatch, scriptBefore } from '@black-whale/clash/heavensDeathMatch/script'
 import { historicalEnvironment } from './historicalSetup'
-import { DEATH_MATCH_FORMAT } from './loadout'
+import { DEATH_MATCH_FORMAT } from '@black-whale/clash/heavensDeathMatch/loadout'
 
 function playableFight() {
   const environment = historicalEnvironment(createFightEnvironment(), { playMode: 'semi-free' })
@@ -80,23 +80,26 @@ it.each([
   ({ holdFrom, lightAt }) => {
     let state = playableFight()
     let counterLanded = false
-    for (let frame = 0; frame < 60 * 240 && state.phase === 'fighting'; frame += 1) {
-      if (frame === lightAt) {
-        state = performMove({ state, side: 'player', action: 'light', input: EMPTY_INPUT })
-      }
-      const before = state
-      state = tick(state, frame >= holdFrom)
-      expect(state.opponent.chrolloBook).toBe(state.deathMatch?.chrollo.book)
-      if (
-        !before.deathMatch?.scenario.done.includes('double-head-counter') &&
-        state.deathMatch?.scenario.done.includes('double-head-counter')
-      ) {
-        counterLanded = true
-        expect(state.opponent.health).toBeLessThan(before.opponent.health)
-        expect(state.opponent.hitStun).toBeGreaterThan(0)
-        expect(state.impact?.position.z).toBeDefined()
+    const playUntilVerdict = () => {
+      for (let frame = 0; frame < 60 * 240 && state.phase === 'fighting'; frame += 1) {
+        if (frame === lightAt) {
+          state = performMove({ state, side: 'player', action: 'light', input: EMPTY_INPUT })
+        }
+        const before = state
+        state = tick(state, frame >= holdFrom)
+        expect(state.opponent.chrolloBook).toBe(state.deathMatch?.chrollo.book)
+        if (
+          !before.deathMatch?.scenario.done.includes('double-head-counter') &&
+          state.deathMatch?.scenario.done.includes('double-head-counter')
+        ) {
+          counterLanded = true
+          expect(state.opponent.health).toBeLessThan(before.opponent.health)
+          expect(state.opponent.hitStun).toBeGreaterThan(0)
+          expect(state.impact?.position.z).toBeDefined()
+        }
       }
     }
+    playUntilVerdict()
     expect(counterLanded).toBe(true)
     const scenario = state.deathMatch?.scenario
     expect(scenario?.done, `Last beat: ${scenario?.done.at(-1)}`).toEqual(

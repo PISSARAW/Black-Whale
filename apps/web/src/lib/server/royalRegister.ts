@@ -1,5 +1,5 @@
 import { readDataFile } from './data-files'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import type { Locale } from '$lib/i18n/config'
 
 // Registered households, in order of marriage. This is the official family tree,

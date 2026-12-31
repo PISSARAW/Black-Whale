@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
 import type { TourDetailTag } from './detailTag'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 
 export const ROOM_3101_LIVING = 'tier-3-residential-room-3101-living'
 export const ROOM_3101_BATHROOM = 'tier-3-residential-room-3101-bathroom'

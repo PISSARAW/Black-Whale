@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { floorOf, type TierPlan } from '../../tour/blueprint'
-import type { Space } from '../../tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { Visitor } from './arrival'
 import type { Point } from './metres'
 import { stairMesh, stairProfile } from './shipStairs'

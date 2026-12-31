@@ -4,12 +4,12 @@
     createFighterFacing,
     trackFightOpponent,
     updateFighterFacing,
-  } from '$lib/fighting/fighterFacing'
+  } from '@black-whale/clash/fighterFacing'
   import { MODEL_POSES, avatarPoseProgress } from '$lib/fighting/fighterAvatarPose'
   import { snapshotFighterPreview } from '$lib/fighting/fighterPreviewSnapshot'
-  import { fightMove } from '$lib/fighting/fightMoves'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { ArcadeFighter, FighterPose } from '$lib/fighting/types'
+  import { fightMove } from '@black-whale/clash/fightMoves'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { ArcadeFighter, FighterPose } from '@black-whale/clash/types'
   import { onMount } from 'svelte'
 
   export let fighter: ArcadeFighter
@@ -47,9 +47,9 @@
         const THREE = await import('three')
         const [{ buildFightFigure }, { fightBodyMotion }, { disposeMountedVisitHatsu }] =
           await Promise.all([
-            import('$lib/fighting/fighterFigure'),
-            import('$lib/fighting/fightBodyMotion'),
-            import('$lib/fighting/visitHatsuModel'),
+            import('@black-whale/clash/fighterFigure'),
+            import('@black-whale/clash/fightBodyMotion'),
+            import('@black-whale/clash/visitHatsuModel'),
           ])
         if (disposed || !canvas) return
 

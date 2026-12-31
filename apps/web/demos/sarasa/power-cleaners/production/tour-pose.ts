@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { reachHumanLimb } from '../../../../src/lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 
 type Point = [number, number, number?]
 type Side = 'left' | 'right'

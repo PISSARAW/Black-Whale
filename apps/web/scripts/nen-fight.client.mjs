@@ -1,9 +1,9 @@
 const ineffective = new Set()
 import { mount, unmount, flushSync } from 'svelte'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import { createFight, beginFight, performAuraAttack } from '$lib/fighting/engine'
-import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-import { arsenalOptions, validArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { createFight, beginFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { arsenalOptions, validArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import Panel from '$lib/components/fighting/FightRetrospectiveArsenal.svelte'
 const resources =
   'cameras hostages corpses animals birds plants objects flutes needles rooms devices writing spirits people musse-history paper documents maps'.split(
@@ -22,6 +22,11 @@ function run(state, side, command) {
     throw Error('Invalid aura ' + command.action)
   return next
 }
+function validateSelection(selected, side, command) {
+  if (selected?.side !== side || JSON.stringify(selected.command) !== JSON.stringify(command))
+    throw Error('Wrong command ' + command.action)
+}
+
 function exercise(state, paused) {
   let count = 0
   const log = []
@@ -45,8 +50,7 @@ function exercise(state, paused) {
       const selected = log.pop()
       if (button.disabled && selected) throw Error('Disabled command')
       if (!button.disabled) {
-        if (selected?.side !== side || JSON.stringify(selected.command) !== JSON.stringify(command))
-          throw Error('Wrong command ' + command.action)
+        validateSelection(selected, side, command)
         run(state, side, selected.command)
       }
       count++

@@ -3,7 +3,7 @@
   import { get } from 'svelte/store'
   import FightSolo from '$lib/components/fighting/FightSolo.svelte'
   import { createSoloController } from '$lib/fighting/solo/controller'
-  import { EMPTY_INPUT, type FightInput, type MoveAction } from '$lib/fighting/types'
+  import { EMPTY_INPUT, type FightInput, type MoveAction } from '@black-whale/clash/types'
   const controller = createSoloController()
   let language: 'fr' | 'en' = 'fr'
   export async function advance(count: number, input: Partial<FightInput> = {}) {

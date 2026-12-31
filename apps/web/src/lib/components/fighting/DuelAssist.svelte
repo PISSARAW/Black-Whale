@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { comboChoices } from '$lib/fighting/comboChoices'
+  import { comboChoices } from '@black-whale/clash/comboChoices'
   import { duelPreferences, loadPreferences } from '$lib/fighting/duelPreferences'
   import { vibrate } from '$lib/fighting/duelReview'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let touch: boolean

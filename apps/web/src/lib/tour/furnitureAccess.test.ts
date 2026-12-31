@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildShip } from './blueprint'
 import { blocksTheFloor, distanceToBoundary, pointInPolygon, structureFootprint } from './geometry'
 import { VISITOR_RADIUS } from './navigation'
-import type { Doorway, Polygon, Space, Structure, Vec2 } from './types'
+import type { Doorway, Polygon, Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const STEP = 0.4
 const FURNITURE = new Set(['counter', 'table', 'bed', 'seat', 'cabinet', 'basin', 'lifeboat'])
@@ -25,16 +25,19 @@ function walkableGrid(space: Space, furniture: Structure[]) {
   const byPosition = new Map<string, number>()
   const key = (x: number, z: number) => `${x.toFixed(3)},${z.toFixed(3)}`
 
-  for (let x = Math.ceil(box.x0 / STEP) * STEP; x <= box.x1; x += STEP) {
-    for (let z = Math.ceil(box.z0 / STEP) * STEP; z <= box.z1; z += STEP) {
-      const point: Vec2 = [x, z]
-      if (!pointInPolygon(point, space.footprint)) continue
-      if (distanceToBoundary(point, space.footprint) < VISITOR_RADIUS) continue
-      if (furniture.some((structure) => blocked(point, structure))) continue
-      byPosition.set(key(x, z), points.length)
-      points.push(point)
+  const sampleFloor = () => {
+    for (let x = Math.ceil(box.x0 / STEP) * STEP; x <= box.x1; x += STEP) {
+      for (let z = Math.ceil(box.z0 / STEP) * STEP; z <= box.z1; z += STEP) {
+        const point: Vec2 = [x, z]
+        if (!pointInPolygon(point, space.footprint)) continue
+        if (distanceToBoundary(point, space.footprint) < VISITOR_RADIUS) continue
+        if (furniture.some((structure) => blocked(point, structure))) continue
+        byPosition.set(key(x, z), points.length)
+        points.push(point)
+      }
     }
   }
+  sampleFloor()
 
   const component = Array(points.length).fill(-1)
   let nextComponent = 0
@@ -57,12 +60,11 @@ function walkableGrid(space: Space, furniture: Structure[]) {
       ]) {
         const neighbour = byPosition.get(key(x + dx * STEP, z + dz * STEP))
         if (neighbour === undefined || component[neighbour] !== -1) continue
-        if (
+        const crossesCorner = () =>
           dx &&
           dz &&
           (!byPosition.has(key(x + dx * STEP, z)) || !byPosition.has(key(x, z + dz * STEP)))
-        )
-          continue
+        if (crossesCorner()) continue
         component[neighbour] = nextComponent
         queue.push(neighbour)
       }
@@ -87,20 +89,23 @@ describe('furniture circulation throughout the ship', () => {
         const accesses = plan.doorways
           .filter(({ a, b }) => a === space.id || b === space.id)
           .map(midpoint)
-        for (const link of ship.links) {
-          if (link.from === space.id) accesses.push(link.at)
-          if (link.to === space.id) {
-            const arrival = link.atTo ?? link.at
-            // Some inter-deck links only author their departure coordinate;
-            // the transition chooses a target spawn instead of reusing a
-            // coordinate from the other deck's frame.
-            if (
-              pointInPolygon(arrival, space.footprint) ||
-              distanceToBoundary(arrival, space.footprint) < 2
-            )
-              accesses.push(arrival)
+        const appendDeckLinks = () => {
+          for (const link of ship.links) {
+            if (link.from === space.id) accesses.push(link.at)
+            if (link.to === space.id) {
+              const arrival = link.atTo ?? link.at
+              // Some inter-deck links only author their departure coordinate;
+              // the transition chooses a target spawn instead of reusing a
+              // coordinate from the other deck's frame.
+              if (
+                pointInPolygon(arrival, space.footprint) ||
+                distanceToBoundary(arrival, space.footprint) < 2
+              )
+                accesses.push(arrival)
+            }
           }
         }
+        appendDeckLinks()
         if (!accesses.length) continue
 
         const furniture = plan.structures.filter(
@@ -114,19 +119,22 @@ describe('furniture circulation throughout the ship', () => {
         const grid = walkableGrid(space, furniture)
         const accessComponents = new Set<number>()
         let missingAccess = false
-        for (const access of accesses) {
-          let nearest = -1
-          let distance = 2
-          for (let index = 0; index < grid.points.length; index += 1) {
-            const [x, z] = grid.points[index]
-            const candidate = Math.hypot(x - access[0], z - access[1])
-            if (candidate >= distance) continue
-            distance = candidate
-            nearest = index
+        const checkEntrances = () => {
+          for (const access of accesses) {
+            let nearest = -1
+            let distance = 2
+            for (let index = 0; index < grid.points.length; index += 1) {
+              const [x, z] = grid.points[index]
+              const candidate = Math.hypot(x - access[0], z - access[1])
+              if (candidate >= distance) continue
+              distance = candidate
+              nearest = index
+            }
+            if (nearest >= 0) accessComponents.add(grid.component[nearest])
+            else missingAccess = true
           }
-          if (nearest >= 0) accessComponents.add(grid.component[nearest])
-          else missingAccess = true
         }
+        checkEntrances()
         if (missingAccess || accessComponents.size > 1) failures.push(`${plan.tier.id}/${space.id}`)
       }
     }

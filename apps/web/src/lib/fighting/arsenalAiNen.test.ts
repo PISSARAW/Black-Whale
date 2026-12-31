@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { performOpponentArsenalMove } from './arsenalAiNen'
-import { moveForSlot } from './movesets'
-import { KO_COST, forceZetsu } from './nen'
-import { attackAuraCost } from './fightAttackCost'
-import { canSwearOn, opponentWantsOn } from './onTechnique'
-import type { FighterId, FightState, MoveSlot } from './types'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performOpponentArsenalMove } from '@black-whale/clash/arsenalAiNen'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { KO_COST, forceZetsu } from '@black-whale/clash/nen'
+import { attackAuraCost } from '@black-whale/clash/fightAttackCost'
+import { canSwearOn, opponentWantsOn } from '@black-whale/clash/onTechnique'
+import type { FighterId, FightState, MoveSlot } from '@black-whale/clash/types'
 
 function duel(id: FighterId): FightState {
   const state = beginFight(createFight('franklin', id, { mode: 'versus-ai' }))

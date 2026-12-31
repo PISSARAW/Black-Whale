@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { createBaselineTape } from '../combatBaselineTape'
-import { createFight } from '../engine'
-import { packReplayInput } from '../fightReplayInput'
+import { createFight } from '@black-whale/clash/engine'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
 import { createReplayRecorder } from '../fightReplayRecorder'
-import { EMPTY_INPUT } from '../types'
-import type { FightInput } from '../types'
-import type { ReplayPacket } from '../fightReplayTypes'
-import { withKameos } from './state'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type { FightInput } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import { withKameos } from '@black-whale/clash/kameos/state'
 
 const pack = (input: FightInput) => packReplayInput(input)
 

@@ -4,7 +4,7 @@ import {
   TOUR_CAMERA_TRACE_ATTRIBUTE,
   type TourCameraSample,
 } from '../../apps/web/src/lib/components/tour/TourCameraTrace'
-import { LOOK_SENSITIVITY } from '../../apps/web/src/lib/tour/sceneOptics'
+import { LOOK_SENSITIVITY } from '../../packages/scene-kit/src/tour/sceneOptics'
 
 interface WalkTarget {
   label: string

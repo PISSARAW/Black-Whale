@@ -3,7 +3,7 @@ import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
 import { princeBedPalette, princeNumberOf } from './princeBedroomBed'
 import { appearanceOf } from './roomAppearance'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 
 interface BedroomContext {
   into: BanquetDetailBuilder

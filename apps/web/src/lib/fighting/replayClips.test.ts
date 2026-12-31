@@ -5,8 +5,8 @@ import { coachFixtureReplay } from '../../../ui-tests/fighting-coach/scenarios'
 import { createReplayCoachScan } from './replayCoach'
 import { createFightReplayController } from './fightReplayController'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { fightReplayHash } from './fightReplayHash'
-import type { FightSide } from './types'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { FightSide } from '@black-whale/clash/types'
 
 function analyse(side: FightSide, batch: number, highGuard = true) {
   const { replay } = coachFixtureReplay({ side, batch, highGuard })

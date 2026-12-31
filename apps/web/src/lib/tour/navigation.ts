@@ -20,7 +20,7 @@ export {
  * through an opening, you can walk through it.
  */
 import { EPSILON, closestPointOnSegment } from './geometry'
-import type { Link, Tier, Vec2, WallSegment } from './types'
+import type { Link, Tier, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { isCasinoSpiralLink } from './casinoSpiralLayout'
 import { CASINO_APPROACH } from './casinoLayout'
 

@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { selectedGumLink } from './bungeeNetwork'
-import { addChrolloPage } from './chrolloBook'
-import { prepareCombatRoute, type CombatRouteSetup } from './combatRouteSetup'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { canAct } from './fightActorState'
-import { attackData, INPUT_BUFFER_FRAMES } from './frameData'
+import { selectedGumLink } from '@black-whale/clash/bungeeNetwork'
+import { addChrolloPage } from '@black-whale/clash/chrolloBook'
+import { prepareCombatRoute, type CombatRouteSetup } from '@black-whale/clash/combatRouteSetup'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { canAct } from '@black-whale/clash/fightActorState'
+import { attackData, INPUT_BUFFER_FRAMES } from '@black-whale/clash/frameData'
 import {
   EMPTY_INPUT,
   type FighterId,
   type FightInput,
   type FightState,
   type MoveAction,
-} from './types'
-import { FIGHTING_ROSTER } from './roster'
-import { airRecoveryAvailable } from './airRecovery'
+} from '@black-whale/clash/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { airRecoveryAvailable } from '@black-whale/clash/airRecovery'
 import { createPursuitRecoveryCues } from './pursuitRecoveryPresentation'
-import { pursuitRecoveryPose } from './pursuitRecoveryPose'
+import { pursuitRecoveryPose } from '@black-whale/clash/pursuitRecoveryPose'
 
 function duel(
   id: FighterId,

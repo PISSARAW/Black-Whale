@@ -1,15 +1,15 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
-  import { beginFight, createFight, tickFight } from '$lib/fighting/engine'
-  import { performEasterEgg } from '$lib/fighting/easterEggs'
-  import { easterEggPreviewOpponent } from '$lib/fighting/easterEggSecrets'
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+  import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+  import { performEasterEgg } from '@black-whale/clash/easterEggs'
+  import { easterEggPreviewOpponent } from '@black-whale/clash/easterEggSecrets'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
   import {
     easterEggDefinition,
     type EasterEggFighter,
     type EasterEggSlot,
-  } from '$lib/fighting/easterEggCatalogue'
+  } from '@black-whale/clash/easterEggCatalogue'
   import {
     defaultEasterEggPreferences,
     readEasterEggPreferences,
@@ -21,7 +21,7 @@
     type FightInput,
     type FightSide,
     type FightState,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
 
   let state = fresh('hisoka')
   let preferences = defaultEasterEggPreferences()

@@ -1,5 +1,5 @@
 import type { FightPad } from '../fightGamepad'
-import type { FightInput } from '../types'
+import type { FightInput } from '@black-whale/clash/types'
 const held = (pad: FightPad, button: number) => Boolean(pad.buttons[button]?.pressed)
 const directions = [12, 13, 14, 15] as const
 const tools = ['en', 'conceal', 'shu', 'gyo'] as const

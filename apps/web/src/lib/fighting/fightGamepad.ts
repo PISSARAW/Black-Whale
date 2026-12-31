@@ -6,7 +6,12 @@ import {
   RIGHT_STICK_ACTIONS,
   type RightStickLayout,
 } from './directFightGamepad'
-import { EMPTY_INPUT, type FightInput, type FightSide, type MoveAction } from './types'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type MoveAction,
+} from '@black-whale/clash/types'
 
 export interface FightPad {
   index: number

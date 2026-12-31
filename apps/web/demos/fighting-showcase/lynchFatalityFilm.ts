@@ -1,11 +1,12 @@
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { askLynchQuestion } from '../../src/lib/fighting/lynchAction'
-import { privateLynchReplies } from '../../src/lib/fighting/lynchInterrogation'
-import { lynchTargetConscious } from '../../src/lib/fighting/lynchRules'
-import { performAuraAttack } from '../../src/lib/fighting/engine'
+import { askLynchQuestion } from '@black-whale/clash/lynchAction'
+import { privateLynchReplies } from '@black-whale/clash/lynchInterrogation'
+import { lynchTargetConscious } from '@black-whale/clash/lynchRules'
+import { performAuraAttack } from '@black-whale/clash/engine'
 import { LYNCH_DURATION, LYNCH_TIMING } from '../../src/lib/fighting/victory/lynchTiming'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function interrogate(f: ContinuousDirector, side: FightSide) {
   const other = side === 'player' ? 'opponent' : 'player'
@@ -28,14 +29,14 @@ function interrogate(f: ContinuousDirector, side: FightSide) {
 export function createLynchFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hisoka',
-    stageId = options.stageId ?? 'vip-casino'
-  const loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('lynch', options, {
+    target: 'hisoka',
+    stageId: 'vip-casino',
+  })
   f.cut({
-    player: side === 'player' ? 'lynch' : target,
-    opponent: side === 'player' ? target : 'lynch',
+    player,
+    opponent,
     stageId,
     gap: 5,
     title: 'LYNCH',
@@ -45,11 +46,7 @@ export function createLynchFilm(
   })
   f.advance()
   const answers = interrogate(f, side)
-  for (let i = 0; f.state.phase === 'fighting' && i < 60; i++) {
-    f.until(() => f.free(side) && f.free(loser), 300)
-    f.close(side, 5)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 60, gap: 5, wait: 300 })
   const privateAnswers = privateLynchReplies(f.state).length === 0
   const noReplyAfterKo = privateLynchReplies(f.state, side).every((r) => r.frame < f.state.frame)
   if (f.state.winner !== side || f.state[loser].health !== 0 || !privateAnswers || !noReplyAfterKo)

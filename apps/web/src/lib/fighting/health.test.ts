@@ -1,10 +1,17 @@
-import { CATS_NAME_FRAMES } from './camillaCat'
+import { CATS_NAME_FRAMES } from '@black-whale/clash/camillaCat'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack, performMove, tickFight } from './engine'
-import { finishFight } from './combatVerdict'
-import { camillaHatsu } from './hatsu/camilla'
-import { healthBars, healthPercent } from './health'
-import { EMPTY_INPUT } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { finishFight } from '@black-whale/clash/combatVerdict'
+import { camillaHatsu } from '@black-whale/clash/hatsu/camilla'
+import { healthBars, healthPercent } from '@black-whale/clash/health'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('multiple life bars', () => {
   it.each(['arcade', 'knockout'] as const)('starts %s with three full bars', (formatId) => {

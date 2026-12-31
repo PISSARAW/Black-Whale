@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import type { RihanPose } from './rihanPose'
 import type { RihanPlan } from './rihanPlan'
 import { RIHAN_TIMING } from './rihanPlan'
-import { ease, disposeVictoryObject } from './resources'
+import { ease, disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 /** Two fictional counter-designs for this film, distinct from the attested smoke-eater. */
 export function createRihanCreature() {

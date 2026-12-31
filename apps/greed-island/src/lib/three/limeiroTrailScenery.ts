@@ -1,6 +1,6 @@
-import type { Point } from '../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { limeiroTrailCart } from '../limeiroApproach'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { worldPoint } from './terrainSurface'
 
 function cart(point: Point) {

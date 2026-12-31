@@ -1,4 +1,4 @@
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { box, marker } from './chart'
 import type { Stage } from './journeyReader'
 

@@ -1,7 +1,7 @@
-import { REPLAY_RULESET } from '../fightReplayTypes'
-import type { SoloSave, SoloRun, SoloMode } from './types'
+import { REPLAY_RULESET } from '@black-whale/clash/fightReplayTypes'
+import type { SoloSave, SoloRun, SoloMode } from '@black-whale/clash/solo/types'
 import { readSoloSave } from './validation'
-import { encounterIds } from './catalogue'
+import { encounterIds } from '@black-whale/clash/solo/catalogue'
 export const SOLO_STORAGE = 'black-whale:clash:solo:1'
 export const emptySoloSave = (): SoloSave => ({
   version: 1,

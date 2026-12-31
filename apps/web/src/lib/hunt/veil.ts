@@ -19,7 +19,7 @@ import { ECHO_LASTS, type Echoes } from './feedback'
 import type { NenState } from './nen/states'
 import { KO_WINDUP } from './duel/ko'
 import type { DuelState } from './duel/state'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type CueKind =
   /** A sweep of the player's own, going out. */

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { LittleEyeScreen } from '$lib/fighting/littleEyeTypes'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import type { LittleEyeScreen } from '@black-whale/clash/littleEyeTypes'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   export let screen: LittleEyeScreen | undefined
   export let language: 'fr' | 'en'
 </script>

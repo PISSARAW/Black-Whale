@@ -1,4 +1,4 @@
-import { openFrame } from './duelStep/frame'
+import { openFrame } from '@black-whale/clash/duelStep/frame'
 import { createTeamFight, startTeamFight, requestTeamAssist, tickTeamFight } from './teamMatch'
 import { teamLivingForView } from './teams/status'
 import { describe, expect, it } from 'vitest'
@@ -9,12 +9,12 @@ import {
   performMove,
   performThrow,
   tickFight,
-} from './engine'
-import { performArenaAction } from './arenaActions'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { canAct, canGuard } from './fightActorState'
-import { toggleEmperorTime } from './kurapikaActions'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { performArenaAction } from '@black-whale/clash/arenaActions'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { canAct, canGuard } from '@black-whale/clash/fightActorState'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 function scene(opponent: FighterId = 'chrollo'): FightState {
   const state = createFight('hisoka', opponent, {

@@ -1,5 +1,5 @@
 import { ConeGeometry, Vector3 } from 'three'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 function quills(tint: string) {
   const coat = atlasKit()

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { combatReducer, initialCombatState } from '../combat/reducer'
 import type { CombatState } from '../combat/types'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { reconcileWalk } from './walkSync'
 
 function harness(initial: CombatState) {

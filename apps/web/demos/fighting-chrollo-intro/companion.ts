@@ -4,7 +4,7 @@ import {
   createVisitHatsuModel,
   type VisitHatsuKind,
   type VisitHatsuModel,
-} from '../../src/lib/fighting/visitHatsuModel'
+} from '@black-whale/clash/visitHatsuModel'
 import type { Segment } from './reel'
 
 /**

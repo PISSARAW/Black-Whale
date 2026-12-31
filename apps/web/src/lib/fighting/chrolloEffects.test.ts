@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createChrolloEffectScene } from './chrolloEffectScene'
-import { buildFightFigure } from './fighterFigure'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { CHROLLO_TURN } from './chrolloBook'
-import { defaultFightComfort } from './fightComfort'
+import { createChrolloEffectScene } from '@black-whale/clash/chrolloEffectScene'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { CHROLLO_TURN } from '@black-whale/clash/chrolloBook'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
 import { createVictoryRenderer } from './victory/renderer'
 import { selectVictory } from './victory/catalogue'
-import type { FightSide } from './types'
+import type { FightSide } from '@black-whale/clash/types'
 
 function setup() {
   const state = beginFight(createFight('chrollo', 'illumi', { mode: 'versus-local' }))

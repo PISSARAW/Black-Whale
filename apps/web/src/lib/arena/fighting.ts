@@ -1,9 +1,9 @@
-import { FIGHTING_ROSTER, fighterDefinition } from '../fighting/roster'
-import { moveForSlot } from '../fighting/movesets'
-import type { FighterId, MoveAction, MoveSlot } from '../fighting/types'
+import { FIGHTING_ROSTER, fighterDefinition } from '@black-whale/clash/roster'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FighterId, MoveAction, MoveSlot } from '@black-whale/clash/types'
 import type { BodyZone, CombatAction, CombatSide } from '../combat/types'
 import { arenaMoveSlot, type ArenaDirection } from './moveSlot'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { strikeTarget } from './controls'
 import { arenaFrameReadout } from './training'
 

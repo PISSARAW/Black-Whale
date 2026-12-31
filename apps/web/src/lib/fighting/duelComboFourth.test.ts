@@ -1,70 +1,12 @@
+import { command, playWithRecovery as play, tick } from './duelComboPlayback'
 import { describe, expect, it } from 'vitest'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
-import { combatRouteAction, combatRouteInput, createCombatRouteFight } from './combatRouteFight'
-import { performMove, tickFight } from './engine'
-import { canStartFighterAttack } from './fighterAttacks'
-import { moveForSlot } from './movesets'
-import { comboChoices } from './comboChoices'
-import { SENSE_BITS } from './saiyuSenses'
-import { recoveryFinishReady, recoveryFinishStep } from './combatRouteContacts'
-import { EMPTY_INPUT, type FightState, type MoveSlot } from './types'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
+import { createCombatRouteFight } from '@black-whale/clash/combatRouteFight'
+import { performMove } from '@black-whale/clash/engine'
+import { comboChoices } from '@black-whale/clash/comboChoices'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
 
 const FIGHTERS = ['saiyu', 'bonolenov', 'hinrigh', 'mizaistom'] as const
-function tick(state: FightState, guard = Boolean(state.impact)) {
-  return tickFight(state, EMPTY_INPUT, {
-    dt: 1 / 60,
-    ai: false,
-    opponentInput: { ...EMPTY_INPUT, guard },
-  })
-}
-function command(state: FightState, slot: MoveSlot) {
-  return performMove({
-    state,
-    side: 'player',
-    action: combatRouteAction(slot),
-    input: combatRouteInput(slot, state.player.facing),
-  })
-}
-function play(id: string, options: { initial?: FightState; steps?: number } = {}) {
-  const route = combatRoute(id)
-  let state = options.initial ?? createCombatRouteFight(route)
-  let spent = 0
-  const timings: number[] = []
-  for (const [step, slot] of route.moves.slice(0, options.steps ?? route.moves.length).entries()) {
-    const move = moveForSlot(route.fighter, slot)!
-    const recovery = recoveryFinishStep(route, step)
-    for (let i = 0; i < 120 && !readyForCommand(state, move, recovery); i++) state = tick(state)
-    const before = state.player.aura
-    const started = state.frame
-    state = command(state, slot)
-    spent += before - state.player.aura
-    expect(state.player.attack?.moveId).toBe(move.id)
-    const hits = recovery ? 1 : step + 1
-    for (let i = 0; i < 120 && state.opponent.comboHits !== hits; i++)
-      state = tick(state, !recovery && Boolean(state.impact))
-    expect(state.opponent.comboHits).toBe(hits)
-    expect(state.impact?.blocked).toBe(false)
-    timings.push(state.frame - started)
-  }
-  return {
-    state,
-    spent,
-    timings,
-    damage: state.opponent.comboDamage,
-    distance: Math.abs(state.player.x - state.opponent.x),
-  }
-}
-
-function readyForCommand(
-  state: FightState,
-  move: NonNullable<ReturnType<typeof moveForSlot>>,
-  recovery: boolean,
-): boolean {
-  return (
-    (!recovery || recoveryFinishReady(state)) &&
-    canStartFighterAttack(state.player, move.kind, move.id)
-  )
-}
 
 describe.each(FIGHTERS)('%s conversion choices', (fighter) => {
   it('offers eight routes and distinct free sweep and carry outcomes', () => {

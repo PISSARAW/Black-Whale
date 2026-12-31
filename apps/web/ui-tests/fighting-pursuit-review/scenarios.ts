@@ -1,30 +1,21 @@
-import { airRecoveryAvailable } from '$lib/fighting/airRecovery'
-import { prepareCombatRoute } from '$lib/fighting/combatRouteSetup'
-import { beginFight, createFight, performMove, tickFight } from '$lib/fighting/engine'
-import { attackData, INPUT_BUFFER_FRAMES } from '$lib/fighting/frameData'
-import { HANZO_PROJECTION_STARTUP } from '$lib/fighting/hanzoProjection'
-import { EMPTY_INPUT, type FightState, type FightInput, type MoveAction } from '$lib/fighting/types'
+import { airRecoveryAvailable } from '@black-whale/clash/airRecovery'
+import { prepareCombatRoute } from '@black-whale/clash/combatRouteSetup'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { attackData, INPUT_BUFFER_FRAMES } from '@black-whale/clash/frameData'
+import { HANZO_PROJECTION_STARTUP } from '@black-whale/clash/hanzoProjection'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightInput,
+  type MoveAction,
+} from '@black-whale/clash/types'
 
 export type PursuitReviewId = 'centre' | 'coin' | 'hanzo' | 'kurapika'
 
 export function pursuitReview(id: PursuitReviewId) {
   const corner = id === 'coin' || id === 'hanzo'
   const fighter = id === 'hanzo' || id === 'kurapika' ? id : 'hisoka'
-  const defender = fighter === 'kurapika' ? 'hisoka' : 'kurapika'
-  const start = beginFight(createFight(fighter, defender, { mode: 'versus-local' }))
-  const initial = {
-    ...start,
-    player: { ...start.player, x: fighter === 'hanzo' ? 76 : 44, aura: 100 },
-    opponent: { ...start.opponent, x: fighter === 'hanzo' ? 93 : 50 },
-  }
-  const prepared = prepare(initial)
-  const states: FightState[] = [
-    {
-      ...prepared,
-      player: { ...prepared.player, x: corner ? 87 : 44 },
-      opponent: { ...prepared.opponent, x: corner ? 93 : 50 },
-    },
-  ]
+  const states = initialPursuit(fighter, corner)
   const command = launch(states)
   const launchFrame = states.length - 1
   const offset = fighter === 'hisoka' ? 10 : 0
@@ -82,10 +73,7 @@ export function followPursuit(
   action: MoveAction = 'special',
 ) {
   const origin = states.at(-1)!
-  const { startup, active } = attackData(origin.player.attack!.kind, origin.player)
-  const earliest = action === 'light' ? 2 - INPUT_BUFFER_FRAMES : 2
-  const cancelFrame = startup + active + Math.max(offset, earliest)
-  playUntil(states, 60, (state) => (state.player.attack?.frame ?? 0) >= cancelFrame)
+  waitForCancel(states, offset, action)
   let current = tap(states.at(-1)!, action, { right: true })
   states[states.length - 1] = current
   let opening = -1
@@ -105,4 +93,31 @@ export function followPursuit(
       return { opening, contact: states.length - 1, winner: current.impact?.attacker }
   }
   return null
+}
+
+function initialPursuit(fighter: 'hanzo' | 'kurapika' | 'hisoka', corner: boolean) {
+  const defender = fighter === 'kurapika' ? 'hisoka' : 'kurapika'
+  const start = beginFight(createFight(fighter, defender, { mode: 'versus-local' }))
+  const initial = {
+    ...start,
+    player: { ...start.player, x: fighter === 'hanzo' ? 76 : 44, aura: 100 },
+    opponent: { ...start.opponent, x: fighter === 'hanzo' ? 93 : 50 },
+  }
+  const prepared = prepare(initial)
+  const states: FightState[] = [
+    {
+      ...prepared,
+      player: { ...prepared.player, x: corner ? 87 : 44 },
+      opponent: { ...prepared.opponent, x: corner ? 93 : 50 },
+    },
+  ]
+  return states
+}
+
+function waitForCancel(states: FightState[], offset: number, action: MoveAction) {
+  const origin = states.at(-1)!
+  const { startup, active } = attackData(origin.player.attack!.kind, origin.player)
+  const earliest = action === 'light' ? 2 - INPUT_BUFFER_FRAMES : 2
+  const cancelFrame = startup + active + Math.max(offset, earliest)
+  playUntil(states, 60, (state) => (state.player.attack?.frame ?? 0) >= cancelFrame)
 }

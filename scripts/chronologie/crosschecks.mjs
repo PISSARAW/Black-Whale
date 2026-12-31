@@ -328,6 +328,10 @@ export function crosscheck(rows) {
     397,
   )
   for (const r of cohort) assert(r.recheck && r.recheck.sources.length, r.id)
+  normalizeAuditRoutes(rows, effective)
+  linkAuditPeers(rows)
+}
+function normalizeAuditRoutes(rows, effective) {
   for (const r of rows.values()) {
     const m = effective(r)
     assert(r.lo <= m.lo && m.lo <= m.hi && m.hi <= r.hi, r.id)
@@ -342,6 +346,9 @@ export function crosscheck(rows) {
       })
     }
   }
+}
+
+function linkAuditPeers(rows) {
   for (const r of [...rows.values()].filter((r) => r.audit)) {
     const audit = r.audit
     audit.peers = []

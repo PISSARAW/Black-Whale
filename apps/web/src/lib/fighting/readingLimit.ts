@@ -1,6 +1,6 @@
-import { KAMEO_IDS, isKameoId, kameoDefinition } from './kameos/catalogue'
-import type { FightState, FighterId } from './types'
-import type { FightEnvironment } from './fightEnvironment'
+import { KAMEO_IDS, isKameoId, kameoDefinition } from '@black-whale/clash/kameos/catalogue'
+import type { FightState, FighterId } from '@black-whale/clash/types'
+import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
 import type { PvpSetup } from './pvp/types'
 
 export type ReadableFighters = readonly FighterId[] | null

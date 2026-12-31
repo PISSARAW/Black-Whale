@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store'
 
-import { outputBus } from '../output'
+import { outputBus } from '@black-whale/scene-kit/audio/output'
 import {
   applyMuffle,
   BAR,
@@ -12,7 +12,7 @@ import {
   setThemeGraph,
   themeGraph,
   voice,
-} from './mixer'
+} from '@black-whale/scene-kit/audio/ambient/mixer'
 
 /**
  * The voyage theme is synthesised rather than streamed: a Hunter × Hunter (2011)

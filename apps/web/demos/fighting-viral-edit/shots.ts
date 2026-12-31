@@ -1,8 +1,8 @@
 import { recordRoutes, type Route } from '../fighting-signature-flow/routes'
 import { chainShots, type Shot, type SpanRule } from '../fighting-signature-flow/chain'
 import { naturalCamera, fitDistances, type Placed } from '../fighting-signature-flow/timeline'
-import { tickFight } from '../../src/lib/fighting/engine'
-import { EMPTY_INPUT, type FightState } from '../../src/lib/fighting/types'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 /** 150 BPM at 30 fps: a beat is 12 frames, a bar 48. */
 export const BEAT = 12

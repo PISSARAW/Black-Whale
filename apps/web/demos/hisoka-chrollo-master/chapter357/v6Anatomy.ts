@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { GUM_PROSTHESIS_COLOUR } from '$lib/fighting/gumProsthesisAppearance'
-import { flat } from '../set'
+import { GUM_PROSTHESIS_COLOUR } from '@black-whale/clash/gumProsthesisAppearance'
+import { flat } from '../../../src/lib/scenery/arena/set'
 import type { Insert357 } from './types'
 import { pumpAt } from './powerTiming'
 

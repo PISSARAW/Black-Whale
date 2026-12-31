@@ -1,7 +1,7 @@
 <script lang="ts">
   import { link } from '$lib/i18n'
   import { tick } from 'svelte'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import { facets, kinds, modes, moment, type Mode, type Kind, type Edge, type Shot } from './score'
   import type { Desk } from './desk.svelte'
   import Portrait from '../../theories/workspace/Portrait.svelte'

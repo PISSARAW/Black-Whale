@@ -2,9 +2,9 @@
   import FightReplayReview from './FightReplayReview.svelte'
   import type { ReplayReviewActions } from '$lib/fighting/fightReplayReview'
   import type { FightReplayController } from '$lib/fighting/fightReplayController'
-  import { MAX_REPLAY_BYTES } from '$lib/fighting/fightReplayTypes'
-  import type { SavedFightReplay } from '$lib/fighting/fightReplayTypes'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { MAX_REPLAY_BYTES } from '@black-whale/clash/fightReplayTypes'
+  import type { SavedFightReplay } from '@black-whale/clash/fightReplayTypes'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   export let replays: FightReplayController
   export let language: 'fr' | 'en'
   export let expanded = false

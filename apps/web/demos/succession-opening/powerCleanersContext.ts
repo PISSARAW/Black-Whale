@@ -1,10 +1,10 @@
 import * as T from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanHandRig } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { humanProfile } from '$lib/tour/humanProfiles'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { box, cameraTrack, child, flat, interior, receiveLight, stage } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 
 const warmWood = 0x56403b
 const stageHeight = 0.24

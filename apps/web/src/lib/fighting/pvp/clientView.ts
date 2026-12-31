@@ -1,5 +1,5 @@
-import { decodeFightSnapshot } from '../fightReplaySnapshot'
-import { fightReplayHash } from '../fightReplayHash'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { pvpConfigHash } from './config'
 import { PVP_RULESET, type PvpView } from './types'
 

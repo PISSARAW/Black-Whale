@@ -1,7 +1,7 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
 import { split } from '../fighting-chrollo-intro/script'
-import type { FightStageId } from '../../src/lib/fighting/stages'
-import type { FighterId } from '../../src/lib/fighting/types'
+import type { FightStageId } from '@black-whale/clash/stages'
+import type { FighterId } from '@black-whale/clash/types'
 import type { NenSegment, NenTopic } from '../fighting-nen-explained/chapters'
 import { curses, finishAndFilm, type Windows } from './films'
 

@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { floorOf, type TierPlan } from './blueprint'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const OBSERVATION_DECK = 'tier-3-observation-deck'
 

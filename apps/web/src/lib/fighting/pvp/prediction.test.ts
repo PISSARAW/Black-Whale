@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
-import { fightReplayHash } from '../fightReplayHash'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { decodePvpView } from './client'
-import { pvpSnapshot } from './view'
+import { pvpSnapshot } from '@black-whale/clash/pvp/view'
 import { pvpConfigHash } from './config'
 import { AuthoritativeClashMatch } from './serverMatch'
 import { createPvpPrediction, MAX_PREDICTION_FRAMES } from './prediction'
 import { PVP_RULESET, type PvpView } from './types'
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 
 function session(fighter: FighterId, opponent: FighterId = 'chrollo') {
   let now = 0,

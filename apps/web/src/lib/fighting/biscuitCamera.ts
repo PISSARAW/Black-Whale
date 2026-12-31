@@ -1,5 +1,5 @@
-import { isBiscuitTrueForm } from './biscuitForm'
-import type { FightState } from './types'
+import { isBiscuitTrueForm } from '@black-whale/clash/biscuitForm'
+import type { FightState } from '@black-whale/clash/types'
 
 interface CameraFrame {
   x: number

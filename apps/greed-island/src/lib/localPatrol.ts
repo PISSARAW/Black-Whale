@@ -1,6 +1,6 @@
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import { islandShelter } from './islandShelter'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance, walkable } from './terrain'
 
 export type GroundCheck = (point: Point) => boolean

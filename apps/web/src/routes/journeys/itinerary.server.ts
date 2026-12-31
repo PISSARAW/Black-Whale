@@ -1,5 +1,5 @@
 import { stagingFor } from './staging.server'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { mangaViewById } from '$lib/tour/mangaViews'
 import { writePosition } from '$lib/tour/mapPosition'
 

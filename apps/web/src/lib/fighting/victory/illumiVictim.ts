@@ -4,7 +4,7 @@ import { groundVictoryActor } from './actors'
 import { visibleVictoryBounds } from './bodyBounds'
 import { localToHead } from './pose'
 import { reachCinematicHand } from './arm'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const ILLUMI_IMPLANT = 132
 export const ILLUMI_NEEDLES = [282, 300] as const

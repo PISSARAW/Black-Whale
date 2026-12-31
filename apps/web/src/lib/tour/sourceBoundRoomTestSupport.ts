@@ -7,7 +7,7 @@ import {
   sourceBoundInteriorSurfacePlan,
 } from './sourceBoundInteriorView'
 import { sourceBoundStyleFor, type SourceBoundInteriorStyle } from './sourceBoundInteriorStyles'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 
 const ship = buildShip()
 const sourceKey = (space: Space): string => space.locationId ?? space.id

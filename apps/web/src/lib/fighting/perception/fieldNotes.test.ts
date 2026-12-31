@@ -2,11 +2,14 @@ import FightResources from '../../components/fighting/FightResources.svelte'
 import { expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import FightFieldNotes from '../../components/fighting/FightFieldNotes.svelte'
-import { createFightState } from '../fightState'
-import { advanceOpponentIntel, carryOpponentIntel } from './opponentIntel'
-import { projectFightState } from './stateProjection'
-import { likelyZone } from './fieldNotes'
-import type { FightImpact, FightNenZone } from '../types'
+import { createFightState } from '@black-whale/clash/fightState'
+import {
+  advanceOpponentIntel,
+  carryOpponentIntel,
+} from '@black-whale/clash/perception/opponentIntel'
+import { projectFightState } from '@black-whale/clash/perception/stateProjection'
+import { likelyZone } from '@black-whale/clash/perception/fieldNotes'
+import type { FightImpact, FightNenZone } from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

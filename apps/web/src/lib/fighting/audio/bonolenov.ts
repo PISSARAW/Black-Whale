@@ -1,6 +1,9 @@
-import { bonolenovBodyMoving, bonolenovInstrumentExposed } from '../bonolenovInstrument'
-import type { ArcadeFighter, FightState } from '../types'
-import { continuousVoice, type FightMix } from './mixer'
+import {
+  bonolenovBodyMoving,
+  bonolenovInstrumentExposed,
+} from '@black-whale/clash/bonolenovInstrument'
+import type { ArcadeFighter, FightState } from '@black-whale/clash/types'
+import { continuousVoice, type FightMix } from '@black-whale/clash/audio/mixer'
 
 /** Authored body-instrument phrase, not an anime soundtrack recording. */
 export function bonolenovMusicPhrase(fighter: ArcadeFighter) {

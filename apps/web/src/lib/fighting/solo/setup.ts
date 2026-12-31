@@ -1,9 +1,9 @@
-import { beginFight, createFight, nextRound } from '../engine'
+import { beginFight, createFight, nextRound } from '@black-whale/clash/engine'
 import { createChallengeFight } from '../fightChallenges'
-import { encodeFightSnapshot, decodeFightSnapshot } from '../fightReplaySnapshot'
-import type { FightState } from '../types'
-import { soloEncounter } from './catalogue'
-import type { SoloRun, SoloEncounter } from './types'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import type { FightState } from '@black-whale/clash/types'
+import { soloEncounter } from '@black-whale/clash/solo/catalogue'
+import type { SoloRun, SoloEncounter } from '@black-whale/clash/solo/types'
 
 export const soloMarker = (run: Pick<SoloRun, 'id' | 'index' | 'mode' | 'route'>) => ({
   run: run.id,

@@ -12,10 +12,53 @@ const load = (name) => server.ssrLoadModule(`/src/lib/${name}.ts`)
 try {
   const { startExpedition, restoreExpedition } = await load('island')
   const { storyObjective } = await load('mainStory')
-  const { visitDestination } = await load('worldPassages')
+  const { visitDestination } = await server.ssrLoadModule('@black-whale/island-kit/worldPassages')
   const { digits, lessonLength, lessonProgress, nextBiscuitLesson, playBiscuitTrial } =
     await load('biscuitTraining')
   const { tourCharacters } = await load('tourCharacters')
+
+  function timingInput(book, character, { lesson, beat }) {
+    assert.match(
+      playBiscuitTrial(book, character, {
+        site: lesson.site,
+        id: lesson.id,
+        input: { elapsed: 0 },
+      }),
+      /reprendre/,
+    )
+    const input = {
+      elapsed: (beat.duration * (beat.window[0] + beat.window[1])) / 200,
+      choice: beat.choice,
+      share: beat.share,
+    }
+    if (beat.share !== undefined) {
+      assert.match(
+        playBiscuitTrial(book, character, {
+          site: lesson.site,
+          id: lesson.id,
+          input: {
+            ...input,
+            share: beat.share === 50 ? 0 : 50,
+          },
+        }),
+        /reprendre/,
+      )
+    }
+    if (beat.choice) {
+      assert.match(
+        playBiscuitTrial(book, character, {
+          site: lesson.site,
+          id: lesson.id,
+          input: {
+            ...input,
+            choice: undefined,
+          },
+        }),
+        /reprendre/,
+      )
+    }
+    return input
+  }
 
   function complete(lesson, character, expedition) {
     for (let step = 0; step < lessonLength(lesson); step++) {
@@ -26,45 +69,7 @@ try {
       let input = {}
       switch (lesson.kind) {
         case 'timing':
-          assert.match(
-            playBiscuitTrial(book, character, {
-              site: lesson.site,
-              id: lesson.id,
-              input: { elapsed: 0 },
-            }),
-            /reprendre/,
-          )
-          input = {
-            elapsed: (beat.duration * (beat.window[0] + beat.window[1])) / 200,
-            choice: beat.choice,
-            share: beat.share,
-          }
-          if (beat.share !== undefined) {
-            assert.match(
-              playBiscuitTrial(book, character, {
-                site: lesson.site,
-                id: lesson.id,
-                input: {
-                  ...input,
-                  share: beat.share === 50 ? 0 : 50,
-                },
-              }),
-              /reprendre/,
-            )
-          }
-          if (beat.choice) {
-            assert.match(
-              playBiscuitTrial(book, character, {
-                site: lesson.site,
-                id: lesson.id,
-                input: {
-                  ...input,
-                  choice: undefined,
-                },
-              }),
-              /reprendre/,
-            )
-          }
+          input = timingInput(book, character, { lesson, beat })
           break
         case 'read':
           input = { digit }

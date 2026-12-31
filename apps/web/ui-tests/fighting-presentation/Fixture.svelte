@@ -3,11 +3,11 @@
   import { get } from 'svelte/store'
   import FightPersonalization from '$lib/components/fighting/FightPersonalization.svelte'
   import FightCeremony from '$lib/components/fighting/FightCeremony.svelte'
-  import { createFight } from '$lib/fighting/engine'
+  import { createFight } from '@black-whale/clash/engine'
   import { createSoloController } from '$lib/fighting/solo/controller'
   import { clashPresentation } from '$lib/fighting/presentation/profile'
   import { clashCareer } from '$lib/fighting/career/profile'
-  import { EMPTY_INPUT, type FightInput, type MoveAction } from '$lib/fighting/types'
+  import { EMPTY_INPUT, type FightInput, type MoveAction } from '@black-whale/clash/types'
   let language: 'fr' | 'en' = 'fr'
   let state = createFight('kurapika', 'chrollo')
   export async function english() {

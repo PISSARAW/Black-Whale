@@ -1,4 +1,4 @@
-import type { DoorOverride } from './types'
+import type { DoorOverride } from '@black-whale/scene-kit/tour/types'
 
 export const CINEPLEX_HALL_SPACES = [
   'tier-3-cineplex-entrance-concourse',

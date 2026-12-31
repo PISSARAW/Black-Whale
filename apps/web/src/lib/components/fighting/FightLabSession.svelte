@@ -2,14 +2,14 @@
   import FightVowLab from './FightVowLab.svelte'
   import FightTrainingTools from './FightTrainingTools.svelte'
   import FightCombatReference from './FightCombatReference.svelte'
-  import { setTrainingResources, setTrainingDummy } from '$lib/fighting/trainingSession'
+  import { setTrainingResources, setTrainingDummy } from '@black-whale/clash/trainingSession'
   import {
     toggleTrainingRecording,
     playTrainingRecording,
     setTrainingLoop,
-  } from '$lib/fighting/trainingRecording'
-  import type { TrainingPosition } from '$lib/fighting/trainingTypes'
-  import type { FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/trainingRecording'
+  import type { TrainingPosition } from '@black-whale/clash/trainingTypes'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let paused: boolean

@@ -1,8 +1,8 @@
-import { canHear } from '../melodyRules'
-import { musseCancelsIn } from '../musseWindowUpgrades'
-import { enTargetInside } from '../nenPillars'
-import { senseDeprived } from '../saiyuSenses'
-import type { FightSide, FightState } from '../types'
+import { canHear } from '@black-whale/clash/melodyRules'
+import { musseCancelsIn } from '@black-whale/clash/musseWindowUpgrades'
+import { enTargetInside } from '@black-whale/clash/nenPillars'
+import { senseDeprived } from '@black-whale/clash/saiyuSenses'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export type AnalystSourceId = 'gyo' | 'en' | 'sonar' | 'musse' | 'furykov' | 'melody'
 

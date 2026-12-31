@@ -1,4 +1,4 @@
-import { wolfForestCrossing, type Point } from './geography'
+import { wolfForestCrossing, type Point } from '@black-whale/island-kit/geography'
 import {
   actorHeading,
   clearActorRoute,
@@ -6,7 +6,7 @@ import {
   nearbyActorGround,
   openGround,
 } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance } from './terrain'
 import { wolfTrailTrees } from './wolfTrailTrees'
 

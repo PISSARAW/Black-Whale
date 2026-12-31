@@ -1,7 +1,7 @@
-import type { HumanAnimationLayer } from '$lib/tour/humanAnimation'
-import type { FightPose } from '../fightPose'
-import type { MoveTimeline } from '../keyPoseTimeline'
-import type { KameoSlot } from './types'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { FightPose } from '@black-whale/clash/fightPose'
+import type { MoveTimeline } from '@black-whale/clash/keyPoseTimeline'
+import type { KameoSlot } from '@black-whale/clash/kameos/types'
 import { tubeppaGlassesMotion } from './tubeppaContacts'
 import { supportAnimation, type SupportChoreography } from './supportAnimation'
 

@@ -1,9 +1,9 @@
 import * as T from 'three'
-import { fightStage } from '../stages'
+import { fightStage } from '@black-whale/clash/stages'
 import type { VictoryContext } from './types'
 import type { MizaistomPose } from './mizaistomPose'
 import { MIZAISTOM_TIMING } from './mizaistomTrack'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 /** Ordinary breakaway scenery, present before the warning; never a Nen attack. */
 export function createMizaistomPanel() {

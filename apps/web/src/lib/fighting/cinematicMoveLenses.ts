@@ -1,10 +1,10 @@
-import { moveById } from './movesets'
+import { moveById } from '@black-whale/clash/movesets'
 import { bodyguardShotDetail } from './bodyguardCamera'
 import { needleFaceCamera } from './illumiNeedleCamera'
-import { fighterDefinition } from './roster'
+import { fighterDefinition } from '@black-whale/clash/roster'
 import { rig, prop, node } from './cinematicRules'
-import type { CameraDetail, CameraPart } from './cinematicTypes'
-import type { FightSide, FightState, FighterId } from './types'
+import type { CameraDetail, CameraPart } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState, FighterId } from '@black-whale/clash/types'
 
 /** Physical focus for every selectable fighter; copied attacks use the executed source's lens. */
 export const FIGHTER_CAMERA_PARTS = {

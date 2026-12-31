@@ -1,4 +1,4 @@
-import type { CareerMatch, CareerProfile, FighterTotals } from './types'
+import type { CareerMatch, CareerProfile, FighterTotals } from '@black-whale/clash/career/types'
 import { mergeHistory } from './storage'
 import { rememberOpponentIntel } from './opponentKnowledge'
 

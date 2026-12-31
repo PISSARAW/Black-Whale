@@ -1,4 +1,4 @@
-import type { FightInput } from './types'
+import type { FightInput } from '@black-whale/clash/types'
 type Direction = 'left' | 'right' | 'jump' | 'down'
 interface PadPoint {
   x: number

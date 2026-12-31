@@ -32,6 +32,21 @@ body:has(.ship-workspace .location-panel) .hatsu-dock.on-ship:has(.active-card):
   }
 }
 
+/* In expanded mode the header's Nen launcher needs its own space above the
+   zoom controls, or between search and the exit button on narrow screens. */
+body:has(.ship-workspace.expanded) .hatsu-dock.on-ship:has(.launcher) {
+  bottom: calc(var(--ship-nen-bottom) + 4rem);
+}
+@media (max-width: 760px) {
+  body:has(.ship-workspace.expanded:not(.routing)) .hatsu-dock.on-ship:has(.launcher) {
+    inset: 9px 4rem auto auto;
+  }
+  body:has(.hatsu-dock.on-ship .launcher) .ship-workspace.expanded .ship-toolbar .finder {
+    right: 10rem;
+    width: auto;
+  }
+}
+
 /* Leave the right-hand record and the timeline clear when Nen is idle. */
 body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.panel-open)
   .hatsu-dock.on-ship:has(.launcher) {

@@ -1,8 +1,8 @@
 import { createFightMatchRuntime } from '../../src/lib/fighting/fightMatchRuntime'
 import { initialReplayState } from '../../src/lib/fighting/fightReplayCommands'
-import { unpackReplayInput } from '../../src/lib/fighting/fightReplayInput'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-import type { FightReplay, ReplayPacket } from '../../src/lib/fighting/fightReplayTypes'
+import { unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { FightReplay, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 /** The live command queue, recorder and response diagnostics, driven by the reference inputs. */
 export function createLiveDriver(tape: FightReplay) {

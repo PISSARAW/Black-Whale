@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
-import { reachHumanLimb } from '../../src/lib/tour/humanLimbReach'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { ease, face, performer, type Performer } from './cast'
 import { earpieces } from './concertIntro'
 import { concertRunSet } from './concertRunSet'

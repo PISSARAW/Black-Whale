@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { combatReducer, initialCombatState } from './reducer'
 import { clashAttackFactor, clashDamageFactor, CLASH_KO_COST, CLASH_KO_HOLD } from './clashNen'
 import type { CombatAction, CombatState, FighterState } from './types'
-import type { MoveSlot } from '../fighting/types'
+import type { MoveSlot } from '@black-whale/clash/types'
 
 const setup = {
   playerAt: [0, 0] as const,

@@ -1,6 +1,6 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { COMBAT_FIGHTERS } from '../../src/lib/fighting/combatRoutes'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
 import { buildFilm, filmReport } from './film'
 import { GRID } from './timeline'
 

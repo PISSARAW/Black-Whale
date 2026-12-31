@@ -1,4 +1,4 @@
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 export function vergeFox(index: number) {
   const fox = atlasKit()

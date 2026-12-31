@@ -3,7 +3,7 @@
   import { FIGHT_CHALLENGES } from '$lib/fighting/fightChallenges'
   import { arcadeEncounters } from '$lib/fighting/clashArcade'
   import type { ClashPractice } from '$lib/fighting/clashPractice'
-  import type { FightState, FighterId } from '$lib/fighting/types'
+  import type { FightState, FighterId } from '@black-whale/clash/types'
   export let practice: ClashPractice
   export let state: FightState | null
   export let fighter: FighterId = 'kurapika'

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
-import { humanBlink } from './humanFaceMotion'
-import { fighterDefinition } from '../fighting/roster'
-import type { FighterId } from '../fighting/types'
-import { buildFightFigure } from '../fighting/fighterFigure'
-import { createFightState } from '../fighting/fightState'
-import { fightBodyMotion } from '../fighting/fightBodyMotion'
-import { fightFaceRig } from '../fighting/fightExpressionRig'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanBlink } from '@black-whale/scene-kit/tour/humanFaceMotion'
+import { fighterDefinition } from '@black-whale/clash/roster'
+import type { FighterId } from '@black-whale/clash/types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { fightFaceRig } from '@black-whale/clash/fightExpressionRig'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 function figure(id: FighterId, pose: NonNullable<HumanLook['human']>['pose'] = 'idle') {

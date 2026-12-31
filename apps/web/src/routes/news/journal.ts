@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { Locale } from '$lib/i18n/config'
 import { editions, sections, type Brief, type Section } from './editions'
 

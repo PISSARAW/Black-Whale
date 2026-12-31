@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { activeHitbox, attackData, FIXED_STEP } from './frameData'
-import { BUNGEE_REST_DISTANCE } from './hisokaTechnique'
-import { hatsuFor } from './hatsu'
-import { FIGHTING_ROSTER } from './roster'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { EMPTY_INPUT, type FightSide, type FightState, type MoveSlot } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData, FIXED_STEP } from '@black-whale/clash/frameData'
+import { BUNGEE_REST_DISTANCE } from '@black-whale/clash/hisokaTechnique'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import {
+  EMPTY_INPUT,
+  type FightSide,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 function ready(side: FightSide = 'player', attached = false): FightState {
   const state = beginFight(

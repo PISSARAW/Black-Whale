@@ -1,25 +1,37 @@
 import { describe, expect, it } from 'vitest'
-import { createChrolloBook, toggleChrolloBookmark } from './chrolloBook'
-import { beginFight, createFight, performAuraAttack, performMove } from './engine'
+import { createChrolloBook, toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { beginFight, createFight, performAuraAttack, performMove } from '@black-whale/clash/engine'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { executeReplayPacket } from './fightReplayCommands'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { panelReplayCommand, applyPanelReplay, readPanelReplayCommand } from './fightReplayPanels'
-import { cloneReplayValue, encodeReplay, decodeReplay } from './clashReplayCodec'
-import { replayChanges, applyReplayChanges } from './clashReplayPatch'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_POEMS } from './bashoPoem'
-import { offerMoonlightContract, respondMoonlightContract } from './moonlightContract'
-import { designateBlinkyTarget } from './blinky'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import {
+  panelReplayCommand,
+  applyPanelReplay,
+  readPanelReplayCommand,
+} from '@black-whale/clash/fightReplayPanels'
+import { cloneReplayValue, encodeReplay, decodeReplay } from '@black-whale/clash/clashReplayCodec'
+import { replayChanges, applyReplayChanges } from '@black-whale/clash/clashReplayPatch'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import { BASHO_POEMS } from '@black-whale/clash/bashoPoem'
+import {
+  offerMoonlightContract,
+  respondMoonlightContract,
+} from '@black-whale/clash/moonlightContract'
+import { designateBlinkyTarget } from '@black-whale/clash/blinky'
 import { createChallengeFight } from './fightChallenges'
-import { FIGHTING_ROSTER } from './roster'
-import { FUTURE_PREPARATION_FRAMES } from './parallelFutureTypes'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
-import type { FightReplay } from './fightReplayTypes'
-import { MAX_REPLAY_BYTES, type ReplayPacket } from './fightReplayTypes'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FUTURE_PREPARATION_FRAMES } from '@black-whale/clash/parallelFutureTypes'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
+import { MAX_REPLAY_BYTES, type ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 function recording(initial: FightState) {
   let state = initial

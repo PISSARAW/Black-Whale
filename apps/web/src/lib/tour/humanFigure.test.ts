@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { MeshBasicMaterial, MeshPhysicalMaterial } from 'three'
 import * as THREE from 'three'
 import type { Apparition } from './apparitions'
-import { buildHumanFigure } from './humanFigure'
-import { animateDealerFace } from './dealer'
-import type { HumanAnimationLayer } from './humanAnimation'
-import type { AuraSight } from './auraSight'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import { animateDealerFace } from '@black-whale/scene-kit/tour/dealer'
+import type { HumanAnimationLayer } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { AuraSight } from '@black-whale/scene-kit/tour/auraSight'
 import { auraFor, CALM } from './cast/nen'
 import type { CastMember, CastNenProfile, Post } from './cast/types'
 
@@ -144,13 +144,15 @@ describe('the aura a passenger of the walk is wearing', () => {
   function figureOf(
     role: string,
     situation: Parameters<typeof auraFor>[1],
-    refracts = true,
-    observerSight: AuraSight = 'gyo',
-    nen: CastNenProfile | null = {
-      techniques: [],
-      awakenedFromChapter: null,
-      conduct: { mode: 'ten', concealedWithIn: false, enRadius: null },
-    },
+    {
+      refracts = true,
+      observerSight = 'gyo',
+      nen = {
+        techniques: [],
+        awakenedFromChapter: null,
+        conduct: { mode: 'ten', concealedWithIn: false, enRadius: null },
+      },
+    }: { refracts?: boolean; observerSight?: AuraSight; nen?: CastNenProfile | null } = {},
   ) {
     const member: CastMember = {
       characterId: 'sakata',
@@ -189,10 +191,14 @@ describe('the aura a passenger of the walk is wearing', () => {
   const CASTING = { ...CALM, visitorIn: 'room', visitorCasting: true }
 
   it('lays the standing En of a guard on the floor', () => {
-    const guard = figureOf('Royal Bodyguard for Prince Woble', CALM_ROOM, true, 'gyo', {
-      techniques: ['En'],
-      awakenedFromChapter: null,
-      conduct: { mode: 'ten', concealedWithIn: false, enRadius: 4 },
+    const guard = figureOf('Royal Bodyguard for Prince Woble', CALM_ROOM, {
+      refracts: true,
+      observerSight: 'gyo',
+      nen: {
+        techniques: ['En'],
+        awakenedFromChapter: null,
+        conduct: { mode: 'ten', concealedWithIn: false, enRadius: 4 },
+      },
     })
     expect(guard.root.getObjectByName('nen-en-0')).toBeTruthy()
     expect(guard.root.getObjectByName('nen-en-2')).toBeTruthy()
@@ -200,7 +206,10 @@ describe('the aura a passenger of the walk is wearing', () => {
 
   /** The sweep is the fine grain of an aura: without Gyo, the floor is just a floor. */
   it("keeps a guard's En, Ryu and Gyo out of sight of a visitor not in Gyo", () => {
-    const alarmed = figureOf('Royal Bodyguard for Prince Woble', CASTING, true, 'sight')
+    const alarmed = figureOf('Royal Bodyguard for Prince Woble', CASTING, {
+      refracts: true,
+      observerSight: 'sight',
+    })
     expect(alarmed.root.getObjectByName('nen-en-0')).toBeUndefined()
     expect(alarmed.root.getObjectByName('nen-en-dome')).toBeUndefined()
     expect(alarmed.root.getObjectByName('nen-gyo-left')).toBeUndefined()
@@ -222,16 +231,20 @@ describe('the aura a passenger of the walk is wearing', () => {
   })
 
   it('wraps nothing on a palier that cannot pay for a transmissive material', () => {
-    const figure = figureOf('Nen teacher', CASTING, false)
+    const figure = figureOf('Nen teacher', CASTING, { refracts: false })
     expect(figure.root.getObjectByName('nen-aura-glass')).toBeUndefined()
   })
 
   /** A shimmer around a hidden body would be a detector for Zetsu itself. */
   it('wraps nothing around a body that has put its aura away', () => {
-    const hidden = figureOf('undercover assassin', CASTING, true, 'gyo', {
-      techniques: ['Zetsu'],
-      awakenedFromChapter: null,
-      conduct: { mode: 'zetsu', concealedWithIn: false, enRadius: null },
+    const hidden = figureOf('undercover assassin', CASTING, {
+      refracts: true,
+      observerSight: 'gyo',
+      nen: {
+        techniques: ['Zetsu'],
+        awakenedFromChapter: null,
+        conduct: { mode: 'zetsu', concealedWithIn: false, enRadius: null },
+      },
     })
     expect(hidden.root.getObjectByName('nen-aura-glass')).toBeUndefined()
     expect(hidden.root.getObjectByName('nen-en-0')).toBeUndefined()

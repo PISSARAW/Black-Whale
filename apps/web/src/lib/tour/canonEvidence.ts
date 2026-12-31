@@ -1,7 +1,7 @@
 import type { Mesh, Object3D } from 'three'
 import { detailTagRangesOf, type TourDetailTag } from './detailTag'
 import type { TierRoomView } from './TierView'
-import type { Provenance, Space, Structure } from './types'
+import type { Provenance, Space, Structure } from '@black-whale/scene-kit/tour/types'
 import { structureFootprint } from './geometry'
 
 export const evidenceInk: Record<Provenance, string> = {

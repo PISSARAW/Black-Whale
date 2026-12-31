@@ -1,8 +1,8 @@
 import { Vector3 } from 'three'
 import { createCreatureModel } from '../../bestiary/models'
-import { castById } from '../catalogue'
+import { castById } from '@black-whale/island-kit/cast/catalogue'
 import { applyOvaCreatureWardrobe } from '../ovaCreatureWardrobe'
-import { buildCastHuman } from '../tourModel'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
 import { beam, orb, paint, windowBetween, type EffectBuilder } from './effectParts'
 
 export const goreinuSwapDistance = 0.73

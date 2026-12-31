@@ -2,7 +2,7 @@ import { drawNativeVictoryBody } from './nativeComboBody'
 import { fitBillNativeContact } from './billNativeContact'
 import { nativeVictoryFall } from './nativeFall'
 import { sayirdTrack, sayirdTrackIndex, SAYIRD_FALL } from './sayirdTrack'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import type { VictoryContext } from './types'
 
 export function sayirdCombat(context: VictoryContext) {

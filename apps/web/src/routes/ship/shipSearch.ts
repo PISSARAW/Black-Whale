@@ -9,7 +9,7 @@ import { characterDetails, objectDetails } from '$lib/components/map/markerDetai
 import { mapState } from '$lib/state/mapState.svelte'
 import { regionForLocation } from '$lib/map/mapAssetRegistry'
 import { displayName, eventTitle } from '$lib/utils/displayNames'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { Locale, Messages } from '$lib/i18n'
 import type { ShipController } from './shipController.svelte'
 import type { PageData } from './$types'

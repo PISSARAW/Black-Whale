@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { createReplayCoachScan } from '$lib/fighting/replayCoach'
-  import { GUARD_LABELS } from '$lib/fighting/combatProperties'
+  import { GUARD_LABELS } from '@black-whale/clash/combatProperties'
   import type { ReplayCoachFinding, ReplayCoachReport } from '$lib/fighting/replayCoachTypes'
   import type { FightReplayController } from '$lib/fighting/fightReplayController'
   import type { ReplayReviewActions } from '$lib/fighting/fightReplayReview'
-  import type { FightSide } from '$lib/fighting/types'
+  import type { FightSide } from '@black-whale/clash/types'
   export let replays: FightReplayController
   export let actions: ReplayReviewActions
   export let language: 'fr' | 'en'

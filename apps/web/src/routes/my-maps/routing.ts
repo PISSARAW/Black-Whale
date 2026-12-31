@@ -1,7 +1,7 @@
 import { rankedJourneys } from '$lib/shipRouting'
 import { mapJourney, routeOnDeck } from '$lib/components/map/journey'
 import { routeMetrics } from '$lib/components/ship/routeMetrics'
-import { pointInPolygon } from '$lib/tour/geometry-math'
+import { pointInPolygon } from '@black-whale/scene-kit/tour/geometry-math'
 import type { RouteAtlas } from '$lib/shipRoutes'
 import { isDeck, type Deck, type Layer, type Pin, type Position } from './atlas'
 import { routeStats, type Place } from './places'

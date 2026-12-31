@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera } from 'three'
 import { TourCameraFov } from '../components/tour/TourCameraPlacement'
 import { ACCEL, FRICTION, SPRINT_SPEED, WALK_SPEED, walkStep } from './navigation'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { easeWalkingGround, WalkingCamera } from './walkingCamera'
 
 const frame = {

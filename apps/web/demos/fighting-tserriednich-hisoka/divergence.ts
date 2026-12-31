@@ -1,4 +1,4 @@
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { ease, eyeTarget, filmActor, mix, peak } from './actors'
 import { preparePrediction } from './continuation'
 import before from './continuationCues.json'

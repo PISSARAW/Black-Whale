@@ -6,7 +6,7 @@ import {
   ARMY_SEAT,
   RoyalArmyConferenceSurface,
 } from './royalArmyConferenceDetailSurface'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 /** The simple rectangular, open-backed chairs visible around the committee and in the audience. */
 export function dressConferenceChair(

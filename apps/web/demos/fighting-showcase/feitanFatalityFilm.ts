@@ -16,15 +16,7 @@ export function createFeitanFatalityFilm() {
   for (const side of ['player', 'opponent'] as const)
     f.state[side] = { ...f.state[side], health: 400, maxHealth: 400 }
   f.advance(20)
-  for (let i = 0; i < 9 && f.state.opponent.health > 150; i++) {
-    f.chain('player', i % 2 ? ['lowLight', 'standingHeavy'] : ['standingLight', 'standingHeavy'])
-    if (f.state.player.health > 160) f.chain('opponent', ['standingLight', 'backHeavy'])
-    if (i === 2) f.aerial('player')
-  }
-  for (let i = 0; i < 30 && f.state.opponent.health > 95; i++) {
-    f.close('player')
-    f.hit('player', 'standingLight')
-  }
+  exchangeBlows(f)
   f.recover()
   f.close('player', 7)
   f.ready('player')
@@ -90,5 +82,17 @@ export function createFeitanFatalityFilm() {
         announcementFrame: start + 420,
       },
     },
+  }
+}
+
+function exchangeBlows(f: FeitanFatalityDirector) {
+  for (let i = 0; i < 9 && f.state.opponent.health > 150; i++) {
+    f.chain('player', i % 2 ? ['lowLight', 'standingHeavy'] : ['standingLight', 'standingHeavy'])
+    if (f.state.player.health > 160) f.chain('opponent', ['standingLight', 'backHeavy'])
+    if (i === 2) f.aerial('player')
+  }
+  for (let i = 0; i < 30 && f.state.opponent.health > 95; i++) {
+    f.close('player')
+    f.hit('player', 'standingLight')
   }
 }

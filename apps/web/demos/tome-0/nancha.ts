@@ -1,8 +1,8 @@
-import { shopSet } from './shopSet'
-import { facade, marketSquare } from './marketSquare'
+import { shopSet } from '../../src/lib/scenery/kurta/shopSet'
+import { facade, marketSquare } from '../../src/lib/scenery/kurta/marketSquare'
 import { mount } from './mounts'
 import * as T from 'three'
-import { SetBuilder, wood, ink } from './scenery'
+import { SetBuilder, wood, ink } from '../../src/lib/scenery/kurta/scenery'
 import { castGroup } from './crowd'
 import { actor } from './cast'
 export function square(p: T.Object3D) {
@@ -58,34 +58,38 @@ export function shop(p: T.Object3D, reverse = false, openDoor = false) {
 }
 export function outskirts(p: T.Object3D, ring = false) {
   const b = new SetBuilder()
-  b.block(0xa19760, 0, -0.165, 0, 95, 0.27, 100)
-  b.block(0xb69b77, -1, -0.052, 0, 8.4, 0.103, 88)
-  for (let i = 0; i < 6; i++) facade(p, -5.24, 9 - i * 6, Math.PI / 2, i)
+  b.block(0xa19760, [0, -0.165, 0], { size: [95, 0.27, 100] })
+  b.block(0xb69b77, [-1, -0.052, 0], { size: [8.4, 0.103, 88] })
+  for (let i = 0; i < 6; i++) facade(p, [-5.24, 9 - i * 6], { yaw: Math.PI / 2, index: i })
   for (let i = 0; i < 950; i++) {
     const x = b.rand() * 14 - 4.9,
       z = b.rand() * 42 - 29
-    b.stone(x > 3.1 ? 0x767635 : 0x968363, x, 0.007, z, 0.038 + b.rand() * 0.104, 0.022, 0.088)
+    b.stone(x > 3.1 ? 0x767635 : 0x968363, [x, 0.007, z], {
+      size: [0.038 + b.rand() * 0.104, 0.022, 0.088],
+    })
   }
   for (let j = 0; j < 18; j++)
-    b.stone(
-      j % 2 ? 0x818874 : 0x666f62,
-      -22 + j * 4,
-      -1,
-      -33 - b.rand() * 8,
-      8,
-      4 + b.rand() * 8,
-      8,
-      1,
-    )
+    b.stone(j % 2 ? 0x818874 : 0x666f62, [-22 + j * 4, -1, -33 - b.rand() * 8], {
+      size: [8, 4 + b.rand() * 8, 8],
+      detail: 1,
+    })
   for (let j = 0; j < 19; j++) {
     const z = 8 - j * 2.1
-    b.post(wood, 3.68, 0.56, z, 0.077, 1.12)
-    for (const y of [0.42, 0.91]) b.block(0x8c704a, 3.69, y, z - 1.04, 0.071, 0.105, 2.12)
+    b.post(wood, [3.68, 0.56, z], { radius: 0.077, height: 1.12 })
+    for (const y of [0.42, 0.91])
+      b.block(0x8c704a, [3.69, y, z - 1.04], { size: [0.071, 0.105, 2.12] })
     if (j % 4 === 0) {
-      b.post(wood, 4.52, 2.77, z, 0.089, 5.54)
-      b.block(wood, 4.52, 5.19, z, 1.51, 0.114, 0.117)
+      b.post(wood, [4.52, 2.77, z], { radius: 0.089, height: 5.54 })
+      b.block(wood, [4.52, 5.19, z], { size: [1.51, 0.114, 0.117] })
       for (const s of [-1, 1])
-        b.beam(ink, [4.52 + s * 0.61, 5.3, z], [4.52 + s * 0.61, 5.3, z - 8.4], 0.014)
+        b.beam(
+          ink,
+          [
+            [4.52 + s * 0.61, 5.3, z],
+            [4.52 + s * 0.61, 5.3, z - 8.4],
+          ],
+          0.014,
+        )
     }
   }
   b.mount(p, 'Faubourg · route des collines')

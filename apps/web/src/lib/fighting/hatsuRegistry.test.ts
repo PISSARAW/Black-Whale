@@ -1,17 +1,17 @@
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 
-import { performHunterInterview } from './skillHunterAcquisition'
+import { performHunterInterview } from '@black-whale/clash/skillHunterAcquisition'
 import { describe, expect, it } from 'vitest'
-import { performAttack } from './engine'
+import { performAttack } from '@black-whale/clash/engine'
 import {
   hatsuDamageFactor,
   hatsuDefenceFactor,
   hatsuSourceFor,
   resolveHatsuImpact,
   triggerHatsu,
-} from './hatsu'
+} from '@black-whale/clash/hatsu'
 
-import { hatsuFor } from './hatsu/registry'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
 
 import { advance, closeFight, chrolloStrike } from './hatsuRegistryTestSetup'
 

@@ -7,15 +7,18 @@ import {
   performAttack,
   performMove,
   tickFight,
-} from './engine'
-import { FUTURE_PREPARATION_FRAMES, FUTURE_WINDOW_FRAMES } from './parallelFutureTypes'
-import { fightReplayHash } from './fightReplayHash'
-import { decodeReplay, encodeReplay } from './clashReplayCodec'
-import { privatePvpState } from './pvp/view'
-import { futureVisibleState } from './parallelFuturePresentation'
-import { hatsuAvoidsImpact, triggerHatsu } from './hatsu'
-import { finisherReady, movesetFor } from './movesets'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import {
+  FUTURE_PREPARATION_FRAMES,
+  FUTURE_WINDOW_FRAMES,
+} from '@black-whale/clash/parallelFutureTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { decodeReplay, encodeReplay } from '@black-whale/clash/clashReplayCodec'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import { hatsuAvoidsImpact, triggerHatsu } from '@black-whale/clash/hatsu'
+import { finisherReady, movesetFor } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

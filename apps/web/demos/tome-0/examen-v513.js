@@ -2,7 +2,7 @@ import { animateFamily } from './examen-v513-animateFamily.js'
 import { drawPaper } from './examen-v513-drawPaper.js'
 import { examActing } from './examen-v513-examActing.js'
 import { trunk } from './ajouts-v521.js'
-import { humanHandRig } from '$lib/tour/humanHandRig.ts'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 // The map, workbook and tests share a physical writing surface. Ink and pen use the same path.
 const cache = new WeakMap()
 const { PI, sin, cos } = Math

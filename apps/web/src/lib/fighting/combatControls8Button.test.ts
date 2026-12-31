@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createFightState } from './fightState'
-import { performMove, tickFight } from './engine'
-import { advanceNen, applyAuraContext } from './nen'
-import { resolveContextInput } from './contextInput'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { advanceNen, applyAuraContext } from '@black-whale/clash/nen'
+import { resolveContextInput } from '@black-whale/clash/contextInput'
 import { sampleGamepad, type FightPad } from './fightGamepad'
 import { createCombatChordTracker } from './combatChords'
 import { createKeyboardMapper, defaultBindings } from './fightInputBindings'
@@ -10,7 +10,7 @@ import {
   dispatchPlayerAttackKey,
   resetKeyboardChords,
 } from '../../routes/fighting/fightingKeyboard'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 function pad(buttons: number[] = []): FightPad {
   return {

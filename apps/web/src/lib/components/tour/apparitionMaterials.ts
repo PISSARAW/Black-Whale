@@ -1,6 +1,6 @@
 import { cardFaceSvg } from '$lib/tour/cardArt'
 import { type CardFace } from '$lib/tour/morena'
-import { type AuraGlass } from '$lib/tour/auraRefraction'
+import { type AuraGlass } from '@black-whale/scene-kit/tour/auraRefraction'
 
 export function apparitionMaterials(
   THREE: typeof import('three'),

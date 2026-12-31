@@ -1,7 +1,7 @@
-import { cyclotronContactKeys } from './phinksAnimation'
+import { cyclotronContactKeys } from '@black-whale/clash/phinksAnimation'
 import { ALL_CINEMATIC_RULES } from './cinematicCatalogue'
 import { actorContext, ruleValue } from './cinematicRules'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Only immutable scalar observations are retained: callers may reuse or mutate a preview state. */
 export function cameraSnapshot(state: FightState) {

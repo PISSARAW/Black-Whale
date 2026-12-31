@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHT_JOINTS, type FightPose } from './fightPose'
-import { fightStance } from './fightStance'
-import { FIGHTING_ROSTER } from './roster'
+import { FIGHT_JOINTS, type FightPose } from '@black-whale/clash/fightPose'
+import { fightStance } from '@black-whale/clash/fightStance'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 /** Sum of absolute joint differences between two poses. */
 function distance(a: FightPose, b: FightPose): number {

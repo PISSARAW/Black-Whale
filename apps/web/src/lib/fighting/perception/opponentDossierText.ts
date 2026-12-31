@@ -1,8 +1,8 @@
-import { KAMEO_CATALOGUE } from '../kameos/catalogue'
-import type { KameoId } from '../kameos/types'
-import type { FightSide, FightState } from '../types'
+import { KAMEO_CATALOGUE } from '@black-whale/clash/kameos/catalogue'
+import type { KameoId } from '@black-whale/clash/kameos/types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import type { AuraBracket, OpponentBurstView, OpponentKameoView } from './opponentHudView'
-import type { ObservedCondition } from './opponentIntel'
+import type { ObservedCondition } from '@black-whale/clash/perception/opponentIntel'
 
 const AURA_BRACKETS: Record<AuraBracket, [string, string]> = {
   high: ['Aura haute', 'High aura'],

@@ -1,4 +1,10 @@
-import type { DangerBoundary, PassageBoundary, Polygon, Vec2, WallSegment } from '../tour/types'
+import type {
+  DangerBoundary,
+  PassageBoundary,
+  Polygon,
+  Vec2,
+  WallSegment,
+} from '@black-whale/scene-kit/tour/types'
 
 export type CombatSide = 'player' | 'opponent'
 export type BodyZone = 'head' | 'torso' | 'arms' | 'legs'
@@ -171,7 +177,7 @@ export interface CombatState {
   /** Reproduce AI decisions and memory in recordings made before sight rules. */
   legacySight?: true
   legacyHatsu?: true
-  roster?: Partial<Record<CombatSide, import('../fighting/types').FighterId>>
+  roster?: Partial<Record<CombatSide, import('@black-whale/clash/types').FighterId>>
   legacyTactics?: true
   legacyFootwork?: true
   tactics?: import('../arena/tactics').Tactics
@@ -256,8 +262,8 @@ export type CombatAction =
   | {
       type: 'FIGHTING_MOVE'
       side: CombatSide
-      fighterId: import('../fighting/types').FighterId
-      slot: import('../fighting/types').MoveSlot
+      fighterId: import('@black-whale/clash/types').FighterId
+      slot: import('@black-whale/clash/types').MoveSlot
       targetAt: Vec2
       /** A raycast-selected, non-living Tour solid; absent when aiming at a body or empty space. */
       targetObject?: { id: string; position: Vec2 }

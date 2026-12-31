@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit'
 import { ClashPvpError } from './clashPvp'
 import { rateLimit } from './rateLimit'
-import { log, describeError } from './log'
+import { log, describeError } from '@black-whale/archive/server/log'
 const headers = { 'cache-control': 'no-store' }
 
 export function clashRollbackUnavailable(): Response {

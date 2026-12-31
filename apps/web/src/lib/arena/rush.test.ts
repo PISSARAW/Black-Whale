@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { initialCombatState } from '../combat/types'
-import type { WallSegment } from '../tour/types'
+import type { WallSegment } from '@black-whale/scene-kit/tour/types'
 import { advanceArena } from './ai'
 import { arenaRushStep, RUSH_DURATION, RUSH_STOP_DISTANCE } from './rush'
 import { buildCombatTerrain, OBSERVATION_DECK_ID } from './terrain'

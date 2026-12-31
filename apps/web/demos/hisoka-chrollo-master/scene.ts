@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { clearLens } from './performance'
-import { makeSet, placeArena } from './set'
+import { makeSet, placeArena } from '../../src/lib/scenery/arena/set'
 import { makePerformer, placePerformer, type Performer } from './actors'
 import { makeProp, placeProp, type StageProp } from './props'
 import { contactShadow, gradeFrame, lightingAt, makeFilmGrade, placeShadow } from './lighting'
@@ -8,7 +8,7 @@ import { fitArena } from './arenaBlocking'
 import { buildCombat, markAt } from './hundredAction'
 import { buildCrowd } from './hundredCrowd'
 import { smooth } from './motion'
-import type { Shot } from './types'
+import type { Shot } from '../../src/lib/scenery/arena/types'
 
 const width = Number(new URLSearchParams(location.search).get('w')) || 1920
 const height = Math.round((width * 9) / 16)

@@ -3,7 +3,7 @@ import type { Ship, TierPlan } from './blueprint'
 import type { TierMesh } from './mesh'
 import { applySheen } from './sheen'
 import { applySurfaceDetail } from './surfaceDetail'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 /** The bake is weighed for the visit's tone mapping; unmapped, it has to come down. */
 const EXPOSURE = 0.62
 /** The glass carries the sky at its full value, which unmapped is plain white. */

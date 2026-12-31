@@ -1,8 +1,8 @@
 <script lang="ts">
   import FighterAvatar from './FighterAvatar.svelte'
-  import { createFightState } from '$lib/fighting/fightState'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FighterId } from '$lib/fighting/types'
+  import { createFightState } from '@black-whale/clash/fightState'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FighterId } from '@black-whale/clash/types'
   export let id: FighterId
   export let reverse = false
   $: fighter = createFightState(id, id).player

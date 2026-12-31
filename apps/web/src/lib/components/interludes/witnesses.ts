@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { buildGrimmelArrow } from '../../tour/emittedHatsuModels'
-import { buildGuardianApparition } from '../../tour/apparitionGuardianView'
+import { buildGrimmelArrow } from '@black-whale/scene-kit/tour/emittedHatsuModels'
+import { buildGuardianApparition } from '@black-whale/scene-kit/tour/apparitionGuardianView'
 import { guardianCoin } from './succession'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'

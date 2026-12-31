@@ -5,10 +5,10 @@ import { kurapikaTroupePose, TROUPE_BREACH } from './kurapikaTroupePose'
 import { createKurapikaTroupeChains } from './kurapikaTroupeChains'
 import { scarletEyes } from './kurapikaEyes'
 import { createKurapikaTroupeExpression } from './kurapikaTroupeExpression'
-import { troupeMember } from '../troupeMembership'
+import { troupeMember } from '@black-whale/clash/troupeMembership'
 import { victoryPortrait, victoryShot } from './camera'
 import { visibleVictoryBounds } from './bodyBounds'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function troupeWide(context: VictoryContext) {
   const { hero, victim } = context

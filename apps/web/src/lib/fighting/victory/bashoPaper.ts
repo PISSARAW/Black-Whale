@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { VictoryContext } from './types'
 import type { BashoPose } from './bashoPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { poetHand } from './bashoHands'
 import { BASHO_HAIKU, BASHO_TIMING as TICK } from './bashoTrack'
 

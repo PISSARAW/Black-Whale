@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createFranklinAccentScene } from './franklinAccentScene'
-import { createProjectileScene } from './projectileScene'
-import { franklinShotHand } from './franklinPresentation'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { defaultFightComfort } from './fightComfort'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { createFranklinAccentScene } from '@black-whale/clash/franklinAccentScene'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
+import { franklinShotHand } from '@black-whale/clash/franklinPresentation'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function setup(facing: 1 | -1 = 1) {
   let state = beginFight(createFight('franklin', 'benjamin', { mode: 'versus-local' }))

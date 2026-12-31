@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { humanHandRig } from '../../../../src/lib/tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { part, reachJoint } from './tour-pose'
 import {
   contactShadow,

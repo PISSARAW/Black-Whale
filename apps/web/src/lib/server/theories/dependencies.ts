@@ -1,4 +1,4 @@
-import type { Assessment } from './plausibility'
+import type { Assessment } from '@black-whale/archive/theories/plausibility'
 
 export interface Node extends Assessment {
   id: string

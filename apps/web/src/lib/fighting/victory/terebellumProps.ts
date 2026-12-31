@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { TerebellumVictoryPose } from './terebellumPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function makeCan() {
   const root = new THREE.Group()

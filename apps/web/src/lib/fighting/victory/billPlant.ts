@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { BillVictoryPose } from './billPose'
 import { BILL_GROWTH, BILL_BLOOM } from './billPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function billFlower() {
   const root = new THREE.Group()

@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import { bunzen, type Point } from '../geography'
+import { bunzen, type Point } from '@black-whale/island-kit/geography'
 import { foxPatrol, foxRoutes } from '../bunzenWildlife'
 import { distance } from '../terrain'
 import { easeHeading } from './streetPerson'

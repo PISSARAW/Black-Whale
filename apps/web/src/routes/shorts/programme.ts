@@ -1,6 +1,6 @@
 import { filmPath, readableFilms } from '$lib/cinema/catalog'
 import { type selection, visibleShorts } from '$lib/cinema/shorts'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { Locale } from '$lib/i18n/config'
 
 export const seasons = {

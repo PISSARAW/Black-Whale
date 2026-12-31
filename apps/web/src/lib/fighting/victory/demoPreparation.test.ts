@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import { FIGHT_FPS } from '../fightClock'
-import type { FightSide, FightState, FighterId } from '../types'
-import type { FightStageId } from '../stages'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
+import type { FightSide, FightState, FighterId } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 import { selectVictory, VICTORY_DURATION } from './catalogue'
 
 type Options = { target?: FighterId; side?: FightSide; stageId?: FightStageId; hero?: FighterId }
@@ -92,7 +92,7 @@ it.each(cases)(
   '$name / $hero / $label prepares a genuine victory',
   ({ name, build, hero, options }) => {
     const film = build(options)
-    const state = film.state ?? film.film?.state ?? film.states!.at(-1)!
+    const state = finalState(film)
     const side = options.side ?? (name === 'chrolloVictoryFilm' ? 'opponent' : 'player')
     const loser = side === 'player' ? 'opponent' : 'player'
     expect(state.phase).toBe('finished')
@@ -103,21 +103,7 @@ it.each(cases)(
     const selection = selectVictory(state)
     expect(selection).toMatchObject({ fighter: hero, winner: side, loser })
     if (hero === 'phinks') expect(selection?.phinksStrike?.turns).toBe(6)
-    expect(film.report.victory?.frameCount ?? film.report.frameCount).toBe(
-      (selection?.duration ?? VICTORY_DURATION) * FIGHT_FPS,
-    )
-    if (film.states) {
-      expect(film.states).toHaveLength(film.report.frameCount)
-      expect(
-        film.states.every((frame) => frame !== undefined && Number.isFinite(frame.frame)),
-      ).toBe(true)
-    }
-    if (film.sources)
-      expect(
-        film.sources.every(
-          (source, i, sources) => source >= 0 && (i === 0 || source >= sources[i - 1]),
-        ),
-      ).toBe(true)
+    expectFrames(film, selection)
     expect(film.report.continuity).toEqual({
       resets: 0,
       backwards: false,
@@ -126,3 +112,24 @@ it.each(cases)(
   },
   120000,
 )
+
+function expectFrames(film: Film, selection: ReturnType<typeof selectVictory>) {
+  expect(film.report.victory?.frameCount ?? film.report.frameCount).toBe(
+    (selection?.duration ?? VICTORY_DURATION) * FIGHT_FPS,
+  )
+  if (film.states) {
+    expect(film.states).toHaveLength(film.report.frameCount)
+    expect(film.states.every((frame) => frame !== undefined && Number.isFinite(frame.frame))).toBe(
+      true,
+    )
+  }
+  if (film.sources)
+    expect(
+      film.sources.every(
+        (source, i, sources) => source >= 0 && (i === 0 || source >= sources[i - 1]),
+      ),
+    ).toBe(true)
+}
+function finalState(film: Film) {
+  return film.state ?? film.film?.state ?? film.states!.at(-1)!
+}

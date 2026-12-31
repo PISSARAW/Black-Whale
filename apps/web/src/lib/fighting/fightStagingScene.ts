@@ -1,8 +1,8 @@
 import type { Mesh, Object3D, Scene, ShaderMaterial } from 'three'
-import { CONTACT_LIFT } from '$lib/tour/contactShadow'
-import { fighterAuraHex } from './auraColours'
-import type { FightComfort } from './fightComfort'
-import type { FightSide, FightState } from './types'
+import { CONTACT_LIFT } from '@black-whale/scene-kit/tour/contactShadow'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
+import type { FightComfort } from '@black-whale/clash/fightComfort'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 type Three = typeof import('three')
 

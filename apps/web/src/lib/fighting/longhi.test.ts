@@ -7,16 +7,16 @@ import {
   performAttack,
   performMove,
   tickFight,
-} from './engine'
-import { hatsuFor } from './hatsu/registry'
-import { finisherReady, moveForAction, moveForSlot, movesetFor } from './movesets'
-import { applyAuraContext } from './nen'
+} from '@black-whale/clash/engine'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { finisherReady, moveForAction, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { applyAuraContext } from '@black-whale/clash/nen'
 import {
   MOONLIGHT_TRUCE_FRAMES,
   offerMoonlightContract,
   respondMoonlightContract,
-} from './moonlightContract'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+} from '@black-whale/clash/moonlightContract'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

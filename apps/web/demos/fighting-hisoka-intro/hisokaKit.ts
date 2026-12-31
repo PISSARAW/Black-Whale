@@ -1,7 +1,7 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
-import { performArsenalAction } from '../../src/lib/fighting/arsenalExecution'
-import { performAuraAttack } from '../../src/lib/fighting/engine'
-import type { FightSide } from '../../src/lib/fighting/types'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import type { FightSide } from '@black-whale/clash/types'
 
 /**
  * The rest of Hisoka's Bungee Gum for the full presentation: catch and return, a ceiling

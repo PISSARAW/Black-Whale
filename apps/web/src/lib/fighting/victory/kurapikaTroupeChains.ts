@@ -2,8 +2,8 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { KurapikaTroupePose } from './kurapikaTroupePose'
 import { TROUPE_JAIL_START, TROUPE_RELEASE, TROUPE_RELEASED } from './kurapikaTroupePose'
-import { createKurapikaChainModel } from '../kurapikaChainModel'
-import { ease } from './resources'
+import { createKurapikaChainModel } from '@black-whale/clash/kurapikaChainModel'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export function createKurapikaTroupeChains() {
   const chain = createKurapikaChainModel(THREE)

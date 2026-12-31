@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { signatureCombo } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { advanceMachiThreads } from './machiThread'
-import { pinnedKnockback, pinnedKnockdown } from './groundedPin'
-import { tickFight } from './engine'
-import { EMPTY_INPUT, type FightState } from './types'
+import { advanceMachiThreads } from '@black-whale/clash/machiThread'
+import { pinnedKnockback, pinnedKnockdown } from '@black-whale/clash/groundedPin'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const play = (id: string) => {
   const combo = signatureCombo(id)

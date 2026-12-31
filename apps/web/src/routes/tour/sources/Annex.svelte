@@ -1,7 +1,7 @@
 <script lang="ts">
   import { link, locale, t } from '$lib/i18n'
   import { deckOf, theShip } from '$lib/tour/blueprint'
-  import type { Provenance, Space, Tier } from '$lib/tour/types'
+  import type { Provenance, Space, Tier } from '@black-whale/scene-kit/tour/types'
 
   const ship = theShip()
 

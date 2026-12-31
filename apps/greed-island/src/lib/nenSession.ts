@@ -1,5 +1,4 @@
-import { canPayAura } from '../../../../packages/nen-engine/src/cast'
-import { canUseHatsu } from '../../../../packages/nen-engine/src/techniques'
+import { canPayAura, canUseHatsu } from '@black-whale/nen-engine'
 import type { Expedition } from './island'
 import {
   advanceIslandNen,

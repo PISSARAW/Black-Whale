@@ -26,7 +26,7 @@
  * chapter on its card. That is the touch, and it is the only reveal the walk
  * offers.
  */
-import type { StructureKind } from './types'
+import type { StructureKind } from '@black-whale/scene-kit/tour/types'
 
 /**
  * The appearances a surface is cycled through.

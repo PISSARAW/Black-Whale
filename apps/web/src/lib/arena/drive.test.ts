@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { cameraClearance } from '../components/tour/cameraClearance'
 import { horizontalLook, sceneWalk, viewValue } from '../components/tour/sceneDrive'
 import { walkStep } from '../tour/navigation'
-import type { Vec2, WallSegment } from '../tour/types'
+import type { Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { activeStick, CAMERA_DEFAULTS, cameraSettings, duelStride } from './drive'
 import { createHeldDirection } from './moveSlot'
 

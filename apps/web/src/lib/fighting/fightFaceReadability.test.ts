@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure } from './fighterFigure'
-import { FIGHTING_ROSTER } from './roster'
-import { KAMEO_IDS } from './kameos/catalogue'
-import { createFightState } from './fightState'
-import { combatFaceGeometry } from './fightFaceReadability'
-import { trackFightOpponent, FIGHTER_FACING_ANGLE } from './fighterFacing'
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { KAMEO_IDS } from '@black-whale/clash/kameos/catalogue'
+import { createFightState } from '@black-whale/clash/fightState'
+import { combatFaceGeometry } from '@black-whale/scene-kit/tour/fightFaceReadability'
+import { trackFightOpponent, FIGHTER_FACING_ANGLE } from '@black-whale/clash/fighterFacing'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

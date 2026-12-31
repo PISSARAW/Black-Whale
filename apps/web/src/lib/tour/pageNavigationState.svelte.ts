@@ -1,6 +1,6 @@
 import type { Ship } from '$lib/tour/blueprint'
 import { entrySpace } from '$lib/tour/blueprint'
-import type { Link, Space, Vec2 } from '$lib/tour/types'
+import type { Link, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export class TourNavigationState {
   tierId = $state('')
@@ -19,7 +19,7 @@ export class TourNavigationState {
   heading = $state(0)
   lookPitch = $state(0)
   aimedAt = $state<Space | null>(null)
-  aimedSolidAt = $state<import('$lib/tour/types').Structure | null>(null)
+  aimedSolidAt = $state<import('@black-whale/scene-kit/tour/types').Structure | null>(null)
   aimedDetailAt = $state<import('$lib/tour/detailTag').TourDetailTag | null>(null)
 
   constructor(

@@ -17,6 +17,49 @@ function index(text, pattern) {
   return counts
 }
 
+function checkSitemap(items, locations, issue) {
+  const targets = new Set(items.map((item) => item.target))
+  if (targets.size !== items.length) issue(site + '/theories/catalog.json', 'duplicate page URL')
+  for (const url of locations?.keys() ?? []) {
+    if (!url.startsWith(site + '/')) continue
+    const path = url.slice(site.length)
+    if (/^\/(fr\/)?theories\/(creators\/[^/]+|bw-\d+[-a-z0-9]*)$/.test(path) && !targets.has(url))
+      issue(url, 'sitemap entry absent from catalogue')
+  }
+  return targets
+}
+
+async function readFeeds(document, targets, issue) {
+  const feeds = new Map()
+  for (const locale of ['en', 'fr']) {
+    const prefix = locale === 'fr' ? '/fr' : ''
+    const guide = await document(prefix + '/llms.txt')
+    const base = prefix + '/theories/'
+    for (const file of ['catalog.json', 'feed.xml']) {
+      if (guide !== null && !guide.includes('](' + site + base + file + ')'))
+        issue(site + prefix + '/llms.txt', 'missing ' + file)
+    }
+    const rss = await document(base + 'feed.xml')
+    if (rss !== null) {
+      const entries = index(rss, /<item>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/g)
+      for (const url of entries.keys()) {
+        if (!url.startsWith(site + base) || !targets.has(url))
+          issue(site + base + 'feed.xml', 'unexpected RSS entry')
+      }
+      feeds.set(locale, entries)
+    }
+  }
+  return feeds
+}
+
+function listingErrors({ target, locale, topic }, locations, feeds) {
+  const problems = []
+  if (locations && locations.get(target) !== 1) problems.push('missing or duplicate sitemap entry')
+  if (topic === 'theories' && feeds.has(locale) && feeds.get(locale).get(target) !== 1)
+    problems.push('missing or duplicate RSS entry')
+  return problems
+}
+
 export async function inspectTheories(fetcher, delay = 0) {
   const errors = []
   const report = {
@@ -68,42 +111,13 @@ export async function inspectTheories(fetcher, delay = 0) {
   }
   const sitemap = await document('/sitemap.xml')
   const locations = sitemap === null ? null : index(sitemap, /<loc>([^<]+)<\/loc>/g)
-  const targets = new Set(items.map((item) => item.target))
-  if (targets.size !== items.length) issue(site + '/theories/catalog.json', 'duplicate page URL')
-  for (const url of locations?.keys() ?? []) {
-    if (!url.startsWith(site + '/')) continue
-    const path = url.slice(site.length)
-    if (/^\/(fr\/)?theories\/(creators\/[^/]+|bw-\d+[-a-z0-9]*)$/.test(path) && !targets.has(url))
-      issue(url, 'sitemap entry absent from catalogue')
-  }
-  const feeds = new Map()
-  for (const locale of ['en', 'fr']) {
-    const prefix = locale === 'fr' ? '/fr' : ''
-    const guide = await document(prefix + '/llms.txt')
-    const base = prefix + '/theories/'
-    for (const file of ['catalog.json', 'feed.xml']) {
-      if (guide !== null && !guide.includes('](' + site + base + file + ')'))
-        issue(site + prefix + '/llms.txt', 'missing ' + file)
-    }
-    const rss = await document(base + 'feed.xml')
-    if (rss !== null) {
-      const entries = index(rss, /<item>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/g)
-      for (const url of entries.keys()) {
-        if (!url.startsWith(site + base) || !targets.has(url))
-          issue(site + base + 'feed.xml', 'unexpected RSS entry')
-      }
-      feeds.set(locale, entries)
-    }
-  }
+  const targets = checkSitemap(items, locations, issue)
+  const feeds = await readFeeds(document, targets, issue)
   const queue = items.values()
   async function worker() {
     for (const item of queue) {
-      const { target, locale, topic } = item
-      const problems = []
-      if (locations && locations.get(target) !== 1)
-        problems.push('missing or duplicate sitemap entry')
-      if (topic === 'theories' && feeds.has(locale) && feeds.get(locale).get(target) !== 1)
-        problems.push('missing or duplicate RSS entry')
+      const { target } = item
+      const problems = listingErrors(item, locations, feeds)
       try {
         const { body, robots } = await read(target, fetcher)
         problems.push(...pageErrors({ ...item, credit: credits.get(target) }, body, robots))

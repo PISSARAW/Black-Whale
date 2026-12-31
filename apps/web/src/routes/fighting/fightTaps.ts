@@ -1,4 +1,4 @@
-import type { FightInput, FightSide } from '$lib/fighting/types'
+import type { FightInput, FightSide } from '@black-whale/clash/types'
 
 const taps = ['jump', 'burst', 'kameo', 'context'] as const
 /** Keep short presses across render-only frames without prolonging direction or guard. */

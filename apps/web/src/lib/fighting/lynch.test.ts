@@ -7,18 +7,18 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData, activeHitbox } from './frameData'
-import { hatsuDefenceFactor } from './hatsu'
-import { hatsuFor } from './hatsu/registry'
-import { askLynchQuestion } from './lynchAction'
-import { privateLynchReplies } from './lynchInterrogation'
+} from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData, activeHitbox } from '@black-whale/clash/frameData'
+import { hatsuDefenceFactor } from '@black-whale/clash/hatsu'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { askLynchQuestion } from '@black-whale/clash/lynchAction'
+import { privateLynchReplies } from '@black-whale/clash/lynchInterrogation'
 import { lynchReplyText } from './lynchPresentation'
-import { LYNCH_MOVE, type LynchQuestionId } from './lynchTypes'
-import { finisherReady, moveForSlot, movesetFor } from './movesets'
-import { chooseMovesetAttack } from './movesetAi'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { LYNCH_MOVE, type LynchQuestionId } from '@black-whale/clash/lynchTypes'
+import { finisherReady, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function ready(side: FightSide = 'player'): FightState {
   const state = beginFight(

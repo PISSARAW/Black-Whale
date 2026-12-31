@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { isRoom, rooms, spot } from './rooms'
+import { screenMarker } from './scene/markers'
 import { message } from './posts.server'
 
 vi.mock('$lib/server/db', () => ({ prisma: {} }))
@@ -17,6 +18,24 @@ function form(fields: Record<string, string> = {}) {
 }
 
 describe('community lounge', () => {
+  it('keeps projected room labels clear of the mobile title without dropping their anchors', () => {
+    // At the entry camera on a 390 × 664 phone, the 380 px canvas projects Cinema at y = 81.25.
+    const viewport = { width: 390, height: 380 }
+    const cinema = { x: 0, y: 1 - (2 * 81.25) / viewport.height, z: 0.99 }
+    expect(screenMarker('cinema', cinema, viewport)).toEqual({
+      id: 'cinema',
+      x: 195,
+      y: 96,
+      visible: true,
+    })
+    const large = screenMarker('cinema', cinema, { width: 780, height: 760 })
+    expect(large).toMatchObject({ x: 390, visible: true })
+    expect(large.y).toBeCloseTo(162.5)
+    for (const outside of [{ y: 1 }, { y: -0.8 }, { x: -1.1 }, { z: 1.1 }, { z: -1.1 }]) {
+      expect(screenMarker('cinema', { ...cinema, ...outside }, viewport).visible).toBe(false)
+    }
+  })
+
   it('places each destination inside the walkable area and outside other triggers', () => {
     const positions = rooms.map((r) => spot(r.id))
     for (const [i, p] of positions.entries()) {

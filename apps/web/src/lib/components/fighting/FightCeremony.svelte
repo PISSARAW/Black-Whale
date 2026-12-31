@@ -2,12 +2,12 @@
   import { onMount } from 'svelte'
   import { ending } from '$lib/fighting/presentation/ceremony'
   import { clashPresentation } from '$lib/fighting/presentation/profile'
-  import { titleLabel } from '$lib/fighting/presentation/collection'
+  import { titleLabel } from '@black-whale/clash/presentation/collection'
   import { ceremonyText, winnerForCeremony } from '$lib/fighting/career/presentation'
   import { careerMoraleLabel } from '$lib/fighting/career/morale'
   import { clashCareer } from '$lib/fighting/career/profile'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   $: winner = winnerForCeremony(state)

@@ -4,9 +4,9 @@ import {
   performAuraAttack,
   performThrow,
   tickFight,
-} from '$lib/fighting/engine'
-import { BATTLE_MOVES } from '$lib/fighting/battleCantabileTypes'
-import { EMPTY_INPUT, type FightSide, type FightState } from '$lib/fighting/types'
+} from '@black-whale/clash/engine'
+import { BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 export interface ThrowOptions {
   side?: FightSide
@@ -51,6 +51,19 @@ export function prepareBonolenovThrow(options: ThrowOptions = {}) {
     })
     for (let i = 0; i < 60; i++) state = tick(state)
   }
+  state = prepareActors(state, side, options)
+  const before = state
+  state = performThrow(state, side, { ...EMPTY_INPUT, aura: Boolean(options.powered) })
+  const tape = [state]
+  for (let i = 0; i < 125; i++) {
+    state = tick(state)
+    tape.push(state)
+  }
+  return { before, tape, side, victim }
+}
+
+function prepareActors(state: FightState, side: FightSide, options: ThrowOptions): FightState {
+  const victim = side === 'player' ? 'opponent' : 'player'
   state = {
     ...state,
     [victim]: {
@@ -65,12 +78,5 @@ export function prepareBonolenovThrow(options: ThrowOptions = {}) {
       nen: options.zetsu ? { ...state[side].nen, mode: 'zetsu' } : state[side].nen,
     },
   }
-  const before = state
-  state = performThrow(state, side, { ...EMPTY_INPUT, aura: Boolean(options.powered) })
-  const tape = [state]
-  for (let i = 0; i < 125; i++) {
-    state = tick(state)
-    tape.push(state)
-  }
-  return { before, tape, side, victim }
+  return state
 }

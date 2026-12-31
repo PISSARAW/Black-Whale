@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import type { PageData } from './$types'
 export type Journey = PageData['journeys'][number]
 export type Stage = Journey['stages'][number]

@@ -5,6 +5,53 @@ export function responseApi(api) {
   const stats = { requests: 0, droppedReceipts: 0, droppedViews: 0, streams: 0, views: 0 }
   const lost = new Set()
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  function shouldDrop(profile, body, key) {
+    return (
+      profile.includes('loss') &&
+      ['input', 'inputs'].includes(body?.kind) &&
+      (body.packet?.sequence === 3 || body.packets?.some((packet) => packet.sequence === 3)) &&
+      !lost.has(key)
+    )
+  }
+  async function route(request, res, { id, url, profile, abort, method }) {
+    let response
+    try {
+      if (!id) response = api.createClashLobby(await api.clashBody(request))
+      else if (url.searchParams.has('stream')) {
+        stats.streams++
+        response = api.openClashPvpStream({
+          id,
+          token: api.clashBearer(request),
+          signal: abort.signal,
+        })
+      } else if (method === 'POST') {
+        const body = await api.clashBody(request)
+        response = api.updateClashLobby(id, request, body)
+        const key = id + ':' + api.clashBearer(request)
+        if (shouldDrop(profile, body, key)) {
+          lost.add(key)
+          stats.droppedReceipts++
+          res.destroy()
+          return
+        }
+      } else response = Response.json(api.clashPvpRegistry.view(id, api.clashBearer(request)))
+    } catch (error) {
+      response = api.clashPvpFailure(error)
+    }
+    return response
+  }
+
+  async function sendResponse(response, res, { outbound, profile }) {
+    res.statusCode = response.status
+    for (const [name, value] of response.headers) res.setHeader(name, value)
+    if (response.headers.get('content-type')?.startsWith('text/event-stream')) {
+      return stream(response, res, { outbound, loss: profile.includes('loss'), stats })
+    }
+    const text = await response.text()
+    await wait(outbound)
+    if (!res.destroyed) res.end(text)
+  }
+
   async function serve(req, res, next) {
     if (!req.url?.startsWith('/__response/')) return next()
     stats.requests++
@@ -24,43 +71,9 @@ export function responseApi(api) {
       signal: abort.signal,
       body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
     })
-    let response
-    try {
-      if (!id) response = api.createClashLobby(await api.clashBody(request))
-      else if (url.searchParams.has('stream')) {
-        stats.streams++
-        response = api.openClashPvpStream({
-          id,
-          token: api.clashBearer(request),
-          signal: abort.signal,
-        })
-      } else if (req.method === 'POST') {
-        const body = await api.clashBody(request)
-        response = api.updateClashLobby(id, request, body)
-        const key = id + ':' + api.clashBearer(request)
-        if (
-          profile.includes('loss') &&
-          ['input', 'inputs'].includes(body?.kind) &&
-          (body.packet?.sequence === 3 || body.packets?.some((packet) => packet.sequence === 3)) &&
-          !lost.has(key)
-        ) {
-          lost.add(key)
-          stats.droppedReceipts++
-          res.destroy()
-          return
-        }
-      } else response = Response.json(api.clashPvpRegistry.view(id, api.clashBearer(request)))
-    } catch (error) {
-      response = api.clashPvpFailure(error)
-    }
-    res.statusCode = response.status
-    for (const [name, value] of response.headers) res.setHeader(name, value)
-    if (response.headers.get('content-type')?.startsWith('text/event-stream')) {
-      return stream(response, res, { outbound, loss: profile.includes('loss'), stats })
-    }
-    const text = await response.text()
-    await wait(outbound)
-    if (!res.destroyed) res.end(text)
+    const response = await route(request, res, { id, url, profile, abort, method: req.method })
+    if (!response) return
+    return sendResponse(response, res, { outbound, profile })
   }
   return { serve, stats }
 }

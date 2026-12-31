@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { closeFightPosition } from './fightCloseSpacing'
+import { createFightState } from '@black-whale/clash/fightState'
+import { closeFightPosition } from '@black-whale/clash/fightCloseSpacing'
 
 describe('point-blank presentation spacing', () => {
   it.each(['franklin', 'illumi'] as const)('separates %s on both sides', (id) => {

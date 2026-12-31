@@ -5,11 +5,11 @@
     DOOR_MIN_SPAN,
     doorPickSites,
     doorSitesFor,
-  } from '$lib/fighting/voconteDoorSites'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
-  import type { FighterId, FightSide } from '$lib/fighting/types'
-  import type { DoorFramePick } from '$lib/fighting/voconteDoorTypes'
+  } from '@black-whale/clash/voconteDoorSites'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
+  import type { FighterId, FightSide } from '@black-whale/clash/types'
+  import type { DoorFramePick } from '@black-whale/clash/voconteDoorTypes'
 
   export let environment: FightEnvironment
   export let fighters: Record<FightSide, FighterId>

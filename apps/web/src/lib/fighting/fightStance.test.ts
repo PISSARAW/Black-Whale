@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { fightStance, stanceAt } from './fightStance'
-import { FIGHTING_ROSTER } from './roster'
+import { fightStance, stanceAt } from '@black-whale/clash/fightStance'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 const turn = (value?: readonly number[]) => value?.[0] ?? 0
 

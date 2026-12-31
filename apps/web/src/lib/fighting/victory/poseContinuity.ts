@@ -1,9 +1,12 @@
 import type { Euler, Object3D, Quaternion, Vector3 } from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { keepHumanFigure } from '$lib/tour/humanConstraints'
-import { beginHumanJointFrame, endHumanJointFrame } from '$lib/tour/humanJointMotion'
-import { createFightPoseContinuity } from '../fightPoseContinuity'
-import type { BodyPlan } from '../fightPose'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { keepHumanFigure } from '@black-whale/scene-kit/tour/humanConstraints'
+import {
+  beginHumanJointFrame,
+  endHumanJointFrame,
+} from '@black-whale/scene-kit/tour/humanJointMotion'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
 
 interface Transform {
   position: Vector3

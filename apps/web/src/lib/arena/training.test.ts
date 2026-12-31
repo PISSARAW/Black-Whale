@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { initialCombatState, type CombatAction, type CombatEvent } from '../combat/types'
-import { moveForSlot } from '../fighting/movesets'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { advanceArenaLesson, arenaFrameReadout, arenaTrainingFeedback } from './training'
 
 describe('Arena Clash training', () => {

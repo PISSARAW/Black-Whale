@@ -221,19 +221,7 @@ export function laterPassages({
     nHi = noon - 1 - backLo + 900
   const sensitivity =
     ' Si le contrôle peut commencer une heure avant midi, avancer la borne basse de 45 min. Sans cette hypothèse, aucune minute de bord ne découle des dix minutes d’absence.'
-  for (const id of ['398.0', '398.1', '398.2', '398.3', '399.0', '399.1', '400.0']) {
-    const r = get(id),
-      o = r.audit.offset
-    model(id, [nLo + o.lo, nHi + o.hi], {
-      anchor: 'Reconstitution depuis le contrôle avant midi',
-      detail:
-        sweep +
-        ' Durée de transformation testée à 2 h ± 15 min. On remonte de la fin de la transformation jusqu’à son début puis on ajoute 133 à 206 s pour le passage de Nobunaga.' +
-        sensitivity,
-    })
-    r.passage.other = ['Si la dernière inspection commence dès 11 h', r.model.lo - 2700, r.model.hi]
-    r.passage.timeline = true
-    r.passage.nExample = Math.floor((nLo + nHi) / 2)
+  function setTransmitterClock(id, r) {
     const t = r.reading
     if (t.nBounds) {
       t.clock = t.nBounds.map(([l, u]) => [nLo + l, nHi + u])
@@ -260,6 +248,22 @@ export function laterPassages({
         end[1] - Math.floor(t.offsets.slice(i + 1).reduce((s, x) => s + x[2], 0)),
       ])
     }
+  }
+
+  for (const id of ['398.0', '398.1', '398.2', '398.3', '399.0', '399.1', '400.0']) {
+    const r = get(id),
+      o = r.audit.offset
+    model(id, [nLo + o.lo, nHi + o.hi], {
+      anchor: 'Reconstitution depuis le contrôle avant midi',
+      detail:
+        sweep +
+        ' Durée de transformation testée à 2 h ± 15 min. On remonte de la fin de la transformation jusqu’à son début puis on ajoute 133 à 206 s pour le passage de Nobunaga.' +
+        sensitivity,
+    })
+    r.passage.other = ['Si la dernière inspection commence dès 11 h', r.model.lo - 2700, r.model.hi]
+    r.passage.timeline = true
+    r.passage.nExample = Math.floor((nLo + nHi) / 2)
+    setTransmitterClock(id, r)
   }
   for (const id of ['405.0', '405.1', '395.0', '405.3', '406.0']) {
     const early = ['405.0', '405.1', '395.0'].includes(id)
@@ -304,6 +308,9 @@ export function laterPassages({
     '38 · 146–147',
     'La discussion collective précède le plan de Machi et de la spécialiste. Les échanges ne mesurent ni la période de deuil ni les années évoquées pour le projet de Chrollo.',
   )
+  validatePassages(batch, assert)
+}
+function validatePassages(batch, assert) {
   for (const r of batch) {
     assert(r.passage, r.id)
     if (r.model && r.model.hi - r.model.lo > 3600) delete r.audit.example

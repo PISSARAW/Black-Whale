@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder, Point3 } from './banquetDetailBuilder'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import {
   BED_BLANKET,
   BED_FRAME,

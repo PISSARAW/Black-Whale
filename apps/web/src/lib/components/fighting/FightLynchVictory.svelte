@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { FighterId } from '$lib/fighting/types'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import type { FighterId } from '@black-whale/clash/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import { lynchPlan } from '$lib/fighting/victory/lynchPlan'
   import { lynchScene, LYNCH_TIMING as T } from '$lib/fighting/victory/lynchTiming'
 

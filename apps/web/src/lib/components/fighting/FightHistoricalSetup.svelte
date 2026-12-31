@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { DEATH_MATCH_CHAPTER_SPECS } from '$lib/fighting/heavensDeathMatch/acts'
+  import { DEATH_MATCH_CHAPTER_SPECS } from '@black-whale/clash/heavensDeathMatch/acts'
   import { historicalOptions } from '$lib/fighting/heavensDeathMatch/historicalSetup'
-  import type { DeathMatchOptions } from '$lib/fighting/heavensDeathMatch/scenario'
-  import type { FightEnvironment } from '$lib/fighting/fightEnvironment'
+  import type { DeathMatchOptions } from '@black-whale/clash/heavensDeathMatch/scenario'
+  import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
   import FightPortrait from './FightPortrait.svelte'
   import FightHistoricalLibrary from './FightHistoricalLibrary.svelte'
   import FightSetupFooter from './FightSetupFooter.svelte'
-  import type { FighterId, FightState } from '$lib/fighting/types'
+  import type { FighterId, FightState } from '@black-whale/clash/types'
 
   export let language: 'fr' | 'en'
   export let player: FighterId

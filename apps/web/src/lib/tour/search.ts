@@ -1,4 +1,4 @@
-import { placeKey } from '$lib/search/arabic'
+import { placeKey } from '@black-whale/archive/search/arabic'
 /**
  * Finding a place in the reconstruction by name.
  *
@@ -14,9 +14,9 @@ import { placeKey } from '$lib/search/arabic'
  * which `includes` on the whole string does not.
  */
 import { spellingDistance } from '$lib/search/spelling'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { deckOf, entrySpace, type Ship } from './blueprint'
-import type { Provenance, Space, Tier } from './types'
+import type { Provenance, Space, Tier } from '@black-whale/scene-kit/tour/types'
 
 /** How a place is named and sourced, in the language being read. */
 export interface Naming {
@@ -152,26 +152,29 @@ export function findPlaces(
     return Number.isFinite(score) || matchesTerms(description, terms)
   }
 
-  for (const tier of ship.tiers) {
-    if (tier.kind !== 'interior') continue
-    const plan = ship.plans.get(tier.id)
-    if (!plan?.spaces.length) continue
-    const parent = tier.parentSpaceId ? ship.spaces.get(tier.parentSpaceId) : null
-    const deck = deckOf(ship, tier.id)
-    const place = words.nameOf(deck ?? (tier as Tier))
-    const label = words.nameOf(tier)
-    const text = `${label} ${place} ${words.sourceOf(tier)} ${parent ? words.nameOf(parent) : ''}`
-    if (!matches(label, text)) continue
-    found.push({
-      kind: 'level',
-      id: `level:${tier.id}`,
-      spaceId: entrySpace(plan).id,
-      label,
-      place,
-      provenance: tier.provenance,
-      source: words.sourceOf(tier),
-    })
+  function collectInteriorLevels() {
+    for (const tier of ship.tiers) {
+      if (tier.kind !== 'interior') continue
+      const plan = ship.plans.get(tier.id)
+      if (!plan?.spaces.length) continue
+      const parent = tier.parentSpaceId ? ship.spaces.get(tier.parentSpaceId) : null
+      const deck = deckOf(ship, tier.id)
+      const place = words.nameOf(deck ?? (tier as Tier))
+      const label = words.nameOf(tier)
+      const text = `${label} ${place} ${words.sourceOf(tier)} ${parent ? words.nameOf(parent) : ''}`
+      if (!matches(label, text)) continue
+      found.push({
+        kind: 'level',
+        id: `level:${tier.id}`,
+        spaceId: entrySpace(plan).id,
+        label,
+        place,
+        provenance: tier.provenance,
+        source: words.sourceOf(tier),
+      })
+    }
   }
+  collectInteriorLevels()
 
   for (const space of ship.blueprint.spaces) {
     if (!matches(words.nameOf(space), textOfSpace(ship, space, words))) continue

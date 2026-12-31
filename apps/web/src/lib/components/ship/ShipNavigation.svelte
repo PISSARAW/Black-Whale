@@ -28,16 +28,17 @@
 
 <div class="deck-navigation">
   <nav class="levels" class:directory aria-label={$t.ship.decksNavLabel}>
-    {#if !directory}<button
-        class:active={mapState.currentZoomLevel === 'OVERVIEW'}
-        aria-current={mapState.currentZoomLevel === 'OVERVIEW' ? 'page' : undefined}
-        aria-label={$t.ship.overview}
-        title={$t.ship.overview}
-        onclick={() => {
-          mapState.selectTier(null)
-        }}><ShipIcon name="ship" /></button
-      >
-    {/if}
+    <!-- Keep the current destination in the accessible navigation on portrait screens. -->
+    <button
+      class:sr-only-focusable={directory}
+      class:active={mapState.currentZoomLevel === 'OVERVIEW'}
+      aria-current={mapState.currentZoomLevel === 'OVERVIEW' ? 'page' : undefined}
+      aria-label={$t.ship.overview}
+      title={$t.ship.overview}
+      onclick={() => mapState.selectTier(null)}
+    >
+      <ShipIcon name="ship" />
+    </button>
     {#each levels as decks, index (decks[0])}
       {@const group = session.levelGroups.find((g) => g.id === decks[0])}
       <div class="level">

@@ -2,7 +2,7 @@ import { polygonArea } from './geometry'
 import { authoredFinishOf } from './roomAppearanceLocations'
 import type { Finish } from './roomAppearanceTypes'
 import { tierSignatureAt } from './tierSignature'
-import type { Space, SpaceCategory, Tier } from './types'
+import type { Space, SpaceCategory, Tier } from '@black-whale/scene-kit/tour/types'
 
 /** What the state of one room contributes to every sensory channel. */
 export interface RoomCondition {

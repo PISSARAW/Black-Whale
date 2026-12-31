@@ -1,6 +1,6 @@
-import { beginFight, createFight } from '../../src/lib/fighting/engine'
-import { displayedDocumentText } from '../../src/lib/fighting/paperTexture'
-import type { FightSide, FightState } from '../../src/lib/fighting/types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { displayedDocumentText } from '@black-whale/clash/paperTexture'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function documentScenario(side: FightSide): FightState {
   const state = beginFight(

@@ -1,8 +1,8 @@
-import { FIXED_STEP } from './fightClock'
-import { advanceAirborne } from './fighterMovement'
-import { KO_DURATION } from './fightMoves'
-import type { ArcadeFighter, FightSide, FightState } from './types'
-import type { ThrowCinematicFrame } from './throwCinematic'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { advanceAirborne } from '@black-whale/clash/fighterMovement'
+import { KO_DURATION } from '@black-whale/clash/fightMoves'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 
 interface Position {
   x: number

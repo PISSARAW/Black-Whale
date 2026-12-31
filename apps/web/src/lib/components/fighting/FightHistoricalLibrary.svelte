@@ -3,10 +3,10 @@
   import {
     DEATH_MATCH_CHECKPOINTS,
     DEATH_MATCH_GALLERY,
-  } from '$lib/fighting/heavensDeathMatch/checkpoints'
-  import type { HistoricalStart } from '$lib/fighting/heavensDeathMatch/library'
-  import type { DeathMatchOptions } from '$lib/fighting/heavensDeathMatch/scenario'
-  import type { FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/heavensDeathMatch/checkpoints'
+  import type { HistoricalStart } from '@black-whale/clash/heavensDeathMatch/library'
+  import type { DeathMatchOptions } from '@black-whale/clash/heavensDeathMatch/scenario'
+  import type { FightState } from '@black-whale/clash/types'
 
   export let options: DeathMatchOptions
   export let language: 'fr' | 'en'

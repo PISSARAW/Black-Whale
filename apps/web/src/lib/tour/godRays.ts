@@ -29,8 +29,8 @@
  */
 import { structureFootprint } from './geometry'
 import type { TierPlan } from './blueprint'
-import type { PostPass } from './postTypes'
-import type { Structure } from './types'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 /** How many steps the march takes towards the source. */
 const SAMPLES = 24

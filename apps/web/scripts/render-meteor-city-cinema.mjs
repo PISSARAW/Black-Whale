@@ -169,6 +169,13 @@ try {
     args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   })
   const queue = [...keys]
+  function sceneRoute(plan, key) {
+    return plan.mode === 'opening'
+      ? 'opening.html?capture&start=' + plan.native
+      : plan.mode === 'feature'
+        ? 'feature.html?scene=' + plan.native
+        : 'transitions.html?scene=' + key
+  }
   async function worker() {
     const page = await browser.newPage({ viewport: { width, height: (width * 9) / 16 } })
     const errors = []
@@ -180,12 +187,7 @@ try {
       const plan = plans[key]
       const atlas = atlasFor(plan.atlas ?? (key === 'crt' ? 'orange' : null))
       const guide = guideFor(plan, key)
-      const route =
-        plan.mode === 'opening'
-          ? 'opening.html?capture&start=' + plan.native
-          : plan.mode === 'feature'
-            ? 'feature.html?scene=' + plan.native
-            : 'transitions.html?scene=' + key
+      const route = sceneRoute(plan, key)
       await page.goto(origin + '/demos/sarasa/meteor-city/' + route + '&width=' + width)
       await page.waitForFunction(() => window.tour395, undefined, { timeout: 35000 })
       if (await atlas)

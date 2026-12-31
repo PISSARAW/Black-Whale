@@ -1,8 +1,8 @@
 import { Shot } from './reel'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
-import { performArsenalAction } from '../../src/lib/fighting/arsenalExecution'
-import { performAuraAttack } from '../../src/lib/fighting/engine'
-import type { FightSide } from '../../src/lib/fighting/types'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import type { FightSide } from '@black-whale/clash/types'
 
 /**
  * The rest of Chrollo's kit for the full presentation: Skill Hunter's real acquisition,

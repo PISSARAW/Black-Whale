@@ -1,6 +1,6 @@
 import type { NenTechniqueAction } from '@black-whale/nen-engine'
 import type { BodyZone, CombatAction, FighterState } from '../combat/types'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 type RyuAction = Extract<NenTechniqueAction, { type: 'RYU' }>
 

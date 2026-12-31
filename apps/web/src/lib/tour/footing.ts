@@ -20,7 +20,7 @@
  * — the whole tone table is checkable, and `$lib/audio/steps` only has to play
  * what it is handed.
  */
-import type { SpaceCategory } from './types'
+import type { SpaceCategory } from '@black-whale/scene-kit/tour/types'
 
 /** One kind of floor, as the few numbers a footstep is synthesised from. */
 export interface Footing {

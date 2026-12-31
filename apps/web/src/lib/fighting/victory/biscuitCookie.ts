@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { createVisitHatsuModel } from '../visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import type { VictoryContext } from './types'
 import type { BiscuitVictoryPose } from './biscuitPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 /** Cookie treats Biscuit's hand only. Lotion has no offensive property. */
 export function createBiscuitVictoryCookie() {

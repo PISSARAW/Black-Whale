@@ -31,6 +31,67 @@ export function installFrameProbe() {
   let predictionRefreshed = false
   const pending: Array<{ query: WebGLQuery; sample: Sample }> = []
   let callbacks: Record<number, { name: string; count: number; total: number; max: number }> = {}
+  type Timing = { gl: WebGL2RenderingContext; elapsed: number; query: WebGLQuery }
+  function pollTimers(gl: WebGL2RenderingContext, disjointFlag: number) {
+    const disjoint = gl.getParameter(disjointFlag)
+    if (disjoint) gpuDisjoint++
+    while (
+      pending.length &&
+      (disjoint || gl.getQueryParameter(pending[0].query, gl.QUERY_RESULT_AVAILABLE))
+    ) {
+      const held = pending.shift()!
+      if (!disjoint) held.sample.gpuMs = gl.getQueryParameter(held.query, gl.QUERY_RESULT) / 1e6
+      gl.deleteQuery(held.query)
+    }
+  }
+  function startTimer(id: number): Timing | undefined {
+    if (!gpuTiming || id !== render) return
+    const gl = renderer?.getContext()
+    if (!(gl instanceof WebGL2RenderingContext)) return
+    const timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
+    if (!timer) return
+    gpuSupported = true
+    pollTimers(gl, timer.GPU_DISJOINT_EXT)
+    if (!enabled || pending.length >= 8) return
+    const query = gl.createQuery()
+    if (!query) return
+    gl.beginQuery(timer.TIME_ELAPSED_EXT, query)
+    return { gl, query, elapsed: timer.TIME_ELAPSED_EXT }
+  }
+  function recordCallback(id: number, callback: FrameRequestCallback, work: number) {
+    const row = (callbacks[id] ??= {
+      name: callback.name || `callback-${id}`,
+      count: 0,
+      total: 0,
+      max: 0,
+    })
+    row.count++
+    row.total += work
+    row.max = Math.max(row.max, work)
+  }
+  function recordRender(now: number, work: number, timing: Timing | undefined) {
+    if (!renderer) return
+    if (samples.length >= LIMIT) {
+      droppedSamples++
+      if (timing) timing.gl.deleteQuery(timing.query)
+      return
+    }
+    if (previous) {
+      const sample = {
+        interval: now - previous,
+        work,
+        calls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+        geometries: renderer.info.memory.geometries,
+        textures: renderer.info.memory.textures,
+        prediction,
+        predictionRefreshed,
+      }
+      samples.push(sample)
+      if (timing) pending.push({ query: timing.query, sample })
+    } else if (timing) timing.gl.deleteQuery(timing.query)
+    previous = now
+  }
   window.requestAnimationFrame = (callback) => {
     if (!ids.has(callback)) ids.set(callback, ++sequence)
     const id = ids.get(callback)!
@@ -42,58 +103,13 @@ export function installFrameProbe() {
         prediction = false
         predictionRefreshed = false
       }
-      const context = gpuTiming && id === render ? renderer?.getContext() : null
-      const gl = context instanceof WebGL2RenderingContext ? context : null
-      const timer = gl?.getExtension('EXT_disjoint_timer_query_webgl2')
-      if (gl && timer) {
-        gpuSupported = true
-        const disjoint = gl.getParameter(timer.GPU_DISJOINT_EXT)
-        if (disjoint) gpuDisjoint++
-        while (
-          pending.length &&
-          (disjoint || gl.getQueryParameter(pending[0].query, gl.QUERY_RESULT_AVAILABLE))
-        ) {
-          const held = pending.shift()!
-          if (!disjoint) held.sample.gpuMs = gl.getQueryParameter(held.query, gl.QUERY_RESULT) / 1e6
-          gl.deleteQuery(held.query)
-        }
-      }
-      const query = enabled && gl && timer && pending.length < 8 ? gl.createQuery() : null
-      if (query && gl && timer) gl.beginQuery(timer.TIME_ELAPSED_EXT, query)
+      const timing = startTimer(id)
       callback(renderTime ?? now)
-      if (query && gl && timer) gl.endQuery(timer.TIME_ELAPSED_EXT)
+      if (timing) timing.gl.endQuery(timing.elapsed)
       const work = performance.now() - start
       if (enabled) {
-        const row = (callbacks[id] ??= {
-          name: callback.name || `callback-${id}`,
-          count: 0,
-          total: 0,
-          max: 0,
-        })
-        row.count++
-        row.total += work
-        row.max = Math.max(row.max, work)
-        if (id === render && renderer && samples.length >= LIMIT) {
-          droppedSamples++
-          if (query && gl) gl.deleteQuery(query)
-        }
-        if (id === render && renderer && samples.length < LIMIT) {
-          if (previous) {
-            const sample = {
-              interval: now - previous,
-              work,
-              calls: renderer.info.render.calls,
-              triangles: renderer.info.render.triangles,
-              geometries: renderer.info.memory.geometries,
-              textures: renderer.info.memory.textures,
-              prediction,
-              predictionRefreshed,
-            }
-            samples.push(sample)
-            if (query) pending.push({ query, sample })
-          } else if (query && gl) gl.deleteQuery(query)
-          previous = now
-        }
+        recordCallback(id, callback, work)
+        if (id === render && renderer) recordRender(now, work, timing)
       }
       active = 0
     })

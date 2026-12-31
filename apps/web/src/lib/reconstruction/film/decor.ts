@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { distanceToBoundary } from '$lib/tour/geometry'
-import type { Space, Structure, Vec2 } from '$lib/tour/types'
+import type { Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 // Design choices for the reconstruction, separate from the documented plan.
 // The suite number selects the trim throughout its connecting rooms.

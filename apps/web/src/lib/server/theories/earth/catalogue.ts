@@ -1,5 +1,5 @@
 import { earthTheoryChapter } from '../../../earthTheory'
-import { foldSearch } from '../../../search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import editions from './editions.json'
 
 // An editorial study has no external creator account, votes or prediction score.

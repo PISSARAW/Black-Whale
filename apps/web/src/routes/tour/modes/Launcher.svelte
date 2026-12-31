@@ -60,15 +60,16 @@
     query = ''
     genre = 'all'
   }
+  async function toggleLayout() {
+    expanded = !expanded
+    if (expanded) return
+    await tick()
+    revealSelection(shelf)
+  }
   function measure() {
     if (!shelf) return
     left = shelf.scrollLeft > 2
     right = shelf.scrollWidth - shelf.clientWidth - shelf.scrollLeft > 3
-  }
-  async function toggleLayout() {
-    expanded = !expanded
-    await tick()
-    if (!expanded) revealSelection(shelf)
   }
   $effect(() => {
     const id = current?.id
@@ -340,6 +341,7 @@
     scroll-snap-align: start;
   }
   .select-game {
+    scroll-margin-top: var(--header-height);
     position: relative;
     display: block;
     width: 100%;

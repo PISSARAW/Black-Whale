@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { buildSupportBeastApparition } from '../../tour/apparitionSupportBeastView'
-import { buildTsuchibokko } from '../../tour/silentMajoritySnake'
+import { buildSupportBeastApparition } from '@black-whale/scene-kit/tour/apparitionSupportBeastView'
+import { buildTsuchibokko } from '@black-whale/scene-kit/tour/silentMajoritySnake'
 import { group, kit, part, reach } from './encounters'
 import type { Actor } from './performances'
 

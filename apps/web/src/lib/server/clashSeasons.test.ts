@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ClashSeasons } from './clashSeasons'
 import { ClashPvpRegistry } from './clashPvp'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
-import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 
 function season() {
   let now = Date.UTC(2026, 10, 16),

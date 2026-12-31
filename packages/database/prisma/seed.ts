@@ -1,6 +1,5 @@
 import {
   PrismaClient,
-  LocationType,
   PresencePrecision,
   PresenceCertainty,
   BodyStateType,
@@ -10,54 +9,13 @@ import {
   EpistemicState,
   AcquisitionMethod,
 } from '@prisma/client'
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { seedLocations } from './seedLocations'
 
 const prisma = new PrismaClient()
 
-// ──────────────────────────────────────────────
-// Helper: Map JSON zoneType to Prisma LocationType
-// ──────────────────────────────────────────────
-function mapZoneTypeToLocationType(zoneType: string): LocationType {
-  const mapping: Record<string, LocationType> = {
-    ship: LocationType.SHIP,
-    tier: LocationType.TIER,
-    public: LocationType.ZONE,
-    administrative: LocationType.ZONE,
-    residential: LocationType.ZONE,
-    quarters: LocationType.ROOM,
-    infrastructure: LocationType.CORRIDOR,
-    mafia: LocationType.ZONE,
-    medical: LocationType.ZONE,
-    prison: LocationType.ROOM,
-    military: LocationType.ZONE,
-    corridor: LocationType.CORRIDOR,
-    zone: LocationType.ZONE,
-    room: LocationType.ROOM,
-    UNKNOWN: LocationType.UNKNOWN,
-  }
-  return mapping[zoneType?.toLowerCase() || ''] || LocationType.UNKNOWN
-}
-
-// ──────────────────────────────────────────────
-// Helper: Generate mapElementId from location ID
-// ──────────────────────────────────────────────
-function generateMapElementId(id: string): string | undefined {
-  const mapping: Record<string, string> = {
-    'black-whale-1': 'black-whale-overview',
-    'black-whale': 'black-whale-overview',
-    'tier-1': 'tier-1-svg',
-    'tier-2': 'tier-2-svg',
-    'tier-3': 'tier-3-svg',
-    'tier-4': 'tier-4-svg',
-    'tier-5': 'tier-5-svg',
-    'tier-1-royal-residential-sector-room-1014': 'room-1014-svg',
-    'tier-1-royal-residential-sector-room-1001': 'room-1001-svg',
-    'tier-1-vvip': 'tier-1-vvip-zone',
-    'tier-1-royal-residential-sector': 'tier-1-royal-residential-svg',
-    'tier-3-medical-district': 'tier-3-medical-svg',
-  }
-  return mapping[id] || `${id}-svg`
+function locationId(location?: { id: string }) {
+  if (!location?.id) throw new Error('Required seed location references are missing')
+  return location.id
 }
 
 async function main() {
@@ -191,84 +149,10 @@ async function main() {
     },
   })
 
-  console.log('Seeding Locations from V2 detailed data...')
-
-  // Read locations from JSON file
-  const locationsFilePath = resolve(process.cwd(), 'prisma', 'locations.json')
-  const locationsData = JSON.parse(await readFile(locationsFilePath, 'utf-8')) as Array<{
-    id: string
-    name: string
-    parentLocationId: string | null
-    deck: number | null
-    zoneType: string
-    description: string
-    entrances: string[]
-    exits: string[]
-  }>
-
-  // Create a map from JSON id to Prisma Location for parent resolution
-  const locationMap: Map<string, { id: string; slug: string }> = new Map()
-
-  // First pass: create all locations
-  for (const loc of locationsData) {
-    const locationType = mapZoneTypeToLocationType(loc.zoneType)
-    const mapElementId = generateMapElementId(loc.id)
-
-    // Determine firstVisibleEventId based on tier/deck
-    let firstVisibleEventId = evt1.id // Default: visible at boarding
-    if (loc.id === 'zodiac-hq') {
-      firstVisibleEventId = evt0.id // Zodiac HQ visible earlier
-    }
-
-    const slug = loc.id.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase()
-
-    const created = await prisma.location.create({
-      data: {
-        slug,
-        name: loc.name,
-        type: locationType,
-        parentLocationId: null, // Will be set in second pass
-        mapElementId,
-        firstVisibleEventId,
-      },
-    })
-
-    locationMap.set(loc.id, { id: created.id, slug: created.slug })
-  }
-
-  // Second pass: set parent relationships
-  for (const loc of locationsData) {
-    const current = locationMap.get(loc.id)
-    if (!current) continue
-
-    if (loc.parentLocationId && loc.parentLocationId !== 'null') {
-      const parent = locationMap.get(loc.parentLocationId)
-      if (parent) {
-        await prisma.location.update({
-          where: { id: current.id },
-          data: { parentLocationId: parent.id },
-        })
-      }
-    }
-  }
-
-  // Get references to key locations for the rest of the seed
-  const zodiacHQ = locationMap.get('zodiac-hq')
-  const blackWhale = locationMap.get('black-whale-1') || locationMap.get('black-whale')
-  const tier1 = locationMap.get('tier-1')
-  const tier3 = locationMap.get('tier-3')
-  const medicalDistrict =
-    locationMap.get('tier-3-medical-district') || locationMap.get('tier-3-central-hospital')
-  const room1014 =
-    locationMap.get('tier-1-royal-residential-sector-room-1014') ||
-    locationMap.get('tier-1-vvip-room-1014')
-  const room1001 =
-    locationMap.get('tier-1-royal-residential-sector-room-1001') ||
-    locationMap.get('tier-1-vvip-room-1001')
-
-  if (!blackWhale || !zodiacHQ || !tier1 || !tier3) {
-    throw new Error('Required locations not found in seed data')
-  }
+  const { zodiacHQ, medicalDistrict, room1014, room1001 } = await seedLocations(prisma, {
+    boarding: evt1.id,
+    assembly: evt0.id,
+  })
 
   console.log('Seeding Characters...')
   const leorio = await prisma.character.create({
@@ -384,14 +268,10 @@ async function main() {
   await createOriginalIdentity(leorio, leorioBody.id, evt0.id)
 
   // Get actual location IDs
-  const locRoom1014 = room1014?.id ?? null
-  const locRoom1001 = room1001?.id ?? null
-  const locZodiacHQ = zodiacHQ?.id ?? null
-  const locMedicalDistrict = medicalDistrict?.id ?? null
-
-  if (!locRoom1014 || !locRoom1001 || !locZodiacHQ || !locMedicalDistrict) {
-    throw new Error('Required seed location references are missing')
-  }
+  const locRoom1014 = locationId(room1014)
+  const locRoom1001 = locationId(room1001)
+  const locZodiacHQ = locationId(zodiacHQ)
+  const locMedicalDistrict = locationId(medicalDistrict)
 
   for (const body of [kuraBody, oitoBody, wobleBody]) {
     await prisma.presence.create({
@@ -414,18 +294,16 @@ async function main() {
   }
 
   // Benjamin goes to Room 1001
-  if (locRoom1001) {
-    await prisma.presence.create({
-      data: {
-        entityType: 'BODY',
-        entityId: benBody.id,
-        locationId: locRoom1001,
-        fromEventId: evt1.id,
-        precision: PresencePrecision.EXACT_ROOM,
-        certainty: PresenceCertainty.CONFIRMED,
-      },
-    })
-  }
+  await prisma.presence.create({
+    data: {
+      entityType: 'BODY',
+      entityId: benBody.id,
+      locationId: locRoom1001,
+      fromEventId: evt1.id,
+      precision: PresencePrecision.EXACT_ROOM,
+      certainty: PresenceCertainty.CONFIRMED,
+    },
+  })
   await prisma.bodyState.create({
     data: {
       bodyId: benBody.id,
@@ -434,18 +312,16 @@ async function main() {
     },
   })
 
-  if (locRoom1014) {
-    await prisma.presence.create({
-      data: {
-        entityType: 'BODY',
-        entityId: vincentBody.id,
-        locationId: locRoom1014,
-        fromEventId: evt3.id,
-        precision: PresencePrecision.EXACT_ROOM,
-        certainty: PresenceCertainty.CONFIRMED,
-      },
-    })
-  }
+  await prisma.presence.create({
+    data: {
+      entityType: 'BODY',
+      entityId: vincentBody.id,
+      locationId: locRoom1014,
+      fromEventId: evt3.id,
+      precision: PresencePrecision.EXACT_ROOM,
+      certainty: PresenceCertainty.CONFIRMED,
+    },
+  })
   await prisma.bodyState.create({
     data: {
       bodyId: vincentBody.id,
@@ -455,31 +331,27 @@ async function main() {
   })
 
   // Leorio
-  if (locZodiacHQ) {
-    await prisma.presence.create({
-      data: {
-        entityType: 'BODY',
-        entityId: leorioBody.id,
-        locationId: locZodiacHQ,
-        fromEventId: evt0.id,
-        precision: PresencePrecision.EXACT_ROOM,
-        certainty: PresenceCertainty.CONFIRMED,
-        untilEventId: evt1.id,
-      },
-    })
-  }
-  if (locMedicalDistrict) {
-    await prisma.presence.create({
-      data: {
-        entityType: 'BODY',
-        entityId: leorioBody.id,
-        locationId: locMedicalDistrict,
-        fromEventId: evt1.id,
-        precision: PresencePrecision.EXACT_ROOM,
-        certainty: PresenceCertainty.CONFIRMED,
-      },
-    })
-  }
+  await prisma.presence.create({
+    data: {
+      entityType: 'BODY',
+      entityId: leorioBody.id,
+      locationId: locZodiacHQ,
+      fromEventId: evt0.id,
+      precision: PresencePrecision.EXACT_ROOM,
+      certainty: PresenceCertainty.CONFIRMED,
+      untilEventId: evt1.id,
+    },
+  })
+  await prisma.presence.create({
+    data: {
+      entityType: 'BODY',
+      entityId: leorioBody.id,
+      locationId: locMedicalDistrict,
+      fromEventId: evt1.id,
+      precision: PresencePrecision.EXACT_ROOM,
+      certainty: PresenceCertainty.CONFIRMED,
+    },
+  })
   // Event 4 (Halkenburg collapse) Leorio is still in Medical District, so presence remains the same.
 
   await prisma.bodyState.create({
@@ -534,7 +406,7 @@ async function main() {
     data: {
       id: 'fact-room-1014-is-vvip',
       subjectType: FactSubjectType.LOCATION,
-      subjectId: locRoom1014 || room1014?.id || '',
+      subjectId: locRoom1014,
       predicate: 'isLocatedIn',
       value: { area: 'VVIP', tier: 1 },
       validFromEventId: evt1.id,
@@ -551,7 +423,7 @@ async function main() {
       subjectType: FactSubjectType.CHARACTER,
       subjectId: 'halkenburg',
       predicate: 'status',
-      value: { state: 'COLLAPSED', location: locMedicalDistrict || medicalDistrict?.id || '' },
+      value: { state: 'COLLAPSED', location: locMedicalDistrict },
       validFromEventId: evt4.id,
       validUntilEventId: null,
       truthStatus: TruthStatus.CONFIRMED,

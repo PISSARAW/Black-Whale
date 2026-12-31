@@ -1,7 +1,7 @@
-import { beginFight, createFight } from '../../engine'
-import { packReplayInput } from '../../fightReplayInput'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
 import type { SeatScript } from './loopback'
-import { EMPTY_INPUT, type FightState, type FighterId } from '../../types'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 import type { PvpCommand } from '../types'
 
 /** Long rounds: the check is about agreement, so the duel should stay in play. */

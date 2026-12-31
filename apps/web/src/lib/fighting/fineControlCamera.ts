@@ -1,6 +1,6 @@
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import type { FightState } from './types'
-import { blinkyCommand } from './blinky'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import type { FightState } from '@black-whale/clash/types'
+import { blinkyCommand } from '@black-whale/clash/blinky'
 
 const SOURCES = new Set([
   'machi',

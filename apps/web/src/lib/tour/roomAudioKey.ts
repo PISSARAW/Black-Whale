@@ -1,4 +1,4 @@
-import type { Doorway, Vec2 } from './types'
+import type { Doorway, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 interface AudibleNeighbour {
   spaceId: string

@@ -1,7 +1,7 @@
 import type { Apparition } from './apparitions'
 import type { Ship } from './blueprint'
 import { standingSurface } from './standingSurface'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const GRIMMEL_ARCHER_ID = 'cast:prince-halkenburg'
 export const GRIMMEL_DRAW_SECONDS = 0.78

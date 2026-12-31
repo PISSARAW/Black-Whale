@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from '../../src/lib/tour/humanFigure'
-import { humanProfile } from '../../src/lib/tour/humanProfiles'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { ease, face, performer, type Performer } from './cast'
 import { arc, type MouthAt } from './passage'
 import { briefingPose, phoneBriefingStage } from './phoneBriefing'

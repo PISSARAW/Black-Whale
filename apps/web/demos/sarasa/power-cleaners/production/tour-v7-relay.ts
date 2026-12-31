@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { ease, v } from './tour-v4-rig'
 import { rooftop } from './tour-v5-squad'
-import { humanHandRig, smoothHumanHand } from '../../../../src/lib/tour/humanHandRig'
+import { humanHandRig, smoothHumanHand } from '@black-whale/scene-kit/tour/humanHandRig'
 import { bottleWorker, skip, sweepLane, worker } from './tour-v6-cleanup'
 
 const handover = v(-0.15, 1.02, 0.96)

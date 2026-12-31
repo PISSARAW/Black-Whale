@@ -1,5 +1,5 @@
 import { structureFootprint } from '../tour/geometry'
-import type { Structure, Vec2, WallSegment } from '../tour/types'
+import type { Structure, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 /** Small geometric readings the arena page makes of its own scene. */
 

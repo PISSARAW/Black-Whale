@@ -7,7 +7,7 @@
  * lamps), and `geometry-movement` how standing things drift. Consumers import
  * from here; only these four files care where a function actually lives.
  */
-export * from './geometry-math'
+export * from '@black-whale/scene-kit/tour/geometry-math'
 export * from './geometry-doors'
-export * from './geometry-features'
+export * from '@black-whale/scene-kit/tour/geometry-features'
 export * from './geometry-movement'

@@ -1,4 +1,4 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { clearActorRoute, makeLocalPatrol, openGround, type GroundCheck } from './localPatrol'
 import { distance } from './terrain'
 

@@ -52,6 +52,7 @@ test('Arena Nen shows En range and clears it in Zetsu on keyboard and touch', as
 
 test('the shared Nen search takes keyboard input without firing arena commands', async ({
   page,
+  isMobile,
 }) => {
   await page.goto('/fr/arena')
   const launcher = page.locator('.app-header .nen-toggle')
@@ -72,6 +73,20 @@ test('the shared Nen search takes keyboard input without firing arena commands',
   await expect(picker.locator('.voyage-action')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(field).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(launcher).toBeFocused()
+
+  await launcher.press('Enter')
+  await expect(picker).toBeVisible()
+  const close = picker.locator('button.close')
+  if (isMobile) await close.tap()
+  else await close.click()
+  await expect(launcher).toBeFocused()
+
+  await page.locator('.app-header .menu-toggle').focus()
+  if (isMobile) await launcher.tap()
+  else await launcher.click()
+  await expect(picker).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(launcher).toBeFocused()
 })

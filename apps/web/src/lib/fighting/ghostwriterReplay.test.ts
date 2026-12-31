@@ -1,16 +1,14 @@
+import { expectReplayMatches } from './fightReplayAssertions'
 import { describe, expect, it } from 'vitest'
 import { ghostwriterSetup, fortuneSheet, FORTUNE_SHEET_ID } from './ghostwriterTestSetup'
-import { performArsenalAction } from './arsenalExecution'
-import { performAuraAttack } from './engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performAuraAttack } from '@black-whale/clash/engine'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
-import { decodeFightReplay } from './fightReplayCodec'
-import { createReplayPlayer } from './fightReplayPlayer'
-import { fightReplayHash } from './fightReplayHash'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { parsePvpSetup, parsePvpPacket } from './pvp/protocol'
-import type { ReplayPacket } from './fightReplayTypes'
-import type { FightSide } from './types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { FightSide } from '@black-whale/clash/types'
 
 describe('the actual physical fortune survives the recorded command boundary', () => {
   it.each<FightSide>(['player', 'opponent'])(
@@ -41,11 +39,7 @@ describe('the actual physical fortune survives the recorded command boundary', (
       }
       expect(fortuneSheet(state).document?.fortuneWritten?.weeks).toBe(4)
       expect(state[side].documentReading?.text).toContain('Le mois s’achève')
-      const replay = createReplayPlayer(decodeFightReplay(JSON.stringify(recorder.snapshot())))
-      for (let i = 0; i < 110 && !replay.done; i++) replay.advance(0.05, 2)
-      expect(replay.error).toBe('')
-      expect(replay.done).toBe(true)
-      expect(fightReplayHash(replay.state)).toBe(fightReplayHash(state))
+      expectReplayMatches(recorder.snapshot(), state, 110)
     },
   )
   it('accepts the authored monthly scenario and existing typed action, never a client-written forecast', () => {

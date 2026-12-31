@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { fightBodyMotion } from './fightBodyMotion'
-import { FIGHTING_ROSTER } from './roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { disposeBanquetDetails } from '../tour/banquetDetailBuilder'
 import { FIGHT_BODY_HALF_WIDTH, roomCutDepth } from './stageRoomCut'
 

@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest'
-import { createFight } from './engine'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import { bodyPlan } from './fightBodyMotion'
-import { attackData } from './frameData'
-import { FIGHTING_ROSTER } from './roster'
-import { moveForSlot } from './movesets'
-import type { ArcadeFighter, FighterId, MoveSlot } from './types'
-import type { BodyPlan } from './fightPose'
-import { pursuitGesture, pursuitSupport } from './pursuitMotion'
+import { createFight } from '@black-whale/clash/engine'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { attackData } from '@black-whale/clash/frameData'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { ArcadeFighter, FighterId, MoveSlot } from '@black-whale/clash/types'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
+import { pursuitGesture, pursuitSupport } from '@black-whale/clash/pursuitMotion'
 
 function pursuing(id: FighterId, slot: MoveSlot = 'airLight'): ArcadeFighter {
   const move = moveForSlot(id, slot)!

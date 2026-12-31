@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { preparedNenDestinations, nextNenBranchCount } from './nenPreparedBranches'
-import { FIGHTING_ROSTER } from './roster'
-import { focusNenZone } from './nenAdvanced'
-import { moveForSlot } from './movesets'
-import { EMPTY_INPUT } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { preparedNenDestinations, nextNenBranchCount } from '@black-whale/clash/nenPreparedBranches'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 it.each(FIGHTING_ROSTER.map(({ id }) => id))(
   '%s earns a bounded branch from an actual focused hit',
   (id) => {

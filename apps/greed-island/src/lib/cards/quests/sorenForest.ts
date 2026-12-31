@@ -3,7 +3,7 @@ import {
   nenDefenceFactor,
   transitionNen,
   type NenTechniqueAction,
-} from '../../../../../../packages/nen-engine/src/techniques'
+} from '@black-whale/nen-engine'
 import { nextBiscuitLesson } from '../../biscuitTraining'
 import { allocate, belowLimit, owned, putCopy, removeCopy, type Book } from '../book'
 import { titleOf } from '../catalogue'

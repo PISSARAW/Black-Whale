@@ -1,7 +1,7 @@
 import { floorOf, type TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { SALON_GOLD, SALON_STONE, SALON_WOOD } from './royalSalonDetailSurface'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 interface RoyalSalonGalleryOptions {
   into: BanquetDetailBuilder

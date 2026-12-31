@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { jumpTrajectory, lungeAdvance, moveThroughOpenRoom } from './locomotion'
 import { initialCombatState } from './types'
 import type { CombatState } from './types'
-import type { DangerBoundary, PassageBoundary, WallSegment, Polygon } from '../tour/types'
+import type {
+  DangerBoundary,
+  PassageBoundary,
+  WallSegment,
+  Polygon,
+} from '@black-whale/scene-kit/tour/types'
 
 const FOOTPRINT: Polygon = [
   [-2, -2],

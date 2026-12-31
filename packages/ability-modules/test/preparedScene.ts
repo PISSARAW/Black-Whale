@@ -77,19 +77,7 @@ export async function play(scene: Scene, move: Move) {
       throw Error('Missing persistent mark')
     return 'PERSISTENT_MARK'
   }
-  const branches = new InMemoryBranchEngine()
-  const id = scene.branch
-  branches.restoreBranch(
-    {
-      id,
-      name: id,
-      kind: id === 'canon' ? 'CANON' : 'SIMULATION',
-      forkCursor: scene.world.cursor,
-      createdAt: '2026-01-01T00:00:00Z',
-      rulePolicy: id === 'canon' ? 'STRICT_CANON' : 'RULE_COMPATIBLE',
-    },
-    scene.world,
-  )
+  const { branches, id } = restoreScene(scene)
   const next = branches.append(id, events).state
   scene.world = next
   return events.map((e) => (e.type === 'EFFECT_CREATED' ? e.payload.effect.kind : e.type)).join(',')
@@ -106,4 +94,21 @@ export async function prepared(variant: Variant, branch: string, encode?: Encode
     if (!(await play(scene, facts(scene, action)))) throw Error('Missing preparation: ' + action)
   }
   return play(scene, facts(scene, variant.actionId))
+}
+
+function restoreScene(scene: Scene) {
+  const branches = new InMemoryBranchEngine()
+  const id = scene.branch
+  branches.restoreBranch(
+    {
+      id,
+      name: id,
+      kind: id === 'canon' ? 'CANON' : 'SIMULATION',
+      forkCursor: scene.world.cursor,
+      createdAt: '2026-01-01T00:00:00Z',
+      rulePolicy: id === 'canon' ? 'STRICT_CANON' : 'RULE_COMPATIBLE',
+    },
+    scene.world,
+  )
+  return { branches, id }
 }

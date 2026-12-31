@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { FIXED_STEP } from './fightClock'
-import { toggleEmperorTime } from './kurapikaActions'
+import { tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { createFightLessons } from './fightLessonController'
 import { FIGHT_LESSONS, type LessonId } from './fightLessons'
 import { createLessonFight, initialLessonProgress, observeLesson } from './fightLessonState'
-import { EMPTY_INPUT, type FightInput, type MoveAction } from './types'
+import { EMPTY_INPUT, type FightInput, type MoveAction } from '@black-whale/clash/types'
 
 function exercise(id: LessonId) {
   let state = createLessonFight(id)

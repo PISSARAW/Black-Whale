@@ -1,14 +1,20 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { churchStepFrame, setChurchFeet, walkFloor } from './openingChurchSteps'
-import { buildFounder } from './cast/castModel'
-import { buildMourningFlowers } from './cast/ensembleSupporting'
-import { foundersKuroro } from './cast/foundersKuroro'
-import { buildChurchyardGraves } from './cemetery'
-import { buildChurchApproach, buildChurchHamlet } from './churchApproach'
+import { buildFounder } from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { buildMourningFlowers } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
+import { foundersKuroro } from '../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
+import { buildChurchyardGraves } from '../../../src/lib/scenery/meteor-city/cemetery'
+import {
+  buildChurchApproach,
+  buildChurchHamlet,
+} from '../../../src/lib/scenery/meteor-city/churchApproach'
 import { box, overcast } from './openingSet'
 
 export const churchCut = 87.62

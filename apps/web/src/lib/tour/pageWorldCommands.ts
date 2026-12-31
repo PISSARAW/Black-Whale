@@ -14,7 +14,7 @@ import {
 import { accrueEmperorTime, dolphinKeepsEmperorTime } from './emperor'
 import { bodyAfterAuraEnds } from './cast/pain'
 import { bookWithPages, pinOpenPage } from './hatsuBook'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export function activateTourWorld(options: {
   world: TourWorld

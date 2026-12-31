@@ -1,8 +1,4 @@
-import {
-  windowRadians,
-  windowKm,
-  humanKm,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { windowRadians, windowKm, humanKm } from '@black-whale/canon-compiler/atlas/planet'
 import type { Pose, Size } from './types'
 // The lake drawing spans a window on a unit sphere, never a full planet.
 export const span = windowRadians.width,

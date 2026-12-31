@@ -1,5 +1,5 @@
 import { rulesFor, selfPart, targetPart, pair, node, rig } from './cinematicRules'
-import { motionOf } from './fighterMovement'
+import { motionOf } from '@black-whale/clash/fighterMovement'
 
 export const HISOKA_CAMERA_RULES = rulesFor('hisoka', [
   {

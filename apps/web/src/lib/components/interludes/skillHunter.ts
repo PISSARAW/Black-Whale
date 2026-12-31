@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { paintSkillHunterCover, paintSkillHunterPage } from '../../tour/skillHunterArtwork'
-import { humanHandRig } from '../../tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { part, reach } from './encounters'
 import type { Actor } from './performances'
 

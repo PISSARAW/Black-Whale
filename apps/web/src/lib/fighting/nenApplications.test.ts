@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
-import { createFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { nenApplications } from './nenApplications'
-import { applyAuraContext } from './nen'
-import { EMPTY_INPUT } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { nenApplications } from '@black-whale/clash/nenApplications'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s keeps personal conditions and bodily reinforcement separate',

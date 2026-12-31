@@ -7,22 +7,31 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { activeHitbox } from './frameData'
-import { hatsuFor, hatsuSourceFor } from './hatsu'
-import { finisherReady, moveForSlot, movesetFor, canUseMovesetMove } from './movesets'
-import { projectileProfile, rangedAuraCost, canUseRangedAttack } from './projectiles'
-import { stealableChainMove } from './kurapikaDolphin'
-import { CHROLLO_STEAL } from './chrolloBook'
-import { buildFightFigure } from './fighterFigure'
-import { createProjectileScene } from './projectileScene'
+} from '@black-whale/clash/engine'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { hatsuFor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import {
+  finisherReady,
+  moveForSlot,
+  movesetFor,
+  canUseMovesetMove,
+} from '@black-whale/clash/movesets'
+import {
+  projectileProfile,
+  rangedAuraCost,
+  canUseRangedAttack,
+} from '@black-whale/clash/projectiles'
+import { stealableChainMove } from '@black-whale/clash/kurapikaDolphin'
+import { CHROLLO_STEAL } from '@black-whale/clash/chrolloBook'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const base = beginFight(
@@ -40,8 +49,10 @@ function duel(side: FightSide = 'player'): FightState {
 function advance(
   state: FightState,
   frames: number,
-  input: FightInput = EMPTY_INPUT,
-  opponentInput: FightInput = EMPTY_INPUT,
+  {
+    input = EMPTY_INPUT,
+    opponentInput = EMPTY_INPUT,
+  }: { input?: FightInput; opponentInput?: FightInput } = {},
 ): FightState {
   for (let i = 0; i < frames; i++) state = tickFight(state, input, { dt: 1 / 60, opponentInput })
   return state
@@ -135,7 +146,7 @@ describe('Theta’s real handgun and unknown Hatsu', () => {
       hatsuSource: null,
     })
     expect(started.player.aura).toBe(0)
-    const flight = advance(started, 18, { ...EMPTY_INPUT, down: true, aura: true })
+    const flight = advance(started, 18, { input: { ...EMPTY_INPUT, down: true, aura: true } })
     expect(flight.projectiles).toHaveLength(1)
     expect(flight.projectiles[0].matter).toBe('object')
     if (slot === 'downSpecial') expect(flight.projectiles[0].targetZone).toBe('feet')
@@ -170,7 +181,10 @@ describe('Theta’s real handgun and unknown Hatsu', () => {
     const flight = advance(performAttack(state, 'player', 'ranged'), 12)
     const interrupted = { ...flight, player: { ...flight.player, attack: null, hitStun: 60 } }
     const hit = advance(interrupted, 70)
-    const guarded = advance(flight, 70, EMPTY_INPUT, { ...EMPTY_INPUT, guard: true })
+    const guarded = advance(flight, 70, {
+      input: EMPTY_INPUT,
+      opponentInput: { ...EMPTY_INPUT, guard: true },
+    })
     expect(hit.opponent.health).toBeLessThan(state.opponent.health)
     expect(guarded.opponent.health).toBeGreaterThan(hit.opponent.health)
     expect(guarded.impact?.blocked).toBe(true)
@@ -201,8 +215,10 @@ describe('Theta’s real handgun and unknown Hatsu', () => {
       },
     }
     const result = advance(performAttack(boosted, 'player', 'ranged'), 82, {
-      ...EMPTY_INPUT,
-      aura: true,
+      input: {
+        ...EMPTY_INPUT,
+        aura: true,
+      },
     })
     expect(result.opponent.health).toBe(baseline.opponent.health)
   })

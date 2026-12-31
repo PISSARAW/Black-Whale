@@ -2,7 +2,7 @@ import { corridorWallRuns, wallPoint } from './corridorWallLayout'
 import { dressTier1CorridorWall } from './corridorWallTier1'
 import type { TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const GOLD = 0xd4af37
 const DARK_STONE = 0x3d352c

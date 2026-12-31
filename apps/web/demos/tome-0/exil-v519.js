@@ -3,7 +3,7 @@ import { reaction } from './exil-v519-reaction.js'
 import { footPath, plantBird } from './appuis-v523.js'
 import { travel } from './duel-v51.js'
 import { dubTour } from './dub-tour.js'
-import { humanHandRig } from '$lib/tour/humanHandRig.ts'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 const cache = new WeakMap(),
   { sin, cos, PI } = Math,
   tau = 2 * PI

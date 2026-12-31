@@ -1,7 +1,7 @@
 import { balancePairs, pressureSlots, type Trial } from './balanceTrials'
-import { movesetFor } from './movesets'
+import { movesetFor } from '@black-whale/clash/movesets'
 import { moveResponse } from './moveResponse'
-import type { FighterId } from './types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export function moveCoverage(id: FighterId) {
   const set = movesetFor(id)

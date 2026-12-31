@@ -1,9 +1,9 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
 import { split } from '../fighting-chrollo-intro/script'
 import type { BuiltSegment } from '../fighting-chrollo-intro/hero'
-import { speakBattleWords } from '../../src/lib/fighting/battleConversation'
-import type { FightStageId } from '../../src/lib/fighting/stages'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import type { FightStageId } from '@black-whale/clash/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
 
 type Options = ConstructorParameters<typeof Shot>[2]
 const shot = (stage: FightStageId, opponent: FighterId, options: Options = {}) =>

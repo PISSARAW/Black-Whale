@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { theories } from './catalog'
 import { evaluateEntries } from './evidence'
-import { fanTheories } from './fans'
+import { fanTheories } from '@black-whale/archive/theories/fans/index'
 import { registryAt, validateRegistry } from './registry'
 
 describe('Black Whale fan import', () => {

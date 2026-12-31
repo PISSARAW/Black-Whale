@@ -48,7 +48,7 @@ export function installProbe(filename) {
   }
   replace(
     "  import './island.css'",
-    "  import { worldSites } from '$lib/worldPassages'\n  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import { cityArrival } from '$lib/townRoads'\n  import './island.css'",
+    "  import { worldSites } from '@black-whale/island-kit/worldPassages'\n  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import { cityArrival } from '$lib/townRoads'\n  import './island.css'",
   )
   replace(
     '<script lang="ts">',

@@ -1,7 +1,7 @@
-import { FIGHT_JOINTS, type FightJoint, type FightPose } from './fightPose'
-import { keyPoseSource, keyedMove, type KeyPoseSource } from './keyPoseMoves'
-import { FIGHTING_ROSTER } from './roster'
-import type { FighterId, MoveSlot } from './types'
+import { FIGHT_JOINTS, type FightJoint, type FightPose } from '@black-whale/clash/fightPose'
+import { keyPoseSource, keyedMove, type KeyPoseSource } from '@black-whale/clash/keyPoseMoves'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 
 export const MOTION_AUDIT_SLOTS = [
   'standingLight',

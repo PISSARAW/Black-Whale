@@ -1,9 +1,9 @@
 <script lang="ts">
   import { finisherHint, useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import type { ArcadeFighter, FightSide } from '$lib/fighting/types'
-  import { createPainPacker } from '$lib/fighting/feitanPain'
-  import { chrolloHasActivePage } from '$lib/fighting/chrolloBook'
+  import type { ArcadeFighter, FightSide } from '@black-whale/clash/types'
+  import { createPainPacker } from '@black-whale/clash/feitanPain'
+  import { chrolloHasActivePage } from '@black-whale/clash/chrolloBook'
 
   export let fighter: ArcadeFighter
   export let language: 'fr' | 'en'

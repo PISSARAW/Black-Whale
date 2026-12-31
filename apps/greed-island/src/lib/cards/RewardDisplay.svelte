@@ -4,7 +4,7 @@
   import * as THREE from 'three'
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
   import { makeCardModel } from '../three/cardModels'
-  import { disposeMeshes } from '../three/disposeMeshes'
+  import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
   import { oval } from '../three/materialGeometry'
   import { makeRewardParcel } from '../three/rewardParcels'
   import { materialForm } from './effects/stage'

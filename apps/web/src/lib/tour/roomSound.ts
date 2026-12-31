@@ -1,20 +1,11 @@
-import { polygonArea } from './geometry-math'
+import { polygonArea } from '@black-whale/scene-kit/tour/geometry-math'
 import type { TierPlan } from './blueprint'
 import type { RoomCondition } from './roomCondition'
 import { roomConditionOf } from './roomCondition'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
-export type RoomSoundKind = 'none' | 'kitchen' | 'laundry' | 'casino' | 'medical' | 'recycling'
-
-/** Numeric controls for the persistent, synthesised room graph. */
-export interface RoomSoundProfile {
-  kind: RoomSoundKind
-  ventilation: { level: number; cutoff: number; resonance: number; wobble: number }
-  crowd: { level: number; cutoff: number }
-  accent: { level: number; frequency: number; rate: number; cutoff: number }
-  /** Sparse liquid impacts, only where the blueprint names drains or sewage. */
-  drip: { level: number; cutoff: number; rate: number }
-}
+import type { RoomSoundKind, RoomSoundProfile } from '@black-whale/scene-kit/tour/roomSound'
+export type { RoomSoundKind, RoomSoundProfile } from '@black-whale/scene-kit/tour/roomSound'
 
 export interface HeardNeighbour {
   spaceId: string

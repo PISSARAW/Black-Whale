@@ -3,13 +3,13 @@ import {
   buildHumanFigure,
   type HumanFigureBuild,
   type HumanLook,
-} from '../../src/lib/tour/humanFigure'
-import { humanProfile } from '../../src/lib/tour/humanProfiles'
+} from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { finishFightModel } from '../../src/lib/fighting/fighterModelFinish'
-import { buildFightFigure } from '../../src/lib/fighting/fighterFigure'
-import { fightRigOf } from '../../src/lib/fighting/fightRig'
-import { createFight } from '../../src/lib/fighting/engine'
-import type { FighterId } from '../../src/lib/fighting/types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { createFight } from '@black-whale/clash/engine'
+import type { FighterId } from '@black-whale/clash/types'
 import type { VictoryActor } from '../../src/lib/fighting/victory/types'
 
 function nobunaga(glow: HumanFigureBuild['glow']) {

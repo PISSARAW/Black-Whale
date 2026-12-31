@@ -25,7 +25,7 @@
  * Pure, and free of three.js, the ship and the world: it is handed a predicate
  * and two points, and it hands back the line the aura took, or nothing.
  */
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /**
  * How finely the line is walked, in metres.

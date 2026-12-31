@@ -6,7 +6,13 @@
  * palettes therefore never add geometry: they give the already-audited floor,
  * bulkheads, ceiling and solids a visual register appropriate to the place.
  */
-import type { Space, SpaceCategory, Structure, StructureKind, Tier } from './types'
+import type {
+  Space,
+  SpaceCategory,
+  Structure,
+  StructureKind,
+  Tier,
+} from '@black-whale/scene-kit/tour/types'
 import { banquetAppearanceOf } from './banquetAppearance'
 import { apartmentRoomAppearanceOf } from './apartmentRoomAppearance'
 import { benjaminAppearanceOf } from './benjaminApartmentAppearance'

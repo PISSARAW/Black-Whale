@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { hatsuFor, hatsuSourceFor } from './hatsu'
-import { activeHitbox } from './frameData'
-import { addChrolloPage, CHROLLO_USE } from './chrolloBook'
-import { finisherReady, moveById, moveForSlot, movesetFor } from './movesets'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { hatsuFor, hatsuSourceFor } from '@black-whale/clash/hatsu'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { addChrolloPage, CHROLLO_USE } from '@black-whale/clash/chrolloBook'
+import { finisherReady, moveById, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const state = beginFight(

@@ -59,6 +59,11 @@ function seesEffect(effect: EffectInstance, perception: MapPerception): boolean 
     : false
 }
 
+function seesThroughMask(effect: EffectInstance, observerId?: string) {
+  const aware = effect.attributes['awareObserverIds']
+  return Array.isArray(aware) && observerId && aware.includes(observerId)
+}
+
 /** The identity a perception mask projects, or undefined when the viewer sees through it. */
 function apparentIdentity(
   state: WorldState,
@@ -70,10 +75,7 @@ function apparentIdentity(
     if (effect.kind !== 'PERCEPTION_MASK') continue
     if (effect.state === 'ENDED' || effect.state === 'DORMANT') continue
     if (!effect.targets.some((target) => target.id === entityId)) continue
-    const aware = effect.attributes['awareObserverIds']
-    if (Array.isArray(aware) && perception.observerId && aware.includes(perception.observerId)) {
-      continue
-    }
+    if (seesThroughMask(effect, perception.observerId)) continue
     const appearsAs = effect.attributes['appearsAs']
     if (typeof appearsAs === 'string') return appearsAs
   }

@@ -3,7 +3,7 @@
   import type { Crossing, Ship, TierPlan } from '$lib/tour/blueprint'
   import { PROVENANCE_CLASS } from '$lib/tour/pagePresentation'
   import type { Naming } from '$lib/tour/search'
-  import type { Space, Tier, Vec2 } from '$lib/tour/types'
+  import type { Space, Tier, Vec2 } from '@black-whale/scene-kit/tour/types'
   import TourFinder from './TourFinder.svelte'
   import TourPlanDialog from './TourPlanDialog.svelte'
 

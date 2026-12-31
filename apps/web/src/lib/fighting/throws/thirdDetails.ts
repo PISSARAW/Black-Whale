@@ -1,9 +1,9 @@
-import { hasEquipment } from '../preparationWorld'
-import { throwPerformance } from './catalogue'
-import { poseThrowPrologue } from './prologue'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import { hasEquipment } from '@black-whale/clash/preparationWorld'
+import { throwPerformance } from '@black-whale/clash/throws/catalogue'
+import { poseThrowPrologue } from '@black-whale/clash/throws/prologue'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 export function createThrowThirdDetails(options: EffectSceneOptions) {
   const { THREE, scene } = options

@@ -1,4 +1,4 @@
-import { entry, type NenArchiveEntry } from './archive-model'
+import { entry, type NenArchiveEntry } from '@black-whale/scene-kit/nen/archive-model'
 export const ARCHIVE_PART_2: NenArchiveEntry[] = [
   entry({
     id: 'tubeppa-guardian-spirit-beast',

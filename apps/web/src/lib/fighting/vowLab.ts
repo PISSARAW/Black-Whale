@@ -1,7 +1,12 @@
-import { nenContractBreached, validateNenContract } from './nenContract'
-import { canSpeak } from './saiyuSenses'
-import { seiyakuNenContract, swearSeiyaku, type SeiyakuKind, type LabReward } from './seiyaku'
-import type { FightState } from './types'
+import { nenContractBreached, validateNenContract } from '@black-whale/clash/nenContract'
+import { canSpeak } from '@black-whale/clash/saiyuSenses'
+import {
+  seiyakuNenContract,
+  swearSeiyaku,
+  type SeiyakuKind,
+  type LabReward,
+} from '@black-whale/clash/seiyaku'
+import type { FightState } from '@black-whale/clash/types'
 
 export const restrictions = {
   speed: ['Sans Ken · 10 s', 'No Ken · 10 s'],

@@ -9,7 +9,7 @@ import {
   SHIZUKU_NOZZLE_CONTACT,
   SHIZUKU_NOZZLE_RELEASE,
 } from './shizukuTiming'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function drawIntoNozzle(context: VictoryContext, feet: Vector3, mouth: Vector3) {
   const { age, victim } = context

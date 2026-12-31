@@ -1,16 +1,16 @@
 import { probeGroundedExchange } from './exchangeProbe'
-import { bodyPlan } from './fightBodyMotion'
-import { FIGHT_JOINTS } from './fightPose'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { FIGHT_JOINTS } from '@black-whale/clash/fightPose'
 import { MOTION_AUDIT_SLOTS } from './rosterMotionScorecard'
 import { describe, expect, it } from 'vitest'
-import { combatPattern } from './combatPatterns'
-import { directionalSlot } from './directionalChain'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { advanceFighterAttack, startFighterAttack } from './fighterAttacks'
-import { attackData, INPUT_BUFFER_FRAMES } from './frameData'
-import { moveById, moveForSlot } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+import { combatPattern } from '@black-whale/clash/combatPatterns'
+import { directionalSlot } from '@black-whale/clash/directionalChain'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { advanceFighterAttack, startFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { attackData, INPUT_BUFFER_FRAMES } from '@black-whale/clash/frameData'
+import { moveById, moveForSlot } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 type Button = 'light' | 'heavy'
 const ids = FIGHTING_ROSTER.map(({ id }) => id)
@@ -97,9 +97,7 @@ describe.each(ids)('%s consecutive ground inputs', (id) => {
     for (const outcome of ['hit', 'block', 'miss']) {
       let state = tap(duel(id, 1, outcome === 'miss' ? 28 : 6), 'heavy')
       const first = state.player.attack!
-      const start = attackData('heavy', state.player).startup - INPUT_BUFFER_FRAMES
-      for (let n = 0; n < 18 && state.player.attack!.frame < start; n++)
-        state = tick(state, outcome === 'block')
+      state = bufferWindow(state, outcome === 'block')
       state = tap(state, 'heavy')
       expect(state.player.bufferedAttack?.cancelFrom).toBe(first.moveId)
       for (let n = 0; n < 72 && state.player.attack?.moveId === first.moveId; n++)
@@ -172,3 +170,9 @@ it.each(MOTION_AUDIT_SLOTS)('renders 40 distinct %s strikes for the same command
   })
   expect(new Set(silhouettes).size).toBe(ids.length)
 })
+
+function bufferWindow(state: FightState, guard: boolean) {
+  const start = attackData('heavy', state.player).startup - INPUT_BUFFER_FRAMES
+  for (let n = 0; n < 18 && state.player.attack!.frame < start; n++) state = tick(state, guard)
+  return state
+}

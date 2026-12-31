@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
 import { applyReplayCommand } from './fightReplayCommands'
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { liveBookEffects, liveBookMove, liveBookMoveReady } from './chrolloLiveBook'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 it('bookmarks and uses the actual P2 page without moving P1 or using P1 aura', () => {
   let state = beginFight(createFight('kurapika', 'chrollo', { mode: 'versus-local' }))

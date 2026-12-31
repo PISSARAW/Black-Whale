@@ -79,23 +79,68 @@ export function createBallroomShowcase(
   f.hit('player', 'downSpecial')
   f.ready('player')
 
-  f.beat(
-    'Ko : engager toute la frappe.',
-    'Les deux combattants cherchent l’impact critique, puis redistribuent leur aura.',
-    ['KO', 'RYU', 'PUISSANCE'],
-  )
-  f.ko('player')
-  f.held.opponent = { down: true, aura: true }
-  f.held.player = { guard: true }
-  for (let i = 0; f.state.opponent.aura < 25 && i < 8; i++) {
-    f.close('opponent')
-    f.hit('opponent', i % 2 ? 'standingHeavy' : 'forwardLight')
-    f.ready('opponent')
-  }
-  f.held.player = {}
-  f.held.opponent = {}
-  f.ko('opponent')
+  exchangeKo(f)
+  exchangeOaths(f)
+  options.interlude?.(f, 'recovery')
 
+  recoverAura(f)
+  f.beat('Emperor Time.', 'Les yeux écarlates s’allument. Kurapika reprend l’initiative.', [
+    'EMPEROR TIME',
+    'CHAÎNES',
+  ])
+  f.ready('player')
+  f.advance()
+  f.emperor()
+  options.interlude?.(f, 'emperor')
+  f.close('player')
+  f.chain('player', ['standingLight', 'standingHeavy'])
+  stealBaton(f)
+  f.beat(
+    'Judgment Chain : reste en Zetsu.',
+    'La chaîne atteint le cœur. Benjamin tente de relever son Ren.',
+    ['JUDGMENT CHAIN', 'EMPEROR TIME'],
+  )
+  f.close('player')
+  f.hit('player', 'finisher')
+  f.until(() => Boolean(f.state.opponent.judgmentChain))
+  f.held.opponent = { aura: true }
+  f.advance(2)
+  f.held.opponent = {}
+  f.caption('KURAPIKA · VICTOIRE', 'Emperor Time reste actif au verdict.', [
+    'EMPEROR TIME',
+    'SALLE DE BAL',
+  ])
+  f.advance(40)
+  return f
+}
+
+function recoverAura(f: BallroomDirector) {
+  f.beat(
+    'Reprendre le combat sans gaspiller l’aura.',
+    'Les réserves se reforment pendant les déplacements, gardes et frappes physiques.',
+    ['ZETSU', 'TEN', 'COMBO'],
+  )
+  f.held = { player: { down: true, aura: true }, opponent: { down: true, aura: true } }
+  f.chain('player', ['standingLight', 'standingHeavy'])
+  f.chain('opponent', ['lowLight', 'standingHeavy'])
+  f.aerial('player')
+  for (let i = 0; f.state.player.aura < 80 && i < 16; i++) {
+    if (i < 2) {
+      f.held.player = { down: true, guard: true }
+      f.ready('opponent')
+      f.ranged('opponent')
+      f.advance(62)
+    } else {
+      f.held.player = { down: true, aura: true }
+      f.held.opponent = { guard: true }
+      f.close('player')
+      f.hit('player', i % 2 ? 'standingHeavy' : 'forwardLight')
+      f.ready('player')
+    }
+  }
+  f.held = { player: {}, opponent: {} }
+}
+function exchangeOaths(f: BallroomDirector) {
   f.beat(
     'Benjamin libère On.',
     'Une poussée de puissance physique. Kurapika oppose le Ken au serment.',
@@ -122,43 +167,26 @@ export function createBallroomShowcase(
   f.hit('player', 'standingLight')
   for (let i = 0; f.state.player.nen.on && i < 8; i++)
     f.guarded('player', i % 2 ? 'forwardHeavy' : 'standingHeavy')
-  options.interlude?.(f, 'recovery')
-
+}
+function exchangeKo(f: BallroomDirector) {
   f.beat(
-    'Reprendre le combat sans gaspiller l’aura.',
-    'Les réserves se reforment pendant les déplacements, gardes et frappes physiques.',
-    ['ZETSU', 'TEN', 'COMBO'],
+    'Ko : engager toute la frappe.',
+    'Les deux combattants cherchent l’impact critique, puis redistribuent leur aura.',
+    ['KO', 'RYU', 'PUISSANCE'],
   )
-  f.held = { player: { down: true, aura: true }, opponent: { down: true, aura: true } }
-  f.chain('player', ['standingLight', 'standingHeavy'])
-  f.chain('opponent', ['lowLight', 'standingHeavy'])
-  f.aerial('player')
-  for (let i = 0; f.state.player.aura < 80 && i < 16; i++) {
-    if (i < 2) {
-      f.held.player = { down: true, guard: true }
-      f.ready('opponent')
-      f.ranged('opponent')
-      f.advance(62)
-    } else {
-      f.held.player = { down: true, aura: true }
-      f.held.opponent = { guard: true }
-      f.close('player')
-      f.hit('player', i % 2 ? 'standingHeavy' : 'forwardLight')
-      f.ready('player')
-    }
+  f.ko('player')
+  f.held.opponent = { down: true, aura: true }
+  f.held.player = { guard: true }
+  for (let i = 0; f.state.opponent.aura < 25 && i < 8; i++) {
+    f.close('opponent')
+    f.hit('opponent', i % 2 ? 'standingHeavy' : 'forwardLight')
+    f.ready('opponent')
   }
-  f.held = { player: {}, opponent: {} }
-
-  f.beat('Emperor Time.', 'Les yeux écarlates s’allument. Kurapika reprend l’initiative.', [
-    'EMPEROR TIME',
-    'CHAÎNES',
-  ])
-  f.ready('player')
-  f.advance()
-  f.emperor()
-  options.interlude?.(f, 'emperor')
-  f.close('player')
-  f.chain('player', ['standingLight', 'standingHeavy'])
+  f.held.player = {}
+  f.held.opponent = {}
+  f.ko('opponent')
+}
+function stealBaton(f: BallroomDirector) {
   f.beat(
     'Steal Chain vide la réserve du prince.',
     'La seringue reste liée à Benjamin ; Stealth Dolphin reçoit le pouvoir dérobé.',
@@ -173,22 +201,4 @@ export function createBallroomShowcase(
   f.ready('player')
   if (f.state.player.kurapika?.held?.loaded)
     f.audit.push({ kind: 'stealth-dolphin-loaded', second: f.states.length / 60 })
-
-  f.beat(
-    'Judgment Chain : reste en Zetsu.',
-    'La chaîne atteint le cœur. Benjamin tente de relever son Ren.',
-    ['JUDGMENT CHAIN', 'EMPEROR TIME'],
-  )
-  f.close('player')
-  f.hit('player', 'finisher')
-  f.until(() => Boolean(f.state.opponent.judgmentChain))
-  f.held.opponent = { aura: true }
-  f.advance(2)
-  f.held.opponent = {}
-  f.caption('KURAPIKA · VICTOIRE', 'Emperor Time reste actif au verdict.', [
-    'EMPEROR TIME',
-    'SALLE DE BAL',
-  ])
-  f.advance(40)
-  return f
 }

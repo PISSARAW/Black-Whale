@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 import { followPakuDress } from './openingInvitationDress'
 

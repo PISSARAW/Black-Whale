@@ -8,8 +8,8 @@ import {
   MeshStandardMaterial,
 } from 'three'
 import type { Scene } from 'three'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
-import type { FightState } from '../../src/lib/fighting/types'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Cutaway glazing represents the actual sealed room installed before the duel. */
 export function ensureLastContactRoom(scene: Scene, state: FightState) {

@@ -1,7 +1,10 @@
 import * as THREE from 'three'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import { buildSupporting, type CastModel } from './cast/castModel'
-import { ensembleSupporting } from './cast/ensembleSupporting'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import {
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { ensembleSupporting } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
 import { box } from './openingSet'
 import { placeKuroroFoot as placeFoot } from './kuroroFootPlacement'
 import { councilReveal as councilCut } from './openingCemeteryPanorama'

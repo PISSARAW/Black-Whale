@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { buildCrossGameCard } from '../../tour/crossGameCardModel'
+import { buildCrossGameCard } from '@black-whale/scene-kit/tour/crossGameCardModel'
 import { part, reach } from './encounters'
 import type { Actor } from './performances'
 

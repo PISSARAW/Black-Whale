@@ -1,6 +1,6 @@
 import type { Object3D } from 'three'
 import type { Apparition } from './apparitions'
-import type { BasicApparitionContext } from './apparitionBasicView'
+import type { BasicApparitionContext } from '@black-whale/scene-kit/tour/apparitionBasicView'
 
 function insect(seen: Apparition, { THREE, glow, root }: BasicApparitionContext): Object3D {
   const shell = glow(seen.colour, 0.3)

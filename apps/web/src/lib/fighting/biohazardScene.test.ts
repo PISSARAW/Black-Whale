@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { describe, expect, it, vi } from 'vitest'
-import { createFight } from './engine'
-import { createBiohazardScene } from './biohazardScene'
-import { BIOHAZARD_TRANSFORM } from './biohazard'
-import type { FightState } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import { createBiohazardScene } from '@black-whale/clash/biohazardScene'
+import { BIOHAZARD_TRANSFORM } from '@black-whale/clash/biohazard'
+import type { FightState } from '@black-whale/clash/types'
 
 function modelState(phase: 'transforming' | 'flying' | 'bound' | 'dropped'): FightState {
   const state = createFight('hinrigh', 'hisoka')

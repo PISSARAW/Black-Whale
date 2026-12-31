@@ -91,6 +91,12 @@ export class LensDirtPass extends Pass {
     this.fsQuad.render(renderer)
   }
 
+  override dispose() {
+    this.uniforms.tDirt.value?.dispose()
+    this.material.dispose()
+    this.fsQuad.dispose()
+  }
+
   public setSize(width: number, height: number) {
     this.uniforms['resolution'].value.set(width, height)
   }

@@ -1,6 +1,6 @@
-import type { Graph } from '$lib/audio/ambient/mixer'
-import { rush, startsAt, swept } from '$lib/audio/hatsu/synth'
-import type { FightSoundEvent } from './events'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
+import type { FightSoundEvent } from '@black-whale/clash/audio/events'
 import { materialStrike } from './voices'
 import { playRosterEasterEggSound } from './easterEggRoster'
 

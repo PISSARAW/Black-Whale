@@ -1,4 +1,22 @@
-import { test, expect, type Page } from 'playwright/test'
+import { test, expect, type Locator, type Page } from 'playwright/test'
+import { bridgeFraming } from '../apps/web/src/routes/alerts/bridge/framing'
+
+async function pickDeckThree(canvas: Locator, touch: boolean) {
+  const { width, height, camera } = await canvas.evaluate((surface) => ({
+    width: surface.clientWidth,
+    height: surface.clientHeight,
+    camera: surface.getAttribute('data-camera')!.split(',').map(Number),
+  }))
+  const { pitch, fov } = bridgeFraming(width / height)
+  // Aim inside deck 3's front face, clear of the seams throughout the hologram's bobbing.
+  const deck = { y: 2.12, z: 1.05 }
+  const elevation = Math.atan2(deck.y - camera[1], camera[2] - deck.z) - pitch
+  const focalLength = height / (2 * Math.tan((fov * Math.PI) / 360))
+  const position = { x: width / 2, y: height / 2 - focalLength * Math.tan(elevation) }
+  if (touch) await canvas.tap({ position })
+  else await canvas.click({ position })
+}
+
 async function bridge(page: Page) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/fr/alerts', { waitUntil: 'domcontentloaded' })
@@ -46,8 +64,7 @@ test('creates a deck watch from the 3D projection, edits it and keeps delivery s
   isMobile,
 }) => {
   const { main, canvas } = await bridge(page)
-  const b = await canvas.boundingBox()
-  await canvas.click({ position: { x: b!.width * 0.5, y: b!.height * (isMobile ? 0.35 : 0.412) } })
+  await pickDeckThree(canvas, isMobile)
   const filters = main.locator('.options')
   await expect(filters).toBeVisible()
   await expect(filters.locator('.levels button[aria-pressed=true]')).toHaveText('3')
@@ -124,8 +141,7 @@ test('opens only unread matches from a lit deck and clears its signal after read
   await main.locator('.bridge-toggle').click()
   const canvas = main.locator('canvas')
   await expect(canvas).toHaveAttribute('data-deck-count', '5', { timeout: 45000 })
-  const b = await canvas.boundingBox()
-  await canvas.click({ position: { x: b!.width * 0.5, y: b!.height * (isMobile ? 0.35 : 0.412) } })
+  await pickDeckThree(canvas, isMobile)
   await expect(main.locator('article')).toHaveCount(1)
   await expect(main.locator('article')).toContainText('pont 3')
   await main.getByRole('button', { name: 'Tout marquer comme lu' }).click()

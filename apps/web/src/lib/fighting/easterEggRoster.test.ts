@@ -1,18 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { canPerformEasterEgg, performEasterEgg, runOutsideEasterEgg } from './easterEggs'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import {
+  canPerformEasterEgg,
+  performEasterEgg,
+  runOutsideEasterEgg,
+} from '@black-whale/clash/easterEggs'
 import {
   EASTER_EGGS,
   easterEggsFor,
   eggBit,
   type EasterEggFighter,
   type EasterEggSlot,
-} from './easterEggCatalogue'
-import { easterEggPreviewOpponent, easterEggSecretRequirement } from './easterEggSecrets'
-import { EASTER_GESTURES } from './easterEggMotion'
-import { easterEggBodyPlan } from './easterEggPoses'
-import { createEasterEggScene } from './easterEggScene'
+} from '@black-whale/clash/easterEggCatalogue'
+import {
+  easterEggPreviewOpponent,
+  easterEggSecretRequirement,
+} from '@black-whale/clash/easterEggSecrets'
+import { EASTER_GESTURES } from '@black-whale/clash/easterEggMotion'
+import { easterEggBodyPlan } from '@black-whale/clash/easterEggPoses'
+import { createEasterEggScene } from '@black-whale/clash/easterEggScene'
 import { easterEggCaption } from './easterEggCaptions'
 import {
   defaultEasterEggPreferences,
@@ -20,8 +27,13 @@ import {
   rememberEasterEggs,
   saveEasterEggPreferences,
 } from './easterEggPreferences'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from './types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 const ids = Object.keys(EASTER_EGGS) as EasterEggFighter[]
 const slots = [1, 2, 3, 4] as const

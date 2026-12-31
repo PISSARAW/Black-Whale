@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { bodyPlan } from './fightBodyMotion'
-import { keyPoseSource } from './keyPoseMoves'
-import { standingStrikeSupport } from './standingStrikeMotion'
-import { moveForSlot } from './movesets'
+import { createFightState } from '@black-whale/clash/fightState'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { keyPoseSource } from '@black-whale/clash/keyPoseMoves'
+import { standingStrikeSupport } from '@black-whale/clash/standingStrikeMotion'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import {
   ROSTER_WAVE_ONE_FIGHTERS,
   ROSTER_WAVE_ONE_GROUNDED_POSES,
   ROSTER_WAVE_ONE_SLOTS,
-} from './keyPosesRosterWaveOne'
+} from '@black-whale/clash/keyPosesRosterWaveOne'
 import { fighterMotionScore } from './rosterMotionScorecard'
 
 describe('roster motion wave one grounded fundamentals', () => {

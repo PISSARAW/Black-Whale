@@ -1,4 +1,4 @@
-import type { FightSide, FightState, MoveSlot } from '../../src/lib/fighting/types'
+import type { FightSide, FightState, MoveSlot } from '@black-whale/clash/types'
 import { ContinuousDirector } from './continuousDirector'
 
 export class StrategicDirector extends ContinuousDirector {
@@ -28,18 +28,21 @@ export class StrategicDirector extends ContinuousDirector {
     )
       this.audit.push({ kind: 'on-ken-block', second: this.states.length / 60 })
     for (const side of ['player', 'opponent'] as const) {
-      if (!before[side].nen.on && this.state[side].nen.on)
-        this.audit.push({
-          kind: 'on-oath',
-          side,
-          second: this.states.length / 60,
-          grudge: this.state[side].on?.grudge,
-        })
-      if (before[side].nen.on && !this.state[side].nen.on)
-        this.audit.push({ kind: 'on-collapse', side, second: this.states.length / 60 })
-      if (!before[side].on?.sealFrames && this.state[side].on?.sealFrames)
-        this.audit.push({ kind: 'on-seal', side, second: this.states.length / 60 })
+      this.observeOath(before, side)
     }
+  }
+  private observeOath(before: FightState, side: FightSide) {
+    if (!before[side].nen.on && this.state[side].nen.on)
+      this.audit.push({
+        kind: 'on-oath',
+        side,
+        second: this.states.length / 60,
+        grudge: this.state[side].on?.grudge,
+      })
+    if (before[side].nen.on && !this.state[side].nen.on)
+      this.audit.push({ kind: 'on-collapse', side, second: this.states.length / 60 })
+    if (!before[side].on?.sealFrames && this.state[side].on?.sealFrames)
+      this.audit.push({ kind: 'on-seal', side, second: this.states.length / 60 })
   }
 
   report() {

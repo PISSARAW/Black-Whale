@@ -27,18 +27,20 @@ test('Arena intel starts empty and records visible activations during a duel', a
   await button.click()
   await expect(notes).toContainText(isMobile ? 'Hypothèse retenue' : 'Prediction saved')
   await notes.getByRole('button', { name: isMobile ? 'Reprendre' : 'Resume' }).click()
-  if (isMobile) await page.locator('[data-arena-nen="gyo"]').tap()
-  else await page.keyboard.press('v+i')
-  await expect(button).toHaveAttribute('data-intel-count', /^[1-9]/, { timeout: 60000 })
-  await button.click()
-  await expect(notes).toContainText(isMobile ? 'Dernière activation' : 'Last activation')
-  await expect(notes).toContainText(isMobile ? 'Mesure confirmée' : 'Confirmed reading')
-  await expect(notes.locator('[data-test-result]')).toContainText(
-    isMobile ? /Prévision (juste|démentie)/ : /(Correct prediction|Prediction disproved)/,
-  )
-  await expect(forecast).toHaveAttribute('aria-pressed', 'false')
-  await notes.getByText(isMobile ? /Dernières observations/ : /Recent sightings/).click()
-  await expect(notes.locator('time').first()).toBeVisible()
+  await test.step('Verify the activation and the reading', async () => {
+    if (isMobile) await page.locator('[data-arena-nen="gyo"]').tap()
+    else await page.keyboard.press('v+i')
+    await expect(button).toHaveAttribute('data-intel-count', /^[1-9]/, { timeout: 60000 })
+    await button.click()
+    await expect(notes).toContainText(isMobile ? 'Dernière activation' : 'Last activation')
+    await expect(notes).toContainText(isMobile ? 'Mesure confirmée' : 'Confirmed reading')
+    await expect(notes.locator('[data-test-result]')).toContainText(
+      isMobile ? /Prévision (juste|démentie)/ : /(Correct prediction|Prediction disproved)/,
+    )
+    await expect(forecast).toHaveAttribute('aria-pressed', 'false')
+    await notes.getByText(isMobile ? /Dernières observations/ : /Recent sightings/).click()
+    await expect(notes.locator('time').first()).toBeVisible()
+  })
   await notes.getByRole('button', { name: isMobile ? 'Reprendre' : 'Resume' }).click()
   await expect(notes).toHaveCount(0)
   expect(errors).toEqual([])

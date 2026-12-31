@@ -4,7 +4,7 @@
   import FightStage from '$lib/components/fighting/FightStage.svelte'
   import { createLiveDriver } from './liveDriver'
   import { createReplayPlayer } from '$lib/fighting/fightReplayPlayer'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { performanceTape, type PerformanceScenario } from './scenario'
   import type { installFrameProbe } from './frameProbe'
   import { stressManifested, type StressScenario } from './stressScenario'

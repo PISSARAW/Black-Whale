@@ -14,7 +14,7 @@ import {
 } from './cineplexScreenCorridor'
 import { dressScreensHallConcourse } from './cineplexScreensHall'
 import { dressCinemaAuditorium } from './cineplexAuditorium'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 
 export const CINEPLEX_CONCESSION = 'tier-3-cineplex-concession'
 export const CINEPLEX_ENTRANCE = 'tier-3-cineplex-entrance-concourse'

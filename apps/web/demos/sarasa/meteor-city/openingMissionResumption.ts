@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { addHumanHandRig, smoothHumanHand } from '../../../src/lib/tour/humanHandRig'
+import { addHumanHandRig, smoothHumanHand } from '@black-whale/scene-kit/tour/humanHandRig'
 import { addInvitationActor } from './openingInvitationStreet'
 import { accent } from './openingInvitationMotion'
 import { prepareLiveDub } from './openingLiveDub'

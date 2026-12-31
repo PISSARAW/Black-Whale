@@ -1,16 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { performFranklinAim } from './franklinAim'
-import { FIGHTING_ROSTER } from './roster'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performFranklinAim } from '@black-whale/clash/franklinAim'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { executeReplayPacket } from './fightReplayCommands'
 import { decodeFightReplay } from './fightReplayCodec'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { fightReplayHash } from './fightReplayHash'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
-function barrage(id: FighterId, mirrored: boolean, sweep: boolean, long = false): FightState {
+function barrage(
+  id: FighterId,
+  mirrored: boolean,
+  { sweep, long = false }: { sweep: boolean; long?: boolean },
+): FightState {
   const base = beginFight(createFight('franklin', id, { mode: 'versus-ai', formatId: 'knockout' }))
   let state: FightState = {
     ...base,
@@ -61,7 +71,7 @@ function follow(state: FightState, hz = 60, mode: 'defend' | 'full-ai' | 'unprot
 
 describe.each(FIGHTING_ROSTER.map(({ id }) => id))('%s against actual Double Machine Gun', (id) => {
   it.each([false, true])('ducks a complete twenty-shot high burst, mirrored=%s', (mirrored) => {
-    const result = follow(barrage(id, mirrored, false))
+    const result = follow(barrage(id, mirrored, { sweep: false }))
     expect(result.state.nextProjectileId).toBe(21)
     expect(result.state.opponent.health).toBe(result.initial.opponent.health)
     expect(result.impacts).toHaveLength(0)
@@ -70,7 +80,7 @@ describe.each(FIGHTING_ROSTER.map(({ id }) => id))('%s against actual Double Mac
   it.each([false, true])(
     'guards a complete mixed-height twenty-shot burst, mirrored=%s',
     (mirrored) => {
-      const result = follow(barrage(id, mirrored, true))
+      const result = follow(barrage(id, mirrored, { sweep: true }))
       expect(result.state.nextProjectileId).toBe(21)
       expect(result.impacts.length).toBeGreaterThan(0)
       expect(result.impacts.every((impact) => impact.blocked)).toBe(true)
@@ -122,7 +132,7 @@ describe('burst response with full AI and replay', () => {
   it.each([120, 60, 30, 20])(
     'survives the real forty-shot finisher with active AI at %i Hz',
     (hz) => {
-      const initial = barrage('kurapika', false, true, true)
+      const initial = barrage('kurapika', false, { sweep: true, long: true })
       const result = follow(initial, hz, 'full-ai')
       const unprotected = follow(initial, hz, 'unprotected')
       expect(result.state.nextProjectileId).toBe(41)
@@ -132,7 +142,7 @@ describe('burst response with full AI and replay', () => {
     },
   )
   it('records and replays the actual AI defence, including a snapshot saved midway through a volley', () => {
-    const initial = barrage('kurapika', false, true)
+    const initial = barrage('kurapika', false, { sweep: true })
     let state = initial
     const recorder = createReplayRecorder(state)!
     const packet: ReplayPacket = [1 / 60, 0, 0, []]

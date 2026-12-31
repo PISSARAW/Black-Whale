@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginCatsName } from './camillaCat'
-import { beginFight, createFight } from './engine'
-import { chrolloPageForMove } from './chrolloBook'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { activeRivalryRules } from './rivalryRules'
+import { beginCatsName } from '@black-whale/clash/camillaCat'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { chrolloPageForMove } from '@black-whale/clash/chrolloBook'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { activeRivalryRules } from '@black-whale/clash/rivalryRules'
 
 describe('canonical rivalry rules', () => {
   it('prepares Chrollo’s five Heavens Arena pages only against Hisoka', () => {

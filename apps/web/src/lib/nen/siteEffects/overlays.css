@@ -1,0 +1,394 @@
+.future-frame {
+  position: absolute;
+  top: 4rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--hatsu);
+  font: 0.6rem monospace;
+}
+.future-frame strong {
+  font-size: 1.6rem;
+  text-shadow: 0 0 15px var(--hatsu);
+}
+.future-ghost {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--hatsu);
+  border-radius: 50%;
+  opacity: 0.45;
+}
+.scout {
+  position: absolute;
+  width: 1.8rem;
+  height: 1.8rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--hatsu);
+  border-radius: 50%;
+  color: var(--hatsu);
+  text-align: center;
+  line-height: 1.65rem;
+  box-shadow: 0 0 15px var(--hatsu);
+}
+.scout i {
+  position: absolute;
+  inset: -3rem;
+  border: 1px dashed color-mix(in srgb, var(--hatsu) 40%, transparent);
+  border-radius: 50%;
+}
+.guardian {
+  position: absolute;
+  right: 4%;
+  bottom: 6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--hatsu);
+  opacity: 0.55;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.guardian:hover,
+.guardian:focus-visible {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+.guardian span {
+  font-size: 5rem;
+  filter: drop-shadow(0 0 15px var(--hatsu));
+}
+.guardian small {
+  writing-mode: vertical-rl;
+  font: 0.5rem monospace;
+  letter-spacing: 0.1em;
+}
+.guardian-replay {
+  position: absolute;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--hatsu);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hatsu) 18%, #071019);
+  color: var(--hatsu);
+  box-shadow: 0 0 28px var(--hatsu);
+  animation: replay-event 0.7s ease-out;
+}
+.guardian-replay span {
+  font-size: 1.25rem;
+}
+.guardian-replay small {
+  position: absolute;
+  top: 3.3rem;
+  width: 10rem;
+  color: #f1e7ec;
+  font: 0.55rem/1.2 monospace;
+  text-align: center;
+}
+.portal-door {
+  position: absolute;
+  display: flex;
+  width: 4.4rem;
+  height: 6.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--hatsu);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hatsu) 28%, #06110e), #06110edd);
+  color: var(--hatsu);
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--hatsu) 65%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--hatsu) 30%, transparent);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: portal 2s linear infinite;
+}
+.portal-elsewhere {
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.5rem 0.7rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--hatsu);
+  background: #06110ee8;
+  color: var(--hatsu);
+  font: 0.55rem/1.3 monospace;
+  pointer-events: auto;
+}
+.portal-elsewhere button {
+  border: 1px solid color-mix(in srgb, var(--hatsu) 45%, transparent);
+  background: none;
+  color: #d5f7e9;
+  cursor: pointer;
+  font: 0.55rem/1.5 monospace;
+}
+.portal-door span {
+  font: 700 0.55rem/1 monospace;
+  letter-spacing: 0.08em;
+}
+.portal-door small {
+  margin-top: 0.35rem;
+  color: #d5f7e9;
+  font: 0.48rem/1.1 monospace;
+}
+.cat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 14rem;
+  height: 14rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--hatsu);
+  border-radius: 50% 50% 44% 44%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--hatsu) 20%, #071019),
+    transparent 70%
+  );
+  color: var(--hatsu);
+  font: 700 1rem/1.1 monospace;
+  text-align: center;
+  filter: drop-shadow(0 0 35px var(--hatsu));
+  animation: cat 0.7s ease-out;
+}
+.cat b {
+  font-size: 0.55rem;
+}
+.stolen-control,
+.storage-tray,
+.floating-card,
+.prophecy,
+.observer-reports,
+.bird-dispatches,
+.captured-techniques,
+.site-guide {
+  position: fixed;
+  pointer-events: auto;
+  border: 1px solid color-mix(in srgb, var(--hatsu) 55%, #243443);
+  background: #08131bec;
+  color: #eef1ec;
+  box-shadow:
+    0 18px 50px #000b,
+    0 0 25px color-mix(in srgb, var(--hatsu) 12%, transparent);
+  backdrop-filter: blur(12px);
+}
+.stolen-control {
+  right: 1rem;
+  bottom: 6.5rem;
+  display: grid;
+  width: 13rem;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+.stolen-control span,
+.storage-tray > span,
+.floating-card span,
+.prophecy > span,
+.observer-reports > span {
+  color: var(--hatsu);
+  font: 700 0.48rem/1 monospace;
+  letter-spacing: 0.1em;
+}
+.stolen-control strong {
+  font-size: 0.72rem;
+}
+.stolen-control small,
+.floating-card small {
+  color: #829094;
+  font-size: 0.52rem;
+}
+.storage-tray {
+  right: 1rem;
+  bottom: 6.5rem;
+  display: grid;
+  width: min(17rem, calc(100vw - 2rem));
+  gap: 0.35rem;
+  padding: 0.7rem;
+  border-radius: 0.55rem;
+}
+.storage-tray button {
+  overflow: hidden;
+  border: 1px solid #2c3b45;
+  border-radius: 0.3rem;
+  background: #101d25;
+  padding: 0.45rem;
+  color: #d9dfdc;
+  font-size: 0.58rem;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.storage-tray button:hover {
+  border-color: var(--hatsu);
+}
+.floating-card {
+  display: grid;
+  width: 15rem;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  transform: rotate(-1deg);
+  animation: arrive 0.4s ease-out;
+}
+.floating-card.projection {
+  border-style: dashed;
+  background: #08131bc7;
+}
+.floating-card strong {
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.floating-card a {
+  margin-top: 0.35rem;
+  color: var(--hatsu);
+  font-size: 0.58rem;
+  text-decoration: none;
+}
+.prophecy {
+  right: 1rem;
+  top: 7rem;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(145deg, #171020ed, #080d13f2);
+}
+.prophecy p {
+  margin: 0.55rem 0 0;
+  color: #d5c9df;
+  font:
+    italic 0.67rem/1.45 Georgia,
+    serif;
+}
+.observer-reports {
+  right: 1rem;
+  top: 7rem;
+  display: grid;
+  width: 16rem;
+  gap: 0.35rem;
+  padding: 0.8rem;
+}
+.observer-reports p {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  margin: 0;
+  color: #aeb8b8;
+  font-size: 0.58rem;
+}
+.observer-reports b {
+  color: var(--hatsu);
+  font-size: 0.8rem;
+}
+.bird-dispatches {
+  right: 1rem;
+  top: 7rem;
+  display: grid;
+  width: min(18rem, calc(100vw - 2rem));
+  gap: 0.3rem;
+  padding: 0.8rem;
+  border-radius: 0.6rem;
+}
+.bird-dispatches > span {
+  color: var(--hatsu);
+  font: 700 0.48rem/1 monospace;
+  letter-spacing: 0.1em;
+}
+.bird-dispatches :is(a, p) {
+  margin: 0;
+  padding: 0.4rem;
+  border-top: 1px solid #273744;
+  color: #dce7ec;
+  font-size: 0.58rem;
+  text-decoration: none;
+}
+.bird-dispatches a:hover {
+  color: var(--hatsu);
+}
+.site-guide {
+  right: 1rem;
+  top: 7rem;
+  display: grid;
+  width: min(19rem, calc(100vw - 2rem));
+  max-height: 42vh;
+  overflow: auto;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  border-radius: 0.55rem;
+}
+.site-guide > span {
+  color: var(--hatsu);
+  font: 700 0.48rem/1.3 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.site-guide :is(a, button) {
+  border: 1px solid #293a45;
+  border-radius: 0.3rem;
+  background: #101d25;
+  padding: 0.48rem;
+  color: #dce7ec;
+  font-size: 0.58rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.site-guide :is(a, button):hover {
+  border-color: var(--hatsu);
+  color: var(--hatsu);
+}
+.captured-techniques {
+  right: 1rem;
+  bottom: 6.5rem;
+  display: grid;
+  width: min(18rem, calc(100vw - 2rem));
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border-radius: 0.55rem;
+}
+.captured-techniques > span {
+  color: var(--hatsu);
+  font: 700 0.48rem/1 monospace;
+  letter-spacing: 0.1em;
+}
+.captured-techniques button {
+  display: grid;
+  gap: 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--captured) 45%, #2b3945);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--captured) 7%, #0d1922);
+  padding: 0.55rem;
+  color: #e9eee9;
+  text-align: left;
+  cursor: pointer;
+}
+.captured-techniques button:hover {
+  border-color: var(--captured);
+}
+.captured-techniques b {
+  font-size: 0.68rem;
+}
+.captured-techniques small {
+  color: #899698;
+  font-size: 0.5rem;
+}

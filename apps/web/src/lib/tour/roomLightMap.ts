@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import { lamplightOf, lampsOf } from './light'
 import { corridorWallRuns, wallBays, wallPoint } from './corridorWallLayout'
 import type { TierPlan } from './blueprint'
-import type { Space, Structure, Vec2 } from './types'
+import type { Space, Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type FinishZone = 'suite' | 'passage' | 'freight' | 'local'
 interface Field {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { chainAbilitySealed } from './kurapika'
-import { EMPTY_INPUT } from './types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { chainAbilitySealed } from '@black-whale/clash/kurapika'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 describe('Skill Hunter observes the actual newly started technique', () => {
   it('steals Texture Surprise after seeing it without taking Bungee Gum', () => {

@@ -1,4 +1,4 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 
 export const doriasTurretHall = 'Édifice du chemin boisé'
 

@@ -1,7 +1,7 @@
 import { cinematicChainSteel } from './kurapikaSteel'
 import * as THREE from 'three'
-import { createKurapikaChainModel } from '../../src/lib/fighting/kurapikaChainModel'
-import type { FightState } from '../../src/lib/fighting/types'
+import { createKurapikaChainModel } from '@black-whale/clash/kurapikaChainModel'
+import type { FightState } from '@black-whale/clash/types'
 
 const smooth = (v: number) => {
   const t = Math.max(0, Math.min(1, v))
@@ -42,8 +42,7 @@ export function createVictoryJail() {
     }) {
       const { hero, victim, age, state, fatality } = options
       model.hide()
-      model.root.visible =
-        age >= (fatality ? 0 : 90) && age < 360 && (age < 90 || Boolean(state.opponent.chainJail))
+      model.root.visible = chainVisible(age, fatality, state)
       if (!model.root.visible) return { linkCount: 0, wraps: 0 }
       const hand = hero.getObjectByName('hand-right')!
       const start = hand.localToWorld(new THREE.Vector3(0.006, -0.074, 0.025))
@@ -84,28 +83,35 @@ export function createVictoryJail() {
       const last = points.at(-1)!.clone()
       model.draw({ points, stage: 2, direction: last.clone().sub(points.at(-2)!).normalize() })
       model.tips[2].scale.setScalar(0.75)
-      const snapAge = fatality ? 255 : 180
-      const since = age < snapAge ? (age - 90) / 60 : (age - snapAge) / 60
-      sparks.visible = since >= 0 && since < 0.55
-      sparkMaterial.opacity = Math.max(0, 1 - since / 0.55) * 0.85
-      for (let i = 0; i < 24; i++) {
-        const a = i * 2.39996
-        dummy.position
-          .copy(centre)
-          .add(
-            new THREE.Vector3(
-              Math.cos(a) * (0.28 + since * 0.5),
-              Math.sin(a) * (0.3 + since * 0.5),
-              0.25 + Math.sin(i) * 0.07,
-            ),
-          )
-        dummy.rotation.set(0, 0, -a)
-        dummy.scale.setScalar(Math.max(0, 1 - since / 0.6))
-        dummy.updateMatrix()
-        sparks.setMatrixAt(i, dummy.matrix)
+      function flashSparks() {
+        const snapAge = fatality ? 255 : 180
+        const since = age < snapAge ? (age - 90) / 60 : (age - snapAge) / 60
+        sparks.visible = since >= 0 && since < 0.55
+        sparkMaterial.opacity = Math.max(0, 1 - since / 0.55) * 0.85
+        for (let i = 0; i < 24; i++) {
+          const a = i * 2.39996
+          dummy.position
+            .copy(centre)
+            .add(
+              new THREE.Vector3(
+                Math.cos(a) * (0.28 + since * 0.5),
+                Math.sin(a) * (0.3 + since * 0.5),
+                0.25 + Math.sin(i) * 0.07,
+              ),
+            )
+          dummy.rotation.set(0, 0, -a)
+          dummy.scale.setScalar(Math.max(0, 1 - since / 0.6))
+          dummy.updateMatrix()
+          sparks.setMatrixAt(i, dummy.matrix)
+        }
+        sparks.instanceMatrix.needsUpdate = true
       }
-      sparks.instanceMatrix.needsUpdate = true
+      flashSparks()
       return { linkCount: model.links[2].count, wraps: turns }
     },
   }
+}
+
+function chainVisible(age: number, fatality: boolean | undefined, state: FightState) {
+  return age >= (fatality ? 0 : 90) && age < 360 && (age < 90 || Boolean(state.opponent.chainJail))
 }

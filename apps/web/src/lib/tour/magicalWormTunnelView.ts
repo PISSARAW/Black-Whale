@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import { buildWormPortal } from './apparitionPortalView'
+import { buildWormPortal } from '@black-whale/scene-kit/tour/apparitionPortalView'
 import { floorOf, type TierPlan } from './blueprint'
 import { buildMagicalWormTunnel } from './magicalWormTunnel'
 

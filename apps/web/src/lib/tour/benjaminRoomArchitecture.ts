@@ -3,7 +3,7 @@ import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { banquetWallRuns, wallPoint, type BanquetWallRun } from './banquetWallLayout'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
 import { clipSegment } from './geometry'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { BENJAMIN_DARK_WOOD, BENJAMIN_BRONZE } from './benjaminRoomDetailSurface'
 
 interface ArchitectureContext {

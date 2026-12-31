@@ -1,7 +1,7 @@
 import { createCinematicTrack } from './cinematicCamera'
 import { createCloseupTrack } from './closeupTrack'
 import { createRangedCloseups } from './rangedCloseupTrack'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 
 export function createShowcaseTracks(
   states: FightState[],

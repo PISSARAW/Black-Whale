@@ -2,7 +2,7 @@
   import { base } from '$app/paths'
   import { link } from '$lib/i18n'
   import { tick } from 'svelte'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import { pages, sections, urlFor, type Section } from './reading'
   import type { Reel } from './reel.svelte'
   import Portrait from '../theories/workspace/Portrait.svelte'

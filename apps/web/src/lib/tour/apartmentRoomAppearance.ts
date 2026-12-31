@@ -1,6 +1,6 @@
 import { queenApartmentAppearanceOf } from './queenApartmentAppearance'
 import { queenUnmaAppearanceOf } from './queenUnmaAppearance'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { RoomAppearance } from './roomAppearanceTypes'
 import { camillaAppearanceOf } from './camillaAppearance'
 import { wobleAppearanceOf } from './wobleAppearance'

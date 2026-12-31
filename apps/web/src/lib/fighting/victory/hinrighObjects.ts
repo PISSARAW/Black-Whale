@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { createVisitHatsuModel } from '../visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import type { VictoryContext } from './types'
 import type { HinrighVictoryPose } from './hinrighPose'
 import { HINRIGH_LOCKS } from './hinrighPose'
 import { localToHead, reachVictoryHand } from './pose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function box(size: [number, number, number], colour: number) {
   return new THREE.Mesh(

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { setListener } from '$lib/audio/space'
+import { setListener } from '@black-whale/scene-kit/audio/space'
 
 import { theShip } from './blueprint'
 import { EMPTY_WORLD } from './hatsu'

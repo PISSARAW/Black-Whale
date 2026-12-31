@@ -1,9 +1,9 @@
 <script lang="ts">
   import { conditionLabel } from '$lib/fighting/perception/opponentDossierText'
   import { rivalSide } from '$lib/fighting/perception/hudLayout'
-  import { likelyZone } from '$lib/fighting/perception/fieldNotes'
-  import { ZONE_NAMES } from '$lib/fighting/nenCombat/reading'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { likelyZone } from '@black-whale/clash/perception/fieldNotes'
+  import { ZONE_NAMES } from '@black-whale/clash/nenCombat/reading'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

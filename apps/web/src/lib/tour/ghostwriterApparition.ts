@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
 /** Camera-facing sculpt of the presence that takes over the writer's hand. */
 export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigureBuild['glow']) {

@@ -1,6 +1,6 @@
-import { fightReplayHash } from '../../fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { IDLE_SEAT, stepPvpFrame, type PvpFrameInput, type PvpSeatFrame } from './frameInput'
-import type { FightSide, FightState } from '../../types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export interface RollbackSessionOptions {
   initial: FightState

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import { createBeyondCurseEye } from './beyondCurseFace'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { BEYOND_CURSE_TIMING as T } from './beyondCursePose'
 
 const SEGMENTS = 40

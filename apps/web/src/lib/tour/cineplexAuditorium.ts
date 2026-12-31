@@ -1,5 +1,5 @@
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import {
   CINE_ACOUSTIC_FABRIC,
   CINE_BRASS,

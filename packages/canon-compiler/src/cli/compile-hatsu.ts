@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { catalogueFiles, type Emission } from '../hatsu/catalogueFiles.js'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { abilityModules } from '@black-whale/ability-modules'
@@ -33,18 +34,10 @@ const REGISTRY = 'apps/web/src/lib/nen/hatsuProfiles.gen.ts'
 const MANIFESTS = 'apps/web/src/lib/nen/interactionManifests.gen.ts'
 const PRESENTATIONS = 'apps/web/src/lib/nen/abilityPresentations.gen.ts'
 const ARENA = 'apps/web/src/lib/arena/hatsu/contracts.gen.ts'
-const FRENCH = 'apps/web/src/lib/i18n/messages/hatsu-fr.ts'
+const FRENCH = 'apps/web/src/lib/i18n/messages/hatsu-fr'
 
 function repoRoot(): string {
   return resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
-}
-
-interface Emission {
-  /** Repo-relative path, as the messages name it. */
-  output: string
-  source: string
-  /** What was compiled, for the line printed on success. */
-  summary: string
 }
 
 /** Writes one emission, or reports it stale. Returns the process exit code. */
@@ -78,7 +71,11 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
   if (argv.includes('--skeleton')) {
     // Which ids the catalogue already carries, read off the file rather than
     // imported: this runs in Node, and the locale catalogue is app source.
-    const french = readFileSync(join(repoRoot(), FRENCH), 'utf8')
+    const directory = join(repoRoot(), FRENCH)
+    const french = readdirSync(directory)
+      .filter((file) => file.endsWith('.ts'))
+      .map((file) => readFileSync(join(directory, file), 'utf8'))
+      .join('\n')
     const translated = new Set(
       [...french.matchAll(/^ {2}'?([a-z0-9-]+)'?: \{$/gm)].map((match) => match[1] as string),
     )
@@ -109,21 +106,22 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
     return 1
   }
 
-  const registryTarget = join(repoRoot(), REGISTRY)
-  const manifestTarget = join(repoRoot(), MANIFESTS)
   const presentationTarget = join(repoRoot(), PRESENTATIONS)
   const arenaTarget = join(repoRoot(), ARENA)
   const emissions: Emission[] = [
-    {
+    ...(await catalogueFiles({
       output: REGISTRY,
-      source: await emitHatsuProfiles(profiles, registryTarget),
-      summary: `${profiles.length} abilities`,
-    },
-    {
+      constant: 'HATSU_PROFILES',
+      entries: profiles,
+      render: emitHatsuProfiles,
+      withId: true,
+    })),
+    ...(await catalogueFiles({
       output: MANIFESTS,
-      source: await emitInteractionManifests(interactions.manifests, manifestTarget),
-      summary: `${interactions.manifests.length} manifests`,
-    },
+      constant: 'INTERACTION_MANIFESTS',
+      entries: interactions.manifests,
+      render: emitInteractionManifests,
+    })),
     {
       output: PRESENTATIONS,
       source: await emitAbilityPresentations(presentationResult.presentations, presentationTarget),

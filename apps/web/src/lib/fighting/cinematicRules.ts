@@ -1,5 +1,10 @@
-import type { ArcadeFighter, FighterId, FightSide, FightState } from './types'
-import type { CameraAnchor, CameraDetail, CameraEvent, CameraPart } from './cinematicTypes'
+import type { ArcadeFighter, FighterId, FightSide, FightState } from '@black-whale/clash/types'
+import type {
+  CameraAnchor,
+  CameraDetail,
+  CameraEvent,
+  CameraPart,
+} from '@black-whale/clash/cinematicTypes'
 
 export type CameraValue = string | number | boolean | null | undefined
 export interface CameraContext {

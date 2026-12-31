@@ -1,5 +1,5 @@
 import T from './lynchFilmTiming.json'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const LYNCH_DURATION = T.duration
 export const LYNCH_TIMING = T

@@ -1,20 +1,20 @@
-import { wantsObservedGuard, incomingLow } from '../combatPressure'
-import { focusFlags } from '../nenFocusCommand'
+import { wantsObservedGuard, incomingLow } from '@black-whale/clash/combatPressure'
+import { focusFlags } from '@black-whale/clash/nenFocusCommand'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from '../types'
-import { seesCombatBody, readCounterplay } from '../fightCounterplay'
-import { gyoSight } from '../nenPerception'
-import { opponentWantsOn } from '../onTechnique'
-import type { TacticalPlan } from './protocol'
-import { moveForSlot } from '../movesets'
-import { attackData, attackPhase } from '../frameData'
-import { hasRecoveryCancel } from '../recoveryPunish'
-import { focusInput } from '../nenCombat/aiReads'
+} from '@black-whale/clash/types'
+import { seesCombatBody, readCounterplay } from '@black-whale/clash/fightCounterplay'
+import { gyoSight } from '@black-whale/clash/nenPerception'
+import { opponentWantsOn } from '@black-whale/clash/onTechnique'
+import type { TacticalPlan } from '@black-whale/clash/qwen/protocol'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { attackData, attackPhase } from '@black-whale/clash/frameData'
+import { hasRecoveryCancel } from '@black-whale/clash/recoveryPunish'
+import { focusInput } from '@black-whale/clash/nenCombat/aiReads'
 
 export function reflexInput(state: FightState, side: FightSide, plan: TacticalPlan): FightInput {
   const self = state[side]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
-import type { FightState } from '../types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import type { FightState } from '@black-whale/clash/types'
 import { matchVoiceLines } from './matchVoiceLines'
 
 const ready = () => createFight('kurapika', 'chrollo', { mode: 'versus-local' })
@@ -37,16 +37,25 @@ describe('ship announcements', () => {
     ).toEqual(['time', 'points', 'player'])
   })
 
-  it.each([
-    ['knockout', 'opponent', null, ['knockout', 'opponent']],
-    ['hits', 'player', 'player', ['points', 'player-match']],
-    ['technical-knockout', 'player', null, ['technical', 'player']],
-    ['expulsion', 'opponent', null, ['expulsion', 'opponent']],
-    ['time', 'player', null, ['time', 'player']],
-    ['time', 'draw', null, ['time', 'draw']],
-  ] as const)(
-    'announces %s only for the fresh verdict',
-    (finishReason, winner, matchWinner, lines) => {
+  it.each(
+    (
+      [
+        ['knockout', 'opponent', null, ['knockout', 'opponent']],
+        ['hits', 'player', 'player', ['points', 'player-match']],
+        ['technical-knockout', 'player', null, ['technical', 'player']],
+        ['expulsion', 'opponent', null, ['expulsion', 'opponent']],
+        ['time', 'player', null, ['time', 'player']],
+        ['time', 'draw', null, ['time', 'draw']],
+      ] as const
+    ).map(([finishReason, winner, matchWinner, lines]) => ({
+      finishReason,
+      winner,
+      matchWinner,
+      lines,
+    })),
+  )(
+    'announces $finishReason only for the fresh verdict',
+    ({ finishReason, winner, matchWinner, lines }) => {
       const running = beginFight(ready())
       const result: FightState = {
         ...running,

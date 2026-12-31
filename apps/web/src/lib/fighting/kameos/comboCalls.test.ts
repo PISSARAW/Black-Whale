@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { beginFight, createFight, performMove, tickFight } from '../engine'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
 import { createCombatSchool, advanceCombatSchool } from '../combatSchool'
 import { createFightMatchRuntime } from '../fightMatchRuntime'
-import { FIGHTING_ROSTER } from '../roster'
-import { EMPTY_INPUT, type FightSide, type FightState } from '../types'
-import { KAMEO_IDS } from './catalogue'
-import { KAMEO_COMBO_LESSONS, comboSupportLanded } from './comboLessons'
-import { withKameos } from './state'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import { KAMEO_IDS } from '@black-whale/clash/kameos/catalogue'
+import { KAMEO_COMBO_LESSONS, comboSupportLanded } from '@black-whale/clash/kameos/comboLessons'
+import { withKameos } from '@black-whale/clash/kameos/state'
 import { kameoBadge } from './hud'
-import { canAct } from '../fightActorState'
+import { canAct } from '@black-whale/clash/fightActorState'
 
 function step(state: FightState, side: FightSide = 'player', call = false) {
   const input = { ...EMPTY_INPUT, kameo: call, right: call }
@@ -108,7 +108,7 @@ describe('six support lessons use real effects, costs and continuous contacts', 
       let opening = -1
       let recovery = -1
       let reply = false
-      for (let f = 0; f < 130 && !reply; f++) {
+      function tryCounter() {
         const command = school.command(state)
         if (command) match.enqueue(state, command)
         if (state.impact?.attacker === 'player' && opening < 0) opening = state.frame
@@ -116,6 +116,9 @@ describe('six support lessons use real effects, costs and continuous contacts', 
           recovery = state.frame
           match.enqueue(state, { kind: 'move', side: 'opponent', action: 'light', input: 0 })
         }
+      }
+      for (let f = 0; f < 130 && !reply; f++) {
+        tryCounter()
         const input =
           opening >= 0 && state.frame >= opening + 80
             ? school.input(state, EMPTY_INPUT)
@@ -149,6 +152,14 @@ describe('six support lessons use real effects, costs and continuous contacts', 
           const hits: number[] = []
           let last = 0
           let escaped = false
+          function recordHit() {
+            if (hits.length && !state.hitstop && state.opponent.hitStun === 0) escaped = true
+            if (state.impact && state.impact.sequence !== last) {
+              last = state.impact.sequence
+              expect(state.impact.blocked).toBe(false)
+              hits.push(state.impact.comboHits!)
+            }
+          }
           for (let f = 0; f < 160 && !get(school)?.complete && !get(school)?.failed; f++) {
             state = advanceCombatSchool({
               school,
@@ -158,12 +169,7 @@ describe('six support lessons use real effects, costs and continuous contacts', 
               input: EMPTY_INPUT,
               opponentInput: EMPTY_INPUT,
             })
-            if (hits.length && !state.hitstop && state.opponent.hitStun === 0) escaped = true
-            if (state.impact && state.impact.sequence !== last) {
-              last = state.impact.sequence
-              expect(state.impact.blocked).toBe(false)
-              hits.push(state.impact.comboHits!)
-            }
+            recordHit()
           }
           expect(get(school)).toMatchObject({ complete: true, failed: false, supportLanded: true })
           expect(comboSupportLanded(state, route.kameo!.id)).toBe(true)

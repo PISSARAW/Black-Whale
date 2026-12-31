@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
 test('aligns the three storylines and links both sides of their documented crossings', async ({
   page,

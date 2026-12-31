@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { toggleEmperorTime } from './kurapikaActions'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { createCinematicDirector } from './cinematicDirector'
-import { EMPTY_INPUT, type FightImpact, type FightState } from './types'
+import { EMPTY_INPUT, type FightImpact, type FightState } from '@black-whale/clash/types'
 
 function impact(patch: Partial<FightImpact> = {}): FightImpact {
   return {

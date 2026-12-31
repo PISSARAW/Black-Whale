@@ -1,8 +1,11 @@
-import { kurapikaSurfacePanel } from '../../src/lib/tour/kurapikaGeometry'
+import { kurapikaSurfacePanel } from '@black-whale/scene-kit/tour/kurapikaGeometry'
 import * as T from 'three'
-import type { CostumeContext, SupportingDesign } from '../sarasa/meteor-city/cast/castModel'
-import { mangaChestSurface } from '../../src/lib/tour/mangaBody'
-import { profileFrameShape } from '../../src/lib/tour/humanProfiles'
+import type {
+  CostumeContext,
+  SupportingDesign,
+} from '../../src/lib/scenery/meteor-city/cast/castModel'
+import { mangaChestSurface } from '@black-whale/scene-kit/tour/mangaBody'
+import { profileFrameShape } from '@black-whale/scene-kit/tour/humanProfiles'
 type V = [number, number, number]
 function piece(
   ...[p, name, c, g, at]: [p: T.Object3D, name: string, c: number, g: T.BufferGeometry, at: V]

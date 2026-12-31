@@ -1,25 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, tickFight } from '../engine'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
 import {
   applyAuraContext,
   auraFlowRate,
   nenAttackFactor,
   nenDamageFactor,
   nenTacticalState,
-} from '../nen'
-import { EMPTY_INPUT, type FightState } from '../types'
-import { bodyGyoZone } from './bodyGyo'
-import { gyoSight } from './sight'
-import { readAura } from './reading'
-import { readableImpact } from './impactRead'
-import { enContactReadings } from '../en/contacts'
-import { interruptUnstableEn } from '../en/interruptions'
-import { privatePvpState } from '../pvp/view'
-import { fightReplayHash } from '../fightReplayHash'
-import { createGyoReadingScene } from './gyoScene'
-import { speakPaperWords } from '../kallutoListening'
-import { projectHanzo } from '../hanzoProjection'
+} from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { bodyGyoZone } from '@black-whale/clash/nenCombat/bodyGyo'
+import { gyoSight } from '@black-whale/clash/nenCombat/sight'
+import { readAura } from '@black-whale/clash/nenCombat/reading'
+import { readableImpact } from '@black-whale/clash/nenCombat/impactRead'
+import { enContactReadings } from '@black-whale/clash/en/contacts'
+import { interruptUnstableEn } from '@black-whale/clash/en/interruptions'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { createGyoReadingScene } from '@black-whale/clash/nenCombat/gyoScene'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
 function duel(player: 'hinrigh' | 'kurapika' | 'phinks' = 'hinrigh'): FightState {
   const s = beginFight(
     createFight(player, 'hisoka', { mode: 'versus-local', formatId: 'knockout' }),

@@ -1,20 +1,20 @@
-import { toggleEmperorTime } from '../../src/lib/fighting/kurapikaActions'
-import type { FightProjectile, FightSide, FightState } from '../../src/lib/fighting/types'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import type { FightProjectile, FightSide, FightState } from '@black-whale/clash/types'
 import { StrategicDirector } from './strategicDirector'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 export class BallroomDirector extends StrategicDirector {
   close(side: FightSide, gap = 5.5) {
     super.close(side, gap)
   }
-  execute(side: FightSide, slot: import('../../src/lib/fighting/types').MoveSlot, charged = false) {
+  execute(side: FightSide, slot: import('@black-whale/clash/types').MoveSlot, charged = false) {
     const move = moveForSlot(this.state[side].id, slot)!
     if (move.kind === 'light' || move.kind === 'heavy')
       this.until(() => canStartFighterAttack(this.state[side], move.kind, move.id))
     super.execute(side, slot, charged)
   }
-  guarded(side: FightSide, slot: import('../../src/lib/fighting/types').MoveSlot) {
+  guarded(side: FightSide, slot: import('@black-whale/clash/types').MoveSlot) {
     const other = side === 'player' ? 'opponent' : 'player'
     this.close(side)
     this.until(() => this.free(side) && this.free(other))
@@ -99,39 +99,54 @@ export class BallroomDirector extends StrategicDirector {
     const current = this.state
     const emit = (kind: string, detail: Record<string, unknown> = {}) =>
       this.audit.push({ kind, second: this.states.length / 60, ...detail })
-    if (
-      !before.opponent.hatsuEffects.baton?.markedTarget &&
-      current.opponent.hatsuEffects.baton?.markedTarget
-    )
-      emit('secret-window-mark')
-    if (
-      before.opponent.hatsuEffects.baton?.card &&
-      !current.opponent.hatsuEffects.baton?.card &&
-      current.projectiles.some((p) => p.owner === 'opponent')
-    )
-      emit('culdcept-replay')
-    if (current.player.health > before.player.health)
-      emit('holy-chain-heal', {
-        amount: current.player.health - before.player.health,
-        move: before.player.attack?.moveId,
-      })
-    if (!before.opponent.drainingChain && current.opponent.drainingChain)
-      emit('steal-chain-attached')
-    if (!before.player.kurapika?.held && current.player.kurapika?.held)
-      emit('steal-chain-complete', { move: current.player.kurapika.held.moveId })
-    if (!before.player.kurapika?.held?.loaded && current.player.kurapika?.held?.loaded)
-      emit('stealth-dolphin-loaded')
-    if (!before.opponent.judgmentChain && current.opponent.judgmentChain)
-      emit('judgment-chain-attached')
-    if (
-      before.opponent.nen.on &&
-      before.player.nen.ken &&
-      current.impact?.sequence !== before.impact?.sequence &&
-      current.impact?.blocked
-    )
-      emit('on-ken-block', { side: 'opponent' })
-    if (!before.player.kurapika?.emperorTime && current.player.kurapika?.emperorTime)
-      emit('emperor-time-active')
+    function watchBaton() {
+      if (
+        !before.opponent.hatsuEffects.baton?.markedTarget &&
+        current.opponent.hatsuEffects.baton?.markedTarget
+      )
+        emit('secret-window-mark')
+      if (
+        before.opponent.hatsuEffects.baton?.card &&
+        !current.opponent.hatsuEffects.baton?.card &&
+        current.projectiles.some((p) => p.owner === 'opponent')
+      )
+        emit('culdcept-replay')
+    }
+    function watchRecovery() {
+      if (current.player.health > before.player.health)
+        emit('holy-chain-heal', {
+          amount: current.player.health - before.player.health,
+          move: before.player.attack?.moveId,
+        })
+      if (!before.opponent.drainingChain && current.opponent.drainingChain)
+        emit('steal-chain-attached')
+      if (!before.player.kurapika?.held && current.player.kurapika?.held)
+        emit('steal-chain-complete', { move: current.player.kurapika.held.moveId })
+    }
+    function watchDolphin() {
+      if (!before.player.kurapika?.held?.loaded && current.player.kurapika?.held?.loaded)
+        emit('stealth-dolphin-loaded')
+      if (!before.opponent.judgmentChain && current.opponent.judgmentChain)
+        emit('judgment-chain-attached')
+    }
+    function watchDefense() {
+      if (
+        before.opponent.nen.on &&
+        before.player.nen.ken &&
+        current.impact?.sequence !== before.impact?.sequence &&
+        current.impact?.blocked
+      )
+        emit('on-ken-block', { side: 'opponent' })
+    }
+    function watchEmperorTime() {
+      if (!before.player.kurapika?.emperorTime && current.player.kurapika?.emperorTime)
+        emit('emperor-time-active')
+    }
+    watchBaton()
+    watchRecovery()
+    watchDolphin()
+    watchDefense()
+    watchEmperorTime()
   }
 
   report() {

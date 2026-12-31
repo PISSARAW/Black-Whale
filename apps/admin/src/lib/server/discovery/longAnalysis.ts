@@ -1,5 +1,5 @@
-import { askOllama, type OllamaConfig } from '../../../../../web/src/lib/server/ollama'
-import { assessTheory } from '../../../../../web/src/lib/server/theories/plausibility'
+import { askOllama, type OllamaConfig } from '@black-whale/archive/server/ollama'
+import { assessTheory } from '@black-whale/archive/theories/plausibility'
 import { analyze, review } from './analysis'
 import { worldReader, type Reference } from './confrontation'
 import { sections } from './transcript'

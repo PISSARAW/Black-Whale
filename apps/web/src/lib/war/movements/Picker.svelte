@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import Face from './Face.svelte'
   import ControlIcon from './ControlIcon.svelte'

@@ -1,8 +1,8 @@
 <script lang="ts">
   import FightHeldButton from './FightHeldButton.svelte'
   import FightNenTraining from './FightNenTraining.svelte'
-  import { nenApplications, type NenApplication } from '$lib/fighting/nenApplications'
-  import type { ArcadeFighter, FightInput } from '$lib/fighting/types'
+  import { nenApplications, type NenApplication } from '@black-whale/clash/nenApplications'
+  import type { ArcadeFighter, FightInput } from '@black-whale/clash/types'
   export let fighter: ArcadeFighter
   export let language: 'fr' | 'en'
   export let onControl: (key: keyof FightInput, held: boolean) => void

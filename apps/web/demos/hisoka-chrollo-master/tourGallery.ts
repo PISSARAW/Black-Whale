@@ -2,9 +2,9 @@ import * as T from 'three'
 import { buildHumanFigure, type HumanLook } from '$film/tour/humanFigure'
 import { humanAnimationRig } from '$film/tour/humanAnimation'
 import { humanProfile, type HumanProfile } from '$film/tour/humanProfiles'
-import { flat, makeSet } from './set'
+import { flat, makeSet } from '../../src/lib/scenery/arena/set'
 import { box, rod, sign, stage, type Build } from './tourArchitecture'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 type Visitor = { at: Point; turn: number; variant?: number; woman?: boolean; seated?: boolean }
 

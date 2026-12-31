@@ -1,9 +1,9 @@
-import { futureVisibleState } from '../../src/lib/fighting/parallelFuturePresentation'
-import type { FightState } from '../../src/lib/fighting/types'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import type { FightState } from '@black-whale/clash/types'
 import { createCinematicTrack } from './cinematicCamera'
 import type { CinematicFrame } from './cinematicCamera'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { fightWorldX, fightWorldY } from '../../src/lib/fighting/fightCoordinates'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 
 function insetOverlaps(
   states: FightState[],

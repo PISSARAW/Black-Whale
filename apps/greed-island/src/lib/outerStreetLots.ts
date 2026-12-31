@@ -1,4 +1,4 @@
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import { outerCities } from './outerCities'
 import { outerCauseway, outerGroundAt, outerStreets } from './outerCityWorld'
 import {

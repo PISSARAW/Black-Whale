@@ -3,9 +3,14 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide, type FighterId } from '$lib/fighting/types'
+  import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import {
+    EMPTY_INPUT,
+    type FightState,
+    type FightSide,
+    type FighterId,
+  } from '@black-whale/clash/types'
   const names = {
     gel: 'Gel · Bras transformé',
     hammer: 'Padaille · Marteau',
@@ -41,25 +46,13 @@
     const accent = this.getObjectByName(`body-hatsu:${side}`)
     if (!accent) return
     const arm = this.getObjectByName(`gel-snake-arm:${side}`)
-    const tool = state[side].padailleTool
-    const toolModel = tool ? this.getObjectByName(`padaille-${tool}-right-hand`) : undefined
-    const shot = state.projectiles.find((p) => p.remotePunch && p.owner === side)
-    const path = shot ? this.getObjectByName(`remote-punch-path:${shot.id}`) : undefined
-    const fist = shot ? this.getObjectByName(`remote-punch:${shot.id}`) : undefined
     audit = {
       events: accent.userData.events,
       accent: accent.visible,
       arm: arm?.visible ?? false,
       extension: arm?.userData.extension,
-      tool,
-      toolVisible: toolModel?.visible ?? false,
-      toolScale: toolModel?.scale.x,
-      toolTurn: toolModel?.rotation.y,
-      stage: path?.userData.stage,
-      path: Boolean(path),
-      fist: fist?.visible ?? false,
-      entry: path?.getObjectByName('remote-punch-entry')?.visible ?? false,
-      pulse: path?.getObjectByName('remote-punch-transmission')?.visible ?? false,
+      ...toolAudit(this),
+      ...punchAudit(this),
     }
   }
   function cast(s: FightState, place: FightSide, moveId: string) {
@@ -154,6 +147,29 @@
     clearInterval(interval)
     Scene.prototype.onAfterRender = previousAfterRender
   })
+  function toolAudit(scene: Scene) {
+    const tool = state[side].padailleTool
+    const toolModel = tool ? scene.getObjectByName(`padaille-${tool}-right-hand`) : undefined
+    return {
+      tool,
+      toolVisible: toolModel?.visible ?? false,
+      toolScale: toolModel?.scale.x,
+      toolTurn: toolModel?.rotation.y,
+    }
+  }
+  function punchAudit(scene: Scene) {
+    const shot = state.projectiles.find((p) => p.remotePunch && p.owner === side)
+    const path = shot ? scene.getObjectByName(`remote-punch-path:${shot.id}`) : undefined
+    const fist = shot ? scene.getObjectByName(`remote-punch:${shot.id}`) : undefined
+    const partVisible = (name: string) => path?.getObjectByName(name)?.visible ?? false
+    return {
+      stage: path?.userData.stage,
+      path: Boolean(path),
+      fist: fist?.visible ?? false,
+      entry: partVisible('remote-punch-entry'),
+      pulse: partVisible('remote-punch-transmission'),
+    }
+  }
 </script>
 
 <main>

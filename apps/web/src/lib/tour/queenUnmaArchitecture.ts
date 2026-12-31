@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import type { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { ceilingOf, floorOf, type TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { UNMA_GOLD, UNMA_STONE, UNMA_WOOD } from './queenUnmaDetailSurface'
 export interface ArchitectureContext {
   THREE: typeof Three

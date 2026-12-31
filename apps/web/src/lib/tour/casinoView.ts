@@ -8,7 +8,7 @@ import { CASINO_SPACE, hasCasinoModel } from './casinoLayout'
 import { CASINO_ARCADE_SEAT, CASINO_PERCH } from './casinoEncounterBlocking'
 import { casinoSpiralOpening } from './casinoSpiralLayout'
 import { columnWalls, wallSegments } from './geometry'
-import type { WallSegment } from './types'
+import type { WallSegment } from '@black-whale/scene-kit/tour/types'
 import {
   dressCasinoMachine,
   dressCasinoIsland,

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { theShip } from '../../src/lib/tour/blueprint'
 import { BANQUET_THRONE_CUSHION } from '../../src/lib/tour/banquetThrone'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { performer } from './cast'
 
 const dais = theShip()

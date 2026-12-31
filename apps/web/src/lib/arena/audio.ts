@@ -2,9 +2,9 @@ import { playNenTechniqueSound } from '../audio/nenSounds'
 import type { ArenaHatsuEffect, Impact, CombatAction } from '../combat/types'
 import type { HatsuProfile } from '../nen/hatsuRegistry'
 import { HATSU_VISUAL_SIGNATURE_BY_KIND } from '../nen/hatsuRegistry'
-import { audioLevel } from '$lib/audio/output'
-import { currentGraph } from '$lib/audio/steps/graph'
-import { soundedFrom, emissionTarget, type Place } from '$lib/audio/space'
+import { audioLevel } from '@black-whale/scene-kit/audio/output'
+import { currentGraph } from '@black-whale/scene-kit/audio/steps/graph'
+import { soundedFrom, emissionTarget, type Place } from '@black-whale/scene-kit/audio/space'
 import { hatsuAudioGraph } from '$lib/audio/ambient'
 
 /** One decaying tone. Named fields: four positional numbers say nothing. */

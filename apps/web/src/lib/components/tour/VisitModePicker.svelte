@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { VISIT_MODES, type VisitMode } from '$lib/tour/visitPreferences.svelte'
   import type { VisitWalk } from '$lib/tour/visitWalk.svelte'
   import { visitWords as words } from '$lib/tour/visitWords'
@@ -36,7 +37,7 @@
 <div class="mode-pick">
   <button
     class="choose"
-    onclick={show}
+    onclick={dialogTrigger(show)}
     aria-haspopup="dialog"
     aria-label={$words.title + ' · ' + $words[prefs.mode]}
     title={$words.title}

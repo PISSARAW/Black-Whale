@@ -5,10 +5,10 @@
     maryWoundSeals,
     maryState,
     type MaryCommand,
-  } from '$lib/fighting/bloodyMary'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { maryHasInfusion } from '$lib/fighting/bloodyMaryEquipment'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/bloodyMary'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { maryHasInfusion } from '@black-whale/clash/bloodyMaryEquipment'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let paused = false

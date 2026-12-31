@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
-import { supportedTimeline } from './fightLowerBody'
-import { FIGHTING_ROSTER } from './roster'
+import { supportedTimeline } from '@black-whale/clash/fightLowerBody'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { MOTION_AUDIT_SLOTS } from './rosterMotionScorecard'
-import { keyedMove } from './keyPoseMoves'
-import type { MoveTimeline } from './keyPoseTimeline'
+import { keyedMove } from '@black-whale/clash/keyPoseMoves'
+import type { MoveTimeline } from '@black-whale/clash/keyPoseTimeline'
 
 it('preserves existing support and upper joints across all physical clips', () => {
   let count = 0,

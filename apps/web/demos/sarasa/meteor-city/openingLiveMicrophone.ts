@@ -1,8 +1,8 @@
 import * as THREE from 'three'
-import { addHumanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
+import { addHumanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { box } from './openingSet'
-import type { CastModel } from './cast/castModel'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 
 const stemBase = new THREE.Vector3(-2.87, 1.06, -9.58)
 const socket = new THREE.Vector3(-2.87, 2.178, -9.559)

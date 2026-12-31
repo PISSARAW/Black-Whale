@@ -1,14 +1,14 @@
+import { prism, type Solid } from './solids'
 import { harbour } from './profiles'
 import { timber } from './landmarks'
 import { roof, avenues } from './detail'
-import { node, type Box, type Home, type Point } from './metres'
+import { node, type Home, type Point } from './metres'
 import { layout } from './doors'
 import type { City } from '../urban/city'
 import type { traffic } from './traffic'
-export type Solid = Box & { base: number; height: number; color: string }
-export function prism(box: Box, span: [number, number], color: string): Solid {
-  return { ...box, base: span[0], height: span[1], color }
-}
+
+export { prism, type Solid } from './solids'
+
 function finishRoof(h: Home, city: City, solids: Solid[]) {
   const finish = city.s.village ? timber : roof
   const top = 3.74 + 3 * (h.floors - 1)

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { askOllama } from '$lib/server/ollama'
+import { askOllama } from '@black-whale/archive/server/ollama'
 import { rateLimit } from '$lib/server/rateLimit'
 import { load } from './+page.server'
 
 vi.mock('$env/dynamic/private', () => ({ env: {} }))
 vi.mock('$lib/server/answers', () => ({ answer: vi.fn(async () => null) }))
-vi.mock('$lib/server/ollama', () => ({
+vi.mock('@black-whale/archive/server/ollama', () => ({
   ollamaConfig: () => ({ url: 'https://ollama.test', model: 'qwen2.5:1.5b' }),
   askOllama: vi.fn(),
 }))

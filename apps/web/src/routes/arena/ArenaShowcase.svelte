@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import type { FighterId } from '$lib/fighting/types'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import type { FighterId } from '@black-whale/clash/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import { readableRoster } from '$lib/fighting/readableRoster'
   import { page } from '$app/stores'
   import type { preview } from '$lib/arena/duel/preview'

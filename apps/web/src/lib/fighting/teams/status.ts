@@ -1,5 +1,5 @@
-import type { FightSide, FightState } from '../types'
-import { teamMemberAlive } from '../teamTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
+import { teamMemberAlive } from '@black-whale/clash/teamTypes'
 export function teamMemberForView(state: FightState, side: FightSide, index: number) {
   const seat = state.teamMatch!.seats[side]
   if (state.halkSoulMinds) return seat.members[index]

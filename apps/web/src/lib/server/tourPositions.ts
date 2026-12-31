@@ -4,7 +4,7 @@ import { readerPositions } from './worldPositions'
 import type { WorldPositionRow } from '$lib/worldPositions'
 import type { RosterLocation, RosterPresence } from '$lib/tour/cast/roster'
 import type { PositionMode } from '$lib/tour/cast/positionMode'
-import { log, describeError } from './log'
+import { log, describeError } from '@black-whale/archive/server/log'
 
 interface Request {
   selected: TimelineEvent

@@ -1,8 +1,8 @@
-import { callHanzoBody } from '$lib/fighting/hanzoBodyCall'
-import { observeFightCommand } from '$lib/fighting/commandFeedback'
-import { speakBattleWords } from '$lib/fighting/battleConversation'
-import { performAuraAttack } from '$lib/fighting/engine'
-import type { FightSide, FightState } from '$lib/fighting/types'
+import { callHanzoBody } from '@black-whale/clash/hanzoBodyCall'
+import { observeFightCommand } from '@black-whale/clash/commandFeedback'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function battleStageCallbacks(queue: (action: (state: FightState) => FightState) => void) {
   return {

@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { createFightEnvironment } from './fightEnvironment'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import {
   halkenburgTransferOptions,
   performHalkenburgTransfer,
   replaceHalkenburgBody,
-} from './halkenburgTransfer'
-import { COHORT_WILL_FRAMES } from './preparationTuning'
-import { applyAuraContext } from './nen'
+} from '@black-whale/clash/halkenburgTransfer'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { applyAuraContext } from '@black-whale/clash/nen'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
 import { decodeFightReplay } from './fightReplayCodec'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { parsePvpSetup } from './pvp/protocol'
-import { arsenalOptions } from './retrospectiveArsenal'
-import type { ReplayPacket } from './fightReplayTypes'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function ready(side: FightSide, variant = false): FightState {
   const state = beginFight(

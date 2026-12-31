@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { canUseFightHatsu } from './hatsu'
-import { applyAuraContext, nenAttackFactor, nenTacticalState } from './nen'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { canUseFightHatsu } from '@black-whale/clash/hatsu'
+import { applyAuraContext, nenAttackFactor, nenTacticalState } from '@black-whale/clash/nen'
 import {
   advanceOn,
   ON_BLOCKED_BURN,
@@ -11,8 +11,8 @@ import {
   ON_SEAL_FRAMES,
   onRageReady,
   resolveOnImpacts,
-} from './onTechnique'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState } from './types'
+} from '@black-whale/clash/onTechnique'
+import { EMPTY_INPUT, type ArcadeFighter, type FightState } from '@black-whale/clash/types'
 
 const OATH = { ...EMPTY_INPUT, aura: true, hatsu: true }
 

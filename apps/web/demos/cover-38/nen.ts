@@ -1,10 +1,10 @@
 import * as T from 'three'
-import { CATEGORY_AURA_COLOURS } from '$lib/fighting/auraColours'
-import { createNenConcentrationRig } from '$lib/fighting/nenConcentrationRig'
-import type { AuraConcentration } from '$lib/fighting/nenConcentration'
-import { drawFluxRibbon, fluxRibbonGeometry } from '$lib/fighting/nenFluxRibbon'
+import { CATEGORY_AURA_COLOURS } from '@black-whale/clash/auraColours'
+import { createNenConcentrationRig } from '@black-whale/clash/nenConcentrationRig'
+import type { AuraConcentration } from '@black-whale/clash/nenConcentration'
+import { drawFluxRibbon, fluxRibbonGeometry } from '@black-whale/clash/nenFluxRibbon'
 import { createCinematicImpact } from '$lib/fighting/victory/impact'
-import { SKIN_TIME, wrapInAura } from '$lib/tour/humanAuraSkin'
+import { SKIN_TIME, wrapInAura } from '@black-whale/scene-kit/tour/humanAuraSkin'
 import { CUT, PUNCH, held } from './timing'
 
 export const GON_AURA = Number.parseInt(CATEGORY_AURA_COLOURS.enhancer.slice(1), 16)

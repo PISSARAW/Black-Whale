@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, tickFight, performAttack } from './engine'
-import { applyAuraContext } from './nen'
-import { advanceOn } from './onTechnique'
-import { createOnAwakeningClock, ON_LOOK, ON_AWAKENING_FRAMES } from './onAwakening'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { bodyPlan } from './fightBodyMotion'
-import { FIGHTING_ROSTER } from './roster'
+import { beginFight, createFight, tickFight, performAttack } from '@black-whale/clash/engine'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { advanceOn } from '@black-whale/clash/onTechnique'
+import {
+  createOnAwakeningClock,
+  ON_LOOK,
+  ON_AWAKENING_FRAMES,
+} from '@black-whale/clash/onAwakening'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { createCinematicDirector } from './cinematicDirector'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 const OATH = { ...EMPTY_INPUT, aura: true, hatsu: true }
 const glow = (color: number, opacity: number) =>

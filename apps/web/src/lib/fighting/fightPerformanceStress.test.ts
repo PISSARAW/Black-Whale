@@ -7,7 +7,7 @@ import {
 } from '../../../ui-tests/fighting-performance/stressScenario'
 import { createLiveDriver } from '../../../ui-tests/fighting-performance/liveDriver'
 import { createReplayPlayer } from './fightReplayPlayer'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { fightingPerformanceCases } from '../../../scripts/fighting-performance-cases.mjs'
 import {
   fightingPerformanceBudget,

@@ -6,7 +6,7 @@ import { createSaiyuVictorySeals } from './saiyuSeals'
 import { createSaiyuPerception } from './saiyuPerception'
 import { victoryPortrait, victoryShot } from './camera'
 import { visibleVictoryBounds } from './bodyBounds'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 function saiyuWide(context: VictoryContext, staff: THREE.Object3D) {
   const { hero, victim } = context

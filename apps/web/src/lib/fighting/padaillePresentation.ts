@@ -1,5 +1,5 @@
-import { padailleMoveAvailable, padailleNenActive } from './padailleWeapon'
-import type { ArcadeFighter, FightState } from './types'
+import { padailleMoveAvailable, padailleNenActive } from '@black-whale/clash/padailleWeapon'
+import type { ArcadeFighter, FightState } from '@black-whale/clash/types'
 
 const TOOL_NAMES = {
   hammer: ['Marteau', 'Hammer'],

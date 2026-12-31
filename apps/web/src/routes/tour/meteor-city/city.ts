@@ -1,7 +1,7 @@
 import { clip } from './clip'
 import { addCrossings } from './crossings'
 import * as THREE from 'three'
-import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
 import { disposeBanquetDetails } from '$lib/tour/banquetDetailBuilder'
 import { placements, type Area, type Point, exits, eyeHeight } from './walking'
 
@@ -52,7 +52,7 @@ async function build(area: Area) {
     ids.map(async (id) => {
       const model =
         id === 'cimetiere'
-          ? (await import('../../../../demos/sarasa/meteor-city/visitCemetery')).visitCemetery()
+          ? (await import('$lib/scenery/meteor-city/visitCemetery')).visitCemetery()
           : await LOCATIONS.find((p) => p.id === id)!.load()
       group.add(model)
       model.name = id

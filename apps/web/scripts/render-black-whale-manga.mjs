@@ -95,8 +95,7 @@ ${stillsOnly ? '' : '<video controls id="montage" preload="metadata" playsinline
 </html>`
 }
 
-async function renderFrames(page, { panelCount, fps }, movie) {
-  const pathToVideo = path.join(scratch, movie.name)
+function startVideoEncoder(movie, fps, pathToVideo) {
   const audioArgs = movie.audio
     ? [
         '-i',
@@ -118,7 +117,7 @@ async function renderFrames(page, { panelCount, fps }, movie) {
         `title=${movie.title}`,
       ]
     : ['-an']
-  const ffmpeg = spawn(
+  return spawn(
     'ffmpeg',
     [
       '-v',
@@ -144,15 +143,22 @@ async function renderFrames(page, { panelCount, fps }, movie) {
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
   )
+}
+async function renderFrames(page, { panelCount, fps }, movie) {
+  const pathToVideo = path.join(scratch, movie.name)
+  const ffmpeg = startVideoEncoder(movie, fps, pathToVideo)
   const finished = once(ffmpeg, 'close')
   ffmpeg.stdin.on('error', () => ffmpeg.kill())
   const frames = Math.round(fps * (movie.seconds ?? secondsPerPanel))
+  function reportFrame(first) {
+    if (movie.full && first > 0 && first % (20 * fps) === 0) {
+      console.log(`Image · ${first / fps}/${movie.seconds} s`)
+    }
+  }
   try {
     for (let index = 0; index < panelCount; index++) {
       for (let first = 0; first < frames; first += 5) {
-        if (movie.full && first > 0 && first % (20 * fps) === 0) {
-          console.log(`Image · ${first / fps}/${movie.seconds} s`)
-        }
+        reportFrame(first)
         const batch = await page.evaluate(
           ({ index, first, count, audio, full, landing }) => {
             const capture = window.mangaCapture

@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { FIXED_STEP } from './fightClock'
+import { createFightState } from '@black-whale/clash/fightState'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
 import {
   createLocomotionInertia,
   physicalWalkAccent,
   withLocomotionInertia,
-} from './fightLocomotionInertia'
-import { fightStance, stanceAt } from './fightStance'
-import { shufflePose } from './fightShuffleStep'
-import { walkPose } from './fightLocomotion'
-import { NEUTRAL_POSE, type BodyPlan } from './fightPose'
-import { FIGHTING_ROSTER } from './roster'
-import type { ArcadeFighter, FighterId } from './types'
+} from '@black-whale/clash/fightLocomotionInertia'
+import { fightStance, stanceAt } from '@black-whale/clash/fightStance'
+import { shufflePose } from '@black-whale/clash/fightShuffleStep'
+import { walkPose } from '@black-whale/clash/fightLocomotion'
+import { NEUTRAL_POSE, type BodyPlan } from '@black-whale/clash/fightPose'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { ArcadeFighter, FighterId } from '@black-whale/clash/types'
 
 function fighter(id: FighterId, patch: Partial<ArcadeFighter> = {}): ArcadeFighter {
   return { ...createFightState(id, 'hisoka').player, ...patch }
@@ -43,19 +43,22 @@ describe('fightLocomotionInertia', () => {
     }
 
     // Sudden stop into idle: braking lean pitches forward with balanced knee flex.
-    let brakePeak = 0
-    for (let frame = 25; frame <= 32; frame++) {
-      const pose = inertia(
-        { ...base, x, pose: 'idle' },
-        { frame, seconds: frame * FIXED_STEP, frozen: false },
-      )
-      if ((pose.body?.[0] ?? 0) > brakePeak) {
-        brakePeak = pose.body?.[0] ?? 0
-        expect((pose.leadHip?.[0] ?? 0) + (pose.leadKnee?.[0] ?? 0)).toBeCloseTo(0, 6)
+    function expectBraking() {
+      let brakePeak = 0
+      for (let frame = 25; frame <= 32; frame++) {
+        const pose = inertia(
+          { ...base, x, pose: 'idle' },
+          { frame, seconds: frame * FIXED_STEP, frozen: false },
+        )
+        const pitch = pose.body?.[0] ?? 0
+        if (pitch > brakePeak) {
+          brakePeak = pitch
+          expect((pose.leadHip?.[0] ?? 0) + (pose.leadKnee?.[0] ?? 0)).toBeCloseTo(0, 6)
+        }
       }
+      expect(brakePeak).toBeGreaterThan(0.01)
     }
-    expect(brakePeak).toBeGreaterThan(0.01)
-
+    expectBraking()
     // Settles cleanly back to neutral after enough idle frames.
     let settled = NEUTRAL_POSE
     for (let frame = 33; frame <= 90; frame++) {

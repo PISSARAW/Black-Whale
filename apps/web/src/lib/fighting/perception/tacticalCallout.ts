@@ -1,6 +1,6 @@
-import { bodyMemoryWeak } from '../bodyMemory'
+import { bodyMemoryWeak } from '@black-whale/clash/bodyMemory'
 import { impactCallout } from '../impactCallout'
-import type { FightImpact, FightState } from '../types'
+import type { FightImpact, FightState } from '@black-whale/clash/types'
 import type { FightHudMode } from './hudMode'
 import { rivalSide } from './hudLayout'
 import { resolvePerceptionLevel } from './opponentHudView'

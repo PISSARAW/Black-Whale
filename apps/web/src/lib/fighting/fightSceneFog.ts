@@ -1,5 +1,5 @@
 import { Fog, FogExp2, type PerspectiveCamera, type Scene } from 'three'
-import type { FightScenery } from './stageKit'
+import type { FightScenery } from '@black-whale/clash/stageKit'
 
 /** Camera pullback on narrow screens must not bury the combatants in stage fog. */
 export function updateFightCameraFog(

@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import type { FurykovCounterPlan } from './furykovCounterPlan'
 import type { furykovCounterPose } from './furykovCounterPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createFurykovCounterEffects() {
   const root = new THREE.Group()

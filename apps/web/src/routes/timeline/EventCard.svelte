@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { locale, link, t } from '$lib/i18n'
   import { page } from '$app/state'
   import { publicText } from '$lib/i18n/publicText'
@@ -67,12 +68,12 @@
     <span>{topics[topic][fr ? 0 : 1]}</span>
     {#if chronological}<span>{$t.common.chapterShort(scene.chapter.number)}</span>{/if}
   </div>
-  <h3><button onclick={open} aria-haspopup="dialog">{event.title}</button></h3>
+  <h3><button onclick={dialogTrigger(open)} aria-haspopup="dialog">{event.title}</button></h3>
   {#if room}
     <button
       class="view"
       aria-label={(fr ? 'Détails de la scène' : 'Scene details') + ' · ' + event.title}
-      onclick={open}
+      onclick={dialogTrigger(open)}
       aria-haspopup="dialog"
     >
       <img

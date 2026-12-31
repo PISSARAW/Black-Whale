@@ -1,4 +1,4 @@
-import type { FightPose } from '../fightPose'
+import type { FightPose } from '@black-whale/clash/fightPose'
 
 /** Orbit angle relative to the opponent, camera height, radius, gaze height, roll. */
 export type IntroCameraKey = readonly [number, number, number, number, number?]
@@ -12,4 +12,4 @@ export interface IntroPerformance {
   beats: readonly [number, number, number]
 }
 
-export { gesturePose as introPose } from '../easterEggGestureKit'
+export { gesturePose as introPose } from '@black-whale/clash/easterEggGestureKit'

@@ -3,11 +3,11 @@
   import { Box3, PerspectiveCamera, Scene, Vector3 } from 'three'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
-  import { createFightState } from '$lib/fighting/fightState'
-  import { performMove, tickFight } from '$lib/fighting/engine'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { fightReplayHash } from '$lib/fighting/fightReplayHash'
-  import { EMPTY_INPUT, type FighterId, type FightSide } from '$lib/fighting/types'
+  import { createFightState } from '@black-whale/clash/fightState'
+  import { performMove, tickFight } from '@black-whale/clash/engine'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+  import { EMPTY_INPUT, type FighterId, type FightSide } from '@black-whale/clash/types'
 
   let state = createFightState('kurapika', 'hisoka')
   let seconds: number | undefined = 0
@@ -28,13 +28,7 @@
     actor.updateWorldMatrix(true, true)
     const up = new Vector3(0, 1, 0).transformDirection(figure.matrixWorld)
     const bounds = new Box3().setFromObject(figure)
-    let outside = 0
-    for (const x of [bounds.min.x, bounds.max.x])
-      for (const y of [bounds.min.y, bounds.max.y])
-        for (const z of [bounds.min.z, bounds.max.z]) {
-          const point = new Vector3(x, y, z).project(camera)
-          if (Math.abs(point.x) > 1 || Math.abs(point.y) > 1) outside++
-        }
+    const outside = countOutside(bounds, camera)
     observation = {
       generation,
       seconds,
@@ -63,28 +57,7 @@
     seconds = 0
     active = true
     live = false
-    state = createFightState(
-      target === 'player' ? id : 'kurapika',
-      target === 'opponent' ? id : 'hisoka',
-      {
-        mode: 'versus-local',
-      },
-    )
-    state = {
-      ...state,
-      phase: 'fighting',
-      player: { ...state.player, x: 44 },
-      opponent: { ...state.opponent, x: 50 },
-      [side]: {
-        ...state[side],
-        x: side === 'player' ? 44 : 50,
-        pose: kind === 'ground' ? 'down' : 'jump',
-        knockdownFrames: kind === 'ground' ? 42 : 0,
-        y: kind === 'air' ? (velocityY < 0 ? 8 : 2) : 0,
-        velocityY: kind === 'air' ? velocityY : 0,
-        health: kind === 'air' ? 1 : state[side].health,
-      },
-    }
+    positionFall(id, target, { kind, velocityY })
     if (kind === 'air') {
       state = performMove({
         state,
@@ -125,6 +98,47 @@
   export async function pause(paused: boolean) {
     active = !paused
     await tick()
+  }
+  function countOutside(bounds: Box3, camera: PerspectiveCamera) {
+    let outside = 0
+    for (const x of [bounds.min.x, bounds.max.x])
+      for (const y of [bounds.min.y, bounds.max.y])
+        for (const z of [bounds.min.z, bounds.max.z]) {
+          const point = new Vector3(x, y, z).project(camera)
+          if (Math.abs(point.x) > 1 || Math.abs(point.y) > 1) outside++
+        }
+    return outside
+  }
+  function positionFall(
+    id: FighterId,
+    target: FightSide,
+    { kind, velocityY }: { kind: 'ground' | 'air'; velocityY: number },
+  ) {
+    state = createFightState(
+      target === 'player' ? id : 'kurapika',
+      target === 'opponent' ? id : 'hisoka',
+      {
+        mode: 'versus-local',
+      },
+    )
+    state = {
+      ...state,
+      phase: 'fighting',
+      player: { ...state.player, x: 44 },
+      opponent: { ...state.opponent, x: 50 },
+      [side]: fallingBody(kind, velocityY),
+    }
+  }
+  function fallingBody(kind: 'ground' | 'air', velocityY: number): typeof state.player {
+    return {
+      ...state[side],
+      x: side === 'player' ? 44 : 50,
+      pose: kind === 'ground' ? 'down' : 'jump',
+      knockdownFrames: kind === 'ground' ? 42 : 0,
+      y: kind === 'air' ? (velocityY < 0 ? 8 : 2) : 0,
+      velocityY: kind === 'air' ? velocityY : 0,
+      health: kind === 'air' ? 1 : state[side].health,
+    }
   }
 </script>
 

@@ -1,7 +1,7 @@
-import { nenTacticalState } from './nen'
+import { nenTacticalState } from '@black-whale/clash/nen'
 import type { FightLesson } from './fightLessons'
 import type { LessonProgress } from './fightLessonState'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 export type FoundationLessonId = 'spacing' | 'guard' | 'throw' | 'punish' | 'ten'
 export const FOUNDATION_LESSONS: readonly FightLesson[] = [

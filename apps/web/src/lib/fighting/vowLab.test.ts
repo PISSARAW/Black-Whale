@@ -3,17 +3,22 @@ import { render } from 'svelte/server'
 import { practiceReplay } from './fightReplayPractice'
 import { get } from 'svelte/store'
 import FightVowLab from '../components/fighting/FightVowLab.svelte'
-import { createFight, beginFight, tickFight } from './engine'
-import { EMPTY_INPUT } from './types'
+import { createFight, beginFight, tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { signLabVow, type VowChoice } from './vowLab'
-import { activeReward, seiyakuHatsuPowerFactor, seiyakuSpeedActive, finishLabVow } from './seiyaku'
-import { attackAuraCost } from './fightAttackCost'
-import { resetTraining } from './trainingSession'
+import {
+  activeReward,
+  seiyakuHatsuPowerFactor,
+  seiyakuSpeedActive,
+  finishLabVow,
+} from '@black-whale/clash/seiyaku'
+import { attackAuraCost } from '@black-whale/clash/fightAttackCost'
+import { resetTraining } from '@black-whale/clash/trainingSession'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
-import { SENSE_BITS } from './saiyuSenses'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

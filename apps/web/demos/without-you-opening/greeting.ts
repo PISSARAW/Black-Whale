@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
-import { humanHandRig } from '../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../src/lib/tour/humanLimbReach'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { ease, type Performer } from './cast'
 
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)

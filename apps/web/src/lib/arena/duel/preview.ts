@@ -3,7 +3,7 @@ import { exhibitionHall } from './gallery'
 import { haze, shade, aura, release } from './energy'
 import { performer } from './performer'
 import { exhibition } from './motion'
-import type { FighterId } from '$lib/fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export function preview(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({

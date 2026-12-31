@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { machiMoveId, machiThreadForOwner } from '$lib/fighting/machiThread'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { machiMoveId, machiThreadForOwner } from '@black-whale/clash/machiThread'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

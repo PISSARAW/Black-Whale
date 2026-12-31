@@ -20,81 +20,85 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it.each([
-  ['en', 'Who is vil?', 'event||358', '/characters/bill', 'character:bill'],
-  [
-    'fr',
-    'Où se trouve zone de protecton des zemofins vp sur le bateau ?',
-    'place|2|',
-    '/tour?space=tier-2-ministry-of-justice-witness-protection',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'Where is vap witness protqciton aea on the ship?',
-    'place|2|',
-    '/tour?space=tier-2-ministry-of-justice-witness-protection',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'Where is bnauqet hall vestibue on the ship?',
-    'place|1-A|',
-    '/tour?space=tier-1-banquet-hall-vestibule',
-    'place:tier-1-banquet-hall-vestibule',
-  ],
-  [
-    'fr',
-    'Que peux-tu me dire sur zoen de rkjection des temoins vip ?',
-    'place|2|',
-    '/tour?space=tier-2-ministry-of-justice-witness-protection',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'What can you tell me about vip wtnes proetcton area?',
-    'place|2|',
-    '/tour?space=tier-2-ministry-of-justice-witness-protection',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'What can you tell me about byanquet hall sesiuble?',
-    'place|1-A|',
-    '/tour?space=tier-1-banquet-hall-vestibule',
-    'place:tier-1-banquet-hall-vestibule',
-  ],
-  [
-    'en',
-    'Could you show me the location ami corridro?',
-    'place|5-A|',
-    '/tour?space=tier-5-main-corridor',
-    'place:tier-5-main-corridor',
-  ],
-  [
-    'fr',
-    'Peux-tu me montrer le lieu zne de protection des emoins fip ?',
-    'place|2|',
-    '/tour?space=tier-2-ministry-of-justice-witness-protection',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'Could you show me the location ivp witness protection arae?',
-    'place|2|',
-    '/tour?space=tier-2-ministry-of-justice-witness-protection',
-    'place:tier-2-ministry-of-justice-witness-protection',
-  ],
-  [
-    'en',
-    'Could you show me the location banquet hall vestinbpule?',
-    'place|1-A|',
-    '/tour?space=tier-1-banquet-hall-vestibule',
-    'place:tier-1-banquet-hall-vestibule',
-  ],
-] as const)(
-  'resolves %s "%s" only with consistent recent activity',
-  async (locale, query, nav, path, id) => {
+it.each(
+  (
+    [
+      ['en', 'Who is vil?', 'event||358', '/characters/bill', 'character:bill'],
+      [
+        'fr',
+        'Où se trouve zone de protecton des zemofins vp sur le bateau ?',
+        'place|2|',
+        '/tour?space=tier-2-ministry-of-justice-witness-protection',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'Where is vap witness protqciton aea on the ship?',
+        'place|2|',
+        '/tour?space=tier-2-ministry-of-justice-witness-protection',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'Where is bnauqet hall vestibue on the ship?',
+        'place|1-A|',
+        '/tour?space=tier-1-banquet-hall-vestibule',
+        'place:tier-1-banquet-hall-vestibule',
+      ],
+      [
+        'fr',
+        'Que peux-tu me dire sur zoen de rkjection des temoins vip ?',
+        'place|2|',
+        '/tour?space=tier-2-ministry-of-justice-witness-protection',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'What can you tell me about vip wtnes proetcton area?',
+        'place|2|',
+        '/tour?space=tier-2-ministry-of-justice-witness-protection',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'What can you tell me about byanquet hall sesiuble?',
+        'place|1-A|',
+        '/tour?space=tier-1-banquet-hall-vestibule',
+        'place:tier-1-banquet-hall-vestibule',
+      ],
+      [
+        'en',
+        'Could you show me the location ami corridro?',
+        'place|5-A|',
+        '/tour?space=tier-5-main-corridor',
+        'place:tier-5-main-corridor',
+      ],
+      [
+        'fr',
+        'Peux-tu me montrer le lieu zne de protection des emoins fip ?',
+        'place|2|',
+        '/tour?space=tier-2-ministry-of-justice-witness-protection',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'Could you show me the location ivp witness protection arae?',
+        'place|2|',
+        '/tour?space=tier-2-ministry-of-justice-witness-protection',
+        'place:tier-2-ministry-of-justice-witness-protection',
+      ],
+      [
+        'en',
+        'Could you show me the location banquet hall vestinbpule?',
+        'place|1-A|',
+        '/tour?space=tier-1-banquet-hall-vestibule',
+        'place:tier-1-banquet-hall-vestibule',
+      ],
+    ] as const
+  ).map(([locale, query, nav, path, id]) => ({ locale, query, nav, path, id })),
+)(
+  'resolves $locale "$query" only with consistent recent activity',
+  async ({ locale, query, nav, path, id }) => {
     const base = await search({ locale, query, nav, cap: undefined, semantic: false })
     expect(base.ambiguousCount).toBe(2)
     expect(withRecent(base, [])).toBe(base)

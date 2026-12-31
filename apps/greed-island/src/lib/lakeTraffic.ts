@@ -1,6 +1,6 @@
-import type { Point } from './geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import { nearbyActorGround, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance } from './terrain'
 
 const northBank = { x: 137.25, y: 319.35 }

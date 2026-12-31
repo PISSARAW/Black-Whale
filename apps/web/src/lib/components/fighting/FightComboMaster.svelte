@@ -2,9 +2,9 @@
   import {
     comboMasterMonitoring,
     comboMasterNenActive,
-  } from '$lib/fighting/comboMasterAvailability'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  } from '@black-whale/clash/comboMasterAvailability'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

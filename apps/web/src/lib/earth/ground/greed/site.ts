@@ -45,8 +45,8 @@ function headland(p: SetPiece) {
     for (let i = 0; i < 18; i++) {
       const x = s * (50 + i * 3),
         z = 5 + Math.sin(i * 0.22) * 13
-      p.add('leaf', [x, -3, z], [10, 7 + i * 0.48, 9], 0x526557)
-      p.add('leaf', [x, 1 + i * 0.41, z], [9, 4, 8], 0x416445)
+      p.add('leaf', [x, -3, z], { size: [10, 7 + i * 0.48, 9], color: 0x526557 })
+      p.add('leaf', [x, 1 + i * 0.41, z], { size: [9, 4, 8], color: 0x416445 })
     }
   p.box([0, -1, -50], [115, 2, 61], 0x516753)
   grove(p, (_, z) => z > -26, 720)

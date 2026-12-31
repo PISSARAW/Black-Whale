@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { ArcadeFighter } from '$lib/fighting/types'
-  import { camillaRounds, CAMILLA_MAGAZINE_ROUNDS } from '$lib/fighting/camillaWeapon'
+  import type { ArcadeFighter } from '@black-whale/clash/types'
+  import { camillaRounds, CAMILLA_MAGAZINE_ROUNDS } from '@black-whale/clash/camillaWeapon'
   export let fighter: ArcadeFighter
   export let language: 'fr' | 'en'
 </script>

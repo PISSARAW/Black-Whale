@@ -1,8 +1,8 @@
 import { createThrowGelGrip } from './gelGrip'
 import { createThrowSixthProps } from './sixthProps'
-import type { EffectSceneOptions } from '../fighterEffectScene'
-import type { ThrowCinematicFrame } from '../throwCinematic'
-import type { FightState } from '../types'
+import type { EffectSceneOptions } from '@black-whale/clash/fighterEffectScene'
+import type { ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
+import type { FightState } from '@black-whale/clash/types'
 
 export function createThrowSixthScene(options: EffectSceneOptions) {
   const gel = createThrowGelGrip(options),

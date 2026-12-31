@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
-import { humanProfile } from './humanProfiles'
-import { buildBasicApparition } from './apparitionBasicView'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { buildBasicApparition } from '@black-whale/scene-kit/tour/apparitionBasicView'
 import { ApparitionView } from './ApparitionView'
 import type { PortalRenderer } from './PortalRenderer'
-import { FIGHTING_ROSTER } from '../fighting/roster'
-import { buildFightFigure } from '../fighting/fighterFigure'
-import { createFightState } from '../fighting/fightState'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
 import { finishFightModel } from '../fighting/fighterModelFinish'
 
 const glow = (color: number, opacity: number) =>
@@ -137,15 +137,19 @@ describe('shared close-up finish in Tour and its game modes', () => {
         glow,
         fighter: createFightState(entry.id, 'hisoka').player,
       })
-      const counts =
-        entry.id === 'kurapika'
-          ? [0, 0, 0, 0]
-          : [
-              2,
-              entry.id === 'illumi' ? 0 : 2,
-              entry.id === 'illumi' ? 0 : 2,
-              ['bonolenov', 'feitan'].includes(entry.id) ? 0 : 1,
-            ]
+      const expectedDetailCounts = () => {
+        const counts =
+          entry.id === 'kurapika'
+            ? [0, 0, 0, 0]
+            : [
+                2,
+                entry.id === 'illumi' ? 0 : 2,
+                entry.id === 'illumi' ? 0 : 2,
+                ['bonolenov', 'feitan'].includes(entry.id) ? 0 : 1,
+              ]
+        return counts
+      }
+      const counts = expectedDetailCounts()
       for (const [index, name] of DETAILS.entries()) {
         const common = named(root, name)
         const fighting = named(fighter.root, name)

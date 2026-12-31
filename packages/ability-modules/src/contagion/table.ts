@@ -1,5 +1,5 @@
 import type { Rider } from './verdict.js'
-import type { MorenaGame } from './game.js'
+import type { MorenaGame } from './gameState.js'
 
 export type TableEffect =
   | 'read'

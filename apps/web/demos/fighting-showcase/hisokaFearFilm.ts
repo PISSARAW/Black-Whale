@@ -1,19 +1,20 @@
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Native Texture Surprise, Ren and Gyo precede a real verdict; fear is post-verdict staging. */
 export function createHisokaFearFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const target = options.target ?? 'benjamin',
-    stageId = options.stageId ?? 'whale-hold'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('hisoka', options, {
+    target: 'benjamin',
+    stageId: 'whale-hold',
+  })
   f.cut({
-    player: side === 'player' ? 'hisoka' : target,
-    opponent: side === 'player' ? target : 'hisoka',
+    player,
+    opponent,
     stageId,
     gap: 9,
     title: 'HISOKA — REGARDE-MOI',
@@ -36,11 +37,7 @@ export function createHisokaFearFilm(
   const noPressureDamage = f.state[side].health === health[0] && f.state[loser].health === health[1]
   f.held = { player: {}, opponent: {} }
   f.advance()
-  for (let i = 0; f.state.phase === 'fighting' && i < 60; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4.5)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 60, gap: 4.5 })
   if (
     !texturePrepared ||
     !renActive ||

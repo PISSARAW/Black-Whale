@@ -1,32 +1,32 @@
+import { get, createServer } from 'node:http'
 import { once } from 'node:events'
-import { createConnection, createServer, type Socket } from 'node:net'
 
-// WebKit's setOffline rejects navigations before dispatching the service
-// worker's fetch event. Disconnect this test's own loopback origin instead.
+// WebKit's offline emulation can abort navigations before dispatching a service
+// worker fetch. Disconnect a private origin instead, keeping the browser online.
 export async function offlineOrigin(baseURL: string) {
-  const port = Number(new URL(baseURL).port)
-  const sockets = new Set<Socket>()
-  const server = createServer((client) => {
-    const upstream = createConnection({ host: '127.0.0.1', port })
-    sockets.add(client)
-    client.on('close', () => {
-      sockets.delete(client)
-      upstream.destroy()
-    })
-    client.on('error', () => upstream.destroy())
-    upstream.on('error', () => client.destroy())
-    upstream.on('close', () => client.destroy())
-    client.pipe(upstream).pipe(client)
+  const upstream = new URL(baseURL)
+  if (!['localhost', '127.0.0.1'].includes(upstream.hostname))
+    throw Error('Local test server required')
+  const server = createServer((request, response) => {
+    const target = new URL(request.url!, upstream)
+    if (request.method !== 'GET' || target.origin !== upstream.origin) {
+      response.writeHead(403).end()
+      return
+    }
+    const upstreamRequest = get(target, (source) => {
+      response.writeHead(source.statusCode!, source.headers)
+      source.pipe(response)
+    }).on('error', () => response.destroy())
+    response.on('close', () => upstreamRequest.destroy())
   })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   const address = server.address()
   if (!address || typeof address === 'string') throw new Error('Missing local game server port')
-  return {
-    url: 'http://localhost:' + address.port,
-    disconnect() {
-      if (server.listening) server.close()
-      for (const socket of sockets) socket.destroy()
-    },
+  function disconnect() {
+    if (!server.listening) return
+    server.close()
+    server.closeAllConnections()
   }
+  return { origin: 'http://localhost:' + address.port, disconnect }
 }

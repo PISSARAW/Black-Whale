@@ -11,8 +11,8 @@ function attributes(tag) {
 }
 const blocked = (value) => /\b(noindex|none)\b/i.test(value ?? '')
 
-export function pageErrors(item, html, robots) {
-  const errors = []
+const one = (list, value) => list.length === 1 && list[0] === value
+function readHead(html, errors) {
   const head = html.split(/<\/head\s*>/i)[0].replace(/<!--[\s\S]*?-->/g, '')
   const schemas = []
   const tags = head.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (_, attrs, body) => {
@@ -28,10 +28,10 @@ export function pageErrors(item, html, robots) {
   const links = (tags.match(/<link\b[^>]*>/gi) ?? []).map(attributes)
   const meta = (tags.match(/<meta\b[^>]*>/gi) ?? []).map(attributes)
   const values = (key) => meta.filter((m) => (m.property ?? m.name) === key).map((m) => m.content)
-  const one = (list, value) => list.length === 1 && list[0] === value
-  const { target, locale, credit } = item
-  const creator = item.topic === 'creators'
-  const path = new URL(target).pathname.replace(/^\/fr\//, '/')
+  return { schemas, tags, links, meta, values }
+}
+
+function checkLinks(links, { target, path }, errors) {
   if (
     !one(
       links.filter((l) => l.rel === 'canonical').map((l) => l.href),
@@ -45,6 +45,9 @@ export function pageErrors(item, html, robots) {
       .map((l) => l.href)
     if (!one(urls, site + (lang === 'fr' ? '/fr' : '') + path)) errors.push('hreflang ' + lang)
   }
+}
+
+function checkMetadata({ tags, meta, values }, { robots, target }, errors) {
   if (
     blocked(robots) ||
     meta.some((m) => /^(robots|googlebot|bingbot)$/i.test(m.name) && blocked(m.content))
@@ -53,6 +56,9 @@ export function pageErrors(item, html, robots) {
   if (!/<title>\s*[^\s<]/i.test(tags) || !values('description')[0]?.trim())
     errors.push('title or description')
   if (!one(values('og:url'), target)) errors.push('og:url')
+}
+
+function checkCard(values, { locale, creator, path }, errors) {
   const image = values('og:image')[0]
   const cardPath =
     (locale === 'fr' ? '/fr' : '') +
@@ -71,6 +77,33 @@ export function pageErrors(item, html, robots) {
     !one(values('twitter:image'), image)
   )
     errors.push('share image')
+}
+
+function checkCreator(schema, credit, errors) {
+  const links = schema.mainEntity?.itemListElement
+  if (
+    schema.about?.name !== credit.name ||
+    !Array.isArray(links) ||
+    !links.length ||
+    links.length !== credit.links.length ||
+    credit.links.some((url) => !links.some((link) => link.url === url))
+  )
+    errors.push('creator attribution')
+}
+
+function checkSource(schema, credit, errors) {
+  const citation = schema.citation?.[0]
+  if (
+    citation?.author?.name !== credit.name ||
+    citation.author.url !== credit.profile ||
+    citation.url !== credit.source
+  )
+    errors.push('source attribution')
+}
+
+function checkAttribution(schemas, item, errors) {
+  const { target, locale, credit } = item
+  const creator = item.topic === 'creators'
   const schema = schemas.find(
     (s) =>
       s?.url === target &&
@@ -78,24 +111,19 @@ export function pageErrors(item, html, robots) {
       s['@type'] === (creator ? 'CollectionPage' : 'Article'),
   )
   if (!schema) errors.push('missing or mismatched JSON-LD')
-  else if (creator) {
-    const links = schema.mainEntity?.itemListElement
-    if (
-      schema.about?.name !== credit.name ||
-      !Array.isArray(links) ||
-      !links.length ||
-      links.length !== credit.links.length ||
-      credit.links.some((url) => !links.some((link) => link.url === url))
-    )
-      errors.push('creator attribution')
-  } else {
-    const citation = schema.citation?.[0]
-    if (
-      citation?.author?.name !== credit.name ||
-      citation.author.url !== credit.profile ||
-      citation.url !== credit.source
-    )
-      errors.push('source attribution')
-  }
+  else if (creator) checkCreator(schema, credit, errors)
+  else checkSource(schema, credit, errors)
+}
+
+export function pageErrors(item, html, robots) {
+  const errors = []
+  const head = readHead(html, errors)
+  const { target, locale } = item
+  const creator = item.topic === 'creators'
+  const path = new URL(target).pathname.replace(/^\/fr\//, '/')
+  checkLinks(head.links, { target, path }, errors)
+  checkMetadata(head, { robots, target }, errors)
+  checkCard(head.values, { locale, creator, path }, errors)
+  checkAttribution(head.schemas, item, errors)
   return errors
 }

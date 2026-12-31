@@ -26,21 +26,29 @@ import {
   shiso,
   soufrabi,
   type Point,
-} from '../geography'
-import { banquetGalleryLevel, castleStairLevel, castleStairs } from '../grandInteriors'
-import { civicInterior } from '../civicInteriors'
+} from '@black-whale/island-kit/geography'
+import {
+  banquetGalleryLevel,
+  castleStairLevel,
+  castleStairs,
+} from '@black-whale/island-kit/grandInteriors'
+import { civicInterior } from '@black-whale/island-kit/civicInteriors'
 import { rubicutaRampCut } from '../rubicutaApproach'
-import { nickesDaisHeight, nickesGrade, nickesSection } from '../narrativeInteriors'
-import { isExchangeBuilding } from '../exchangeInteriors'
-import { isAntokibaShop } from '../antokibaInteriors'
-import { offset, shisoTower } from '../placeLayout'
+import {
+  nickesDaisHeight,
+  nickesGrade,
+  nickesSection,
+} from '@black-whale/island-kit/narrativeInteriors'
+import { isExchangeBuilding } from '@black-whale/island-kit/exchangeInteriors'
+import { isAntokibaShop } from '@black-whale/island-kit/antokibaInteriors'
+import { offset, shisoTower } from '@black-whale/island-kit/placeLayout'
 import {
   caveEntrance,
   grottoLookout,
   grottoLookoutLevel,
   hisokaWater,
   hisokaWaterRadius,
-} from '../relativeTerrain'
+} from '@black-whale/island-kit/relativeTerrain'
 import { dock, onDock } from '../portDock'
 import { distance } from '../terrain'
 import { coastDistance, lakeDistance } from '../terrainField'
@@ -54,10 +62,10 @@ import {
   soufrabiShoreZ,
   soufrabiStreetHeight,
   type AtlasDistrict,
-} from '../atlasDistricts'
-import { princessHall, princessStepHeight } from '../streetInteriors'
-import { elenaTower, towerRise } from '../harborInteriors'
-import { limeiroGround } from '../limeiroGround'
+} from '@black-whale/island-kit/atlasDistricts'
+import { princessHall, princessStepHeight } from '@black-whale/island-kit/streetInteriors'
+import { elenaTower, towerRise } from '@black-whale/island-kit/harborInteriors'
+import { limeiroGround } from '@black-whale/island-kit/limeiroGround'
 import { raisedEntriesNear, urbanDoor, urbanRoomAt, type UrbanLot } from '../urbanLayout'
 import { approachTread } from '../urbanApproach'
 import { urbanInteriorRise } from '../urbanInterior'

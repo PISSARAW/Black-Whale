@@ -1,4 +1,4 @@
-import type { FightInput, MoveAction } from '$lib/fighting/types'
+import type { FightInput, MoveAction } from '@black-whale/clash/types'
 
 const heldInputs: Record<string, keyof FightInput> = {
   playerLeft: 'left',

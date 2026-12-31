@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parsePvpPacket, parsePvpSetup } from './protocol'
-import { createFightEnvironment } from '../fightEnvironment'
-import { REPLAY_INPUT_MASK } from '../fightReplayInput'
-import { FIGHTING_ROSTER } from '../roster'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { REPLAY_INPUT_MASK } from '@black-whale/clash/fightReplayInput'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 const setup = () => ({
   player: 'kurapika',

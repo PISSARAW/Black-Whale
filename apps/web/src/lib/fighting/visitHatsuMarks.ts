@@ -1,4 +1,4 @@
-import { createVisitHatsuModel } from './visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 
 /** Shared visit symbols, sized and mounted on a combat prop's front surface. */
 export function createSunMoonMarks(THREE: typeof import('three')) {

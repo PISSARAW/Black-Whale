@@ -1,4 +1,4 @@
-import type { FighterId } from './types'
+import type { FighterId } from '@black-whale/clash/types'
 
 /** Badge drawn on a roster card: which seat or seats currently picked that fighter. */
 export function selectionMark(id: FighterId, playerId: FighterId, opponentId: FighterId): string {

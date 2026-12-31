@@ -1,5 +1,5 @@
 import type * as Three from 'three'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
 
 const LINEN = 0xe2ded0

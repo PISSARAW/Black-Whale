@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COMBAT_FIGHTERS, COMBAT_ROUTES } from '$lib/fighting/combatRoutes'
+import { COMBAT_FIGHTERS, COMBAT_ROUTES } from '@black-whale/clash/combatRoutes'
 import { comboImpactPlan, defenseImpactPlan } from './impactPlans'
 import { runImpactNetwork } from './impactNetworkLab'
 import { combatRouteContactId, combatRouteContacts } from '$lib/fighting/combatRouteContacts'

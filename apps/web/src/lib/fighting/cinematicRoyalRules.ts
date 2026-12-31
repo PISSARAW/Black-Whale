@@ -1,4 +1,4 @@
-import { catsNamePhase } from './camillaCat'
+import { catsNamePhase } from '@black-whale/clash/camillaCat'
 import { rulesFor, selfPart, targetPart, pair, node, rig } from './cinematicRules'
 import type { CameraContext } from './cinematicRules'
 const privateOwl = (c: CameraContext) => [node(`secret-window-${c.side}`, rig(c.other, 'head'))]

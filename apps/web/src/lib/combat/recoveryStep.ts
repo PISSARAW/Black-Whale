@@ -1,11 +1,10 @@
-import { combatPattern, type Footwork } from '../fighting/combatPatterns'
-import { stepPosition } from '../fighting/contactStep'
-import type { FighterId } from '../fighting/types'
-import type { FighterMove } from '../fighting/movesetTypes'
-import type { Vec2 } from '../tour/types'
+import { combatPattern, type Footwork } from '@black-whale/clash/combatPatterns'
+import { stepPosition } from '@black-whale/clash/contactStep'
+import type { FighterId } from '@black-whale/clash/types'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import { distance, MIN_SEPARATION, type TickContext } from './fighter'
-import { FRAME, LANE_METRE } from './moveChain'
+import { distance, FRAME, LANE_METRE, MIN_SEPARATION, type TickContext } from './motion'
 import type { AttackIntent, CombatState, CombatSide, FighterState } from './types'
 
 interface Contact {

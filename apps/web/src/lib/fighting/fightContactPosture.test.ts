@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest'
-import { bodyPlan } from './fightBodyMotion'
-import { createFightState } from './fightState'
-import { performAuraAttack } from './engine'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import { FIGHTING_ROSTER } from './roster'
-import { moveForSlot } from './movesets'
-import { contactPostureFrom, withContactPosture } from './fightContactPosture'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { createFightState } from '@black-whale/clash/fightState'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { contactPostureFrom, withContactPosture } from '@black-whale/clash/fightContactPosture'
 
 it.each(FIGHTING_ROSTER.map((f) => f.id))(
   '%s retains its low entry through an actual forward-light contact',

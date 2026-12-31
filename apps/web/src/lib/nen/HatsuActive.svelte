@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { locale, t } from '$lib/i18n'
   import NenButton from './NenButton.svelte'
   import HatsuIcon from './HatsuIcon.svelte'
@@ -23,10 +24,7 @@
   <button
     type="button"
     class="active-copy"
-    onclick={(event) => {
-      event.currentTarget.focus({ preventScroll: true })
-      inspect()
-    }}
+    onclick={dialogTrigger(inspect)}
     title={blocked ? $hatsuGate?.reason : profile.name}
   >
     <HatsuIcon kind={profile.kind} size={31} />

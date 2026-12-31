@@ -1,6 +1,6 @@
-import { lsdfCanPersist } from './lsdf'
-import { LSDF_INFRACTION_LABEL } from './lsdfInfraction'
-import type { FightSide, FightState } from './types'
+import { lsdfCanPersist } from '@black-whale/clash/lsdf'
+import { LSDF_INFRACTION_LABEL } from '@black-whale/clash/lsdfInfraction'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function lsdfFighterVisible(state: FightState, side: FightSide): boolean {
   return state.finishReason !== 'expulsion' || state.expulsion?.target !== side

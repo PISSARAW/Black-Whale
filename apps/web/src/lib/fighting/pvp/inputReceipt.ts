@@ -1,5 +1,5 @@
 import { boundedInteger, record } from './protocol'
-import type { FightSide } from '../types'
+import type { FightSide } from '@black-whale/clash/types'
 
 /** Old-generation replies may arrive after resume; they cannot acknowledge new controls. */
 export function readPvpInputReceipt(

@@ -1,8 +1,8 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
 import { split } from '../fighting-chrollo-intro/script'
 import { applyCareerMorale } from '../../src/lib/fighting/career/morale'
-import { performAttack } from '../../src/lib/fighting/engine'
-import type { CareerProfile } from '../../src/lib/fighting/career/types'
+import { performAttack } from '@black-whale/clash/engine'
+import type { CareerProfile } from '@black-whale/clash/career/types'
 import type { NenSegment, NenTopic } from '../fighting-nen-explained/chapters'
 
 /**

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { locale, t } from '$lib/i18n'
-  import type { Space } from '$lib/tour/types'
+  import type { Space } from '@black-whale/scene-kit/tour/types'
   import type { InfiltrationAction, InfiltrationState } from '$lib/infiltration/state'
   import { selectableWitnesses, currentAcquisition } from '$lib/infiltration/hatsuTargets'
   import { hatsuIntel, INFILTRATION_HATSU, planHatsu } from '$lib/infiltration/hatsu'

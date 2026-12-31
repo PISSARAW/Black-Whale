@@ -3,7 +3,7 @@
   import { isApproximatePortrait } from '$lib/photos'
   import Icon from '../Icon.svelte'
   import Portrait from '../Portrait.svelte'
-  import type { Palette } from '$lib/fighting/presentation/collection'
+  import type { Palette } from '@black-whale/clash/presentation/collection'
   import type { Outfit, Subject } from './wardrobe'
   import type { createStage } from './stage'
   import '../styles/model.css'

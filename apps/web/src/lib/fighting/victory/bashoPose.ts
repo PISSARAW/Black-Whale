@@ -5,7 +5,7 @@ import { guardHand } from './personalGuardStaging'
 import { poetHand } from './bashoHands'
 import { stageBasho } from './bashoStaging'
 import { bashoBeat, bashoPaperFlight, bashoWriting, BASHO_TIMING as T } from './bashoTrack'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function rivalHands(context: VictoryContext) {
   const { age, hero, victim } = context

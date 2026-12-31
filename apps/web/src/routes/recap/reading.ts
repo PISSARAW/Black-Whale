@@ -1,5 +1,5 @@
 import type { recapEdition } from './edition.server'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { has } from '../timeline/parallel/score'
 export type Edition = Awaited<ReturnType<typeof recapEdition>>
 export type Scene = Edition['scenes'][number]

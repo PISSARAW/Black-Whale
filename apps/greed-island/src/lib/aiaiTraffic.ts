@@ -1,6 +1,6 @@
-import { aiai, type Point } from './geography'
+import { aiai, type Point } from '@black-whale/island-kit/geography'
 import { nearbyActorGround, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance } from './terrain'
 
 const promenades: Point[][] = [

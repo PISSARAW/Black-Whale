@@ -30,8 +30,11 @@ const escapeIsAvailable = (state: ShortcutState): boolean =>
   !state.planOpen &&
   !state.finderOpen
 
+function ignoresShortcut(event: KeyboardEvent) {
+  return event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)
+}
 export function tourShortcut(event: KeyboardEvent, state: ShortcutState): TourShortcut | null {
-  if (event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return null
+  if (ignoresShortcut(event)) return null
   const key = shortcutKey(event)
   // L lifts the veil. Deliberately not G: G is Gyo, and this listener and the
   // walk's both sit on `window`, so a shared letter is not a choice between

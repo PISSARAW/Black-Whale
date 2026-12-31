@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 
 const fabric = new T.MeshStandardMaterial({ color: 0xe9ddc9, roughness: 0.88, side: T.DoubleSide })
 const braid = new T.MeshStandardMaterial({ color: 0xb29973, roughness: 0.82, side: T.DoubleSide })

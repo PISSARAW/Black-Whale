@@ -1,6 +1,6 @@
-import { FIGHTING_ROSTER } from '../roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import type { OnlinePreferences, OnlineReport } from './types'
-import type { FighterId } from '../types'
+import type { FighterId } from '@black-whale/clash/types'
 export type OnlineCommand =
   | { kind: 'probe' | 'cancel' | 'continue' | 'withdraw' }
   | ({ kind: 'queue'; nonce: string } & OnlinePreferences)

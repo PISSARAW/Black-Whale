@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fightLesson } from '$lib/fighting/fightLessons'
-  import { combatRoute } from '$lib/fighting/combatRoutes'
+  import { combatRoute } from '@black-whale/clash/combatRoutes'
   import { isSignatureLesson } from '$lib/fighting/signatureSchool'
   import { signatureCombo } from '$lib/fighting/signatureCombos'
   import { FIGHT_CHALLENGES } from '$lib/fighting/fightChallenges'

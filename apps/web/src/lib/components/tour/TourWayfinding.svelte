@@ -1,15 +1,16 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { t } from '$lib/i18n'
   import { visitName, visitWords } from '$lib/tour/visitWords'
   import { primaryDirection, walkChoices } from '$lib/tour/visitDirections'
-  import type { Vec2 } from '$lib/tour/types'
+  import type { Vec2 } from '@black-whale/scene-kit/tour/types'
   import TourGroundGuides from './TourGroundGuides.svelte'
   import { tourWords } from '$lib/tour/workspaceWords'
   import { walkWords } from '$lib/tour/walkWords'
   import { roomExits } from '$lib/tour/walkExits'
   import type { VisitWalk } from '$lib/tour/visitWalk.svelte'
   import type { TourNavigationState } from '$lib/tour/pageNavigationState.svelte'
-  import type { Space } from '$lib/tour/types'
+  import type { Space } from '@black-whale/scene-kit/tour/types'
   import type { Ship } from '$lib/tour/blueprint'
   import WalkIcon from './WalkIcon.svelte'
 
@@ -150,7 +151,7 @@
         class="expand"
         aria-label={$walkWords.map + ' · ' + $tourWords.plans}
         title={$tourWords.plans}
-        onclick={walk.openPlan}
+        onclick={dialogTrigger(walk.openPlan)}
       >
         <WalkIcon name="expand" />
       </button>
@@ -175,7 +176,7 @@
         class="nearby"
         aria-label={$visitWords.nearby}
         title={$visitWords.nearby}
-        onclick={() => nearby.showModal()}><WalkIcon name="street" /></button
+        onclick={dialogTrigger(() => nearby.showModal())}><WalkIcon name="street" /></button
       >
     {/if}
     {#if !walk.prefs.split}

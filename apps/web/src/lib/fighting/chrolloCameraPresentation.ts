@@ -1,5 +1,5 @@
-import type { CameraDetail, CameraEvent } from './cinematicTypes'
-import { CHROLLO_MAJOR_FRAMES } from './chrolloAnimation'
+import type { CameraDetail, CameraEvent } from '@black-whale/clash/cinematicTypes'
+import { CHROLLO_MAJOR_FRAMES } from '@black-whale/clash/chrolloAnimation'
 
 const MAJOR = new Set(
   ['steal', 'copy', 'puppet', 'appearance', 'cloth', 'fish', 'black-voice', 'detonation'].map(

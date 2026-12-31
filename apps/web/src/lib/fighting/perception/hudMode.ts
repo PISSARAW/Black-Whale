@@ -1,4 +1,4 @@
-import type { FightState } from '../types'
+import type { FightState } from '@black-whale/clash/types'
 
 export type FightHudMode = 'tactical' | 'omniscient'
 export type FightHudModePreference = 'auto' | FightHudMode

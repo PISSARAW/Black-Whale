@@ -5,7 +5,7 @@ import { localToHead } from './pose'
 import { nativeVictoryFall } from './nativeFall'
 import { visibleVictoryBounds } from './bodyBounds'
 import { groundVictoryActor } from './actors'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const SAIYU_CONTACTS = [90, 162, 234] as const
 export const SAIYU_IMPACT = 360

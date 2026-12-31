@@ -21,10 +21,19 @@ function panel(p: SetPiece, i: number, s: number) {
   p.box([(s * inner) / 2, prev, -0.66], [inner, 0.072, 0.13], pale)
   const y = (h + prev) / 2,
     r = (h - prev) * 0.22
-  p.beam([s * 0.07, y + r, -0.63], [s * r, y - r * 0.27, -0.63], (0.041 * h) / 10, slate)
-  p.beam([s * r, y - r * 0.27, -0.63], [s * r, y + r * 0.73, -0.63], (0.041 * h) / 10, slate)
+  p.beam([s * 0.07, y + r, -0.63], [s * r, y - r * 0.27, -0.63], {
+    radius: (0.041 * h) / 10,
+    color: slate,
+  })
+  p.beam([s * r, y - r * 0.27, -0.63], [s * r, y + r * 0.73, -0.63], {
+    radius: (0.041 * h) / 10,
+    color: slate,
+  })
   for (let j = 1; j <= 6; j++)
-    p.add('round', [s * (w - 0.29), (h * j) / 7, -0.56], [0.088, 0.088, 0.085], edge)
+    p.add('round', [s * (w - 0.29), (h * j) / 7, -0.56], {
+      size: [0.088, 0.088, 0.085],
+      color: edge,
+    })
 }
 function dragon(p: SetPiece, s: number) {
   const points: XYZ[] = []
@@ -33,28 +42,30 @@ function dragon(p: SetPiece, s: number) {
       x = 5.1 + 27 * t,
       y = 33 + 10 * t + 1.23 * Math.sin(t * 21)
     const a: XYZ = [s * x, y, -1.69]
-    if (j) p.beam(points[j - 1]!, a, 1.03 - t * 0.56, bronze)
+    if (j) p.beam(points[j - 1]!, a, { radius: 1.03 - t * 0.56, color: bronze })
     points.push(a)
     if (j % 2 === 0)
-      p.add('cone', [s * x, y + 1.04 - t * 0.47, -1.67], [0.35, 1.42 - t * 0.53, 0.35], slate, [
-        0,
-        0,
-        -s * 0.44,
-      ])
-    p.add(
-      'round',
-      [s * x, y - 0.13, -2.36 + t * 0.44],
-      [0.36, 0.4, 0.32],
-      j % 2 ? 0x66776d : 0x46534f,
-    )
+      p.add('cone', [s * x, y + 1.04 - t * 0.47, -1.67], {
+        size: [0.35, 1.42 - t * 0.53, 0.35],
+        color: slate,
+        rotation: [0, 0, -s * 0.44],
+      })
+    p.add('round', [s * x, y - 0.13, -2.36 + t * 0.44], {
+      size: [0.36, 0.4, 0.32],
+      color: j % 2 ? 0x66776d : 0x46534f,
+    })
   }
-  p.add('round', [s * 5.15, 33.55, -1.92], [2.12, 1.76, 1.55], bronze)
-  p.add('round', [s * 3.47, 33.42, -2.15], [1.68, 0.74, 1.26], 0x526962)
-  p.add('round', [s * 4.74, 34.05, -3.36], [0.35, 0.2, 0.13], 0xe8c578)
-  p.beam([s * 5.18, 34.5, -2.5], [s * 7.53, 37.9, -2.69], 0.53, bronze, 0)
-  p.beam([s * 4.56, 34.5, -2.16], [s * 5.66, 37.28, -2.5], 0.4, bronze, 0)
+  p.add('round', [s * 5.15, 33.55, -1.92], { size: [2.12, 1.76, 1.55], color: bronze })
+  p.add('round', [s * 3.47, 33.42, -2.15], { size: [1.68, 0.74, 1.26], color: 0x526962 })
+  p.add('round', [s * 4.74, 34.05, -3.36], { size: [0.35, 0.2, 0.13], color: 0xe8c578 })
+  p.beam([s * 5.18, 34.5, -2.5], [s * 7.53, 37.9, -2.69], { radius: 0.53, color: bronze, tip: 0 })
+  p.beam([s * 4.56, 34.5, -2.16], [s * 5.66, 37.28, -2.5], { radius: 0.4, color: bronze, tip: 0 })
   for (let k = 0; k < 4; k++)
-    p.add('cone', [s * (2.5 + k * 0.55), 32.76, -3], [0.14, 0.59, 0.14], 0xe2d6ad, [0, 0, Math.PI])
+    p.add('cone', [s * (2.5 + k * 0.55), 32.76, -3], {
+      size: [0.14, 0.59, 0.14],
+      color: 0xe2d6ad,
+      rotation: [0, 0, Math.PI],
+    })
 }
 function wall(p: SetPiece, s: number) {
   for (let j = 0; j < 10; j++) {
@@ -74,7 +85,11 @@ function wall(p: SetPiece, s: number) {
   for (let k = 0; k < 28; k++) {
     const y = 1 + k * 1.1
     for (const d of [-1, 1])
-      p.box([s * 10.79 + d * 0.4, y, -1.44], [0.27, 1.41, 0.2], bronze, [0, 0, d * 0.64])
+      p.add('box', [s * 10.79 + d * 0.4, y, -1.44], {
+        size: [0.27, 1.41, 0.2],
+        color: bronze,
+        rotation: [0, 0, d * 0.64],
+      })
   }
   dragon(p, s)
 }

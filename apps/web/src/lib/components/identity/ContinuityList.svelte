@@ -39,12 +39,12 @@
           <span class="kind">{$t.identity.entryKind[entry.kind]}</span>
           <span class="interval">
             {entry.until
-              ? $t.identity.interval(
-                  entry.from.chapter,
-                  entry.from.sequence,
-                  entry.until.chapter,
-                  entry.until.sequence,
-                )
+              ? $t.identity.interval({
+                  fromChapter: entry.from.chapter,
+                  fromSequence: entry.from.sequence,
+                  untilChapter: entry.until.chapter,
+                  untilSequence: entry.until.sequence,
+                })
               : $t.identity.intervalOpen(entry.from.chapter, entry.from.sequence)}
           </span>
         </div>

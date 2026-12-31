@@ -2,8 +2,8 @@ import type * as Three from 'three'
 import { createHalkenburgBow } from '$lib/fighting/victory/halkenburgBow'
 import type { Apparition } from './apparitions'
 import { GRIMMEL_DRAW_SECONDS, GRIMMEL_FLIGHT_SECONDS } from './grimmel'
-import { buildHumanFigure, type HumanFigureBuild } from './humanFigure'
-import { reachHumanLimb, type LimbChain } from './humanLimbReach'
+import { buildHumanFigure, type HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
+import { reachHumanLimb, type LimbChain } from '@black-whale/scene-kit/tour/humanLimbReach'
 
 interface Options {
   THREE: typeof Three

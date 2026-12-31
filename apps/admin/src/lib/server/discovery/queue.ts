@@ -1,7 +1,7 @@
 import { automatic } from './drafts'
-import { theories } from '../../../../../web/src/lib/server/theories/catalog'
+import { theoryEntries } from '@black-whale/archive/theories/entries'
 import { getPrisma } from '../db'
-import { log } from '../log'
+import { log } from '@black-whale/archive/server/log'
 import { providers, type Config } from './sources'
 
 export function sourceKey(platform: string, url: string) {
@@ -11,7 +11,7 @@ export function sourceKey(platform: string, url: string) {
   return platform + ':' + id
 }
 const known = new Set(
-  theories.flatMap((t) =>
+  theoryEntries.flatMap((t) =>
     t.versions.flatMap((v) => v.sources.map((s) => sourceKey(s.platform, s.url))),
   ),
 )

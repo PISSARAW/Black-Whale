@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHTER_MOVEMENT_BIBLE, fighterMovementBible } from './fighterMovementBible'
-import { fighterMotionProfile } from './fighterMotionProfile'
-import { FIGHTING_ROSTER } from './roster'
+import {
+  FIGHTER_MOVEMENT_BIBLE,
+  fighterMovementBible,
+} from '@black-whale/clash/fighterMovementBible'
+import { fighterMotionProfile } from '@black-whale/clash/fighterMotionProfile'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 describe('fighterMovementBible', () => {
   it('covers every roster fighter with bounded presentation multipliers', () => {

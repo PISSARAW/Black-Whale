@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { fanTheories } from './fans'
+import { fanTheories } from '@black-whale/archive/theories/fans/index'
 import { readings } from './fans/readings'
 import { registryAt } from './registry'
 import { evaluateEntries } from './evidence'

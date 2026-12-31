@@ -3,7 +3,7 @@ import type { Object3D, Scene, WebGLRenderer } from 'three'
 import type { CloseupFrame } from './closeupTrack'
 import { DETAIL_RECT } from './closeupRenderer'
 import { presentRangedAura } from './rangedAuraPresentation'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 
 const camera = new PerspectiveCamera(30, DETAIL_RECT.width / DETAIL_RECT.height, 0.02, 100)
 const audit = {

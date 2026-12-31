@@ -1,0 +1,173 @@
+#greed-atlas .atlas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: calc(var(--font-size-base) * 1.15);
+  margin-top: calc(var(--font-size-base) * 0.55);
+  align-items: start;
+}
+#greed-atlas .atlas-map {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 760/1060;
+}
+#greed-atlas .atlas-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#greed-atlas .atlas-notes {
+  display: grid;
+  gap: calc(var(--font-size-base) * 0.62);
+}
+#greed-atlas .gi-detail {
+  display: grid;
+  gap: calc(var(--font-size-base) * 0.42);
+  min-height: 8em;
+  align-content: start;
+}
+#greed-atlas #gi-certainty {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+#greed-atlas #gi-source {
+  justify-self: start;
+}
+#greed-atlas .gi-sea {
+  fill: color-mix(in srgb, var(--blue) 9%, var(--background));
+}
+#greed-atlas .gi-land {
+  fill: color-mix(in srgb, var(--green) 18%, var(--background));
+  stroke: color-mix(in srgb, var(--green) 52%, var(--foreground));
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+#greed-atlas .gi-relief {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+#greed-atlas .gi-lake {
+  fill: color-mix(in srgb, var(--blue) 34%, var(--background));
+  stroke: var(--blue);
+  stroke-width: 1.7;
+}
+#greed-atlas .gi-uncertain {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+}
+#greed-atlas .gi-zone {
+  fill: url(#gi-hatch);
+  stroke: var(--orange);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+#greed-atlas .gi-instrument {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2;
+}
+#greed-atlas .gi-mark {
+  stroke: var(--background);
+  stroke-width: 2.7;
+  fill: var(--foreground);
+}
+#greed-atlas .gi-mark.estimate {
+  fill: var(--background);
+  stroke: var(--orange);
+  stroke-width: 3;
+}
+#greed-atlas .gi-mark.unknown {
+  fill: var(--muted-foreground);
+}
+#greed-atlas .gi-focus {
+  stroke: var(--orange);
+  stroke-width: 3;
+  fill: none;
+}
+#greed-atlas .gi-north,
+#greed-atlas .gi-scale,
+#greed-atlas .gi-caption {
+  position: absolute;
+  color: var(--foreground);
+  pointer-events: none;
+}
+#greed-atlas .gi-north {
+  top: 1.1%;
+  left: 5%;
+  transform: translateX(-50%);
+}
+#greed-atlas .gi-scale {
+  bottom: 2.2%;
+  right: 3.55%;
+}
+#greed-atlas .gi-caption {
+  transform: translateY(-50%);
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow:
+    0 0 3px var(--background),
+    0 0 4px var(--background),
+    0 0 5px var(--background);
+}
+#greed-atlas .gi-caption.left {
+  transform: translate(-100%, -50%);
+}
+#greed-atlas button.gi-caption {
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#greed-atlas button.gi-caption:hover {
+  text-decoration: underline;
+}
+#greed-atlas .gi-mark {
+  cursor: pointer;
+}
+#greed-atlas .gi-legend {
+  display: grid;
+  gap: 0.45em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#greed-atlas .gi-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+#greed-atlas .gi-legend i {
+  width: 0.7em;
+  height: 0.7em;
+  flex: none;
+  box-sizing: border-box;
+}
+#greed-atlas .gi-known {
+  background: var(--foreground);
+  border-radius: 50%;
+}
+#greed-atlas .gi-estimate {
+  border: 1px dashed var(--orange);
+  border-radius: 50%;
+}
+#greed-atlas .gi-unknown {
+  background: var(--muted-foreground);
+  transform: rotate(45deg);
+}
+@media (max-width: 600px) {
+  #greed-atlas .atlas-layout {
+    grid-template-columns: 1fr;
+  }
+  #greed-atlas .gi-detail {
+    min-height: 0;
+  }
+}
+@media (max-width: 390px) {
+  #greed-atlas .gi-caption.supplementary {
+    display: none;
+  }
+}

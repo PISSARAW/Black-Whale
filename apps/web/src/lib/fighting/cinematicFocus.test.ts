@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { FIGHTING_ROSTER } from './roster'
-import { buildFightFigure } from './fighterFigure'
-import { createFight } from './engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFight } from '@black-whale/clash/engine'
 import { resolveCameraAnchor, aimCinematicFocus } from './cinematicFocus'
 import { FIGHTER_CAMERA_PARTS } from './cinematicMoveLenses'
-import { disposeMountedVisitHatsu } from './visitHatsuModel'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
 import { rig } from './cinematicRules'
-import type { CameraDetail } from './cinematicTypes'
+import type { CameraDetail } from '@black-whale/clash/cinematicTypes'
 
 describe('real forty-fighter detail lenses', () => {
   for (const { id } of FIGHTING_ROSTER)

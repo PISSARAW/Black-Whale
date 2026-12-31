@@ -5,8 +5,8 @@
   import FightTeams from '$lib/components/fighting/FightTeams.svelte'
   import FightSeason from '$lib/components/fighting/FightSeason.svelte'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
-  import { beginFight, createFight } from '$lib/fighting/engine'
-  import { EMPTY_INPUT, type FightState } from '$lib/fighting/types'
+  import { beginFight, createFight } from '@black-whale/clash/engine'
+  import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
   import { rankingToken } from '$lib/fighting/career/ranking'
   const runtime = createFightMatchRuntime(),
     replays = runtime.replays

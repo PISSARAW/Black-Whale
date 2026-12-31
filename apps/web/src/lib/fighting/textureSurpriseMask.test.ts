@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { createTextureSurprise } from './hisokaTextureOrigin'
+import { createFightState } from '@black-whale/clash/fightState'
+import { createTextureSurprise } from '@black-whale/clash/hisokaTextureOrigin'
 import {
   TEXTURE_MASK_UPKEEP,
   TEXTURE_SURPRISE_COST,
   textureSurpriseDrain,
   textureSurpriseView,
   updateTextureOnHit,
-} from './textureSurpriseMask'
-import { bodyMemoryAttackFactor, rememberBodyHit } from './bodyMemory'
-import { auraFlowRate } from './nen'
-import { moveForSlot } from './movesets'
+} from '@black-whale/clash/textureSurpriseMask'
+import { bodyMemoryAttackFactor, rememberBodyHit } from '@black-whale/clash/bodyMemory'
+import { auraFlowRate } from '@black-whale/clash/nen'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 describe('Texture Surprise POV mask and mindgame mechanics', () => {
   it('costs 12 aura with 12f startup, 0/s normal upkeep, and -1/s when masking Body Memory', () => {

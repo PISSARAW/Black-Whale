@@ -1,19 +1,19 @@
 import * as THREE from 'three'
-import { buildFightFigure } from '../../src/lib/fighting/fighterFigure'
-import { createFightState } from '../../src/lib/fighting/fightState'
-import { fightBodyMotion } from '../../src/lib/fighting/fightBodyMotion'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-import { humanAnimationRig } from '../../src/lib/tour/humanAnimation'
-import { fightRigOf } from '../../src/lib/fighting/fightRig'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightRigOf } from '@black-whale/clash/fightRig'
 import {
   captureFightMotionSnapshot,
   goldenHeavyDiagnostics,
   type GoldenHeavyDiagnostics,
 } from '../../src/lib/fighting/fightMotionDiagnostics'
-import { KURAPIKA_GOLDEN_HEAVY } from '../../src/lib/fighting/kurapikaGoldenHeavy'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
 import { GOLDEN_HEAVY_OUTCOMES } from '../../src/lib/fighting/kurapikaGoldenHeavyCertification'
-import type { FighterId, MoveSlot } from '../../src/lib/fighting/types'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 import {
   clampMotionFrame,
   phaseAtFrame,

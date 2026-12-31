@@ -9,7 +9,7 @@
     readFightAudioSettings,
     saveFightAudioSettings,
     fightAudioChanges,
-  } from '$lib/fighting/audio/settings'
+  } from '@black-whale/clash/audio/settings'
   import {
     enterFightFullscreen,
     exitFightFullscreen,

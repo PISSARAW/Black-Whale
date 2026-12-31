@@ -1,4 +1,4 @@
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Optional probe set by the qualification fixture; describes the state actually posed before drawing. */
 export function markFightRender(scene: { userData: Record<string, unknown> }, state: FightState) {

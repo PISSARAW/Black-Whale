@@ -19,20 +19,25 @@ function paths(arcs, reverse, target) {
   throw Error('Incompatible deck timing constraints')
 }
 
-export function relativeTimes(graph, target) {
-  const targetDay = graph.clocks.find(([id]) => id === target)?.[1]
-  assert(targetDay != null, 'Unknown clock ' + target)
-  const clocks = graph.clocks.filter(([, day]) => day === targetDay)
+function dayArcs(clocks, edges) {
   const ids = new Set(clocks.map(([id]) => id))
   const arcs = clocks.flatMap(([id, , lo, hi]) => [
     ['midnight', id, hi],
     [id, 'midnight', -lo],
   ])
-  for (const [a, b, min = 0, max] of graph.edges) {
+  for (const [a, b, min = 0, max] of edges) {
     if (!ids.has(a) || !ids.has(b)) continue
     arcs.push([b, a, -min])
     if (Number.isFinite(max)) arcs.push([a, b, max])
   }
+  return arcs
+}
+
+export function relativeTimes(graph, target) {
+  const targetDay = graph.clocks.find(([id]) => id === target)?.[1]
+  assert(targetDay != null, 'Unknown clock ' + target)
+  const clocks = graph.clocks.filter(([, day]) => day === targetDay)
+  const arcs = dayArcs(clocks, graph.edges)
   const forward = paths(arcs, false, target)
   const backward = paths(arcs, true, target)
   const result = {}

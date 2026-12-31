@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { EMPTY_INPUT } from './types'
-import { blinkySwallowNonNen } from './shizukuHanzoKallutoUpgrades'
-import { deployHinrighBioPigeon } from './hinrighZakuroLuiniUpgrades'
-import { kameoCooldownFactor, YOKOTANI_KAMEO_COOLDOWN_FACTOR } from './martialSpecialists'
-import { nenTransferFrames } from './nenTransfer'
-import { resolveContextInput } from './contextInput'
-import { PREDATOR_FULL_FRAMES } from './predatorUpgrades'
-import { attachMusseOwl } from './musseWindowUpgrades'
-import { SENSE_BITS } from './saiyuSenses'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { blinkySwallowNonNen } from '@black-whale/clash/shizukuHanzoKallutoUpgrades'
+import { deployHinrighBioPigeon } from '@black-whale/clash/hinrighZakuroLuiniUpgrades'
+import {
+  kameoCooldownFactor,
+  YOKOTANI_KAMEO_COOLDOWN_FACTOR,
+} from '@black-whale/clash/martialSpecialists'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { resolveContextInput } from '@black-whale/clash/contextInput'
+import { PREDATOR_FULL_FRAMES } from '@black-whale/clash/predatorUpgrades'
+import { attachMusseOwl } from '@black-whale/clash/musseWindowUpgrades'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
 import {
   activateRihanTacticalRead,
   advanceMatchupValves,
@@ -21,7 +24,7 @@ import {
   subdueCamillaWithoutKill,
   tserriednichConcentrationBroken,
   yokotaniIntrusionBreached,
-} from './matchupValves'
+} from '@black-whale/clash/matchupValves'
 
 describe('Anti-9-1 canonical matchup valves & Golden Rule', () => {
   it('1. Blinky rejects living Biohazard animals and Shu/Nen-charged bullets', () => {

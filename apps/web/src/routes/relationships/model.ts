@@ -1,5 +1,5 @@
 import type { explorer } from './explorer.server'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 
 export type Archive = Awaited<ReturnType<typeof explorer>>
 export type Faction = Archive['factions'][number]

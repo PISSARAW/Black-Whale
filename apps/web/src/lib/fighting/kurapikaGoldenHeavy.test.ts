@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { KURAPIKA_GOLDEN_HEAVY } from './kurapikaGoldenHeavy'
-import { moveForSlot } from './movesets'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { KURAPIKA_GOLDEN_HEAVY } from '@black-whale/clash/kurapikaGoldenHeavy'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 describe('Kurapika golden standing heavy contract', () => {
   it('freezes the competitive frame and target data', () => {

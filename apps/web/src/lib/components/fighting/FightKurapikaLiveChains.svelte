@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { canAct } from '$lib/fighting/fightActorState'
-  import { voluntaryNenAvailable } from '$lib/fighting/nenAccess'
+  import { canAct } from '@black-whale/clash/fightActorState'
+  import { voluntaryNenAvailable } from '@black-whale/clash/nenAccess'
   import { implantedJudgmentLabel } from '$lib/fighting/judgmentPresentation'
   import type { LiveBookActions } from '$lib/fighting/chrolloLiveBook'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let actions: LiveBookActions

@@ -7,9 +7,9 @@ import {
   performAuraAttack,
   performThrow,
   tickFight,
-} from './engine'
-import { applyAuraContext, nenTacticalState } from './nen'
-import { EMPTY_INPUT } from './types'
+} from '@black-whale/clash/engine'
+import { applyAuraContext, nenTacticalState } from '@black-whale/clash/nen'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 function advance(state: ReturnType<typeof createFight>, seconds: number, input = EMPTY_INPUT) {
   let next = state

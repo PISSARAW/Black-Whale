@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { floorOf, type Ship } from './blueprint'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { MELODY_CONCERT, type ConcertPerformance } from './melodyConcert'
 import { buildConcertLandscape } from './concertLandscape'
 import { ConcertLandscapeWalk, type ConcertLandscapeSpec } from './concertLandscapeWalk'

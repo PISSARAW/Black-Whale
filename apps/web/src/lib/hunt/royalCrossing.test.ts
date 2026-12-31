@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { pointInPolygon } from '../tour/geometry'
 import { SPRINT_SPEED, WALK_SPEED } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { buildArena } from './arena'
 import { huntContractById } from './contracts/registry'
 import {

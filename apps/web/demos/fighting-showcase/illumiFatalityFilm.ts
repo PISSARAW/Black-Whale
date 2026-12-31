@@ -1,6 +1,7 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function prepareTarget(f: ContinuousDirector, side: FightSide, loser: FightSide) {
   for (let attempt = 0; f.state[loser].health > 55 && attempt < 30; attempt++) {
@@ -21,14 +22,14 @@ function prepareTarget(f: ContinuousDirector, side: FightSide, loser: FightSide)
 export function createIllumiFatalityFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'franklin',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'whale-hold'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('illumi', options, {
+    target: 'franklin',
+    stageId: 'whale-hold',
+  })
   f.cut({
-    player: side === 'player' ? 'illumi' : target,
-    opponent: side === 'player' ? target : 'illumi',
+    player,
+    opponent,
     stageId,
     gap: 4,
     title: 'ILLUMI — MÊME APRÈS LA MORT',
@@ -38,29 +39,37 @@ export function createIllumiFatalityFilm(
   })
   f.advance()
   prepareTarget(f, side, loser)
-  const health = f.state[loser].health
-  f.hit(side, 'neutralSpecial')
-  const implanted =
-    f.state[loser].needlePuppet?.owner === side &&
-    f.state[loser].needlePuppet?.needleEmbedded === true
-  const implantDamage = health - f.state[loser].health
-  f.ready(side)
-  const beforeRetreat = Math.abs(f.state[side].x - f.state[loser].x)
-  f.hit(side, 'downSpecial')
-  f.advance(24)
-  const retreat = Math.abs(f.state[side].x - f.state[loser].x) > beforeRetreat
-  f.hit(side, 'forwardSpecial')
-  f.advance(24)
-  const approach =
-    f.state[loser].needlePuppet?.order === 'approach' &&
-    Math.abs(f.state[side].x - f.state[loser].x) <= 6.3
-  f.hit(side, 'neutralSpecial')
-  const stayed = f.state[loser].needlePuppet?.order === 'stay'
-  for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
+  function issueOrders() {
+    const health = f.state[loser].health
+    f.hit(side, 'neutralSpecial')
+    const implanted =
+      f.state[loser].needlePuppet?.owner === side &&
+      f.state[loser].needlePuppet?.needleEmbedded === true
+    const implantDamage = health - f.state[loser].health
     f.ready(side)
-    f.close(side, 4.5)
-    f.hit(side, 'standingHeavy')
+    const beforeRetreat = Math.abs(f.state[side].x - f.state[loser].x)
+    f.hit(side, 'downSpecial')
+    f.advance(24)
+    const retreat = Math.abs(f.state[side].x - f.state[loser].x) > beforeRetreat
+    f.hit(side, 'forwardSpecial')
+    f.advance(24)
+    const approach =
+      f.state[loser].needlePuppet?.order === 'approach' &&
+      Math.abs(f.state[side].x - f.state[loser].x) <= 6.3
+    f.hit(side, 'neutralSpecial')
+    const stayed = f.state[loser].needlePuppet?.order === 'stay'
+
+    return { implanted, implantDamage, retreat, approach, stayed }
   }
+  const { implanted, implantDamage, retreat, approach, stayed } = issueOrders()
+  function finishDuel() {
+    for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
+      f.ready(side)
+      f.close(side, 4.5)
+      f.hit(side, 'standingHeavy')
+    }
+  }
+  finishDuel()
   if (
     !implanted ||
     implantDamage !== 0 ||

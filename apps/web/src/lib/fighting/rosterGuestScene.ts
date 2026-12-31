@@ -1,8 +1,8 @@
 import { createHanzoProjectionScene, type ProjectionSceneOptions } from './hanzoProjectionScene'
-import { fightWorldY } from './fightCoordinates'
-import { disposeMountedVisitHatsu } from './visitHatsuModel'
-import { FIGHT_MODEL_POSES } from './sceneMotion'
-import type { ArcadeFighter, FightState } from './types'
+import { fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { disposeMountedVisitHatsu } from '@black-whale/clash/visitHatsuModel'
+import { FIGHT_MODEL_POSES } from '@black-whale/clash/sceneMotion'
+import type { ArcadeFighter, FightState } from '@black-whale/clash/types'
 
 function guestPose(fighter: ArcadeFighter) {
   if (fighter.health <= 0 || fighter.halkSoulSleep) return 'fallen' as const

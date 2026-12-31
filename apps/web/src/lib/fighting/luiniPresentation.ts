@@ -1,5 +1,5 @@
-import { luiniAction, luiniAnchor, luiniRoomBurned } from './luiniSpatial'
-import type { FightSide, FightState } from './types'
+import { luiniAction, luiniAnchor, luiniRoomBurned } from '@black-whale/clash/luiniSpatial'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 const COPY = {
   fr: {

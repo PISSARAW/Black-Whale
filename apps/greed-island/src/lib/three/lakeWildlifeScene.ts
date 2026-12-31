@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import { lakeOverlook, type Point } from '../geography'
+import { lakeOverlook, type Point } from '@black-whale/island-kit/geography'
 import { duckFormation, lakeDuckFlock } from '../lakeWildlife'
 import { distance } from '../terrain'
 import { lakeDuck, lakeDuckWake } from './lakeDuck'

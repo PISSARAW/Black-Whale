@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { locale, link } from '$lib/i18n'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import Seo from '$lib/components/Seo.svelte'
   import Gallery from '../gallery/Gallery.svelte'
   import Icon from '../../community/Icon.svelte'

@@ -1,7 +1,7 @@
 import { shortestPath, type NavGraph } from '../hunt/navmesh'
 import type { Arena } from '../hunt/arena'
 import { resolveMovement } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Witness } from './state'
 
 export const PATROL_SPEED = 1.25

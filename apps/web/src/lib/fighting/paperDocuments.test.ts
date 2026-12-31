@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { nextRound } from './engine'
-import { actualDocuments, documentPosition } from './paperDocuments'
-import { physicalHandOccupancy } from './deviceHands'
-import { projectHanzo } from './hanzoProjection'
+import { nextRound } from '@black-whale/clash/engine'
+import { actualDocuments, documentPosition } from '@black-whale/clash/paperDocuments'
+import { physicalHandOccupancy } from '@black-whale/clash/deviceHands'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
 import { paperSetup, paperCommand, paperFrames, note, paperId } from './paperDocumentTestSetup'
 
 describe('actual document material and physical handling', () => {

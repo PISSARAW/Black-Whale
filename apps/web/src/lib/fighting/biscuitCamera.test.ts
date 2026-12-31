@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { biscuitCameraFrame } from './biscuitCamera'
-import { createFightState } from './fightState'
-import type { FightSide } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import type { FightSide } from '@black-whale/clash/types'
 
 describe('Biscuit camera framing', () => {
   it.each([0.9, 1.2, 2.5])(

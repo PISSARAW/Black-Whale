@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { createFightState } from './fightState'
-import { bodyPlan } from './fightBodyMotion'
-import { keyPoseSource, keyPoseTimeline } from './keyPoseMoves'
-import { ROSTER_WAVE_THREE_FIGHTERS } from './keyPosesRosterWaveThree'
-import { ROSTER_WAVE_THREE_FINISH_SLOTS } from './keyPosesRosterWaveThreeFinish'
-import { moveForSlot } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
+import { createFightState } from '@black-whale/clash/fightState'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { keyPoseSource, keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { ROSTER_WAVE_THREE_FIGHTERS } from '@black-whale/clash/keyPosesRosterWaveThree'
+import { ROSTER_WAVE_THREE_FINISH_SLOTS } from '@black-whale/clash/keyPosesRosterWaveThreeFinish'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { fighterMotionScore, rosterMotionScorecard } from './rosterMotionScorecard'
 
 describe('roster motion wave three low heavy and air attacks', () => {

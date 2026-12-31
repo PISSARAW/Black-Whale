@@ -1,5 +1,5 @@
-import { canUseRangedAttack } from './projectiles'
-import { toggleEmperorTime } from './kurapikaActions'
+import { canUseRangedAttack } from '@black-whale/clash/projectiles'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { describe, expect, it } from 'vitest'
 import {
   beginFight,
@@ -8,19 +8,24 @@ import {
   performAuraAttack,
   tickFight,
   nextRound,
-} from './engine'
-import { finishFight } from './combatVerdict'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData, FIXED_STEP } from './frameData'
-import { hatsuFor, hatsuDefenceFactor, hatsuDamageFactor } from './hatsu'
-import { moveForSlot, movesetFor, finisherReady } from './movesets'
-import { applyAuraContext } from './nen'
-import { advanceIllumi, consumeControlNeedle } from './illumiFrame'
-import { giveNeedleOrder } from './illumiAction'
-import { ILLUMI_DISGUISE_FRAMES } from './illumiState'
-import { reconcileChrolloPages } from './chrolloPageEffects'
-import { hasIllumiNeedles } from './illumiEquipment'
-import { EMPTY_INPUT, type FightState, type FightSide, type FightInput } from './types'
+} from '@black-whale/clash/engine'
+import { finishFight } from '@black-whale/clash/combatVerdict'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData, FIXED_STEP } from '@black-whale/clash/frameData'
+import { hatsuFor, hatsuDefenceFactor, hatsuDamageFactor } from '@black-whale/clash/hatsu'
+import { moveForSlot, movesetFor, finisherReady } from '@black-whale/clash/movesets'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { advanceIllumi, consumeControlNeedle } from '@black-whale/clash/illumiFrame'
+import { giveNeedleOrder } from '@black-whale/clash/illumiAction'
+import { ILLUMI_DISGUISE_FRAMES } from '@black-whale/clash/illumiState'
+import { reconcileChrolloPages } from '@black-whale/clash/chrolloPageEffects'
+import { hasIllumiNeedles } from '@black-whale/clash/illumiEquipment'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FightSide,
+  type FightInput,
+} from '@black-whale/clash/types'
 
 function duel(side: FightSide = 'player'): FightState {
   const state = beginFight(

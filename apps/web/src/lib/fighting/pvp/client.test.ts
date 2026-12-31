@@ -1,7 +1,7 @@
 import { get } from 'svelte/store'
 import { describe, expect, it } from 'vitest'
 import { ClashPvpRegistry } from '$lib/server/clashPvp'
-import { createFightEnvironment } from '../fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { createPvpClient, decodePvpView } from './client'
 import { PVP_RULESET, pvpSessionKey, type PvpView } from './types'
 
@@ -27,6 +27,13 @@ function connection() {
   const saved = new Map([[pvpSessionKey(host.matchId), host.token]])
   const bodies: Array<Record<string, unknown>> = []
   const fetcher = async function (this: unknown, _url, init) {
+    function applyFaults(view: PvpView) {
+      if (corrupt) {
+        corrupt = false
+        view.snapshotHash = '00000000'
+      }
+      if (version) view.ruleset = 'old'
+    }
     expect(this).toBeUndefined()
     now += 10
     const body = init?.body ? JSON.parse(String(init.body)) : null
@@ -50,11 +57,7 @@ function connection() {
         configHash: body.configHash,
       })
     else view = registry.view(host.matchId, host.token)
-    if (corrupt) {
-      corrupt = false
-      view.snapshotHash = '00000000'
-    }
-    if (version) view.ruleset = 'old'
+    applyFaults(view)
     return new Response(JSON.stringify(view), { status: 200 })
   } as typeof fetch
   const storage = {

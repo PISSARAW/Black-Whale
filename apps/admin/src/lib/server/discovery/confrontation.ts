@@ -1,6 +1,6 @@
 import abilitiesRaw from '../../../../../../data/abilities/abilities.json?raw'
 import usesRaw from '../../../../../../data/abilities/uses.json?raw'
-import { readableEvent } from '../../../../../web/src/lib/server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { latest } from './archive'
 import { InputError } from './transcript'
 

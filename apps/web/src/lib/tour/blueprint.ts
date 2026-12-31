@@ -1,3 +1,33 @@
+import { checkLayout } from './blueprintLayoutChecks'
+import { checkStructures } from './blueprintStructureChecks'
+import { checkRoutes } from './blueprintRouteChecks'
+import { blueprint } from '@black-whale/scene-kit/tour/shipLayout'
+import { cineplexHallDoorOverrides } from './cineplexHallLayout'
+import { cineplexWalkStructures } from './cineplexWalkStructures'
+import { columnsForRooms } from './roomColumns'
+import {
+  deriveDoorways,
+  doorJambs,
+  longestSharedWall,
+  sealKey,
+  polygonArea,
+  blocksTheFloor,
+  structureWalls,
+  wallSegments,
+} from './geometry'
+import {
+  type Blueprint,
+  type DoorOverride,
+  type Doorway,
+  type Link,
+  type Seal,
+  type Space,
+  type Structure,
+  type Tier,
+  type Vec2,
+  type WallSegment,
+} from '@black-whale/scene-kit/tour/types'
+
 /**
  * Reads `data/ship/blueprint.json` into the indexed form the tour walks, and
  * states the invariants the reconstruction has to hold.
@@ -7,47 +37,8 @@
  * nudged by two metres can silently seal a room off. `validateBlueprint` turns
  * that into a failing test instead of a room nobody can reach.
  */
-import blueprintJson from '../../../../../data/ship/blueprint.json'
-import { applyPrinceApartmentPlans } from './princeApartmentPlans'
-import { cineplexHallDoorOverrides } from './cineplexHallLayout'
-import { cineplexWalkStructures } from './cineplexWalkStructures'
-import { spawnFacing, spawnPoint } from './spawn'
-import { columnsForRooms, roomColumnPositions } from './roomColumns'
-import { doorwaySurfaceRise } from './standingSurface'
-import {
-  EPSILON,
-  deriveDoorways,
-  doorJambs,
-  longestSharedWall,
-  MIN_DOOR_WIDTH,
-  STEP_UP,
-  lanternRect,
-  sealKey,
-  polygonArea,
-  polygonContains,
-  polygonsOverlap,
-  pointInPolygon,
-  blocksTheFloor,
-  structureFootprint,
-  structureWalls,
-  wallSegments,
-} from './geometry'
-import type {
-  Blueprint,
-  DoorOverride,
-  Doorway,
-  Link,
-  Seal,
-  Space,
-  Structure,
-  Tier,
-  Vec2,
-  WallSegment,
-} from './types'
-
-export const blueprint = applyPrinceApartmentPlans(blueprintJson as unknown as Blueprint)
-export { spawnFacing, spawnPoint }
-
+export { blueprint, ceilingOf } from '@black-whale/scene-kit/tour/shipLayout'
+export { spawnFacing, spawnPoint } from './spawn'
 /** One deck, resolved: its spaces, the doorways between them, its walls. */
 export interface TierPlan {
   tier: Tier
@@ -102,30 +93,9 @@ export interface Ship {
   adjacency: Map<string, string[]>
 }
 
-/** The height of a space, falling back to its tier's default. */
-export function ceilingOf(space: Space, tier: Tier): number {
-  return space.ceiling ?? tier.ceiling
-}
+export { floorOf, spaceAt } from './standingSurface'
 
-/**
- * Where the floor of a space actually is, in world metres.
- *
- * A deck is one plane wherever nothing says otherwise, so this is the tier's
- * elevation for all but a handful of rooms. Where a panel draws a room in two
- * levels, the lower one carries the step in `floor` and everything that reads a
- * floor — the geometry, the light, the visitor's own eyes — reads it from here
- * rather than from the deck.
- */
-export function floorOf(space: Space, tier: Tier): number {
-  return tier.elevation + (space.floor ?? 0)
-}
-
-export function buildShip(source: Blueprint = blueprint): Ship {
-  const tiers = source.tiers
-  const spaces = new Map(source.spaces.map((space) => [space.id, space]))
-  const plans = new Map<string, TierPlan>()
-  const adjacency = new Map<string, string[]>()
-  const sealed = new Set((source.seals ?? []).map((seal) => sealKey(seal.a, seal.b)))
+function authoredOpenings(source: Blueprint, spaces: Ship['spaces']) {
   const authoredDoors = [...(source.doors ?? [])]
   const authoredDoorKeys = new Set(authoredDoors.map((door) => sealKey(door.a, door.b)))
   for (const door of cineplexHallDoorOverrides()) {
@@ -135,7 +105,32 @@ export function buildShip(source: Blueprint = blueprint): Ship {
   const overrides = new Map<string, DoorOverride>(
     authoredDoors.map((door) => [sealKey(door.a, door.b), door]),
   )
-
+  return { overrides, authoredDoors }
+}
+function blindWalls(source: Blueprint, spaces: Ship['spaces'], tier: Tier) {
+  const blind: BlindWall[] = []
+  for (const seal of source.seals ?? []) {
+    const a = spaces.get(seal.a)
+    const b = spaces.get(seal.b)
+    if (!a || !b || a.tierId !== tier.id) continue
+    const shared = longestSharedWall(a.footprint, b.footprint)
+    if (!shared) continue
+    const { a1, unit, from, to } = shared
+    blind.push({
+      seal,
+      start: [a1[0] + unit[0] * from, a1[1] + unit[1] * from],
+      end: [a1[0] + unit[0] * to, a1[1] + unit[1] * to],
+    })
+  }
+  return blind
+}
+export function buildShip(source: Blueprint = blueprint): Ship {
+  const tiers = source.tiers
+  const spaces = new Map(source.spaces.map((space) => [space.id, space]))
+  const plans = new Map<string, TierPlan>()
+  const adjacency = new Map<string, string[]>()
+  const sealed = new Set((source.seals ?? []).map((seal) => sealKey(seal.a, seal.b)))
+  const { overrides, authoredDoors } = authoredOpenings(source, spaces)
   const connect = (from: string, to: string) => {
     const existing = adjacency.get(from)
     if (existing) existing.push(to)
@@ -143,8 +138,7 @@ export function buildShip(source: Blueprint = blueprint): Ship {
   }
 
   const allStructures = cineplexWalkStructures(source.structures ?? [])
-
-  for (const tier of tiers) {
+  function buildPlan(tier: Tier) {
     const tierSpaces = source.spaces.filter((space) => space.tierId === tier.id)
     const onThisTier = new Set(tierSpaces.map((space) => space.id))
     const doorways = deriveDoorways(tierSpaces, { sealed, overrides })
@@ -173,21 +167,7 @@ export function buildShip(source: Blueprint = blueprint): Ship {
       doorways.map((door) => sealKey(door.a, door.b)).filter((key) => overrides.has(key)),
     )
 
-    const blind: BlindWall[] = []
-    for (const seal of source.seals ?? []) {
-      const a = spaces.get(seal.a)
-      const b = spaces.get(seal.b)
-      if (!a || !b || a.tierId !== tier.id) continue
-      const shared = longestSharedWall(a.footprint, b.footprint)
-      if (!shared) continue
-      const { a1, unit, from, to } = shared
-      blind.push({
-        seal,
-        start: [a1[0] + unit[0] * from, a1[1] + unit[1] * from],
-        end: [a1[0] + unit[0] * to, a1[1] + unit[1] * to],
-      })
-    }
-
+    const blind = blindWalls(source, spaces, tier)
     plans.set(tier.id, {
       tier,
       spaces: tierSpaces,
@@ -206,6 +186,7 @@ export function buildShip(source: Blueprint = blueprint): Ship {
     }
   }
 
+  for (const tier of tiers) buildPlan(tier)
   for (const link of source.links) {
     connect(link.from, link.to)
     connect(link.to, link.from)
@@ -256,11 +237,6 @@ export function deckOf(ship: Ship, tierId: string): Tier | null {
 }
 
 export { crossingsOn, type Crossing } from './crossings'
-
-/** The space a point falls in on a given tier, or `null` out in the hull. */
-export function spaceAt(plan: TierPlan, point: Vec2): Space | null {
-  return plan.spaces.find((space) => pointInPolygon(point, space.footprint)) ?? null
-}
 
 /**
  * The space to drop the visitor into when they arrive on a deck.
@@ -318,333 +294,17 @@ export function spaceForLocation(ship: Ship, locationId: string | null): Space |
     polygonArea(space.footprint) > polygonArea(best.footprint) ? space : best,
   )
 }
-
-const PROVENANCES = new Set(['panel', 'plan', 'map', 'inferred'])
-const LINK_KINDS = new Set(['stair', 'lift', 'bulkhead', 'door'])
-const STRUCTURE_KINDS = new Set([
-  'spring',
-  'casket',
-  'platform',
-  'counter',
-  'table',
-  'bed',
-  'seat',
-  'cabinet',
-  'basin',
-  'painting',
-  'window',
-  'lifeboat',
-  'pillar',
-  'bars',
-  'manacle',
-  'camera',
-  'telephone',
-  'mobile',
-  'duct',
-  'vent',
-])
-
 /**
  * Every rule the reconstruction has to satisfy, as a list of failures. An empty
  * array means the ship is walkable end to end.
  */
 export function validateBlueprint(source: Blueprint = blueprint): string[] {
   const issues: string[] = []
-  const tierIds = new Set(source.tiers.map((tier) => tier.id))
-  const seen = new Set<string>()
-
-  for (const tier of source.tiers) {
-    if (polygonArea(tier.hull) <= 0) issues.push(`tier ${tier.id}: hull has no area`)
-    if (!PROVENANCES.has(tier.provenance)) {
-      issues.push(`tier ${tier.id}: unknown provenance "${tier.provenance}"`)
-    }
-    if (!tier.source.trim()) issues.push(`tier ${tier.id}: missing source`)
-    if (!tier.sourceFr.trim()) issues.push(`tier ${tier.id}: missing French source`)
-
-    // An interior is the inside of one room on a deck, and the only way in is
-    // the door that joins them. Without both, it is a level nobody can reach.
-    if (tier.kind === 'interior') {
-      const parent = source.spaces.find((space) => space.id === tier.parentSpaceId)
-      if (!parent) {
-        issues.push(`level ${tier.id}: names no room on a deck it is the inside of`)
-      } else if (
-        source.tiers.find((candidate) => candidate.id === parent.tierId)?.kind !== 'deck'
-      ) {
-        issues.push(`level ${tier.id}: its room is not on a deck`)
-      }
-      const joined = source.links.some(
-        (link) => link.from === tier.parentSpaceId || link.to === tier.parentSpaceId,
-      )
-      if (!joined) issues.push(`level ${tier.id}: no door joins it to its room`)
-    } else if (tier.parentSpaceId !== null) {
-      issues.push(`level ${tier.id}: a deck cannot be the inside of a room`)
-    }
-  }
-
-  for (const space of source.spaces) {
-    if (seen.has(space.id)) issues.push(`space ${space.id}: duplicate id`)
-    seen.add(space.id)
-
-    if (!tierIds.has(space.tierId)) {
-      issues.push(`space ${space.id}: unknown tier "${space.tierId}"`)
-    }
-    if (!PROVENANCES.has(space.provenance)) {
-      issues.push(`space ${space.id}: unknown provenance "${space.provenance}"`)
-    }
-    if (space.footprint.length < 3) {
-      issues.push(`space ${space.id}: footprint needs at least three points`)
-    } else if (polygonArea(space.footprint) < 1) {
-      issues.push(`space ${space.id}: footprint has no usable area`)
-    }
-    if (!space.source.trim()) issues.push(`space ${space.id}: missing source`)
-    if (!space.sourceFr.trim()) issues.push(`space ${space.id}: missing French source`)
-    if (!space.nameFr.trim()) issues.push(`space ${space.id}: missing French name`)
-
-    // A step is a step. A floor the visitor would have to climb to reach is a
-    // storey, and a storey is a link with a stair on it.
-    if (space.floor !== undefined && Math.abs(space.floor) > 3) {
-      issues.push(
-        `space ${space.id}: a floor ${space.floor} m off the deck is a storey, not a step`,
-      )
-    }
-
-    if (space.lantern) {
-      if (space.lantern.rise <= 0) {
-        issues.push(`space ${space.id}: a lantern rising ${space.lantern.rise} m is a flat ceiling`)
-      }
-      // The ceiling is cut into a border and a panel, which wants the room to be
-      // the rectangle a lantern is drawn in.
-      if (space.footprint.length !== 4) {
-        issues.push(`space ${space.id}: a lantern needs a rectangular ceiling to be cut out of`)
-      }
-      if (!lanternRect(space.lantern).every((corner) => pointInPolygon(corner, space.footprint))) {
-        issues.push(`space ${space.id}: its lantern hangs outside the room`)
-      }
-    }
-  }
-
-  // No two spaces on a deck may share floor: an overlap means the visitor can
-  // stand in two rooms at once, and the walls of one cut through the other.
-  for (const tier of source.tiers) {
-    const tierSpaces = source.spaces.filter((space) => space.tierId === tier.id)
-    for (let i = 0; i < tierSpaces.length; i++) {
-      for (let j = i + 1; j < tierSpaces.length; j++) {
-        if (polygonsOverlap(tierSpaces[i].footprint, tierSpaces[j].footprint)) {
-          issues.push(`spaces ${tierSpaces[i].id} and ${tierSpaces[j].id} overlap`)
-        }
-      }
-    }
-  }
-
-  const sealedPairs = new Set((source.seals ?? []).map((seal) => sealKey(seal.a, seal.b)))
-
-  // A seal that names a wall the two rooms do not actually share is stale:
-  // someone moved a footprint and the seal is now silently doing nothing.
-  for (const seal of source.seals ?? []) {
-    const a = source.spaces.find((space) => space.id === seal.a)
-    const b = source.spaces.find((space) => space.id === seal.b)
-    if (!a || !b) {
-      issues.push(`seal ${seal.a} | ${seal.b}: names a space that does not exist`)
-      continue
-    }
-    if (!seal.reason.trim()) issues.push(`seal ${seal.a} | ${seal.b}: missing reason`)
-    if (!seal.reasonFr.trim()) issues.push(`seal ${seal.a} | ${seal.b}: missing French reason`)
-    const shared = longestSharedWall(a.footprint, b.footprint)
-    if (!shared || shared.to - shared.from < MIN_DOOR_WIDTH) {
-      issues.push(`seal ${seal.a} | ${seal.b}: these spaces share no wall to seal`)
-    }
-  }
-
-  // A declared door has to name a wall that exists, or it silently does
-  // nothing and an envelope ends up with no way in.
-  for (const door of source.doors ?? []) {
-    const a = source.spaces.find((space) => space.id === door.a)
-    const b = source.spaces.find((space) => space.id === door.b)
-    if (!a || !b) {
-      issues.push(`door ${door.a} | ${door.b}: names a space that does not exist`)
-      continue
-    }
-    if (!door.reason.trim()) issues.push(`door ${door.a} | ${door.b}: missing reason`)
-    if (!door.reasonFr.trim()) issues.push(`door ${door.a} | ${door.b}: missing French reason`)
-    if (door.width < MIN_DOOR_WIDTH) {
-      issues.push(`door ${door.a} | ${door.b}: ${door.width} m is too narrow to pass`)
-    }
-    const shared = longestSharedWall(a.footprint, b.footprint)
-    if (!shared || shared.to - shared.from < MIN_DOOR_WIDTH) {
-      issues.push(`door ${door.a} | ${door.b}: these spaces share no wall to open`)
-    }
-    if (sealedPairs.has(sealKey(door.a, door.b))) {
-      issues.push(`door ${door.a} | ${door.b}: the same pair is also sealed`)
-    }
-  }
-
-  for (const link of source.links) {
-    const from = source.spaces.find((space) => space.id === link.from)
-    const to = source.spaces.find((space) => space.id === link.to)
-    if (!from) issues.push(`link ${link.from} → ${link.to}: unknown space "${link.from}"`)
-    if (!to) issues.push(`link ${link.from} → ${link.to}: unknown space "${link.to}"`)
-    if (from && to && from.tierId === to.tierId) {
-      issues.push(`link ${link.from} → ${link.to}: both spaces are on ${from.tierId}`)
-    }
-    if (!LINK_KINDS.has(link.kind)) {
-      issues.push(`link ${link.from} → ${link.to}: unknown kind "${link.kind}"`)
-    }
-    if (!link.source.trim()) issues.push(`link ${link.from} → ${link.to}: missing source`)
-    if (!link.sourceFr.trim()) {
-      issues.push(`link ${link.from} → ${link.to}: missing French source`)
-    }
-  }
-
-  // A structure is solid, so it has to stand somewhere real, stay inside the
-  // room it belongs to, and leave that room walkable: one planted half in a
-  // wall, or on the very spot the visitor arrives at, is a room you cannot
-  // enter rather than a room with something in it.
-  const structureIds = new Set<string>()
-  const byRoom = new Map<string, Structure[]>()
-  for (const structure of source.structures ?? []) {
-    const id = `structure ${structure.id}`
-    if (structureIds.has(structure.id)) issues.push(`${id}: duplicate id`)
-    structureIds.add(structure.id)
-
-    if (!STRUCTURE_KINDS.has(structure.kind)) issues.push(`${id}: unknown kind "${structure.kind}"`)
-    if (!PROVENANCES.has(structure.provenance)) {
-      issues.push(`${id}: unknown provenance "${structure.provenance}"`)
-    }
-    if (!structure.source.trim()) issues.push(`${id}: missing source`)
-    if (!structure.sourceFr.trim()) issues.push(`${id}: missing French source`)
-    if (!structure.nameFr.trim()) issues.push(`${id}: missing French name`)
-    if (structure.height <= 0) issues.push(`${id}: stands no higher than the floor`)
-    if (structure.base < 0) issues.push(`${id}: hangs below the floor`)
-    if (
-      structure.colour !== undefined &&
-      (!Number.isInteger(structure.colour) || structure.colour < 0 || structure.colour > 0xffffff)
-    ) {
-      issues.push(`${id}: colour must be a 24-bit integer`)
-    }
-    if (structure.sides !== null && structure.sides < 3) {
-      issues.push(`${id}: ${structure.sides} sides cannot enclose anything`)
-    }
-
-    const room = source.spaces.find((space) => space.id === structure.spaceId)
-    if (!room) {
-      issues.push(`${id}: stands in "${structure.spaceId}", which does not exist`)
-      continue
-    }
-    byRoom.set(structure.spaceId, [...(byRoom.get(structure.spaceId) ?? []), structure])
-
-    const outline = structureFootprint(structure)
-    if (polygonArea(outline) < 0.25) issues.push(`${id}: has no usable footprint`)
-    if (!outline.every((corner) => pointInPolygon(corner, room.footprint))) {
-      issues.push(`${id}: sticks out of ${room.id}`)
-    }
-
-    const tier = source.tiers.find((candidate) => candidate.id === room.tierId)
-    if (tier && structure.base + structure.height > ceilingOf(room, tier) + EPSILON) {
-      issues.push(`${id}: goes through the ceiling of ${room.id}`)
-    }
-  }
-
-  for (const [spaceId, standing] of byRoom) {
-    const room = source.spaces.find((space) => space.id === spaceId)!
-    for (let i = 0; i < standing.length; i++) {
-      for (let j = i + 1; j < standing.length; j++) {
-        const a = structureFootprint(standing[i])
-        const b = structureFootprint(standing[j])
-        // One wholly inside the other is a post on its plinth, which the
-        // panels do draw; anything else is two solids on the same floor.
-        if (polygonsOverlap(a, b) && !polygonContains(a, b) && !polygonContains(b, a)) {
-          issues.push(`structures ${standing[i].id} and ${standing[j].id} stand in each other`)
-        }
-      }
-      for (const centre of roomColumnPositions(room)) {
-        if (pointInPolygon(centre, structureFootprint(standing[i]))) {
-          issues.push(`structure ${standing[i].id}: stands on a column of ${room.id}`)
-        }
-      }
-    }
-
-    const arrival = spawnPoint(room, standing)
-    for (const structure of standing) {
-      // Hung clear of the head, it is something you arrive *under*: the service
-      // run crossing the princes' court passes over the point the visitor lands
-      // on, and standing under a duct is not standing inside one. Same rule as
-      // the doorway pass above, and the same one `spawnPoint` itself applies.
-      if (!blocksTheFloor(structure)) continue
-      if (pointInPolygon(arrival, structureFootprint(structure))) {
-        issues.push(`structure ${structure.id}: the visitor arrives inside it`)
-      }
-    }
-  }
-
+  checkLayout(source, issues)
+  checkStructures(source, issues)
   // The whole ship has to be one connected space, or part of the
   // reconstruction is scenery the visitor can see but never enter.
   const ship = buildShip(source)
-
-  // A doorway is derived from a shared wall, so nothing in the room knows it is
-  // there. A solid set down in front of one leaves an opening that is drawn,
-  // walked through by the connectivity check, and shut in the visitor's face.
-  for (const plan of ship.plans.values()) {
-    for (const doorway of plan.doorways) {
-      const middle: Vec2 = [
-        (doorway.start[0] + doorway.end[0]) / 2,
-        (doorway.start[1] + doorway.end[1]) / 2,
-      ]
-      const along = Math.hypot(doorway.end[0] - doorway.start[0], doorway.end[1] - doorway.start[1])
-      if (along < EPSILON) continue
-      const normal: Vec2 = [
-        -(doorway.end[1] - doorway.start[1]) / along,
-        (doorway.end[0] - doorway.start[0]) / along,
-      ]
-
-      for (const structure of plan.structures) {
-        if (structure.spaceId !== doorway.a && structure.spaceId !== doorway.b) continue
-        // Only what stands on the floor can shut a door. A solid hung clear of
-        // the head is the case `blocksTheFloor` already exists for: the casino
-        // mezzanine over its shops, the marquee over the police-station doors.
-        if (
-          !blocksTheFloor(structure) ||
-          (structure.kind === 'platform' && /-stair-/.test(structure.id))
-        )
-          continue
-        const outline = structureFootprint(structure)
-        for (const step of [-1.2, 1.2]) {
-          const at: Vec2 = [middle[0] + normal[0] * step, middle[1] + normal[1] * step]
-          if (pointInPolygon(at, outline)) {
-            issues.push(
-              `structure ${structure.id}: stands in the doorway ${doorway.a} | ${doorway.b}`,
-            )
-          }
-        }
-      }
-    }
-  }
-  // Two floors at different heights may share a doorway, so long as the
-  // difference is one the visitor takes in stride. Past that it is a fall
-  // dressed as a door.
-  for (const plan of ship.plans.values()) {
-    for (const doorway of plan.doorways) {
-      const rise = doorwaySurfaceRise(plan, doorway)
-      if (rise > STEP_UP + EPSILON) {
-        issues.push(`doorway ${doorway.a} | ${doorway.b}: ${rise} m is a climb, not a step`)
-      }
-    }
-  }
-
-  const start = source.spaces[0]
-  if (start) {
-    const reached = new Set<string>([start.id])
-    const queue = [start.id]
-    while (queue.length) {
-      for (const next of ship.adjacency.get(queue.shift()!) ?? []) {
-        if (reached.has(next)) continue
-        reached.add(next)
-        queue.push(next)
-      }
-    }
-    for (const space of source.spaces) {
-      if (!reached.has(space.id)) issues.push(`space ${space.id}: unreachable from ${start.id}`)
-    }
-  }
-
+  checkRoutes(ship, issues)
   return issues
 }

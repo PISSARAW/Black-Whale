@@ -6,15 +6,16 @@
   import { createPvpClient } from '$lib/fighting/pvp/client'
   import { mountPvpDuelLoop } from '$lib/fighting/pvp/duelLoop'
   import { FIGHT_VISUAL_PREDICTION } from '$lib/fighting/fightVisualPrediction'
-  import { packReplayInput } from '$lib/fighting/fightReplayInput'
+  import { packReplayInput } from '@black-whale/clash/fightReplayInput'
   import {
     EMPTY_INPUT,
     type FighterId,
     type FightInput,
+    type FightState,
     type MoveAction,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
   import { PVP_RULESET, type PvpSession } from '$lib/fighting/pvp/types'
-  import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
+  import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
   import type { installFrameProbe } from '../fighting-performance/frameProbe'
   import { createImpactProbe } from './impactProbe'
   const impactProbe = createImpactProbe()
@@ -175,18 +176,14 @@
       attempt: attempts.length,
     }
     const current = client ? get(client) : null
+    const view = current?.view
+    const state = current?.state
     attempts.push({
       ...marker,
       connection: current?.connection,
-      status: current?.view?.status,
-      tick: current?.view?.tick,
-      pose: current?.state?.player.pose,
-      attack: current?.state?.player.attack?.moveId,
-      hitstop: current?.state?.hitstop,
-      hitStun: current?.state?.player.hitStun,
-      blockStun: current?.state?.player.blockStun,
-      health: current?.state?.player.health,
-      projection: Boolean(current?.state?.player.hanzoProjection),
+      status: view?.status,
+      tick: view?.tick,
+      ...motionSnapshot(state),
     })
     client!.queue({ kind: 'move', action, input: packReplayInput(held) })
   }
@@ -214,6 +211,18 @@
     probe.stop()
   }
   onMount(() => () => finish())
+  function motionSnapshot(state: FightState | undefined | null) {
+    const player = state?.player
+    return {
+      pose: player?.pose,
+      attack: player?.attack?.moveId,
+      hitstop: state?.hitstop,
+      hitStun: player?.hitStun,
+      blockStun: player?.blockStun,
+      health: player?.health,
+      projection: Boolean(player?.hanzoProjection),
+    }
+  }
 </script>
 
 <main>

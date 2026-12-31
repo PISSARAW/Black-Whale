@@ -1,5 +1,5 @@
 import { HATSU_PROFILES, type HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
-import { hasLikeness, humanProfile } from './humanProfiles'
+import { hasLikeness, humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 
 type Hair = 'crop' | 'swept' | 'bob' | 'long' | 'fringe' | 'hood' | 'shaved'
 interface Portrait {

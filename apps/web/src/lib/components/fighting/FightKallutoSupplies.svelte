@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { ownedPaperScatters } from '$lib/fighting/kallutoScatter'
-  import { activePaperOwner } from '$lib/fighting/kallutoSurveillance'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { ownedPaperScatters } from '@black-whale/clash/kallutoScatter'
+  import { activePaperOwner } from '@black-whale/clash/kallutoSurveillance'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

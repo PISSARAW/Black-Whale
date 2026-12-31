@@ -1,10 +1,10 @@
 import { study } from './places.ts'
-import { archive } from './dressing.ts'
+import { archive } from '../../src/lib/scenery/kurta/dressing.ts'
 import { dinoHunter } from './memories.ts'
 import { actor } from './cast.ts'
 import { elder } from './returnCast.ts'
 import { family, hideout } from './lukso.ts'
-import { SetBuilder } from './scenery.ts'
+import { SetBuilder } from '../../src/lib/scenery/kurta/scenery.ts'
 export function trunk(world) {
   const b = new SetBuilder()
   b.block(0x75472b, 0, 0, 0, 0.68, 0.33, 0.41)

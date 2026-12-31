@@ -5,7 +5,7 @@ import { concertSteps, sceneRank } from './concertPositions'
 import { applyReviews } from './positionReview'
 import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
 import { visibleObservations, type PositionCatalogue } from './worldObservations'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { visiblePlace } from './positionStages'
 import { bodies, clockScenes, extra, type ClockScene, type Step } from './scenePositions'
 

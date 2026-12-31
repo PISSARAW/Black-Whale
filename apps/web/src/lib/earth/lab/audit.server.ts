@@ -1,6 +1,6 @@
 import { withFeasibility } from '../../server/theories/feasibility/world'
 import { policyFor } from '../../server/theories/feasibility/policy'
-import { readableEvent } from '../../server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { hypotheses } from './theories.server'
 export async function audit(limit: number | null, fr: boolean) {
   const { items, chapter } = hypotheses(limit)

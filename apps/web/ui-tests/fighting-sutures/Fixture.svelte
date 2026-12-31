@@ -8,9 +8,9 @@
     stitchingDolphinSetup,
     stitchingFrames,
   } from '$lib/fighting/machiReattachmentTestSetup'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { performAuraAttack } from '$lib/fighting/engine'
-  import type { FightSide } from '$lib/fighting/types'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { performAuraAttack } from '@black-whale/clash/engine'
+  import type { FightSide } from '@black-whale/clash/types'
   let side: FightSide = 'player'
   let state = stitchingSetup()
   export async function prepare(mode: 'native' | 'book' | 'dolphin', nextSide: FightSide) {

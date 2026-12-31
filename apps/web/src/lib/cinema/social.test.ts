@@ -7,7 +7,7 @@ import { fightPicks } from './social'
 import Recommendations from './Recommendations.svelte'
 import SocialPicks from '../components/SocialPicks.svelte'
 import FightResults from '../components/fighting/FightResults.svelte'
-import type { FightState } from '../fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 vi.mock('../components/fighting/FightCeremony.svelte', () => ({ default: () => undefined }))
 
 vi.mock('$app/stores', async () => ({ page: (await import('svelte/store')).writable() }))

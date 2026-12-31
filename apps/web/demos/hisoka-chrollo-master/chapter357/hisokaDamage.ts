@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { GUM_PROSTHESIS_COLOUR } from '$lib/fighting/gumProsthesisAppearance'
+import { GUM_PROSTHESIS_COLOUR } from '@black-whale/clash/gumProsthesisAppearance'
 import type { makeFilmFigure } from '../filmCast'
 import type { appearanceAt, textureAt } from './powerTiming'
 import { costumeDamage, jaw, textureWipe } from './hisokaCostumeDamage'

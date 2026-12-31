@@ -1,6 +1,6 @@
 import { theShip, ceilingOf, type TierPlan } from '$lib/tour/blueprint'
 import { structureFootprint, interiorPoint } from '$lib/tour/geometry'
-import type { Polygon, Space } from '$lib/tour/types'
+import type { Polygon, Space } from '@black-whale/scene-kit/tour/types'
 import { shipAtlas } from '$lib/server/shipRoutes'
 import type { Locale } from '$lib/i18n/config'
 import type { RoutePlace } from '$lib/shipRoutes'

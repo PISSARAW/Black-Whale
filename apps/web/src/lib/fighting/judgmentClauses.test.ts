@@ -1,19 +1,25 @@
 import { requestTeamAssist, nextTeamRound, createTeamFight } from './teamMatch'
-import { speakBattleWords } from './battleConversation'
-import { encodeFightSnapshot, decodeFightSnapshot } from './fightReplaySnapshot'
-import { fightReplayHash } from './fightReplayHash'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { encodeFightSnapshot, decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { toggleEmperorTime } from './kurapikaActions'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { speakPaperWords } from './kallutoListening'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
 import { applyPvpCommand } from './pvp/commands'
-import { privatePvpState } from './pvp/view'
-import { chooseMovesetAttack } from './movesetAi'
-import { planOpponentNen } from './opponentNenPlan'
-import { cookieCanStart, performCookie } from './cookie'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
-import type { JudgmentPreset } from './judgmentRules'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { planOpponentNen } from '@black-whale/clash/opponentNenPlan'
+import { cookieCanStart, performCookie } from '@black-whale/clash/cookie'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
+import type { JudgmentPreset } from '@black-whale/clash/judgmentRules'
 
 function frames(state: FightState, count = 120): FightState {
   for (let i = 0; i < count; i++)

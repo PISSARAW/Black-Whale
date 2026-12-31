@@ -1,6 +1,6 @@
 import type { Group } from 'three'
 import type { RoyalDrawing } from './royalLinerArchitecture'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const COAT = 0x5e6458
 const ARMOUR = 0x2b3736

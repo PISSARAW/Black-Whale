@@ -1,17 +1,17 @@
-import { beginFight, createFight, performAttack } from '../../src/lib/fighting/engine'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
-import { performArenaAction } from '../../src/lib/fighting/arenaActions'
-import { performAuraAttack } from '../../src/lib/fighting/engine'
-import { createArenaState } from '../../src/lib/fighting/arenaTypes'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import { applyAuraContext } from '../../src/lib/fighting/nen'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { performArenaAction } from '@black-whale/clash/arenaActions'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { createArenaState } from '@black-whale/clash/arenaTypes'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { applyAuraContext } from '@black-whale/clash/nen'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
-import type { ArsenalCommand } from '../../src/lib/fighting/retrospectiveTypes'
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 import { lastContactProof } from './lastContactProof'
 import { StrategicDirector } from './strategicDirector'
 

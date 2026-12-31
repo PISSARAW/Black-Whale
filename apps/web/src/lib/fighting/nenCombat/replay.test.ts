@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
-import { EMPTY_INPUT } from '../types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { createReplayRecorder } from '../fightReplayRecorder'
 import { executeReplayPacket } from '../fightReplayCommands'
-import { packReplayInput } from '../fightReplayInput'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
 import { decodeFightReplay } from '../fightReplayCodec'
 import { createReplayPlayer } from '../fightReplayPlayer'
-import { fightReplayHash } from '../fightReplayHash'
-import type { ReplayPacket } from '../fightReplayTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 describe('advanced Nen input playback', () => {
   it('reconstructs focused Gyo, weak sight, paid defensive Ko and En from recorded inputs', () => {

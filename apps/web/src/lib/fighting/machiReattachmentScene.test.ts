@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { createPreparationScene } from './preparationScene'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
 import { stitchingSetup, stitchingFrames, severedPart } from './machiReattachmentTestSetup'
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 describe('the real shared forearm moves from the floor back to the injured articulated body', () => {

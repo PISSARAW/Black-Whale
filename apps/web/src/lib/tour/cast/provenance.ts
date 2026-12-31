@@ -14,7 +14,7 @@
  * answers the same `Exhibit` shape, so the overlay that draws one draws both.
  */
 import type { Exhibit } from '../exhibit'
-import { likenessSource } from '../humanProfiles'
+import { likenessSource } from '@black-whale/scene-kit/tour/humanProfiles'
 import { positionWords, type PositionLanguage } from './positionMode'
 import type { Post } from './types'
 

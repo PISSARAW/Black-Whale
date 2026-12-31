@@ -91,16 +91,17 @@ it('replays indirect histories without a visit or search for any candidate', asy
       )
       return pool[seed % pool.length]
     }
+    const nearbyPlace = (item: SearchResult) => {
+      if (item.deck) open('/ship?deck=' + item.deck)
+      const neighbors = edges
+        .filter((pair) => pair.includes(item.id.slice(6)))
+        .flat()
+        .map((x) => 'place:' + x)
+      return related((d) => neighbors.includes(d.id)) ?? related((d) => d.id === item.parentPlace)
+    }
     const source = (item: SearchResult) => {
       const type = item.id.split(':')[0]
-      if (type === 'place') {
-        if (item.deck) open('/ship?deck=' + item.deck)
-        const neighbors = edges
-          .filter((pair) => pair.includes(item.id.slice(6)))
-          .flat()
-          .map((x) => 'place:' + x)
-        return related((d) => neighbors.includes(d.id)) ?? related((d) => d.id === item.parentPlace)
-      }
+      if (type === 'place') return nearbyPlace(item)
       if (type === 'chapter')
         return related((d) => d.kind === 'event' && d.chapter === item.chapter)
       if (type === 'character' || type === 'faction') {
@@ -113,8 +114,7 @@ it('replays indirect histories without a visit or search for any candidate', asy
         return related((d) => d.href === '/' + item.href.split('/')[1])
       return undefined
     }
-    const doc = source(target)
-    if (doc) {
+    async function visitRelated(doc: (typeof documents)[number]) {
       const name = locale === 'fr' ? doc.titleFr : doc.titleEn
       if (seed % 2 && name.length <= 160 && !group.some((x) => x.title === name)) {
         const found = await search({ query: name, locale, cap: undefined, semantic: true })
@@ -125,6 +125,8 @@ it('replays indirect histories without a visit or search for any candidate', asy
       }
       if (doc.kind !== 'faction') open(doc.href)
     }
+    const doc = source(target)
+    if (doc) await visitRelated(doc)
     const entries = get(recent)
     expect(
       entries.some((e) => candidates.has(e.id)),
@@ -167,20 +169,24 @@ it('replays indirect histories without a visit or search for any candidate', asy
   expect(drops.slice(0, 5), drops.length + ' targets demoted by independent history').toEqual([])
 }, 180000)
 
-it.each([
-  [
-    'chapter',
-    'cha',
-    '/events/ch-350-kurapika-recruits-guards-for-the-younger-princes',
-    'chapter:350',
-    true,
-  ],
-  ['character', 'クラヒ', '/abilities/indoor-fish', 'character:chrollo-lucilfer', true],
-  ['faction', 'fa', '/characters/prince-salesale', 'faction:prince-salesale', false],
-  ['place', 'bur', '/ship?deck=4-B', 'place:tier-4-ei-i-family-office', false],
-] as const)(
-  'uses indirect evidence for %s without learning the answer',
-  async (section, query, path, id, confident) => {
+it.each(
+  (
+    [
+      [
+        'chapter',
+        'cha',
+        '/events/ch-350-kurapika-recruits-guards-for-the-younger-princes',
+        'chapter:350',
+        true,
+      ],
+      ['character', 'クラヒ', '/abilities/indoor-fish', 'character:chrollo-lucilfer', true],
+      ['faction', 'fa', '/characters/prince-salesale', 'faction:prince-salesale', false],
+      ['place', 'bur', '/ship?deck=4-B', 'place:tier-4-ei-i-family-office', false],
+    ] as const
+  ).map(([section, query, path, id, confident]) => ({ section, query, path, id, confident })),
+)(
+  'uses indirect evidence for $section without learning the answer',
+  async ({ section, query, path, id, confident }) => {
     clearRecent()
     const base = await search({ query, section, locale: 'fr', cap: undefined, semantic: false })
     visit(path)
@@ -236,13 +242,17 @@ it('orders an owned ability before a broader faction link and keeps both choices
   clearRecent()
 })
 
-it.each([
-  ['place', 'vi', 'en', '/characters/bill', '/ship?deck=1-A'],
-  ['ability', 'st', 'fr', '/characters/kurapika', '/timeline#chapter-358'],
-  ['character', 'sa', 'fr', '/characters/kurapika', '/timeline#chapter-358'],
-] as const)(
-  'preserves every choice for %s when just one subject in a mixed session matches',
-  async (section, query, locale, first, last) => {
+it.each(
+  (
+    [
+      ['place', 'vi', 'en', '/characters/bill', '/ship?deck=1-A'],
+      ['ability', 'st', 'fr', '/characters/kurapika', '/timeline#chapter-358'],
+      ['character', 'sa', 'fr', '/characters/kurapika', '/timeline#chapter-358'],
+    ] as const
+  ).map(([section, query, locale, first, last]) => ({ section, query, locale, first, last })),
+)(
+  'preserves every choice for $section when just one subject in a mixed session matches',
+  async ({ section, query, locale, first, last }) => {
     clearRecent()
     const base = await search({ query, section, locale, cap: undefined, semantic: false })
     expect(base.ambiguousCount).toBeGreaterThan(1)

@@ -1,5 +1,5 @@
 import { Mesh, MeshBasicMaterial, Vector3 } from 'three'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { CAMILLA_EYES_OPEN, CAMILLA_PAW_LANDS, CAMILLA_RISE } from './camillaTiming'
 import type { VictoryContext } from './types'
 

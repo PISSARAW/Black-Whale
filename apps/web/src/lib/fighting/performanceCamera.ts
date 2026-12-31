@@ -1,4 +1,4 @@
-import type { CameraEvent } from './cinematicTypes'
+import type { CameraEvent } from '@black-whale/clash/cinematicTypes'
 
 const EVENTS = new Set([
   'melody.breath',

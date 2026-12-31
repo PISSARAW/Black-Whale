@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { SAIYU_MONKEYS, senseDeprived } from '$lib/fighting/saiyuSenses'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { SAIYU_MONKEYS, senseDeprived } from '@black-whale/clash/saiyuSenses'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let viewer: FightSide = 'player'

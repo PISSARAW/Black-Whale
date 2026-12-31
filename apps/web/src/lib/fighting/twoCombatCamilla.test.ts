@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAttack } from './engine'
-import { advanceCatsName, CATS_NAME_FRAMES } from './camillaCat'
-import { recordFightDeath } from './fightDeaths'
-import { resolveFightOutcome } from './fightOutcome'
-import { exposedBlinkyWounds } from './blinky'
-import { camillaRounds, CAMILLA_MAGAZINE_ROUNDS, spendCamillaRound } from './camillaWeapon'
-import { canUseRangedAttack, spawnRangedProjectiles } from './projectiles'
-import { attackData } from './frameData'
+import { beginFight, createFight, nextRound, performAttack } from '@black-whale/clash/engine'
+import { advanceCatsName, CATS_NAME_FRAMES } from '@black-whale/clash/camillaCat'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { exposedBlinkyWounds } from '@black-whale/clash/blinky'
+import {
+  camillaRounds,
+  CAMILLA_MAGAZINE_ROUNDS,
+  spendCamillaRound,
+} from '@black-whale/clash/camillaWeapon'
+import { canUseRangedAttack, spawnRangedProjectiles } from '@black-whale/clash/projectiles'
+import { attackData } from '@black-whale/clash/frameData'
 
 it('Camilla revives with healed physical wounds, without receiving fresh aura or equipment', () => {
   const base = beginFight(

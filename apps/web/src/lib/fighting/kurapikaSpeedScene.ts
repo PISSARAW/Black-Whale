@@ -1,8 +1,8 @@
 import { retainSpeedFigure } from './fightSpeedVisibility'
-import { motionOf } from './fighterMovement'
-import type { FightComfort } from './fightComfort'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import type { FightComfort } from '@black-whale/clash/fightComfort'
 import { kurapikaSpeedActive, kurapikaSpeedBodyVisible } from './kurapikaIdentity'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 interface Echo {
   root: import('three').Object3D

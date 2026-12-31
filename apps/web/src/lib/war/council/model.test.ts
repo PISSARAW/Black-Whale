@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { council } from '$lib/server/warPeople'
 import { readDataFile } from '$lib/server/data-files'
-import { readableEvent } from '$lib/server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { readShipUrlState } from '../../../routes/ship/shipUrlState'
 import {
   byQueen,

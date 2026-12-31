@@ -2,13 +2,13 @@
   import { onDestroy } from 'svelte'
   import { Scene } from 'three'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { createFight } from '$lib/fighting/engine'
-  import { defaultAppearance } from '$lib/fighting/career/types'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { createFight } from '@black-whale/clash/engine'
+  import { defaultAppearance } from '@black-whale/clash/career/types'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import { introPerformance } from '$lib/fighting/presentation/introPerformances'
-  import { humanAnimationRig } from '$lib/tour/humanAnimation'
+  import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
   import type { IntroFrame } from '$lib/fighting/presentation/introPlayback'
-  import type { FighterId, FightSide } from '$lib/fighting/types'
+  import type { FighterId, FightSide } from '@black-whale/clash/types'
 
   let state = createFight('hisoka', 'kurapika')
   let side: FightSide = 'player'

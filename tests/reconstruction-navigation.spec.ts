@@ -87,9 +87,11 @@ test('moves through time without reloading page data and finds an event', async 
   await expect(panel).toBeHidden()
 })
 
-test('shows event details, all changes and evidence when requested', async ({ page }) => {
+test('shows event details, all changes and evidence when requested', async ({ page, hasTouch }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Voir les détails', exact: true }).click()
+  const details = page.getByRole('button', { name: 'Voir les détails', exact: true })
+  if (hasTouch) await details.tap()
+  else await details.click()
   const panel = page.getByRole('dialog', { name: 'Événement', exact: true })
   await expect(panel).toBeVisible()
   await expect(panel.locator('h3').first()).not.toBeEmpty()
@@ -106,7 +108,7 @@ test('shows event details, all changes and evidence when requested', async ({ pa
   await expect(panel.locator('.evidence li').first()).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()
-  await expect(page.getByRole('button', { name: 'Voir les détails', exact: true })).toBeFocused()
+  await expect(details).toBeFocused()
 })
 
 test('selects a map character and follows their journey', async ({ page }, testInfo) => {

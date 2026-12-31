@@ -1,7 +1,7 @@
-import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
-import { performMove, performAuraAttack, tickFight } from '$lib/fighting/engine'
-import { performSweetHomeCommand } from '$lib/fighting/sweetHomeArsenal'
-import type { PadailleTool } from '$lib/fighting/padailleWeapon'
+import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
+import { performMove, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performSweetHomeCommand } from '@black-whale/clash/sweetHomeArsenal'
+import type { PadailleTool } from '@black-whale/clash/padailleWeapon'
 
 export interface EighthPreparation {
   side: FightSide

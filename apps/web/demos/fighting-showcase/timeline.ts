@@ -4,11 +4,11 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from '../../src/lib/fighting/engine'
-import { nenStatus } from '../../src/lib/fighting/nen'
-import { applyAuraContext } from '../../src/lib/fighting/nen'
-import type { FightStageId } from '../../src/lib/fighting/stages'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
+} from '@black-whale/clash/engine'
+import { nenStatus } from '@black-whale/clash/nen'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import type { FightStageId } from '@black-whale/clash/stages'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import {
   EMPTY_INPUT,
   type FightInput,
@@ -16,7 +16,7 @@ import {
   type FightState,
   type MoveSlot,
   type FighterId,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 export interface DemoFrame {
   state: FightState
@@ -132,6 +132,10 @@ export class Showcase {
         kind: 'impact',
       })
     }
+    this.observeHisoka(before)
+    this.observeChrollo(before)
+  }
+  private observeHisoka(before: FightState) {
     if (!before.bungeeGum && this.state.bungeeGum)
       this.audit.push({
         kind: 'gum-attached',
@@ -140,6 +144,8 @@ export class Showcase {
       })
     if (!before.player.textureSurprise && this.state.player.textureSurprise)
       this.audit.push({ kind: 'texture-surprise', second: this.states.length / 60 })
+  }
+  private observeChrollo(before: FightState) {
     if (
       before.player.hatsuEffects.sunMark > 0 &&
       this.state.player.hatsuEffects.sunMark === 0 &&

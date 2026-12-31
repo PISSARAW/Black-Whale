@@ -1,4 +1,4 @@
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { describe, expect, it } from 'vitest'
 import {
   beginFight,
@@ -7,7 +7,7 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
+} from '@black-whale/clash/engine'
 import {
   createChrolloBook,
   chrolloHasActivePage,
@@ -17,13 +17,13 @@ import {
   CHROLLO_TURN,
   CHROLLO_BOOKMARK,
   CHROLLO_SECONDARY,
-} from './chrolloBook'
-import { activeHitbox } from './frameData'
-import { hatsuFor, hatsuSourceFor, triggerHatsu } from './hatsu'
-import { chooseMovesetAttack } from './movesetAi'
-import { performHunterInterview } from './skillHunterAcquisition'
-import { forceZetsu } from './nen'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/chrolloBook'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { hatsuFor, hatsuSourceFor, triggerHatsu } from '@black-whale/clash/hatsu'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { performHunterInterview } from '@black-whale/clash/skillHunterAcquisition'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function ready(): FightState {
   const base = beginFight(createFight('chrollo', 'illumi', { mode: 'training' }))

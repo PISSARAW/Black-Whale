@@ -9,9 +9,9 @@
     performAttack,
     performAuraAttack,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { EMPTY_INPUT, type FightState, type FightSide } from '$lib/fighting/types'
+  } from '@black-whale/clash/engine'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { EMPTY_INPUT, type FightState, type FightSide } from '@black-whale/clash/types'
   type Mode = 'short' | 'burst' | 'low' | 'prolonged'
   const names: Record<Mode, string> = {
     short: 'Double Machine Gun · Rafale courte',

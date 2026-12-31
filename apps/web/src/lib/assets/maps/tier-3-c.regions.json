@@ -1,0 +1,24 @@
+[
+  {
+    "id": "tier-3-c-central-spine",
+    "region": null,
+    "points": "360.0,270.0 400.0,270.0 400.0,470.0 360.0,470.0",
+    "label": "Central Spine",
+    "size": 12,
+    "at": [380.0, 374.0],
+    "turned": true,
+    "through": true,
+    "inferred": true
+  },
+  {
+    "id": "tier-3-residential-standard",
+    "region": "t3-residential-ord",
+    "points": "180.0,270.0 360.0,270.0 360.0,470.0 180.0,470.0",
+    "label": "Standard Residential Block",
+    "size": 12,
+    "at": [270.0, 374.0],
+    "turned": false,
+    "through": false,
+    "inferred": false
+  }
+]

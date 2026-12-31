@@ -1,5 +1,5 @@
 import { SimulationEngine } from '@black-whale/simulation-engine'
-import type { ProposedWorldEvent, WorldBranch, WorldState } from '@black-whale/canon-engine'
+import type { WorldBranch, WorldState } from '@black-whale/canon-engine'
 import { messagesFor } from '$lib/i18n'
 import type { Locale } from '$lib/i18n/config'
 import {
@@ -11,7 +11,7 @@ import {
 } from './diplomacy'
 import { factionEliminated, resolveLocationConflicts, type UnitCondition } from './conflict'
 import { buildTurnReports } from './reports'
-import { advanceIntel } from './intel'
+import { advanceIntel, summarizeContacts } from './intel'
 import { resolvePlayerOrders, StrategyInputError } from './playerOrders'
 import type { StrategyHatsuCue } from './hatsuPresentation'
 import { characterAbilityIds, factionEntityIds as selectFactionEntityIds } from './selectors'
@@ -250,33 +250,14 @@ export function createSimulationStore() {
   ): StrategyTurnResult {
     const copy = messagesFor(activeLocale).strategy
     if (!branch || !currentState) throw new StrategyInputError(copy.errors.simulationNotReady)
-    if (gameWon || gameLost) throw new StrategyInputError(copy.errors.scenarioEnded)
-    if (playerFactionId !== selectedFactionId) {
-      throw new StrategyInputError(copy.errors.activeFactionMismatch)
-    }
 
-    const playerFaction = factions.find((faction) => faction.id === playerFactionId)
-    if (!playerFaction) throw new StrategyInputError(copy.errors.factionUnknown)
-    const commandCapacity = commandCapacityForLogistics(logistics, COMMAND_POINTS_PER_TURN)
-    if (planCost(playerOrders) + diplomacyCost(diplomacyOrders) > commandCapacity) {
-      throw new StrategyInputError(copy.errors.commandPointsExceeded(commandCapacity))
-    }
-
+    const playerFaction = validateTurn(playerFactionId, playerOrders, diplomacyOrders)
     const allowedCharacters = new Set(playerFaction.members.map((member) => member.character.id))
     const destinations = new Map(
       locations
         .filter((location) => scenarioLocationIds.includes(location.id))
         .map((location) => [location.id, location]),
     )
-    const playerEvents: ProposedWorldEvent[] = []
-    const playerEntityIds = new Set<string>()
-    const scoutedLocations: string[] = []
-    const guardedLocations: string[] = []
-    const deniedLocations: string[] = []
-    const activatedHatsu: string[] = []
-    const activatedAbilityIds: string[] = []
-    const abilityCooldownTurns: Record<string, number> = {}
-    let hatsuInfluence = 0
     const diplomacy = resolveDiplomacyPlan({
       relationships,
       orders: diplomacyOrders,
@@ -303,15 +284,17 @@ export function createSimulationStore() {
       abilityIdsForCharacter,
       movementGraph,
     })
-    playerEvents.push(...plan.events)
-    for (const id of plan.entityIds) playerEntityIds.add(id)
-    scoutedLocations.push(...plan.scouted)
-    guardedLocations.push(...plan.guarded)
-    deniedLocations.push(...plan.denied)
-    activatedHatsu.push(...plan.activatedHatsu)
-    activatedAbilityIds.push(...plan.activatedAbilityIds)
-    Object.assign(abilityCooldownTurns, plan.cooldownTurns)
-    hatsuInfluence += plan.influence
+
+    const {
+      events: playerEvents,
+      entityIds: playerEntityIds,
+      scouted: scoutedLocations,
+      guarded: guardedLocations,
+      denied: deniedLocations,
+      activatedHatsu,
+      activatedAbilityIds,
+      cooldownTurns: abilityCooldownTurns,
+    } = plan
     // Numbered from the store so the sequence stays unique across turns; the
     // rules only know their own order within one plan.
     hatsuCues = [
@@ -383,8 +366,7 @@ export function createSimulationStore() {
       hatsuCues = [...hatsuCues, { ...catsNameCue, seq: ++hatsuCueSequence }].slice(-20)
     unitConditions = conflict.conditions
     const completedTurn = currentTurn
-    for (const abilityId of activatedAbilityIds)
-      hatsuCooldowns[abilityId] = currentTurn + (abilityCooldownTurns[abilityId] ?? 2)
+    applyCooldowns(activatedAbilityIds, abilityCooldownTurns)
     currentTurn += 1
     const scenarioEvent = scenarioEventForTurn(completedTurn, activeScenario)
     logistics = advanceShipLogistics(logistics, {
@@ -396,34 +378,11 @@ export function createSimulationStore() {
       ).length,
     })
     refreshIntel(scenarioEvent?.kind === 'BLACKOUT' ? [] : scoutedLocations, guardedLocations)
-    const friendlyIds = new Set(factionEntityIds(playerFactionId))
-    const discoveries = Object.values(intel).filter(
-      (sighting) => sighting.observedTurn === currentTurn && !friendlyIds.has(sighting.entityId),
-    ).length
-    const hostileContacts = new Set(
-      Object.values(intel)
-        .filter(
-          (sighting) =>
-            sighting.observedTurn === currentTurn &&
-            !friendlyIds.has(sighting.entityId) &&
-            factionEntityIds(playerFactionId).some(
-              (entityId) => currentState!.presences[entityId]?.locationId === sighting.locationId,
-            ),
-        )
-        .map((sighting) => sighting.locationId),
-    ).size
-    const objective = currentObjective()
-    const secretObjective = currentObjective('SECRET')
-    victoryPoints = Math.min(VICTORY_POINTS_TARGET, victoryPoints + hatsuInfluence)
-    const objectiveReward = claimObjectiveReward(objective, rewardedObjectiveIds)
-    rewardedObjectiveIds = objectiveReward.rewardedObjectiveIds
-    if (objectiveReward.rewarded) victoryPoints = Math.min(VICTORY_POINTS_TARGET, victoryPoints + 1)
-    const secretReward = claimObjectiveReward(secretObjective, rewardedObjectiveIds)
-    rewardedObjectiveIds = secretReward.rewardedObjectiveIds
-    if (secretReward.rewarded) victoryPoints = Math.min(VICTORY_POINTS_TARGET, victoryPoints + 1)
-    if (victoryPoints >= VICTORY_POINTS_TARGET) gameWon = true
-    if (!gameWon && completedTurn >= activeScenario.maxTurns) gameLost = true
-    if (factionEliminated(playerIds, unitConditions)) gameLost = true
+    const { discoveries, hostileContacts } = summarizeContacts(intel, currentTurn, {
+      friendlyIds: factionEntityIds(playerFactionId),
+      presences: currentState.presences,
+    })
+    const objectiveComplete = updateVictory(plan.influence, playerIds, completedTurn)
     turnHistory = [
       ...turnHistory,
       {
@@ -440,7 +399,7 @@ export function createSimulationStore() {
         interceptions: interceptedEvents.length,
         hostileContacts,
         victoryPoints,
-        objectiveComplete: objectiveReward.rewarded || secretReward.rewarded,
+        objectiveComplete,
         gameWon,
         gameLost,
         scoutedLocations: scoutedLocations.length,
@@ -461,6 +420,48 @@ export function createSimulationStore() {
       totalEvents: result.appliedEvents.length,
       warnings: result.warnings,
     }
+  }
+
+  function applyCooldowns(abilityIds: string[], cooldowns: Record<string, number>) {
+    for (const id of abilityIds) hatsuCooldowns[id] = currentTurn + (cooldowns[id] ?? 2)
+  }
+
+  function validateTurn(
+    playerFactionId: string,
+    playerOrders: readonly StrategyMoveOrder[],
+    diplomacyOrders: readonly DiplomacyOrder[],
+  ) {
+    const copy = messagesFor(activeLocale).strategy
+    if (gameWon || gameLost) throw new StrategyInputError(copy.errors.scenarioEnded)
+    if (playerFactionId !== selectedFactionId) {
+      throw new StrategyInputError(copy.errors.activeFactionMismatch)
+    }
+
+    const playerFaction = factions.find((faction) => faction.id === playerFactionId)
+    if (!playerFaction) throw new StrategyInputError(copy.errors.factionUnknown)
+    const commandCapacity = commandCapacityForLogistics(logistics, COMMAND_POINTS_PER_TURN)
+    if (planCost(playerOrders) + diplomacyCost(diplomacyOrders) > commandCapacity) {
+      throw new StrategyInputError(copy.errors.commandPointsExceeded(commandCapacity))
+    }
+
+    return playerFaction
+  }
+
+  function updateVictory(hatsuInfluence: number, playerIds: string[], completedTurn: number) {
+    const objective = currentObjective()
+    const secretObjective = currentObjective('SECRET')
+    victoryPoints = Math.min(VICTORY_POINTS_TARGET, victoryPoints + hatsuInfluence)
+    const objectiveReward = claimObjectiveReward(objective, rewardedObjectiveIds)
+    rewardedObjectiveIds = objectiveReward.rewardedObjectiveIds
+    if (objectiveReward.rewarded) victoryPoints = Math.min(VICTORY_POINTS_TARGET, victoryPoints + 1)
+    const secretReward = claimObjectiveReward(secretObjective, rewardedObjectiveIds)
+    rewardedObjectiveIds = secretReward.rewardedObjectiveIds
+    if (secretReward.rewarded) victoryPoints = Math.min(VICTORY_POINTS_TARGET, victoryPoints + 1)
+    if (victoryPoints >= VICTORY_POINTS_TARGET) gameWon = true
+    if (!gameWon && completedTurn >= activeScenario.maxTurns) gameLost = true
+    if (factionEliminated(playerIds, unitConditions)) gameLost = true
+
+    return objectiveReward.rewarded || secretReward.rewarded
   }
 
   return createStrategyStoreApi(

@@ -37,9 +37,10 @@ function stonework(p: SetPiece, s: number) {
 function lanterns(p: SetPiece, tint: number) {
   for (const x of [-6, 6])
     for (const z of [-5, 6]) {
-      p.beam([x, 8, z], [x, 4.76, z], 0.05, iron)
-      for (const y of [3.7, 4.86]) p.add('pole', [x, y, z], [0.52, 0.17, 0.52], gold)
-      p.add('pole', [x, 4.29, z], [0.385, 1.09, 0.385], tint)
+      p.beam([x, 8, z], [x, 4.76, z], { radius: 0.05, color: iron })
+      for (const y of [3.7, 4.86])
+        p.add('pole', [x, y, z], { size: [0.52, 0.17, 0.52], color: gold })
+      p.add('pole', [x, 4.29, z], { size: [0.385, 1.09, 0.385], color: tint })
       const lamp = new T.PointLight(tint, 34, 11)
       lamp.position.set(x, 4.12, z)
       p.root.add(lamp)
@@ -47,37 +48,39 @@ function lanterns(p: SetPiece, tint: number) {
 }
 function chair(p: SetPiece, [x, z]: [number, number], w: number) {
   const fabric = 0x686487
-  p.block(x, z, w + 0.45, 1.64)
+  p.block([x, z], [w + 0.45, 1.64])
   p.box([x, 0.32, z], [2 * w, 0.52, 2.52], blue)
-  p.add('round', [x, 0.83, z], [w + 0.18, 0.59, 1.42], fabric)
-  p.add('round', [x, 1.63, z + 0.99], [w + 0.23, 1.56, 0.65], fabric)
+  p.add('round', [x, 0.83, z], { size: [w + 0.18, 0.59, 1.42], color: fabric })
+  p.add('round', [x, 1.63, z + 0.99], { size: [w + 0.23, 1.56, 0.65], color: fabric })
   for (const i of [-1, 1]) {
-    p.add('round', [x + i * w, 1.29, z], [0.58, 0.85, 1.61], fabric)
-    p.add('round', [x + i * w, 1.32, z - 1.42], [0.25, 0.25, 0.13], gold)
+    p.add('round', [x + i * w, 1.29, z], { size: [0.58, 0.85, 1.61], color: fabric })
+    p.add('round', [x + i * w, 1.32, z - 1.42], { size: [0.25, 0.25, 0.13], color: gold })
   }
   for (let j = -2; j <= 2; j++)
-    p.add('round', [x + j * w * 0.36, 1.96, z + 0.41], [0.075, 0.075, 0.075], gold)
+    p.add('round', [x + j * w * 0.36, 1.96, z + 0.41], { size: [0.075, 0.075, 0.075], color: gold })
 }
 export function residence(p: SetPiece) {
   chamber(p, false)
   lanterns(p, 0xb4bdff)
-  p.add('pole', [0, 0.036, 2], [5.8, 0.051, 4.4], gold)
-  p.add('pole', [0, 0.071, 2], [5.6, 0.049, 4.2], 0x423052)
+  p.add('pole', [0, 0.036, 2], { size: [5.8, 0.051, 4.4], color: gold })
+  p.add('pole', [0, 0.071, 2], { size: [5.6, 0.049, 4.2], color: 0x423052 })
   chair(p, [0, 4], 3.05)
   chair(p, [5, -1], 1.09)
   for (let j = 0; j < 44; j++) {
     const x = -7.42 + j * 0.344,
       h = 3 + hash(j, 17) * 3.76
-    p.add('pole', [x, h / 2 + 0.63, 8.97], [0.136, h, 0.136], 0x354158)
-    p.add('pole', [x, h + 0.62, 8.97], [0.172, 0.11, 0.172], 0x8795ad)
+    p.add('pole', [x, h / 2 + 0.63, 8.97], { size: [0.136, h, 0.136], color: 0x354158 })
+    p.add('pole', [x, h + 0.62, 8.97], { size: [0.172, 0.11, 0.172], color: 0x8795ad })
   }
-  for (const j of [1, 2.3, 6.7]) p.beam([-8, j, 8.63], [8, j, 8.63], 0.13, 0x7d88a5)
+  for (const j of [1, 2.3, 6.7])
+    p.beam([-8, j, 8.63], [8, j, 8.63], { radius: 0.13, color: 0x7d88a5 })
   p.box([0, 0.52, 0], [4.32, 0.19, 1.69], wood)
   for (const s of [-1, 1]) p.box([s * 1.81, 0.26, 0], [0.18, 0.52, 1.51], gold)
-  p.block(0, 0, 2.36, 1.06)
-  p.add('pole', [0, 0.69, 0], [0.63, 0.085, 0.59], gold)
-  p.add('round', [0, 0.98, 0], [0.39, 0.33, 0.32], 0x796071)
-  for (const s of [-1, 1]) p.add('pole', [s * 0.94, 0.75, 0], [0.16, 0.27, 0.16], cream)
+  p.block([0, 0], [2.36, 1.06])
+  p.add('pole', [0, 0.69, 0], { size: [0.63, 0.085, 0.59], color: gold })
+  p.add('round', [0, 0.98, 0], { size: [0.39, 0.33, 0.32], color: 0x796071 })
+  for (const s of [-1, 1])
+    p.add('pole', [s * 0.94, 0.75, 0], { size: [0.16, 0.27, 0.16], color: cream })
 }
 function chain(p: SetPiece, [x, z]: [number, number], length: number) {
   const links = new T.InstancedMesh(
@@ -94,7 +97,7 @@ function chain(p: SetPiece, [x, z]: [number, number], length: number) {
     links.setMatrixAt(i, link.matrix)
   }
   p.root.add(links)
-  p.add('pole', [x, 7.83 - length * 0.33, z], [0.24, 0.26, 0.24], iron)
+  p.add('pole', [x, 7.83 - length * 0.33, z], { size: [0.24, 0.26, 0.24], color: iron })
 }
 export function cell(p: SetPiece) {
   chamber(p, false)
@@ -108,7 +111,7 @@ export function cell(p: SetPiece) {
     chain(p, [s * 1.59, 3.53], 17)
     chain(p, [s * 4.3, 5.63], 13)
     p.box([s * 4.63, 3.32, 3.6], [0.51, 6.65, 0.53], wood)
-    p.block(s * 4.63, 3.6, 0.51, 0.51)
+    p.block([s * 4.63, 3.6], [0.51, 0.51])
   }
   p.box([0, 6.53, 3.6], [10.23, 0.56, 0.58], wood)
   for (const s of [-1, 1])
@@ -116,21 +119,24 @@ export function cell(p: SetPiece) {
       const z = i * 2.85 - 4
       p.box([s * 8.46, 0.63, z], [1.87, 1.26, 2.48], 0x4d352e)
       p.box([s * 8.46, 1.31, z], [2, 0.14, 2.59], iron)
-      p.block(s * 8.46, z, 1.15, 1.47)
+      p.block([s * 8.46, z], [1.15, 1.47])
     }
 }
 function plush(p: SetPiece, [x, y, z]: XYZ, c: number) {
   const fur = c === 0xffffff ? 0x30303c : c
-  p.add('round', [x, y + 0.56, z], [0.57, 0.58, 0.48], c)
-  p.add('round', [x, y + 1.24, z], [0.68, 0.56, 0.56], c)
+  p.add('round', [x, y + 0.56, z], { size: [0.57, 0.58, 0.48], color: c })
+  p.add('round', [x, y + 1.24, z], { size: [0.68, 0.56, 0.56], color: c })
   for (const s of [-1, 1]) {
-    p.add('round', [x + s * 0.43, y + 1.65, z], [0.26, 0.24, 0.18], fur)
-    p.add('round', [x + s * 0.23, y + 1.29, z - 0.508], [0.082, 0.104, 0.063], 0x282534)
-    p.add('round', [x + s * 0.37, y + 0.24, z - 0.36], [0.24, 0.24, 0.28], fur)
-    p.add('round', [x + s * 0.55, y + 0.67, z], [0.22, 0.34, 0.23], fur)
+    p.add('round', [x + s * 0.43, y + 1.65, z], { size: [0.26, 0.24, 0.18], color: fur })
+    p.add('round', [x + s * 0.23, y + 1.29, z - 0.508], {
+      size: [0.082, 0.104, 0.063],
+      color: 0x282534,
+    })
+    p.add('round', [x + s * 0.37, y + 0.24, z - 0.36], { size: [0.24, 0.24, 0.28], color: fur })
+    p.add('round', [x + s * 0.55, y + 0.67, z], { size: [0.22, 0.34, 0.23], color: fur })
   }
-  p.add('round', [x, y + 1.07, z - 0.53], [0.22, 0.14, 0.12], cream)
-  p.add('round', [x, y + 1.12, z - 0.63], [0.087, 0.06, 0.044], 0x352731)
+  p.add('round', [x, y + 1.07, z - 0.53], { size: [0.22, 0.14, 0.12], color: cream })
+  p.add('round', [x, y + 1.12, z - 0.63], { size: [0.087, 0.06, 0.044], color: 0x352731 })
 }
 function murals(p: SetPiece) {
   for (let i = 0; i < 19; i++) {
@@ -139,32 +145,29 @@ function murals(p: SetPiece) {
     p.box([x, y / 2, 9.84], [0.079, y, 0.13], 0x679743)
     for (let j = 0; j < 6; j++) {
       const a = (tau * j) / 6
-      p.add(
-        'round',
-        [x + Math.sin(a) * 0.32, y + Math.cos(a) * 0.32, 9.79],
-        [0.23, 0.23, 0.09],
-        i % 2 ? 0xff898d : 0xfdf4ce,
-      )
+      p.add('round', [x + Math.sin(a) * 0.32, y + Math.cos(a) * 0.32, 9.79], {
+        size: [0.23, 0.23, 0.09],
+        color: i % 2 ? 0xff898d : 0xfdf4ce,
+      })
     }
-    p.add('round', [x, y, 9.67], [0.21, 0.21, 0.076], 0xe9aa38)
+    p.add('round', [x, y, 9.67], { size: [0.21, 0.21, 0.076], color: 0xe9aa38 })
   }
   for (let i = 0; i < 17; i++) {
     const x = hash(i, 42) * 18 - 9,
       y = hash(i, 72) * 2 + 5.1
-    p.add('round', [x, y, 9.93], [1.66, 0.58, 0.21], 0xfff6ed)
-    for (const s of [-1, 1]) p.add('round', [s * 9.94, y, x], [0.2, 0.68, 1.83], 0xfaf8f5)
+    p.add('round', [x, y, 9.93], { size: [1.66, 0.58, 0.21], color: 0xfff6ed })
+    for (const s of [-1, 1])
+      p.add('round', [s * 9.94, y, x], { size: [0.2, 0.68, 1.83], color: 0xfaf8f5 })
   }
 }
 export function isolation(p: SetPiece) {
   chamber(p, true)
   murals(p)
   for (let j = 0; j < 4; j++)
-    p.add(
-      'pole',
-      [0, 0.047 + j * 0.027, 2],
-      [6.72 - j * 0.69, 0.03, 5.7 - j * 0.6],
-      [0xf89595, 0xffdf8f, 0x95c6b5, 0xf6bec2][j]!,
-    )
+    p.add('pole', [0, 0.047 + j * 0.027, 2], {
+      size: [6.72 - j * 0.69, 0.03, 5.7 - j * 0.6],
+      color: [0xf89595, 0xffdf8f, 0x95c6b5, 0xf6bec2][j]!,
+    })
   for (let i = 0; i < 11; i++)
     plush(
       p,
@@ -173,13 +176,13 @@ export function isolation(p: SetPiece) {
     )
   for (const s of [-1, 1]) {
     plush(p, [s * 3.3, 0.14, 2.89], s < 0 ? 0xffffff : 0xd08b53)
-    p.block(s * 3.3, 2.89, 0.83, 0.66)
+    p.block([s * 3.3, 2.89], [0.83, 0.66])
     p.box([s * 7.68, 1.09, 0.38], [2.65, 2.18, 7.6], 0xead6ac)
-    p.block(s * 7.68, 0.38, 1.51, 4)
+    p.block([s * 7.68, 0.38], [1.51, 4])
     for (let k = 0; k < 4; k++)
       plush(p, [s * 7.68, 2.18, -2 + k * 1.61], k % 2 ? 0xf9cca7 : 0xcc95aa)
   }
-  p.block(0, 6.7, 8.69, 1.25)
+  p.block([0, 6.7], [8.69, 1.25])
   for (let i = 0; i < 3; i++) {
     const z = -9.61 + i * 0.51
     for (const s of [-1, 1]) p.box([s * (2.84 - i * 0.31), 3, z], [0.64, 6, 0.45], iron)
@@ -188,6 +191,10 @@ export function isolation(p: SetPiece) {
   p.box([0, 3, -9.82], [5.5, 6, 0.21], 0x566776)
   p.box([3.81, 1.68, -9.67], [0.61, 0.91, 0.29], iron)
   p.box([3.81, 1.76, -9.48], [0.38, 0.33, 0.12], 0x66ccab)
-  p.box([3.42, 5.36, -9.33], [0.69, 0.54, 1.23], cream, [0.38, 0, 0])
-  p.add('round', [3.42, 5.13, -8.78], [0.22, 0.22, 0.21], iron)
+  p.add('box', [3.42, 5.36, -9.33], {
+    size: [0.69, 0.54, 1.23],
+    color: cream,
+    rotation: [0.38, 0, 0],
+  })
+  p.add('round', [3.42, 5.13, -8.78], { size: [0.22, 0.22, 0.21], color: iron })
 }

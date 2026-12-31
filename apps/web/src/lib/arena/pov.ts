@@ -1,7 +1,7 @@
-import { privatePvpState } from '../fighting/pvp/view'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 import { readAura } from '../combat/perception'
 import type { CombatSide, CombatState } from '../combat/types'
-import type { FightSide, FightState } from '../fighting/types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /**
  * Pure POV projection of an Arena bout.

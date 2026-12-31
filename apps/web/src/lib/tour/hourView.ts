@@ -34,7 +34,7 @@
  * pushed. Both are getters for that reason.
  */
 import type * as Three from 'three'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 import { DeckMood } from './deckMood'
 import type { Ship, TierPlan } from './blueprint'
 import type { ShaftWindow } from './shaftDecks'

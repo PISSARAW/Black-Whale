@@ -3,7 +3,7 @@
   import { scale } from 'svelte/transition'
   import { SvelteMap } from 'svelte/reactivity'
   import { theShip } from '$lib/tour/blueprint'
-  import type { Space, Vec2 } from '$lib/tour/types'
+  import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
   import type { Player } from '$lib/reconstruction/film/player.svelte'
   import { clamp, type Frame } from '$lib/reconstruction/film/model'
   import { drawing, occupants, fold, neighbours } from '$lib/reconstruction/film/chart'

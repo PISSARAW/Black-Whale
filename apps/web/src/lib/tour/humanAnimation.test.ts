@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { Group, Object3D } from 'three'
-import { humanAnimation, poseHuman, type AnimatedHuman } from './humanAnimation'
+import {
+  humanAnimation,
+  poseHuman,
+  type AnimatedHuman,
+} from '@black-whale/scene-kit/tour/humanAnimation'
 
 function rig() {
   const arms = [new Group(), new Group()]

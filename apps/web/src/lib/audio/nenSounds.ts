@@ -6,7 +6,7 @@ import {
 } from '@black-whale/nen-engine'
 import { hatsuAudioGraph, type Graph } from './ambient'
 import { applyNenPerception, releaseNenPerception } from './nen/perception'
-import { emissionTarget } from './space'
+import { emissionTarget } from '@black-whale/scene-kit/audio/space'
 import type { NenObjectInteraction } from '$lib/tour/NenSceneAura'
 
 const LEAD = 0.012

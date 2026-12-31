@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { nenTransferFrames } from './nenTransfer'
-import { rememberBodyHit } from './bodyMemory'
-import { applyGelVenom, GEL_VENOM_TRANSFER_PENALTY } from './zodiacAndHeirUpgrades'
-import { applyJupiterAcousticImpact, JUPITER_TRANSFER_PENALTY } from './halkenburgBonolenovUpgrades'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { nenTransferFrames } from '@black-whale/clash/nenTransfer'
+import { rememberBodyHit } from '@black-whale/clash/bodyMemory'
+import { applyGelVenom, GEL_VENOM_TRANSFER_PENALTY } from '@black-whale/clash/zodiacAndHeirUpgrades'
+import {
+  applyJupiterAcousticImpact,
+  JUPITER_TRANSFER_PENALTY,
+} from '@black-whale/clash/halkenburgBonolenovUpgrades'
 import { readNenSensoryHud } from './nenSensoryHud'
-import type { ArcadeFighter } from './types'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 describe('Deterministic 4-layer transfer pipeline & zero-text Sensory HUD', () => {
   it('1. 4-layer nenTransferFrames: 1f reflex transcends normal fatigue but still suffers Gel venom & Jupiter stun', () => {

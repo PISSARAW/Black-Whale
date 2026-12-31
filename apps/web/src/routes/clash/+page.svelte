@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import Section from '$lib/archive/Section.svelte'
   import FightRosterPortrait from '$lib/components/fighting/FightRosterPortrait.svelte'
   import '$lib/clash/roster.css'

@@ -1,6 +1,6 @@
 import { readDataFile, type CatalogCharacter, type CatalogFaction } from '$lib/server/data-files'
 import { isVisibleAtSpoilerLimit, readFirstAppearanceChapter } from '$lib/server/character-profile'
-import { readableEvent } from '$lib/server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import type { CuratedEvent } from '$lib/server/eventSources'
 import { pageTranslations } from '$lib/server/localized-load'
 import { publicText } from '$lib/i18n/publicText'

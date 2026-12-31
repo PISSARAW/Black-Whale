@@ -1,13 +1,13 @@
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import type { Book } from './cards/book'
 import type { FieldProp } from './cards/effects/state'
 import type { Expedition } from './island'
 import { castHatsu, type Hatsu, type NenCast } from './nenHatsu'
 import { distance, walkable, walkDirect } from './terrain'
 import { coastDistance, lakeDistance } from './terrainField'
-import { inDistrictWater } from './atlasDistricts'
+import { inDistrictWater } from '@black-whale/island-kit/atlasDistricts'
 import { onDock } from './portDock'
-import { REMOTE_PUNCH_RISE_FRAMES } from '../../../web/src/lib/fighting/remotePunchTiming'
+import { REMOTE_PUNCH_RISE_FRAMES } from '@black-whale/clash/remotePunchTiming'
 
 export const floorStrikeAt = 0.16
 export const fistEmergesAt = 0.36

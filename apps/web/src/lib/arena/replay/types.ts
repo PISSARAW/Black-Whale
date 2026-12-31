@@ -2,7 +2,7 @@ import type { ArenaDifficulty, OpponentDoctrine } from '../ai'
 import type { CombatAction, CombatSetup, CombatState } from '../../combat/types'
 import type { ArenaFormatId } from '../formats'
 import type { ArenaOpponentId } from '../experience'
-import type { FighterId } from '../../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export const ARENA_REPLAY_VERSION = 2
 

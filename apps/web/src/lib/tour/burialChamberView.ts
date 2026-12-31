@@ -4,7 +4,7 @@ import { BanquetDetailBuilder, disposeBanquetDetails } from './banquetDetailBuil
 import { BURIAL_SPACE, dressBurialArchitecture } from './burialChamberArchitecture'
 import { dressBurialCoffin } from './burialChamberFurniture'
 
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export { disposeBanquetDetails, BURIAL_SPACE }
 

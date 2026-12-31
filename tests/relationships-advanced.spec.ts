@@ -1,5 +1,5 @@
-import { searchInvestigation as search } from './helpers/investigation'
 import { test, expect, type Page } from 'playwright/test'
+import { searchArchive } from './helpers/relationships'
 
 async function note(page: Page, text: string) {
   await page.locator('.palette [aria-label="Note"]').click()
@@ -10,19 +10,24 @@ async function capture(page: Page, title: string) {
   await page.locator('.scenes-toggle').click()
   await page.locator('.scene-list input').fill(title)
   await page.locator('.scene-list form button').click()
+  await expect(page.locator('.scene-list .jump').last()).toContainText(title)
   await page.locator('.scenes-toggle').press('Enter')
+  await expect(page.locator('.scenes-toggle')).toHaveAttribute('aria-expanded', 'false')
 }
 test('only explicit ignorance is returned and common scenes honor chapter boundaries', async ({
   page,
 }) => {
   await page.goto('/fr/relationships?view=atlas')
-  await search(page, 'Que ne sait pas Borksen ?')
+  await searchArchive(page, 'Que ne sait pas Borksen ?')
   await expect(page.locator('.connections article')).toHaveCount(1)
   await expect(page.locator('.connections')).toContainText('baiser')
   await expect(page.locator('.connections')).toContainText('409')
-  await search(page, 'Qui a trahi Morena ?')
+  await searchArchive(page, 'Qui a trahi Morena ?')
   await expect(page.locator('.connections .zero')).toBeVisible()
-  await search(page, 'Quelles scènes réunissent Kurapika et Bill entre les chapitres 380 et 401 ?')
+  await searchArchive(
+    page,
+    'Quelles scènes réunissent Kurapika et Bill entre les chapitres 380 et 401 ?',
+  )
   await expect(page.locator('.date select')).toHaveValue('401')
   await expect(page.locator('.scope-note')).toContainText('380')
   await expect(page.locator('.path-summary')).toContainText('Bill')

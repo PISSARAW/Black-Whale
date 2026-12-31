@@ -1,18 +1,22 @@
-import { arsenalAttackSlots } from './arsenalAi'
+import { arsenalAttackSlots } from '@black-whale/clash/arsenalAi'
 import { expect, it } from 'vitest'
 import { duel, checkOpenings } from './openingTestCases'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { encounterChoices, encounterNen, encounterStep } from './encounterDecisions'
-import { encounterTiming } from './encounterRhythm'
-import { motionOf } from './fighterMovement'
-import { BASHO_POEMS } from './bashoPoem'
-import { advanceMelodyHearing } from './melodyHearing'
-import { MELODY_LISTEN_FRAMES } from './melodyRules'
-import { COHORT_WILL_FRAMES } from './preparationTuning'
-import { luiniAction } from './luiniSpatial'
-import { FIRST_ARSENAL_AI } from './arsenalAiFirst'
-import { chooseMovesetAttack } from './movesetAi'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import {
+  encounterChoices,
+  encounterNen,
+  encounterStep,
+} from '@black-whale/clash/encounterDecisions'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { BASHO_POEMS } from '@black-whale/clash/bashoPoem'
+import { advanceMelodyHearing } from '@black-whale/clash/melodyHearing'
+import { MELODY_LISTEN_FRAMES } from '@black-whale/clash/melodyRules'
+import { COHORT_WILL_FRAMES } from '@black-whale/clash/preparationTuning'
+import { luiniAction } from '@black-whale/clash/luiniSpatial'
+import { FIRST_ARSENAL_AI } from '@black-whale/clash/arsenalAiFirst'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 const group = ['melody', 'basho', 'luini', 'halkenburg', 'kurapika'] as const
 checkOpenings(group)
 

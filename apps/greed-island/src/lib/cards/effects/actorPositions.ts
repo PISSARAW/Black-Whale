@@ -1,4 +1,4 @@
-import type { Point } from '../../geography'
+import type { Point } from '@black-whale/island-kit/geography'
 import type { Book } from '../book'
 
 type LivePosition = { anchor: Point; point: Point }

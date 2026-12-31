@@ -1,5 +1,5 @@
-import type { FightState } from './types'
-import type { HumanPose } from '../tour/humanAnimation'
+import type { FightState } from '@black-whale/clash/types'
+import type { HumanPose } from '@black-whale/scene-kit/tour/humanAnimation'
 
 export type BackgroundMotif =
   | 'whale'

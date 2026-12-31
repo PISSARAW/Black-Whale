@@ -5,15 +5,15 @@
   import { createFightLessons } from '$lib/fighting/fightLessonController'
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
   import { createReplayReviewActions } from '$lib/fighting/fightReplayReviewActions'
-  import { performTrainingAction } from '$lib/fighting/trainingAction'
-  import { tickFight } from '$lib/fighting/engine'
+  import { performTrainingAction } from '@black-whale/clash/trainingAction'
+  import { tickFight } from '@black-whale/clash/engine'
   import {
     EMPTY_INPUT,
     type FightState,
     type MoveAction,
     type FightInput,
-  } from '$lib/fighting/types'
-  import { fightReplayHash } from '$lib/fighting/fightReplayHash'
+  } from '@black-whale/clash/types'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
   import { coachFixtureReplay } from './scenarios'
   const lessons = createFightLessons()
   const match = createFightMatchRuntime(undefined, { record: false })

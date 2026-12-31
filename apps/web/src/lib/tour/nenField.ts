@@ -1,7 +1,7 @@
 import type { Apparition } from './apparitions'
 import type { Post } from './cast/types'
 import type { Senses } from './cast/sensing'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { GUARDIAN_PRESENTATION } from './nenAppearance'
 import { seedOf } from './cast/stations'
 

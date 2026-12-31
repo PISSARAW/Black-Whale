@@ -12,7 +12,7 @@ import {
   Vector3,
 } from 'three'
 import type { Material } from 'three'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import {
   PHINKS_DEBRIS_HIT,
   PHINKS_DEBRIS_SETTLE,
@@ -20,7 +20,7 @@ import {
   PHINKS_FRACTURE,
   PHINKS_FRAGMENT_BURST,
 } from './phinksTiming'
-import { FIGHT_FPS } from '../fightClock'
+import { FIGHT_FPS } from '@black-whale/clash/fightClock'
 import type { VictoryContext } from './types'
 
 const FRAGMENTS = 210

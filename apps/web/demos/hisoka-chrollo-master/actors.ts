@@ -3,7 +3,7 @@ import { detail, footContacts } from './performance'
 import { wrapInAura } from '$film/tour/humanAuraSkin'
 import { makeFilmFigure } from './filmCast'
 import { lift, moveAt, poseMove, seedPose, smooth } from './motion'
-import type { ActorCue, Aura, Point, Role, Shot } from './types'
+import type { ActorCue, Aura, Point, Role, Shot } from '../../src/lib/scenery/arena/types'
 
 const auraColours: Record<Role, number> = {
   hisoka: 0xe895dc,

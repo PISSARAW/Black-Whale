@@ -1,14 +1,17 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import { buildAvRoom } from './avRoom'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { buildAvRoom } from '../../../src/lib/scenery/meteor-city/avRoom'
 import { BanquetDetailBuilder } from '../../../src/lib/tour/banquetDetailBuilder'
-import { buildFounder, type CastModel } from './cast/castModel'
-import { buildMourningFlowers } from './cast/ensembleSupporting'
-import { foundersKuroro } from './cast/foundersKuroro'
+import { buildFounder, type CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { buildMourningFlowers } from '../../../src/lib/scenery/meteor-city/cast/ensembleSupporting'
+import { foundersKuroro } from '../../../src/lib/scenery/meteor-city/cast/foundersKuroro'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 import { box } from './openingSet'
 

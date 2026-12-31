@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/i18n'
-  import type { Space, Structure, Tier } from '$lib/tour/types'
+  import type { Space, Structure, Tier } from '@black-whale/scene-kit/tour/types'
 
   type TourTargetMode = 'body' | 'solid' | 'relay' | 'space' | 'jump'
   type Named = { name: string; nameFr: string }

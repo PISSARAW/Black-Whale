@@ -2,12 +2,12 @@ import { describe, expect, it, vi } from 'vitest'
 import { dispatchDirectFightKey } from '../../routes/fighting/directFightKeyboard'
 import { createKeyboardMapper, defaultBindings } from './fightInputBindings'
 import { createGamepadReader, type FightPad } from './fightGamepad'
-import { createFightState } from './fightState'
-import { applyAuraContext } from './nen'
-import { performMove, tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { packReplayInput, unpackReplayInput } from './fightReplayInput'
-import { EMPTY_INPUT } from './types'
+import { createFightState } from '@black-whale/clash/fightState'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { packReplayInput, unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 
 const direct = { ...EMPTY_INPUT, directControls: true }
 

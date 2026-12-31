@@ -3,15 +3,15 @@
   import { Scene } from 'three'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-  import { attackPhase } from '$lib/fighting/frameData'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
+  import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+  import { attackPhase } from '@black-whale/clash/frameData'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
   import {
     EMPTY_INPUT,
     type FightState,
     type FightSide,
     type FightProjectile,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
   type Mode = 'air' | 'capture' | 'release'
   const names: Record<Mode, string> = {
     air: 'Air Blow · Paume gauche',

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { contactShadow } from '../../src/lib/tour/contactShadow'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
-import { reachHumanLimb } from '../../src/lib/tour/humanLimbReach'
+import { contactShadow } from '@black-whale/scene-kit/tour/contactShadow'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import type { Performer } from './cast'
 
 const v = () => new THREE.Vector3()

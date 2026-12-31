@@ -6,21 +6,21 @@ import {
   nextTeamRound,
   startTeamFight,
 } from './teamMatch'
-import { teamRelayReady } from './teamRelayRules'
-import { teamLiving } from './teamTypes'
-import { FIGHTING_ROSTER } from './roster'
-import { performAttack, performMove } from './engine'
-import { fightReplayHash } from './fightReplayHash'
+import { teamRelayReady } from '@black-whale/clash/teamRelayRules'
+import { teamLiving } from '@black-whale/clash/teamTypes'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { performAttack, performMove } from '@black-whale/clash/engine'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { practiceReplay } from './fightReplayPractice'
 import { createCareerTracker } from './career/runtime'
-import { moonlightPartiesVisible } from './moonlightParties'
+import { moonlightPartiesVisible } from '@black-whale/clash/moonlightParties'
 import {
   offerMoonlightContract,
   respondMoonlightContract,
   advanceMoonlightContract,
-} from './moonlightContract'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+} from '@black-whale/clash/moonlightContract'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 const inputs = { player: EMPTY_INPUT, opponent: EMPTY_INPUT }
 function team(ids: FighterId[] = ['hisoka', 'kurapika', 'theta']) {

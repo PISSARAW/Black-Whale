@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { Actor } from '../kakin-princes/shots'
+import type { Actor } from '../../src/lib/scenery/princes/shots'
 import { buildConcertLandscape } from '../../src/lib/tour/concertLandscape'
 import { concertLandscapeHeight } from '../../src/lib/tour/concertLandscapeWalk'
 import { ease, face, performer } from './cast'

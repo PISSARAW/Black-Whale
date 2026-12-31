@@ -1,4 +1,4 @@
-import { troupeMember } from '../fighting/troupeMembership'
+import { troupeMember } from '@black-whale/clash/troupeMembership'
 import { distance } from './fighter'
 import { lineOfSightClear } from './resolve'
 import { otherSide, type CombatState, type CombatSide } from './types'

@@ -3,11 +3,11 @@ import {
   linkWindow,
   moveFrameAdvantage,
   type MoveFrameAdvantage,
-} from './moveFrameAdvantage'
-import { movesetFor } from './movesets'
-import { FIGHTING_ROSTER } from './roster'
-import type { FighterMove } from './movesetTypes'
-import type { FighterDefinition } from './types'
+} from '@black-whale/clash/moveFrameAdvantage'
+import { movesetFor } from '@black-whale/clash/movesets'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
+import type { FighterDefinition } from '@black-whale/clash/types'
 
 /** Regenerate with `pnpm fighting:frames`; frameDataTable.test.ts fails while it is stale. */
 export const FRAME_DATA_FILE = 'apps/web/src/lib/fighting/FRAME_DATA.md'

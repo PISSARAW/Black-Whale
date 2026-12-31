@@ -12,7 +12,7 @@ import { visitItinerary, adjacentStop } from './visitItinerary'
 import { finishVisitDeck, lightPassengers } from './visitLighting'
 import { createDeckMaterials } from './deckMaterials'
 import { qualityProfile } from './quality'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const ship = theShip()
 const spaceId = 'tier-1-banquet-hall'

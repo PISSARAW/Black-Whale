@@ -1,5 +1,5 @@
 import type { NenTechniqueAction, NenTechniqueState } from '@black-whale/nen-engine'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const LAPLACE_SECONDS = 10
 

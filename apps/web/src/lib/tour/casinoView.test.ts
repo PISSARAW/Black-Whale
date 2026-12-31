@@ -25,7 +25,7 @@ import { computeDoorPlacement } from './doorDetailSurface'
 import { linkUnderfoot } from './navigation'
 import { mangaViewById } from './mangaViews'
 import { casinoFixtures, casinoLowerFixtures } from '$lib/components/map/projection/casinoPlan'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import {
   CASINO_ARCADE_SEAT,
   CASINO_PERCH,

@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { completePredatorSheet } from './predatorSheet'
-import { beginFight, createFight, performAttack, performMove, tickFight } from './engine'
-import { FIXED_STEP, activeHitbox, attackData } from './frameData'
-import { advancePredator, PREDATOR_ANALYSIS_FRAMES } from './predator'
-import { predatorAiSlots } from './predatorAi'
-import { resolvePredatorThreats } from './predatorCombat'
-import { PREDATOR_SEAL_FRAMES } from './predatorSeal'
+import { completePredatorSheet } from '@black-whale/clash/predatorSheet'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIXED_STEP, activeHitbox, attackData } from '@black-whale/clash/frameData'
+import { advancePredator, PREDATOR_ANALYSIS_FRAMES } from '@black-whale/clash/predator'
+import { predatorAiSlots } from '@black-whale/clash/predatorAi'
+import { resolvePredatorThreats } from '@black-whale/clash/predatorCombat'
+import { PREDATOR_SEAL_FRAMES } from '@black-whale/clash/predatorSeal'
 import { investigatePredator } from './predatorFixtures'
-import { EMPTY_INPUT, type FightProjectile, type FightState } from './types'
+import { EMPTY_INPUT, type FightProjectile, type FightState } from '@black-whale/clash/types'
 
 function frames(state: FightState, count: number): FightState {
   for (let n = 0; n < count; n++)
@@ -141,9 +147,12 @@ describe('Predator interactions', () => {
         action: 'special',
         input: { ...EMPTY_INPUT, left: true },
       })
-    const watching = borrow(state)
-    expect(watching.player.kurapika?.held?.used).toBe(true)
-    expect(watching.player.predator?.watching).toBe(true)
+    const verifyBorrowedAbility = () => {
+      const watching = borrow(state)
+      expect(watching.player.kurapika?.held?.used).toBe(true)
+      expect(watching.player.predator?.watching).toBe(true)
+    }
+    verifyBorrowedAbility()
     state = investigatePredator({
       state,
       side: 'player',

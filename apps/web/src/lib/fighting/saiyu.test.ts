@@ -6,19 +6,19 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { hatsuFor } from './hatsu'
-import { canCallHanzoBody, callHanzoBody } from './hanzoBodyCall'
-import { projectHanzo } from './hanzoProjection'
-import { finisherReady } from './movesets'
+} from '@black-whale/clash/engine'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { canCallHanzoBody, callHanzoBody } from '@black-whale/clash/hanzoBodyCall'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import { finisherReady } from '@black-whale/clash/movesets'
 import {
   SAIYU_MONKEYS,
   canSpeak,
   saiyuAudioEnabled,
   sealedSenseCount,
   senseDeprived,
-} from './saiyuSenses'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+} from '@black-whale/clash/saiyuSenses'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

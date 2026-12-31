@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import Panel from '$lib/components/fighting/FightMoonlightPanel.svelte'
-import { beginFight, createFight } from './engine'
-import { offerMoonlightContract, respondMoonlightContract } from './moonlightContract'
-import type { FightState } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import {
+  offerMoonlightContract,
+  respondMoonlightContract,
+} from '@black-whale/clash/moonlightContract'
+import type { FightState } from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

@@ -16,7 +16,12 @@ import {
   type ChallengeId,
   type ChallengeProgress,
 } from './fightChallenges'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 import { admitsFighters, fullFightReading } from './readingLimit'
 

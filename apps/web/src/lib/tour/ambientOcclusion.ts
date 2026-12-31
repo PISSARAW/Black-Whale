@@ -38,7 +38,7 @@
  *   system of proof intact.
  */
 import type * as Three from 'three'
-import type { PostPass } from './postTypes'
+import type { PostPass } from '@black-whale/scene-kit/tour/postTypes'
 
 /**
  * How far a point looks for something in front of it, in metres.
@@ -274,60 +274,34 @@ export function occlusionFrame(
   }
 }
 
-/**
- * The pass, which writes its own uniforms.
- *
- * Every other pass in the walk is fed from the frame loop — the shafts get a
- * source, the grade gets an hour, the refraction gets an amount — because in
- * each case the loop knows something the pass cannot. This one knows everything
- * it needs from the camera it was built with, and the camera is the same object
- * for the life of the scene. So it updates itself in `render`, and the walk's
- * frame loop gains no line at all: `TourScene.svelte` is five thousand lines
- * over the bound, and a pass that can avoid asking it for anything should.
- */
+/** Read the composer's current depth buffer on each draw, including after a resize. */
 export async function createOcclusionPass(build: OcclusionBuild): Promise<PostPass> {
   const { ShaderPass } = await import('three/examples/jsm/postprocessing/ShaderPass.js')
   const { camera, ssgi } = build
 
-  /**
-   * The frame's arguments taken whole rather than named.
-   *
-   * `ShaderPass.render` takes five, and the walk's bound is three — see
-   * ADR-002. Naming them to satisfy it is not available: the signature belongs
-   * to three.js and a subclass may not narrow it. Passing them through as one
-   * tuple is the honest reading of what this override actually does with them,
-   * which is nothing except hand them on.
-   */
-  type Frame = [
-    renderer: Three.WebGLRenderer,
-    writeBuffer: Three.WebGLRenderTarget,
-    readBuffer: Three.WebGLRenderTarget,
-    deltaTime: number,
-    maskActive: boolean,
-  ]
-
   class OcclusionPass extends ShaderPass {
-    override render(...frame: Frame): void {
-      const readBuffer = frame[2]
-      // Measured off the buffer it is about to read rather than off the
-      // renderer: the composer's targets are the thing whose texels these are,
-      // and asking the buffer costs no vector to allocate sixty times a second.
+    override render(
+      renderer: Three.WebGLRenderer,
+      writeBuffer: Three.WebGLRenderTarget,
+      readBuffer: Three.WebGLRenderTarget,
+    ): void {
       const current = occlusionFrame(camera, readBuffer)
       this.uniforms.tDepth.value = current.depth
       this.uniforms.uTexel.value = current.texel
       this.uniforms.uInverseProjection.value = current.inverseProjection
       this.uniforms.uProjScale.value = current.projection
-      super.render(...frame)
+      // ShaderPass only uses the three buffers/renderer arguments. The generic
+      // Pass declaration also requires timing and stencil values.
+      super.render(renderer, writeBuffer, readBuffer, 0, false)
     }
   }
 
-  const pass = new OcclusionPass({
+  return new OcclusionPass({
     uniforms: occlusionUniforms(),
     vertexShader,
     fragmentShader,
     defines: {
       ...(ssgi ? { USE_SSGI: '1' } : {}),
     },
-  }) as unknown as PostPass
-  return pass
+  })
 }

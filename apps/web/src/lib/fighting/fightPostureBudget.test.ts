@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { bodyPlan } from './fightBodyMotion'
-import { ATTACK_KNEE_FLEXION_MAX, FIGHT_LEAN_BUDGETS, keepFightPosture } from './fightPostureBudget'
-import { createFightState } from './fightState'
-import type { BodyPlan } from './fightPose'
-import { attackData } from './frameData'
-import { moveForSlot } from './movesets'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import {
+  ATTACK_KNEE_FLEXION_MAX,
+  FIGHT_LEAN_BUDGETS,
+  keepFightPosture,
+} from '@black-whale/clash/fightPostureBudget'
+import { createFightState } from '@black-whale/clash/fightState'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
+import { attackData } from '@black-whale/clash/frameData'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 describe('fight posture budget', () => {
   it('limits the composed body and trunk without changing twist or side bend', () => {
@@ -102,10 +106,7 @@ describe('fight posture budget', () => {
     for (const state of states) {
       const pose = bodyPlan(state, { seconds: 0.4, progress: 0 })!.pose
       const budget = state.pose === 'walk' ? FIGHT_LEAN_BUDGETS.moving : FIGHT_LEAN_BUDGETS.ready
-      expect(pose.body?.[0] ?? 0).toBeGreaterThanOrEqual(budget.body[0])
-      expect(pose.body?.[0] ?? 0).toBeLessThanOrEqual(budget.body[1])
-      expect((pose.body?.[0] ?? 0) + (pose.chest?.[0] ?? 0)).toBeGreaterThanOrEqual(budget.trunk[0])
-      expect((pose.body?.[0] ?? 0) + (pose.chest?.[0] ?? 0)).toBeLessThanOrEqual(budget.trunk[1])
+      expectLeanBudget(pose, budget)
     }
   })
 
@@ -133,10 +134,19 @@ describe('fight posture budget', () => {
       attacking.attack.frame = attackData(move.kind, attacking).startup
       const pose = bodyPlan(attacking, { seconds: 0.4, progress: 0 })!.pose
       const budget = FIGHT_LEAN_BUDGETS.bruteAttack
-      expect(pose.body?.[0] ?? 0).toBeGreaterThanOrEqual(budget.body[0])
-      expect(pose.body?.[0] ?? 0).toBeLessThanOrEqual(budget.body[1])
-      expect((pose.body?.[0] ?? 0) + (pose.chest?.[0] ?? 0)).toBeGreaterThanOrEqual(budget.trunk[0])
-      expect((pose.body?.[0] ?? 0) + (pose.chest?.[0] ?? 0)).toBeLessThanOrEqual(budget.trunk[1])
+      expectLeanBudget(pose, budget)
     },
   )
 })
+
+function expectLeanBudget(
+  pose: BodyPlan['pose'],
+  budget: (typeof FIGHT_LEAN_BUDGETS)[keyof typeof FIGHT_LEAN_BUDGETS],
+) {
+  const body = pose.body?.[0] ?? 0
+  const trunk = body + (pose.chest?.[0] ?? 0)
+  expect(body).toBeGreaterThanOrEqual(budget.body[0])
+  expect(body).toBeLessThanOrEqual(budget.body[1])
+  expect(trunk).toBeGreaterThanOrEqual(budget.trunk[0])
+  expect(trunk).toBeLessThanOrEqual(budget.trunk[1])
+}

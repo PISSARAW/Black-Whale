@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
 import { floorOf, type TierPlan } from './blueprint'
 import { dressRoundHatch } from './podCabinEquipment'
-import type { Structure, WallSegment } from './types'
+import type { Structure, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 export const LIFEBOAT_BAY = 'tier-1-lifeboats-port'
 export const LIFEBOAT_LANDING = 'tier-1-route-b-landing'

@@ -247,28 +247,18 @@
     const selected = selectedBodyId
       ? visiblePresenceChanges.find((presence) => presence.entityId === selectedBodyId)
       : null
-    switch ($activeHatsu.kind) {
-      case 'future':
-      case 'divination':
-      case 'prophecy':
-        return $t.reconstruction.hatsuReadings.future(changedPresences.length)
-      case 'scout':
-      case 'surveillance':
-      case 'dowsing':
-      case 'blood-search':
-        return selected
-          ? $t.reconstruction.hatsuReadings.trace(selected.name, selected.change)
-          : $t.reconstruction.hatsuReadings.chooseTarget
-      case 'chain-bind':
-      case 'chain-rule':
-      case 'curse':
-      case 'ability-loan':
-      case 'inherit':
-      case 'elastic':
-        return $t.reconstruction.hatsuReadings.characterTarget
-      default:
-        return $t.reconstruction.hatsuReadings.sceneTarget
+    const { kind } = $activeHatsu
+    const readings = $t.reconstruction.hatsuReadings
+    if (['future', 'divination', 'prophecy'].includes(kind))
+      return readings.future(changedPresences.length)
+    if (['scout', 'surveillance', 'dowsing', 'blood-search'].includes(kind)) {
+      return selected ? readings.trace(selected.name, selected.change) : readings.chooseTarget
     }
+    return ['chain-bind', 'chain-rule', 'curse', 'ability-loan', 'inherit', 'elastic'].includes(
+      kind,
+    )
+      ? readings.characterTarget
+      : readings.sceneTarget
   })
 
   function presenceName(entityId: string): string {

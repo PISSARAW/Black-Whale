@@ -1,7 +1,7 @@
 import { archiveReferences } from './archiveReferences.server'
 import { visibleLanes } from './lanes.server'
 import { loadIllustrator } from './timelineArt.server'
-import { readableEvent } from '$lib/server/eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readDataFile } from '$lib/server/data-files'

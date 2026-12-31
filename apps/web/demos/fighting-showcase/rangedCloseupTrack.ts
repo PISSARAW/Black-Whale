@@ -1,4 +1,4 @@
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import type { CloseupFrame } from './closeupTrack'
 
 /** Every insert samples the same simulation instant as the main duel. */
@@ -6,11 +6,42 @@ export function createRangedCloseups(states: FightState[]) {
   let held: CloseupFrame | null = null
   let until = -1
   let lastPortrait = -90
+  function choosePortrait(state: FightState, index: number) {
+    const impact = state.impact
+    const newImpact = impact && isNewHit(impact.sequence, states[index - 1])
+    const attack = state.player.attack
+    if (attack?.kind === 'special' && attack.frame < 16) {
+      held = { kind: 'face', side: 'player', label: 'LEORIO · CHOISIR LA TRAJECTOIRE' }
+      until = index + 15
+    } else if (newImpact && !impact.blocked && index - lastPortrait >= 60) {
+      const side = impact.attacker
+      held = {
+        kind: 'face',
+        side,
+        label:
+          side === 'player' ? 'LEORIO · PRENDRE L’OUVERTURE' : 'FRANKLIN · REPRENDRE L’INITIATIVE',
+      }
+      until = index + 58
+      lastPortrait = index
+    } else held = null
+  }
+  function holdBarrage(state: FightState, index: number) {
+    held = {
+      kind: 'barrage',
+      side: 'opponent',
+      tip: state.opponent.attack!.frame > 24 ? 'fingers' : undefined,
+      label:
+        state.opponent.attack!.frame > 24
+          ? 'FRANKLIN · RAFALE DES DIX DOIGTS'
+          : 'FRANKLIN · DOUBLE MACHINE GUN',
+    }
+    until = index + 20
+  }
   const frames = states.map((state, index): CloseupFrame | null => {
     const punch = state.projectiles.find(
       (p) => p.remotePunch && p.age >= p.remotePunch.travelFrames - 5,
     )
-    const firing = ['ranged', 'special'].includes(state.opponent.attack?.kind ?? '')
+    const firing = isFiring(state)
     if (punch?.remotePunch) {
       held = {
         kind: 'remote',
@@ -24,36 +55,9 @@ export function createRangedCloseups(states: FightState[]) {
       held = { kind: 'face', side: 'opponent', label: 'FRANKLIN · LA RÉACTION AU POING' }
       until = index + 36
     } else if (firing) {
-      held = {
-        kind: 'barrage',
-        side: 'opponent',
-        tip: state.opponent.attack!.frame > 24 ? 'fingers' : undefined,
-        label:
-          state.opponent.attack!.frame > 24
-            ? 'FRANKLIN · RAFALE DES DIX DOIGTS'
-            : 'FRANKLIN · DOUBLE MACHINE GUN',
-      }
-      until = index + 20
+      holdBarrage(state, index)
     } else if (index >= until) {
-      const impact = state.impact
-      const newImpact = impact && impact.sequence !== states[index - 1]?.impact?.sequence
-      const attack = state.player.attack
-      if (attack?.kind === 'special' && attack.frame < 16) {
-        held = { kind: 'face', side: 'player', label: 'LEORIO · CHOISIR LA TRAJECTOIRE' }
-        until = index + 15
-      } else if (newImpact && !impact.blocked && index - lastPortrait >= 60) {
-        const side = impact.attacker
-        held = {
-          kind: 'face',
-          side,
-          label:
-            side === 'player'
-              ? 'LEORIO · PRENDRE L’OUVERTURE'
-              : 'FRANKLIN · REPRENDRE L’INITIATIVE',
-        }
-        until = index + 58
-        lastPortrait = index
-      } else held = null
+      choosePortrait(state, index)
     }
     return index < until ? held : null
   })
@@ -73,4 +77,11 @@ export function createRangedCloseups(states: FightState[]) {
       ),
     },
   }
+}
+
+function isNewHit(sequence: number, previous: FightState | undefined) {
+  return sequence !== previous?.impact?.sequence
+}
+function isFiring(state: FightState) {
+  return ['ranged', 'special'].includes(state.opponent.attack?.kind ?? '')
 }

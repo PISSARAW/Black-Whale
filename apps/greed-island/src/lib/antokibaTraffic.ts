@@ -1,6 +1,6 @@
-import { antokiba, type Point } from './geography'
+import { antokiba, type Point } from '@black-whale/island-kit/geography'
 import { nearbyActorGround, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 
 type Shift = readonly [number, number]
 

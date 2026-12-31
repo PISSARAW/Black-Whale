@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { face, rising, ease, type Mouth } from './cast'
 import { greet, linkedHands } from './greeting'
 import {

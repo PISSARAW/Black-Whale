@@ -2,7 +2,7 @@
   import { names } from './placeNames'
   import { exits } from './walking'
   import { itinerary } from './itinerary'
-  import { LOCATIONS } from '../../../../demos/sarasa/meteor-city/locations'
+  import { LOCATIONS } from '$lib/scenery/meteor-city/locations'
   let {
     fr,
     current,

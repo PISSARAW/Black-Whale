@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { materialForm } from '../cards/effects/stage'
+import { materialForm } from '../cards/effects/materialForm'
 import { makeCardModel } from './cardModels'
 import type { Frame, Shot } from './materialAnimations'
 import { cardGold } from './cardMesh'

@@ -32,13 +32,15 @@ it('has one independent query per non-spatial hypothesis', () => {
   expect(expected).toHaveLength(213)
   expect(Object.keys(canonQueries).sort()).toEqual(expected.sort())
 })
+function equalityWitness([key, op, value]: Query['test'][number], pass: boolean): Values {
+  const other =
+    typeof value === 'boolean' ? !value : typeof value === 'number' ? value + 1 : 'other'
+  return { [key]: pass === (op === 'is') ? value : other }
+}
+
 // Exercise both branches of every necessary condition, independently of live facts.
 function witness([key, op, value]: Query['test'][number], pass: boolean): Values {
-  if (op === 'is' || op === 'not') {
-    const other =
-      typeof value === 'boolean' ? !value : typeof value === 'number' ? value + 1 : 'other'
-    return { [key]: pass === (op === 'is') ? value : other }
-  }
+  if (op === 'is' || op === 'not') return equalityWitness([key, op, value], pass)
   if (typeof value === 'number' && op === 'before') return { [key]: pass ? value - 1 : value }
   if (typeof value !== 'string') throw new Error(key)
   if (op === 'before') return { [key]: pass ? 1 : 2, [value]: 2 }

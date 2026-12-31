@@ -3,11 +3,11 @@
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightRetrospectiveArsenal from '$lib/components/fighting/FightRetrospectiveArsenal.svelte'
   import { soulDuel } from '$lib/fighting/halkenburgSoulTestSetup'
-  import { tickFight, performAuraAttack } from '$lib/fighting/engine'
-  import { performArsenalAction } from '$lib/fighting/arsenalExecution'
-  import { halkenburgMindBody } from '$lib/fighting/halkenburgMindAccess'
-  import { readyCohort } from '$lib/fighting/preparationWorld'
-  import { EMPTY_INPUT, type FightSide } from '$lib/fighting/types'
+  import { tickFight, performAuraAttack } from '@black-whale/clash/engine'
+  import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+  import { halkenburgMindBody } from '@black-whale/clash/halkenburgMindAccess'
+  import { readyCohort } from '@black-whale/clash/preparationWorld'
+  import { EMPTY_INPUT, type FightSide } from '@black-whale/clash/types'
   let side: FightSide = 'player'
   let state = soulDuel()
   export async function prepare(mode: 'supporter' | 'halkenburg', nextSide: FightSide) {

@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { speakPaperWords } from './kallutoListening'
-import { musseHatsu } from './hatsu/musse'
-import { privatePvpState } from './pvp/view'
-import { WINDOW_JOURNAL_LIMIT } from './secretWindowJournal'
-import type { PreparedEntity } from './preparationTypes'
-import { EMPTY_INPUT, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { musseHatsu } from '@black-whale/clash/hatsu/musse'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { WINDOW_JOURNAL_LIMIT } from '@black-whale/clash/secretWindowJournal'
+import type { PreparedEntity } from '@black-whale/clash/preparationTypes'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(x = 42): FightState {
   const state = beginFight(

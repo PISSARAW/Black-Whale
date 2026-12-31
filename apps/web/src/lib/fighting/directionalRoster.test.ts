@@ -1,22 +1,27 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { attackData } from './frameData'
-import { prepareCombatRoute, type CombatRouteSetup } from './combatRouteSetup'
-import { relocatePreparedPaper } from './combatRouteFight'
-import { selectedGumLink } from './bungeeNetwork'
-import { EMPTY_INPUT, type FighterId, type FightInput, type FightState } from './types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { attackData } from '@black-whale/clash/frameData'
+import { prepareCombatRoute, type CombatRouteSetup } from '@black-whale/clash/combatRouteSetup'
+import { relocatePreparedPaper } from '@black-whale/clash/combatRouteFight'
+import { selectedGumLink } from '@black-whale/clash/bungeeNetwork'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightInput,
+  type FightState,
+} from '@black-whale/clash/types'
 import { directionalComboShot } from './directionalComboCamera'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { sampleTimeline } from './keyPoseTimeline'
-import { moveById } from './movesets'
-import { followUpLaunchVelocity } from './moveFollowUpPhysics'
-import { WAKEUP_LESSONS } from './wakeupLessons'
-import { FIGHTING_ROSTER } from './roster'
-import { directionalTechnique } from './directionalTechniques'
-import type { DirectionalEnding } from './directionalChain'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { moveById } from '@black-whale/clash/movesets'
+import { followUpLaunchVelocity } from '@black-whale/clash/moveFollowUpPhysics'
+import { WAKEUP_LESSONS } from '@black-whale/clash/wakeupLessons'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { directionalTechnique } from '@black-whale/clash/directionalTechniques'
+import type { DirectionalEnding } from '@black-whale/clash/directionalChain'
 import { createCinematicDirector } from './cinematicDirector'
 import { createCombatCamera } from './combatCamera'
-import { fightWorldX } from './fightCoordinates'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 
 const ENDINGS = ['ground', 'air', 'close', 'carry'] as const
 const PAIRS = WAKEUP_LESSONS.filter(({ id }) => id.endsWith(':wakeup-sweep'))

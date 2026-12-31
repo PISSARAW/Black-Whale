@@ -33,7 +33,7 @@
 export { enterDeck, enterRoom, nearWall, roomAudioNeeded } from './steps/rooms'
 export { listenFrom, lookFrom, type Standing } from './steps/listener'
 export { footstep, rewindSound } from './steps/voices'
-export { setStepsAuraQuiet, setStepsMuffled } from './steps/graph'
+export { setStepsAuraQuiet, setStepsMuffled } from '@black-whale/scene-kit/audio/steps/graph'
 export {
   releaseSteps,
   startSteps,

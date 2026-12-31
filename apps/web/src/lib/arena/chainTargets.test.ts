@@ -1,9 +1,9 @@
 import { it, expect } from 'vitest'
 import { arenaFightingMove, ARENA_FIGHTERS } from './fighting'
 import { combatReducer, initialCombatState } from '../combat/reducer'
-import { troupeMember } from '../fighting/troupeMembership'
+import { troupeMember } from '@black-whale/clash/troupeMembership'
 import type { CombatSide, CombatState } from '../combat/types'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 function challenge(side: CombatSide, rival: FighterId | undefined, blocked: boolean) {
   const other = side === 'player' ? 'opponent' : 'player'
   const terrain = initialCombatState().terrain

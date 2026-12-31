@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { combatPattern } from '$lib/fighting/combatPatterns'
+  import { combatPattern } from '@black-whale/clash/combatPatterns'
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
   import { useFightBindings } from '$lib/fighting/fightControlHints'
   import { controlKeyLabel } from '$lib/fighting/fightInputBindings'
-  import { moveForSlot } from '$lib/fighting/movesets'
-  import type { FighterId, FightSide, MoveSlot } from '$lib/fighting/types'
+  import { moveForSlot } from '@black-whale/clash/movesets'
+  import type { FighterId, FightSide, MoveSlot } from '@black-whale/clash/types'
 
   export let fighter: FighterId
   export let side: FightSide = 'player'

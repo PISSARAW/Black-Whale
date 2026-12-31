@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { CHROLLO_BOOKMARK, CHROLLO_SECONDARY, CHROLLO_TURN, CHROLLO_USE } from './chrolloBook'
-import { triggerHatsu } from './hatsu'
-import { performHunterInterview } from './skillHunterAcquisition'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { createChrolloAnimationClock } from './chrolloAnimation'
-import { createSunMoonVictoryWitness } from './chrolloDetonation'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import {
+  CHROLLO_BOOKMARK,
+  CHROLLO_SECONDARY,
+  CHROLLO_TURN,
+  CHROLLO_USE,
+} from '@black-whale/clash/chrolloBook'
+import { triggerHatsu } from '@black-whale/clash/hatsu'
+import { performHunterInterview } from '@black-whale/clash/skillHunterAcquisition'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { createChrolloAnimationClock } from '@black-whale/clash/chrolloAnimation'
+import { createSunMoonVictoryWitness } from '@black-whale/clash/chrolloDetonation'
 import { createVictoryPlayback } from './victory/playback'
 import { createCinematicDirector } from './cinematicDirector'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 function duel(target: FighterId = 'illumi'): FightState {
   const s = beginFight(

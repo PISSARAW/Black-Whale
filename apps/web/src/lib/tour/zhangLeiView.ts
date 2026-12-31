@@ -6,7 +6,7 @@ import { ZhangLeiSurface } from './zhangLeiDetailSurface'
 import { dressZhangLeiFurniture } from './zhangLeiFurniture'
 import { dressZhangLeiPicture } from './zhangLeiPictures'
 import { buildZhangLeiApartmentDetails, ZHANG_LEI_PRIVATE_SPACES } from './zhangLeiApartmentView'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const ZHANG_LEI_DINING = 'tier-1-royal-residential-sector-room-1003-dining'
 

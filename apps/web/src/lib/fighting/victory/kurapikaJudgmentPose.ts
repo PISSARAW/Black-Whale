@@ -4,7 +4,7 @@ import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
 import { nativeVictoryFall } from './nativeFall'
 import { visibleVictoryBounds } from './bodyBounds'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const JUDGMENT_IMPLANT = 150
 export const JUDGMENT_BREACH = 348

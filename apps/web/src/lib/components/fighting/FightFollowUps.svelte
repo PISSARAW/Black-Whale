@@ -1,11 +1,11 @@
 <script lang="ts">
   import FightResponse from './FightResponse.svelte'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   export let fighterId: FighterId
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
   import { formatFollowUpRow } from '$lib/fighting/moveFollowUpDisplay'
-  import type { MoveFollowUp } from '$lib/fighting/movesetTypes'
+  import type { MoveFollowUp } from '@black-whale/clash/movesetTypes'
 
   export let followUps: readonly MoveFollowUp[] = []
   export let language: 'fr' | 'en'

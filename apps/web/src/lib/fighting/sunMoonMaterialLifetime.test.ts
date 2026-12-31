@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, nextRound } from './engine'
-import { performArenaAction } from './arenaActions'
-import { advanceArena, damageArenaObject } from './arenaSimulation'
-import { advanceArenaUtility } from './arenaUtility'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
+import { beginFight, createFight, performAuraAttack, nextRound } from '@black-whale/clash/engine'
+import { performArenaAction } from '@black-whale/clash/arenaActions'
+import { advanceArena, damageArenaObject } from '@black-whale/clash/arenaSimulation'
+import { advanceArenaUtility } from '@black-whale/clash/arenaUtility'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
 import {
   historicalCopyExpired,
   historicalMatterExists,
   historicalPartExists,
   GALLERY_FAKE_LIFETIME,
-} from './historicalCopyLifetime'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { updateEntity } from './preparationWorld'
-import type { FightSide, FightState } from './types'
+} from '@black-whale/clash/historicalCopyLifetime'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function copied(side: FightSide): FightState {
   const target = side === 'player' ? 'opponent' : 'player'

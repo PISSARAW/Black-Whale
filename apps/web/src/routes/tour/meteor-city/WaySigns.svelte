@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Heading } from './viewer'
   import { names } from './placeNames'
-  import { LOCATIONS as places } from '../../../../demos/sarasa/meteor-city/locations'
+  import { LOCATIONS as places } from '$lib/scenery/meteor-city/locations'
   let { fr, signs, travel }: { fr: boolean; signs: Heading[]; travel: (id: string) => void } =
     $props()
   const grave = $derived(fr ? 'Tombe de Salassa' : 'Sarasa’s grave')

@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 /** Unit furniture coordinates transformed by the current walked solid, including its rotation. */
 export class CasinoFixture {

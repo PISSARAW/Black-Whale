@@ -1,9 +1,9 @@
 import * as T from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanProfile } from '$lib/tour/humanProfiles'
-import { disposeExpressionEffects } from '$lib/tour/expressions/faceEffects'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { disposeExpressionEffects } from '@black-whale/scene-kit/tour/expressions/faceEffects'
 import { setHumanExtremityLod } from '$lib/tour/humanExtremityLod'
-import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
+import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 import { release } from '$lib/war/movements/scene/geometry'
 
 function uniform(figure: T.Object3D) {

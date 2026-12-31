@@ -1,5 +1,5 @@
 import type { TierPlan } from './blueprint'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { WalkExit } from './walkExits'
 import { distance, floorRoute } from './floorRoute'
 import { angleGap } from './reporting'

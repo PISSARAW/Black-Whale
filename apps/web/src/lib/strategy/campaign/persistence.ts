@@ -50,10 +50,7 @@ function validCampaign(campaign: unknown): campaign is StrategyCampaignV3 {
     typeof value.id === 'string' &&
     typeof value.seed === 'string' &&
     Number.isInteger(value.currentScenarioIndex) &&
-    Array.isArray(value.scenarioIds) &&
-    Array.isArray(value.outcomes) &&
-    Array.isArray(value.chronicle) &&
-    (value.autonomousThreads === undefined || Array.isArray(value.autonomousThreads)) &&
+    validHistory(value) &&
     typeof value.relationships === 'object' &&
     typeof value.unitConditions === 'object' &&
     typeof value.completed === 'boolean'
@@ -72,4 +69,13 @@ export function decodeCampaignSave(serialized: string | null): StrategyCampaignS
   } catch {
     return null
   }
+}
+
+function validHistory(value: StrategyCampaignV3) {
+  return (
+    Array.isArray(value.scenarioIds) &&
+    Array.isArray(value.outcomes) &&
+    Array.isArray(value.chronicle) &&
+    (value.autonomousThreads === undefined || Array.isArray(value.autonomousThreads))
+  )
 }

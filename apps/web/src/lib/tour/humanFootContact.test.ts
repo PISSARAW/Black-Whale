@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanFootClearance, humanFootContactPoint } from './humanFootContact'
+import {
+  humanFootClearance,
+  humanFootContactPoint,
+} from '@black-whale/scene-kit/tour/humanFootContact'
 
 function foot() {
   const space = new THREE.Group()

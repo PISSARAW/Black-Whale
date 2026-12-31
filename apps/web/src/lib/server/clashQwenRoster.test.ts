@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-import { beginFight, createFight } from '$lib/fighting/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { beginFight, createFight } from '@black-whale/clash/engine'
 import { observeCombat } from '$lib/fighting/qwen/observation'
 import { offeredMoves, fighterRules } from '$lib/fighting/qwen/catalogue'
 import { askClashQwen, validCombatObservation } from './clashQwen'

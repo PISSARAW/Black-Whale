@@ -1,15 +1,15 @@
-import { humanAnimationRig } from '../../tour/humanAnimation'
-import { bodyPlan } from '../fightBodyMotion'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
 import {
   applyFightPose,
   borrowFightRig,
   captureFootPlant,
   plantFeet,
   resetFightRig,
-} from '../fightRig'
-import { fightGroundContact } from '../fightGroundContact'
-import { poseProgress } from '../sceneMotion'
-import type { ArcadeFighter } from '../types'
+} from '@black-whale/clash/fightRig'
+import { fightGroundContact } from '@black-whale/clash/fightGroundContact'
+import { poseProgress } from '@black-whale/clash/sceneMotion'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 import type { VictoryActor, VictoryContext } from './types'
 import { nativeComboPose, nativePoseEntry } from './poseContinuity'
 import { groundVictoryActor } from './actors'

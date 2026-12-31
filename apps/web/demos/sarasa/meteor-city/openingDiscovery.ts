@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 import { prepareClearing, rainAt } from './openingForestSearch'
 import { accent, pacePaku } from './openingInvitationMotion'

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { toggleChrolloBookmark } from './chrolloBook'
-import { attackData } from './frameData'
-import { FIXED_STEP } from './fightClock'
-import { REPLAY_FIGHTERS, type ReplayFighter } from './fightReplayTypes'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { attackData } from '@black-whale/clash/frameData'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { REPLAY_FIGHTERS, type ReplayFighter } from '@black-whale/clash/fightReplayTypes'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function duel(id: ReplayFighter): FightState {
   const state = beginFight(

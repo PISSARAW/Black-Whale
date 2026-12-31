@@ -1,13 +1,13 @@
 import * as THREE from 'three'
-import { groundPoint } from '../geography'
-import { caveEntrance } from '../relativeTerrain'
-import { razorGym as gym } from '../visitLayout'
+import { groundPoint } from '@black-whale/island-kit/geography'
+import { caveEntrance } from '@black-whale/island-kit/relativeTerrain'
+import { razorGym as gym } from '@black-whale/island-kit/visitLayout'
 import { shellWalls, type Building } from '../worldBuildings'
 import { fitAtlasPiece, markAtlasModel } from './atlasPlacement'
 import { atlasShopfront } from './atlasRoomModels'
-import { build as buildRazorAtlas } from './atlasPlaces/phare-razor'
+import { build as buildRazorAtlas } from '@black-whale/island-kit/three/atlasPlaces/phare-razor'
 import { buildGrottoLantern } from './atlasPlaces/grotte-dieu-mer'
-import { box, guideSign } from './props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { foundationHeight, oceanLevel, worldPoint } from './terrainSurface'
 
 function surface(color: string, roughness = 0.83) {

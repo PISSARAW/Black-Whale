@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { aspect } from '../geography'
+import { aspect } from '@black-whale/island-kit/geography'
 import { outerCities, type OuterCityPlan } from '../outerCities'
 import { outerCityLevel, outerDeckHeight, outerStreets, outerWorldPoint } from '../outerCityWorld'
 import {
@@ -14,7 +14,7 @@ import {
   type StreetLeg,
 } from '../outerStreetPlan'
 import { outerCityScene } from './sectors/outerCityScene'
-import { box, guideSign } from './props'
+import { box, guideSign } from '@black-whale/island-kit/three/props'
 import { batchOuterCity } from './outerCityBatches'
 import { groundHeight, worldPoint } from './terrainSurface'
 

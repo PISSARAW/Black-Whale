@@ -1,19 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createSweetHomeClock } from './sweetHomePresentation'
-import { createSweetHomeAnchors } from './sweetHomeAnchors'
-import { createSweetHomeAccentScene } from './sweetHomeAccentScene'
-import { createPreparationScene } from './preparationScene'
+import { createSweetHomeClock } from '@black-whale/clash/sweetHomePresentation'
+import { createSweetHomeAnchors } from '@black-whale/clash/sweetHomeAnchors'
+import { createSweetHomeAccentScene } from '@black-whale/clash/sweetHomeAccentScene'
+import { createPreparationScene } from '@black-whale/clash/preparationScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { defaultFightComfort } from './fightComfort'
-import { otherSide } from './frameData'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { otherSide } from '@black-whale/clash/frameData'
 import {
   createSweetHomeScenario,
   prepareSweetHomeContact,
   resolveSweetHomeContact,
   type SweetHomeScenario,
 } from '../../../ui-tests/fighting-sweet-home/scenarios'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 function setup() {
   let comfort = defaultFightComfort(),

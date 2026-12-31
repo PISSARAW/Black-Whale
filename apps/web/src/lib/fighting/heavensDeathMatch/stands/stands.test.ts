@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { PIT, TIERS, tierTop, tierZ } from '../../heavensArenaLayout'
+import { PIT, TIERS, tierTop, tierZ } from '@black-whale/clash/heavensArenaLayout'
 import {
   NO_DAMAGE,
   advanceDamage,
   damageFromBlast,
   damagedGroundY,
   visibilityThroughSmoke,
-} from './damage'
+} from '@black-whale/clash/heavensDeathMatch/stands/damage'
 import {
   BALCONY,
   EXITS,
@@ -15,7 +15,7 @@ import {
   landingSurface,
   railBetween,
   surfacesAt,
-} from './geometry'
+} from '@black-whale/clash/heavensDeathMatch/stands/geometry'
 import {
   CHROLLO_MOVES,
   HISOKA_MOVES,
@@ -23,7 +23,7 @@ import {
   arenaGraph,
   findPath,
   nearestExitRoute,
-} from './navigation'
+} from '@black-whale/clash/heavensDeathMatch/stands/navigation'
 
 describe('playable stands', () => {
   it('walks on the ring, the pit, the rows and the aisle stairs', () => {

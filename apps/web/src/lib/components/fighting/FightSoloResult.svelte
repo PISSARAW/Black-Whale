@@ -2,9 +2,9 @@
   import { resultQuery } from '$lib/seo/appCard'
   import ResultShare from '$lib/components/ResultShare.svelte'
   import { link } from '$lib/i18n'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import FightSocial from './FightSocial.svelte'
-  import { SOLO_ROUTES, encounterIds } from '$lib/fighting/solo/catalogue'
+  import { SOLO_ROUTES, encounterIds } from '@black-whale/clash/solo/catalogue'
   import type { SoloController } from '$lib/fighting/solo/controller'
   export let controller: SoloController
   export let language: 'fr' | 'en'

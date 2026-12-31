@@ -44,11 +44,8 @@ export function generateAIOperations(
   charactersInFaction: readonly string[],
   options: StrategyAIOptions = {},
 ): ProposedWorldEvent[] {
-  const random = options.random ?? Math.random
-  const moveChance = Math.min(1, Math.max(0, options.moveChance ?? 0.5))
-  const destinationIds = [...new Set(options.destinationIds ?? [])].filter(
-    (id) => state.entities[id]?.kind === 'LOCATION',
-  )
+  const { random, moveChance } = movementOptions(options)
+  const destinationIds = validDestinations(state, options.destinationIds)
   if (destinationIds.length === 0) return []
 
   const operations: ProposedWorldEvent[] = []
@@ -60,10 +57,7 @@ export function generateAIOperations(
     const current = state.presences[entity.id]
     if (!current || random() >= moveChance) continue
 
-    const choices = destinationIds.filter((id) => id !== current.locationId)
-    if (choices.length === 0) continue
-    const roll = random()
-    const destination = choices[Math.min(choices.length - 1, Math.floor(roll * choices.length))]
+    const destination = chooseDestination(destinationIds, current.locationId, random)
     // The index is clamped to the array, so this only guards the type — but a
     // move with no destination is worth skipping rather than asserting away.
     if (destination === undefined) continue
@@ -74,12 +68,7 @@ export function generateAIOperations(
         presence: {
           entity: { id: entity.id, kind: entity.kind } satisfies EntityRef,
           locationId: destination,
-          precision:
-            options.destinationTypes?.[destination] === 'TIER'
-              ? 'TIER'
-              : options.destinationTypes?.[destination] === 'ZONE'
-                ? 'ZONE'
-                : 'EXACT_ROOM',
+          precision: destinationPrecision(options.destinationTypes?.[destination]),
           certainty: 'CONFIRMED',
         },
       },
@@ -87,4 +76,29 @@ export function generateAIOperations(
   }
 
   return operations
+}
+
+function movementOptions(options: StrategyAIOptions) {
+  return {
+    random: options.random ?? Math.random,
+    moveChance: Math.min(1, Math.max(0, options.moveChance ?? 0.5)),
+  }
+}
+
+function validDestinations(state: WorldState, ids: readonly string[] = []) {
+  return [...new Set(ids)].filter((id) => state.entities[id]?.kind === 'LOCATION')
+}
+
+function chooseDestination(
+  ids: readonly string[],
+  current: string | undefined,
+  random: () => number,
+) {
+  const choices = ids.filter((id) => id !== current)
+  if (choices.length === 0) return undefined
+  return choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))]
+}
+
+function destinationPrecision(type?: string) {
+  return type === 'TIER' || type === 'ZONE' ? type : 'EXACT_ROOM'
 }

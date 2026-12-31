@@ -1,6 +1,6 @@
 import { NEN_PRESENTATION } from '@black-whale/nen-engine'
-import { soundedFrom } from '$lib/audio/space'
-import { withHatsuAudioGraph, type Graph } from '$lib/audio/ambient/mixer'
+import { soundedFrom } from '@black-whale/scene-kit/audio/space'
+import { withHatsuAudioGraph, type Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
 import {
   chainRings,
   foldPaper,
@@ -10,19 +10,22 @@ import {
   tearAPage,
   wakeTheMachine,
 } from '$lib/audio/hatsuSounds'
-import { rush, startsAt, swept } from '$lib/audio/hatsu/synth'
-import type { FightState, MoveSlot } from '../types'
-import type { FightSoundEvent, FightSoundKind } from './events'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
+import type { FightState, MoveSlot } from '@black-whale/clash/types'
+import type { FightSoundEvent, FightSoundKind } from '@black-whale/clash/audio/events'
 import { playFightHatsu } from './hatsu'
 import { fightCueMix } from './cueMix'
-import type { FightMix } from './mixer'
+import type { FightMix } from '@black-whale/clash/audio/mixer'
 import { FIGHTER_SOUNDS } from './profiles'
-import { combatPressure } from './stages'
-import { isKurapikaGoldenHeavy, kurapikaGoldenHeavyAudioAccent } from '../kurapikaGoldenHeavyImpact'
-import { fightImpactPunctuation } from '../fightImpactPunctuation'
+import { combatPressure } from '@black-whale/clash/audio/stages'
+import {
+  isKurapikaGoldenHeavy,
+  kurapikaGoldenHeavyAudioAccent,
+} from '@black-whale/clash/kurapikaGoldenHeavyImpact'
+import { fightImpactPunctuation } from '@black-whale/clash/fightImpactPunctuation'
 import { breath, fighterMotif, floorContact, heartbeat, materialStrike, watchTick } from './voices'
 import { bodyContact, moveMaterial, weaponMovement } from './physicalFoley'
-import { footFoley } from './footFoley'
+import { footFoley } from '@black-whale/clash/audio/footFoley'
 import {
   projectileImpactFoley,
   projectileInterceptionFoley,

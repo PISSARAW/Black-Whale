@@ -5,12 +5,12 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from '../../src/lib/fighting/engine'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
-import { withKameos } from '../../src/lib/fighting/kameos/state'
-import { nenStatus } from '../../src/lib/fighting/nen'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import { nenStatus } from '@black-whale/clash/nen'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FightStageId } from '@black-whale/clash/stages'
 import type { Portrait } from './portraitCamera'
 import {
   EMPTY_INPUT,
@@ -20,7 +20,7 @@ import {
   type FighterId,
   type MoveAction,
   type MoveSlot,
-} from '../../src/lib/fighting/types'
+} from '@black-whale/clash/types'
 
 export interface Beat {
   at: number

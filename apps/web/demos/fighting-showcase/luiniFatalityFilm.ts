@@ -1,10 +1,11 @@
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { beginFight, createFight } from '../../src/lib/fighting/engine'
-import { luiniAnchor, luiniDestination } from '../../src/lib/fighting/luiniSpatial'
-import { interactWithPreparation } from '../../src/lib/fighting/preparationSimulation'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { luiniAnchor, luiniDestination } from '@black-whale/clash/luiniSpatial'
+import { interactWithPreparation } from '@black-whale/clash/preparationSimulation'
 import { LUINI_TIMING } from '../../src/lib/fighting/victory/luiniTrack'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function passages(f: ContinuousDirector, side: FightSide) {
   const loser = side === 'player' ? 'opponent' : 'player'
@@ -39,13 +40,11 @@ function passages(f: ContinuousDirector, side: FightSide) {
 export function createLuiniFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'hinrigh',
-    stageId = options.stageId ?? 'whale-hold'
-  const loser = side === 'player' ? 'opponent' : 'player'
-  const player = side === 'player' ? 'luini' : target,
-    opponent = side === 'player' ? target : 'luini'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('luini', options, {
+    target: 'hinrigh',
+    stageId: 'whale-hold',
+  })
   f.cut({
     player,
     opponent,
@@ -78,11 +77,7 @@ export function createLuiniFilm(
   }
   f.advance()
   const proof = passages(f, side)
-  for (let i = 0; f.state.phase === 'fighting' && i < 60; i++) {
-    f.until(() => f.free(side) && f.free(loser), 300)
-    f.close(side, 5)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 60, gap: 5, wait: 300 })
   const physicalKnockout = f.state.winner === side && f.state[loser].health === 0
   if (!Object.values(proof).every(Boolean) || !physicalKnockout)
     throw new Error(

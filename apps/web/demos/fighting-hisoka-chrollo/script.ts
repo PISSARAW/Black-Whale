@@ -1,9 +1,9 @@
 import { Shot } from '../fighting-chrollo-intro/reel'
 import { split } from '../fighting-chrollo-intro/script'
 import type { BuiltSegment } from '../fighting-chrollo-intro/hero'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FightStageId } from '@black-whale/clash/stages'
 import { act, recover, until } from './passages'
-import { performArsenalCommand } from '../../src/lib/fighting/retrospectiveArsenal'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { brawl } from './brawl'
 
 /**

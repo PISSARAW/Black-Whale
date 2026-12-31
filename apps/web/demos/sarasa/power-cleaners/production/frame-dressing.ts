@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import { humanHandRig } from '$lib/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { group, material, oval, torus } from '../models/geometry'
 import { cleaners, makeCleaner, makeWitness } from '../models/heroes'
 import {

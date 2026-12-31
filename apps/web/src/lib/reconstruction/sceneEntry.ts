@@ -1,6 +1,6 @@
 import { spaceForLocation, type Ship } from '$lib/tour/blueprint'
 import { polygonArea } from '$lib/tour/geometry'
-import type { Space } from '$lib/tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 /**
  * The room in which an event should open in the living reconstruction.

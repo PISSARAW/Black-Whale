@@ -6,13 +6,16 @@ import {
   performMove,
   performThrow,
   tickFight,
-} from '../engine'
-import { selectThrowPerformance } from './selection'
-import { createChrolloBook } from '../chrolloBook'
-import { FUTURE_PREPARATION_FRAMES } from '../parallelFutureTypes'
-import { copyHistoricalObject, stampHistoricalPuppet } from '../chrolloHistoricalObjects'
-import { performArsenalCommand } from '../retrospectiveArsenal'
-import { EMPTY_INPUT, type FightState } from '../types'
+} from '@black-whale/clash/engine'
+import { selectThrowPerformance } from '@black-whale/clash/throws/selection'
+import { createChrolloBook } from '@black-whale/clash/chrolloBook'
+import { FUTURE_PREPARATION_FRAMES } from '@black-whale/clash/parallelFutureTypes'
+import {
+  copyHistoricalObject,
+  stampHistoricalPuppet,
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function advance(state: FightState, frames: number) {
   for (let i = 0; i < frames; i++)

@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAttack, performThrow, tickFight } from './engine'
-import { fightReplayHash } from './fightReplayHash'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT } from './types'
-import type { AttackKind, FightInput, FightMode, FightSide, FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAttack,
+  performThrow,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import type {
+  AttackKind,
+  FightInput,
+  FightMode,
+  FightSide,
+  FightState,
+} from '@black-whale/clash/types'
 
 // Characterization of the duel engine (KAMEOS.md, lot 0). These hashes freeze the
 // observable behaviour of tickFight under the current combat rules.

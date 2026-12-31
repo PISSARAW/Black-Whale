@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
 import { ClashPvpRegistry } from '$lib/server/clashPvp'
-import { createFightEnvironment } from '../fightEnvironment'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { createPvpClient, decodePvpView } from './client'
 import { PVP_RULESET, pvpSessionKey, type PvpView } from './types'
-import { encodeFightSnapshot } from '../fightReplaySnapshot'
-import { fightReplayHash } from '../fightReplayHash'
+import { encodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 
 async function connection() {
   let now = 1000,

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { doriasTrailTrees } from '../doriasTrailDetails'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { worldPoint } from './terrainSurface'
 
 const foliage = ['#495337', '#5b653d', '#63633c', '#505e41']

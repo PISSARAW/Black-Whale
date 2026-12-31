@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
 import { executeReplayPacket } from './fightReplayCommands'
-import { panelReplayCommand } from './fightReplayPanels'
-import { fightReplayHash } from './fightReplayHash'
-import type { FightState } from './types'
-import type { ArsenalActionId } from './retrospectiveTypes'
-import type { ReplayPacket } from './fightReplayTypes'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import type { FightState } from '@black-whale/clash/types'
+import type { ArsenalActionId } from '@black-whale/clash/retrospectiveTypes'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 describe('self-manipulation is a simulated mission in full replays', () => {
   it('replays the actual pin, phone, aura budget, autonomous kicks and aftermath without rewriting HP', () => {

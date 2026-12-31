@@ -1,6 +1,9 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { buildSupporting, type CastModel } from './cast/castModel'
+import {
+  buildSupporting,
+  type CastModel,
+} from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { cleanRangers } from './cast/cleanRangers'
 
 const { smoothstep } = THREE.MathUtils

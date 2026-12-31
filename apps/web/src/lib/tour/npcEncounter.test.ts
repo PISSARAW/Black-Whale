@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { Group, Vector3 } from 'three'
 import { Encounter, clearView, type EncounterScene } from './npcEncounter'
 import { createLocomotion, step } from './humanSceneCarry'
-import type { Structure, WallSegment } from './types'
+import type { Structure, WallSegment } from '@black-whale/scene-kit/tour/types'
 
 const wall: WallSegment = { spaceId: 'hall', start: [-1, 1], end: [1, 1] }
 const scene: EncounterScene = { room: 'hall', plan: { walls: [], structures: [] }, extras: [] }

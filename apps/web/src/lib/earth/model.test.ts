@@ -11,13 +11,8 @@ import { catalogue } from './catalogue.server'
 import { positionBasis } from './provenance'
 import { port } from './journey/port'
 import { climate } from './ground/daylight'
-import {
-  planet,
-  scenarios,
-  sphereModel,
-  humanKm,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
-import { toLake } from '../../../../../packages/canon-compiler/src/geography/atlas/world'
+import { planet, scenarios, sphereModel, humanKm } from '@black-whale/canon-compiler/atlas/planet'
+import { toLake } from '@black-whale/canon-compiler/atlas/world'
 describe('Hunter Earth model audit', () => {
   it('exposes the offshore limit and relay only after departure', () => {
     for (const cap of [344, 358, 359]) {

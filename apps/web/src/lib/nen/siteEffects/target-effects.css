@@ -1,0 +1,394 @@
+:global(.hatsu-texture-surprise) {
+  position: relative !important;
+  background: repeating-linear-gradient(
+    calc(35deg + var(--texture-index) * 18deg),
+    color-mix(in srgb, var(--hatsu, #d98fc4) 18%, #18222b) 0 8px,
+    #25323a 9px 14px
+  ) !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 0 0 1px #d98fc488 !important;
+}
+:global(.hatsu-texture-surprise > *) {
+  visibility: hidden !important;
+}
+:global(.hatsu-texture-surprise)::after {
+  content: attr(data-hatsu-forgery);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f2e9ef;
+  font: 700 0.62rem/1.2 monospace;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+:global(.hatsu-full-efficiency) {
+  outline: 1px solid #ef334088 !important;
+  box-shadow: 0 0 24px #ef334022 !important;
+}
+:global(.hatsu-aura-drained) {
+  filter: grayscale(1) brightness(0.38) !important;
+  box-shadow: inset 0 0 20px #d7dce244 !important;
+}
+:global(.hatsu-chain-jailed) {
+  filter: grayscale(1) !important;
+  box-shadow:
+    0 0 0 3px #c9ced6,
+    inset 0 0 25px #c9ced666 !important;
+}
+:global(.hatsu-invalid-chain-target) {
+  animation: fatal-vow 0.8s ease-out !important;
+}
+:global(.hatsu-dowsing-found) {
+  outline: 1px solid #8ecae6 !important;
+}
+:global(.hatsu-dowsing-alert) {
+  outline: 2px dashed #ff9d7a !important;
+  filter: contrast(1.2) !important;
+}
+:global(.hatsu-reinforced) {
+  position: relative !important;
+  box-shadow:
+    inset 0 0 calc(8px * var(--reinforcement)) color-mix(in srgb, #f0b429 10%, transparent),
+    0 0 0 calc(1px * var(--reinforcement)) #f0b42955 !important;
+  transform: scale(calc(1 + var(--reinforcement) * 0.012)) !important;
+}
+:global(.hatsu-erigeron-grown) {
+  transform-origin: center !important;
+  transition:
+    transform 0.45s,
+    filter 0.45s !important;
+}
+:global(.hatsu-passenger) {
+  box-shadow: inset 0 -2px #f2a65a !important;
+}
+:global(.hatsu-little-eye-host) {
+  outline: 1px dashed #55c2ff !important;
+  filter: saturate(1.2) !important;
+}
+:global(.hatsu-cross-blue) {
+  outline: 2px solid #5ba8ff !important;
+}
+:global(.hatsu-cross-warning) {
+  box-shadow: inset 0 0 0 3px #f0c94d !important;
+}
+:global(.hatsu-cross-restrained) {
+  clip-path: inset(0 round 0.2rem) !important;
+  filter: grayscale(0.65) !important;
+}
+:global(.hatsu-cross-expelled) {
+  transition:
+    transform 0.6s,
+    opacity 0.5s !important;
+}
+:global(.hatsu-beyond-cursed) {
+  box-shadow: inset 0 0 20px #9d65d033 !important;
+}
+:global(.hatsu-sacrifice-carrier) {
+  outline: 1px dashed #9d65d0 !important;
+}
+:global(.hatsu-sacrifice-dead) {
+  animation: sacrifice-death 0.8s forwards !important;
+}
+:global(.hatsu-curse-triggered) {
+  animation: curse-trigger 1.4s forwards !important;
+}
+:global(.hatsu-air-blown) {
+  filter: blur(0.3px) !important;
+}
+:global(.hatsu-secret-window) {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 15px #ffffff,
+    0 0 30px #ffffffaa !important;
+}
+:global(.hatsu-future-afterimage) {
+  box-shadow:
+    8px 0 #7dd3fc33,
+    -8px 0 #b36bff33 !important;
+}
+:global(.hatsu-camilla-killer) {
+  outline: 1px solid #ff8fab !important;
+}
+:global(.hatsu-cat-crushed) {
+  animation: cat-crush 1s forwards !important;
+}
+:global(.hatsu-culdcept-drained) {
+  filter: grayscale(0.8) brightness(0.55) !important;
+}
+:global(.hatsu-baton-inherited) {
+  box-shadow:
+    0 0 0 2px #ffd166,
+    0 0 20px #ffd16655 !important;
+}
+:global(.hatsu-soul-transferred) {
+  filter: hue-rotate(120deg) !important;
+}
+:global(body.hatsu-portal-exhausted main) {
+  filter: brightness(0.55) saturate(0.55);
+  transform: scale(0.985);
+  transition:
+    filter 0.6s,
+    transform 0.6s;
+}
+:global(body.hatsu-haiku-weather main) {
+  filter: sepia(0.18) saturate(1.15);
+  animation: haiku-weather 5s ease-in-out infinite;
+}
+:global(body.hatsu-haiku-weather main::before) {
+  content: '俳';
+  position: fixed;
+  z-index: 70;
+  right: 8vw;
+  top: 18vh;
+  color: #e7c87325;
+  font: 12rem/1 serif;
+  pointer-events: none;
+}
+:global(.hatsu-restored) {
+  filter: saturate(1.2) brightness(1.08) !important;
+  box-shadow:
+    0 0 0 1px #f3b6d288,
+    0 0 35px #f3b6d222 !important;
+  animation: restore-pulse 1.2s ease-out;
+}
+:global(.hatsu-transformed-body) {
+  transform: scale(0.72) !important;
+  transform-origin: center !important;
+  border-radius: 45% !important;
+  filter: saturate(0.65) !important;
+}
+:global(body.hatsu-rhythm main) {
+  animation: site-rhythm 1.2s ease-in-out infinite;
+}
+:global(.hatsu-rhythm-hit) {
+  animation: rhythm-hit 0.6s ease-in-out infinite alternate !important;
+}
+/*
+ * The sphere is conjured, then it chases: four passes, each one heavier than
+ * the last, driven from the technique. This class used to crush the target
+ * flat on the first frame with `transform: … !important`, which both ended
+ * the chase before it started and overrode every pass the chase applied.
+ * Shadow and weight belong here; the descent belongs to the technique.
+ */
+:global(.hatsu-jupiter-impact) {
+  position: relative !important;
+  transition:
+    max-height 0.45s,
+    opacity 0.5s,
+    transform 0.45s cubic-bezier(0.3, 0.9, 0.2, 1) !important;
+  box-shadow: 0 -14px 28px -6px #d9935b88 !important;
+  filter: brightness(0.72) !important;
+}
+:global(.hatsu-model) {
+  outline: 1px dashed #a889c8 !important;
+}
+:global(.hatsu-metamorphosen) {
+  position: relative !important;
+  box-shadow: 0 0 30px #a889c844 !important;
+  outline: 1px solid #a889c8 !important;
+}
+/* The form it took, named on it — the copy has to be legible as a copy. */
+:global(.hatsu-metamorphosen)::after {
+  content: attr(data-hatsu-forgery);
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  padding: 0.1rem 0.35rem;
+  background: #a889c8;
+  color: #120c19;
+  font: 700 0.55rem/1.4 monospace;
+}
+/* Hanzo's double goes through matter: what it crossed opens for a moment. */
+:global(.hatsu-phased-through) {
+  animation: phase-through 0.9s ease-out !important;
+}
+:global(.hatsu-curse-victim) {
+  box-shadow: 0 0 0 2px #9d65d066 !important;
+}
+:global(.hatsu-stolen) {
+  filter: grayscale(1) !important;
+}
+:global(.hatsu-bookmarked) {
+  outline: 2px solid #9c7ac4 !important;
+  background: #0c1420f2 !important;
+}
+:global(.hatsu-devoured) {
+  color: transparent !important;
+  text-shadow: 0 0 9px #78b6c9 !important;
+  background: repeating-radial-gradient(
+    circle at 30% 50%,
+    transparent 0 5px,
+    #061018 6px 10px
+  ) !important;
+}
+:global(.hatsu-devoured *) {
+  opacity: 0.12 !important;
+}
+:global(.hatsu-teleport-source) {
+  outline: 1px dashed #7dd4d0 !important;
+}
+:global(.hatsu-sun-mark) {
+  box-shadow: inset 0 0 35px #ffb34755 !important;
+}
+:global(.hatsu-moon-mark) {
+  box-shadow: inset 0 0 35px #8590df55 !important;
+}
+:global(.hatsu-polarity-detonate) {
+  animation: polarity-detonate 0.7s ease-out forwards !important;
+}
+:global(.hatsu-stamped)::after {
+  content: '人';
+  position: absolute;
+  color: #cf6d62;
+  font: 1rem/1 monospace;
+}
+/* The puppets an order will actually reach, and the only tell that says so. */
+:global(.hatsu-puppet-locked) {
+  outline: 2px solid #e5484d !important;
+  outline-offset: 2px;
+}
+:global(.hatsu-left-hand) {
+  outline: 2px solid #f0c0dc !important;
+}
+:global(.hatsu-right-hand) {
+  outline: 2px solid #8aa9ce !important;
+}
+/*
+ * The copy is a real duplicate of the clicked node, so nothing but its own
+ * frozen inline styles applies to it. These few rules are what make it
+ * findable: it peels off the original, keeps the pinned box, and carries the
+ * faint aura ring that is the only way to tell a Gallery Fake from the thing
+ * it copied.
+ */
+:global(.hatsu-gallery-fake) {
+  animation: gallery-fake-arrive 0.28s ease-out !important;
+  outline: 1px solid #a7c8c5 !important;
+  box-shadow:
+    0 0 0 4px #a7c8c526,
+    0 18px 40px #0412146b !important;
+  overflow: hidden !important;
+  user-select: none !important;
+}
+:global(.hatsu-gallery-fake.hatsu-gallery-corpse) {
+  filter: grayscale(0.7) brightness(0.85) !important;
+}
+:global(.hatsu-gallery-original) {
+  outline: 1px dashed #a7c8c580 !important;
+}
+:global(.hatsu-antenna) {
+  box-shadow: 0 -8px 0 -6px #7f92b8 !important;
+}
+:global(.hatsu-bullet-hit) {
+  box-shadow: inset 0 0 20px #e6ad5733 !important;
+}
+:global(.hatsu-sleeping-body) {
+  filter: grayscale(0.8) brightness(0.55) !important;
+}
+:global(.hatsu-animated-object) {
+  position: relative !important;
+  animation: animated-object 1.5s ease-in-out infinite !important;
+}
+:global(.hatsu-needle-puppet) {
+  filter: saturate(0.2) contrast(1.25) !important;
+  transition: transform 0.25s ease-out !important;
+}
+:global(.hatsu-paper-observed) {
+  outline: 1px dashed #efb9c8 !important;
+}
+:global(.hatsu-remote-punched) {
+  animation: remote-punch 0.55s ease-out !important;
+}
+:global(.hatsu-stitch-edge) {
+  border-bottom: 2px dashed #dd77b7 !important;
+}
+:global(.hatsu-stitched) {
+  border-color: #dd77b7 !important;
+  box-shadow: inset 0 -2px #dd77b766 !important;
+}
+:global(body.hatsu-melody main) {
+  animation: melody-breathe 3s ease-in-out infinite;
+}
+:global(.hatsu-note) {
+  outline: 1px solid #70c6d766 !important;
+}
+:global(.hatsu-infected) {
+  position: relative !important;
+  box-shadow: inset 0 0 0 1px #d94f6866 !important;
+}
+:global(.hatsu-infected)::after {
+  content: 'LV ' attr(data-hatsu-level);
+  position: absolute;
+  z-index: 4;
+  right: 0.25rem;
+  top: 0.25rem;
+  color: #ff8a9b;
+  font: 700 0.45rem/1 monospace;
+}
+:global(.hatsu-cyclotron-release) {
+  animation: cyclotron-release 0.65s ease-out !important;
+}
+:global(.hatsu-studied) {
+  outline: 1px dotted #7bb66c !important;
+}
+:global(.hatsu-predated) {
+  opacity: 0.1 !important;
+  filter: grayscale(1) !important;
+  transform: scale(0.85) !important;
+}
+:global(.hatsu-staff-pinned) {
+  box-shadow: inset 4px 0 #d5a94f !important;
+}
+:global(body.hatsu-no-sight main) {
+  filter: blur(12px) brightness(0.2) !important;
+}
+:global(body.hatsu-no-hearing main) {
+  animation: none !important;
+  filter: grayscale(1) contrast(0.8);
+}
+:global(body.hatsu-no-speech main :is(input, textarea, button):not([data-hatsu-pass])) {
+  pointer-events: none !important;
+  opacity: 0.35 !important;
+}
+:global(.hatsu-suspect) {
+  outline: 1px dashed #8765aa !important;
+}
+:global(.hatsu-snake-victim) {
+  animation: snake-drain 1.2s ease-out forwards !important;
+}
+:global(.hatsu-zetsu-test) {
+  box-shadow: inset 0 0 0 2px #8fe3f0 !important;
+}
+:global(.hatsu-training-hit) {
+  animation: training-hit 0.7s ease-out !important;
+}
+:global(.hatsu-zetsu-broken) {
+  box-shadow: inset 0 0 25px #ef5b5b66 !important;
+}
+:global(.hatsu-serpent-bound) {
+  transform: scaleX(0.72) !important;
+  filter: hue-rotate(35deg) !important;
+  box-shadow:
+    inset 14px 0 #86c98a44,
+    inset -14px 0 #86c98a44 !important;
+}
+:global(.hatsu-bird-dispatched) {
+  outline: 1px dotted #b9d8e8 !important;
+}
+:global(.hatsu-relay-cargo)::after {
+  content: 'RELAY ' attr(data-hatsu-level);
+  position: absolute;
+  color: #e2b86e;
+  font: 700 0.45rem monospace;
+}
+:global(.hatsu-curse-prepared) {
+  box-shadow: inset 0 0 0 2px #a04f6855 !important;
+}
+:global(.hatsu-postmortem-drain) {
+  animation: postmortem-drain 3s ease-in forwards !important;
+}
+:global(.hatsu-holy-healed) {
+  outline: 2px solid #d9f1df !important;
+}

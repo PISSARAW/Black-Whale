@@ -2,7 +2,7 @@
 import { ceilingOf, type Ship } from './blueprint'
 import { OWL_FILM_SECONDS, OWL_SECONDS } from './cast/kinds'
 import type { DoorOptions, Doors, TourCastResult, TourReport, TourWorld } from './cast/types'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 /** Eye height inside a room, for the remote eye's camera. */
 export function eyeHeightIn(space: Space, ship: Ship): number {

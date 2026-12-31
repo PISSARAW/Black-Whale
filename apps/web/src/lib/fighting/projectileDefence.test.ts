@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, opponentAttack, performMove, tickFight } from './engine'
-import { readCounterplay } from './fightCounterplay'
-import { moveCounterplayOpponent } from './counterplayOpponent'
-import { PROJECTILE_BURST_GAP } from './projectileDefence'
-import { styleReactionFrames } from './styleMobility'
-import { EMPTY_INPUT, type FightProjectile, type FightState, type FighterId } from './types'
+import {
+  beginFight,
+  createFight,
+  opponentAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { readCounterplay } from '@black-whale/clash/fightCounterplay'
+import { moveCounterplayOpponent } from '@black-whale/clash/counterplayOpponent'
+import { PROJECTILE_BURST_GAP } from '@black-whale/clash/projectileDefence'
+import { styleReactionFrames } from '@black-whale/clash/styleMobility'
+import {
+  EMPTY_INPUT,
+  type FightProjectile,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId = 'hisoka'): FightState {
   const base = beginFight(createFight('franklin', id, { mode: 'versus-ai', formatId: 'knockout' }))

@@ -29,7 +29,7 @@ import {
   unspoolWire,
   wakeTheMachine,
 } from '$lib/audio/hatsuSounds'
-import { soundedFrom } from '$lib/audio/space'
+import { soundedFrom } from '@black-whale/scene-kit/audio/space'
 import type { BodyKind } from './bodyKinds'
 import type { Reach } from './cast'
 import { placeOfReach } from './soundPlace'

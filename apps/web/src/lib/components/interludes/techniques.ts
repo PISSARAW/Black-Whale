@@ -1,8 +1,8 @@
 import { book } from './skillHunter'
 import * as T from 'three'
-import { catsName } from '../../tour/apparitionMangaObjectView'
-import { buildPainPackerModel } from '../../tour/painPackerModel'
-import { humanHandRig } from '../../tour/humanHandRig'
+import { catsName } from '@black-whale/scene-kit/tour/apparitionMangaObjectView'
+import { buildPainPackerModel } from '@black-whale/scene-kit/tour/painPackerModel'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { part, reach } from './encounters'
 import type { Actor } from './performances'
 

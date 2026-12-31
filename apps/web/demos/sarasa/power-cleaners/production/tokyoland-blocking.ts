@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { drawExpressionFace } from '$lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '$lib/tour/expressions/types'
-import { humanHandRig, type HumanHandPose } from '$lib/tour/humanHandRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { drawExpressionFace } from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { settleOn } from '../../../succession-opening/onirique/contact'
 import {
   FPS,

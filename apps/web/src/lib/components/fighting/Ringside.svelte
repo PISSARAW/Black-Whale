@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import type { FightState } from '$lib/fighting/types'
-  import { fighterAuraColour } from '$lib/fighting/auraColours'
+  import type { FightState } from '@black-whale/clash/types'
+  import { fighterAuraColour } from '@black-whale/clash/auraColours'
   import { base } from '$app/paths'
   import FightRosterPortrait from './FightRosterPortrait.svelte'
   export let state: FightState

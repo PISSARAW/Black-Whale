@@ -1,11 +1,12 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { commandMary } from '../../src/lib/fighting/bloodyMaryAction'
-import { performAuraAttack } from '../../src/lib/fighting/engine'
-import { maryState, MARY_SLAM_NOTICE } from '../../src/lib/fighting/bloodyMary'
-import { maryHasInfusion } from '../../src/lib/fighting/bloodyMaryEquipment'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import { maryState, MARY_SLAM_NOTICE } from '@black-whale/clash/bloodyMary'
+import { maryHasInfusion } from '@black-whale/clash/bloodyMaryEquipment'
 import { ZAKURO_TIMING } from '../../src/lib/fighting/victory/zakuroPose'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function captureSlam(f: ContinuousDirector, side: FightSide) {
   const other = side === 'player' ? 'opponent' : 'player'
@@ -25,14 +26,14 @@ function captureSlam(f: ContinuousDirector, side: FightSide) {
 export function createZakuroFilm(
   options: { target?: FighterId; side?: FightSide; stageId?: FightStageId } = {},
 ) {
-  const f = new ContinuousDirector(),
-    side = options.side ?? 'player'
-  const target = options.target ?? 'luini',
-    stageId = options.stageId ?? 'whale-hold'
-  const loser = side === 'player' ? 'opponent' : 'player'
+  const f = new ContinuousDirector()
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('zakuro', options, {
+    target: 'luini',
+    stageId: 'whale-hold',
+  })
   f.cut({
-    player: side === 'player' ? 'zakuro' : target,
-    opponent: side === 'player' ? target : 'zakuro',
+    player,
+    opponent,
     stageId,
     gap: 8,
     title: 'ZAKURO',
@@ -41,57 +42,69 @@ export function createZakuroFilm(
     ren: false,
   })
   f.advance()
-  const equipped = maryHasInfusion(f.state[side]),
-    initial = f.state[side].health
-  f.state = commandMary({ state: f.state, side, command: 'bleed' }, performAuraAttack)
-  f.advance()
-  const ownWound = (f.state[side].openWounds ?? 0) > 0 && f.state[side].health < initial
-  const victimHealth = f.state[loser].health
-  f.move(side, 'downSpecial')
-  f.advance(36)
-  const scouts = maryState(f.state[side]).drops.length === 3
-  const harmlessScouts = f.state[loser].health === victimHealth
-  f.move(side, 'backSpecial')
-  f.until(() => maryState(f.state[side]).drops.length === 0, 300)
-  const returned = maryState(f.state[side]).available === 6
-  const slamDamage = captureSlam(f, side)
-  for (
-    let i = 0;
-    f.state.phase === 'fighting' && f.state[loser].health > slamDamage && i < 90;
-    i++
-  ) {
-    f.until(() => f.free(side) && f.free(loser), 300)
-    f.close(side, 5)
-    f.hit(side, f.state[loser].health > 32 ? 'standingHeavy' : 'standingLight')
+  function dispatchScouts() {
+    const equipped = maryHasInfusion(f.state[side]),
+      initial = f.state[side].health
+    f.state = commandMary({ state: f.state, side, command: 'bleed' }, performAuraAttack)
+    f.advance()
+    const ownWound = (f.state[side].openWounds ?? 0) > 0 && f.state[side].health < initial
+    const victimHealth = f.state[loser].health
+    f.move(side, 'downSpecial')
+    f.advance(36)
+    const scouts = maryState(f.state[side]).drops.length === 3
+    const harmlessScouts = f.state[loser].health === victimHealth
+    f.move(side, 'backSpecial')
+    f.until(() => maryState(f.state[side]).drops.length === 0, 300)
+    const returned = maryState(f.state[side]).available === 6
+
+    return { equipped, initial, ownWound, scouts, harmlessScouts, returned }
   }
-  if (f.state.phase === 'fighting') captureSlam(f, side)
+  const { equipped, initial, ownWound, scouts, harmlessScouts, returned } = dispatchScouts()
+  function finishWithSlam() {
+    const slamDamage = captureSlam(f, side)
+    for (
+      let i = 0;
+      f.state.phase === 'fighting' && f.state[loser].health > slamDamage && i < 90;
+      i++
+    ) {
+      f.until(() => f.free(side) && f.free(loser), 300)
+      f.close(side, 5)
+      f.hit(side, f.state[loser].health > 32 ? 'standingHeavy' : 'standingLight')
+    }
+    if (f.state.phase === 'fighting') captureSlam(f, side)
+    return slamDamage
+  }
+  const slamDamage = finishWithSlam()
   const noHealing = f.state[side].health === initial - 2
-  if (
-    !equipped ||
-    !ownWound ||
-    !scouts ||
-    !harmlessScouts ||
-    !returned ||
-    !noHealing ||
-    f.state.winner !== side ||
-    f.state[loser].health !== 0
-  )
-    throw new Error(
-      JSON.stringify({
-        equipped,
-        ownWound,
-        scouts,
-        harmlessScouts,
-        returned,
-        noHealing,
-        winner: f.state.winner,
-        health: f.state[loser].health,
-        ownHealth: f.state[side].health,
-        initial,
-        phase: f.state.phase,
-        impact: f.state.impact,
-      }),
+  function requireBloodVerdict() {
+    if (
+      !equipped ||
+      !ownWound ||
+      !scouts ||
+      !harmlessScouts ||
+      !returned ||
+      !noHealing ||
+      f.state.winner !== side ||
+      f.state[loser].health !== 0
     )
+      throw new Error(
+        JSON.stringify({
+          equipped,
+          ownWound,
+          scouts,
+          harmlessScouts,
+          returned,
+          noHealing,
+          winner: f.state.winner,
+          health: f.state[loser].health,
+          ownHealth: f.state[side].health,
+          initial,
+          phase: f.state.phase,
+          impact: f.state.impact,
+        }),
+      )
+  }
+  requireBloodVerdict()
   return {
     state: f.state,
     report: {

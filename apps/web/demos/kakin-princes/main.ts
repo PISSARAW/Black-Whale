@@ -5,7 +5,13 @@ import { createDeckMaterials } from '../../src/lib/tour/deckMaterials'
 import { qualityProfile } from '../../src/lib/tour/quality'
 import { TierView } from '../../src/lib/tour/TierView'
 import { buildActor, buildBeast } from './cast'
-import { roomId, shots, type Actor, type Guardian, type Point } from './shots'
+import {
+  roomId,
+  shots,
+  type Actor,
+  type Guardian,
+  type Point,
+} from '../../src/lib/scenery/princes/shots'
 import { portraitTitle, titleCard, verticalTitle } from './titles'
 
 const vertical = new URLSearchParams(location.search).has('vertical')

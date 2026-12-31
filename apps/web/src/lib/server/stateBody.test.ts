@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildWorldTimeline, statesAt, type WorldTimeEvent } from '@black-whale/world-model'
 import { readDataFile } from './data-files'
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { bodyEvidence, bodyLabels } from './stateBody'
 
 const events = await readDataFile<WorldTimeEvent[]>('events/events.json')

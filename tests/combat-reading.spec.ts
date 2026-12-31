@@ -1,4 +1,5 @@
 import { expect, test } from 'playwright/test'
+import { openPage } from './helpers/open-page'
 import { PVP_RULESET } from '../apps/web/src/lib/fighting/pvp/types'
 
 const matchPath = '/fighting/pvp/api/matches'
@@ -23,13 +24,14 @@ for (const locale of ['en', 'fr'] as const) {
     baseURL,
   }) => {
     await context.addCookies([{ name: 'userSpoilerLimit', value: '359', url: baseURL! }])
-    await page.goto(prefix + '/fighting', { waitUntil: 'networkidle' })
+    await openPage(page, prefix + '/fighting')
+    await page.waitForLoadState('networkidle')
     for (const section of ['pvp', 'academy', 'replays']) {
       await expect(
         page.locator(`#main-content a[href="${prefix}/fighting/${section}"]`).first(),
       ).toBeVisible()
     }
-    await page.goto(prefix + '/fighting/academy')
+    await openPage(page, prefix + '/fighting/academy')
     await expect(page.locator('#academy-title')).toBeVisible()
     await expect(
       page.getByRole('button', { name: /attacher et rappeler|attach and recall/ }),
@@ -41,9 +43,9 @@ for (const locale of ['en', 'fr'] as const) {
     await expect(page.locator('option[value=kurapika]')).toBeAttached()
     await expect(page.locator('option[value=lynch]')).toHaveCount(0)
 
-    await page.goto(prefix + '/fighting/replays')
+    await openPage(page, prefix + '/fighting/replays')
     await expect(page.getByRole('heading', { name: /Salle des replays|Replay room/ })).toBeVisible()
-    await page.goto(prefix + '/fighting/pvp')
+    await openPage(page, prefix + '/fighting/pvp')
     await expect(page.locator('option[value=kurapika]').first()).toBeAttached()
     await expect(page.locator('option[value=lynch]')).toHaveCount(0)
     await expect(page.locator('option[value=morena]')).toHaveCount(0)
@@ -58,7 +60,7 @@ for (const locale of ['en', 'fr'] as const) {
     expect(hidden.status()).toBe(403)
     expect(await hidden.json()).toEqual({ error: 'READING_LIMIT' })
 
-    await page.goto(prefix + '/arena/pvp')
+    await openPage(page, prefix + '/arena/pvp')
     await expect(page.getByRole('heading', { name: /Duel privé|Private duel/ })).toBeVisible()
     expect((await page.request.post(prefix + '/arena/pvp/api/matches')).status()).toBe(201)
   })

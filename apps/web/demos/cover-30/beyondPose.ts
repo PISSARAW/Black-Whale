@@ -1,9 +1,9 @@
 import * as T from 'three'
-import { humanHandRig, smoothHumanHand } from '$lib/tour/humanHandRig'
-import { humanFootRig } from '$lib/tour/humanFootRig'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
-import type { HumanFigure } from '$lib/tour/humanFigure'
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
+import { humanHandRig, smoothHumanHand } from '@black-whale/scene-kit/tour/humanHandRig'
+import { humanFootRig } from '@black-whale/scene-kit/tour/humanFootRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import type { HumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 
 const strips = 30
 

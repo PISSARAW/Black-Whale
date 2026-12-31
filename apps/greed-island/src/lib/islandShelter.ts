@@ -1,5 +1,5 @@
-import type { Point } from './geography'
-import { inCavePassage } from './relativeTerrain'
+import type { Point } from '@black-whale/island-kit/geography'
+import { inCavePassage } from '@black-whale/island-kit/relativeTerrain'
 import { insideTrainingGallery } from './terrainModels'
 import { visitRoomAt } from './worldBuildings'
 

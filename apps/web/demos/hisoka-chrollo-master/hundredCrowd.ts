@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 import { smooth } from './motion'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 const palette = [0x505755, 0x625d56, 0x505c61, 0x615665, 0x45474b, 0x666858, 0x605456]
 const flesh = [0xaf8f72, 0xa87e65, 0xc6a188, 0x805f50, 0xc49b75]

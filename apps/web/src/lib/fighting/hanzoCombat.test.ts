@@ -1,18 +1,29 @@
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, performMove, tickFight } from './engine'
-import { canUseMovesetMove, moveForSlot } from './movesets'
-import { HANZO_PHYSICAL_POSES } from './keyPosesHanzoPhysical'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { sampleTimeline } from './keyPoseTimeline'
-import { hanzoAiSlots, moveHanzoOpponent } from './hanzoAi'
-import { bodyPlan, fightBodyMotion } from './fightBodyMotion'
-import { buildFightFigure } from './fighterFigure'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  performMove,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { canUseMovesetMove, moveForSlot } from '@black-whale/clash/movesets'
+import { HANZO_PHYSICAL_POSES } from '@black-whale/clash/keyPosesHanzoPhysical'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { hanzoAiSlots, moveHanzoOpponent } from '@black-whale/clash/hanzoAi'
+import { bodyPlan, fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import { boneSnapshot, physicalJoints, physicalViolations } from './physicalAuditTestKit'
-import { motionOf, steerFighter } from './fighterMovement'
-import { styleMobility, styleReactionFrames } from './styleMobility'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState, type MoveSlot } from './types'
+import { motionOf, steerFighter } from '@black-whale/clash/fighterMovement'
+import { styleMobility, styleReactionFrames } from '@black-whale/clash/styleMobility'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

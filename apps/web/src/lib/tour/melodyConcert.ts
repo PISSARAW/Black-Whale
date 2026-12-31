@@ -2,7 +2,7 @@ import fixture from '../../../../../data/ship/melody-concert.json'
 import type { Ship } from './blueprint'
 import { castInTour, type TourWorld } from './hatsu'
 import type { Post } from './cast/types'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { BANQUET_SERVICE, BANQUET_SPACE } from './banquetView'
 import { requestedConcertAudience } from './clashConcertAudience'
 

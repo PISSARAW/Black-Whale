@@ -1,9 +1,9 @@
 <script lang="ts">
   import FightHeldButton from './FightHeldButton.svelte'
   import FightNenGuide from './FightNenGuide.svelte'
-  import { enProfile } from '$lib/fighting/en/profiles'
+  import { enProfile } from '@black-whale/clash/en/profiles'
   import { enDescription } from '$lib/fighting/en/presentation'
-  import type { ArcadeFighter, FightInput } from '$lib/fighting/types'
+  import type { ArcadeFighter, FightInput } from '@black-whale/clash/types'
   export let fighter: ArcadeFighter | undefined = undefined
   export let language: 'fr' | 'en'
   export let onControl: (key: keyof FightInput, held: boolean) => void = () => {}

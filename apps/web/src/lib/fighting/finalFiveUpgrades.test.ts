@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { EMPTY_INPUT } from './types'
-import { SENSE_BITS } from './saiyuSenses'
-import { swearSeiyaku } from './seiyaku'
-import { readMelodyHeartbeat } from './blackWhaleCanonUpgrades'
-import { REN_MALICE_RANGE } from './nenPillars'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
+import { swearSeiyaku } from '@black-whale/clash/seiyaku'
+import { readMelodyHeartbeat } from '@black-whale/clash/blackWhaleCanonUpgrades'
+import { REN_MALICE_RANGE } from '@black-whale/clash/nenPillars'
 import {
   advanceFinalFiveUpgrades,
   beyondRenMaliceRange,
@@ -22,7 +22,7 @@ import {
   saiyuSightBlocked,
   startThetaSilentReload,
   thetaPortraitHidesStress,
-} from './finalFiveUpgrades'
+} from '@black-whale/clash/finalFiveUpgrades'
 
 describe('Final 5 fighter upgrades: Saiyu, Padaille, Theta, Longhi, Beyond', () => {
   it('1. Saiyu Mizaru blocks sight/Gyo, Kikazaru mutes Melody & audio, Iwazaru blocks Seiyaku', () => {

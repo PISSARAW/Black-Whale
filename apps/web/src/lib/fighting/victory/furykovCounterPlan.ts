@@ -1,5 +1,5 @@
-import type { FighterId } from '../types'
-import { fighterDefinition } from '../roster'
+import type { FighterId } from '@black-whale/clash/types'
+import { fighterDefinition } from '@black-whale/clash/roster'
 
 export type FurykovCounterKind = 'sever' | 'intercept' | 'pierce' | 'reach'
 const LINKS: readonly FighterId[] = ['hisoka', 'machi']

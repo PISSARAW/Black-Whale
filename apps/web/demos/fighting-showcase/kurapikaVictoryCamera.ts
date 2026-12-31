@@ -1,7 +1,7 @@
 import { Quaternion, Vector3 } from 'three'
 import type { Object3D, PerspectiveCamera } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
+import type { FightState } from '@black-whale/clash/types'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 
 const ease = (v: number) => {
   const t = Math.max(0, Math.min(1, v))

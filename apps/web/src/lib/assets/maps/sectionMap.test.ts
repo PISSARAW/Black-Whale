@@ -1,3 +1,4 @@
+import section from './section.json'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { blueprint } from '../../tour/blueprint'
@@ -8,7 +9,7 @@ import {
   tierOverviewY,
 } from '../../components/map/markerProjection'
 import locations from '../../../../../../data/locations/locations.json'
-import type { Space, Tier } from '../../tour/types'
+import type { Space, Tier } from '@black-whale/scene-kit/tour/types'
 
 /**
  * The section of `/ship` is the same ship as the decks and the walk.
@@ -91,22 +92,6 @@ function spanAlong(polygon: readonly (readonly [number, number])[]) {
 const hullSpan = (tier: Tier) =>
   spanAlong(tier.hull) ?? ([Math.min(...xOf(tier.hull)), Math.max(...xOf(tier.hull))] as const)
 
-interface Room {
-  id: string
-  tier: string
-  region: string | null
-  x: number
-  y: number
-  w: number
-  h: number
-  label: string
-  name: string
-  size: number
-  cut: boolean
-  through: boolean
-  inferred: boolean
-}
-
 const source = readFileSync(new URL('./black-whale-overview.svelte', import.meta.url), 'utf8')
 
 describe('overview interaction density', () => {
@@ -117,60 +102,7 @@ describe('overview interaction density', () => {
   })
 })
 
-const between = (open: string, close: string) => {
-  const start = source.indexOf(open)
-  expect(start, `${open} missing from the generated section`).toBeGreaterThan(-1)
-  return source.slice(start, source.indexOf(close, start))
-}
-
-// Read the way prettier leaves the file: a name carrying an apostrophe — the
-// King's quarters, the queens' corridor — comes back in double quotes.
-const ROOM =
-  /\{\s*id:\s*'([^']+)',\s*tier:\s*'([^']+)',\s*region:\s*(null|'[^']+'),\s*x:\s*(-?[\d.]+),\s*y:\s*(-?[\d.]+),\s*w:\s*(-?[\d.]+),\s*h:\s*(-?[\d.]+),\s*label:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)"),\s*name:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)"),\s*size:\s*([\d.]+),\s*at:\s*\[[^\]]*\],\s*cut:\s*(true|false),\s*through:\s*(true|false),\s*inferred:\s*(true|false),\s*\}/g
-
-const rooms: Room[] = [...between('const rooms: Room[] = [', '\n  ]').matchAll(ROOM)].map((m) => ({
-  id: m[1],
-  tier: m[2],
-  region: m[3] === 'null' ? null : m[3].slice(1, -1),
-  x: Number(m[4]),
-  y: Number(m[5]),
-  w: Number(m[6]),
-  h: Number(m[7]),
-  label: (m[8] ?? m[9]).replace(/\\'/g, "'"),
-  name: (m[10] ?? m[11]).replace(/\\'/g, "'"),
-  size: Number(m[12]),
-  cut: m[13] === 'true',
-  through: m[14] === 'true',
-  inferred: m[15] === 'true',
-}))
-
-const DECK =
-  /\{\s*id:\s*'([^']+)',\s*name:\s*'((?:[^'\\]|\\.)*)',\s*nameFr:\s*'((?:[^'\\]|\\.)*)',\s*child:\s*(true|false),\s*grouped:\s*(true|false),\s*group:\s*'([^']*)',\s*letter:\s*'([^']*)',\s*x0:\s*(-?[\d.]+),\s*x1:\s*(-?[\d.]+),\s*floor:\s*(-?[\d.]+),\s*ceiling:\s*(-?[\d.]+),\s*elevation:\s*(-?[\d.]+),\s*\}/g
-const drawnDecks = [...between('const decks = [', '\n  ]').matchAll(DECK)].map((m) => ({
-  id: m[1],
-  name: m[2].replace(/\\'/g, "'"),
-  nameFr: m[3].replace(/\\'/g, "'"),
-  child: m[4] === 'true',
-  grouped: m[5] === 'true',
-  group: m[6],
-  letter: m[7],
-  x0: Number(m[8]),
-  x1: Number(m[9]),
-  floor: Number(m[10]),
-  ceiling: Number(m[11]),
-  elevation: Number(m[12]),
-}))
-
-const GAP =
-  /\{\s*id:\s*'([^']+)',\s*x:\s*(-?[\d.]+),\s*y:\s*(-?[\d.]+),\s*w:\s*(-?[\d.]+),\s*h:\s*(-?[\d.]+),\s*metres:\s*([\d.]+),\s*\}/g
-const gaps = [...between('const gaps = [', '\n  ]').matchAll(GAP)].map((m) => ({
-  id: m[1],
-  x: Number(m[2]),
-  y: Number(m[3]),
-  w: Number(m[4]),
-  h: Number(m[5]),
-  metres: Number(m[6]),
-}))
+const { rooms, decks: drawnDecks, gaps } = section
 
 const deckSpaces: Space[] = blueprint.spaces.filter((space) =>
   decks.some((tier) => tier.id === space.tierId),
@@ -429,11 +361,7 @@ describe('the decks the reconstruction does not hold', () => {
    * authority at all.
    */
   it('stands the liner over tier 1 up as the decks it is, and no more', () => {
-    const steps = [
-      ...between('const terraces = [', '\n  ]').matchAll(
-        /\{\s*x:\s*(-?[\d.]+),\s*y:\s*(-?[\d.]+),\s*w:\s*(-?[\d.]+),\s*h:\s*(-?[\d.]+),\s*\}/g,
-      ),
-    ].map((m) => ({ x: Number(m[1]), y: Number(m[2]), w: Number(m[3]), h: Number(m[4]) }))
+    const steps = section.terraces
 
     expect(LINER_DECKS, 'the ship has no decks left over for the liner').toBeGreaterThan(0)
     expect(steps, 'the section draws no liner over tier 1').toHaveLength(LINER_DECKS)
@@ -461,7 +389,7 @@ describe('the decks the reconstruction does not hold', () => {
     expect(source).toMatch(/<rect class="gap" x=\{terrace\.x\}/)
     // And it says how many it is, rather than leaving a reader to count steps.
     expect(source).toMatch(/superstructure\(superstructure\.decks\)/)
-    expect(source).toMatch(new RegExp(`decks: ${LINER_DECKS},`))
+    expect(section.superstructure.decks).toBe(LINER_DECKS)
   })
 
   it('sits between the decks it separates and never over one', () => {

@@ -4,7 +4,7 @@
     FIGHT_AUDIO_PRESETS,
     FIGHT_CHANNELS,
     saveFightAudioSettings,
-  } from '$lib/fighting/audio/settings'
+  } from '@black-whale/clash/audio/settings'
   const labels = {
     effects: ['Impacts et garde', 'Impacts and guard'],
     movement: ['Déplacements', 'Movement'],

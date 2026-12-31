@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { battleCanStart } from '$lib/fighting/battleCantabileAction'
-  import { battleAppearance } from '$lib/fighting/battleCantabileRules'
-  import { BATTLE_MOVES } from '$lib/fighting/battleCantabileTypes'
-  import { chrolloHasActivePage } from '$lib/fighting/chrolloBook'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { battleCanStart } from '@black-whale/clash/battleCantabileAction'
+  import { battleAppearance } from '@black-whale/clash/battleCantabileRules'
+  import { BATTLE_MOVES } from '@black-whale/clash/battleCantabileTypes'
+  import { chrolloHasActivePage } from '@black-whale/clash/chrolloBook'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let side: FightSide

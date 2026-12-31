@@ -1,5 +1,5 @@
 import type { BodyZone, CombatEvent, CombatSide, CombatState } from '../combat/types'
-import type { HumanContact } from '../tour/humanContact'
+import type { HumanContact } from '@black-whale/scene-kit/tour/humanContact'
 import { reactionFor, reactionTime, type ArenaCombatMotion } from './presentation'
 
 interface Sample {

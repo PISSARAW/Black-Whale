@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
 import { needleFaceSetup, beginNeedleFace, needleFrames } from './illumiNeedleFaceTestSetup'
-import { illumiAiSlots } from './illumiAi'
+import { illumiAiSlots } from '@black-whale/clash/illumiAi'
 import { cinematicEvents, cameraSnapshot } from './cinematicEvents'
-import { attackData } from './frameData'
+import { attackData } from '@black-whale/clash/frameData'
 
 describe('the face has three physical forehead pins without a Needle People marker', () => {
   it('names the captured face application in both cast and contact shots', () => {

@@ -1,2 +1,2 @@
 /** Compatibility entry point; buildHumanFigure now applies this shared finish. */
-export { finishHumanModel as finishFightModel } from '../tour/humanModelFinish'
+export { finishHumanModel as finishFightModel } from '@black-whale/scene-kit/tour/humanModelFinish'

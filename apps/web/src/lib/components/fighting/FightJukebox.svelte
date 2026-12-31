@@ -5,12 +5,12 @@
     jukeboxPreview,
     readTrackChoice,
     type ClashTrack,
-  } from '$lib/fighting/audio/jukebox'
+  } from '@black-whale/clash/audio/jukebox'
   import {
     DEFAULT_FIGHT_AUDIO,
     readFightAudioSettings,
     saveFightAudioSettings,
-  } from '$lib/fighting/audio/settings'
+  } from '@black-whale/clash/audio/settings'
 
   export let language: 'fr' | 'en'
   let settings = { ...DEFAULT_FIGHT_AUDIO }

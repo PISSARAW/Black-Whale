@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { buildEmittedFist } from '$lib/tour/emittedFistModel'
-import { castById } from '../catalogue'
-import { buildCastHuman } from '../tourModel'
+import { buildEmittedFist } from '@black-whale/scene-kit/tour/emittedFistModel'
+import { castById } from '@black-whale/island-kit/cast/catalogue'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
 import { block, orb, paint, ring, solid, windowBetween, type EffectBuilder } from './effectParts'
 
 const numerals = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc']

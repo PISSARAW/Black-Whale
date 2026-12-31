@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 function horn(side: number) {
   const kit = atlasKit()

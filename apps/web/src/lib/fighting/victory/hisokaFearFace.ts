@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { VictoryContext } from './types'
 import { createHisokaFearAnatomy, deformHisokaFearPoint } from './hisokaFearAnatomy'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 /** Restore Euler values before the suspended expression resumes (including signed zero). */
 export function borrowFearFacePart(context: VictoryContext, node: THREE.Object3D) {

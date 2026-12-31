@@ -6,16 +6,16 @@ import {
   BASELINE_SEED,
   createBaselineSituation,
 } from './combatBaseline'
-import { combatRoute, combatRoutesFor } from './combatRoutes'
+import { combatRoute, combatRoutesFor } from '@black-whale/clash/combatRoutes'
 import { createBaselineRoute, runBaselineRoute } from './combatBaselineRoutes'
 import { runBaselineSituation } from './combatBaselineSituations'
 import { verifyBaselineReplay } from './combatBaselineTape'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { decodeFightReplay } from './fightReplayCodec'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { practiceReplay } from './fightReplayPractice'
-import { tickFight } from './engine'
-import { EMPTY_INPUT } from './types'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import type { BaselineTerrain } from './combatBaseline'
 
 const terrains = Object.keys(BASELINE_TERRAINS) as BaselineTerrain[]

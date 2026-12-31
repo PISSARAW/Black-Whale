@@ -1,4 +1,8 @@
-import { moonlightClause, type MoonlightClause, type MoonlightClauseId } from './moonlightClauses'
+import {
+  moonlightClause,
+  type MoonlightClause,
+  type MoonlightClauseId,
+} from '@black-whale/clash/moonlightClauses'
 
 export interface MoonlightClauseText {
   name: string

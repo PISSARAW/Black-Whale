@@ -1,5 +1,5 @@
 import { farewell } from './depart-v511-farewell.js'
-import { departureGrove } from './terrain.ts'
+import { departureGrove } from '../../src/lib/scenery/kurta/terrain.ts'
 import { mount } from './mounts.ts'
 import { travel } from './duel-v51.js'
 import { elder } from './returnCast.ts'

@@ -11,7 +11,7 @@ import {
 } from './diningHallFurniture'
 import { dressMenuBoards, dressServiceCounter, dressVendingMachines } from './diningHallCounters'
 
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { hasDiningHallModel } from './diningHallSurfacePlan'
 import { buildDiningHallGlazing } from './diningHallGlazing'
 import { addDiningVisitSigns } from './diningVisitSigns'

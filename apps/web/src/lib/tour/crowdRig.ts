@@ -1,8 +1,8 @@
 import type * as Three from 'three'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
-import { humanProfile, type HumanProfile } from './humanProfiles'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile, type HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import { setHumanExtremityLod } from './humanExtremityLod'
-import { disposeExpressionEffects } from './expressions/faceEffects'
+import { disposeExpressionEffects } from '@black-whale/scene-kit/tour/expressions/faceEffects'
 
 type Engine = typeof Three
 type Part = Three.Mesh<Three.BufferGeometry, Three.MeshBasicMaterial>

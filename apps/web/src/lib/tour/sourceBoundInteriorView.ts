@@ -9,7 +9,7 @@ import {
 import { dressSourceBoundStructure } from './sourceBoundInteriorFurnishings'
 import { lamplightOf, lampsOf } from './light'
 import { sourceBoundStyleFor } from './sourceBoundInteriorStyles'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const countAcross = (length: number, spacing: number): number =>
   Math.max(1, Math.min(7, Math.floor(length / spacing)))

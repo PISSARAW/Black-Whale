@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { contactShadow } from '../../../src/lib/tour/contactShadow'
-import { humanJointSlots } from '../../../src/lib/tour/humanAnimation'
+import { contactShadow } from '@black-whale/scene-kit/tour/contactShadow'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { ease } from '../cast'
 import { concertIntroStage, poseIntro } from '../concertIntro'
 import { playFlute } from '../concertOpening'

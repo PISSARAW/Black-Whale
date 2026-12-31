@@ -1,4 +1,4 @@
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 /** Presentation-only suspension caused by the convection column around Rising Sun. */
 export function feitanHeatVictimLift(state: FightState, side: FightSide): number {

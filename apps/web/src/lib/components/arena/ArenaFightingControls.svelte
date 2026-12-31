@@ -4,7 +4,7 @@
   import { arenaMoveLabels } from '$lib/arena/fighting'
   import type { ArenaDirection } from '$lib/arena/moveSlot'
   import type { BodyZone } from '$lib/combat/types'
-  import type { FighterId, MoveAction } from '$lib/fighting/types'
+  import type { FighterId, MoveAction } from '@black-whale/clash/types'
 
   interface Props {
     playerFighterId: FighterId

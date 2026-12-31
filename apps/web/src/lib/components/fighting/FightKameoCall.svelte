@@ -1,6 +1,6 @@
 <script lang="ts">
   import FightHeldButton from './FightHeldButton.svelte'
-  import type { FightInput, FightState } from '$lib/fighting/types'
+  import type { FightInput, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let onControl: (key: keyof FightInput, held: boolean) => void

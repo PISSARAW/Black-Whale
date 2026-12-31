@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { Group, Object3D } from 'three'
-import { FIGHT_MOVE_TIMING, fightMove } from './fightMoves'
-import { FIGHTING_ROSTER } from './roster'
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
-import type { FighterId, FighterPose } from './types'
+import { FIGHT_MOVE_TIMING, fightMove } from '@black-whale/clash/fightMoves'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
+import type { FighterId, FighterPose } from '@black-whale/clash/types'
 
 function rig(): AnimatedHuman {
   const arms = [new Group(), new Group()]

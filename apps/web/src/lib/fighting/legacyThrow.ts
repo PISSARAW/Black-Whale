@@ -1,6 +1,11 @@
-import { canMove } from './fightActorState'
-import type { AuraAttackOptions } from './auraAttackAction'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+import { canMove } from '@black-whale/clash/fightActorState'
+import type { AuraAttackOptions } from '@black-whale/clash/auraAttackAction'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 export function performLegacyThrow(
   options: { state: FightState; side: FightSide; input?: FightInput },

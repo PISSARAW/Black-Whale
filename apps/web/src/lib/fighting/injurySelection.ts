@@ -1,5 +1,9 @@
-import { limbInjury, surfaceInjury, type InjuryPreparation } from './injuryPreparation'
-import type { FightSide } from './types'
+import {
+  limbInjury,
+  surfaceInjury,
+  type InjuryPreparation,
+} from '@black-whale/clash/injuryPreparation'
+import type { FightSide } from '@black-whale/clash/types'
 
 export function selectInjury(options: {
   injuries: InjuryPreparation

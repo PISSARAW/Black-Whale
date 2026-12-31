@@ -1,4 +1,4 @@
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { ViewGuard } from '../viewGuard.svelte'
 import { activeStick, duelStride, type CameraSettings } from '../drive'
 import type { SceneFrame } from '$lib/components/tour/sceneDrive'

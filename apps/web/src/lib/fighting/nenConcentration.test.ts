@@ -1,16 +1,21 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { auraConcentration, concentrationShare } from './nenConcentration'
-import { createNenConcentrationScene } from './nenConcentrationScene'
-import { createFightState } from './fightState'
-import { focusNenZone } from './nenAdvanced'
-import { applyAuraContext } from './nen'
-import { performAuraAttack, tickFight } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { defaultFightComfort } from './fightComfort'
-import { fighterAuraHex } from './auraColours'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState, type FighterId } from './types'
+import { auraConcentration, concentrationShare } from '@black-whale/clash/nenConcentration'
+import { createNenConcentrationScene } from '@black-whale/clash/nenConcentrationScene'
+import { createFightState } from '@black-whale/clash/fightState'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { fighterAuraHex } from '@black-whale/clash/auraColours'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 function fresh(id: FighterId = 'kurapika'): FightState {
   const state = createFightState(id, 'shizuku', { mode: 'versus-local' })

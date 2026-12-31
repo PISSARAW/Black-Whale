@@ -29,7 +29,7 @@ import {
   WALL_STIFFENER_STEEL,
 } from './chaROfficeDetailSurface'
 import type { TierPlan } from './blueprint'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface RoomBounds {
   minX: number

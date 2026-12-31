@@ -3,7 +3,7 @@ import type { VictoryContext, VictoryDriver } from './types'
 import { melodyVictoryPose } from './melodyPose'
 import { createMelodyMeadow } from './melodyMeadow'
 import { victoryPortrait, victoryShot } from './camera'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject } from '@black-whale/clash/victory/resources'
 
 function melodyCamera(context: VictoryContext) {
   const { age, hero, victim } = context

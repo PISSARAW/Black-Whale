@@ -1,4 +1,4 @@
-import type { EditionLook } from './editionLookTypes'
+import type { EditionLook } from '@black-whale/island-kit/cast/editionLookTypes'
 
 const wiki = 'https://hunterxhunter.fandom.com/wiki/'
 

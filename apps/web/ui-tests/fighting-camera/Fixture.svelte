@@ -3,12 +3,12 @@
   import { cinematicDuel, cinematicCommand } from '$lib/fighting/cinematicFixtures'
   import FightLiveScene from '$lib/components/fighting/FightLiveScene.svelte'
   import FightHud from '$lib/components/fighting/FightHud.svelte'
-  import { performMove, tickFight } from '$lib/fighting/engine'
-  import { defaultFightComfort } from '$lib/fighting/fightComfort'
-  import { recordFightInjuries } from '$lib/fighting/feitanPain'
-  import { toggleEmperorTime } from '$lib/fighting/kurapikaActions'
+  import { performMove, tickFight } from '@black-whale/clash/engine'
+  import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+  import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+  import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
   import { observeFraming } from '../../demos/fighting-camera-showcase/framing'
-  import { EMPTY_INPUT, type FighterId, type FightSide } from '$lib/fighting/types'
+  import { EMPTY_INPUT, type FighterId, type FightSide } from '@black-whale/clash/types'
 
   let state = fresh('kurapika', 'player')
   let selectedSide: FightSide = 'player'

@@ -5,7 +5,7 @@ import { createCamillaLighting } from './camillaLighting'
 import { createCamillaVictoryCat } from './camillaCat'
 import { camillaVictoryPose } from './camillaPose'
 import { victoryShot } from './camera'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import {
   CAMILLA_CONTACT,
   CAMILLA_DROP,

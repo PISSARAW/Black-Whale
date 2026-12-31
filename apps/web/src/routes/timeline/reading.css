@@ -62,3 +62,63 @@
     }
   }
 }
+
+/* On short phones, keep the portraits and the full player around the reading area. */
+@media (max-width: 600px) and (min-height: 561px) and (max-height: 820px) {
+  .timeline-page:has(.journeys):has(.reading-bar.expanded) {
+    --reading-offset: calc(var(--header-height) + 10px);
+
+    & .timeline-tools {
+      display: none;
+    }
+    & .journeys .track-head {
+      min-height: 3.25rem;
+      transition: none;
+    }
+    & .rail-shell.expanded {
+      display: grid;
+      grid-template-columns: 6.4rem minmax(0, 1fr);
+      align-items: center;
+    }
+    & .rail-shell.expanded > nav,
+    & .rail-levels button:last-child {
+      grid-column: 1/-1;
+    }
+    & .rail-shell.expanded .rail-levels {
+      padding: 0 0 0 0.4rem;
+    }
+    & .rail-levels [role='group'],
+    & .rail-shell.expanded .zoom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-self: center;
+    }
+    & .rail-levels [role='group'] {
+      gap: 0 0.25rem;
+    }
+    & .rail-levels button {
+      height: 2.1rem;
+      white-space: nowrap;
+    }
+    & .rail-shell.expanded .time-rail {
+      grid-template-columns: minmax(0, 1fr) 5rem;
+      column-gap: 0.6rem;
+      padding: 0 0.4rem;
+    }
+    & .rail-shell.expanded .ruler {
+      grid-column: 1;
+      grid-row: 1/3;
+    }
+    & .zoom span {
+      grid-column: 1/-1;
+      grid-row: 1;
+    }
+    & .rail-shell.expanded .ship-pointer {
+      width: 100%;
+      justify-content: center;
+    }
+    & .reading-bar .timeline .timeline-events {
+      padding-block: 0;
+    }
+  }
+}

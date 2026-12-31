@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
-import { FIGHT_FORMATS, fightFormat } from './formats'
+import { createFight } from '@black-whale/clash/engine'
+import { FIGHT_FORMATS, fightFormat } from '@black-whale/clash/formats'
 
 describe('2D fight formats', () => {
   it('keeps Tour judging separate from health-based duels', () => {

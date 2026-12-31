@@ -4,7 +4,7 @@ import type { BashoPose } from './bashoPose'
 import { victoryShot } from './camera'
 import { victoryContactShot } from './victoryImpactFilm'
 import { BASHO_TIMING as T } from './bashoTrack'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 function portrait(context: VictoryContext) {
   const head = context.hero.head.getWorldPosition(new Vector3())

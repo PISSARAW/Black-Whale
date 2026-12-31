@@ -4,7 +4,7 @@
     createPursuitRecoveryCues,
     PURSUIT_RECOVERY_SIDES,
   } from '$lib/fighting/pursuitRecoveryPresentation'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

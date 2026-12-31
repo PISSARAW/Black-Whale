@@ -1,6 +1,6 @@
 import type { City } from '../urban/city'
 import { node, type Home, type Point } from './metres'
-import { prism, type Solid } from './scene'
+import { prism, type Solid } from './solids'
 import { hash } from '../nature/field'
 
 export function timber({ box, axis, door }: Home, height: number, solids: Solid[]) {

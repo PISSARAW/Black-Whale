@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { masadoraTrailTrees } from '../masadoraApproach'
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 import { worldPoint } from './terrainSurface'
 
 const foliage = ['#546944', '#4d6244', '#718355']

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_INPUT } from '$lib/fighting/types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { createFightTaps } from './fightTaps'
 import { dispatchPlayerAttackKey, resetKeyboardChords } from './fightingKeyboard'
 

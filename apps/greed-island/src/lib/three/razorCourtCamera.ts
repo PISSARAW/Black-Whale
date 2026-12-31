@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { RazorSession } from '../cards/razorWorldSession'
-import { razorGym as gym } from '../visitLayout'
+import { razorGym as gym } from '@black-whale/island-kit/visitLayout'
 
 export function makeRazorCourtCamera(
   canvas: HTMLCanvasElement,

@@ -1,20 +1,28 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
 import { cinematicDuel, cinematicCommand, cinematicStep } from './cinematicFixtures'
-import { createPerformanceClock, privateRihanFocus } from './performancePresentation'
-import { createPerformanceHatsuScene } from './performanceHatsuScene'
-import { createCinematicPropsScene } from './cinematicPropsScene'
-import { createMelodyFluteScene } from './melodyFluteScene'
+import {
+  createPerformanceClock,
+  privateRihanFocus,
+} from '@black-whale/clash/performancePresentation'
+import { createPerformanceHatsuScene } from '@black-whale/clash/performanceHatsuScene'
+import { createCinematicPropsScene } from '@black-whale/clash/cinematicPropsScene'
+import { createMelodyFluteScene } from '@black-whale/clash/melodyFluteScene'
 import { createCinematicDirector } from './cinematicDirector'
 import { performanceCameraEvent } from './performanceCamera'
-import { bashoInk } from './bashoWritingPresentation'
-import { BASHO_WRITING_FRAMES } from './bashoPoem'
-import { MELODY_STARTUP } from './melodyTuning'
-import { PREDATOR_ANALYSIS_FRAMES, advancePredator } from './predator'
+import { bashoInk } from '@black-whale/clash/bashoWritingPresentation'
+import { BASHO_WRITING_FRAMES } from '@black-whale/clash/bashoPoem'
+import { MELODY_STARTUP } from '@black-whale/clash/melodyTuning'
+import { PREDATOR_ANALYSIS_FRAMES, advancePredator } from '@black-whale/clash/predator'
 import { investigationStep } from './predatorFixtures'
-import { defaultFightComfort } from './fightComfort'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide): FightState {
   const s = beginFight(

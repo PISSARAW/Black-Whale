@@ -7,10 +7,10 @@
   import FightFollowUps from './FightFollowUps.svelte'
   import { finisherHint, useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import { movesetFor, moveById } from '$lib/fighting/movesets'
-  import type { FighterId } from '$lib/fighting/types'
+  import { movesetFor, moveById } from '@black-whale/clash/movesets'
+  import type { FighterId } from '@black-whale/clash/types'
   import FightChrolloManual from './FightChrolloManual.svelte'
-  import { arenaTechnique } from '$lib/fighting/arenaTechnique'
+  import { arenaTechnique } from '@black-whale/clash/arenaTechnique'
 
   export let touch = false
   export let fighterId: FighterId

@@ -8,10 +8,10 @@ import {
   saveBindings,
 } from './fightInputBindings'
 import { createGamepadReader, mergeFightInput, sampleGamepad, type FightPad } from './fightGamepad'
-import { EMPTY_INPUT } from './types'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
 import { moveInputHint } from './fightControlHints'
 import { dispatchFightKey } from '../../routes/fighting/fightingControls'
-import { createFightState } from './fightState'
+import { createFightState } from '@black-whale/clash/fightState'
 
 function pad(buttons: number[] = [], axes = [0, 0], index = 0): FightPad {
   return {

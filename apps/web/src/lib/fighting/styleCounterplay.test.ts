@@ -2,13 +2,18 @@ import { describe, expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import Guide from '$lib/components/fighting/FightStyleGuide.svelte'
 import Hint from '$lib/components/fighting/FightCounterplayHint.svelte'
-import { beginFight, createFight, tickFight } from './engine'
-import { styleMobility } from './styleMobility'
-import { STYLE_MATCHUPS, styleMatchup } from './styleMatchups'
-import { FIGHTING_ROSTER } from './roster'
-import { FIXED_STEP } from './fightClock'
-import { resolveFightImpacts } from './combatImpact'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { STYLE_MATCHUPS, styleMatchup } from '@black-whale/clash/styleMatchups'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

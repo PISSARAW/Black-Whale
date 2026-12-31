@@ -1,4 +1,4 @@
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import type {
   OnlineSnapshot,
   OnlineSeries,

@@ -1,8 +1,8 @@
 import type { Locale } from '$lib/i18n/config'
 import { questionTopic, readableFrom, topics } from '$lib/server/voyageQuestions'
 import { voyageNotes } from '$lib/server/voyageNotes'
-import { readableEvent } from '$lib/server/eventReveals'
-import { foldSearch } from '$lib/search/text'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
+import { foldSearch } from '@black-whale/archive/search/text'
 import events from '../../../../../data/events/events.json'
 import chapters from '../../../../../data/chapters/chapters.json'
 

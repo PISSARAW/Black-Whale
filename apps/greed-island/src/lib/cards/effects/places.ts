@@ -3,7 +3,7 @@ import { changeBalance } from '../book'
 import { seaPassages } from './seaPassages'
 import { randomFrom } from '../activities'
 import { materialPlaces } from '../locations'
-import { shiso, rockyArea, northernCape } from '../../geography'
+import { shiso, rockyArea, northernCape } from '@black-whale/island-kit/geography'
 import { day, hour, minute, resource } from './state'
 import {
   action,

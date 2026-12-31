@@ -1,5 +1,5 @@
-import type { AnimatedHuman } from '$lib/tour/humanAnimation'
-import { fightRigOf } from '../fightRig'
+import type { AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
+import { fightRigOf } from '@black-whale/clash/fightRig'
 
 /** Two-bone contact in the chest's space, after the head's expressive turn. */
 export function placeSupportHand(options: {

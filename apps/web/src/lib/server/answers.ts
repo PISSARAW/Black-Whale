@@ -1,5 +1,5 @@
 import type { Locale } from '$lib/i18n/config'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { worldAnswers } from './worldAnswers'
 import { worldInformation } from './worldInformation'
 import { worldScenes } from './worldScenes'

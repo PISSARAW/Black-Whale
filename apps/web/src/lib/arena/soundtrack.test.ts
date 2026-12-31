@@ -1,8 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { initialCombatState } from '../combat/types'
-import { setCurrentGraph, setCurrentRoomKey, type Graph } from '../audio/steps/graph'
+import {
+  setCurrentGraph,
+  setCurrentRoomKey,
+  type Graph,
+} from '@black-whale/scene-kit/audio/steps/graph'
 import { releaseSteps, roomAudioNeeded, stopSteps } from '../audio/steps'
-import { setListener, type Place } from '../audio/space'
+import { setListener, type Place } from '@black-whale/scene-kit/audio/space'
 import { playArenaImpact, playArenaHatsu, arenaHatsuAudioSignature } from './audio'
 import { ArenaSoundtrack, enterArenaSound, exertion, rhythm } from './soundtrack'
 import { hatsuById } from '../nen/hatsuRegistry'
@@ -12,7 +16,10 @@ vi.mock('../audio/ambient', async () => {
   const { writable } = await import('svelte/store')
   return { ambientPlaying: writable(false), hatsuAudioGraph: output.effects }
 })
-vi.mock('../audio/output', () => ({ outputBus: output.music, audioLevel: () => 1 }))
+vi.mock('@black-whale/scene-kit/audio/output', () => ({
+  outputBus: output.music,
+  audioLevel: () => 1,
+}))
 
 function harness() {
   const nodes: ReturnType<typeof node>[] = []

@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { copyHistoricalObject, stampHistoricalPuppet } from './chrolloHistoricalObjects'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { voiceTarget } from './blackVoiceTargets'
-import type { FightState } from './types'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import {
+  copyHistoricalObject,
+  stampHistoricalPuppet,
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { voiceTarget } from '@black-whale/clash/blackVoiceTargets'
+import type { FightState } from '@black-whale/clash/types'
 
 const OITO = 'person:queen-oito'
 function scene(page: 'gallery-fake' | 'black-voice'): FightState {

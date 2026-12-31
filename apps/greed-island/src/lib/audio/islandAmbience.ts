@@ -1,6 +1,6 @@
 import type { Footstep } from '../footsteps'
 import type { IslandCue } from '../interactionEffect'
-import { aspect } from '../geography'
+import { aspect } from '@black-whale/island-kit/geography'
 import { islandShelter } from '../islandShelter'
 import { islandWeather, smooth } from '../islandWeather'
 import { coastDistance } from '../terrainField'

@@ -1,14 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { advanceBiohazardDevices } from './biohazardDeviceFrame'
-import { spawnRangedProjectiles, canUseRangedAttack, projectileProfile } from './projectiles'
-import { attackData } from './frameData'
-import { forceZetsu } from './nen'
-import { HINRIGH_KNIVES } from './hinrighKnives'
-import { resolveFightImpacts } from './combatImpact'
-import { EMPTY_INPUT, type FightState, type FighterId, type FightSide } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceBiohazardDevices } from '@black-whale/clash/biohazardDeviceFrame'
+import {
+  spawnRangedProjectiles,
+  canUseRangedAttack,
+  projectileProfile,
+} from '@black-whale/clash/projectiles'
+import { attackData } from '@black-whale/clash/frameData'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { HINRIGH_KNIVES } from '@black-whale/clash/hinrighKnives'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import {
+  EMPTY_INPUT,
+  type FightState,
+  type FighterId,
+  type FightSide,
+} from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(id: FighterId = 'theta'): FightState {
   const s = beginFight(createFight('hinrigh', id, { mode: 'versus-local', formatId: 'knockout' }))
@@ -17,13 +32,12 @@ function ready(id: FighterId = 'theta'): FightState {
 function command(
   s: FightState,
   action: ArsenalCommand['action'],
-  target?: string,
-  side: FightSide = 'player',
+  { target, side = 'player' }: { target?: string; side?: FightSide } = {},
 ) {
   return performArsenalCommand(s, side, { action, target })
 }
 function transform(s: FightState, id: string) {
-  s = command(s, 'bio-transform', id)
+  s = command(s, 'bio-transform', { target: id })
   for (let i = 0; i < 18; i++) s = advanceBiohazardDevices({ ...s, frame: s.frame + 1 })
   return s
 }
@@ -112,7 +126,7 @@ describe('Hinrigh: three-encounter applications', () => {
       const stock = id === 'camilla' ? 2 : 6,
         profile = projectileProfile(id)
       expect(device(s, 'gun').ammo).toBe(stock)
-      const fired = command(s, 'bio-gun-fire', 'weapon:opponent')
+      const fired = command(s, 'bio-gun-fire', { target: 'weapon:opponent' })
       expect(fired.projectiles[0]).toMatchObject({
         fighterId: id,
         damage: profile.damage,
@@ -120,7 +134,7 @@ describe('Hinrigh: three-encounter applications', () => {
         matter: 'object',
         nenPower: 1,
       })
-      expect(command(fired, 'bio-gun-fire', 'weapon:opponent')).toBe(fired)
+      expect(command(fired, 'bio-gun-fire', { target: 'weapon:opponent' })).toBe(fired)
       expect(device(fired, 'gun').ammo).toBe(stock - 1)
       const ended = advanceBiohazardDevices({
         ...fired,
@@ -146,9 +160,9 @@ describe('Hinrigh: three-encounter applications', () => {
       'weapon:opponent',
     )
     expect(device(empty, 'gun').ammo).toBe(0)
-    expect(command(empty, 'bio-gun-fire', 'weapon:opponent')).toBe(empty)
+    expect(command(empty, 'bio-gun-fire', { target: 'weapon:opponent' })).toBe(empty)
     const umbrella = ready('feitan')
-    expect(command(umbrella, 'bio-transform', 'weapon:opponent')).toBe(umbrella)
+    expect(command(umbrella, 'bio-transform', { target: 'weapon:opponent' })).toBe(umbrella)
   })
   it('continues transmitting from the real object after the oyster expires', () => {
     let s = transform(ready(), 'kit:transmitter')
@@ -194,13 +208,13 @@ describe('Hinrigh: three-encounter applications', () => {
     expect(s.opponent.equipment).toContain('tracker-receiver')
     expect(command(s, 'bio-signal')).toBe(s)
     const moved = { ...s, player: { ...s.player, x: 70 }, opponent: { ...s.opponent, x: 80 } }
-    const read = command(moved, 'bio-signal', undefined, 'opponent')
+    const read = command(moved, 'bio-signal', { target: undefined, side: 'opponent' })
     expect(read.opponent.biohazardSignal?.x).toBe(25)
-    expect(command(moved, 'bio-receiver-give', undefined, 'opponent')).toBe(moved)
+    expect(command(moved, 'bio-receiver-give', { target: undefined, side: 'opponent' })).toBe(moved)
   })
   it('moves the cat by an explicit order and stops at a real obstacle', () => {
     let s = transform(ready(), 'kit:camera')
-    s = command(s, 'bio-camera-move', 'right')
+    s = command(s, 'bio-camera-move', { target: 'right' })
     for (let i = 0; i < 20; i++) s = advanceBiohazardDevices(s)
     expect(device(s, 'camera').x).toBeCloseTo(28)
     s = {
@@ -229,7 +243,7 @@ describe('Hinrigh: three-encounter applications', () => {
   })
   it('records with the physical camera after Nen reversion without continuing animal movement', () => {
     let s = transform(ready(), 'kit:camera')
-    s = command(s, 'bio-camera-move', 'right')
+    s = command(s, 'bio-camera-move', { target: 'right' })
     s = advanceBiohazardDevices({
       ...s,
       player: {
@@ -245,7 +259,9 @@ describe('Hinrigh: three-encounter applications', () => {
     expect(command(s, 'bio-camera-read').player.biohazardFootage).toHaveLength(1)
   })
   it('advances the firing recovery in the actual engine', () => {
-    let s = command(transform(ready(), 'weapon:opponent'), 'bio-gun-fire', 'weapon:opponent')
+    let s = command(transform(ready(), 'weapon:opponent'), 'bio-gun-fire', {
+      target: 'weapon:opponent',
+    })
     for (let i = 0; i < 24; i++)
       s = tickFight(s, EMPTY_INPUT, { dt: 1 / 60, opponentInput: EMPTY_INPUT })
     expect(s.player.biohazardRecovery).toBe(0)
@@ -255,6 +271,6 @@ describe('Hinrigh: three-encounter applications', () => {
     s = advanceBiohazardDevices({ ...s, player: { ...s.player, aura: 0 } })
     expect(device(s, 'transmitter')).toMatchObject({ phase: 'active', swallowed: true })
     expect(command(s, 'bio-signal').player.biohazardSignal?.x).toBe(25)
-    expect(command(s, 'bio-transform', 'kit:camera')).toBe(s)
+    expect(command(s, 'bio-transform', { target: 'kit:camera' })).toBe(s)
   })
 })

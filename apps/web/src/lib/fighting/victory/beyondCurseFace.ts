@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { VictoryActor, VictoryContext } from './types'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { BEYOND_CURSE_TIMING as T } from './beyondCursePose'
 
 export function createBeyondCurseEye() {

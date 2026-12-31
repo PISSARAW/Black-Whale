@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { FightSide, FightState } from '$lib/fighting/types'
-  import type { TrainingResources } from '$lib/fighting/trainingTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
+  import type { TrainingResources } from '@black-whale/clash/trainingTypes'
   export let state: FightState
   const sides = ['player', 'opponent'] as const
   export let language: 'fr' | 'en'

@@ -1,4 +1,4 @@
-import type { CastCharacter } from './types'
+import type { CastCharacter } from '@black-whale/island-kit/cast/types'
 
 type Interaction = 'address' | 'test'
 type Scene = { direction: string; line?: string }

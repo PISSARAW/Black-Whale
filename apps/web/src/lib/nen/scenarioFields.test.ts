@@ -1,4 +1,4 @@
-import { cases } from '../../../../../packages/ability-modules/test/canonCases'
+import { cases } from '@black-whale/ability-modules/testing/canonCases'
 import { it, expect } from 'vitest'
 import { scenarioParameters } from './scenarioFields'
 it('limits simulation facts to the selected action', () => {
@@ -21,18 +21,23 @@ it('keeps GET and POST consistent and rejects non-finite times', () => {
   ).toEqual(facts)
 })
 
-it.each(cases)(
-  'preserves the input facts for %s / %s',
-  (ability, action, _kind, _target, facts) => {
-    const data = new URLSearchParams()
-    for (const [key, value] of Object.entries(facts)) {
-      if (key === 'completedSteps' && Array.isArray(value)) {
-        for (const step of value) data.set('nen_' + step, 'yes')
-      } else data.set('nen_' + key, value === true ? 'yes' : String(value))
-    }
-    expect(scenarioParameters(ability, action, data)).toEqual(facts)
-  },
-)
+it.each(
+  cases.map(([ability, action, _kind, _target, facts]) => ({
+    ability,
+    action,
+    _kind,
+    _target,
+    facts,
+  })),
+)('preserves the input facts for $ability / $action', ({ ability, action, facts }) => {
+  const data = new URLSearchParams()
+  for (const [key, value] of Object.entries(facts)) {
+    if (key === 'completedSteps' && Array.isArray(value)) {
+      for (const step of value) data.set('nen_' + step, 'yes')
+    } else data.set('nen_' + key, value === true ? 'yes' : String(value))
+  }
+  expect(scenarioParameters(ability, action, data)).toEqual(facts)
+})
 
 it('allows a concluded negotiation only as proof for infection', async () => {
   const { acceptsEndedGame } = await import('./scenarioFields')

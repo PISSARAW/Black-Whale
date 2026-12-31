@@ -1,4 +1,4 @@
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 /** Include the giant cat, raised tail and fallen body in narrow-viewport framing. */
 export function camillaCameraSpan(options: {

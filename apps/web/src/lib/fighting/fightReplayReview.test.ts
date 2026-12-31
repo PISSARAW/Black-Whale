@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { get } from 'svelte/store'
-import { beginFight, createFight, performMove, tickFight } from './engine'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { executeReplayPacket } from './fightReplayCommands'
 import { initialReplayState } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { createFightMatchRuntime } from './fightMatchRuntime'
 import { createCareerTracker } from './career/runtime'
 import { practiceReplay } from './fightReplayPractice'
-import { FUTURE_PREPARATION_FRAMES } from './parallelFutureTypes'
-import { EMPTY_INPUT, type FightState } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import { FUTURE_PREPARATION_FRAMES } from '@black-whale/clash/parallelFutureTypes'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 function recorded(count = 16) {
   let state = createFight('hisoka', 'kurapika', { mode: 'versus-local', formatId: 'knockout' })

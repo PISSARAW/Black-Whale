@@ -1,13 +1,21 @@
 import { cameraSnapshot, cinematicEvents } from './cinematicEvents'
-import { onAwakeningDetail } from './onAwakening'
-import { feitanCinematicDetail } from './feitanPresentation'
+import { onAwakeningDetail } from '@black-whale/clash/onAwakening'
+import { feitanCinematicDetail } from '@black-whale/clash/feitanPresentation'
 import { kurapikaCinematicDetail } from './kurapikaCameraPresentation'
 import { chrolloCinematicDetail } from './chrolloCameraPresentation'
-import type { FightSide, FightState } from './types'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 import { directionalComboShot } from './directionalComboCamera'
 
-import type { CinematicCue, CinematicDirection, CameraPacing } from './cinematicTypes'
-export type { CameraDetail, CinematicCue, CinematicDirection } from './cinematicTypes'
+import type {
+  CinematicCue,
+  CinematicDirection,
+  CameraPacing,
+} from '@black-whale/clash/cinematicTypes'
+export type {
+  CameraDetail,
+  CinematicCue,
+  CinematicDirection,
+} from '@black-whale/clash/cinematicTypes'
 import { createCameraScheduler, visibleCameraEvents, type CameraShot } from './cinematicScheduling'
 function strongestCue(cues: CinematicCue[], frame: number) {
   return cues.reduce<{ strength: number; side: FightSide | null }>(

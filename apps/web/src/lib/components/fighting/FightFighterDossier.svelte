@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { movesetFor } from '$lib/fighting/movesets'
+  import { movesetFor } from '@black-whale/clash/movesets'
   import { formatFollowUpRow } from '$lib/fighting/moveFollowUpDisplay'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { styleMatchup } from '$lib/fighting/styleMatchups'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { styleMatchup } from '@black-whale/clash/styleMatchups'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
-  import { combatRoutesFor } from '$lib/fighting/combatRoutes'
-  import type { FighterId } from '$lib/fighting/types'
+  import { combatRoutesFor } from '@black-whale/clash/combatRoutes'
+  import type { FighterId } from '@black-whale/clash/types'
   export let fighterId: FighterId
   export let language: 'fr' | 'en'
   const bindings = useFightBindings()

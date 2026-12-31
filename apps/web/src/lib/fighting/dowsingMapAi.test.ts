@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dowsingAi } from './dowsingAi'
+import { dowsingAi } from '@black-whale/clash/dowsingAi'
 import { mapSetup, mapFrames } from './dowsingMapTestSetup'
 
 describe('the AI uses the same physical map action as the player', () => {

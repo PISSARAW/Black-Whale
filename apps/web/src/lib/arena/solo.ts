@@ -10,7 +10,7 @@ import { arcadeHref, ladder, runOf } from './arcade'
 import { loadArenaProfile, recordArenaResult, saveArenaProfile, type ArenaProfile } from './profile'
 import type { ArenaReplay } from './replay/types'
 import type { ChallengeResult } from './challenges/types'
-import type { FighterId } from '../fighting/types'
+import type { FighterId } from '@black-whale/clash/types'
 
 export function requirements(mission: CampaignMission, profile: ArenaProfile, fr: boolean) {
   return unmetRequirements(mission, profile)

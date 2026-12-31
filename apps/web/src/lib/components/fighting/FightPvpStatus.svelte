@@ -1,7 +1,7 @@
 <script lang="ts">
   import { inviteDuel } from '$lib/fighting/pvp/invitation'
   import type { PvpClient } from '$lib/fighting/pvp/client'
-  import { fighterDefinition } from '$lib/fighting/roster'
+  import { fighterDefinition } from '@black-whale/clash/roster'
   import type { PvpStatus } from '$lib/fighting/pvp/types'
   export let client: PvpClient
   export let language: 'fr' | 'en'

@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
+import { existsSync } from 'node:fs'
+import { referenceSource } from './reference-source.mjs'
 
 const FILES = [
   'src/lib/fighting/fightRenderer.ts',
@@ -19,13 +21,14 @@ export function renderReference(root, ref, files = FILES) {
     encoding: 'utf8',
   }).trim()
   const sources = new Map(
-    files.map((file) => [
-      path.join(root, file),
-      execFileSync('git', ['show', `${revision}:apps/web/${file}`], {
-        cwd: root,
-        encoding: 'utf8',
-      }),
-    ]),
+    files.map((file) => {
+      const former = 'apps/web/' + file
+      const current = existsSync(path.join(root, file)) ? former : 'packages/clash/' + file
+      return [
+        path.resolve(root, '../..', current),
+        referenceSource(root, revision, { current, former }),
+      ]
+    }),
   )
   return {
     revision,

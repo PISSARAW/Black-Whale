@@ -1,5 +1,5 @@
 import type { Object3D } from 'three'
-import type { FightSide } from './types'
+import type { FightSide } from '@black-whale/clash/types'
 
 export function retainSpeedFigure(
   previous: Map<FightSide, Object3D>,

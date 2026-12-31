@@ -34,12 +34,43 @@ const server = await createServer({
 const { ClashSeasons } = await server.ssrLoadModule('/src/lib/server/clashSeasons.ts')
 const { seasonFile } = await server.ssrLoadModule('/src/lib/server/clashSeasonFile.ts')
 const { ClashPvpRegistry } = await server.ssrLoadModule('/src/lib/server/clashPvp.ts')
-const { createFightEnvironment } = await server.ssrLoadModule(
-  '/src/lib/fighting/fightEnvironment.ts',
-)
+const { createFightEnvironment } = await server.ssrLoadModule('@black-whale/clash/fightEnvironment')
 const { PVP_RULESET } = await server.ssrLoadModule('/src/lib/fighting/pvp/types.ts')
 let now = Date.UTC(2026, 10, 16),
   seasons = new ClashSeasons(() => now, undefined, seasonFile(path.join(data, 'seasons.json')))
+function playSeasonMatch(a, b) {
+  const registry = new ClashPvpRegistry(() => now, undefined, seasons)
+  const host = registry.create(
+    {
+      player: 'theta',
+      opponent: 'hisoka',
+      formatId: 'knockout',
+      environment: createFightEnvironment(),
+    },
+    a,
+  )
+  const guest = registry.join(host.matchId, PVP_RULESET, {
+    invitation: host.inviteHref.split('#')[1],
+    profile: b,
+  })
+  const view = () => registry.view(host.matchId, host.token)
+  const ready = () => {
+    for (const token of [host.token, guest.token])
+      registry.ready(host.matchId, { token, ruleset: PVP_RULESET, configHash: view().configHash })
+  }
+  ready()
+  for (let sequence = 0; sequence < 2000 && view().status !== 'finished'; sequence++) {
+    if (view().status === 'ready') ready()
+    registry.submit(host.matchId, {
+      token: host.token,
+      packet: { sequence, input: 0, commands: [{ kind: 'move', action: 'ranged', input: 0 }] },
+    })
+    now += 100
+    registry.view(host.matchId, guest.token)
+  }
+  assert.equal(view().status, 'finished')
+}
+
 async function serve(req, res, next) {
   if (!req.url?.startsWith('/__')) return next()
   let body = ''
@@ -61,36 +92,7 @@ async function serve(req, res, next) {
       res.end('{}')
       return
     }
-    const registry = new ClashPvpRegistry(() => now, undefined, seasons)
-    const host = registry.create(
-      {
-        player: 'theta',
-        opponent: 'hisoka',
-        formatId: 'knockout',
-        environment: createFightEnvironment(),
-      },
-      a,
-    )
-    const guest = registry.join(host.matchId, PVP_RULESET, {
-      invitation: host.inviteHref.split('#')[1],
-      profile: b,
-    })
-    const view = () => registry.view(host.matchId, host.token)
-    const ready = () => {
-      for (const token of [host.token, guest.token])
-        registry.ready(host.matchId, { token, ruleset: PVP_RULESET, configHash: view().configHash })
-    }
-    ready()
-    for (let sequence = 0; sequence < 2000 && view().status !== 'finished'; sequence++) {
-      if (view().status === 'ready') ready()
-      registry.submit(host.matchId, {
-        token: host.token,
-        packet: { sequence, input: 0, commands: [{ kind: 'move', action: 'ranged', input: 0 }] },
-      })
-      now += 100
-      registry.view(host.matchId, guest.token)
-    }
-    assert.equal(view().status, 'finished')
+    playSeasonMatch(a, b)
     result = seasons.leaderboard()
   }
   res.setHeader('content-type', 'application/json')

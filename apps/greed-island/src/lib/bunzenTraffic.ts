@@ -1,6 +1,6 @@
-import { bunzen, type Point } from './geography'
+import { bunzen, type Point } from '@black-whale/island-kit/geography'
 import { nearbyActorGround, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 
 export function bunzenResidentRoutes() {
   return [

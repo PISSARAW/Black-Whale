@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createLessonFight, initialLessonProgress, observeLesson } from '../fightLessonState'
-import { performTrainingAction } from '../trainingAction'
-import { tickFight } from '../engine'
-import { EMPTY_INPUT, type FightInput } from '../types'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightInput } from '@black-whale/clash/types'
 import { NEN_COMBAT_LESSONS, type NenCombatLessonId } from './lessons'
 function exercise(id: NenCombatLessonId) {
   let state = createLessonFight(id),

@@ -1,16 +1,20 @@
-import { encounterTiming } from './encounterRhythm'
-import { motionOf } from './fighterMovement'
-import { performOpponentArsenalMove } from './arsenalAiNen'
-import { moveForSlot } from './movesets'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { performOpponentArsenalMove } from '@black-whale/clash/arsenalAiNen'
+import { moveForSlot } from '@black-whale/clash/movesets'
 import { expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { encounterNen, encounterChoices, encounterStep } from './encounterDecisions'
-import { chooseMovesetAttack } from './movesetAi'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import {
+  encounterNen,
+  encounterChoices,
+  encounterStep,
+} from '@black-whale/clash/encounterDecisions'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
 import { duel, checkOpenings } from './openingTestCases'
-import { type FightState } from './types'
-import { createFightEnvironment } from './fightEnvironment'
-import { respondMoonlightContract } from './moonlightContract'
-import { missionSway, declinedOffer } from './missionDecisions'
+import { type FightState } from '@black-whale/clash/types'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { respondMoonlightContract } from '@black-whale/clash/moonlightContract'
+import { missionSway, declinedOffer } from '@black-whale/clash/missionDecisions'
 const group = ['furykov', 'cluck', 'beyond', 'longhi', 'musse'] as const
 checkOpenings(group)
 

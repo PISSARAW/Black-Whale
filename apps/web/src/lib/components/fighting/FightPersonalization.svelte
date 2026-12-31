@@ -6,8 +6,8 @@
     paletteUnlocked,
     type Palette,
     type Title,
-  } from '$lib/fighting/presentation/collection'
-  import { SOLO_ROUTES } from '$lib/fighting/solo/catalogue'
+  } from '@black-whale/clash/presentation/collection'
+  import { SOLO_ROUTES } from '@black-whale/clash/solo/catalogue'
   import FightWardrobePreview from './FightWardrobePreview.svelte'
   export let language: 'fr' | 'en'
   $: fr = language === 'fr'

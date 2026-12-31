@@ -7,8 +7,8 @@ import { buildHumanFigure as buildFilmHisoka } from '$filmTour/tour/humanFigure'
 import { humanAnimationRig as filmHisokaRig } from '$filmTour/tour/humanAnimation'
 import { humanProfile as filmHisokaProfile } from '$filmTour/tour/humanProfiles'
 import { dressBorrowed, dressChrollo, dressHisoka } from './filmWardrobe'
-import { flat } from './set'
-import type { Role } from './types'
+import { flat } from '../../src/lib/scenery/arena/set'
+import type { Role } from '../../src/lib/scenery/arena/types'
 
 const refereeCostume: Partial<HumanProfile> = {
   clothing: 'civilian',

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { actor, box, cameraTrack, flat, interior, pointLight, receiveLight, stage } from './stage'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 import { dressCollector } from './collectionRobe'
 
 const bone = new T.MeshStandardMaterial({ color: 0xaaa18d, roughness: 0.81 })

@@ -1,5 +1,5 @@
-import { FIGHTING_ROSTER } from '../fighting/roster'
-import type { FighterId } from '../fighting/types'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FighterId } from '@black-whale/clash/types'
 import type { ArenaReplay } from './replay/types'
 import type { ArenaTerrainId } from './terrain'
 import { V3_OPPONENTS } from './adaptation'

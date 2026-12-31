@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
   import FightStage from '$lib/components/fighting/FightStage.svelte'
-  import { beginFight, createFight, performAttack, tickFight } from '$lib/fighting/engine'
-  import { EMPTY_INPUT, type AttackKind, type FightState } from '$lib/fighting/types'
+  import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+  import { EMPTY_INPUT, type AttackKind, type FightState } from '@black-whale/clash/types'
   let state = fresh()
   let language: 'fr' | 'en' = 'fr'
   function fresh(): FightState {

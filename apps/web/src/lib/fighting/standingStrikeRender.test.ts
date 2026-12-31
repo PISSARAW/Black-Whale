@@ -1,20 +1,25 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { beginFight, createFight, performAttack, tickFight } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { fightBodyMotion } from './fightBodyMotion'
-import { balanceGroundedTorso } from './fightGroundedBalance'
-import { fightRigOf } from './fightRig'
-import { createFightContactAlignment } from './fightContactAlignment'
-import { fightWorldX } from './fightCoordinates'
-import { motionOf } from './fighterMovement'
-import { styleMobility } from './styleMobility'
-import { moveForSlot } from './movesets'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { STANDING_STRIKES } from './standingStrikeDirections'
-import { FIGHTING_ROSTER } from './roster'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState, type FighterId } from './types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { beginFight, createFight, performAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { balanceGroundedTorso } from '@black-whale/clash/fightGroundedBalance'
+import { fightRigOf } from '@black-whale/clash/fightRig'
+import { createFightContactAlignment } from '@black-whale/clash/fightContactAlignment'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { STANDING_STRIKES } from '@black-whale/clash/standingStrikeDirections'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 
@@ -69,19 +74,24 @@ function capture(id: FighterId, kind: 'light' | 'heavy', gap: number) {
   const { startup, active, recovery } = move.tuning
   const samples = [Math.max(1, startup - 1), startup, startup + active + Math.floor(recovery / 3)]
   const poses = new Map<number, number[]>()
-  for (let elapsed = 0; elapsed < startup + active + recovery + 14; elapsed++) {
-    const frame = state.player.attack?.frame
-    if (frame === undefined) break
-    render(state)
-    if (frame === startup && kind === 'heavy' && (id === 'zakuro' || id === 'saiyu')) {
-      expectSupportedTorso(human)
+  const sampleStrikes = () => {
+    for (let elapsed = 0; elapsed < startup + active + recovery + 14; elapsed++) {
+      const frame = state.player.attack?.frame
+      if (frame === undefined) break
+      render(state)
+      if (frame === startup && kind === 'heavy' && (id === 'zakuro' || id === 'saiyu')) {
+        expectSupportedTorso(human)
+      }
+      if (samples.includes(frame) && !poses.has(frame)) {
+        const pose = poseJoints(human).map((angle, joint) =>
+          Math.round((angle - guard[joint]) * 100),
+        )
+        poses.set(frame, pose)
+      }
+      state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, opponentInput: EMPTY_INPUT })
     }
-    if (samples.includes(frame) && !poses.has(frame)) {
-      const pose = poseJoints(human).map((angle, joint) => Math.round((angle - guard[joint]) * 100))
-      poses.set(frame, pose)
-    }
-    state = tickFight(state, EMPTY_INPUT, { dt: 1 / 60, opponentInput: EMPTY_INPUT })
   }
+  sampleStrikes()
   expect(poses.size).toBe(samples.length)
   return [...poses.values()].flat()
 }

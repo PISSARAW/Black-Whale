@@ -3,11 +3,11 @@
   import FightHud from '$lib/components/fighting/FightHud.svelte'
   import FightResources from '$lib/components/fighting/FightResources.svelte'
   import FightTrainingOverlay from '$lib/components/fighting/FightTrainingOverlay.svelte'
-  import { createFightState } from '$lib/fighting/fightState'
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
-  import { focusGuardRyu } from '$lib/fighting/nen'
-  import { hatsuFor } from '$lib/fighting/hatsu/registry'
-  import type { FightSide, FightState, FighterId } from '$lib/fighting/types'
+  import { createFightState } from '@black-whale/clash/fightState'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { focusGuardRyu } from '@black-whale/clash/nen'
+  import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+  import type { FightSide, FightState, FighterId } from '@black-whale/clash/types'
 
   let state = createFightState('kurapika', 'hisoka')
   let detailed = false
@@ -22,6 +22,7 @@
 
   function loadedFighter(current: FightState, side: FightSide) {
     const fighter = current[side]
+    const victim = side === 'player' ? 'opponent' : 'player'
     if (fighter.id === 'furykov') {
       fighter.comboMaster = { alert: { incoming: true, signature: null, affected: [side] } }
     }
@@ -40,12 +41,11 @@
         armour: true,
         sun: null,
       }
-      current[side === 'player' ? 'opponent' : 'player'].hatsuEffects.sunMark = 120
-      current[side === 'player' ? 'opponent' : 'player'].hatsuEffects.moonMark = 120
-      current[side === 'player' ? 'opponent' : 'player'].hatsuEffects.manipulatedFrames = 120
+      current[victim].hatsuEffects.sunMark = 120
+      current[victim].hatsuEffects.moonMark = 120
+      current[victim].hatsuEffects.manipulatedFrames = 120
     }
     if (fighter.kurapika) {
-      const victim = side === 'player' ? 'opponent' : 'player'
       const outside = hatsuFor(current[victim].id).stealableOutsideDuel
       fighter.kurapika = {
         ...fighter.kurapika,
@@ -60,11 +60,11 @@
           sustainedKeys: [],
         },
       }
-      fighter.judgmentChain = { owner: side === 'player' ? 'opponent' : 'player', rule: 'zetsu' }
-      fighter.chainJail = { owner: side === 'player' ? 'opponent' : 'player', x: fighter.x, y: 0 }
+      fighter.judgmentChain = { owner: victim, rule: 'zetsu' }
+      fighter.chainJail = { owner: victim, x: fighter.x, y: 0 }
     }
     if (fighter.hatsuEffects.baton) {
-      fighter.hatsuEffects.baton.markedTarget = side === 'player' ? 'opponent' : 'player'
+      fighter.hatsuEffects.baton.markedTarget = victim
       // The status only needs the existence of the captured projectile.
       fighter.hatsuEffects.baton.card = { id: 1 } as NonNullable<
         typeof fighter.hatsuEffects.baton.card

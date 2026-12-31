@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const base = process.env.RESPONSE_BASE_URL ?? 'http://127.0.0.1:4177'
 const endpoint = base + '/fighting/pvp/api/matches'
 const replaySource = await readFile(
-  new URL('../src/lib/fighting/fightReplayTypes.ts', import.meta.url),
+  new URL('../../../packages/clash/src/lib/fighting/fightReplayTypes.ts', import.meta.url),
   'utf8',
 )
 const replayRuleset = replaySource.match(/REPLAY_RULESET = '([^']+)'/)?.[1]

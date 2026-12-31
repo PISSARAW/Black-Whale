@@ -10,7 +10,7 @@ import { express, reach, stillFeet } from './openingScreeningDay'
 import { box } from './openingSet'
 import { makeTroupe } from './openingTroupeBeginnings'
 import { portrait } from './openingTroupeBeginningsCamera'
-import { buildSearchForest } from './searchForest'
+import { buildSearchForest } from '../../../src/lib/scenery/meteor-city/searchForest'
 
 type Voice = readonly (number | undefined)[]
 const { smoothstep } = THREE.MathUtils

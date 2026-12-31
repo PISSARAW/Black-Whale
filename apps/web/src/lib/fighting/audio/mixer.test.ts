@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { continuousVoice, type FightMix } from './mixer'
+import { continuousVoice, type FightMix } from '@black-whale/clash/audio/mixer'
 
 function fakeNode() {
   const param = { value: 0, setTargetAtTime: vi.fn() }

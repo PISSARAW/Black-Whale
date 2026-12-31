@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { performMove, performAttack, nextRound } from './engine'
+import { performMove, performAttack, nextRound } from '@black-whale/clash/engine'
 import { multiDuel, multiCommand, multiFrames, multiActive } from './fourCombatTestKit'
 import {
   advanceFutureField,
   startFutureField,
   fieldDeceives,
   ILLUSION_BATTERY_CAP,
-} from './futureIllusion'
-import { futureVisibleState } from './parallelFuturePresentation'
-import { activeHitbox } from './frameData'
-import { advanceProjectiles, spawnRangedProjectiles } from './projectiles'
-import { resolveFightImpacts } from './combatImpact'
-import { applyAuraContext } from './nen'
-import { EMPTY_INPUT } from './types'
-import { privatePvpState } from './pvp/view'
+} from '@black-whale/clash/futureIllusion'
+import { futureVisibleState } from '@black-whale/clash/parallelFuturePresentation'
+import { activeHitbox } from '@black-whale/clash/frameData'
+import { advanceProjectiles, spawnRangedProjectiles } from '@black-whale/clash/projectiles'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT } from '@black-whale/clash/types'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
 
 function field() {
   let s = multiDuel('tserriednich')

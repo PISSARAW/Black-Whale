@@ -8,7 +8,7 @@ import {
   COURT_MAHOGANY,
   COURT_WALNUT,
 } from './supremeCourtDetailSurface'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface CourtArchitectureOptions {
   THREE: typeof Three

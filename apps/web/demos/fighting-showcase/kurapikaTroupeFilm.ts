@@ -1,23 +1,24 @@
+import { showcaseDuel } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
-import { toggleEmperorTime } from '../../src/lib/fighting/kurapikaActions'
-import { troupeMember } from '../../src/lib/fighting/troupeMembership'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { troupeMember } from '@black-whale/clash/troupeMembership'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 /** Native Uvogin-style route: Emperor Time, Troupe-only Jail, then actual physical blows. */
 export function createKurapikaTroupeFilm(
   options: { target?: FighterId; stageId?: FightStageId; side?: FightSide } = {},
 ) {
-  const target = options.target ?? 'chrollo',
-    stageId = options.stageId ?? 'whale-hold'
-  const side = options.side ?? 'player',
-    loser = side === 'player' ? 'opponent' : 'player'
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel('kurapika', options, {
+    target: 'chrollo',
+    stageId: 'whale-hold',
+  })
   if (!troupeMember(target))
     throw new Error('Chain Jail is restricted to current Phantom Troupe members')
   const f = new ContinuousDirector()
   f.cut({
-    player: side === 'player' ? 'kurapika' : target,
-    opponent: side === 'player' ? target : 'kurapika',
+    player,
+    opponent,
     stageId,
     gap: 5,
     title: 'KURAPIKA — LA COLÈRE ÉCARLATE',
@@ -27,15 +28,20 @@ export function createKurapikaTroupeFilm(
   })
   f.state = toggleEmperorTime(f.state, side)
   f.advance()
-  const health = f.state[loser].health
-  f.hit(side, 'neutralSpecial')
-  const captured = f.state[loser].chainJail?.owner === side && f.state[loser].nen.mode === 'zetsu'
-  const harmlessCapture = health === f.state[loser].health
-  for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, i % 3 === 1 ? 'standingLight' : 'standingHeavy')
+  function captureAndStrike() {
+    const health = f.state[loser].health
+    f.hit(side, 'neutralSpecial')
+    const captured = f.state[loser].chainJail?.owner === side && f.state[loser].nen.mode === 'zetsu'
+    const harmlessCapture = health === f.state[loser].health
+    for (let i = 0; f.state.phase === 'fighting' && i < 65; i++) {
+      f.until(() => f.free(side) && f.free(loser))
+      f.close(side, 4)
+      f.hit(side, i % 3 === 1 ? 'standingLight' : 'standingHeavy')
+    }
+
+    return { captured, harmlessCapture }
   }
+  const { captured, harmlessCapture } = captureAndStrike()
   const nativeBlows = f.audit.filter(
     (event) => event.kind === 'impact' && event.attacker === side && Number(event.damage) > 0,
   ).length

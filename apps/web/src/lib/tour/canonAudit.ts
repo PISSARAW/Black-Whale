@@ -1,5 +1,5 @@
 import { ceilingOf, type TierPlan } from './blueprint'
-import type { Space, Structure } from './types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import type { MangaView } from './mangaViewModel'
 import { pointInPolygon, structureFootprint } from './geometry'
 

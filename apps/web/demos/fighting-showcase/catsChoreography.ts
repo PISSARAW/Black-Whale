@@ -1,5 +1,5 @@
 import { CatsDirector } from './catsDirector'
-import { catsNamePhase } from '../../src/lib/fighting/camillaCat'
+import { catsNamePhase } from '@black-whale/clash/camillaCat'
 
 export function createCatsShowcase() {
   const f = new CatsDirector()
@@ -16,22 +16,7 @@ export function createCatsShowcase() {
     f.state[side] = { ...f.state[side], health: 500, maxHealth: 500 }
   f.advance(6)
   for (let i = 0; i < 40 && !f.state.catsName && f.state.phase === 'fighting'; i++) {
-    if (i === 4) {
-      f.caption(
-        'Camilla trouve une ouverture.',
-        'Deux frappes passent. Chrollo reprend aussitôt la pression.',
-        ['RIPOSTE', 'CORPS-À-CORPS'],
-      )
-      f.chain('opponent', ['standingLight', 'backHeavy'])
-    }
-    if (i === 12) {
-      f.caption(
-        'Une riposte isolée ne suffit pas.',
-        'Chrollo ferme la distance et convertit chaque contact.',
-        ['CAMILLA', 'RIPOSTE', 'DOMINATION'],
-      )
-      f.chain('opponent', ['lowLight'])
-    }
+    counterattack(f, i)
     if ([2, 8, 16].includes(i)) {
       f.caption(
         'Aucune place pour reprendre son souffle.',
@@ -81,4 +66,23 @@ export function createCatsShowcase() {
   ])
   f.advance(80)
   return f
+}
+
+function counterattack(f: CatsDirector, i: number) {
+  if (i === 4) {
+    f.caption(
+      'Camilla trouve une ouverture.',
+      'Deux frappes passent. Chrollo reprend aussitôt la pression.',
+      ['RIPOSTE', 'CORPS-À-CORPS'],
+    )
+    f.chain('opponent', ['standingLight', 'backHeavy'])
+  }
+  if (i === 12) {
+    f.caption(
+      'Une riposte isolée ne suffit pas.',
+      'Chrollo ferme la distance et convertit chaque contact.',
+      ['CAMILLA', 'RIPOSTE', 'DOMINATION'],
+    )
+    f.chain('opponent', ['lowLight'])
+  }
 }

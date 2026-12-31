@@ -5,11 +5,11 @@ import {
   playSignatureCombo,
   playSignatureSteps,
 } from './signatureComboRunner'
-import { BISCUIT_TRUE_FORM_REACH } from './biscuitForm'
-import { attackData } from './frameData'
-import { performMove, tickFight } from './engine'
-import { PHINKS_LOW_DODGE } from './phinksLowDodge'
-import { EMPTY_INPUT, type FightState } from './types'
+import { BISCUIT_TRUE_FORM_REACH } from '@black-whale/clash/biscuitForm'
+import { attackData } from '@black-whale/clash/frameData'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import { PHINKS_LOW_DODGE } from '@black-whale/clash/phinksLowDodge'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 const start = (combo: SignatureCombo) => createSignatureFight(combo, { mirrored: false, gap: 5 })
 const tick = (state: FightState, input = EMPTY_INPUT) =>

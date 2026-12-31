@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { CastModel } from '../../meteor-city/cast/castModel'
+import type { CastModel } from '../../../../src/lib/scenery/meteor-city/cast/castModel'
 import { box, group, mesh, oval, panel, torus } from './geometry'
 import { profiles } from './civilian-manga-profiles'
 

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { advanceGumArsenal } from './hisokaArsenal'
-import { bodyPartFunctional } from './bodyDamage'
-import { physicalHandOccupancy } from './deviceHands'
-import { walkSpeed } from './fighterMovement'
-import { applyAuraContext } from './nen'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { beginFight, createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { advanceGumArsenal } from '@black-whale/clash/hisokaArsenal'
+import { bodyPartFunctional } from '@black-whale/clash/bodyDamage'
+import { physicalHandOccupancy } from '@black-whale/clash/deviceHands'
+import { walkSpeed } from '@black-whale/clash/fighterMovement'
+import { applyAuraContext } from '@black-whale/clash/nen'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 function ready(side: FightSide): FightState {
   const state = beginFight(

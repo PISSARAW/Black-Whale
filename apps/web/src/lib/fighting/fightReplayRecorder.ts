@@ -1,6 +1,6 @@
-import { FIGHTING_ROSTER } from './roster'
-import { encodeFightSnapshot } from './fightReplaySnapshot'
-import { fightReplayHash } from './fightReplayHash'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { encodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import {
   REPLAY_RULESET,
   REPLAY_VERSION,
@@ -10,9 +10,9 @@ import {
   type FightReplay,
   type ReplayPacket,
   type ReplaySetup,
-} from './fightReplayTypes'
+} from '@black-whale/clash/fightReplayTypes'
 import { initialReplayState } from './fightReplayCommands'
-import type { FightState } from './types'
+import type { FightState } from '@black-whale/clash/types'
 
 export function replaySetup(state: FightState): ReplaySetup | null {
   if (state.forecastSimulation || state.teamMatch) return null

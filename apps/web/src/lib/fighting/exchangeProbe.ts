@@ -1,16 +1,16 @@
-import { FIXED_STEP } from './fightClock'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { setTrainingDummy, setTrainingResources } from './trainingSession'
-import { trainingCanAct } from './trainingMeasurement'
-import { combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { otherSide } from './frameData'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { setTrainingDummy, setTrainingResources } from '@black-whale/clash/trainingSession'
+import { trainingCanAct } from '@black-whale/clash/trainingMeasurement'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { otherSide } from '@black-whale/clash/frameData'
 import {
   EMPTY_INPUT,
   type FighterId,
   type FightSide,
   type FightState,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 export interface ExchangeProbeOptions {
   fighter: FighterId

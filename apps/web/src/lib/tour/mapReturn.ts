@@ -4,7 +4,7 @@ import { deckOf, type Ship } from './blueprint'
 import type { TourNavigationState } from './pageNavigationState.svelte'
 import { writePosition, readPosition } from './mapPosition'
 import { blocksTheFloor, pointInPolygon, structureFootprint } from './geometry'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 const key = Symbol('walk-position')
 export function provideMapReturn(ship: Ship, navigation: TourNavigationState) {

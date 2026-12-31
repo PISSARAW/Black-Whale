@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { beginFight, createFight, performThrow } from '../engine'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { buildFightFigure } from '../fighterFigure'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { beginFight, createFight, performThrow } from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import { introBodyMotion } from '../presentation/introMotion'
-import { fightGroundContact, lowestBodyHeight } from '../fightGroundContact'
-import { fightRigOf } from '../fightRig'
+import { fightGroundContact, lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
+import { fightRigOf } from '@black-whale/clash/fightRig'
 import { throwBodyPosition, thrownVisualFighter } from '../throwCinematicMotion'
-import { confirmedThrow } from '../throwCinematic'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { EMPTY_INPUT, type FighterId, type FightSide } from '../types'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { EMPTY_INPUT, type FighterId, type FightSide } from '@black-whale/clash/types'
 import { createThrowSignatureScene } from './scene'
-import { pivotThrowBody } from './physics'
-import { sampleThrowBeat } from './sample'
-import { THROW_PERFORMANCES, throwPerformanceFor } from './catalogue'
+import { pivotThrowBody } from '@black-whale/clash/throws/physics'
+import { sampleThrowBeat } from '@black-whale/clash/throws/sample'
+import { THROW_PERFORMANCES, throwPerformanceFor } from '@black-whale/clash/throws/catalogue'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 function rigFor(id: FighterId) {
@@ -72,8 +72,7 @@ describe('throw weight, pivot and support', () => {
   )
 })
 
-function audit(options: { id: FighterId; side: FightSide }) {
-  const { id, side } = options
+function setupThrow(id: FighterId, side: FightSide) {
   let state = beginFight(
     createFight(side === 'player' ? id : 'kurapika', side === 'opponent' ? id : 'kurapika', {
       mode: 'versus-local',
@@ -95,6 +94,11 @@ function audit(options: { id: FighterId; side: FightSide }) {
     },
     [],
   )
+  return state
+}
+function audit(options: { id: FighterId; side: FightSide }) {
+  const { id, side } = options
+  const state = setupThrow(id, side)
   const before = structuredClone(state),
     confirmed = confirmedThrow(state)!
   let frame = confirmed

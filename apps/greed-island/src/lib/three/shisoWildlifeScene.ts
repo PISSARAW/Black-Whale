@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import { shiso, type Point } from '../geography'
+import { shiso, type Point } from '@black-whale/island-kit/geography'
 import { pheasantForage, pheasantRoutes } from '../shisoWildlife'
 import { distance } from '../terrain'
 import { prairiePheasant } from './prairiePheasant'

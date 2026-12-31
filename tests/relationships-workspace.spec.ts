@@ -1,6 +1,7 @@
-import { searchInvestigation } from './helpers/investigation'
 import { test, expect, type Page } from 'playwright/test'
 import { readFile } from 'node:fs/promises'
+import { searchArchive } from './helpers/relationships'
+
 async function open(page: Page, view: string) {
   await page.goto('/fr/relationships?' + view)
 }
@@ -9,12 +10,14 @@ async function writeNote(page: Page, text: string) {
   await page.locator('.studio-pop textarea').fill(text)
   await page.locator('.studio-pop[open] .primary').click()
 }
-async function sketch(page: Page, tool: string, delta: number) {
+async function sketch(page: Page, tool: string, column: number) {
   await page.locator('.palette').getByRole('button', { name: tool, exact: true }).click()
   const b = (await page.locator('.drawing').boundingBox())!
-  await page.mouse.move(b.x + 120 + delta, b.y + 120)
+  const width = b.width / 3
+  const x = b.x + column * width
+  await page.mouse.move(x + width * 0.2, b.y + b.height * 0.2)
   await page.mouse.down()
-  await page.mouse.move(b.x + 246 + delta, b.y + 205, { steps: 10 })
+  await page.mouse.move(x + width * 0.8, b.y + b.height * 0.35, { steps: 10 })
   await page.mouse.up()
 }
 test('compare two organisations, fold the chain of command and find a direct report', async ({
@@ -24,8 +27,10 @@ test('compare two organisations, fold the chain of command and find a direct rep
   await expect(page.locator('.board')).toHaveAttribute('aria-busy', 'false')
   await page.locator('.org').filter({ hasText: 'Tajao' }).click()
   await expect(page.locator('.chain-info')).toContainText('Équipe directe')
-  const dismiss = page.getByRole('button', { name: 'Masquer la fiche' }).first()
-  if (await dismiss.isVisible()) await dismiss.click()
+  if (await page.locator('.veil.lower').isVisible()) {
+    await page.locator('.inspector .dismiss').click()
+    await expect(page.locator('.inspector')).toBeHidden()
+  }
   await page.locator('.fold').first().click()
   await expect(page.locator('.org')).toHaveCount(1)
   await page.locator('.unfold').click()
@@ -40,14 +45,14 @@ test('follow a question through the evidence graph and turn the path into a boar
   page,
 }) => {
   await open(page, 'view=atlas')
-  await searchInvestigation(page, 'Que sait Borksen ?')
+  await searchArchive(page, 'Que sait Borksen ?')
   await expect(page.locator('.subject h2')).toContainText('Borksen')
   await expect(page.locator('.tabs [aria-pressed=true]')).toContainText('Savoirs')
   await expect(page.locator('.evidence a').first()).toHaveAttribute(
     'href',
     /chapters|events|timeline/,
   )
-  await searchInvestigation(page, 'Quel lien entre Kurapika et Morena ?')
+  await searchArchive(page, 'Quel lien entre Kurapika et Morena ?')
   await expect(page.locator('.path-summary')).toContainText('Morena Prudo')
   await page.locator('.path-summary input').check()
   await expect(page.locator('.chain article').last()).toContainText('Morena Prudo')
@@ -64,8 +69,8 @@ test('edit and export the whole board, persist the drawing, and bound it to a ch
   await open(page, 'view=studio')
   await writeNote(page, 'Comparer les témoignages')
   await sketch(page, 'Rectangle', 0)
-  await sketch(page, 'Crayon', 225)
-  await sketch(page, 'Flèche', 450)
+  await sketch(page, 'Crayon', 1)
+  await sketch(page, 'Flèche', 2)
   const items = page.locator('.drawing [data-object]')
   await expect(items).toHaveCount(4)
   await page.keyboard.press('Control+z')

@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 import { scenarios } from './scenarios'
 import { load } from '../../routes/scenarios/+page.server'
 import * as files from './data-files'
-import { log } from './log'
+import { log } from '@black-whale/archive/server/log'
 import { load as layout } from '../../routes/+layout.server'
 import * as bounds from './effectiveLimit'
 

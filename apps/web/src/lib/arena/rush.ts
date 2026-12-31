@@ -1,7 +1,7 @@
 import { onTerrain } from './pursuitMap'
 import type { CombatState, FighterState } from '../combat/types'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { distance } from './sceneGeometry'
 
 const RUSH_SPEED = 18

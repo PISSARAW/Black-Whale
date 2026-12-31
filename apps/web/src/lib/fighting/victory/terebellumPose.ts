@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
 import { nativeVictoryFall } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { groundVictoryActor } from './actors'
 
 export const SWEET_HOME_BEATS = [120, 240, 360] as const

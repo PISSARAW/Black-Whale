@@ -1,7 +1,7 @@
 import { writePosition } from './mapPosition'
 import type { ViewPose } from './visitWalk.svelte'
 import type { Crossing, Ship } from './blueprint'
-import type { Link, Space } from './types'
+import type { Link, Space } from '@black-whale/scene-kit/tour/types'
 
 export interface LinkWords {
   takeLink: (destination: string) => string

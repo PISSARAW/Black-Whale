@@ -1,15 +1,10 @@
 import type { Ship } from './blueprint'
-import {
-  standingIn,
-  solidNow,
-  POLARITY_CONTACT,
-  type TourWorld,
-  type TourCastResult,
-  type TourReport,
-} from './hatsu'
+import type { TourWorld, TourCastResult, TourReport } from './cast/types'
+import { solidNow, standingIn } from './techniques/world'
+import { POLARITY_CONTACT } from './techniques/polarity'
 import { pointInPolygon } from './geometry'
 import { markedAt, POLARITY_PACE } from './targeting'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const MELT_STAGES = [1, 0.62, 0.3, 0.12]
 export function gasStep(world: TourWorld, ship: Ship): TourCastResult | null {
@@ -36,9 +31,7 @@ export function gasStep(world: TourWorld, ship: Ship): TourCastResult | null {
   }
 }
 export const SMOKE_FULL = 6
-export const FLOCK_ROOMS = 10
-export const FLOCK_PER_ROOM = 4
-export const FLOCK_BIRDS = 12
+export { FLOCK_ROOMS, FLOCK_PER_ROOM, FLOCK_BIRDS } from './techniques/limits'
 export function smokeStep(world: TourWorld): TourCastResult | null {
   const smoke = world.smoke
   if (!smoke || smoke.filled >= SMOKE_FULL) return null

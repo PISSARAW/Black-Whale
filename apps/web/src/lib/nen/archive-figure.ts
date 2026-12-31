@@ -1,10 +1,10 @@
-import type { BasicApparitionContext } from '$lib/tour/apparitionBasicView'
+import type { BasicApparitionContext } from '@black-whale/scene-kit/tour/apparitionBasicView'
 import type { Apparition } from '$lib/tour/apparitions'
-import { styleNenCreature } from '$lib/tour/nenCreatureFigure'
+import { styleNenCreature } from '@black-whale/scene-kit/tour/nenCreatureFigure'
 import * as THREE from 'three'
 import { buildTechniqueAnimation } from './NenTechniqueAnimation'
 import type { NenArchiveKind } from './archive'
-import { CANONICAL_MODELS } from './archive-models'
+import { CANONICAL_MODELS } from '@black-whale/scene-kit/nen/archive-models'
 
 // Initial camera angles are keyed by kind, independent of catalogue order and language.
 export const views: Record<NenArchiveKind, [number, number]> = {

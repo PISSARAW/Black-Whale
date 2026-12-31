@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { DOCUMENT_TEXT_LENGTH } from '$lib/fighting/paperDocumentTypes'
-  import { documentById } from '$lib/fighting/paperDocuments'
-  import { performArsenalCommand } from '$lib/fighting/retrospectiveArsenal'
-  import { equippedDolphin } from '$lib/fighting/dolphinBorrowing'
+  import { DOCUMENT_TEXT_LENGTH } from '@black-whale/clash/paperDocumentTypes'
+  import { documentById } from '@black-whale/clash/paperDocuments'
+  import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+  import { equippedDolphin } from '@black-whale/clash/dolphinBorrowing'
   import FightArenaMap from './FightArenaMap.svelte'
-  import type { ArsenalCommand } from '$lib/fighting/retrospectiveTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { addHumanHandRig } from '../../../src/lib/tour/humanHandRig'
+import { addHumanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
 import { settleOn } from '../../succession-opening/onirique/contact'
 import { addInvitationActor } from './openingInvitationStreet'
 import { accent } from './openingInvitationMotion'

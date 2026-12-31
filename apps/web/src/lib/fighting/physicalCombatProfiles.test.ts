@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { applyReplayCommand } from './fightReplayCommands'
-import { packReplayInput } from './fightReplayInput'
-import { beginFight, createFight, tickFight } from './engine'
-import { motionOf } from './fighterMovement'
-import { attackData } from './frameData'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { moveForSlot } from './movesets'
-import { rosterStrikeShape } from './rosterKeyPoses'
-import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { attackData } from '@black-whale/clash/frameData'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { rosterStrikeShape } from '@black-whale/clash/rosterKeyPoses'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightState,
+  type FighterId,
+} from '@black-whale/clash/types'
 
 const WAVE = ['mizaistom', 'terebellum', 'cluck', 'sayird', 'camilla'] as const
 

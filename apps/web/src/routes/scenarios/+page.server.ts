@@ -1,7 +1,7 @@
 import { parsePathname } from '$lib/i18n/config'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { parseSpoilerChapter, readSpoilerLimit } from '$lib/server/spoiler'
-import { log } from '$lib/server/log'
+import { log } from '@black-whale/archive/server/log'
 import { scenarios } from '$lib/server/scenarios'
 import type { PageServerLoad } from './$types'
 

@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { STAND_FRONT } from '../stands/geometry'
-import { NO_DAMAGE } from '../stands/damage'
-import { alarm, applyBlast, attachGum, pullGum, shieldedPower, throwSpectator } from './actions'
-import { createCrowd, updateSpectator } from './create'
-import { crowdInstances, lodCounts } from './lod'
-import { stepCrowd, type CrowdContext } from './step'
-import type { CrowdState } from './types'
-import { REFEREE_ID, createDeathMatchWorld } from '../chrolloPlan/world'
+import { STAND_FRONT } from '@black-whale/clash/heavensDeathMatch/stands/geometry'
+import { NO_DAMAGE } from '@black-whale/clash/heavensDeathMatch/stands/damage'
+import {
+  alarm,
+  applyBlast,
+  attachGum,
+  pullGum,
+  shieldedPower,
+  throwSpectator,
+} from '@black-whale/clash/heavensDeathMatch/crowd/actions'
+import { createCrowd, updateSpectator } from '@black-whale/clash/heavensDeathMatch/crowd/create'
+import { crowdInstances, lodCounts } from '@black-whale/clash/heavensDeathMatch/crowd/lod'
+import { stepCrowd, type CrowdContext } from '@black-whale/clash/heavensDeathMatch/crowd/step'
+import type { CrowdState } from '@black-whale/clash/heavensDeathMatch/crowd/types'
+import {
+  REFEREE_ID,
+  createDeathMatchWorld,
+} from '@black-whale/clash/heavensDeathMatch/chrolloPlan/world'
 
 const context = (extra: Partial<CrowdContext> = {}): CrowdContext => ({
   fighters: [],

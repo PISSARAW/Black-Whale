@@ -1,5 +1,5 @@
 import { bonolenovMusicPhrase } from '../../src/lib/fighting/audio/bonolenov'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 
 /**
  * Sound the game itself makes from the hero's body, sampled per output frame for the

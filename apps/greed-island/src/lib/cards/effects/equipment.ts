@@ -6,7 +6,7 @@ import { randomFrom } from '../activities'
 import { cities, participants } from '../locations'
 import { cityFor } from '../spellContext'
 import { resolveEquipmentSpell } from '../spells'
-import { shiso } from '../../geography'
+import { shiso } from '@black-whale/island-kit/geography'
 import { activeCondition, day, hour, minute, resource } from './state'
 import {
   action,

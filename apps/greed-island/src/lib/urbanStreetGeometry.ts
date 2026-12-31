@@ -1,4 +1,4 @@
-import { aspect, type Point } from './geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import type { UrbanWard } from './urbanPlans'
 
 export function urbanLocal(ward: UrbanWard, point: Point): [number, number] {

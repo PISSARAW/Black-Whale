@@ -1,4 +1,4 @@
-import { readableEvent } from './eventReveals'
+import { readableEvent } from '@black-whale/archive/server/eventReveals'
 import { journalEntry } from './warJournal'
 import { hideoutClues } from './hideout'
 import { knowledge } from './warKnowledge'

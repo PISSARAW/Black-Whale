@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { ApartmentSurface } from './apartmentDetailSurface'
 import { BanquetDetailBuilder, disposeBanquetDetails } from './banquetDetailBuilder'
 import { theShip } from './blueprint'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import { dressWobleFurniture } from './wobleFurniture'
 import { WOBLE_DINING, WOBLE_KITCHEN, buildWobleDetails } from './wobleView'
 

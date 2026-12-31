@@ -1,10 +1,10 @@
-import { humanAnimationRig } from '../../tour/humanAnimation'
-import { lowestBodyHeight } from '../fightGroundContact'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import { drawNativeVictoryBody } from './nativeComboBody'
 import { fitBillNativeContact } from './billNativeContact'
 import { personalGuardTrack, type PersonalGuard } from './personalGuardTrack'
 import { nativeVictoryFall } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import type { VictoryContext } from './types'
 
 export const GUARD_COMBAT_START = 228

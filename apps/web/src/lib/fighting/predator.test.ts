@@ -6,30 +6,34 @@ import {
   performMove,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { finishFight } from './combatVerdict'
-import { FIXED_STEP } from './fightClock'
-import { hatsuDefenceFactor, hatsuFor, canUseFightHatsu } from './hatsu'
-import { applyAuraContext, focusGuardRyu, focusAttackRyu } from './nen'
-import { canUseRangedAttack, rangedAuraCost, projectileProfile } from './projectiles'
-import { canSwearOn } from './onTechnique'
-import { finisherReady, moveForSlot } from './movesets'
+} from '@black-whale/clash/engine'
+import { finishFight } from '@black-whale/clash/combatVerdict'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { hatsuDefenceFactor, hatsuFor, canUseFightHatsu } from '@black-whale/clash/hatsu'
+import { applyAuraContext, focusGuardRyu, focusAttackRyu } from '@black-whale/clash/nen'
+import {
+  canUseRangedAttack,
+  rangedAuraCost,
+  projectileProfile,
+} from '@black-whale/clash/projectiles'
+import { canSwearOn } from '@black-whale/clash/onTechnique'
+import { finisherReady, moveForSlot } from '@black-whale/clash/movesets'
 import {
   advancePredator,
   PREDATOR_ANALYSIS_FRAMES,
   predatorReady,
   choosePredatorPrey,
-} from './predator'
-import { PREDATOR_SEAL_FRAMES, predatorNenLocked } from './predatorSeal'
+} from '@black-whale/clash/predator'
+import { PREDATOR_SEAL_FRAMES, predatorNenLocked } from '@black-whale/clash/predatorSeal'
 import { investigatePredator } from './predatorFixtures'
-import { facetsFilled, PREDATOR_FACETS } from './predatorSheet'
+import { facetsFilled, PREDATOR_FACETS } from '@black-whale/clash/predatorSheet'
 import {
   EMPTY_INPUT,
   type FightInput,
   type FightSide,
   type FightState,
   type FighterId,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(owner: FightSide = 'player', enemy: FighterId = 'hisoka'): FightState {
   const state = beginFight(

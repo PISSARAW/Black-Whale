@@ -1,5 +1,10 @@
-import { performMove, tickFight } from './engine'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+import { performMove, tickFight } from '@black-whale/clash/engine'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 export interface PredatorInvestigation {
   state: FightState

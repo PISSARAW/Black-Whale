@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
-import { createFight, beginFight, performMove } from './engine'
-import { FIGHTING_ROSTER } from './roster'
+import { createFight, beginFight, performMove } from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import {
   behaviorOf,
   behaviorNames,
@@ -8,13 +8,17 @@ import {
   behaviorSummary,
   expectsLow,
   type Behavior,
-} from './opponentBehavior'
-import { rememberOpponentHabits, habitGuardInput, repeatedHabit } from './opponentHabits'
-import { knownOpponentTarget } from './opponentAwareness'
-import { moveCounterplayOpponent } from './counterplayOpponent'
-import { chooseMovesetAttack } from './movesetAi'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/opponentBehavior'
+import {
+  rememberOpponentHabits,
+  habitGuardInput,
+  repeatedHabit,
+} from '@black-whale/clash/opponentHabits'
+import { knownOpponentTarget } from '@black-whale/clash/opponentAwareness'
+import { moveCounterplayOpponent } from '@black-whale/clash/counterplayOpponent'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(profile: Behavior = 'adaptive') {
   const id = FIGHTING_ROSTER.find((f) => behaviorOf(f.id) === profile)!.id

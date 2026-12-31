@@ -6,7 +6,7 @@ import {
   clashQwenSeats,
   validCombatObservation,
 } from '$lib/server/clashQwen'
-import type { FightSide } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 import { rateLimit } from '$lib/server/rateLimit'
 import type { RequestHandler } from './$types'
 

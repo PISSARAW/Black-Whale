@@ -1,4 +1,4 @@
-import { listenerNow, type Place } from '$lib/audio/space'
+import { listenerNow, type Place } from '@black-whale/scene-kit/audio/space'
 
 import { theShip } from './blueprint'
 import { centroid, solidById, type TourReport, type TourWorld } from './hatsu'

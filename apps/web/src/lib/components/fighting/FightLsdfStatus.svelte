@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { ownsLsdf } from '$lib/fighting/lsdf'
+  import { ownsLsdf } from '@black-whale/clash/lsdf'
   import { lsdfHint } from '$lib/fighting/lsdfPresentation'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
 
   export let state: FightState
   export let language: 'fr' | 'en'

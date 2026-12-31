@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { VictoryContext } from './types'
 import type { LuiniPose } from './luiniPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function createLuiniBlade() {
   const root = new T.Group(),

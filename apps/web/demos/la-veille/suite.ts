@@ -6,7 +6,7 @@ import { BanquetDetailBuilder } from '$lib/tour/banquetDetailBuilder'
 import { dressPrinceBedroomBed } from '$lib/tour/princeBedroomBed'
 import { actor, box, receiveLight } from '../succession-opening/stage'
 import { cast, ease, framed, metal, oval } from '../succession-opening/onirique/sets'
-import type { Point } from '../kakin-princes/shots'
+import type { Point } from '../../src/lib/scenery/princes/shots'
 import { lamp, reach, stroll } from './acting'
 
 const wobleBedroom = 'tier-1-royal-residential-sector-room-1014-bedroom'

@@ -8,11 +8,11 @@ import {
   CASINO_STAIR_ROOM,
 } from './casinoLayout'
 import { isCasinoSpiralLink } from './casinoSpiralLayout'
-import { EYE_HEIGHT } from './sceneOptics'
+import { EYE_HEIGHT } from '@black-whale/scene-kit/tour/sceneOptics'
 import { standingSurface } from './standingSurface'
 import type { BuiltTierView, TierRoomView } from './TierView'
 import type { SceneRuntime } from './TourRenderer'
-import type { Space, Vec2 } from './types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { visibleSpaces } from './visibility'
 
 interface Landing {

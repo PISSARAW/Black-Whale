@@ -82,102 +82,14 @@ export function resolvePlayerOrders(
 ): OrderPlan {
   const plan = emptyPlan()
   for (const order of playerOrders) {
-    if (
-      order.type !== 'MOVE' &&
-      order.type !== 'SCOUT' &&
-      order.type !== 'GUARD' &&
-      order.type !== 'HATSU'
-    ) {
-      throw new StrategyInputError(strategyMsg(world.locale).errors.unknownAction)
-    }
-    if (!world.allowedCharacters.has(order.characterId)) {
-      throw new StrategyInputError(strategyMsg(world.locale).errors.orderTargetsNonOwnedUnit)
-    }
-    if (plan.ordered.has(order.characterId)) {
-      throw new StrategyInputError(strategyMsg(world.locale).errors.oneOrderPerTurn)
-    }
-    const destination = world.destinations.get(order.locationId)
-    if (!destination || !world.state.entities[destination.id]) {
-      throw new StrategyInputError(strategyMsg(world.locale).errors.unknownDestination)
-    }
-    const entity = resolveControlledEntity(world.state, order.characterId)
-    if (!entity) throw new StrategyInputError(strategyMsg(world.locale).errors.unitDoesNotExist)
-    if (world.unitConditions[entity.id] === 'ELIMINATED') {
-      throw new StrategyInputError(
-        strategyMsg(world.locale).errors.eliminatedUnitCannotReceiveOrders,
-      )
-    }
-
+    checkOrder(order, world, plan)
+    const target = resolveTarget(order, world)
+    const { entity, destination } = target
     plan.ordered.add(order.characterId)
     plan.entityIds.add(entity.id)
+
     if (order.type === 'HATSU') {
-      if (
-        !order.abilityId ||
-        !world.abilityIdsForCharacter(order.characterId).includes(order.abilityId)
-      ) {
-        throw new StrategyInputError(strategyMsg(world.locale).errors.unitLacksHatsu)
-      }
-      if ((world.hatsuCooldowns[order.abilityId] ?? 0) > world.turn) {
-        throw new StrategyInputError(strategyMsg(world.locale).errors.hatsuCoolingDown)
-      }
-      const profile = hatsuById(order.abilityId)
-      if (!profile) throw new StrategyInputError(strategyMsg(world.locale).errors.unknownHatsu)
-      const fallen = world.playerFaction.members.find(({ character }) => {
-        if (!BATON_PAGES[character.id]) return false
-        const unit = resolveControlledEntity(world.state, character.id)
-        return unit && world.unitConditions[unit.id] === 'ELIMINATED'
-      })
-      const adapted = strategyHatsuResolution(
-        {
-          abilityId: order.abilityId,
-          sourceLocationId: world.state.presences[entity.id]?.locationId,
-          targetLocationId: destination.id,
-          ...confirmedHatsuTargets(world, destination.id),
-          inheritedAbility: fallen ? BATON_PAGES[fallen.character.id] : undefined,
-          eliminatedAllies: world.playerFaction.members.filter((member) => {
-            const ally = resolveControlledEntity(world.state, member.character.id)
-            return ally && world.unitConditions[ally.id] === 'ELIMINATED'
-          }).length,
-        },
-        world.locale,
-      )
-      if (!adapted) throw new StrategyInputError(strategyMsg(world.locale).errors.unknownHatsu)
-      if (!adapted.accepted)
-        throw new StrategyInputError(
-          adapted.error ?? strategyMsg(world.locale).errors.hatsuCannotBeActivated,
-        )
-      const effects = adapted.effects
-      if (effects.includes('RECON')) plan.scouted.push(destination.id)
-      if (effects.includes('DENIAL')) plan.denied.push(destination.id)
-      if (effects.includes('GUARD')) plan.guarded.push(destination.id)
-      if (effects.includes('INFLUENCE')) plan.influence += 1
-      if (
-        effects.includes('MOBILITY') &&
-        world.state.presences[entity.id]?.locationId !== destination.id
-      ) {
-        plan.events.push({
-          type: 'ENTITY_MOVED',
-          payload: {
-            presence: {
-              entity: { id: entity.id, kind: entity.kind },
-              locationId: destination.id,
-              precision: destination.type === 'TIER' ? 'TIER' : 'EXACT_ROOM',
-              certainty: 'CONFIRMED',
-            },
-          },
-        })
-      }
-      plan.activatedAbilityIds.push(order.abilityId)
-      plan.cooldownTurns[order.abilityId] = adapted.cooldownTurns
-      plan.activatedHatsu.push(`${profile.name} · ${adapted.report}`)
-      plan.cues.push({
-        seq: plan.cues.length + 1,
-        abilityId: order.abilityId,
-        sourceCharacterId: order.characterId,
-        sourceLocationId: world.state.presences[entity.id]?.locationId ?? destination.id,
-        targetLocationId: destination.id,
-        report: adapted.report,
-      })
+      applyHatsu({ order, ...target }, world, plan)
       continue
     }
     if (order.type === 'SCOUT') {
@@ -189,30 +101,165 @@ export function resolvePlayerOrders(
       if (guarded) plan.guarded.push(guarded)
       continue
     }
-    const currentLocationId = world.state.presences[entity.id]?.locationId
-    if (currentLocationId === destination.id) continue
-    if (
-      !currentLocationId ||
-      !findStrategyRoute(world.movementGraph, { from: currentLocationId, to: destination.id })
-    ) {
-      throw new StrategyInputError(strategyMsg(world.locale).errors.unknownDestination)
-    }
+
+    moveUnit(target, world, plan)
+  }
+  return plan
+}
+
+function checkOrder(order: StrategyMoveOrder, world: OrderWorld, plan: OrderPlan) {
+  if (
+    order.type !== 'MOVE' &&
+    order.type !== 'SCOUT' &&
+    order.type !== 'GUARD' &&
+    order.type !== 'HATSU'
+  ) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.unknownAction)
+  }
+  if (!world.allowedCharacters.has(order.characterId)) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.orderTargetsNonOwnedUnit)
+  }
+  if (plan.ordered.has(order.characterId)) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.oneOrderPerTurn)
+  }
+}
+
+function resolveTarget(order: StrategyMoveOrder, world: OrderWorld) {
+  const destination = world.destinations.get(order.locationId)
+  if (!destination || !world.state.entities[destination.id]) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.unknownDestination)
+  }
+  const entity = resolveControlledEntity(world.state, order.characterId)
+  if (!entity) throw new StrategyInputError(strategyMsg(world.locale).errors.unitDoesNotExist)
+  if (world.unitConditions[entity.id] === 'ELIMINATED') {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.eliminatedUnitCannotReceiveOrders)
+  }
+
+  return { entity, destination }
+}
+
+type Target = ReturnType<typeof resolveTarget>
+
+function requireAbility(order: StrategyMoveOrder, world: OrderWorld) {
+  if (
+    !order.abilityId ||
+    !world.abilityIdsForCharacter(order.characterId).includes(order.abilityId)
+  ) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.unitLacksHatsu)
+  }
+  if ((world.hatsuCooldowns[order.abilityId] ?? 0) > world.turn) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.hatsuCoolingDown)
+  }
+  const profile = hatsuById(order.abilityId)
+  if (!profile) throw new StrategyInputError(strategyMsg(world.locale).errors.unknownHatsu)
+
+  return { profile, abilityId: order.abilityId }
+}
+
+function resolveAbility(abilityId: string, { entity, destination }: Target, world: OrderWorld) {
+  const fallen = world.playerFaction.members.find(({ character }) => {
+    if (!BATON_PAGES[character.id]) return false
+    const unit = resolveControlledEntity(world.state, character.id)
+    return unit && world.unitConditions[unit.id] === 'ELIMINATED'
+  })
+  const adapted = strategyHatsuResolution(
+    {
+      abilityId,
+      sourceLocationId: world.state.presences[entity.id]?.locationId,
+      targetLocationId: destination.id,
+      ...confirmedHatsuTargets(world, destination.id),
+      inheritedAbility: fallen ? BATON_PAGES[fallen.character.id] : undefined,
+      eliminatedAllies: world.playerFaction.members.filter((member) => {
+        const ally = resolveControlledEntity(world.state, member.character.id)
+        return ally && world.unitConditions[ally.id] === 'ELIMINATED'
+      }).length,
+    },
+    world.locale,
+  )
+  if (!adapted) throw new StrategyInputError(strategyMsg(world.locale).errors.unknownHatsu)
+  if (!adapted.accepted)
+    throw new StrategyInputError(
+      adapted.error ?? strategyMsg(world.locale).errors.hatsuCannotBeActivated,
+    )
+
+  return adapted
+}
+
+function applyHatsu(
+  target: Target & { order: StrategyMoveOrder },
+  world: OrderWorld,
+  plan: OrderPlan,
+) {
+  const { order, entity, destination } = target
+  const { profile, abilityId } = requireAbility(order, world)
+  const adapted = resolveAbility(abilityId, target, world)
+  applyHatsuEffects(plan, target, {
+    effects: adapted.effects,
+    source: world.state.presences[entity.id]?.locationId,
+  })
+  plan.activatedAbilityIds.push(abilityId)
+  plan.cooldownTurns[abilityId] = adapted.cooldownTurns
+  plan.activatedHatsu.push(`${profile.name} · ${adapted.report}`)
+  plan.cues.push({
+    seq: plan.cues.length + 1,
+    abilityId: abilityId,
+    sourceCharacterId: order.characterId,
+    sourceLocationId: world.state.presences[entity.id]?.locationId ?? destination.id,
+    targetLocationId: destination.id,
+    report: adapted.report,
+  })
+}
+
+function applyHatsuEffects(
+  plan: OrderPlan,
+  { entity, destination }: Target,
+  {
+    effects,
+    source,
+  }: { effects: ReturnType<typeof resolveAbility>['effects']; source: string | undefined },
+) {
+  if (effects.includes('RECON')) plan.scouted.push(destination.id)
+  if (effects.includes('DENIAL')) plan.denied.push(destination.id)
+  if (effects.includes('GUARD')) plan.guarded.push(destination.id)
+  if (effects.includes('INFLUENCE')) plan.influence += 1
+  if (effects.includes('MOBILITY') && source !== destination.id) {
     plan.events.push({
       type: 'ENTITY_MOVED',
       payload: {
         presence: {
           entity: { id: entity.id, kind: entity.kind },
           locationId: destination.id,
-          precision:
-            destination.type === 'TIER'
-              ? 'TIER'
-              : destination.type === 'ZONE'
-                ? 'ZONE'
-                : 'EXACT_ROOM',
+          precision: destination.type === 'TIER' ? 'TIER' : 'EXACT_ROOM',
           certainty: 'CONFIRMED',
         },
       },
     })
   }
-  return plan
+}
+
+function moveUnit({ entity, destination }: Target, world: OrderWorld, plan: OrderPlan) {
+  const currentLocationId = world.state.presences[entity.id]?.locationId
+  if (currentLocationId === destination.id) return
+  if (
+    !currentLocationId ||
+    !findStrategyRoute(world.movementGraph, { from: currentLocationId, to: destination.id })
+  ) {
+    throw new StrategyInputError(strategyMsg(world.locale).errors.unknownDestination)
+  }
+  plan.events.push({
+    type: 'ENTITY_MOVED',
+    payload: {
+      presence: {
+        entity: { id: entity.id, kind: entity.kind },
+        locationId: destination.id,
+        precision:
+          destination.type === 'TIER'
+            ? 'TIER'
+            : destination.type === 'ZONE'
+              ? 'ZONE'
+              : 'EXACT_ROOM',
+        certainty: 'CONFIRMED',
+      },
+    },
+  })
 }

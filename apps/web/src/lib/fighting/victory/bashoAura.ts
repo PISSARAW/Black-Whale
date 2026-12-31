@@ -1,5 +1,5 @@
 import { Group, Mesh, PlaneGeometry, ShaderMaterial } from 'three'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import type { VictoryContext } from './types'
 import { BASHO_TIMING as T } from './bashoTrack'
 

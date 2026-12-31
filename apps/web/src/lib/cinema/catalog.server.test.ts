@@ -18,6 +18,11 @@ const releases = [
 ] as const
 const cookies = { getAll: () => [], get: () => undefined }
 
+function verifyChapters(slug: string, schema: ReturnType<typeof videoSchema>) {
+  if (slug === 'the-crossing')
+    expect(schema?.hasPart?.map((part) => part.startOffset)).toEqual([0, 401, 802])
+}
+
 describe('Cinema catalogue', () => {
   it.each(releases)('publishes %s in both languages', async (slug, id) => {
     const xml = await (await videoMap({} as Parameters<typeof videoMap>[0])).text()
@@ -39,8 +44,7 @@ describe('Cinema catalogue', () => {
         render(CinemaPlayer, { props: { film, video: primary, title, poster } }).body,
       ).toContain('/embed/' + id)
       if (slug === 'meteor-city') expect(hasTrailer).toBe(true)
-      if (slug === 'the-crossing')
-        expect(schema?.hasPart?.map((part) => part.startOffset)).toEqual([0, 401, 802])
+      verifyChapters(slug, schema)
       expect(xml.split('<loc>' + url.href + '</loc>')[1]?.split('</url>')[0]).toContain(
         '/embed/' + id,
       )

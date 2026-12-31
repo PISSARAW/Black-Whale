@@ -1,5 +1,5 @@
 import type { Apparition } from './apparitions'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface MangaCastStaging {
   characterId: string

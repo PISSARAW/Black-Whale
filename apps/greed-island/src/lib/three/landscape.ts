@@ -1,13 +1,19 @@
 import * as THREE from 'three'
 import type { FootSurface } from '../footsteps'
-import { caveShore, groundPoint, lake, mapPoint, type Point } from '../geography'
-import { stoneSquares } from '../placeLayout'
+import {
+  caveShore,
+  groundPoint,
+  lake,
+  mapPoint,
+  type Point,
+} from '@black-whale/island-kit/geography'
+import { stoneSquares } from '@black-whale/island-kit/placeLayout'
 import { distance } from '../terrain'
-import { caveRoom, hisokaWater } from '../relativeTerrain'
+import { caveRoom, hisokaWater } from '@black-whale/island-kit/relativeTerrain'
 import { onDock } from '../portDock'
 import { onRubicutaRamp } from '../rubicutaApproach'
 import { visitRoomAt } from '../worldBuildings'
-import { goreinuRestaurant, nickes } from '../narrativeInteriors'
+import { goreinuRestaurant, nickes } from '@black-whale/island-kit/narrativeInteriors'
 import { lakeLevel, oceanLevel, terrainMesh, worldPoint } from './terrainSurface'
 import { makeWoodland } from './woodland'
 import { urbanPavingAt } from '../urbanLayout'

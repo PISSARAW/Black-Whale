@@ -1,4 +1,4 @@
-import type { FightImpact } from './types'
+import type { FightImpact } from '@black-whale/clash/types'
 
 const WORDS = {
   fr: {

@@ -1,4 +1,4 @@
-import { fighterDefinition } from '../../src/lib/fighting/roster'
+import { fighterDefinition } from '@black-whale/clash/roster'
 import { buildCuts, BEAT, BAR, FREEZE_AT, type Cut } from './shots'
 import { lookAt } from './effects'
 

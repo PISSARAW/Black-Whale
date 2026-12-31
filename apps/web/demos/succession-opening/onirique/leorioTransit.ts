@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { buildEmittedFist } from '$lib/tour/emittedFistModel'
+import { buildEmittedFist } from '@black-whale/scene-kit/tour/emittedFistModel'
 import { surfaces } from '../../fighting-tserriednich-hisoka/stage'
-import type { Point } from '../../kakin-princes/shots'
+import type { Point } from '../../../src/lib/scenery/princes/shots'
 import { box, flat, interior, vec } from '../stage'
 import { ease, framed, light, metal, mix, ring } from './sets'
 

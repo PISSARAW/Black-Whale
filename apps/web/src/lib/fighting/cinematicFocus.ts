@@ -1,8 +1,8 @@
 import { Box3, Quaternion, Vector3 } from 'three'
 import type { Object3D, PerspectiveCamera, Scene } from 'three'
-import { fightWorldX, fightWorldY } from './fightCoordinates'
-import type { CameraAnchor, CameraDetail, CameraPart } from './cinematicTypes'
-import type { FightSide, FightState } from './types'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import type { CameraAnchor, CameraDetail, CameraPart } from '@black-whale/clash/cinematicTypes'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 export function cameraNodeVisible(node: Object3D): boolean {
   for (let n: Object3D | null = node; n; n = n.parent) if (!n.visible) return false

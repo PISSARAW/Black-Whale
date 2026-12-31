@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { moveForSlot, movesetFor } from './movesets'
-import type { FighterId } from './types'
+import { moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import type { FighterId } from '@black-whale/clash/types'
 
 describe('wave 3, wave 4 and final roster signature moves and follow-ups', () => {
   it.each([

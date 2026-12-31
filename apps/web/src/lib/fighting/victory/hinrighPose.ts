@@ -3,7 +3,7 @@ import type { VictoryContext } from './types'
 import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
 import { nativeVictoryFall } from './nativeFall'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const HINRIGH_LOCKS = [174, 222] as const
 export const HINRIGH_SHOT = 360

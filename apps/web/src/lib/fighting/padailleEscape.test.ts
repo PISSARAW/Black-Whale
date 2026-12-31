@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performAuraAttack, tickFight, opponentAttack } from './engine'
-import { bindBiohazard } from './biohazardCapture'
-import { performArsenalAction } from './arsenalExecution'
-import { EMPTY_INPUT, type FightState } from './types'
+import {
+  beginFight,
+  createFight,
+  performAuraAttack,
+  tickFight,
+  opponentAttack,
+} from '@black-whale/clash/engine'
+import { bindBiohazard } from '@black-whale/clash/biohazardCapture'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function captured(): FightState {
   const base = beginFight(createFight('padaille', 'hinrigh', { mode: 'versus-local' }))

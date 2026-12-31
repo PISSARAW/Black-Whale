@@ -13,9 +13,9 @@
   import { FIGHT_CONTROLS_CONTEXT } from '$lib/fighting/fightControlHints'
   import { defaultEasterEggPreferences } from '$lib/fighting/easterEggPreferences'
   import { applyReplayCommand } from '$lib/fighting/fightReplayCommands'
-  import { packReplayInput } from '$lib/fighting/fightReplayInput'
-  import { performAuraAttack } from '$lib/fighting/engine'
-  import { designateBlinkyTarget, selectBlinkyCommand } from '$lib/fighting/blinky'
+  import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+  import { performAuraAttack } from '@black-whale/clash/engine'
+  import { designateBlinkyTarget, selectBlinkyCommand } from '@black-whale/clash/blinky'
   import { requestTeamAssist, nextTeamRound, startTeamFight } from '$lib/fighting/teamMatch'
   import {
     EMPTY_INPUT,
@@ -23,7 +23,7 @@
     type FightSide,
     type FightInput,
     type MoveAction,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   export let onExit: () => void

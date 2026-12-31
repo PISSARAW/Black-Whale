@@ -1,11 +1,12 @@
+import { FRAME, LANE_METRE } from './motion'
 import { recoveryStep, type RecoveryStep } from './recoveryStep'
-import { tieredComboScale } from '../fighting/comboDamageScale'
-import { moveById } from '../fighting/movesets'
+import { tieredComboScale } from '@black-whale/clash/comboDamageScale'
+import { moveById } from '@black-whale/clash/movesets'
 import { clashGrade, type ExchangeGrade } from './clashGrade'
 import { usesClashNen } from './clashNen'
-import type { FighterMove } from '../fighting/movesetTypes'
+import type { FighterMove } from '@black-whale/clash/movesetTypes'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import {
   BODY_ZONES,
   otherSide,
@@ -17,10 +18,8 @@ import {
   type Impact,
 } from './types'
 
-/** Clash frame data is authored at 60 fps; Arena counts seconds. */
-export const FRAME = 1 / 60
-/** One Clash lane unit in Arena metres: the scale Arena already uses for reach. */
-export const LANE_METRE = 0.2
+export { FRAME, LANE_METRE } from './motion'
+
 /** A press this early is kept and released when the running move lands. */
 export const CHAIN_BUFFER = 0.2
 
@@ -39,8 +38,8 @@ export interface MoveChain {
 
 /** A move pressed while the previous one was still running. */
 export interface BufferedMove {
-  fighterId: import('../fighting/types').FighterId
-  slot: import('../fighting/types').MoveSlot
+  fighterId: import('@black-whale/clash/types').FighterId
+  slot: import('@black-whale/clash/types').MoveSlot
   targetAt: Vec2
   targetObject?: { id: string; position: Vec2 }
   until: number

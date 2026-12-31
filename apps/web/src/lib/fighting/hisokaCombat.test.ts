@@ -6,25 +6,25 @@ import {
   performAttack,
   performAuraAttack,
   tickFight,
-} from './engine'
-import { hisokaAiSlots } from './hisokaAi'
-import { moveHisokaOpponent } from './hisokaFootwork'
-import { addGumLink } from './bungeeNetwork'
-import { gumNetworkAi } from './bungeeAi'
-import { styleMobility } from './styleMobility'
-import { retrospectiveAiAction } from './retrospectiveAi'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { bodyPlan } from './fightBodyMotion'
-import { attackData } from './frameData'
+} from '@black-whale/clash/engine'
+import { hisokaAiSlots } from '@black-whale/clash/hisokaAi'
+import { moveHisokaOpponent } from '@black-whale/clash/hisokaFootwork'
+import { addGumLink } from '@black-whale/clash/bungeeNetwork'
+import { gumNetworkAi } from '@black-whale/clash/bungeeAi'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { retrospectiveAiAction } from '@black-whale/clash/retrospectiveAi'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { attackData } from '@black-whale/clash/frameData'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { startFutureField, fieldDeceives } from './futureIllusion'
-import { futurePerceivedTarget } from './parallelFuture'
-import { knownOpponentTarget } from './opponentAwareness'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { startFutureField, fieldDeceives } from '@black-whale/clash/futureIllusion'
+import { futurePerceivedTarget } from '@black-whale/clash/parallelFuture'
+import { knownOpponentTarget } from '@black-whale/clash/opponentAwareness'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 function duel(player: FighterId = 'phinks', arena = false): FightState {
   const state = beginFight(
@@ -221,13 +221,7 @@ describe('Hisoka reference combat', () => {
         dash = false,
         contacts = 0
       for (let frame = 0; frame < 1500 && state.phase === 'fighting'; frame++) {
-        if (frame > 200 && frame % 90 === 0)
-          state = performMove({ state, side: 'player', action: 'heavy' })
-        state = tickFight(
-          state,
-          { ...EMPTY_INPUT, right: frame > 200 && state.player.x < state.opponent.x - 12 },
-          { dt: 1 / 60, ai: true },
-        )
+        state = advanceDuel(state, frame)
         if (state.opponent.attack)
           moves.add(state.opponent.attack.moveId ?? state.opponent.attack.kind)
         card ||= state.projectiles.some(
@@ -290,3 +284,14 @@ describe('Hisoka reference combat', () => {
     expect(diverged.player.x).toBe(70)
   })
 })
+
+function advanceDuel(state: FightState, frame: number) {
+  if (frame > 200 && frame % 90 === 0)
+    state = performMove({ state, side: 'player', action: 'heavy' })
+  state = tickFight(
+    state,
+    { ...EMPTY_INPUT, right: frame > 200 && state.player.x < state.opponent.x - 12 },
+    { dt: 1 / 60, ai: true },
+  )
+  return state
+}

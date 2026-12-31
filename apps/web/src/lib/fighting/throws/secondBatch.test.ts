@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, performThrow } from '../engine'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { confirmedThrow } from '../throwCinematic'
+import { beginFight, createFight, performMove, performThrow } from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { confirmedThrow } from '@black-whale/clash/throwCinematic'
 import { throwBodyPosition } from '../throwCinematicMotion'
-import { selectThrowPerformance } from './selection'
-import { sampleThrowBeat } from './sample'
-import { throwPerformanceFor } from './catalogue'
-import { EMPTY_INPUT, type FighterId, type FightSide } from '../types'
+import { selectThrowPerformance } from '@black-whale/clash/throws/selection'
+import { sampleThrowBeat } from '@black-whale/clash/throws/sample'
+import { throwPerformanceFor } from '@black-whale/clash/throws/catalogue'
+import { EMPTY_INPUT, type FighterId, type FightSide } from '@black-whale/clash/types'
 
 function grabbed(
   id: FighterId,

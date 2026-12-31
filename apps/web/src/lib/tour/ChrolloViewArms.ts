@@ -1,7 +1,7 @@
 import type * as Three from 'three'
-import { buildHumanFigure, type HumanFigureBuild } from './humanFigure'
-import { humanHandRig, type HumanHandPose } from './humanHandRig'
-import { reachHumanLimb, type LimbChain } from './humanLimbReach'
+import { buildHumanFigure, type HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanHandRig, type HumanHandPose } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb, type LimbChain } from '@black-whale/scene-kit/tour/humanLimbReach'
 
 export const TOUR_HAND_LAYER = 26
 

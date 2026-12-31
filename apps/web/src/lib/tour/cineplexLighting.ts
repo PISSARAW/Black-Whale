@@ -1,6 +1,6 @@
 import { ceilingLamps } from './geometry'
 import type { Lamplight } from './light'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { cineplexFormatFor } from './cineplexFormats'
 
 const HALL_SPACING = 3.6

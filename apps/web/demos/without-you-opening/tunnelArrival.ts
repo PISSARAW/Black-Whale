@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { buildBeast } from '../kakin-princes/cast'
 import { FUGETSU_BEDROOM } from '../../src/lib/tour/fugetsuView'
-import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
+import { humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
 import { ease, face, performer, type Performer } from './cast'
 import { aimDown, touch } from './wormMotion'
 import { bareFeet } from './worm'

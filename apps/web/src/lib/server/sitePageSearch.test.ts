@@ -1,7 +1,7 @@
 import { resultMeta } from '$lib/search/resultMeta'
 import { expect, it, vi } from 'vitest'
 import { sectionOf } from '$lib/search/sections'
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '@black-whale/archive/search/text'
 import { createSiteSearch } from './siteSearch'
 import { loadSearchCatalog } from './siteSearchCatalog'
 

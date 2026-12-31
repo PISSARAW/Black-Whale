@@ -8,19 +8,24 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { createPerceptionClock } from './perceptionPresentation'
-import { createPerceptionAccentScene } from './perceptionAccentScene'
-import { createSecretWindowScene } from './secretWindowScene'
+} from '@black-whale/clash/engine'
+import { createPerceptionClock } from '@black-whale/clash/perceptionPresentation'
+import { createPerceptionAccentScene } from '@black-whale/clash/perceptionAccentScene'
+import { createSecretWindowScene } from '@black-whale/clash/secretWindowScene'
 import { createCinematicDirector } from './cinematicDirector'
-import { observeComboMaster } from './comboMaster'
-import { askLynchQuestion } from './lynchAction'
-import { privateLynchReplies } from './lynchInterrogation'
-import { resolveFightImpacts } from './combatImpact'
-import { attackData } from './frameData'
-import { defaultFightComfort } from './fightComfort'
-import { IN_CHARGE_FRAMES } from './nen'
-import { EMPTY_INPUT, type FighterId, type FightSide, type FightState } from './types'
+import { observeComboMaster } from '@black-whale/clash/comboMaster'
+import { askLynchQuestion } from '@black-whale/clash/lynchAction'
+import { privateLynchReplies } from '@black-whale/clash/lynchInterrogation'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { IN_CHARGE_FRAMES } from '@black-whale/clash/nen'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function duel(id: FighterId, side: FightSide, animals = false): FightState {
   const s = beginFight(

@@ -1,11 +1,11 @@
 import { get } from 'svelte/store'
-import { createFight } from '../../src/lib/fighting/engine'
+import { createFight } from '@black-whale/clash/engine'
 import { createFightMatchRuntime } from '../../src/lib/fighting/fightMatchRuntime'
 import { createQwenDuel, type QwenTransport } from '../../src/lib/fighting/qwen/duel'
 import { initialReplayState, executeReplayPacket } from '../../src/lib/fighting/fightReplayCommands'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-import { EMPTY_INPUT, type FightState } from '../../src/lib/fighting/types'
-import type { FightReplay } from '../../src/lib/fighting/fightReplayTypes'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import type { FightReplay } from '@black-whale/clash/fightReplayTypes'
 
 /** Real wall-clock match: inference runs concurrently while the unchanged fixed-tick engine advances. */
 export async function testQwenDuel(options: {

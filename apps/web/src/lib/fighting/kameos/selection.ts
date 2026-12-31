@@ -1,8 +1,8 @@
 import { get, writable } from 'svelte/store'
-import type { FightState } from '../types'
-import { isKameoId } from './catalogue'
-import { withKameos } from './state'
-import type { KameoPicks } from './state'
+import type { FightState } from '@black-whale/clash/types'
+import { isKameoId } from '@black-whale/clash/kameos/catalogue'
+import { withKameos } from '@black-whale/clash/kameos/state'
+import type { KameoPicks } from '@black-whale/clash/kameos/state'
 
 /** The kameos chosen on the setup screen; kept across rematches of the session. */
 export const chosenKameos = writable<KameoPicks>({})

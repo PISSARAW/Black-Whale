@@ -1,6 +1,6 @@
-import { fightImpactPunctuation } from '../fightImpactPunctuation'
-import type { FightSoundEvent, FightSoundKind } from './events'
-import type { FightChannel } from './settings'
+import { fightImpactPunctuation } from '@black-whale/clash/fightImpactPunctuation'
+import type { FightSoundEvent, FightSoundKind } from '@black-whale/clash/audio/events'
+import type { FightChannel } from '@black-whale/clash/audio/settings'
 
 type Channel = Exclude<FightChannel, 'cinematics' | 'description'>
 const CHANNELS: Partial<Record<FightSoundKind, Channel>> = {

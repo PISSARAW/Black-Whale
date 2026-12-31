@@ -1,9 +1,9 @@
 import type * as Three from 'three'
 import type { TourBook } from './hatsu'
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
-import type { LimbChain } from './humanLimbReach'
+import type { LimbChain } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { BOOKMARK_RIBBON } from './apparitions'
 import {
   paintSkillHunterCover,

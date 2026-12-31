@@ -8,16 +8,23 @@ import {
   performAuraAttack,
   tickFight,
   opponentAttack,
-} from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { scenarioWritingKit } from './bashoMaterials'
-import { composeBashoPoem } from './bashoAction'
-import { BASHO_POEMS, BASHO_WRITING_FRAMES, recognizedBashoPoem } from './bashoPoem'
-import { resolveBashoPoemImpact } from './bashoFire'
-import { offerMoonlightContract, respondMoonlightContract } from './moonlightContract'
-import { hatsuDamageFactor } from './hatsu'
-import { finisherReady, movesetFor } from './movesets'
-import { EMPTY_INPUT, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { scenarioWritingKit } from '@black-whale/clash/bashoMaterials'
+import { composeBashoPoem } from '@black-whale/clash/bashoAction'
+import {
+  BASHO_POEMS,
+  BASHO_WRITING_FRAMES,
+  recognizedBashoPoem,
+} from '@black-whale/clash/bashoPoem'
+import { resolveBashoPoemImpact } from '@black-whale/clash/bashoFire'
+import {
+  offerMoonlightContract,
+  respondMoonlightContract,
+} from '@black-whale/clash/moonlightContract'
+import { hatsuDamageFactor } from '@black-whale/clash/hatsu'
+import { finisherReady, movesetFor } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

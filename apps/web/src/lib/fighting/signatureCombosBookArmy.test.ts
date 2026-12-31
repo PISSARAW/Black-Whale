@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { signatureCombo, type SignatureCombo } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { GROUNDED_PIN_KNOCKBACK, pinnedKnockback } from './groundedPin'
-import type { ArcadeFighter } from './types'
+import { GROUNDED_PIN_KNOCKBACK, pinnedKnockback } from '@black-whale/clash/groundedPin'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 const play = (combo: SignatureCombo) =>
   playSignatureCombo(combo, createSignatureFight(combo, { mirrored: false, gap: 5 }))

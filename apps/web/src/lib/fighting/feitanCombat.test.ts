@@ -1,19 +1,30 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performMove, tickFight, performAuraAttack } from './engine'
-import { moveForSlot } from './movesets'
-import { FEITAN_BLADE_POSES } from './keyPosesFeitanBlade'
-import { keyPoseTimeline } from './keyPoseMoves'
-import { sampleTimeline } from './keyPoseTimeline'
-import { feitanAiSlots, moveFeitanOpponent } from './feitanAi'
-import { createFeitanBladeScene } from './feitanBladeScene'
-import { styleMobility } from './styleMobility'
-import { bodyPlan } from './fightBodyMotion'
-import { arsenalAttackSlots } from './arsenalAi'
-import { fighterKeyedMove } from './fighterKeyedMove'
-import { motionOf, steerFighter, walkSpeed } from './fighterMovement'
-import { recordFightInjuries } from './feitanPain'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState, type MoveSlot } from './types'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  tickFight,
+  performAuraAttack,
+} from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { FEITAN_BLADE_POSES } from '@black-whale/clash/keyPosesFeitanBlade'
+import { keyPoseTimeline } from '@black-whale/clash/keyPoseMoves'
+import { sampleTimeline } from '@black-whale/clash/keyPoseTimeline'
+import { feitanAiSlots, moveFeitanOpponent } from '@black-whale/clash/feitanAi'
+import { createFeitanBladeScene } from '@black-whale/clash/feitanBladeScene'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { bodyPlan } from '@black-whale/clash/fightBodyMotion'
+import { arsenalAttackSlots } from '@black-whale/clash/arsenalAi'
+import { fighterKeyedMove } from '@black-whale/clash/fighterKeyedMove'
+import { motionOf, steerFighter, walkSpeed } from '@black-whale/clash/fighterMovement'
+import { recordFightInjuries } from '@black-whale/clash/feitanPain'
+import {
+  EMPTY_INPUT,
+  type ArcadeFighter,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 function duel(): FightState {
   const state = beginFight(

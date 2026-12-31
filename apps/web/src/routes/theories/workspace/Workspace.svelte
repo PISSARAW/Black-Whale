@@ -11,7 +11,7 @@
   import { panelFor, returnPath, type Panel, type WorkspaceKey } from './panels'
   import { link, locale, theoryEdition } from '$lib/i18n'
   import { tick, type Snippet } from 'svelte'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import type { PageData } from '../$types'
   import Portrait from './Portrait.svelte'
   import { settings, temporary } from './preferences'

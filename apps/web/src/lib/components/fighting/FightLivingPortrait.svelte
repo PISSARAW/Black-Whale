@@ -3,7 +3,7 @@
   import { onMount } from 'svelte'
   import { fightLivingPortraits, type LivingPortraitSet } from '$lib/fighting/fightIdentityPortrait'
   import type { LivingPortraitMood } from '$lib/fighting/perception/opponentHudView'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
 
   export let id: FighterId
   export let mood: LivingPortraitMood = 'calm'

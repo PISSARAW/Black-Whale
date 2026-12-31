@@ -4,7 +4,7 @@ import { ENTRAVE_COST } from '../nen/entrave'
 import { markSeen, placeAura, type Ledger, type Placement } from '../nen/placed'
 import { seedRng } from '../random'
 import { INSPECT_COST, INSPECT_RANGE, inspectRoom, oddsOfSpotting } from './inspect'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 function ledgerAt(points: Vec2[], spaceId = 'salon'): Ledger {
   return points.reduce<Ledger>(

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { mapSetup, mapFrames, searchBodyKey } from './dowsingMapTestSetup'
 import { needleCommand } from './illumiNeedleFaceTestSetup'
-import { createPaperDocumentScene } from './paperDocumentScene'
-import { createKurapikaEffectScene } from './kurapikaEffectScene'
-import { dowsingMapContact } from './dowsingMapPresentation'
+import { createPaperDocumentScene } from '@black-whale/clash/paperDocumentScene'
+import { createKurapikaEffectScene } from '@black-whale/clash/kurapikaEffectScene'
+import { dowsingMapContact } from '@black-whale/clash/dowsingMapPresentation'
 
 describe('the visible map pendulum and physical printed sheet', () => {
   it('uses the same sheet anchor and dated point without replacing the paper mesh', () => {

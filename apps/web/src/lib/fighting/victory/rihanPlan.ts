@@ -1,5 +1,5 @@
-import type { FighterId } from '../types'
-import type { PredatorPreyId } from '../predatorTypes'
+import type { FighterId } from '@black-whale/clash/types'
+import type { PredatorPreyId } from '@black-whale/clash/predatorTypes'
 
 export const RIHAN_TIMING = {
   birth: 78,

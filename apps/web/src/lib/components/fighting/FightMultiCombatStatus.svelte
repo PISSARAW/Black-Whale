@@ -1,8 +1,8 @@
 <script lang="ts">
   import FightHalkenburgStatus from './FightHalkenburgStatus.svelte'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import type { FightSide, FightState } from '$lib/fighting/types'
-  import { hasPrinceSidearm, PRINCE_SIDEARM_ROUNDS } from '$lib/fighting/princeSidearm'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
+  import { hasPrinceSidearm, PRINCE_SIDEARM_ROUNDS } from '@black-whale/clash/princeSidearm'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

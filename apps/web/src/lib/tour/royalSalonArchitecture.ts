@@ -6,7 +6,7 @@ import { banquetWallRuns, wallPoint } from './banquetWallLayout'
 import { floorPatternOf } from './floorPattern'
 import { dressRoyalSalonFloor } from './royalSalonFloor'
 import { dressRoyalSalonGallery } from './royalSalonGallery'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { SALON_GOLD, SALON_STONE, SALON_WOOD, SalonSurface } from './royalSalonDetailSurface'
 
 interface Architecture {

@@ -7,9 +7,9 @@ import { watchSounds } from './watchSounds'
 import { passengerSounds } from './passengerSounds'
 import { expeditionSounds } from './expeditionSounds'
 import { techniqueSounds } from './techniqueSounds'
-import { hatsuAudioGraph, type Graph } from '../../audio/ambient/mixer'
-import { rush, swept } from '../../audio/hatsu/synth'
-import { audioLevel } from '../../audio/output'
+import { hatsuAudioGraph, type Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
+import { audioLevel } from '@black-whale/scene-kit/audio/output'
 
 // A shared two-note entrance, then the sounds of the gesture on the 2.4 s timeline.
 export function score(g: Graph, slug: string, at: number) {

@@ -1,5 +1,5 @@
 import type { BodyZone, CombatState, FighterState } from '$lib/combat/types'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { ease } from './curves'
 
 // Read the same local axes for the stick and keyboard, independent of the camera orbit.

@@ -1,4 +1,4 @@
-import { aspect, type Point } from '../../geography'
+import { aspect, type Point } from '@black-whale/island-kit/geography'
 import type { FieldProp } from '../../cards/effects/state'
 import { exchangeSite } from '../../cards/locations'
 import { streetWalker } from '../../streetWalk'

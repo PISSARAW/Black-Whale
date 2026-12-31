@@ -1,5 +1,5 @@
 import { blueprint, buildShip, theShip } from '$lib/tour/blueprint'
-import type { Space } from '$lib/tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export function references(source: string) {
   const found = new Set<number>()

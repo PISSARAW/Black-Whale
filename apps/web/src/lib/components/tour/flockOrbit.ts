@@ -1,5 +1,5 @@
-import { FLOCK_BIRDS } from '$lib/tour/hatsu'
-import { BIRD_TETHER, BIRD_WINGS } from '$lib/tour/apparitionBasicView'
+import { FLOCK_BIRDS } from '$lib/tour/techniques/limits'
+import { BIRD_TETHER, BIRD_WINGS } from '@black-whale/scene-kit/tour/apparitionBasicView'
 import type { Shown } from './apparitionBuilder'
 export function flockOrbit(
   THREE: typeof import('three'),

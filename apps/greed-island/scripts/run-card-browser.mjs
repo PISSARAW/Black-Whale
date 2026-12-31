@@ -63,7 +63,6 @@ try {
     symlinkSync(join(app, name), join(copy, name), 'dir')
   for (const name of ['docs', 'packages', 'data', 'node_modules'])
     if (existsSync(join(root, name))) symlinkSync(join(root, name), join(scratch, name), 'dir')
-  symlinkSync(join(root, 'apps', 'web'), join(scratch, 'apps', 'web'), 'dir')
   const fresh = process.argv.some((arg) =>
     ['quests-fresh', 'scenes-fresh', 'rivals-fresh', 'expansion-fresh', 'razor-gym-fresh'].includes(
       arg,

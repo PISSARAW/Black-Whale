@@ -1,4 +1,4 @@
-import { foldSearch, searchWords } from '../../search/text'
+import { foldSearch, searchWords } from '@black-whale/archive/search/text'
 import { readDataFile } from '../data-files'
 
 type Timeline = {

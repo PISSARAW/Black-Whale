@@ -1,8 +1,11 @@
-import type { FightEnvironment } from '../fightEnvironment'
-import { DEFAULT_FIGHT_FORMAT, type FightFormatId } from '../formats'
-import type { FightSide, FighterId } from '../types'
-import { DEATH_MATCH_FORMAT } from './loadout'
-import { DEFAULT_DEATH_MATCH_OPTIONS, type DeathMatchOptions } from './scenario'
+import type { FightEnvironment } from '@black-whale/clash/fightEnvironment'
+import { DEFAULT_FIGHT_FORMAT, type FightFormatId } from '@black-whale/clash/formats'
+import type { FightSide, FighterId } from '@black-whale/clash/types'
+import { DEATH_MATCH_FORMAT } from '@black-whale/clash/heavensDeathMatch/loadout'
+import {
+  DEFAULT_DEATH_MATCH_OPTIONS,
+  type DeathMatchOptions,
+} from '@black-whale/clash/heavensDeathMatch/scenario'
 
 /** The two seats: Chrollo on `chrolloSide`, Hisoka on the other one. */
 export function historicalSeats(chrolloSide: FightSide): {

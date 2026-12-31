@@ -20,6 +20,9 @@ const reasons = {
   nothingHeld: 'empty',
 }
 const target = document.body
+function canExecute(entry, surface) {
+  return entry.visibility === 'available' && (surface?.availability(entry.id).executable ?? true)
+}
 function verifyWheel(presentation, surface) {
   const selected = [],
     sent = []
@@ -39,8 +42,7 @@ function verifyWheel(presentation, surface) {
   if (buttons.length !== visible.length) throw Error(presentation.abilityId + ' missing commands')
   for (const [index, button] of buttons.entries()) {
     const { entry } = visible[index]
-    const allowed =
-      entry.visibility === 'available' && (surface?.availability(entry.id).executable ?? true)
+    const allowed = canExecute(entry, surface)
     if (button.dataset.actionId !== entry.id || button.ariaDisabled !== String(!allowed))
       throw Error(entry.id + ' incorrect state')
     button.click()

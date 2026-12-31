@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 import { victoryShot } from './camera'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import type { ShizukuVictoryPose } from './shizukuPose'
 import {
   SHIZUKU_BLOOD,

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { humanJointSlots, type AnimatedHuman } from '$lib/tour/humanAnimation'
+import { humanJointSlots, type AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
 import { statuette } from '$lib/war/network/figures'
 import { Workshop, dispose } from '$lib/war/knowledge/room/workshop'
 import { shell } from '$lib/war/knowledge/room/shell'

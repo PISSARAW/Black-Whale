@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { arsenalOptions, performArsenalCommand } from './retrospectiveArsenal'
+import { arsenalOptions, performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
 import {
   fortuneFrames,
   fortuneSheet,
   ghostwriterSetup,
   FORTUNE_SHEET_ID,
 } from './ghostwriterTestSetup'
-import { physicalBodyKey } from './fightBodyIdentity'
-import { advanceGhostwriter } from './ghostwriterAction'
-import type { FightSide, FightState } from './types'
+import { physicalBodyKey } from '@black-whale/clash/fightBodyIdentity'
+import { advanceGhostwriter } from '@black-whale/clash/ghostwriterAction'
+import type { FightSide, FightState } from '@black-whale/clash/types'
 
 const command = { action: 'history-ghostwriter' as const, target: FORTUNE_SHEET_ID }
 describe('Lovely Ghostwriter writes a defined scenario month on the actual handwritten identity sheet', () => {

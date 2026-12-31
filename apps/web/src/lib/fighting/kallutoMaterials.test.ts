@@ -6,21 +6,25 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { paperCommandReady, selectPaperCommand } from './kallutoPaper'
-import { CHROLLO_TURN, createChrolloBook, toggleChrolloBookmark } from './chrolloBook'
-import { paperDolls } from './kallutoSurveillance'
-import { createPaperKit } from './kallutoMaterials'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { paperKitAi } from './kallutoMaterialAi'
-import { paperKitNavigation } from './kallutoMaterialNavigation'
-import { copyHistoricalObject } from './chrolloHistoricalObjects'
-import { expireHistoricalMatter } from './historicalMatterClock'
-import { GALLERY_FAKE_LIFETIME } from './historicalCopyLifetime'
-import { launchKallutoPaper } from './kallutoFlight'
-import { buildFightFigure } from './fighterFigure'
+} from '@black-whale/clash/engine'
+import { paperCommandReady, selectPaperCommand } from '@black-whale/clash/kallutoPaper'
+import {
+  CHROLLO_TURN,
+  createChrolloBook,
+  toggleChrolloBookmark,
+} from '@black-whale/clash/chrolloBook'
+import { paperDolls } from '@black-whale/clash/kallutoSurveillance'
+import { createPaperKit } from '@black-whale/clash/kallutoMaterials'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { paperKitAi } from '@black-whale/clash/kallutoMaterialAi'
+import { paperKitNavigation } from '@black-whale/clash/kallutoMaterialNavigation'
+import { copyHistoricalObject } from '@black-whale/clash/chrolloHistoricalObjects'
+import { expireHistoricalMatter } from '@black-whale/clash/historicalMatterClock'
+import { GALLERY_FAKE_LIFETIME } from '@black-whale/clash/historicalCopyLifetime'
+import { launchKallutoPaper } from '@black-whale/clash/kallutoFlight'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
 import * as THREE from 'three'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 function setup(id: FighterId = 'kalluto'): FightState {
   const base = beginFight(

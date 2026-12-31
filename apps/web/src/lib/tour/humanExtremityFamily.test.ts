@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { HumanProfile } from './humanProfiles'
+import type { HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 import {
   footFamilyScale,
   handFamilyScale,
   humanExtremityFamily,
   usesSkinnedFeet,
-} from './humanExtremityFamily'
+} from '@black-whale/scene-kit/tour/humanExtremityFamily'
 
 function profile(overrides: Partial<HumanProfile>): HumanProfile {
   return {

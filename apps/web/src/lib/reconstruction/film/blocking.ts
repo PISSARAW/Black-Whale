@@ -1,6 +1,6 @@
 import { stationIn, seedOf } from '$lib/tour/cast/stations'
 import { distance } from '$lib/tour/floorRoute'
-import type { Vec2 } from '$lib/tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { Actor } from './model'
 import type { SetPiece } from './room'
 

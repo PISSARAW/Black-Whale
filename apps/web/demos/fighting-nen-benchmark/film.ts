@@ -1,4 +1,4 @@
-import { createFight, tickFight } from '../../src/lib/fighting/engine'
+import { createFight, tickFight } from '@black-whale/clash/engine'
 import { createFastController } from '../../src/lib/fighting/qwen/execution'
 import { createReplayRecorder } from '../../src/lib/fighting/fightReplayRecorder'
 import {
@@ -6,11 +6,11 @@ import {
   initialReplayState,
   executeReplayPacket,
 } from '../../src/lib/fighting/fightReplayCommands'
-import { fightReplayHash } from '../../src/lib/fighting/fightReplayHash'
-import { packReplayInput } from '../../src/lib/fighting/fightReplayInput'
-import type { FightState } from '../../src/lib/fighting/types'
-import type { ReplayCommand, ReplayPacket } from '../../src/lib/fighting/fightReplayTypes'
-import type { TacticalPlan } from '../../src/lib/fighting/qwen/protocol'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { FightState } from '@black-whale/clash/types'
+import type { ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
+import type { TacticalPlan } from '@black-whale/clash/qwen/protocol'
 
 const PAIRS = [
   ['hisoka', 'machi'],

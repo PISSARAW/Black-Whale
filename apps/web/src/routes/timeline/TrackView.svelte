@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { link, locale, t } from '$lib/i18n'
   import { clockLabel } from './clock'
   import SceneClock from './SceneClock.svelte'
@@ -349,7 +350,7 @@
                         >
                       {/if}
                       <h3>
-                        <button aria-haspopup="dialog" onclick={() => open(scene)}
+                        <button aria-haspopup="dialog" onclick={dialogTrigger(() => open(scene))}
                           >{event.title}</button
                         >
                       </h3>
@@ -361,7 +362,7 @@
                         aria-label={(fr ? 'Détails de la scène' : 'Scene details') +
                           ' · ' +
                           event.title}
-                        onclick={() => open(scene)}
+                        onclick={dialogTrigger(() => open(scene))}
                       >
                         <img
                           loading="lazy"

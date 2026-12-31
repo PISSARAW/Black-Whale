@@ -1,23 +1,17 @@
 import * as THREE from 'three'
-import { buildEmittedFist, REMOTE_PUNCH_COLOUR } from '$lib/tour/emittedFistModel'
+import { buildEmittedFist, REMOTE_PUNCH_COLOUR } from '@black-whale/scene-kit/tour/emittedFistModel'
 import {
   remotePunchRise,
   REMOTE_PUNCH_RISE_FRAMES,
   REMOTE_PUNCH_VISIBLE_FRAMES,
-} from '../../../../web/src/lib/fighting/remotePunchTiming'
-import { aspect } from '../geography'
+} from '@black-whale/clash/remotePunchTiming'
+import { aspect } from '@black-whale/island-kit/geography'
 import type { NenCast } from '../nenHatsu'
 import { fistEmergesAt, floorStrikeAt, recoilDuration, type CyclopsRecoil } from '../remotePunch'
 import { worldPoint } from './terrainSurface'
 
 const combatEmergence = 0.46 - REMOTE_PUNCH_RISE_FRAMES / 60
 const traceSegments = 16
-// Vite deduplicates Three, but the apps can resolve different declaration patches.
-const buildIslandFist = buildEmittedFist as unknown as (
-  engine: typeof THREE,
-  material: THREE.Material,
-) => THREE.Group
-
 export function makeRemotePunchView(scene: THREE.Scene) {
   const material = new THREE.MeshBasicMaterial({
     color: REMOTE_PUNCH_COLOUR,
@@ -26,7 +20,7 @@ export function makeRemotePunchView(scene: THREE.Scene) {
     depthWrite: false,
     toneMapped: false,
   })
-  const fist = buildIslandFist(THREE, material)
+  const fist = buildEmittedFist(THREE, material)
   fist.name = 'remote-punch-fist'
   const entry = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.43, 36), material.clone())
   const exit = entry.clone()

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { easterEggCaption } from '$lib/fighting/easterEggCaptions'
-  import type { FightState } from '$lib/fighting/types'
+  import type { FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   const sides = ['player', 'opponent'] as const

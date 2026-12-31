@@ -2,7 +2,7 @@ import { journeyContext } from '$lib/server/journeys'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { LayoutServerLoad } from './$types'
-import { log } from '$lib/server/log'
+import { log } from '@black-whale/archive/server/log'
 import { playableVisibility } from '$lib/server/playable-visibility'
 import { env } from '$env/dynamic/private'
 

@@ -66,7 +66,7 @@ describe('Graph discovery in short editions', () => {
       expect(response.headers.get('x-robots-tag')).toBe('noindex')
       expect(nodes.filter((n) => n['@type'] === 'Article')).toHaveLength(data.items.length)
       const profiles = new Map(data.creators.map((c) => [c.slug, c]))
-      for (const row of data.items) {
+      data.items.forEach((row) => {
         const article = byId.get(row.url)!
         expect(article.name).toBe(row.title)
         expect(article.identifier).toBe(row.id)
@@ -80,7 +80,7 @@ describe('Graph discovery in short editions', () => {
         expect(work.author?.['@id']).toBe(profile.url + '#creator')
         expect(work.url).toBe(row.sources[0].url)
         expect(work.datePublished).toBe(row.sources[0].published)
-      }
+      })
       for (const node of nodes) {
         if (node.url.startsWith(SITE_URL + prefix)) continue
         if (node.url.startsWith(SITE_URL + '/'))

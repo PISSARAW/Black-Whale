@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { rewindSound } from '$lib/audio/steps'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const REWIND_SECONDS = 10
 const REEL_SECONDS = 1.2

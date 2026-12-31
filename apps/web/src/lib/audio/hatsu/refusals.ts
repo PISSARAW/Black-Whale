@@ -1,6 +1,6 @@
 import { hatsuAudioGraph } from '../ambient'
 
-import { rush, startsAt, swept } from './synth'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
 
 /**
  * A refusal: the gesture happened, but the ship would not take it.

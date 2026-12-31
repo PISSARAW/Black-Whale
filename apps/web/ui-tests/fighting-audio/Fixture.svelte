@@ -10,21 +10,21 @@
     performAttack,
     performAuraAttack,
     tickFight,
-  } from '$lib/fighting/engine'
-  import { CHROLLO_BOOKMARK, CHROLLO_SECONDARY, CHROLLO_USE } from '$lib/fighting/chrolloBook'
-  import { resolveFightOutcome } from '$lib/fighting/fightOutcome'
-  import { attackData } from '$lib/fighting/frameData'
-  import { FIXED_STEP } from '$lib/fighting/fightClock'
-  import { withKameos } from '$lib/fighting/kameos/state'
-  import { fightSoundEvents } from '$lib/fighting/audio/events'
+  } from '@black-whale/clash/engine'
+  import { CHROLLO_BOOKMARK, CHROLLO_SECONDARY, CHROLLO_USE } from '@black-whale/clash/chrolloBook'
+  import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+  import { attackData } from '@black-whale/clash/frameData'
+  import { FIXED_STEP } from '@black-whale/clash/fightClock'
+  import { withKameos } from '@black-whale/clash/kameos/state'
+  import { fightSoundEvents } from '@black-whale/clash/audio/events'
   import { preloadFighterVoice } from '$lib/fighting/audio/fighterVoice'
-  import { sharedAudioContext } from '$lib/audio/context'
+  import { sharedAudioContext } from '@black-whale/scene-kit/audio/context'
   import {
     EMPTY_INPUT,
     type FighterId,
     type FightInput,
     type FightState,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
 
   const noop = () => {}
   const stageId = 'screening-room'

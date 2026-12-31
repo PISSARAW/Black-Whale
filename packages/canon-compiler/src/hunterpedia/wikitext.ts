@@ -106,6 +106,11 @@ export function statusFor({ flags, note }: AppearanceEntry): AppearanceStatus {
   if (has('Co') || /Corpse|Casket/i.test(note)) return 'corpse'
   if (has('D')) return 'debut'
   if (has('F') || /Flashback/i.test(note)) return 'flashback'
+  return mediaStatus(flags, note)
+}
+
+function mediaStatus(flags: AppearanceEntry['flags'], note: string): AppearanceStatus {
+  const has = (flag: string) => flags.includes(flag)
   if (has('V') || /Video/i.test(note)) return 'voice'
   if (has('I') || /Image|Photo|Cover|Silhouette|diagram/i.test(note)) return 'pictured'
   if (has('M') || has('Mi') || /Mentioned/i.test(note)) return 'mentioned'

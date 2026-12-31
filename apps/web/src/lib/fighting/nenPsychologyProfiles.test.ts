@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from './engine'
-import { advanceNenPsychology } from './nenPsychology'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { advanceNenPsychology } from '@black-whale/clash/nenPsychology'
 import {
   NEN_PSYCHOLOGY_PROFILES,
   initialNenPsychology,
   nenPsychologyProfile,
-} from './nenPsychologyProfiles'
-import { psychologyObservationInput } from './opponentNenPlan'
-import { FIGHTING_ROSTER } from './roster'
-import type { FightImpact, FighterId } from './types'
+} from '@black-whale/clash/nenPsychologyProfiles'
+import { psychologyObservationInput } from '@black-whale/clash/opponentNenPlan'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FightImpact, FighterId } from '@black-whale/clash/types'
 
 function hit(): FightImpact {
   return {

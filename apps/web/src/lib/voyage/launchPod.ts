@@ -1,7 +1,7 @@
 import type * as Three from 'three'
 import { BanquetDetailBuilder } from '../tour/banquetDetailBuilder'
 import { dressRoundHatch } from '../tour/podCabinEquipment'
-import type { Structure } from '../tour/types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const LIFEBOAT_BAY = 'tier-1-lifeboats-port'
 

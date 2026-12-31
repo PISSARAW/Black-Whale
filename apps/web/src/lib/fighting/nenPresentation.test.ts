@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createFight } from './engine'
-import { createProjectileScene } from './projectileScene'
-import { createNenFieldScene } from './nenFieldScene'
-import { applyAuraContext, focusAttackRyu, focusGuardRyu } from './nen'
-import { focusNenZone } from './nenAdvanced'
-import { gyoSight, perceivesProjectile, enContacts } from './nenPerception'
-import { strikeDefender } from './combatDamage'
-import { EMPTY_INPUT, type FightProjectile } from './types'
+import { createFight } from '@black-whale/clash/engine'
+import { createProjectileScene } from '@black-whale/clash/projectileScene'
+import { createNenFieldScene } from '@black-whale/clash/nenFieldScene'
+import { applyAuraContext, focusAttackRyu, focusGuardRyu } from '@black-whale/clash/nen'
+import { focusNenZone } from '@black-whale/clash/nenAdvanced'
+import { gyoSight, perceivesProjectile, enContacts } from '@black-whale/clash/nenPerception'
+import { strikeDefender } from '@black-whale/clash/combatDamage'
+import { EMPTY_INPUT, type FightProjectile } from '@black-whale/clash/types'
 
 const aura = (fighter: ReturnType<typeof createFight>['player'], partial = {}) =>
   applyAuraContext(fighter, { ...EMPTY_INPUT, ...partial })

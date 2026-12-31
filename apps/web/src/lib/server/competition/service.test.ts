@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { competitionFixture } from './testFixture'
-import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { decodePvpView } from '$lib/fighting/pvp/clientView'
 import { ClashCompetition } from './service'
 import { ClashPvpRegistry } from '../clashPvp'

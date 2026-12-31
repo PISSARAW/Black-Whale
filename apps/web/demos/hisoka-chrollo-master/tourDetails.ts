@@ -1,10 +1,10 @@
 import * as T from 'three'
 import { makeFilmFigure } from './filmCast'
 import { makeProp, placeProp } from './props'
-import { flat, makeSet } from './set'
+import { flat, makeSet } from '../../src/lib/scenery/arena/set'
 import { box, stage, type Build } from './tourArchitecture'
 import { visitor } from './tourGallery'
-import type { Point, PropKind, Role } from './types'
+import type { Point, PropKind, Role } from '../../src/lib/scenery/arena/types'
 
 function item(set: Build, kind: PropKind, at: Point) {
   const prop = makeProp({ kind, at })

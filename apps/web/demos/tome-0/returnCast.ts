@@ -1,8 +1,21 @@
 import * as T from 'three'
 import { actor } from './cast'
 import { castGroup } from './crowd'
-import { wood } from './scenery'
-import { O, V, part, pos, mesh, egg, box, line, lock, dark, loaded, traveller } from './travellers'
+import { wood } from '../../src/lib/scenery/kurta/scenery'
+import {
+  type O,
+  type V,
+  part,
+  pos,
+  mesh,
+  egg,
+  box,
+  line,
+  lock,
+  dark,
+  loaded,
+  traveller,
+} from './travellers'
 import { cream } from './travellers'
 export { part, pos, loaded, traveller, dressTraveller } from './travellers'
 export function gang(p: O, spacing: number, z: number) {

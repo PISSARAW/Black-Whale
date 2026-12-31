@@ -1,5 +1,5 @@
-import type { Graph } from '../../audio/ambient/mixer'
-import { rush, swept } from '../../audio/hatsu/synth'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
 import { impact } from './techniqueSounds'
 
 export const voyageSounds: Record<string, (g: Graph, at: number) => void> = {

@@ -1,4 +1,4 @@
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 /**
  * What the render loop tells the rest of the page, and how rarely.

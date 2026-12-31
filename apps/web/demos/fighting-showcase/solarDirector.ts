@@ -1,7 +1,7 @@
 import { StrategicDirector } from './strategicDirector'
-import { canStartFighterAttack } from '../../src/lib/fighting/fighterAttacks'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FightSide, FightState, MoveSlot, FightInput } from '../../src/lib/fighting/types'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FightSide, FightState, MoveSlot, FightInput } from '@black-whale/clash/types'
 
 export class SolarDirector extends StrategicDirector {
   close(side: FightSide, gap = 5.5) {
@@ -44,8 +44,12 @@ export class SolarDirector extends StrategicDirector {
     if (!previous.sun && pain.sun) emit('rising-sun-ignited', { ...pain.sun })
     if (previous.sun && !pain.sun)
       emit('rising-sun-expired', { age: previous.sun.age, duration: previous.sun.duration })
-    if (this.state.parallelFuture?.phase !== before.parallelFuture?.phase)
-      emit(`laplace-${this.state.parallelFuture?.phase ?? 'ended'}`)
+    this.observeVision(before)
+  }
+  private observeVision(before: FightState) {
+    const phase = this.state.parallelFuture?.phase
+    if (phase !== before.parallelFuture?.phase)
+      this.audit.push({ kind: `laplace-${phase ?? 'ended'}`, second: this.states.length / 60 })
   }
 
   report() {

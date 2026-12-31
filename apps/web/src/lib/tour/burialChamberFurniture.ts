@@ -1,5 +1,5 @@
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const DARK_STONE = 0x2e2722,
   COFFIN_BODY = 0xd2cbc0,

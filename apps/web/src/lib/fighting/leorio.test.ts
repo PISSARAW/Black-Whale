@@ -7,11 +7,16 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { activeHitbox, attackData, FIXED_STEP } from './frameData'
-import { finisherReady, moveById, moveForSlot, movesetFor } from './movesets'
-import { canUseRangedAttack, rangedAuraCost } from './projectiles'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
+} from '@black-whale/clash/engine'
+import { activeHitbox, attackData, FIXED_STEP } from '@black-whale/clash/frameData'
+import { finisherReady, moveById, moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import { canUseRangedAttack, rangedAuraCost } from '@black-whale/clash/projectiles'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 
 function ready(side: FightSide = 'player'): FightState {
   const base = beginFight(

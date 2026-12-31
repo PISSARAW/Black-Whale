@@ -19,7 +19,7 @@ import {
   readControlScheme,
   saveControlScheme,
 } from '$lib/fighting/controlSchemePreference'
-import type { ControlScheme } from '$lib/fighting/controlScheme'
+import type { ControlScheme } from '@black-whale/clash/controlScheme'
 import { handleEasterKey, isDisplayInput } from './fightingPageHelpers'
 import { playerMovementKey } from './fightingKeys'
 import { dispatchDirectFightKey } from './directFightKeyboard'
@@ -31,9 +31,9 @@ import type {
   FightState,
   AttackKind,
   MoveAction,
-} from '$lib/fighting/types'
+} from '@black-whale/clash/types'
 import type { EasterEggPreferences } from '$lib/fighting/easterEggPreferences'
-import type { EasterEggSlot } from '$lib/fighting/easterEggCatalogue'
+import type { EasterEggSlot } from '@black-whale/clash/easterEggCatalogue'
 
 function storage(): Storage | undefined {
   try {

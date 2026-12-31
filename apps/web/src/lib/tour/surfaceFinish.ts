@@ -1,4 +1,4 @@
-import type { StructureKind } from './types'
+import type { StructureKind } from '@black-whale/scene-kit/tour/types'
 
 /**
  * Share of the deck steel's grazing sheen carried by each solid.

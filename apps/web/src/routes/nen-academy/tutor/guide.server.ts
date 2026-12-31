@@ -1,4 +1,4 @@
-import { askOllama, ollamaConfig } from '$lib/server/ollama'
+import { askOllama, ollamaConfig } from '@black-whale/archive/server/ollama'
 export function extract(stream: string) {
   const events = stream
     .split('\n')

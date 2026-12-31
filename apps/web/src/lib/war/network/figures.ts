@@ -1,6 +1,10 @@
 import * as T from 'three'
-import { humanAnimationRig, humanJointSlots, type AnimatedHuman } from '$lib/tour/humanAnimation'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
+import {
+  humanAnimationRig,
+  humanJointSlots,
+  type AnimatedHuman,
+} from '@black-whale/scene-kit/tour/humanAnimation'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
 
 function stance(id: string, rig: AnimatedHuman) {
   rig.head.rotation.x -= 0.19

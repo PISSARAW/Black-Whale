@@ -1,9 +1,9 @@
 import type { FighterState } from '../combat/types'
-import type { FighterDefinition } from '../fighting/types'
+import type { FighterDefinition } from '@black-whale/clash/types'
 import type { Apparition } from '../tour/apparitions'
-import type { HumanAppearance } from '../tour/humanAppearance'
-import { FIRST_PERSON_EYES_FORWARD } from '../tour/humanFirstPerson'
-import type { Vec2 } from '../tour/types'
+import type { HumanAppearance } from '@black-whale/scene-kit/tour/humanAppearance'
+import { FIRST_PERSON_EYES_FORWARD } from '@black-whale/scene-kit/tour/humanFirstPerson'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { ArenaCombatMotion } from './presentation'
 
 export const ARENA_SELF_ID = 'arena-self'
@@ -19,7 +19,7 @@ export interface ArenaSelfBody {
   fighter: FighterDefinition
   state: FighterState
   motion: ArenaCombatMotion
-  contact?: import('../tour/humanContact').HumanContact
+  contact?: import('@black-whale/scene-kit/tour/humanContact').HumanContact
   /** Where the camera stands and looks, as the scene reports it every frame. */
   at: Vec2
   heading: number

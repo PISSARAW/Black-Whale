@@ -1,4 +1,4 @@
-import type { Provenance } from './types'
+import type { Provenance } from '@black-whale/scene-kit/tour/types'
 import { ROYAL_ARMY_ROOM_STYLES } from './royalArmyRoomsStyle'
 import type { ReconstructionRole } from './detailTag'
 

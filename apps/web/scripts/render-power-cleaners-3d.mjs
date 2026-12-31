@@ -129,9 +129,7 @@ async function capture(page, marks) {
   return values.map((value) => Buffer.from(value, 'base64'))
 }
 
-async function encode(page, { start, stop }, introExtension) {
-  const length = stop - start
-  const openingAudio = introExtension && start === 0
+function openingTrack(openingAudio, introExtension) {
   const score = v4
     ? scoreWithTail('1:a') + ';[score]'
     : v3
@@ -143,7 +141,7 @@ async function encode(page, { start, stop }, introExtension) {
           '[score]',
         ].join(';')
       : '[1:a]'
-  const audio = openingAudio
+  return openingAudio
     ? [
         '-f',
         'lavfi',
@@ -155,6 +153,34 @@ async function encode(page, { start, stop }, introExtension) {
           : `${score}adelay=${introExtension * 1000}:all=1[music];${openingWind(introExtension, v3)};[music][wind]amix=inputs=2:duration=first:normalize=0${v3 ? ',asetpts=N/SR/TB' : ''}[audio]`,
       ]
     : []
+}
+
+function previewName() {
+  const versions = [
+    [v9, 'v9'],
+    [v8, 'v8'],
+    [v7, 'v7'],
+    [v6, 'v6'],
+    [v5, 'v5'],
+    [v4, 'v4'],
+    [v3, 'v3'],
+    [revision, 'revision'],
+    [coda, 'coda'],
+    [manga, 'manga'],
+    [civils, 'civils'],
+    [finale, 'finale'],
+    [remix, 'remix'],
+    [group, 'groupe'],
+    [suite, 'suite'],
+    [prologue, 'action'],
+  ]
+  return versions.find(([enabled]) => enabled)?.[1] ?? 'cinema'
+}
+
+async function encode(page, { start, stop }, introExtension) {
+  const length = stop - start
+  const openingAudio = introExtension && start === 0
+  const audio = openingTrack(openingAudio, introExtension)
   const ffmpeg = spawn(
     'ffmpeg',
     [
@@ -345,15 +371,10 @@ try {
                                           43.76, 51.32,
                                         ]
       const files = await capture(page, marks)
+      const version = previewName()
       await Promise.all(
         files.map((file, i) =>
-          writeFile(
-            path.join(
-              os.tmpdir(),
-              `power-cleaners-${v9 ? 'v9' : v8 ? 'v8' : v7 ? 'v7' : v6 ? 'v6' : v5 ? 'v5' : v4 ? 'v4' : v3 ? 'v3' : revision ? 'revision' : coda ? 'coda' : manga ? 'manga' : civils ? 'civils' : finale ? 'finale' : remix ? 'remix' : group ? 'groupe' : suite ? 'suite' : prologue ? 'action' : 'cinema'}-${i}.jpg`,
-            ),
-            file,
-          ),
+          writeFile(path.join(os.tmpdir(), `power-cleaners-${version}-${i}.jpg`), file),
         ),
       )
     } else await encode(page, range, introExtension)

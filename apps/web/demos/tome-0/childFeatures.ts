@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { CostumeContext } from '../sarasa/meteor-city/cast/castModel'
+import type { CostumeContext } from '../../src/lib/scenery/meteor-city/cast/castModel'
 
 export type V = [number, number, number]
 export type Host = T.Object3D

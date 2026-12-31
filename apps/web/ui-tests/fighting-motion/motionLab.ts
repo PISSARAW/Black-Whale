@@ -1,4 +1,4 @@
-import type { AttackFrameData } from '../../src/lib/fighting/frameData'
+import type { AttackFrameData } from '@black-whale/clash/frameData'
 
 export type MotionPhase = 'startup' | 'active' | 'recovery'
 

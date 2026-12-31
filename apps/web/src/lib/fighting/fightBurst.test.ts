@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, tickFight } from './engine'
-import { BURST_RECOIL_FRAMES, BURST_ZETSU_FRAMES, canBurst } from './fightBurst'
-import { FIXED_STEP } from './fightClock'
-import { packReplayInput, unpackReplayInput } from './fightReplayInput'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
+import { beginFight, createFight, nextRound, tickFight } from '@black-whale/clash/engine'
+import { BURST_RECOIL_FRAMES, BURST_ZETSU_FRAMES, canBurst } from '@black-whale/clash/fightBurst'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { packReplayInput, unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
 
 function comboVictim(state: FightState, side: 'player' | 'opponent', aura = 80): FightState {
   return {

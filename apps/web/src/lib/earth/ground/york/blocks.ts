@@ -22,15 +22,15 @@ export function roof(p: District, [x, h, z]: [number, number, number], width: nu
   p.box([x + offset, h + 1.65, z + 3], [4.1, 2.7, 3.8], 0x88877e)
   p.box([x + offset, h + 3.09, z + 3], [4.4, 0.17, 4], 0xbbb9af)
   if (style > 0.7) {
-    p.add('pole', [x - offset, h + 2.4, z - 2.8], [1.65, 4.1, 1.65], 0x716050)
-    p.add('cone', [x - offset, h + 5.1, z - 2.8], [1.86, 1.3, 0.08], 0x505b5e)
+    p.add('pole', [x - offset, h + 2.4, z - 2.8], { size: [1.65, 4.1, 1.65], color: 0x716050 })
+    p.add('cone', [x - offset, h + 5.1, z - 2.8], { size: [1.86, 1.3, 0.08], color: 0x505b5e })
     return
   }
   p.box([x, h + 0.58, z - 1], [width * 0.65, 0.5, 0.63], 0xa2a9a7)
   for (const side of [-1, 1]) {
     const u = x + side * width * 0.28
     p.box([u, h + 0.88, z - 2.7], [2.4, 1.16, 3.1], 0xb9b8ad)
-    p.add('pole', [u, h + 1.5, z - 2.7], [0.83, 0.1, 0.83], 0x374149)
+    p.add('pole', [u, h + 1.5, z - 2.7], { size: [0.83, 0.1, 0.83], color: 0x374149 })
   }
 }
 
@@ -66,9 +66,9 @@ function parks(p: District) {
       const u = x + (hash(k, x) - 0.5) * 20
       const v = -51 + (hash(x, k) - 0.5) * 17
       const h = 3 + hash(x, k + 50) * 5
-      p.add('pole', [u, h / 2, v], [0.19, h, 0.19], 0x554838)
-      p.add('leaf', [u, h, v], [2.4, 3.2, 2.4], k % 2 ? 0x3b6445 : 0x647b41)
-      p.block(u, v, 0.24, 0.24)
+      p.add('pole', [u, h / 2, v], { size: [0.19, h, 0.19], color: 0x554838 })
+      p.add('leaf', [u, h, v], { size: [2.4, 3.2, 2.4], color: k % 2 ? 0x3b6445 : 0x647b41 })
+      p.block([u, v], [0.24, 0.24])
     }
   }
 }
@@ -107,8 +107,14 @@ function perimeter(p: District) {
           const along = u - 16 + j * 6.4
           const border = 327 + hash(i + j, sign) * 9
           const height = 3 + hash(j, u) * 4
-          p.add('pole', point(along, height / 2, border), [0.18, height, 0.18], 0x544134)
-          p.add('leaf', point(along, height, border), [3.3, 3.8, 3.1], j % 2 ? 0x446338 : 0x5c753f)
+          p.add('pole', point(along, height / 2, border), {
+            size: [0.18, height, 0.18],
+            color: 0x544134,
+          })
+          p.add('leaf', point(along, height, border), {
+            size: [3.3, 3.8, 3.1],
+            color: j % 2 ? 0x446338 : 0x5c753f,
+          })
         }
       }
     }

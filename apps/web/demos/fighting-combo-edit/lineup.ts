@@ -1,7 +1,7 @@
-import type { DirectionalEnding } from '../../src/lib/fighting/directionalChain'
-import { directionalTechnique } from '../../src/lib/fighting/directionalTechniques'
-import { COMBAT_FIGHTERS } from '../../src/lib/fighting/combatRoutes'
-import type { FighterId } from '../../src/lib/fighting/types'
+import type { DirectionalEnding } from '@black-whale/clash/directionalChain'
+import { directionalTechnique } from '@black-whale/clash/directionalTechniques'
+import { COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import type { FighterId } from '@black-whale/clash/types'
 
 export const ENDINGS: readonly DirectionalEnding[] = ['ground', 'air', 'close', 'carry']
 /** Closing order: the two loudest techniques end the edit. */
@@ -29,13 +29,18 @@ export function lineup(only?: readonly string[]) {
       order.push({ id: finale.shift()!, ending })
       continue
     }
-    const wants = pool.findIndex((id) => directionalTechnique(id, ending))
-    const plain = pool.findIndex(
-      (id) => !directionalTechnique(id, 'carry') && !directionalTechnique(id, 'close'),
-    )
-    const pick =
-      wants >= 0 && ending !== 'ground' && ending !== 'air' ? wants : plain >= 0 ? plain : 0
+    const pick = chooseFighter(pool, ending)
     order.push({ id: pool.splice(pick, 1)[0], ending })
   }
   return order
+}
+
+function chooseFighter(pool: FighterId[], ending: DirectionalEnding) {
+  const wants = pool.findIndex((id) => directionalTechnique(id, ending))
+  const plain = pool.findIndex(
+    (id) => !directionalTechnique(id, 'carry') && !directionalTechnique(id, 'close'),
+  )
+  const pick =
+    wants >= 0 && ending !== 'ground' && ending !== 'air' ? wants : plain >= 0 ? plain : 0
+  return pick
 }

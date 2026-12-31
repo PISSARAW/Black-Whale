@@ -1,5 +1,5 @@
-import { interpolatedPosition } from './fightInterpolation'
-import type { ArcadeFighter, FightSide, FightState } from './types'
+import { interpolatedPosition } from '@black-whale/clash/fightInterpolation'
+import type { ArcadeFighter, FightSide, FightState } from '@black-whale/clash/types'
 
 export const FIGHT_VISUAL_PREDICTION = Symbol('fight-visual-prediction')
 export type FighterVisual = Pick<

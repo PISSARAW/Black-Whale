@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, tickFight } from './engine'
-import { FIXED_STEP } from './frameData'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/frameData'
 import { lsdfHint } from './lsdfPresentation'
-import { qualifyLsdfInfraction } from './lsdfInfraction'
-import { EMPTY_INPUT, type FightState } from './types'
+import { qualifyLsdfInfraction } from '@black-whale/clash/lsdfInfraction'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 /** Yokotani (P1) in the occupied Heil-Ly hideout, Hisoka an unlawful intruder. */
 function scenario(): FightState {

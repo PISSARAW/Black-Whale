@@ -5,11 +5,11 @@
   import FightScene from '$lib/components/fighting/FightScene.svelte'
   import FightVictoryOverlay from '$lib/components/fighting/FightVictoryOverlay.svelte'
   import FightMatchOverlays from '$lib/components/fighting/FightMatchOverlays.svelte'
-  import { beginFight, createFight } from '$lib/fighting/engine'
+  import { beginFight, createFight } from '@black-whale/clash/engine'
   import { selectVictory, VICTORY_FIGHTERS } from '$lib/fighting/victory/catalogue'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
-  import type { FighterId, FightSide, FightMode } from '$lib/fighting/types'
-  import type { FightStageId } from '$lib/fighting/stages'
+  import type { FighterId, FightSide, FightMode } from '@black-whale/clash/types'
+  import type { FightStageId } from '@black-whale/clash/stages'
   let state = beginFight(createFight('hisoka', 'chrollo', { mode: 'versus-local' }))
   let stageId: FightStageId = 'whale-hold'
   let active = false,

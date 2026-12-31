@@ -1,7 +1,7 @@
 import type { Ship } from '$lib/tour/blueprint'
 import { type TourReport, type TourWorld } from '$lib/tour/hatsu'
 import type { Heard } from '$lib/tour/cast/hearing'
-import type { Space, Structure } from '$lib/tour/types'
+import type { Space, Structure } from '@black-whale/scene-kit/tour/types'
 import { type HatsuInteractionKind, type HatsuProfile } from '$lib/nen/hatsuRegistry'
 import { type AbilitySurfaceAdapter } from '$lib/nen/abilityPresentation'
 export interface Props {

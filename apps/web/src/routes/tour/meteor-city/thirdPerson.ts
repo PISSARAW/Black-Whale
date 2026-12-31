@@ -1,9 +1,9 @@
 import { MathUtils, PerspectiveCamera, Vector3, type Scene } from 'three'
 import { disposeBanquetDetails } from '$lib/tour/banquetDetailBuilder'
-import { buildFounder } from '../../../../demos/sarasa/meteor-city/cast/castModel'
-import { foundersKuroro } from '../../../../demos/sarasa/meteor-city/cast/foundersKuroro'
-import { foundersUvo } from '../../../../demos/sarasa/meteor-city/cast/foundersUvo'
-import { foundersMachi } from '../../../../demos/sarasa/meteor-city/cast/foundersMachi'
+import { buildFounder } from '$lib/scenery/meteor-city/cast/castModel'
+import { foundersKuroro } from '$lib/scenery/meteor-city/cast/foundersKuroro'
+import { foundersUvo } from '$lib/scenery/meteor-city/cast/foundersUvo'
+import { foundersMachi } from '$lib/scenery/meteor-city/cast/foundersMachi'
 import { animateChild, actionFor, type Motion, type Action } from './childMotion'
 import type { Terrain } from './terrain'
 

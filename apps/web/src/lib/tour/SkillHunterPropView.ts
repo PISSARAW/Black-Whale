@@ -1,8 +1,8 @@
 import type * as Three from 'three'
-import { buildMangaPropApparition } from './apparitionMangaPropView'
+import { buildMangaPropApparition } from '@black-whale/scene-kit/tour/apparitionMangaPropView'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
 import { galleryFakeEase } from './GalleryFakeGesture'
-import type { HumanFigureBuild } from './humanFigure'
+import type { HumanFigureBuild } from '@black-whale/scene-kit/tour/humanFigure'
 
 export type SkillHunterPropCue = { sequence: number } & (
   { kind: 'phone'; reading: number } | { kind: 'cloth'; solidId: string; unpacking: boolean }

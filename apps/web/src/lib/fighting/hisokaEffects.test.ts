@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createBungeeGumScene } from './bungeeGumScene'
-import { createHisokaTextureScene } from './hisokaTextureScene'
-import { hisokaChest, hisokaHand } from './hisokaEffectAnchors'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { buildFightFigure } from './fighterFigure'
-import { defaultFightComfort } from './fightComfort'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { createBungeeGumScene } from '@black-whale/clash/bungeeGumScene'
+import { createHisokaTextureScene } from '@black-whale/clash/hisokaTextureScene'
+import { hisokaChest, hisokaHand } from '@black-whale/clash/hisokaEffectAnchors'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function setup() {
   const base = beginFight(createFight('hisoka', 'hisoka', { mode: 'versus-local' }))

@@ -4,7 +4,7 @@ import { ceilingOf, floorOf } from './blueprint'
 import { corridorWallRuns, wallPoint, type CorridorWallRun } from './corridorWallLayout'
 import { appearanceOf, type RoomAppearance } from './roomAppearance'
 import type { RoomDetailOptions } from './TierView'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { TourDetailTag } from './detailTag'
 
 /** Architectural finishes only. No added solids, openings or named possessions. */

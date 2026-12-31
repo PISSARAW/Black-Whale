@@ -1,8 +1,8 @@
-import type { Graph } from '$lib/audio/ambient/mixer'
-import { rush, startsAt, swept } from '$lib/audio/hatsu/synth'
-import { rosterMoveShape } from '../rosterStrikeMotion'
-import { PERSONAL_SIGNATURE_MOVES } from '../personalSignatureMoves'
-import type { FightImpact } from '../types'
+import type { Graph } from '@black-whale/scene-kit/audio/ambient/mixer'
+import { rush, startsAt, swept } from '@black-whale/scene-kit/audio/hatsu/synth'
+import { rosterMoveShape } from '@black-whale/clash/rosterStrikeMotion'
+import { PERSONAL_SIGNATURE_MOVES } from '@black-whale/clash/personalSignatureMoves'
+import type { FightImpact } from '@black-whale/clash/types'
 
 const KICKS = new Set(['kick', 'lowKick', 'sweep', 'spin', 'dive'])
 const CUTS = new Set(['slash', 'airSlash', 'thrust'])

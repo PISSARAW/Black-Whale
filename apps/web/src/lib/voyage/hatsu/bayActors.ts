@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
 import type { BayEntity } from './bayEntities'
 
 const outfits = {

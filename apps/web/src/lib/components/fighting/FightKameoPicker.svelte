@@ -1,10 +1,10 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { readableKameos } from '$lib/fighting/readingLimit'
-  import { KAMEO_CATALOGUE } from '$lib/fighting/kameos/catalogue'
+  import { KAMEO_CATALOGUE } from '@black-whale/clash/kameos/catalogue'
   import { chosenKameos, kameoPick } from '$lib/fighting/kameos/selection'
-  import type { KameoPicks } from '$lib/fighting/kameos/state'
-  import type { FightSide } from '$lib/fighting/types'
+  import type { KameoPicks } from '@black-whale/clash/kameos/state'
+  import type { FightSide } from '@black-whale/clash/types'
 
   export let language: 'fr' | 'en'
   export let picks: KameoPicks | undefined = undefined

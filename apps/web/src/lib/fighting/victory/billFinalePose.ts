@@ -5,7 +5,7 @@ import { localToHead, reachVictoryHand } from './pose'
 import { reachCinematicHand } from './arm'
 import { nativeVictoryFall } from './nativeFall'
 import { visibleVictoryBounds } from './bodyBounds'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const BILL_BLOCKS = [30, 78] as const
 export const BILL_HITS = [138, 186, 234, 282, 342] as const

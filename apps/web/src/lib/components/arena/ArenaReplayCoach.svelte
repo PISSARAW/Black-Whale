@@ -1,7 +1,7 @@
 <script lang="ts">
   import { coachArenaReplay, type ArenaReplayCoachReport } from '$lib/arena/replay/coach'
   import type { ArenaReplay } from '$lib/arena/replay/types'
-  import { moveById } from '$lib/fighting/movesets'
+  import { moveById } from '@black-whale/clash/movesets'
 
   interface Props {
     replay: ArenaReplay

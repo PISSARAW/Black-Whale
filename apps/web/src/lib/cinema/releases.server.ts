@@ -1,6 +1,6 @@
 import { localizeChapters } from './chapters'
 import { env } from '$env/dynamic/private'
-import { log } from '$lib/server/log'
+import { log } from '@black-whale/archive/server/log'
 import { FILMS } from './catalog'
 import { PUBLISHED_CHANNEL, PUBLISHED_RELEASES } from './published.server'
 import {

@@ -2,9 +2,9 @@ import { analyzed, loan, targetIssue } from './hatsuRules'
 import { ARENA_CONTRACTS } from '../arena/hatsu/contracts.gen'
 import { rememberPlayerCast } from './observation'
 import { arenaCastPlan } from './nenPlan'
-import type { Vec2 } from '../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { resolveNamedHatsu } from './hatsu'
-import { strike } from './exchange'
+import { strike } from './strike'
 import { distance, replace } from './fighter'
 import {
   otherSide,

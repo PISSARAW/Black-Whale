@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import cast from '../../../../scripts/clash-voice-cast.json'
-import { KAMEO_IDS } from '../kameos/catalogue'
-import { FIGHTING_ROSTER } from '../roster'
+import { KAMEO_IDS } from '@black-whale/clash/kameos/catalogue'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { FIGHTER_VOICE_ATLAS, FIGHTER_VOICE_RATE, type FighterVoiceLine } from './fighterVoice'
 import { fighterSelectionLine } from './selectionVoice'
 

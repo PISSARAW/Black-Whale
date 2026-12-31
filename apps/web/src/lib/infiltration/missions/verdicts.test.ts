@@ -9,7 +9,7 @@ import { extractionStatus, planMissionAction } from './interactions'
 import { advanceEscortedWitness } from './escort'
 import { missionSetup } from './setup'
 import type { MissionId } from './types'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const arenas = new Map<Arena['id'], Arena>()
 

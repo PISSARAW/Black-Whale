@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { theShip } from '$lib/tour/blueprint'
-import { createVisitHatsuModel } from '$lib/fighting/visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { box, flat, receiveLight, stage, type CameraMark } from '../stage'
 import { burials } from '../shipShots'
 import {

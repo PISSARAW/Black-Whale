@@ -1,10 +1,10 @@
-import { placeVisitHand, createVisitScenePool } from './visitSceneKit'
-import { guardianActive } from './tserriednichGuardian'
-import { voluntaryNenAvailable } from './nenAccess'
-import { chrolloKnifeHand } from './chrolloWeapon'
-import type { EffectSceneOptions, FighterEffectScene } from './fighterEffectScene'
-import type { HistoricalWeapon } from './historicalWeapons'
-import type { FightState, FightSide } from './types'
+import { placeVisitHand, createVisitScenePool } from '@black-whale/clash/visitSceneKit'
+import { guardianActive } from '@black-whale/clash/tserriednichGuardian'
+import { voluntaryNenAvailable } from '@black-whale/clash/nenAccess'
+import { chrolloKnifeHand } from '@black-whale/clash/chrolloWeapon'
+import type { EffectSceneOptions, FighterEffectScene } from '@black-whale/clash/fighterEffectScene'
+import type { HistoricalWeapon } from '@black-whale/clash/historicalWeapons'
+import type { FightState, FightSide } from '@black-whale/clash/types'
 
 /** The same held object becomes the released projectile; guardian anatomy comes from the archive. */
 export function createHistoricalEquipmentScene(options: EffectSceneOptions): FighterEffectScene {
@@ -40,7 +40,10 @@ export function createHistoricalEquipmentScene(options: EffectSceneOptions): Fig
     root.scale.setScalar(1)
     return root
   }
-  function syncHeld(state: import('./types').FightState, viewer: import('./types').FightSide) {
+  function syncHeld(
+    state: import('@black-whale/clash/types').FightState,
+    viewer: import('@black-whale/clash/types').FightSide,
+  ) {
     for (const side of ['player', 'opponent'] as const) {
       const actor = state[side]
       const held =

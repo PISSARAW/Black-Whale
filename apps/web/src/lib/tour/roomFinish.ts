@@ -6,7 +6,7 @@ import { isPrincesCorridor } from './princesQuartersView'
 import type { RoomDetailOptions } from './TierView'
 import { roomLightMap, type FinishZone } from './roomLightMap'
 import { WOBLE_BEDROOM } from './wobleView'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 type MapData = ReturnType<typeof roomLightMap>
 const header = /* glsl */ `

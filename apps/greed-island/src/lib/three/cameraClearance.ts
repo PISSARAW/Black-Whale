@@ -1,5 +1,5 @@
 import type { Vector3 } from 'three'
-import { groundPoint } from '../geography'
+import { groundPoint } from '@black-whale/island-kit/geography'
 import { structureHeight } from '../terrain'
 import { groundHeight } from './landscape'
 

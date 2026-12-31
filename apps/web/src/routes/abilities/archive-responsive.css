@@ -1,0 +1,201 @@
+@media (max-width: 900px) {
+  .bw-workspace.ability-archive {
+    & .archive-list {
+      width: 50.5%;
+      padding: 16px 17px 9px;
+    }
+    & .power-detail {
+      width: 40.8%;
+    }
+    & .paper-heading h1 {
+      font-size: 20px;
+    }
+    & .paper-heading .compare-toggle {
+      font-size: 12px;
+    }
+    & .power-copy {
+      padding: 15px 16px;
+      font-size: 14px;
+    }
+    & .power-label strong {
+      font-size: 15px;
+    }
+    & .power-label small {
+      font-size: 12px;
+    }
+    & .pick-power {
+      gap: 11px;
+    }
+    & .power-art {
+      min-height: 130px;
+    }
+    & .art-caption {
+      padding-inline: 48% 10px;
+    }
+    & .art-caption h2 {
+      font-size: 19px;
+    }
+    & .art-caption div {
+      font-size: 12px;
+    }
+    & [data-scene='bungee-gum'] .fighter {
+      height: 135%;
+      top: -7%;
+    }
+    & .activate,
+    & .exercise {
+      font-size: 12.5px;
+      padding: 5px 11px;
+    }
+    & .archive-sources {
+      gap: 4px;
+    }
+    & .archive-sources button {
+      font-size: 11.5px;
+      padding-inline: 6px;
+      min-width: 27px;
+    }
+    & .archive-sources > span {
+      font-size: 11.5px;
+    }
+    & .fold-list {
+      display: none;
+    }
+    & .action-line {
+      gap: 4px;
+    }
+    & .instructions summary {
+      font-size: 12.5px;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .bw-workspace.ability-archive {
+    & .archive-deck {
+      min-height: 0;
+      display: block;
+      margin-top: clamp(74px, 20vw, 124px);
+    }
+    & .archive-deck:not(.reading) .power-detail {
+      display: none;
+    }
+    & .archive-deck.reading,
+    & .archive-deck.comparing {
+      margin-top: 18px;
+    }
+    &[data-effect='bungee-gum'] .archive-deck.reading {
+      margin-top: 82px;
+    }
+    &[data-effect='bungee-gum'] .power-detail {
+      width: calc(100% - 19px);
+      margin-right: 0;
+    }
+    & .archive-list,
+    & .power-detail {
+      width: 100%;
+      max-width: 510px;
+      margin-inline: auto;
+    }
+    & .archive-list {
+      padding: 13px 15px 8px;
+    }
+    & .paper-heading h1 {
+      font-size: 19px;
+    }
+    & .paper-heading {
+      margin-bottom: 9px;
+    }
+    & .power-row .pick-power {
+      min-height: 63px;
+    }
+    & .power-label strong {
+      font-size: 15px;
+    }
+    & .power-face {
+      height: 36px;
+      width: 36px;
+    }
+    & .power-art {
+      min-height: clamp(130px, 38vw, 180px);
+    }
+    & .art-caption h2 {
+      font-size: clamp(18px, 5.5vw, 24px);
+    }
+    & .art-caption {
+      padding: 15px 9px 10px 49%;
+    }
+    & .detail-back {
+      padding: 2px 7px;
+      justify-content: space-between;
+    }
+    & .detail-back .mark {
+      margin-left: auto;
+    }
+    & .power-copy {
+      font-size: 14.5px;
+      padding: 15px;
+    }
+    & .bw-actions {
+      padding-top: 8px;
+    }
+    & .power-pair {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    & .power-pair > section + section {
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+    & .compare-sheet {
+      padding: 14px;
+    }
+    &:not(.earth, .scenic) .bw-landscape img {
+      top: 0;
+      height: clamp(330px, 75vw, 460px);
+      object-position: 72% center;
+      mask-image: linear-gradient(black 68%, transparent);
+    }
+  }
+}
+@media (max-width: 370px) {
+  .bw-workspace.ability-archive {
+    & .compare-toggle span {
+      display: none;
+    }
+    & .power-face {
+      width: 33px;
+      height: 33px;
+    }
+    & .power-label small {
+      font-size: 11.5px;
+    }
+    & .archive-filters label {
+      padding-inline: 9px;
+    }
+    & .action-line .activate,
+    & .action-line .exercise {
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+    & .exercise span {
+      display: none;
+    }
+    & .art-caption .category {
+      font-size: 11px;
+    }
+  }
+}
+@media (pointer: coarse) {
+  .bw-workspace.ability-archive {
+    & .archive-sources button {
+      min-width: 35px;
+      min-height: 39px;
+    }
+    & .bw-small,
+    & .activate,
+    & .exercise,
+    & .instructions summary {
+      min-height: 44px;
+    }
+  }
+}

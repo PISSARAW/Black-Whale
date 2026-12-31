@@ -1,7 +1,7 @@
 <script lang="ts">
   import { sectors } from './sectorAtlas'
-  import { visitDestination } from './worldPassages'
-  import { portOffice } from './civicInteriors'
+  import { visitDestination } from '@black-whale/island-kit/worldPassages'
+  import { portOffice } from '@black-whale/island-kit/civicInteriors'
 
   let { current, onChoose }: { current?: string; onChoose: (id: string) => void } = $props()
   let selection = $state('11')

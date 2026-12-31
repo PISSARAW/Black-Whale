@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight } from '../engine'
-import { projectFightState } from './stateProjection'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import { projectFightState } from '@black-whale/clash/perception/stateProjection'
 
 describe('fight state projections', () => {
   it('uses the same boundary for a fighter, a spectator and a simulation', () => {

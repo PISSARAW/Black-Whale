@@ -2,7 +2,7 @@ import { Quaternion, Vector3 } from 'three'
 import type { VictoryContext } from './types'
 import type { LynchPose } from './lynchPose'
 import { victoryShot } from './camera'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 import { LYNCH_TIMING as T } from './lynchTiming'
 
 function matchedShot(context: VictoryContext, time: number, step: number) {

@@ -13,7 +13,7 @@
  * in any of these shapes.
  */
 import type { Apparition } from '../apparitions'
-import type { Vec2 } from '../types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { CastDossier } from './dossier'
 import type { ContextLine } from './dialogue'
 import type { TourWorld } from './world'
@@ -22,7 +22,7 @@ import type { TourReport } from './report'
 import type { TourTune } from './modes'
 
 import type { Ship } from '../blueprint'
-import type { Structure } from '../types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export { OWL_MODES, DOUBLE_MODES, EYE_MODES, TUNES } from './modes'
 export type { TourTune, TourOwlMode, TourDoubleMode, TourEyeMode } from './modes'

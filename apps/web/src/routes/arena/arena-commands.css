@@ -1,0 +1,441 @@
+@scope (.arena-world) {
+  .command-fx {
+    --command-colour: #84dff4;
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .command-fx .command-ring,
+  .command-fx .command-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    border: 1px solid var(--command-colour);
+    border-radius: 50%;
+    box-shadow: 0 0 2rem color-mix(in srgb, var(--command-colour) 65%, transparent);
+  }
+
+  .command-fx .command-ring {
+    width: 5rem;
+    height: 5rem;
+    animation: arena-command-ring 620ms ease-out both;
+  }
+
+  .command-fx .command-core {
+    width: 1rem;
+    height: 1rem;
+    background: color-mix(in srgb, var(--command-colour) 18%, transparent);
+    animation: arena-command-core 520ms ease-out both;
+  }
+
+  .command-fx b {
+    position: absolute;
+    top: calc(50% + 3.4rem);
+    left: 50%;
+    color: var(--command-colour);
+    font:
+      600 0.65rem 'IBM Plex Mono',
+      monospace;
+    letter-spacing: 0.16em;
+    text-shadow: 0 0 1rem #000;
+    transform: translateX(-50%);
+    animation: arena-command-label 620ms ease-out both;
+  }
+
+  .command-fx.ko {
+    --command-colour: #f3cc68;
+  }
+
+  .command-fx.hatsu {
+    --command-colour: #d7a4ff;
+  }
+
+  .hatsu-action {
+    grid-column: 1 / -1;
+    border-color: #b77bd477 !important;
+    background: linear-gradient(135deg, #301b3baa, #131820) !important;
+    color: #ebd2fa !important;
+  }
+
+  .hatsu-action small {
+    display: block;
+    margin-top: 0.15rem;
+    color: #c999e4aa;
+    font:
+      500 0.5rem 'IBM Plex Mono',
+      monospace;
+    letter-spacing: 0.12em;
+  }
+
+  .doctrine-picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  .difficulty-picker,
+  .match-report {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0.65rem 0;
+  }
+
+  .match-report b {
+    width: 100%;
+    color: #e8cb76;
+    font-size: 2.6rem;
+  }
+
+  .match-report span,
+  .match-report small {
+    color: #aec4c9;
+    font:
+      0.58rem 'IBM Plex Mono',
+      monospace;
+  }
+
+  .difficulty-picker button {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid #83c9d844;
+    background: #071217;
+    color: #9eb7bd;
+    font:
+      0.55rem 'IBM Plex Mono',
+      monospace;
+    text-transform: uppercase;
+  }
+
+  .difficulty-picker button.active {
+    border-color: #e5c476;
+    color: #e5c476;
+  }
+
+  .doctrine-picker button {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #a7d9e744;
+    background: #081216cc;
+    color: #aac2c8;
+    font:
+      0.58rem 'IBM Plex Mono',
+      monospace;
+  }
+
+  .doctrine-picker button.active {
+    border-color: #e5c476;
+    color: #f1d996;
+  }
+
+  .command-fx.ren,
+  .command-fx.ryu-up,
+  .command-fx[class*='zone-'] {
+    --command-colour: #63d8f4;
+  }
+
+  .command-fx.zetsu,
+  .command-fx.in {
+    --command-colour: #9b91c7;
+  }
+
+  .command-fx.ken {
+    --command-colour: #8be0c0;
+    border: 0.3rem solid #8be0c055;
+    box-shadow: inset 0 0 8rem #65d4ac2b;
+    animation: arena-ken-shell 620ms ease-out both;
+  }
+
+  /* Gyo sharpens the eyes' own sight (ArenaGyoSight); it draws nothing in front of them. */
+  .command-fx.gyo .command-ring,
+  .command-fx.gyo .command-core {
+    display: none;
+  }
+
+  .command-fx.in .command-ring,
+  .command-fx.zetsu .command-ring {
+    animation-name: arena-command-collapse;
+  }
+
+  .command-fx.ren .command-ring,
+  .command-fx.ko .command-ring {
+    animation-name: arena-aura-surge;
+  }
+
+  .command-fx.ryu-up .command-ring,
+  .command-fx.ryu-down .command-ring,
+  .command-fx[class*='zone-'] .command-ring {
+    border-radius: 20%;
+    animation-name: arena-ryu-flow;
+  }
+
+  .opponent-card.bound {
+    border-color: #c08ae0aa;
+    box-shadow: inset 0 0 1.5rem #8d52b333;
+  }
+
+  .opponent-bound::after {
+    position: absolute;
+    z-index: 7;
+    top: 50%;
+    left: 50%;
+    width: 8rem;
+    height: 1.2rem;
+    border: 2px solid #bd83dcaa;
+    border-radius: 50%;
+    box-shadow: 0 0 1rem #a45ccc;
+    content: '';
+    transform: translate(-50%, -50%) rotate(-8deg);
+    pointer-events: none;
+  }
+
+  .impact-wash {
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .impact-wash.hit {
+    background: radial-gradient(circle at center, transparent 25%, #b3222b66 100%);
+    animation: arena-hit 380ms ease-out both;
+  }
+
+  .impact-wash.blocked {
+    border: 0.35rem solid #83dff499;
+    box-shadow: inset 0 0 5rem #65cde755;
+    animation: arena-block 340ms ease-out both;
+  }
+
+  .arena-lesson {
+    position: absolute;
+    z-index: 10;
+    top: 9.8rem;
+    left: 1.25rem;
+    width: min(28rem, calc(100vw - 2.5rem));
+    max-width: calc(100vw - 2.5rem);
+    padding: 0.55rem 0.75rem;
+    border-left: 2px solid #73d8ee;
+    background: linear-gradient(90deg, #071318ed, #071318b8 78%, transparent);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .arena-lesson small,
+  .arena-lesson strong,
+  .arena-lesson p {
+    display: block;
+    margin: 0;
+  }
+
+  .arena-lesson small {
+    color: #73d8ee;
+    font:
+      600 0.58rem 'IBM Plex Mono',
+      monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .arena-lesson strong {
+    display: inline;
+    margin: 0 0 0 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .arena-lesson p {
+    overflow: hidden;
+    margin-top: 0.2rem;
+    color: #bed0d4;
+    font-size: 0.62rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .flow.shifting {
+    box-shadow: 0 0 1rem #73d8ee77;
+    animation: arena-flow-pulse 520ms ease-out infinite;
+  }
+
+  .aura-body {
+    display: grid;
+    grid-template-areas: 'head' 'torso' 'arms' 'legs';
+    justify-content: center;
+    gap: 0.12rem;
+    min-height: 5rem;
+    margin: 0.45rem 0;
+  }
+
+  .aura-body i {
+    position: relative;
+    display: block;
+    width: 2.7rem;
+    height: 0.78rem;
+    border: 1px solid #74cbd955;
+    border-radius: 45%;
+    background: #3ca8be20;
+    transition: 180ms ease;
+  }
+
+  .aura-body i:nth-child(1) {
+    width: 1.35rem;
+    justify-self: center;
+  }
+  .aura-body i:nth-child(2) {
+    height: 1.45rem;
+  }
+  .aura-body i:nth-child(3) {
+    width: 4.2rem;
+    height: 0.65rem;
+  }
+  .aura-body i:nth-child(4) {
+    width: 2.2rem;
+    height: 1.25rem;
+    justify-self: center;
+  }
+
+  .aura-body i.guarded {
+    border-color: #8ae8fa;
+    background: #65d8ef88;
+    box-shadow: 0 0 0.8rem #65d8efbb;
+  }
+
+  .aura-body i.incoming {
+    border-color: #f0ca6d;
+    box-shadow: 0 0 1rem #f0ca6d;
+  }
+
+  .arena-overlay-header {
+    position: absolute;
+    z-index: 7;
+    top: 1rem;
+    right: 1rem;
+    left: 4rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: start;
+    pointer-events: none;
+    max-width: calc(100vw - 5rem);
+  }
+
+  .combat-keys {
+    position: absolute;
+    z-index: 9;
+    top: 8.5rem;
+    left: 1rem;
+    display: flex;
+    max-width: calc(100% - 2rem);
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    pointer-events: none;
+  }
+
+  .combat-keys span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid #ffffff1c;
+    background: #06090bc9;
+    color: #98a6ab;
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+
+  .combat-keys kbd {
+    margin: 0;
+    color: #e4c776;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .combat-keys span.active {
+    border-color: #e5c476aa;
+    background: #e5c4761c;
+    color: #f1e2b3;
+    animation: arena-key-press 420ms ease-out both;
+  }
+
+  .combat-keys span.active kbd {
+    color: #fff5cf;
+  }
+
+  .terrain-label,
+  .match-rule {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #ffffff20;
+    background: #06090bd9;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+
+  .terrain-label {
+    display: flex;
+    max-width: 20rem;
+    border-left: 2px solid #d9b96e;
+    flex-direction: column;
+    gap: 0.15rem;
+    overflow: hidden;
+  }
+
+  .terrain-label p,
+  .terrain-label small,
+  .match-rule span,
+  .match-rule small,
+  .status-card p {
+    margin: 0;
+    color: #859299;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .terrain-label strong {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .terrain-label small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .match-rule {
+    min-width: 9rem;
+    max-width: 15rem;
+    text-align: right;
+  }
+
+  .match-rule strong {
+    display: block;
+    margin: 0.25rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+  }
+
+  .enter-prompt {
+    position: absolute;
+    z-index: 7;
+    top: 23%;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+    color: #ffffffaa;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+}

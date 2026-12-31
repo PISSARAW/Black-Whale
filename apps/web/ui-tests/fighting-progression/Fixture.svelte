@@ -8,16 +8,16 @@
   import { createFightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
   import { createClashPractice } from '$lib/fighting/clashPractice'
   import { createFightLessons } from '$lib/fighting/fightLessonController'
-  import { finishFight } from '$lib/fighting/combatVerdict'
-  import { beginFight, nextRound } from '$lib/fighting/engine'
-  import { fightReplayHash } from '$lib/fighting/fightReplayHash'
-  import { packReplayInput } from '$lib/fighting/fightReplayInput'
+  import { finishFight } from '@black-whale/clash/combatVerdict'
+  import { beginFight, nextRound } from '@black-whale/clash/engine'
+  import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+  import { packReplayInput } from '@black-whale/clash/fightReplayInput'
   import {
     EMPTY_INPUT,
     type FightInput,
     type FightState,
     type MoveAction,
-  } from '$lib/fighting/types'
+  } from '@black-whale/clash/types'
   import type { LessonId } from '$lib/fighting/fightLessons'
   const match = createFightMatchRuntime(() => 0)
   const replays = match.replays

@@ -11,7 +11,7 @@ import {
   parseReconstructionScenarioDraft,
 } from '$lib/reconstruction/v3/scenario'
 import { prisma } from '$lib/server/db'
-import { log, describeError } from '$lib/server/log'
+import { log, describeError } from '@black-whale/archive/server/log'
 import { rateLimit } from '$lib/server/rateLimit'
 import { reconstructionExecutorPorts } from '$lib/server/reconstruction-v3'
 import { readSpoilerLimit } from '$lib/server/spoiler'

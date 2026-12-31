@@ -11,6 +11,14 @@ import { CaseSession } from '$lib/investigation/caseSession.svelte'
 import { caseUi } from '$lib/investigation/caseLabels'
 import Panel from '$lib/components/investigation/case/CaseSubjectPanel.svelte'
 import { elevenSecondsDefinition } from '$lib/investigation/cases/elevenSeconds'
+function verifyTarget(result, scene) {
+  const { profile, subject, remaining } = scene
+  if (result?.key !== profile.id + ':' + subject.id) throw Error('Incorrect subject')
+  if (profile.kind === 'scarlet' && subject.id === 'body') {
+    const allowed = remaining >= 25 && scene.spent === 0
+    if (result.usable !== allowed) throw Error('Incorrect Emperor Time budget')
+  }
+}
 function check(definition, ui, scene) {
   const { profile, subject, remaining } = scene
   const session = new CaseSession({ definition: () => definition, labels: () => ui })
@@ -27,11 +35,7 @@ function check(definition, ui, scene) {
   button.click()
   flushSync()
   const result = session.hatsuResult
-  if (result?.key !== profile.id + ':' + subject.id) throw Error('Incorrect subject')
-  if (profile.kind === 'scarlet' && subject.id === 'body') {
-    const allowed = remaining >= 25 && scene.spent === 0
-    if (result.usable !== allowed) throw Error('Incorrect Emperor Time budget')
-  }
+  verifyTarget(result, scene)
   const after = session.nenAuraRemaining
   if (
     after !== remaining - result.auraCost ||

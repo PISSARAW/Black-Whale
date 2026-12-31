@@ -3,7 +3,7 @@
   import FightKameoCall from './FightKameoCall.svelte'
   import FightNenTactics from './FightNenTactics.svelte'
   import FightHanzoCall from './FightHanzoCall.svelte'
-  import type { FightInput, FightState } from '$lib/fighting/types'
+  import type { FightInput, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let onMoves: (() => void) | undefined = undefined
   export let language: 'fr' | 'en'

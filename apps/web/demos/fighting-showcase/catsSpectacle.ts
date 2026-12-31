@@ -1,4 +1,4 @@
-import { fightWorldX } from '../../src/lib/fighting/fightCoordinates'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
 import type { Showcase, DemoFrame } from './timeline'
 import type { CinematicFrame } from './cinematicCamera'
 

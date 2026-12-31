@@ -1,18 +1,28 @@
-import { privatePvpState } from './pvp/view'
-import { speakPaperWords } from './kallutoListening'
-import { blackVoiceAi } from './blackVoiceAi'
-import { recordFightDeath } from './fightDeaths'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { speakPaperWords } from '@black-whale/clash/kallutoListening'
+import { blackVoiceAi } from '@black-whale/clash/blackVoiceAi'
+import { recordFightDeath } from '@black-whale/clash/fightDeaths'
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, nextRound, performAuraAttack, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { reconcileBlackVoice } from './blackVoice'
-import { AUTOPILOT_COST, AUTOPILOT_RECOVERY, advanceVoiceRecovery } from './blackVoiceAutopilot'
-import { resolveFightOutcome } from './fightOutcome'
-import { hatsuDamageFactor } from './hatsu'
-import { forceZetsu } from './nen'
-import { resolvedDamage } from './combatDamage'
-import { rememberOpponentHabits } from './opponentHabits'
-import { EMPTY_INPUT, type FightState, type FighterId } from './types'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { reconcileBlackVoice } from '@black-whale/clash/blackVoice'
+import {
+  AUTOPILOT_COST,
+  AUTOPILOT_RECOVERY,
+  advanceVoiceRecovery,
+} from '@black-whale/clash/blackVoiceAutopilot'
+import { resolveFightOutcome } from '@black-whale/clash/fightOutcome'
+import { hatsuDamageFactor } from '@black-whale/clash/hatsu'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { resolvedDamage } from '@black-whale/clash/combatDamage'
+import { rememberOpponentHabits } from '@black-whale/clash/opponentHabits'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
 
 function ready(enemy: FighterId = 'hisoka'): FightState {
   const state = beginFight(

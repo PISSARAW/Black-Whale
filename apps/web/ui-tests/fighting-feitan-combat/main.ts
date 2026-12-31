@@ -1,12 +1,12 @@
 import * as THREE from 'three'
-import { buildFightFigure } from '../../src/lib/fighting/fighterFigure'
-import { createFightState } from '../../src/lib/fighting/fightState'
-import { fightBodyMotion } from '../../src/lib/fighting/fightBodyMotion'
-import { createFeitanBladeScene } from '../../src/lib/fighting/feitanBladeScene'
-import { styleMobility } from '../../src/lib/fighting/styleMobility'
-import { STILL_MOTION } from '../../src/lib/fighting/fighterMovement'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { ArcadeFighter, MoveSlot } from '../../src/lib/fighting/types'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { createFeitanBladeScene } from '@black-whale/clash/feitanBladeScene'
+import { styleMobility } from '@black-whale/clash/styleMobility'
+import { STILL_MOTION } from '@black-whale/clash/fighterMovement'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { ArcadeFighter, MoveSlot } from '@black-whale/clash/types'
 
 const slots: MoveSlot[] = [
   'standingLight',

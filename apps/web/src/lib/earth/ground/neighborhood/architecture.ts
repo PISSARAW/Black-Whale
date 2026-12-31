@@ -10,12 +10,11 @@ function gable(p: District, b: Lot, c: Profile) {
   const angle = c.style === 'tile' ? 0.38 : 0.55
   const half = w / 4 + 0.2
   for (const s of [-1, 1]) {
-    p.box(
-      [x + s * half, h + half * Math.tan(angle), z],
-      [(half * 2) / Math.cos(angle) + 0.45, 0.32, 15.2],
-      c.roof,
-      [0, 0, -s * angle],
-    )
+    p.add('box', [x + s * half, h + half * Math.tan(angle), z], {
+      size: [(half * 2) / Math.cos(angle) + 0.45, 0.32, 15.2],
+      color: c.roof,
+      rotation: [0, 0, -s * angle],
+    })
     p.box([x + s * (w / 2 + 0.38), h, z], [0.18, 0.25, 15.3], c.accent)
   }
   p.box([x, h + half * Math.tan(angle) * 2, z], [0.38, 0.38, 15.4], c.accent)
@@ -30,36 +29,43 @@ function turret(p: District, b: Lot, c: Profile) {
   const { x, z, h, w } = b
   const r = Math.min(w * 0.32, 4.6)
   p.box([x, h + 0.25, z], [w + 0.55, 0.5, 14.8], stone)
-  p.add('pole', [x, h + 2.35, z], [r, 4.3, r], c.wall)
-  p.add('pole', [x, h + 4.4, z], [r + 0.35, 0.36, r + 0.35], c.accent)
-  p.add('cone', [x, h + 8.1, z], [r + 0.55, 7.3, 0.26], c.roof)
-  p.add('pole', [x, h + 12, z], [0.1, 2.1, 0.1], 0xb18a43)
+  p.add('pole', [x, h + 2.35, z], { size: [r, 4.3, r], color: c.wall })
+  p.add('pole', [x, h + 4.4, z], { size: [r + 0.35, 0.36, r + 0.35], color: c.accent })
+  p.add('cone', [x, h + 8.1, z], { size: [r + 0.55, 7.3, 0.26], color: c.roof })
+  p.add('pole', [x, h + 12, z], { size: [0.1, 2.1, 0.1], color: 0xb18a43 })
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4
-    p.box(
-      [x + r * 0.94 * Math.sin(a), h + 2.5, z + r * 0.94 * Math.cos(a)],
-      [1, 2.1, 0.24],
-      0x344657,
-      [0, a, 0],
-    )
+    p.add('box', [x + r * 0.94 * Math.sin(a), h + 2.5, z + r * 0.94 * Math.cos(a)], {
+      size: [1, 2.1, 0.24],
+      color: 0x344657,
+      rotation: [0, a, 0],
+    })
   }
 }
 function shed(p: District, b: Lot, c: Profile) {
   const { x, z, h, w, seed } = b
   const slope = (seed - 0.5) * 0.24
-  p.box([x, h + 0.24, z], [w + 0.76, 0.45, 15], c.roof, [0, 0, slope])
+  p.add('box', [x, h + 0.24, z], {
+    size: [w + 0.76, 0.45, 15],
+    color: c.roof,
+    rotation: [0, 0, slope],
+  })
   for (let i = -3; i <= 3; i++) {
     const u = (i * w) / 7
     p.box([x + u, h + 0.49 + u * slope, z], [0.13, 0.14, 15.05], 0x948778)
   }
-  p.add('pole', [x - w * 0.25, h + 1, z + 4], [0.32, 3.4, 0.32], 0x473e39)
+  p.add('pole', [x - w * 0.25, h + 1, z + 4], { size: [0.32, 3.4, 0.32], color: 0x473e39 })
 }
 function frontage(p: District, b: Lot, c: Profile) {
   const { x, z, w, h, seed } = b
   const side = z > 0 ? -1 : 1
   const front = z + side * 7.26
   p.box([x, 1.36, front], [w * 0.67, 2.7, 0.18], 0x37484e)
-  p.box([x, 2.91, front + side * 0.68], [w * 0.86, 0.22, 1.67], c.accent, [side * 0.14, 0, 0])
+  p.add('box', [x, 2.91, front + side * 0.68], {
+    size: [w * 0.86, 0.22, 1.67],
+    color: c.accent,
+    rotation: [side * 0.14, 0, 0],
+  })
   for (const s of [-1, 1]) {
     p.box([x + s * w * 0.32, 1.35, front + side * 0.14], [0.25, 2.74, 0.26], stone)
     p.box([x + s * w * 0.49, h * 0.5, front], [0.31, h, 0.23], c.roof)
@@ -76,9 +82,9 @@ function crown(p: District, b: Lot, c: Profile) {
   const { x, z, h, w, seed } = b
   if (c.id === 70) {
     const cap = [0x439aa4, 0xc3577c, 0x8966b0, 0xd3a748][Math.floor(seed * 4)]!
-    p.add('round', [x, h, z], [w * 0.54, 4.2, 7.6], cap)
-    p.add('pole', [x, h + 4.4, z], [0.13, 2.5, 0.13], 0x876b40)
-    p.add('round', [x, h + 5.8, z], [0.65, 0.65, 0.65], 0xf4cb55)
+    p.add('round', [x, h, z], { size: [w * 0.54, 4.2, 7.6], color: cap })
+    p.add('pole', [x, h + 4.4, z], { size: [0.13, 2.5, 0.13], color: 0x876b40 })
+    p.add('round', [x, h + 5.8, z], { size: [0.65, 0.65, 0.65], color: 0xf4cb55 })
     return
   }
   if (c.style === 'scrap') return shed(p, b, c)

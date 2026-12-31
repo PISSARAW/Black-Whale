@@ -68,19 +68,14 @@ for tier in deck_tiers:
             'provenance': s['provenance'],
         })
 
-    entries = ',\n'.join(
-        '    {\n' +
-        f"      id: '{r['id']}',\n"
-        f"      region: {'null' if not r['region'] else chr(39) + r['region'] + chr(39)},\n"
-        f"      points: '{r['points']}',\n"
-        f"      label: '{r['label'].replace(chr(39), chr(92) + chr(39))}',\n"
-        f"      size: {r['size']},\n"
-        f"      at: [{r['cx']}, {r['cy']}],\n"
-        f"      turned: {'true' if r['turned'] else 'false'},\n"
-        f"      through: {'true' if r['through'] else 'false'},\n"
-        f"      inferred: {'true' if r['provenance'] == 'inferred' else 'false'},\n"
-        '    }'
-        for r in rows)
+    regions = [{
+        'id': r['id'], 'region': r['region'] or None, 'points': r['points'],
+        'label': r['label'], 'size': r['size'], 'at': [r['cx'], r['cy']],
+        'turned': r['turned'], 'through': r['through'],
+        'inferred': r['provenance'] == 'inferred',
+    } for r in rows]
+    Path(f'apps/web/src/lib/assets/maps/{tid}.regions.json').write_text(
+        json.dumps(regions, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     rotated = False
     annotation = ''
@@ -116,21 +111,7 @@ for tier in deck_tiers:
    */
   import {{ mapState }} from '$lib/state/mapState.svelte'
 
-  type Region = {{
-    id: string
-    region: string | null
-    points: string
-    label: string
-    size: number
-    at: [number, number]
-    turned: boolean
-    through: boolean
-    inferred: boolean
-  }}
-
-  const regions: Region[] = [
-{entries},
-  ]
+  import regions from './{tid}.regions.json'
 
   function select(regionId: string | null) {{
     if (regionId) mapState.selectLocation(regionId)

@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { createCameraScheduler } from './cinematicScheduling'
 import { cameraSnapshot, cinematicEvents } from './cinematicEvents'
 import { createCinematicDirector } from './cinematicDirector'
-import { beginFight, createFight, performMove } from './engine'
-import { toggleEmperorTime } from './kurapikaActions'
+import { beginFight, createFight, performMove } from '@black-whale/clash/engine'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { cinematicDuel, cinematicStep, cinematicCommand } from './cinematicFixtures'
-import { FIGHTING_ROSTER } from './roster'
-import type { CameraEvent } from './cinematicTypes'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { CameraEvent } from '@black-whale/clash/cinematicTypes'
 
 describe('extended live cameras at normal combat speed', () => {
   it.each(FIGHTING_ROSTER.map((f) => f.id).filter((id) => id !== 'kurapika'))(

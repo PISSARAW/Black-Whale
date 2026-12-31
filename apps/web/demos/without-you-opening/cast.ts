@@ -1,9 +1,12 @@
 import * as THREE from 'three'
 import { buildActor } from '../kakin-princes/cast'
-import type { Actor } from '../kakin-princes/shots'
-import { humanAnimationRig, humanJointSlots } from '../../src/lib/tour/humanAnimation'
-import { createExpressionFace, drawExpressionFace } from '../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST, type ExpressionPose } from '../../src/lib/tour/expressions/types'
+import type { Actor } from '../../src/lib/scenery/princes/shots'
+import { humanAnimationRig, humanJointSlots } from '@black-whale/scene-kit/tour/humanAnimation'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST, type ExpressionPose } from '@black-whale/scene-kit/tour/expressions/types'
 
 export const ease = (from: number, to: number, t: number) => THREE.MathUtils.smoothstep(t, from, to)
 const faceCache = new WeakMap<THREE.Object3D, ReturnType<typeof createExpressionFace>>()

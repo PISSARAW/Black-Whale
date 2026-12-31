@@ -1,7 +1,7 @@
 import { tickTeamFight } from '../teamMatch'
-import { settleTeamBodyOutcome } from '../teamOutcome'
-import { FIXED_STEP } from '../fightClock'
-import type { FightInput, FightSide, FightState } from '../types'
+import { settleTeamBodyOutcome } from '@black-whale/clash/teamOutcome'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import type { FightInput, FightSide, FightState } from '@black-whale/clash/types'
 type Action = (state: FightState) => FightState
 type Pending = { owners: string; apply: Action }
 const owners = (state: FightState) => `${state.player.id}:${state.opponent.id}:${state.roundNumber}`

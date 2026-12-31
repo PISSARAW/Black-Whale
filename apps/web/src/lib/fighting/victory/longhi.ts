@@ -1,11 +1,11 @@
-import { fighterDefinition } from '../roster'
+import { fighterDefinition } from '@black-whale/clash/roster'
 import { Group, Mesh, MeshBasicMaterial, SphereGeometry, Vector3 } from 'three'
 import type { VictoryContext, VictoryDriver } from './types'
 import { createLonghiVictoryProps } from './guardVictoryProps'
 import { guardHand, guardIncoming, lowerGuardForProp, fitGuardProp } from './personalGuardStaging'
 import { personalGuardCombat, GUARD_COMBAT_START } from './personalGuardCombat'
 import { personalGuardCamera } from './personalGuardCamera'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { localToHead } from './pose'
 
 function signingPose(context: VictoryContext, props: ReturnType<typeof createLonghiVictoryProps>) {

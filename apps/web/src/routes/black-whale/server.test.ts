@@ -100,7 +100,7 @@ describe('Black Whale editions', () => {
     expect(html).toContain('rel="canonical" href="' + absoluteUrl(path) + '"')
     for (const other of guideAlternates)
       expect(html).toContain('hreflang="' + other.tag + '" href="' + absoluteUrl(other.path) + '"')
-    for (const { number, note, question } of guide.chapters) {
+    guide.chapters.forEach(({ number, note, question }) => {
       expect(note.trim()).not.toBe('')
       if (code !== 'en' && code !== 'fr') expect(note).not.toBe(voyageNotes.get(number)!.en)
       expect(html.includes('<p>' + escapeXml(note) + '</p>')).toBe(true)
@@ -114,7 +114,7 @@ describe('Black Whale editions', () => {
           ),
         ).toBe(true)
       }
-    }
+    })
   })
 
   it.each(editions)('filters prose, names, links and structured data in $code', async (edition) => {

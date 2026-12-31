@@ -1,10 +1,15 @@
 import * as THREE from 'three'
-import { caveShore, groundPoint } from '../geography'
-import { caveEntrance, caveHalfWidth, caveRoom, grottoLookout } from '../relativeTerrain'
-import { offset } from '../placeLayout'
-import { razorGymSite } from '../settlementLayout'
-import { razorGym } from '../visitLayout'
-import { guideSign } from './props'
+import { caveShore, groundPoint } from '@black-whale/island-kit/geography'
+import {
+  caveEntrance,
+  caveHalfWidth,
+  caveRoom,
+  grottoLookout,
+} from '@black-whale/island-kit/relativeTerrain'
+import { offset } from '@black-whale/island-kit/placeLayout'
+import { razorGymSite } from '@black-whale/island-kit/settlementLayout'
+import { razorGym } from '@black-whale/island-kit/visitLayout'
+import { guideSign } from '@black-whale/island-kit/three/props'
 import {
   buildGrottoShore,
   buildLookoutGallery,

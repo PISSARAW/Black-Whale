@@ -1,8 +1,13 @@
-import { beginFight, createFight, performMove, tickFight } from '../engine'
-import { combatRouteAction, combatRouteInput } from '../combatRouteFight'
-import { canStartFighterAttack } from '../fighterAttacks'
-import { moveForSlot } from '../movesets'
-import { EMPTY_INPUT, type FighterId, type FightState, type MoveSlot } from '../types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 export type PersonalGuard = 'longhi' | 'furykov'
 export const GUARD_ROUTES: Record<PersonalGuard, readonly MoveSlot[][]> = {

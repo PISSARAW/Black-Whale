@@ -3,13 +3,13 @@ import { buildHumanFigure, type HumanLook } from '$film/tour/humanFigure'
 import { humanAnimationRig } from '$film/tour/humanAnimation'
 import { humanProfile, type HumanProfile } from '$film/tour/humanProfiles'
 import { makeShalnarkHandset, makeTroupeFigure } from './chapter357/troupeModels'
-import { flat } from './set'
+import { flat } from '../../src/lib/scenery/arena/set'
 import { box, interior, sign, type Build } from './tourArchitecture'
 import { panel, streetBroadcast } from './tourBroadcast'
 import { visitor } from './tourGallery'
 import { bothHands, contactShadow, hand, seated, upperBody, wrist } from './tourWitnessPose'
 import { coverJoints } from './tourJointFinishes'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 export function portrait(
   set: Build,

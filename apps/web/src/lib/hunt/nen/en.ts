@@ -12,7 +12,7 @@
  * does not feel the sweep pass over it.
  */
 import { detectWithEn } from '@black-whale/nen-engine'
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { canAfford, spend, type AuraPool } from '../aura'
 import { engineStateOf, rulesOf, type NenState } from './states'
 

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { actor } from './cast'
 import { mount } from './mounts'
-import { wood, brass } from './scenery'
+import { wood, brass } from '../../src/lib/scenery/kurta/scenery'
 export type O = T.Object3D
 export type V = [number, number, number]
 export const part = (o: O, n: string) => o.getObjectByName(n)!

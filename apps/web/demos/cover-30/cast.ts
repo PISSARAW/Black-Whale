@@ -1,7 +1,7 @@
 import * as T from 'three'
-import { buildHumanFigure, type HumanLook } from '$lib/tour/humanFigure'
-import { humanProfile, type HumanProfile } from '$lib/tour/humanProfiles'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile, type HumanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
 import { flat, receiveLight } from '../succession-opening/stage'
 import { beyondSeated } from './beyondPose'
 

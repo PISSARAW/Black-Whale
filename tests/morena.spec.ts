@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from 'playwright/test'
+import { openPage } from './helpers/open-page'
 
 async function activate(locator: Locator, touch: boolean) {
   await locator.scrollIntoViewIfNeeded()
@@ -57,7 +58,7 @@ async function askQuestion(page: Page, title: string, touch: boolean) {
 
 test.describe("Morena's negotiation critical path", () => {
   test.beforeEach(async ({ page }) => {
-    const response = await page.goto('/tour/morena')
+    const response = await openPage(page, '/tour/morena')
     expect(response?.status()).toBeLessThan(400)
   })
 
@@ -69,11 +70,13 @@ test.describe("Morena's negotiation critical path", () => {
     const start = page.getByRole('button', { name: 'Sit down opposite Morena', exact: true })
     await expect(start).toBeVisible()
     await expect(page.getByTestId('morena-lab')).toHaveCount(0)
-    if (isMobile) {
-      const box = await start.boundingBox()
-      const viewport = page.viewportSize()
-      expect(box && viewport && box.y + box.height).toBeLessThanOrEqual(viewport?.height ?? 0)
-    }
+    await test.step('Check the start button fits on mobile', async () => {
+      if (isMobile) {
+        const box = await start.boundingBox()
+        const viewport = page.viewportSize()
+        expect(box && viewport && box.y + box.height).toBeLessThanOrEqual(viewport?.height ?? 0)
+      }
+    })
 
     const action = await enterGame(page, isMobile)
     const heading = action.getByRole('heading', { level: 2 })
@@ -132,7 +135,7 @@ test.describe("Morena's negotiation critical path", () => {
     test.skip(isMobile, 'The no-WebGL contract only needs one browser project.')
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext
-      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type, ...args) {
         if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null
         return original.call(this, type, ...args)
       } as typeof HTMLCanvasElement.prototype.getContext

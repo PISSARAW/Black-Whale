@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import type { OnlineView } from '$lib/fighting/online/types'
   import type { OnlineCommand } from '$lib/fighting/online/protocol'
-  import type { FighterId } from '$lib/fighting/types'
+  import type { FighterId } from '@black-whale/clash/types'
   import FightOnlineBracket from './FightOnlineBracket.svelte'
   export let view: OnlineView
   export let language: 'fr' | 'en'

@@ -3,7 +3,7 @@ import type { Ship } from './blueprint'
 import { galleryFakeCanCloseBook, galleryFakeTouch } from './galleryFake'
 import { solidById, solidNow, type TourWorld } from './hatsu'
 import type { CastHand } from './pageCasting'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 const AIMED_CASTS: ReadonlySet<HatsuInteractionKind | null> = new Set([
   'dowsing',

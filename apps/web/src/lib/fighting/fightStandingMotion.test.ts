@@ -1,18 +1,18 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { humanAnimationRig } from '$lib/tour/humanAnimation'
-import { buildFightFigure } from './fighterFigure'
-import { createFightState } from './fightState'
-import { fightBodyMotion } from './fightBodyMotion'
-import { createFightReactionPresentation } from './fightReactionPresentation'
-import { createFightContactAlignment } from './fightContactAlignment'
-import { captureFootPlant, fightRigOf } from './fightRig'
-import { fightWorldX } from './fightCoordinates'
-import { FIGHT_MODEL_POSES, transitionSecondsFor } from './sceneMotion'
-import { motionOf, walkSpeed } from './fighterMovement'
-import { lowestFootHeight } from './fightFootContact'
-import { FIGHTING_ROSTER } from './roster'
-import type { FighterId } from './types'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { createFightState } from '@black-whale/clash/fightState'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { createFightReactionPresentation } from '@black-whale/clash/fightReactionPresentation'
+import { createFightContactAlignment } from '@black-whale/clash/fightContactAlignment'
+import { captureFootPlant, fightRigOf } from '@black-whale/clash/fightRig'
+import { fightWorldX } from '@black-whale/clash/fightCoordinates'
+import { FIGHT_MODEL_POSES, transitionSecondsFor } from '@black-whale/clash/sceneMotion'
+import { motionOf, walkSpeed } from '@black-whale/clash/fighterMovement'
+import { lowestFootHeight } from '@black-whale/clash/fightFootContact'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import type { FighterId } from '@black-whale/clash/types'
 
 const glow = (color: number) => new THREE.MeshBasicMaterial({ color })
 
@@ -93,8 +93,29 @@ it.each([1, -1] as const)(
       const lifts = [0, 0]
       let maxSlide = 0
       let previous: { foot: number; sole: THREE.Vector3 } | undefined
+      function trackSupport(rig: ReturnType<typeof fightRigOf>, n: number) {
+        const bottoms = rig.ankles.map(lowestFootHeight)
+        const support = bottoms[0] <= bottoms[1] ? 0 : 1
+        const ground = rig.human.figure.parent!
+        const point = captureFootPlant(rig).contacts?.[support]
+        const sole = ground.localToWorld(point ?? rig.ankles[support].position.clone())
+        if (previous?.foot === support && n !== 80) {
+          const slide = Math.hypot(sole.x - previous.sole.x, sole.z - previous.sole.z)
+          maxSlide = Math.max(maxSlide, slide)
+        }
+        previous = { foot: support, sole }
+        rig.ankles.forEach((ankle, i) => {
+          const bottom = lowestFootHeight(ankle)
+          expect(bottom, `${id} frame ${n}, foot ${i} penetrates the floor`).toBeGreaterThan(-0.01)
+          lifts[i] = Math.max(lifts[i], bottom)
+        })
+        expect(
+          lowestFootHeight(rig.ankles[support]),
+          `${id} frame ${n}: support floats`,
+        ).toBeLessThan(0.02)
+      }
       for (let n = 0; n < 180; n++) {
-        const direction = n < 20 || n >= 140 ? 0 : n < 80 ? facing : -facing
+        const direction = walkDirection(n, facing)
         fight.state.player.pose = direction ? 'walk' : 'idle'
         fight.state.player.motion = {
           ...motionOf(fight.state.player),
@@ -103,27 +124,7 @@ it.each([1, -1] as const)(
         fight.state.player.x += (direction * walkSpeed(fight.state.player)) / 60
         const { human, rig } = fight.draw()
         if (direction) {
-          const bottoms = rig.ankles.map(lowestFootHeight)
-          const support = bottoms[0] <= bottoms[1] ? 0 : 1
-          const ground = rig.human.figure.parent!
-          const point = captureFootPlant(rig).contacts?.[support]
-          const sole = ground.localToWorld(point ?? rig.ankles[support].position.clone())
-          if (previous?.foot === support && n !== 80) {
-            const slide = Math.hypot(sole.x - previous.sole.x, sole.z - previous.sole.z)
-            maxSlide = Math.max(maxSlide, slide)
-          }
-          previous = { foot: support, sole }
-          rig.ankles.forEach((ankle, i) => {
-            const bottom = lowestFootHeight(ankle)
-            expect(bottom, `${id} frame ${n}, foot ${i} penetrates the floor`).toBeGreaterThan(
-              -0.01,
-            )
-            lifts[i] = Math.max(lifts[i], bottom)
-          })
-          expect(
-            lowestFootHeight(rig.ankles[support]),
-            `${id} frame ${n}: support floats`,
-          ).toBeLessThan(0.02)
+          trackSupport(rig, n)
         } else previous = undefined
         if (n > 160)
           human.knees.forEach((knee, i) => {
@@ -142,3 +143,8 @@ it.each([1, -1] as const)(
   },
   30000,
 )
+
+function walkDirection(n: number, facing: 1 | -1) {
+  if (n < 20 || n >= 140) return 0
+  return n < 80 ? facing : -facing
+}

@@ -1,9 +1,14 @@
-import { beginFight, createFight, performMove, tickFight } from '../engine'
-import { combatRoute } from '../combatRoutes'
-import { combatRouteAction, combatRouteInput } from '../combatRouteFight'
-import { canStartFighterAttack } from '../fighterAttacks'
-import { moveForSlot } from '../movesets'
-import { EMPTY_INPUT, type FighterId, type FightState, type MoveSlot } from '../types'
+import { beginFight, createFight, performMove, tickFight } from '@black-whale/clash/engine'
+import { combatRoute } from '@black-whale/clash/combatRoutes'
+import { combatRouteAction, combatRouteInput } from '@black-whale/clash/combatRouteFight'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import {
+  EMPTY_INPUT,
+  type FighterId,
+  type FightState,
+  type MoveSlot,
+} from '@black-whale/clash/types'
 
 export const BILL_COMBO_ROUTES = ['bill:economy', 'bill:precision', 'bill:growth'] as const
 export interface BillComboImpact {

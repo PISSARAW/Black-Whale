@@ -2,7 +2,7 @@ import { Vector3 } from 'three'
 import type { VictoryContext } from './types'
 import { crouchToVictoryTarget, reachVictoryHand } from './pose'
 import { groundVictoryActor } from './actors'
-import { ease } from './resources'
+import { ease } from '@black-whale/clash/victory/resources'
 
 export const HALKENBURG_RELEASE = 300
 export const HALKENBURG_IMPACT = 324

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { enContactReadings } from '$lib/fighting/en/contacts'
-  import { readAura, AURA_ZONES, ZONE_NAMES } from '$lib/fighting/nenCombat/reading'
-  import { bodyGyoZone } from '$lib/fighting/nenCombat/bodyGyo'
-  import type { FightState, FightSide } from '$lib/fighting/types'
+  import { enContactReadings } from '@black-whale/clash/en/contacts'
+  import { readAura, AURA_ZONES, ZONE_NAMES } from '@black-whale/clash/nenCombat/reading'
+  import { bodyGyoZone } from '@black-whale/clash/nenCombat/bodyGyo'
+  import type { FightState, FightSide } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { onDestroy } from 'svelte'
   import { initialShot, type Shot, type PhotoStudio } from '$lib/tour/photoStudio'
   let { studio, french }: { studio: PhotoStudio; french: boolean } = $props()
@@ -68,7 +69,9 @@
   }
 </script>
 
-<button type="button" class="gold" onclick={show}>{french ? 'Mode photo' : 'Photo mode'}</button>
+<button type="button" class="gold" onclick={dialogTrigger(show)}
+  >{french ? 'Mode photo' : 'Photo mode'}</button
+>
 <dialog bind:this={modal} onclose={close} aria-label={french ? 'Mode photo' : 'Photo mode'}>
   <header>
     <strong>{french ? 'Mode photo' : 'Photo mode'}</strong>

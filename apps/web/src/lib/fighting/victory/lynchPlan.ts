@@ -1,6 +1,6 @@
 import dialogue from './lynchFilmDialogue.json'
-import type { FighterId } from '../types'
-import { fighterDefinition } from '../roster'
+import type { FighterId } from '@black-whale/clash/types'
+import { fighterDefinition } from '@black-whale/clash/roster'
 
 type Locale = 'fr' | 'en'
 type Clues = Record<Locale, readonly string[]>

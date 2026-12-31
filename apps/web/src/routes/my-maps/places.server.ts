@@ -1,7 +1,7 @@
 import { readDataFile } from '$lib/server/data-files'
 import { interiorPoint } from '$lib/tour/geometry'
 import { deckPoint } from '$lib/components/map/journey'
-import type { Space } from '$lib/tour/types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import { isDeck } from './atlas'
 import type { Place } from './places'
 

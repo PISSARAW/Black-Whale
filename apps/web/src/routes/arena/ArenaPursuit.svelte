@@ -2,7 +2,7 @@
   import { locale } from '$lib/i18n'
   import type { CombatState, CombatAction } from '$lib/combat/types'
   import type { Ship } from '$lib/tour/blueprint'
-  import type { Space } from '$lib/tour/types'
+  import type { Space } from '@black-whale/scene-kit/tour/types'
   import { recommendedExit } from '$lib/arena/objectives'
   import { roomAt } from '$lib/arena/pursuitMap'
   let {

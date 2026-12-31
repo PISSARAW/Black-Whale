@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from '../../src/lib/tour/humanFigure'
-import { humanProfile } from '../../src/lib/tour/humanProfiles'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import { humanProfile } from '@black-whale/scene-kit/tour/humanProfiles'
 
 const spectators = [
   { at: [-101.25, 89.2], size: 0.44, heading: 2.37, jacket: 0x384950 },

@@ -14,7 +14,7 @@
  * clears rooms off a list as he sweeps them, and after half a minute of nothing
  * he stops believing anything at all.
  */
-import type { Vec2 } from '../../tour/types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export type PerceptKind = 'en' | 'sound' | 'entrave' | 'sight'
 

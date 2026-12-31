@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { CameoHead, HeadSurface } from './tourCameoHeads'
-import type { Point } from './types'
+import type { Point } from '../../src/lib/scenery/arena/types'
 
 const hair = {
   wing: {

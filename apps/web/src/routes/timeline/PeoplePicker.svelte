@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { locale } from '$lib/i18n'
-  import { foldSearch } from '$lib/search/text'
+  import { foldSearch } from '@black-whale/archive/search/text'
   import ShipIcon from '$lib/components/ship/ShipIcon.svelte'
   import { maxTracks, type Person } from './tracks'
   import { suggestions } from './peopleSuggestions'

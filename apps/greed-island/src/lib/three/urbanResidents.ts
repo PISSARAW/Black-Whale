@@ -12,11 +12,11 @@ import {
   shiso,
   soufrabi,
   type Point,
-} from '../geography'
-import { offset } from '../placeLayout'
+} from '@black-whale/island-kit/geography'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { distance, walkable } from '../terrain'
 import { banditResidentRoutes } from '../banditTraffic'
-import { commonHouse } from '../civicInteriors'
+import { commonHouse } from '@black-whale/island-kit/civicInteriors'
 import { bunzenResidentRoutes } from '../bunzenTraffic'
 import { limeiroResidentRoutes } from '../limeiroTraffic'
 import { lakeResidentRoutes } from '../lakeTraffic'

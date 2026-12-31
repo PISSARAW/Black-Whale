@@ -1,4 +1,5 @@
-import { toggleEmperorTime } from '../../src/lib/fighting/kurapikaActions'
+import { finishWithHeavy } from './showcaseDuel'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
 import { createCinematicTrack } from './cinematicCamera'
 import { KurapikaVictoryDirector } from './kurapikaVictoryDirector'
 
@@ -37,11 +38,7 @@ export function createKurapikaVictoryFilm() {
       `Chain Jail must bind Chrollo and force Zetsu: ${JSON.stringify({ phase: f.state.phase, health: [f.state.player.health, f.state.opponent.health], aura: f.state.player.aura, nen: f.state.player.nen.mode, emperor: f.state.player.kurapika?.emperorTime, last: f.audit.slice(-5) })}`,
     )
   f.advance(18)
-  for (let hit = 0; f.state.phase === 'fighting' && hit < 65; hit++) {
-    f.until(() => f.free('player') && f.free('opponent'))
-    f.close('player', 4)
-    f.hit('player', 'standingHeavy')
-  }
+  finishWithHeavy(f, 'player', { attempts: 65, gap: 4 })
   if (f.state.winner !== 'player')
     throw new Error(
       JSON.stringify({

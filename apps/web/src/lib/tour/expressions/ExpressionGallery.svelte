@@ -1,10 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { EXPRESSION_CATALOGUE, EXPRESSION_FAMILIES, expressionDefinition } from './catalogue'
-  import { FIGHTING_ROSTER } from '../../fighting/roster'
-  import type { FighterId } from '../../fighting/types'
+  import {
+    EXPRESSION_CATALOGUE,
+    EXPRESSION_FAMILIES,
+    expressionDefinition,
+  } from '@black-whale/scene-kit/tour/expressions/catalogue'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import type { FighterId } from '@black-whale/clash/types'
   import type { createExpressionPreview } from './expressionPreviewScene'
-  import type { ExpressionCue } from './types'
+  import type { ExpressionCue } from '@black-whale/scene-kit/tour/expressions/types'
 
   let canvas: HTMLCanvasElement
   let preview: ReturnType<typeof createExpressionPreview> | undefined

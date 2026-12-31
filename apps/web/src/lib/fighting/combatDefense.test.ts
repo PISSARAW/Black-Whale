@@ -1,14 +1,18 @@
-import { attackData, attackTotal } from './frameData'
+import { attackData, attackTotal } from '@black-whale/clash/frameData'
 import { describe, expect, it } from 'vitest'
-import { combatRoutesFor, COMBAT_FIGHTERS } from './combatRoutes'
-import { createCombatRouteFight, combatRouteAction, combatRouteInput } from './combatRouteFight'
-import { setTrainingDummy } from './trainingSession'
-import { performTrainingAction } from './trainingAction'
-import { tickFight } from './engine'
-import { EMPTY_INPUT, type FightState } from './types'
-import { cancelGrammarFor, hasDuelComboProfile } from './duelComboProfiles'
-import { moveForSlot, movesetFor } from './movesets'
-import type { FighterId, MoveSlot } from './types'
+import { combatRoutesFor, COMBAT_FIGHTERS } from '@black-whale/clash/combatRoutes'
+import {
+  createCombatRouteFight,
+  combatRouteAction,
+  combatRouteInput,
+} from '@black-whale/clash/combatRouteFight'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { tickFight } from '@black-whale/clash/engine'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
+import { cancelGrammarFor, hasDuelComboProfile } from '@black-whale/clash/duelComboProfiles'
+import { moveForSlot, movesetFor } from '@black-whale/clash/movesets'
+import type { FighterId, MoveSlot } from '@black-whale/clash/types'
 
 /**
  * Under the tiered grammar a blocked normal may chain into another normal (a target combo
@@ -39,39 +43,13 @@ function untilContact(state: FightState, sequence = 0) {
 describe.each(COMBAT_FIGHTERS)('%s pressure gives the defender a turn', (fighter) => {
   it('allows only the authored first block cancel, then ends pressure without spending Hatsu aura', () => {
     const route = combatRoutesFor(fighter)[0]
-    let state = setTrainingDummy(createCombatRouteFight(route), {
-      behavior: route.moves[1] === 'lowHeavy' ? 'crouch-guard' : 'guard',
-    })
-    for (let i = 0; i < 10; i++) state = step(state)
-    state = performTrainingAction({ state, side: 'player', action: 'light' })
-    state = untilContact(state)
-    expect(state.impact?.parried).toBe(false)
-    expect(state.impact?.blocked).toBe(true)
+    let state = blockedOpening(fighter, route)
     const heavy = route.moves[1]
-    state = performTrainingAction({
-      state,
-      side: 'player',
-      action: combatRouteAction(heavy),
-      input: combatRouteInput(heavy, state.player.facing),
-    })
-    expect(state.player.attack?.moveId).toBe(`${fighter}:${heavy}`)
-    state = untilContact(state, state.impact!.sequence)
-    expect(state.impact?.blocked).toBe(true)
     const attack = state.player.attack!
     const duration = attackTotal(attackData(attack.kind, state.player))
     const remaining = duration - attack.frame
     const stun = state.opponent.blockStun
-    const aura = state.player.aura
-    const special = pressureEnd(fighter, heavy, route.moves[2])
-    const refused = performTrainingAction({
-      state,
-      side: 'player',
-      action: combatRouteAction(special),
-      input: combatRouteInput(special, state.player.facing),
-    })
-    expect(refused.commandFeedback?.player?.outcome).toBe('refused')
-    expect(refused.player.aura).toBe(aura)
-    expect(refused.player.attack?.moveId).toBe(`${fighter}:${heavy}`)
+    expectRefusedCancel(state, fighter, route)
     for (let i = 0; i < 50 && (state.hitstop > 0 || state.opponent.blockStun > 0); i++)
       state = step(state)
     expect(state.opponent.blockStun).toBe(0)
@@ -107,3 +85,43 @@ describe.each(COMBAT_FIGHTERS)('%s pressure gives the defender a turn', (fighter
     expect(state.player.bufferedAttack).toBeNull()
   })
 })
+
+function blockedOpening(fighter: FighterId, route: ReturnType<typeof combatRoutesFor>[number]) {
+  let state = setTrainingDummy(createCombatRouteFight(route), {
+    behavior: route.moves[1] === 'lowHeavy' ? 'crouch-guard' : 'guard',
+  })
+  for (let i = 0; i < 10; i++) state = step(state)
+  state = performTrainingAction({ state, side: 'player', action: 'light' })
+  state = untilContact(state)
+  expect(state.impact?.parried).toBe(false)
+  expect(state.impact?.blocked).toBe(true)
+  const heavy = route.moves[1]
+  state = performTrainingAction({
+    state,
+    side: 'player',
+    action: combatRouteAction(heavy),
+    input: combatRouteInput(heavy, state.player.facing),
+  })
+  expect(state.player.attack?.moveId).toBe(`${fighter}:${heavy}`)
+  state = untilContact(state, state.impact!.sequence)
+  expect(state.impact?.blocked).toBe(true)
+  return state
+}
+function expectRefusedCancel(
+  state: FightState,
+  fighter: FighterId,
+  route: ReturnType<typeof combatRoutesFor>[number],
+) {
+  const heavy = route.moves[1]
+  const aura = state.player.aura
+  const special = pressureEnd(fighter, heavy, route.moves[2])
+  const refused = performTrainingAction({
+    state,
+    side: 'player',
+    action: combatRouteAction(special),
+    input: combatRouteInput(special, state.player.facing),
+  })
+  expect(refused.commandFeedback?.player?.outcome).toBe('refused')
+  expect(refused.player.aura).toBe(aura)
+  expect(refused.player.attack?.moveId).toBe(`${fighter}:${heavy}`)
+}

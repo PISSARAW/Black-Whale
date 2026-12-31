@@ -1,5 +1,5 @@
-import { scrollTimeline } from './helpers/timeline'
 import { expect, test, type Page } from 'playwright/test'
+import { scrollList } from './helpers/reading-gesture'
 
 const pair = '/fr/timeline?compare=kurapika,queen-oito'
 const four = pair + ',prince-benjamin,prince-tserriednich'
@@ -33,12 +33,12 @@ test('reloading retains a room and a tracked character', async ({ page }) => {
   await expect(page).toHaveURL(/follow=kurapika/)
 })
 
-test('scrolling updates a deep link even after jumping to a day', async ({ page }) => {
+test('scrolling updates a deep link even after jumping to a day', async ({ page, isMobile }) => {
   await open(page, four)
   await page.locator('.period-nav button').last().click()
+  await expect(page.locator(active)).toBeInViewport()
   const before = page.url()
-  await page.mouse.move(260, 435)
-  await scrollTimeline(page, 1650)
+  await scrollList(page, 1650, isMobile)
   await expect.poll(() => page.url()).not.toBe(before)
   const id = await page.locator(active).getAttribute('data-scene')
   await page.reload({ waitUntil: 'networkidle' })
@@ -166,7 +166,7 @@ test('the rail and character controls share space on a phone', async ({ page, is
     await page.setViewportSize({ width: 390, height: 664 })
     await expect(page.locator('.track-head')).toBeInViewport()
     await expect(page.locator('.reading-bar')).toBeInViewport()
-    await expect.poll(gap).toBeGreaterThan(170)
+    await expect.poll(gap).toBeGreaterThan(340)
     await portrait.click()
     await expect(page.locator('.reading-bar')).not.toHaveClass(/expanded/)
     await expect(page.locator('.journey-focus')).toBeVisible()

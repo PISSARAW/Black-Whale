@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { performArsenalCommand } from './retrospectiveArsenal'
-import { deviceEntity } from './physicalDevices'
-import { biohazardCanLaunch } from './biohazard'
-import { DEVICE_TRANSFORM_FRAMES } from './deviceTypes'
-import { nextFightRound } from './fightState'
-import { parseHinrighKit, type HinrighKit } from './hinrighKit'
-import type { FightPreparation } from './preparationTypes'
-import { EMPTY_INPUT, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand } from '@black-whale/clash/retrospectiveArsenal'
+import { deviceEntity } from '@black-whale/clash/physicalDevices'
+import { biohazardCanLaunch } from '@black-whale/clash/biohazard'
+import { DEVICE_TRANSFORM_FRAMES } from '@black-whale/clash/deviceTypes'
+import { nextFightRound } from '@black-whale/clash/fightState'
+import { parseHinrighKit, type HinrighKit } from '@black-whale/clash/hinrighKit'
+import type { FightPreparation } from '@black-whale/clash/preparationTypes'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function kitDuel(preparation: Partial<FightPreparation> & { hinrighKit?: HinrighKit }): FightState {
   const state = beginFight(

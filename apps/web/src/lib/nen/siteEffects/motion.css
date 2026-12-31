@@ -1,0 +1,299 @@
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+@keyframes elastic {
+  to {
+    stroke-width: 5;
+    filter: drop-shadow(0 0 10px var(--hatsu)) drop-shadow(0 0 20px var(--hatsu))
+      drop-shadow(0 0 30px var(--hatsu));
+  }
+}
+@keyframes scarlet {
+  50% {
+    opacity: 0.72;
+  }
+}
+@keyframes power {
+  50% {
+    box-shadow: inset 0 0 140px color-mix(in srgb, var(--hatsu) 10%, transparent);
+  }
+}
+@keyframes grow {
+  from {
+    transform: translate(-50%, -50%) scale(0.15) rotate(-50deg);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4) rotate(0);
+  }
+}
+@keyframes portal {
+  to {
+    box-shadow:
+      0 0 25px var(--hatsu),
+      inset 0 0 30px var(--hatsu);
+  }
+}
+@keyframes owl {
+  50% {
+    transform: translate(-50%, -60%);
+  }
+}
+@keyframes owl-alert {
+  to {
+    transform: translate(-50%, -55%) scale(1.18);
+  }
+}
+@keyframes curse {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes blast {
+  from {
+    box-shadow: 0 0 0 0 var(--hatsu);
+  }
+  to {
+    box-shadow: 0 0 0 14rem transparent;
+    opacity: 0;
+  }
+}
+@keyframes cat {
+  from {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+@keyframes replay-event {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+@keyframes haiku-weather {
+  50% {
+    filter: sepia(0.3) saturate(1.3) brightness(0.92);
+  }
+}
+@keyframes restore-pulse {
+  from {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+}
+@keyframes phase-through {
+  30% {
+    opacity: 0.25;
+    filter: blur(1.5px) brightness(1.6);
+  }
+  60% {
+    opacity: 0.55;
+    filter: blur(0.5px);
+  }
+}
+@keyframes site-rhythm {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes rhythm-hit {
+  to {
+    transform: translateY(-5px) rotate(0.4deg);
+  }
+}
+@keyframes polarity-detonate {
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+    filter: brightness(4);
+  }
+}
+@keyframes gallery-fake-arrive {
+  from {
+    transform: translate(var(--gallery-fake-dx, 0px), var(--gallery-fake-dy, 0px)) scale(1.03);
+    opacity: 0.15;
+  }
+}
+@keyframes animated-object {
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+@keyframes remote-punch {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-45px) scale(0.94);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes melody-breathe {
+  50% {
+    filter: saturate(1.12);
+    transform: translateY(-1px);
+  }
+}
+@keyframes cyclotron-release {
+  50% {
+    transform: rotate(360deg) scale(1.35);
+    filter: brightness(2);
+  }
+}
+@keyframes snake-drain {
+  to {
+    filter: grayscale(1);
+    opacity: 0.06;
+    transform: scale(0.8);
+  }
+}
+@keyframes training-hit {
+  50% {
+    box-shadow: 0 0 0 4rem #8fe3f000;
+    filter: brightness(2);
+  }
+}
+@keyframes postmortem-drain {
+  to {
+    filter: grayscale(1) brightness(0.18);
+    opacity: 0.12;
+    transform: scale(0.94);
+  }
+}
+@keyframes fatal-vow {
+  50% {
+    filter: brightness(3) saturate(0);
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes sacrifice-death {
+  to {
+    filter: grayscale(1);
+    opacity: 0.08;
+    transform: scale(0.8);
+  }
+}
+@keyframes curse-trigger {
+  50% {
+    box-shadow: 0 0 0 5rem #9d65d000;
+    filter: brightness(2);
+  }
+  to {
+    filter: grayscale(1) brightness(0.2);
+    opacity: 0.15;
+  }
+}
+@keyframes cat-crush {
+  50% {
+    transform: scale(0.55);
+    filter: brightness(3);
+  }
+  to {
+    opacity: 0.06;
+    transform: scale(0.1);
+  }
+}
+@keyframes signature-pulse {
+  50% {
+    box-shadow:
+      0 12px 32px #0008,
+      0 0 22px color-mix(in srgb, var(--hatsu) 28%, transparent);
+    transform: scale(1.025);
+  }
+}
+@keyframes signature-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes signature-strike {
+  0%,
+  72%,
+  100% {
+    transform: translateX(0);
+  }
+  78% {
+    transform: translateX(7px);
+  }
+  84% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes signature-drift {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes signature-coil {
+  50% {
+    inset: -0.65rem;
+    transform: rotate(18deg);
+  }
+}
+@keyframes signature-bloom {
+  50% {
+    border-radius: 35% 65% 42% 58%;
+    transform: scale(1.08);
+  }
+}
+@keyframes signature-scan {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  60%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes signature-flicker {
+  0%,
+  91%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.25;
+  }
+  94% {
+    opacity: 0.8;
+  }
+  96% {
+    opacity: 0.35;
+  }
+}
+@keyframes signature-arrow-flight {
+  0%,
+  25% {
+    transform: translateX(-12px);
+    opacity: 0.2;
+  }
+  55%,
+  100% {
+    transform: translateX(5px);
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .visual-signature {
+    bottom: 5.8rem;
+    width: min(11rem, calc(100vw - 2rem));
+  }
+  .visual-signature > span {
+    white-space: normal;
+  }
+  .readout {
+    top: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-effect * {
+    animation: none !important;
+  }
+}

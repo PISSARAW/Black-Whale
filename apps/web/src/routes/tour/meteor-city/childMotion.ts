@@ -1,8 +1,8 @@
 import { strides } from './footfalls'
 import { MathUtils } from 'three'
-import { humanJointSlots, type AnimatedHuman } from '$lib/tour/humanAnimation'
-import { WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
-import type { CastModel } from '../../../../demos/sarasa/meteor-city/cast/castModel'
+import { humanJointSlots, type AnimatedHuman } from '@black-whale/scene-kit/tour/humanAnimation'
+import { WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
+import type { CastModel } from '$lib/scenery/meteor-city/cast/castModel'
 import type { createPedestrian } from './pedestrian'
 
 export type Motion = ReturnType<typeof createPedestrian>['motion']

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { ANSWER_CARD_STOCK, cardFaceSvg } from '$lib/tour/cardArt'
 import type { CardFace } from '$lib/tour/morena'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import { filmActor } from '../fighting-tserriednich-hisoka/actors'
 import { skull } from './scarletCollection'
 import { box, cameraTrack, flat, receiveLight, stage, type CameraMark } from './stage'

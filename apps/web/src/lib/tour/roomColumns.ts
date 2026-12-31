@@ -1,5 +1,5 @@
 import { columnPositions, columnWalls } from './geometry'
-import type { Space, Vec2, WallSegment } from './types'
+import type { Space, Vec2, WallSegment } from '@black-whale/scene-kit/tour/types'
 import { CASINO_SPACE, casinoColumnPositions } from './casinoLayout'
 
 /**

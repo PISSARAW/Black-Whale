@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { FightImpact } from './types'
-import type { ReplayPacket } from './fightReplayTypes'
+import type { FightImpact } from '@black-whale/clash/types'
+import type { ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 import { lastExchange, pulseStrength } from './duelReview'
 import { restoreControls } from './duelPreferences'
 import { syllabus } from './lessonRecord'

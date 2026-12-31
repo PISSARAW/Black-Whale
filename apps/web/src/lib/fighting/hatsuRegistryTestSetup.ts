@@ -1,6 +1,6 @@
-import { beginFight, createFight, tickFight } from './engine'
-import { hatsuFor } from './hatsu/registry'
-import { EMPTY_INPUT, type FightProjectile, type FightState } from './types'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { hatsuFor } from '@black-whale/clash/hatsu/registry'
+import { EMPTY_INPUT, type FightProjectile, type FightState } from '@black-whale/clash/types'
 
 export function advance(state: FightState, seconds: number): FightState {
   let next = state

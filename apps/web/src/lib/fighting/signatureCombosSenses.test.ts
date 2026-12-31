@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { signatureCombo } from './signatureCombos'
 import { createSignatureFight, playSignatureCombo } from './signatureComboRunner'
-import { sealedSenseCount, senseDeprived } from './saiyuSenses'
-import { halfPriceCost, recordComboTechnique } from './comboHalfPrice'
-import { confirmShot } from './shotConfirm'
-import { movesetFor } from './movesets'
-import type { FightState } from './types'
+import { sealedSenseCount, senseDeprived } from '@black-whale/clash/saiyuSenses'
+import { halfPriceCost, recordComboTechnique } from '@black-whale/clash/comboHalfPrice'
+import { confirmShot } from '@black-whale/clash/shotConfirm'
+import { movesetFor } from '@black-whale/clash/movesets'
+import type { FightState } from '@black-whale/clash/types'
 
 const play = (id: string) => {
   const combo = signatureCombo(id)

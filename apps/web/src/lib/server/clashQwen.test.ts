@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from '$lib/fighting/engine'
+import { createFight } from '@black-whale/clash/engine'
 import { observeCombat } from '$lib/fighting/qwen/observation'
 import { askClashQwen, clashQwenConfig, clashQwenSeats, validCombatObservation } from './clashQwen'
 

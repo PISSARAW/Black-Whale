@@ -46,8 +46,8 @@
   } from '$lib/i18n'
   import { siteNavigation } from '$lib/components/siteNavigation'
   import { onMount, tick } from 'svelte'
-  import { sharedAudioContext, resumeSharedContext } from '$lib/audio/context'
-  import { audioLevel } from '$lib/audio/output'
+  import { sharedAudioContext, resumeSharedContext } from '@black-whale/scene-kit/audio/context'
+  import { audioLevel } from '@black-whale/scene-kit/audio/output'
   import type { LayoutData } from './$types'
   import { restorePreferences } from '$lib/restorePreferences'
 

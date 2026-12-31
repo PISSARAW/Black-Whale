@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { usesTouchLayout } from '../touchLayout'
-import { disposeMeshes } from './disposeMeshes'
+import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'
 
 export function makeAtlasViewer(
   canvas: HTMLCanvasElement,

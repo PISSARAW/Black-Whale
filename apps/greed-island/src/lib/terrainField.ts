@@ -7,7 +7,7 @@ import {
   aspect,
   type MapPoint,
   type Point,
-} from './geography'
+} from '@black-whale/island-kit/geography'
 
 export const width = Math.ceil(islandWidth) + 1
 export const depth = Math.ceil(islandLength) + 1

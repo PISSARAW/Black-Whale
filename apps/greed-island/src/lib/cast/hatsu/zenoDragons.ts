@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { castById } from '../catalogue'
-import { buildCastHuman } from '../tourModel'
+import { castById } from '@black-whale/island-kit/cast/catalogue'
+import { buildCastHuman } from '@black-whale/island-kit/cast/tourModel'
 import { beam, block, orb, paint, solid, windowBetween, type EffectBuilder } from './effectParts'
 
 function dragonHead(parent: T.Group, colour: number) {

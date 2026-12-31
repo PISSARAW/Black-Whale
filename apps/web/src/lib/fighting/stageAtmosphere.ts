@@ -1,6 +1,6 @@
 import type * as Three from 'three'
 import { driftDust, dustOf } from '../tour/dust'
-import type { Space, Tier } from '../tour/types'
+import type { Space, Tier } from '@black-whale/scene-kit/tour/types'
 
 /** Something a stage hangs in the air or lays on the floor, and keeps moving. */
 export interface StageEffect {

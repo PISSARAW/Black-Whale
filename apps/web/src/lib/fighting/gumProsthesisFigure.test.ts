@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performAuraAttack, tickFight } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { buildFightFigure, fightFigureKey } from './fighterFigure'
-import { privatePvpState } from './pvp/view'
-import { EMPTY_INPUT, type ArcadeFighter, type FightState } from './types'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { buildFightFigure, fightFigureKey } from '@black-whale/clash/fighterFigure'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { EMPTY_INPUT, type ArcadeFighter, type FightState } from '@black-whale/clash/types'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 
 const glow = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, opacity })
 function figure(fighter: ArcadeFighter, observer?: ArcadeFighter) {

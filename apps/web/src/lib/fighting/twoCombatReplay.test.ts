@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { createFight, performAuraAttack } from './engine'
-import { performArsenalAction } from './arsenalExecution'
-import { commandMary } from './bloodyMaryAction'
-import { panelReplayCommand } from './fightReplayPanels'
-import { createFightEnvironment } from './fightEnvironment'
+import { createFight, performAuraAttack } from '@black-whale/clash/engine'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { commandMary } from '@black-whale/clash/bloodyMaryAction'
+import { panelReplayCommand } from '@black-whale/clash/fightReplayPanels'
+import { createFightEnvironment } from '@black-whale/clash/fightEnvironment'
 import { executeReplayPacket } from './fightReplayCommands'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { decodeFightReplay } from './fightReplayCodec'
-import { fightReplayHash } from './fightReplayHash'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
 import { parsePvpPacket } from './pvp/protocol'
-import type { ReplayCommand, ReplayPacket } from './fightReplayTypes'
+import type { ReplayCommand, ReplayPacket } from '@black-whale/clash/fightReplayTypes'
 
 describe('two-encounter commands through the replay and network boundaries', () => {
   it.each(['luini', 'zakuro'] as const)(

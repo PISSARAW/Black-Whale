@@ -1,6 +1,6 @@
 import { crossingsOn, type Ship, type TierPlan } from './blueprint'
-import { pointInPolygon } from './geometry-math'
-import type { Doorway, Space, Vec2 } from './types'
+import { pointInPolygon } from '@black-whale/scene-kit/tour/geometry-math'
+import type { Doorway, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export interface WalkExit {
   room: Space

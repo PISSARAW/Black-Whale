@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { it, expect } from 'vitest'
-import { FIGHTING_ROSTER } from './roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { auditBalance } from './balanceAudit'
 import { balancePairs, pressureSlots, trial } from './balanceTrials'
 

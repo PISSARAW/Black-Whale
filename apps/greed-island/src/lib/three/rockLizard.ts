@@ -1,4 +1,4 @@
-import { atlasKit } from './atlasKit'
+import { atlasKit } from '@black-whale/island-kit/three/atlasKit'
 
 export function rockLizard(index: number) {
   const animal = atlasKit()

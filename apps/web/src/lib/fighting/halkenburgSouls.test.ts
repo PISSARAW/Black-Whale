@@ -1,16 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { soulDuel, shootSoul } from './halkenburgSoulTestSetup'
-import { halkenburgSoulPool, reconcileHalkenburgSouls } from './halkenburgSouls'
+import { halkenburgSoulPool, reconcileHalkenburgSouls } from '@black-whale/clash/halkenburgSouls'
 import { mapFrames } from './dowsingMapTestSetup'
-import { nextRound, tickFight, performAuraAttack, createFight } from './engine'
-import { projectHanzo } from './hanzoProjection'
-import { guestProjection, mergeGuestProjection, type RosterGuest } from './rosterGuests'
-import { arsenalOptions } from './retrospectiveArsenal'
-import { performArsenalAction } from './arsenalExecution'
-import type { ArsenalCommand } from './retrospectiveTypes'
-import { privatePvpState } from './pvp/view'
-import { halkenburgHatsu } from './hatsu/halkenburg'
-import { EMPTY_INPUT, type FightSide, type FightState } from './types'
+import { nextRound, tickFight, performAuraAttack, createFight } from '@black-whale/clash/engine'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import {
+  guestProjection,
+  mergeGuestProjection,
+  type RosterGuest,
+} from '@black-whale/clash/rosterGuests'
+import { arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
+import { privatePvpState } from '@black-whale/clash/pvp/view'
+import { halkenburgHatsu } from '@black-whale/clash/hatsu/halkenburg'
+import { EMPTY_INPUT, type FightSide, type FightState } from '@black-whale/clash/types'
 
 function performArsenalCommand(
   state: FightState,

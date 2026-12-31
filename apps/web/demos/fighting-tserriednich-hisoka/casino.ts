@@ -6,7 +6,7 @@ import {
   casinoPrince,
   casinoPrinceClear,
 } from '$lib/tour/casinoEncounterBlocking'
-import { reachHumanLimb } from '$lib/tour/humanLimbReach'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
 import type { MangaCastStaging } from '$lib/tour/mangaViewModel'
 import {
   cardInHand,

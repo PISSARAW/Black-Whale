@@ -6,7 +6,7 @@
     readFightComfort,
     saveFightComfort,
     type FightComfort,
-  } from '$lib/fighting/fightComfort'
+  } from '@black-whale/clash/fightComfort'
   export let comfort = defaultFightComfort()
   export let language: 'fr' | 'en'
   let preference = defaultFightComfort()

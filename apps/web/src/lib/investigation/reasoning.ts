@@ -59,13 +59,7 @@ export function assessConclusion(
 
   return {
     conclusionId: conclusion.id,
-    status: established
-      ? 'established'
-      : supported
-        ? 'supported'
-        : score > 0
-          ? 'partial'
-          : 'unexplored',
+    status: conclusionStatus(established, supported, score),
     score,
     satisfiedPathIds: satisfied.map((path) => path.id),
     missingPropositionIds: best?.missing ?? [],
@@ -74,9 +68,7 @@ export function assessConclusion(
 }
 
 function evaluatePath(path: ReasoningPath, stateOf: (id: string) => Certainty) {
-  const allOf = path.allOf ?? []
-  const anyOf = path.anyOf ?? []
-  const noneOf = path.noneOf ?? []
+  const { allOf, anyOf, noneOf } = groups(path)
   const missing = allOf.filter((id) => !isSupported(stateOf(id)))
   const anySatisfied = anyOf.length === 0 || anyOf.some((id) => isSupported(stateOf(id)))
   if (!anySatisfied) missing.push(...anyOf)
@@ -101,4 +93,18 @@ function evaluatePath(path: ReasoningPath, stateOf: (id: string) => Certainty) {
 
 function isSupported(certainty: Certainty) {
   return certainty === 'probable' || certainty === 'established'
+}
+
+function groups(path: ReasoningPath) {
+  return { allOf: path.allOf ?? [], anyOf: path.anyOf ?? [], noneOf: path.noneOf ?? [] }
+}
+
+function conclusionStatus(
+  established: boolean,
+  supported: boolean,
+  score: number,
+): ConclusionAssessment['status'] {
+  if (established) return 'established'
+  if (supported) return 'supported'
+  return score > 0 ? 'partial' : 'unexplored'
 }

@@ -1,7 +1,7 @@
 import { admitsFighters, fullFightReading } from './readingLimit'
-import { beginFight, createFight } from './engine'
-import type { FightState, FighterId } from './types'
-import type { FightStageId } from './stages'
+import { beginFight, createFight } from '@black-whale/clash/engine'
+import type { FightState, FighterId } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 export const ARCADE_ENCOUNTERS: readonly {
   opponent: FighterId

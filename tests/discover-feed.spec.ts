@@ -110,7 +110,9 @@ test('Discover keeps cards unique and the controls usable from phone to desktop'
     expect(
       await feed
         .locator('h1')
-        .evaluate((el) => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)),
+        .evaluate(
+          (el) => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
+        ),
     ).toBeLessThan(1.1)
   }
   await page.setViewportSize({ width: 375, height: 820 })

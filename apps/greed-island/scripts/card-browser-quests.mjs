@@ -32,6 +32,36 @@ async function specialQuest(page, quest, onFoot = false) {
   }
 }
 
+async function playQuestChoice(page, details, { quest, step, index }) {
+  const name = step.options.find(({ correct }) => correct).label
+  if (quest.id === '001') {
+    await activate(exactButton(details, 'Examiner les repères sur le terrain'))
+    const option = step.options.findIndex(({ correct }) => correct)
+    const key = -40_000 - Number(quest.id) * 10 - option
+    assert.ok((await status(page)).props.some((prop) => prop.key === key))
+    await page.evaluate((value) => window.cardAudit.focus(value), key)
+    await activate(page.getByRole('button', { name: /^Interagir · Suivre à pas lents/ }))
+    await page.evaluate(() => window.cardAudit.focus())
+  } else await activate(exactButton(details, name))
+  if (quest.id === '041' && index === 1) {
+    await activate(exactButton(activities(page), 'Rencontrer Latarza'))
+    await fly(page, '1039', { destination: '18', name: 'Accompagnement' })
+    assert.equal((await status(page)).book.rivalMoves.lat, '18')
+  }
+}
+
+async function playQuestAction(page, details, { quest, step, index }) {
+  if (step.proof?.id) {
+    await materialize(page, step.proof.id, { equip: step.proof.form === 'equipped' })
+    details = await openQuest(page, quest.id)
+  }
+  const wait = exactButton(details, 'Attendre le lever du soleil')
+  if (await wait.isVisible()) await activate(wait)
+  await activate(exactButton(details, step.label))
+  if (quest.id === '041' && index === 2)
+    await fly(page, '1009', { destination: '13', name: 'Retour' })
+}
+
 async function runSteps(page, quest) {
   await navigate(page, quest.id, { site: quest.steps[0].site })
   const initial = await openQuest(page, quest.id)
@@ -40,38 +70,16 @@ async function runSteps(page, quest) {
   for (const [index, step] of quest.steps.entries()) {
     try {
       await navigate(page, quest.id, { site: step.site })
-      let details = await openQuest(page, quest.id)
+      const details = await openQuest(page, quest.id)
       await details.getByText(`Étape ${index + 1}/${quest.steps.length}`, { exact: true }).waitFor()
       if (step.kind === 'choice') {
-        const name = step.options.find(({ correct }) => correct).label
-        if (quest.id === '001') {
-          await activate(exactButton(details, 'Examiner les repères sur le terrain'))
-          const option = step.options.findIndex(({ correct }) => correct)
-          const key = -40_000 - Number(quest.id) * 10 - option
-          assert.ok((await status(page)).props.some((prop) => prop.key === key))
-          await page.evaluate((value) => window.cardAudit.focus(value), key)
-          await activate(page.getByRole('button', { name: /^Interagir · Suivre à pas lents/ }))
-          await page.evaluate(() => window.cardAudit.focus())
-        } else await activate(exactButton(details, name))
-        if (quest.id === '041' && index === 1) {
-          await activate(exactButton(activities(page), 'Rencontrer Latarza'))
-          await fly(page, '1039', { destination: '18', name: 'Accompagnement' })
-          assert.equal((await status(page)).book.rivalMoves.lat, '18')
-        }
+        await playQuestChoice(page, details, { quest, step, index })
       } else if (step.kind === 'wait') {
         await activate(
           details.getByRole('button', { name: /^(Attendre ·|Constater le résultat$)/ }),
         )
       } else if (step.kind === 'action') {
-        if (step.proof?.id) {
-          await materialize(page, step.proof.id, { equip: step.proof.form === 'equipped' })
-          details = await openQuest(page, quest.id)
-        }
-        const wait = exactButton(details, 'Attendre le lever du soleil')
-        if (await wait.isVisible()) await activate(wait)
-        await activate(exactButton(details, step.label))
-        if (quest.id === '041' && index === 2)
-          await fly(page, '1009', { destination: '13', name: 'Retour' })
+        await playQuestAction(page, details, { quest, step, index })
       } else assert.fail(`Étape non prise en charge : ${step.kind}`)
       const result = await status(page)
       assert.equal(
@@ -258,31 +266,40 @@ async function buyPilotSpells(page, go) {
   )
 }
 
+async function playFreshChoice(page, details, { quest, step, index }) {
+  await activate(exactButton(details, step.options.find(({ correct }) => correct).label))
+  if (quest.id === '041' && index === 1) {
+    const area = await openActivities(page)
+    const meet = exactButton(area, 'Rencontrer Latarza')
+    if (await meet.isVisible()) await activate(meet)
+    await fly(page, '1039', { destination: '18', name: 'Accompagnement' })
+    assert.equal((await status(page)).book.rivalMoves.lat, '18')
+  }
+}
+
+async function playFreshAction(page, details, { quest, step, index }) {
+  const sunshine = exactButton(details, 'Attendre le lever du soleil')
+  if (await sunshine.isVisible()) await activate(sunshine)
+  await activate(exactButton(details, step.label))
+  if (quest.id === '041' && index === 2)
+    await fly(page, '1009', { destination: '13', name: 'Retour' })
+}
+
+async function playFreshStep(page, details, { quest, step, index }) {
+  const context = { quest, step, index }
+  if (step.kind === 'choice') return playFreshChoice(page, details, context)
+  if (step.kind === 'action') return playFreshAction(page, details, context)
+  if (step.kind === 'wait')
+    return activate(details.getByRole('button', { name: /^(Attendre ·|Constater le résultat$)/ }))
+  assert.fail(`Étape non prise en charge : ${step.kind}`)
+}
+
 async function freshQuestStep(page, quest, index) {
   const step = quest.steps[index]
   let details = await openQuest(page, quest.id)
   if (index === 0 && !(await status(page)).book.quests[quest.id])
     await activate(exactButton(details, 'Commencer'))
-  if (step.kind === 'choice') {
-    await activate(exactButton(details, step.options.find(({ correct }) => correct).label))
-    if (quest.id === '041' && index === 1) {
-      const area = await openActivities(page)
-      const meet = exactButton(area, 'Rencontrer Latarza')
-      if (await meet.isVisible()) await activate(meet)
-      await fly(page, '1039', { destination: '18', name: 'Accompagnement' })
-      assert.equal((await status(page)).book.rivalMoves.lat, '18')
-    }
-  } else if (step.kind === 'wait') {
-    await activate(details.getByRole('button', { name: /^(Attendre ·|Constater le résultat$)/ }))
-  } else if (step.kind === 'action') {
-    const sunshine = exactButton(details, 'Attendre le lever du soleil')
-    if (await sunshine.isVisible()) await activate(sunshine)
-    await activate(exactButton(details, step.label))
-    if (quest.id === '041' && index === 2)
-      await fly(page, '1009', { destination: '13', name: 'Retour' })
-  } else {
-    assert.fail(`Étape non prise en charge : ${step.kind}`)
-  }
+  await playFreshStep(page, details, { quest, step, index })
   const outcome = await status(page)
   if (step.deadline && outcome.book.quests[quest.id]?.index === step.deadline.restart) return false
   assert.equal(outcome.book.quests[quest.id]?.index, index + 1, outcome.message)
@@ -293,16 +310,69 @@ async function freshQuestStep(page, quest, index) {
   return true
 }
 
-export async function verifyFreshQuestExpedition(page) {
-  const { quests, points, entrances } = JSON.parse(
-    readFileSync(process.env.GREED_QUEST_FIXTURES, 'utf8'),
+function restoreRewards(quests, current, done) {
+  assert.ok(
+    current.book.equipped.includes('084'),
+    'La sauvegarde doit contenir le Collier gagné et équipé.',
   )
+  for (const { id } of quests) {
+    const key = current.book.quests[id]?.rewardKey
+    if (key === undefined) continue
+    const { specified, material } = current.book
+    if (
+      specified.some((card) => card.id === id && card.key === key && !card.original) ||
+      (['021', '025'].includes(id) && material.some((item) => item.key === key))
+    )
+      done.add(id)
+  }
+  console.log(
+    `REPRISE DE LA PARTIE · ${done.size}/${quests.length} récompenses obtenues avant la reprise.`,
+  )
+}
+
+function canStartQuestStep({ quest, step }, current, done) {
+  const materialized = (id) =>
+    current.book.material.some((item) => item.id === id && !item.expired && !item.used)
+  if (quest.id === '079' && !done.has('025')) return false
+  if (step.proof?.id && !materialized(step.proof.id)) return false
+  if (quest.id === '041' && !current.book.visited.includes('13')) return false
+  return true
+}
+
+function questDistance(current, site, point) {
+  if (current.site === site) return -1
+  return point ? Math.hypot(point.x - current.position.x, (point.y - current.position.y) / 1.5) : 0
+}
+
+function nextQuestSteps(quests, current, { points, done, failed }) {
+  return quests
+    .flatMap((quest) => {
+      if (done.has(quest.id) || failed.has(quest.id)) return []
+      const index = current.book.quests[quest.id]?.index ?? 0
+      const step = quest.steps[index]
+      if (!step) return []
+      if (!canStartQuestStep({ quest, step }, current, done)) return []
+      const distance = questDistance(current, step.site, points[step.site])
+      const deadline = step.deadline ? current.book.quests[quest.id]?.due : undefined
+      return [{ quest, index, step, distance, deadline: deadline ?? Infinity }]
+    })
+    .sort((a, b) => (a.deadline === b.deadline ? a.distance - b.distance : a.deadline - b.deadline))
+}
+
+function validateItineraries(quests, points, entrances) {
   assert.equal(quests.length, 91)
   assert.equal(entrances.length, 18)
   for (const { steps } of quests) {
     for (const { site } of steps)
       assert.ok(points[site], `Aucun trajet terrestre défini vers ${site}.`)
   }
+}
+
+export async function verifyFreshQuestExpedition(page) {
+  const { quests, points, entrances } = JSON.parse(
+    readFileSync(process.env.GREED_QUEST_FIXTURES, 'utf8'),
+  )
+  validateItineraries(quests, points, entrances)
   const resuming = Boolean(process.env.GREED_QUEST_SAVE)
   const menuAction = resuming ? /^Reprendre l’exploration/ : /^Commencer l’exploration/
   await activate(page.getByRole('button', { name: menuAction }))
@@ -325,23 +395,7 @@ export async function verifyFreshQuestExpedition(page) {
 
   const done = new Set()
   if (resuming) {
-    assert.ok(
-      current.book.equipped.includes('084'),
-      'La sauvegarde doit contenir le Collier gagné et équipé.',
-    )
-    for (const { id } of quests) {
-      const key = current.book.quests[id]?.rewardKey
-      if (key === undefined) continue
-      const { specified, material } = current.book
-      if (
-        specified.some((card) => card.id === id && card.key === key && !card.original) ||
-        (['021', '025'].includes(id) && material.some((item) => item.key === key))
-      )
-        done.add(id)
-    }
-    console.log(
-      `REPRISE DE LA PARTIE · ${done.size}/${quests.length} récompenses obtenues avant la reprise.`,
-    )
+    restoreRewards(quests, current, done)
   } else {
     assert.equal(current.book.jenny, 0)
     assert.deepEqual(current.book.quests, {})
@@ -357,48 +411,29 @@ export async function verifyFreshQuestExpedition(page) {
   await saveQuestCheckpoint(page)
   const failed = new Map()
   const restarted = new Set()
+  async function runFreshQuest({ quest, index, step }) {
+    if (step.kind === 'slots') await freshCasino(page)
+    else if (step.kind === 'contest') await specialQuest(page, quest, true)
+    else if (!(await freshQuestStep(page, quest, index))) {
+      assert.ok(
+        !restarted.has(quest.id),
+        `Le délai de la quête ${quest.id} a expiré après une nouvelle tentative.`,
+      )
+      restarted.add(quest.id)
+      console.log(`REPRISE DE L’ÉPREUVE · ${quest.id} · délai expiré, retour au départ.`)
+      return false
+    }
+    return true
+  }
   while (done.size < quests.length) {
     current = await status(page)
-    const work = quests
-      .flatMap((quest) => {
-        if (done.has(quest.id) || failed.has(quest.id)) return []
-        const index = current.book.quests[quest.id]?.index ?? 0
-        const step = quest.steps[index]
-        if (!step) return []
-        const materialized = (id) =>
-          current.book.material.some((item) => item.id === id && !item.expired && !item.used)
-        if (quest.id === '079' && !done.has('025')) return []
-        if (step.proof?.id && !materialized(step.proof.id)) return []
-        if (quest.id === '041' && !current.book.visited.includes('13')) return []
-        const point = points[step.site]
-        const distance =
-          current.site === step.site
-            ? -1
-            : point
-              ? Math.hypot(point.x - current.position.x, (point.y - current.position.y) / 1.5)
-              : 0
-        const deadline = step.deadline ? current.book.quests[quest.id]?.due : undefined
-        return [{ quest, index, step, distance, deadline: deadline ?? Infinity }]
-      })
-      .sort((a, b) =>
-        a.deadline === b.deadline ? a.distance - b.distance : a.deadline - b.deadline,
-      )
+    const work = nextQuestSteps(quests, current, { points, done, failed })
     if (!work.length) break
 
     const { quest, index, step } = work[0]
     try {
       await go(quest.id, step.site)
-      if (step.kind === 'slots') await freshCasino(page)
-      else if (step.kind === 'contest') await specialQuest(page, quest, true)
-      else if (!(await freshQuestStep(page, quest, index))) {
-        assert.ok(
-          !restarted.has(quest.id),
-          `Le délai de la quête ${quest.id} a expiré après une nouvelle tentative.`,
-        )
-        restarted.add(quest.id)
-        console.log(`REPRISE DE L’ÉPREUVE · ${quest.id} · délai expiré, retour au départ.`)
-        continue
-      }
+      if (!(await runFreshQuest({ quest, index, step }))) continue
 
       if (index + 1 === quest.steps.length) {
         await storeReward(page, quest.id)

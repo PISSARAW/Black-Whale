@@ -119,6 +119,10 @@ export function findFaction({ affiliation, occupation, post }: Employment): stri
   const employer = affiliated.find((prince) => prince !== post) ?? affiliated[0]
   if (employer) return PRINCE_FACTION[employer] ?? null
   if (mafiaName) return MAFIA_FACTION[mafiaName] ?? null
+  return factionByAffiliation(affiliation)
+}
+
+function factionByAffiliation(affiliation: string): string | null {
   if (/Phantom Troupe/.test(affiliation)) return 'phantom-troupe'
   if (/Zodiacs?/.test(affiliation)) return 'zodiacs'
   if (/Royal Army/.test(affiliation)) return 'kakin-royal-army'

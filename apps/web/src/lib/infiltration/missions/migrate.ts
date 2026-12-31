@@ -1,6 +1,6 @@
 import { buildArena } from '../../hunt/arena'
 import { buildNavGraph } from '../../hunt/navmesh'
-import { pointInPolygon } from '../../tour/geometry-math'
+import { pointInPolygon } from '@black-whale/scene-kit/tour/geometry-math'
 import type { InfiltrationState } from '../state'
 import { selectMission } from './definitions'
 import { missionLocations } from './layout'

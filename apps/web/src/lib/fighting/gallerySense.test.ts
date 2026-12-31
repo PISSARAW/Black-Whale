@@ -1,19 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, tickFight } from './engine'
-import { performArsenalCommand, arsenalOptions } from './retrospectiveArsenal'
-import { advanceGallerySenses, liveGalleryContacts } from './gallerySense'
-import { physicalHandOccupancy } from './deviceHands'
-import { copyHistoricalObject, GALLERY_FAKE_LIFETIME } from './chrolloHistoricalObjects'
-import { updateEntity } from './preparationWorld'
-import { currentlyLocatedTarget } from './opponentAwareness'
-import { privatePvpState, localPerspective } from './pvp/view'
-import { gallerySenseAi } from './galleryAi'
+import { beginFight, createFight, tickFight } from '@black-whale/clash/engine'
+import { performArsenalCommand, arsenalOptions } from '@black-whale/clash/retrospectiveArsenal'
+import { advanceGallerySenses, liveGalleryContacts } from '@black-whale/clash/gallerySense'
+import { physicalHandOccupancy } from '@black-whale/clash/deviceHands'
+import {
+  copyHistoricalObject,
+  GALLERY_FAKE_LIFETIME,
+} from '@black-whale/clash/chrolloHistoricalObjects'
+import { updateEntity } from '@black-whale/clash/preparationWorld'
+import { currentlyLocatedTarget } from '@black-whale/clash/opponentAwareness'
+import { privatePvpState, localPerspective } from '@black-whale/clash/pvp/view'
+import { gallerySenseAi } from '@black-whale/clash/galleryAi'
 import { createTeamFight, requestTeamAssist } from './teamMatch'
-import { morenaPresent } from './preparationRequirements'
-import { performPreparedAction } from './preparationActions'
-import { damageArenaObject } from './arenaSimulation'
-import { stampHistoricalPuppet } from './chrolloHistoricalObjects'
-import { EMPTY_INPUT, type FightState } from './types'
+import { morenaPresent } from '@black-whale/clash/preparationRequirements'
+import { performPreparedAction } from '@black-whale/clash/preparationActions'
+import { damageArenaObject } from '@black-whale/clash/arenaSimulation'
+import { stampHistoricalPuppet } from '@black-whale/clash/chrolloHistoricalObjects'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function ready(): FightState {
   const base = beginFight(

@@ -1,11 +1,11 @@
 import { expect, it, vi } from 'vitest'
 import { render } from 'svelte/server'
 import MoveList from '../components/fighting/FightMoveList.svelte'
-import { FIGHTING_ROSTER } from './roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { auditBalance, moveCoverage } from './balanceAudit'
 import { balancePairs, pressureSlots, trial, type Trial } from './balanceTrials'
 import { moveResponse } from './moveResponse'
-import { moveForSlot } from './movesets'
+import { moveForSlot } from '@black-whale/clash/movesets'
 
 vi.mock('$app/stores', async () => {
   const { readable } = await import('svelte/store')

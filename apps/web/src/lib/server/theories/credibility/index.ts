@@ -1,10 +1,10 @@
 import { policyFor } from '../feasibility/policy'
 import type { Evidence as DecisionEvidence } from '../atomicForecasts'
 import { crosscheck, type ConnectedHypothesis } from '../crosschecks'
-import { withFeasibility } from '../feasibility/world'
+import { withFeasibility, type AssessedHypothesis } from '../feasibility/world'
 import { readingAt, reviewedHypothesesAt } from '../hypothesisReviews'
 import { readings } from '../readings'
-import type { Assessment } from '../plausibility'
+import type { Assessment } from '@black-whale/archive/theories/plausibility'
 import type { registryAt } from '../registry'
 import { profiles, signalPoints, extraCost, type Signal, type Extra } from './profiles'
 import { focus } from './focus'
@@ -221,7 +221,7 @@ export async function credibilityAt(
     )
     return atoms
   })
-  const assessed = ignoreWorld
+  const assessed: AssessedHypothesis[] = ignoreWorld
     ? points.map((p) => ({
         ...p,
         feasibility: { status: 'unknown' as const, anchors: [], label: { fr: '', en: '' } },

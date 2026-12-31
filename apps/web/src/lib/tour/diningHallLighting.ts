@@ -1,5 +1,5 @@
 import type { Lamplight } from './light'
-import type { Vec2 } from './types'
+import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const DINING_LAMP_DROP = 1.72
 export const DINING_LAMPS: readonly Vec2[] = [16.5, 21, 25.5, 30, 34.5, 39].flatMap((z) =>

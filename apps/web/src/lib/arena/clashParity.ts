@@ -1,6 +1,11 @@
-import { beginFight, createFight, performAuraAttack, tickFight } from '../fighting/engine'
-import { moveForSlot } from '../fighting/movesets'
-import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from '../fighting/types'
+import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import {
+  EMPTY_INPUT,
+  type FightInput,
+  type FightSide,
+  type FightState,
+} from '@black-whale/clash/types'
 import { GUARD_WINDOW } from '../combat/fighter'
 import { LANE_METRE } from '../combat/moveChain'
 import type { BodyZone, CombatAction } from '../combat/types'

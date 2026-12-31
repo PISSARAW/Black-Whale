@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
 import appearance from '../../../../../data/characters/appearance.json'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

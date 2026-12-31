@@ -7,12 +7,17 @@ import { campaign } from './theories.mjs'
 import { score } from './score.mjs'
 import { credentials, requestFor, parseResponse, countryResult } from './providers.mjs'
 
-export function plan(env, items = panel) {
+function selectedProviders(env) {
   const providers = [...new Set((env.VISIBILITY_PROVIDERS ?? '').split(',').map((p) => p.trim()))]
   for (const name of providers) {
     if (!credentials.has(name)) throw Error('Select google, bing, openai or perplexity')
     if (!env[credentials.get(name)]?.trim()) throw Error('Missing ' + credentials.get(name))
   }
+  return providers
+}
+
+export function plan(env, items = panel) {
+  const providers = selectedProviders(env)
   if (
     items[0]?.topic?.endsWith('-countries') &&
     providers.some((p) => !['google', 'bing'].includes(p))

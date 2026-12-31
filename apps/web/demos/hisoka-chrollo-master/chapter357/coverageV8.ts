@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { block, flat } from '../set'
+import { block, flat } from '../../../src/lib/scenery/arena/set'
 import type { Cast357 } from './cast'
 import { HISOKA_LEFT, HISOKA_RIGHT } from './hisokaBlocking'
 import { crow } from './v6Effects'

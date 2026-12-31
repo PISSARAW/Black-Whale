@@ -13,7 +13,7 @@ import {
   POLICE_OAK,
   POLICE_STONE,
 } from './policeStationDetailSurface'
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 
 export interface PoliceArchitectureOptions {
   THREE: typeof Three

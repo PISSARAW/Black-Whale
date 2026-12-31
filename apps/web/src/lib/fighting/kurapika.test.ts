@@ -7,12 +7,16 @@ import {
   performAuraAttack,
   performMove,
   tickFight,
-} from './engine'
-import { attackData, activeHitbox } from './frameData'
-import { advanceHatsuFrames } from './hatsu'
-import { createKurapika, EMPEROR_BLACKOUT_THRESHOLD, EMPEROR_BLACKOUT_FRAMES } from './kurapika'
-import { toggleEmperorTime } from './kurapikaActions'
-import { canUseMovesetMove, finisherReady, moveForSlot } from './movesets'
+} from '@black-whale/clash/engine'
+import { attackData, activeHitbox } from '@black-whale/clash/frameData'
+import { advanceHatsuFrames } from '@black-whale/clash/hatsu'
+import {
+  createKurapika,
+  EMPEROR_BLACKOUT_THRESHOLD,
+  EMPEROR_BLACKOUT_FRAMES,
+} from '@black-whale/clash/kurapika'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { canUseMovesetMove, finisherReady, moveForSlot } from '@black-whale/clash/movesets'
 import {
   EMPTY_INPUT,
   type FightInput,
@@ -20,7 +24,7 @@ import {
   type FightState,
   type FighterId,
   type MoveSlot,
-} from './types'
+} from '@black-whale/clash/types'
 
 function duel(opponent: FighterId = 'chrollo'): FightState {
   const state = beginFight(
@@ -38,8 +42,10 @@ function duel(opponent: FighterId = 'chrollo'): FightState {
 function advance(
   state: FightState,
   frames: number,
-  player: FightInput = EMPTY_INPUT,
-  opponent: FightInput = EMPTY_INPUT,
+  {
+    player = EMPTY_INPUT,
+    opponent = EMPTY_INPUT,
+  }: { player?: FightInput; opponent?: FightInput } = {},
 ): FightState {
   for (let i = 0; i < frames; i++)
     state = tickFight(state, player, { dt: 1 / 60, opponentInput: opponent })
@@ -136,7 +142,7 @@ describe('Kurapika manga chains in the 2D engine', () => {
     const collapsed = advance(nearLimit, 1)
     expect(collapsed.player.kurapika?.blackoutFrames).toBe(EMPEROR_BLACKOUT_FRAMES)
     expect(performAttack(collapsed, 'player', 'light').player.attack).toBeNull()
-    expect(advance(collapsed, 20, { ...EMPTY_INPUT, right: true }).player.x).toBe(
+    expect(advance(collapsed, 20, { player: { ...EMPTY_INPUT, right: true } }).player.x).toBe(
       collapsed.player.x,
     )
     expect(advance(collapsed, 20).player.kurapika?.lifespanFrames).toBe(21)
@@ -153,10 +159,13 @@ describe('Kurapika manga chains in the 2D engine', () => {
   })
 
   it('holds a Spider immobile in Zetsu beyond three seconds and releases on a second L', () => {
-    const bound = advance(cast(duel(), 'neutralSpecial'), 250, EMPTY_INPUT, {
-      ...EMPTY_INPUT,
-      right: true,
-      aura: true,
+    const bound = advance(cast(duel(), 'neutralSpecial'), 250, {
+      player: EMPTY_INPUT,
+      opponent: {
+        ...EMPTY_INPUT,
+        right: true,
+        aura: true,
+      },
     })
     expect(bound.opponent.chainJail?.owner).toBe('player')
     expect(bound.opponent.nen.mode).toBe('zetsu')
@@ -183,16 +192,21 @@ describe('Kurapika manga chains in the 2D engine', () => {
   })
 
   it('cannot jail through a guard and releases a jail if the caster loses Nen', () => {
-    const guarded = advance(cast(duel(), 'neutralSpecial'), 60, EMPTY_INPUT, {
-      ...EMPTY_INPUT,
-      guard: true,
+    const guarded = advance(cast(duel(), 'neutralSpecial'), 60, {
+      player: EMPTY_INPUT,
+      opponent: {
+        ...EMPTY_INPUT,
+        guard: true,
+      },
     })
     expect(guarded.opponent.chainJail).toBeUndefined()
     const bound = advance(cast(duel(), 'neutralSpecial'), 60)
     const released = advance(bound, 1, {
-      ...EMPTY_INPUT,
-      aura: true,
-      down: true,
+      player: {
+        ...EMPTY_INPUT,
+        aura: true,
+        down: true,
+      },
     })
     expect(released.opponent.chainJail).toBeUndefined()
   })
@@ -285,15 +299,7 @@ describe('Kurapika manga chains in the 2D engine', () => {
       loaded.player.kurapika!.held!.auraSupply!.amount -
         moveForSlot('hisoka', 'neutralSpecial')!.auraCost,
     )
-    const stuck = advance(used, 80)
-    expect(stuck.bungeeGum?.owner).toBe('player')
-    expect(stuck.player.kurapika?.held?.used).toBe(true)
-    expect(toggleEmperorTime(stuck, 'player')).toBe(stuck)
-    const dismissed = cast(rested(stuck), 'backSpecial')
-    expect(dismissed.bungeeGum).toBeNull()
-    expect(dismissed.player.kurapika?.held).toBeNull()
-    expect(dismissed.opponent.stolenChainAbility).toBeUndefined()
-    expect(toggleEmperorTime(dismissed, 'player').player.kurapika?.emperorTime).toBe(false)
+    expectDismissal(used)
   })
 
   it('charges lifespan while unconscious with a loaded Dolphin', () => {
@@ -319,7 +325,10 @@ describe('Kurapika manga chains in the 2D engine', () => {
     expect(judged.opponent.nen.mode).toBe('zetsu')
     const off = toggleEmperorTime(rested(judged), 'player')
     expect(advance(off, 30).opponent.judgmentChain).toBeDefined()
-    const broken = advance(off, 1, EMPTY_INPUT, { ...EMPTY_INPUT, aura: true })
+    const broken = advance(off, 1, {
+      player: EMPTY_INPUT,
+      opponent: { ...EMPTY_INPUT, aura: true },
+    })
     expect(broken.opponent.health).toBe(0)
     expect(broken.winner).toBe('player')
     expect(performAttack(off, 'opponent', 'special').winner).toBe('player')
@@ -327,15 +336,19 @@ describe('Kurapika manga chains in the 2D engine', () => {
 
   it('lets a judged opponent move and fight physically, and guards against planting', () => {
     const active = toggleEmperorTime(duel('hisoka'), 'player')
-    const blocked = advance(cast(active, 'finisher'), 70, EMPTY_INPUT, {
-      ...EMPTY_INPUT,
-      guard: true,
+    const blocked = advance(cast(active, 'finisher'), 70, {
+      player: EMPTY_INPUT,
+      opponent: {
+        ...EMPTY_INPUT,
+        guard: true,
+      },
     })
     expect(blocked.opponent.judgmentChain).toBeUndefined()
     const judged = advance(cast(active, 'finisher'), 70)
     expect(performAttack(rested(judged), 'opponent', 'light').opponent.attack?.kind).toBe('light')
     expect(
-      advance(judged, 10, EMPTY_INPUT, { ...EMPTY_INPUT, right: true }).opponent.x,
+      advance(judged, 10, { player: EMPTY_INPUT, opponent: { ...EMPTY_INPUT, right: true } })
+        .opponent.x,
     ).toBeGreaterThan(judged.opponent.x)
   })
 
@@ -431,7 +444,7 @@ describe('Kurapika manga chains in the 2D engine', () => {
       ...bound,
       player: { ...bound.player, x: bound.opponent.x - 0.2 },
     }
-    const stable = advance(pressed, 10, { ...EMPTY_INPUT, right: true })
+    const stable = advance(pressed, 10, { player: { ...EMPTY_INPUT, right: true } })
     expect(stable.opponent.x).toBe(stable.opponent.chainJail?.x)
   })
 
@@ -444,3 +457,15 @@ describe('Kurapika manga chains in the 2D engine', () => {
     expect(fired.opponent.health).toBe(fired.opponent.maxHealth)
   })
 })
+
+function expectDismissal(used: FightState) {
+  const stuck = advance(used, 80)
+  expect(stuck.bungeeGum?.owner).toBe('player')
+  expect(stuck.player.kurapika?.held?.used).toBe(true)
+  expect(toggleEmperorTime(stuck, 'player')).toBe(stuck)
+  const dismissed = cast(rested(stuck), 'backSpecial')
+  expect(dismissed.bungeeGum).toBeNull()
+  expect(dismissed.player.kurapika?.held).toBeNull()
+  expect(dismissed.opponent.stolenChainAbility).toBeUndefined()
+  expect(toggleEmperorTime(dismissed, 'player').player.kurapika?.emperorTime).toBe(false)
+}

@@ -1,6 +1,6 @@
-import { fightWorldX, fightWorldY } from '../../src/lib/fighting/fightCoordinates'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
 import { fitCinematicView, type CinematicFrame } from '../../src/lib/fighting/cinematicTrack'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import { recordFeitanCombos, type Combo } from './record'
 
 export const FPS = 30

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { buildHumanFigure, type HumanLook } from './humanFigure'
-import { ensureHumanExtremityAnchors, humanExtremityAnchors } from './humanExtremityAnchors'
+import { buildHumanFigure, type HumanLook } from '@black-whale/scene-kit/tour/humanFigure'
+import {
+  ensureHumanExtremityAnchors,
+  humanExtremityAnchors,
+} from '@black-whale/scene-kit/tour/humanExtremityAnchors'
 
 const glow = (color: number, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, opacity, transparent: opacity < 1 })

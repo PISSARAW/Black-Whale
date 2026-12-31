@@ -5,7 +5,7 @@ import {
   planet,
   spherical,
   windowKm,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+} from '@black-whale/canon-compiler/atlas/planet'
 import { radius, span, vertical } from './projection-scale'
 import type { Pose, Size, XY } from './types'
 import type { Project } from './sphere'

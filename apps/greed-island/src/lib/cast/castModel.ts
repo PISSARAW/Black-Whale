@@ -1,6 +1,6 @@
 import type { CreatureId } from '../bestiary/creatures'
 import { applyOvaCreatureWardrobe } from './ovaCreatureWardrobe'
-import type { CastModelOptions } from './tourModel'
+import type { CastModelOptions } from '@black-whale/island-kit/cast/tourModel'
 
 const bestiary: Partial<Record<string, CreatureId>> = {
   'ange-invoque-par-la-carte-de-soin': 'angel',
@@ -44,9 +44,9 @@ export async function loadCastModel(options: CastModelOptions) {
     return { root: buildCastFigurine(character), origin: 'Modèle de créature interprété' }
   }
   if (mode === 'clash') {
-    const { buildCastClash } = await import('./clashModel')
+    const { buildCastClash } = await import('@black-whale/island-kit/cast/clashModel')
     const [{ buildCastHuman }, { createHatsuPlayback }] = await Promise.all([
-      import('./tourModel'),
+      import('@black-whale/island-kit/cast/tourModel'),
       import('./hatsu/playback'),
     ])
     const cast = buildCastClash(options)
@@ -64,6 +64,6 @@ export async function loadCastModel(options: CastModelOptions) {
     const model = buildCastHuman(options)
     return { ...model, hatsu: createHatsuPlayback(model.figure, options) }
   }
-  const { buildCastHuman } = await import('./tourModel')
+  const { buildCastHuman } = await import('@black-whale/island-kit/cast/tourModel')
   return buildCastHuman(options)
 }

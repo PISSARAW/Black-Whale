@@ -1,8 +1,8 @@
 <script lang="ts">
   import FightArenaMap from './FightArenaMap.svelte'
-  import { fighterDefinition } from '$lib/fighting/roster'
-  import { DOWSING_MAP_FRAMES } from '$lib/fighting/dowsingMapTypes'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { fighterDefinition } from '@black-whale/clash/roster'
+  import { DOWSING_MAP_FRAMES } from '@black-whale/clash/dowsingMapTypes'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

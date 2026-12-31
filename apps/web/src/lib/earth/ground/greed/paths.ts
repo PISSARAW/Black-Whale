@@ -1,8 +1,5 @@
-import { limeiroGround } from '../../../../../../greed-island/src/lib/limeiroGround'
-import {
-  soufrabiStreetHeight,
-  soufrabiShoreZ,
-} from '../../../../../../greed-island/src/lib/atlasDistricts'
+import { limeiroGround } from '@black-whale/island-kit/limeiroGround'
+import { soufrabiStreetHeight, soufrabiShoreZ } from '@black-whale/island-kit/atlasDistricts'
 import type { models } from './models'
 type Height = (x: number, z: number, top: number) => number
 const flat =

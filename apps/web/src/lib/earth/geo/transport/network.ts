@@ -1,4 +1,4 @@
-import { greedPixel } from '../../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { greedPixel } from '@black-whale/canon-compiler/atlas/planet'
 import type { Atlas } from '../../types'
 import { roads } from '../../island'
 import { builder, type Graph } from './graph'

@@ -1,4 +1,4 @@
-import type { Space } from './types'
+import type { Space } from '@black-whale/scene-kit/tour/types'
 import type { RoomAppearance } from './roomAppearanceTypes'
 
 /** Neutral values from monochrome panels; hues are reconstruction choices. */

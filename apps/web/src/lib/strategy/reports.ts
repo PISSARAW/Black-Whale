@@ -37,6 +37,15 @@ export function buildTurnReports(input: TurnReportInput): string[] {
     ...(input.aiHatsuActivations ? [copy.hostileNen] : []),
     ...(input.playerMovesBlocked ? [copy.blockedMoves(input.playerMovesBlocked)] : []),
     ...(input.hostileContacts ? [copy.contacts(input.hostileContacts)] : []),
+    ...outcomeReports(input, copy),
+  ]
+}
+
+function outcomeReports(
+  input: TurnReportInput,
+  copy: ReturnType<typeof messagesFor>['strategy']['reports']['turn'],
+) {
+  return [
     ...(input.objectiveComplete ? [copy.objective(input.victoryPoints)] : []),
     ...(input.gameWon ? [copy.victory] : []),
     ...(input.gameLost ? [copy.defeat] : []),

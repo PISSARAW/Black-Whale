@@ -282,7 +282,10 @@
     padding-inline: 14px;
   }
 }
-@media (max-width: 540px) and (max-height: 700px) {
+@media (max-width: 540px) and (max-height: 700px), (max-width: 539px) and (max-height: 740px) {
+  .academy .lesson-copy fieldset {
+    margin-top: 12px;
+  }
   .academy .lesson-copy h2 {
     margin: 0 0 6px;
     font-size: 1.4rem;

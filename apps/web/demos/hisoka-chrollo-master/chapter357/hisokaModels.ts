@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { GUM_PROSTHESIS_COLOUR } from '$lib/fighting/gumProsthesisAppearance'
+import { GUM_PROSTHESIS_COLOUR } from '@black-whale/clash/gumProsthesisAppearance'
 import type { makeFilmFigure } from '../filmCast'
 import { HISOKA_LEFT, HISOKA_RIGHT } from './hisokaBlocking'
 import { damagePresentation } from './hisokaDamage'

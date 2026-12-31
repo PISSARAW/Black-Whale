@@ -13,32 +13,32 @@
 | `[edition=theoryEdition]/theories/creators/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `[edition=theoryEdition]/theories/graph.jsonld` | `+server.ts` |
 | `[edition=theoryEdition]/theories/hunter-earth` | `+server.ts` |
-| `abilities` | `+page.server.ts`, `+page.svelte`, `AbilityComparison.svelte`, `Archive.svelte`, `Artwork.svelte`, `Detail.svelte`, `Favorite.svelte`, `Filters.svelte`, `Instructions.svelte`, `Sources.svelte`, `Strand.svelte`, `archive.css`, `catalogue.test.ts`, `catalogue.ts`, `effects.css`, `exercises.ts`, `favorites.ts`, `page.server.test.ts` |
+| `abilities` | `+page.server.ts`, `+page.svelte`, `AbilityComparison.svelte`, `Archive.svelte`, `Artwork.svelte`, `Detail.svelte`, `Favorite.svelte`, `Filters.svelte`, `Instructions.svelte`, `Sources.svelte`, `Strand.svelte`, `archive-detail.css`, `archive-responsive.css`, `archive-workspace.css`, `archive.css`, `catalogue.test.ts`, `catalogue.ts`, `effects.css`, `exercises.ts`, `favorites.ts`, `page.server.test.ts` |
 | `abilities/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `sheet.css` |
 | `about` | `+page.server.ts`, `+page.svelte`, `Icon.svelte`, `about.css`, `sections.css`, `shell.css`, `ship.svg` |
 | `alerts` | `+page.server.ts`, `+page.svelte`, `Composer.svelte`, `Delivery.svelte`, `Journal.svelte`, `Signal.svelte`, `alerts.css`, `console.css`, `desk.css`, `mobile.css`, `watch.ts` |
 | `alerts/atlas` | `+server.ts` |
-| `alerts/bridge` | `fittings.ts`, `graphics.ts`, `patrol.ts`, `projector.ts`, `scene.ts` |
+| `alerts/bridge` | `fittings.ts`, `framing.ts`, `graphics.ts`, `patrol.ts`, `projector.ts`, `scene.ts` |
 | `alerts/items` | `+server.ts`, `reports.ts` |
 | `alerts/sea` | `Follow.svelte`, `Log.svelte`, `Lookout.svelte`, `World.svelte`, `environment.ts`, `locations.ts`, `lookout.css`, `scene.ts`, `section.ts` |
-| `ar/black-whale/tour` | `+server.ts`, `atlas.css`, `atlas.test.ts`, `atlas.ts`, `citations.test.ts`, `server.test.ts`, `tour.css`, `variants.test.ts` |
+| `ar/black-whale/tour` | `+server.ts`, `atlas.test.ts`, `atlas.ts`, `citations.test.ts`, `server.test.ts`, `variants.test.ts` |
 | `ar/black-whale/tour/[stop]` | `+server.ts` |
 | `ar/black-whale/tour/answers.json` | `+server.ts` |
-| `ar/black-whale/tour/faq` | `+server.ts`, `faq.css`, `server.test.ts` |
-| `ar/black-whale/tour/media` | `+server.ts`, `media.css`, `render.ts`, `server.test.ts` |
+| `ar/black-whale/tour/faq` | `+server.ts`, `server.test.ts` |
+| `ar/black-whale/tour/media` | `+server.ts`, `render.ts`, `server.test.ts` |
 | `ar/black-whale/tour/media/[video]` | `+server.ts` |
-| `ar/black-whale/tour/share` | `+server.ts`, `server.test.ts`, `share.css` |
+| `ar/black-whale/tour/share` | `+server.ts`, `server.test.ts` |
 | `ar/black-whale/tour/source.md` | `+server.ts` |
 | `ar/llms.txt` | `+server.ts` |
 | `archive-coverage` | `+page.server.ts`, `+page.svelte`, `EventChart.svelte`, `Icon.svelte`, `ModelCoverage.svelte`, `Overview.svelte`, `SearchCoverage.svelte`, `chart.css`, `chart.ts`, `coverage.css`, `vessel.svg`, `view.ts` |
-| `arena` | `+layout.svelte`, `+page.svelte`, `+page.ts`, `ArenaArcade.svelte`, `ArenaDuelSetup.svelte`, `ArenaFootwork.svelte`, `ArenaGoal.svelte`, `ArenaIntel.svelte`, `ArenaMainMenu.svelte`, `ArenaModeChoices.svelte`, `ArenaObjectives.svelte`, `ArenaOpponentStatus.svelte`, `ArenaPursuit.svelte`, `ArenaRecovery.svelte`, `ArenaRematch.svelte`, `ArenaResult.svelte`, `ArenaScore.svelte`, `ArenaSector.svelte`, `ArenaShowcase.svelte`, `ArenaTools.svelte`, `DuelTarget.svelte`, `ObjectiveScore.svelte`, `arena.css`, `arenaMovement.css`, `exhibition.css`, `nen-layout.css` |
+| `arena` | `+layout.svelte`, `+page.svelte`, `+page.ts`, `ArenaArcade.svelte`, `ArenaConsole.svelte`, `ArenaControls.ts`, `ArenaDuelSetup.svelte`, `ArenaFootwork.svelte`, `ArenaGoal.svelte`, `ArenaIntel.svelte`, `ArenaMainMenu.svelte`, `ArenaMatch.ts`, `ArenaModeChoices.svelte`, `ArenaObjectives.svelte`, `ArenaOpponentStatus.svelte`, `ArenaPursuit.svelte`, `ArenaRecovery.svelte`, `ArenaRematch.svelte`, `ArenaResult.svelte`, `ArenaScore.svelte`, `ArenaSector.svelte`, `ArenaSession.svelte.ts`, `ArenaShowcase.svelte`, `ArenaTools.svelte`, `DuelTarget.svelte`, `ObjectiveScore.svelte`, `arena-commands.css`, `arena-console.css`, `arena-duel.css`, `arena-motion.css`, `arena-panels.css`, `arena-scene.css`, `arena-touch.css`, `arena.css`, `arenaMovement.css`, `exhibition.css`, `nen-layout.css`, `recordBout.ts` |
 | `arena/pvp` | `+page.svelte` |
 | `arena/pvp/[matchId]` | `+page.svelte`, `+page.ts` |
 | `arena/pvp/api/matches` | `+server.ts` |
 | `arena/pvp/api/matches/[matchId]` | `+server.ts` |
 | `arena/pvp/api/matches/[matchId]/commands` | `+server.ts` |
 | `arena/pvp/api/matches/[matchId]/join` | `+server.ts` |
-| `black-whale` | `+server.ts`, `guide.css`, `render.ts`, `server.test.ts` |
+| `black-whale` | `+server.ts`, `creators.server.ts`, `guide.css`, `render.ts`, `server.test.ts` |
 | `black-whale/map` | `+server.ts`, `map.css`, `render.ts`, `server.test.ts` |
 | `bodies/[id]` | `+page.server.ts`, `+page.svelte` |
 | `chapters` | `+page.server.ts`, `+page.svelte`, `Bookmark.svelte`, `Cover.svelte`, `Illustration.svelte`, `Meta.svelte`, `Reader.svelte`, `art.ts`, `bookmarks.ts`, `detail.css`, `guide.css`, `index.css`, `mobile.css`, `reader.css`, `redirects.test.ts`, `search.test.ts`, `search.ts` |
@@ -66,11 +66,11 @@
 | `clash/[id]` | `+page.server.ts`, `+page.svelte` |
 | `community` | `+page.server.ts`, `+page.svelte`, `Board.svelte`, `FilmCard.svelte`, `Icon.svelte`, `Panel.svelte`, `People.svelte`, `Presence.svelte`, `Story.svelte`, `World.svelte`, `community.test.ts`, `posts.server.ts`, `rooms.ts`, `types.ts` |
 | `community/presence` | `+server.ts` |
-| `community/scene` | `art.ts`, `exhibits.ts`, `guests.ts`, `hall.ts`, `scene.ts`, `walker.ts` |
-| `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
+| `community/scene` | `art.ts`, `exhibits.ts`, `guests.ts`, `hall.ts`, `markers.ts`, `scene.ts`, `walker.ts` |
+| `compare` | `+page.server.ts`, `+page.svelte`, `comparison.svelte.ts`, `markers.ts`, `page.css`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `discover` | `+server.ts` |
-| `discover/feed` | `+page.server.ts`, `+page.svelte`, `Feature.svelte`, `Masthead.svelte`, `Options.svelte`, `Story.svelte`, `desk.svelte.ts`, `feed.test.ts`, `feed.ts`, `labels.ts`, `stories.css` |
+| `discover/feed` | `+page.server.ts`, `+page.svelte`, `Feature.svelte`, `Masthead.svelte`, `Options.svelte`, `Story.svelte`, `desk.svelte.ts`, `discover.css`, `feed.test.ts`, `feed.ts`, `labels.ts`, `stories.css` |
 | `earth` | `+page.server.ts`, `+page.svelte` |
 | `earth/guide` | `+page.svelte` |
 | `earth/views` | `+server.ts` |
@@ -82,7 +82,7 @@
 | `events/[slug]/source.md` | `+server.ts` |
 | `expressions` | `+page.svelte` |
 | `favicon.ico` | `+server.ts` |
-| `fighting` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `FightingGame.svelte`, `battleCallbacks.ts`, `directFightKeyboard.ts`, `fightTaps.test.ts`, `fightTaps.ts`, `fighting.css`, `fightingControls.ts`, `fightingCopy.ts`, `fightingEvents.ts`, `fightingKeyboard.ts`, `fightingKeys.ts`, `fightingLifecycle.test.ts`, `fightingLifecycle.ts`, `fightingMatch.css`, `fightingPageHelpers.ts`, `fightingQueuedActions.ts` |
+| `fighting` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `FightingGame.svelte`, `battleCallbacks.ts`, `directFightKeyboard.ts`, `fightTaps.test.ts`, `fightTaps.ts`, `fighting-responsive.css`, `fighting-workspace.css`, `fighting.css`, `fightingControls.ts`, `fightingCopy.ts`, `fightingEvents.ts`, `fightingKeyboard.ts`, `fightingKeys.ts`, `fightingLifecycle.test.ts`, `fightingLifecycle.ts`, `fightingMatch.css`, `fightingPageHelpers.ts`, `fightingQueuedActions.ts` |
 | `fighting/[screen]` | `+page.svelte`, `+page.ts` |
 | `fighting/island-duel` | `+page.server.ts`, `+page.svelte` |
 | `fighting/profile` | `+page.svelte` |
@@ -102,7 +102,7 @@
 | `greed-island` | `+page.svelte`, `AnalysisPanel.svelte`, `AntokibaBookSlots.svelte`, `AntokibaCalendar.svelte`, `AntokibaNotice.svelte`, `AprilKankeri.svelte`, `AugustSwim.svelte`, `CardListPanel.svelte`, `CityExplorer.svelte`, `ContactPanel.svelte`, `DecemberSled.svelte`, `DemoPlayerPicker.svelte`, `EtaWelcome.svelte`, `FebruarySnow.svelte`, `GuidePanel.svelte`, `IslandBook.svelte`, `IslandHeader.svelte`, `IslandHud.svelte`, `IslandSources.svelte`, `IslandWalk.svelte`, `IslandWalkPanel.svelte`, `JanuaryTug.svelte`, `JulySuikawari.svelte`, `JuneStilts.svelte`, `MagneticPanel.svelte`, `MarchBeans.svelte`, `MasadoraShop.svelte`, `MayBaseball.svelte`, `MonthlyContest.svelte`, `NovemberSoroban.svelte`, `OctoberKendama.svelte`, `PrizeCardPicker.svelte`, `SeptemberPrize.svelte`, `SeptemberRound.svelte`, `SpellBookSlots.svelte`, `TracePanel.svelte`, `VisionPanel.svelte`, `analysisSpell.ts`, `antokibaContests.ts`, `antokibaSave.ts`, `cardList.ts`, `cityInterior.ts`, `cityMap.ts`, `cityPlaces.ts`, `cityScenery.ts`, `contact.ts`, `contestCheckpoint.ts`, `course.ts`, `demoPlayers.ts`, `discoveryProgress.ts`, `greed-island.css`, `islandGame.svelte.ts`, `lottery.ts`, `masadora.ts`, `masadoraScenery.ts`, `prizeCards.ts`, `saveValidation.test.ts`, `scenery.ts`, `teleport.ts`, `traceSpell.ts` |
 | `guide` | `+page.server.ts`, `+page.svelte`, `AppMark.svelte`, `Entry.svelte`, `Hero.svelte`, `Icon.svelte`, `Items.svelte`, `Lesson.svelte`, `guide.css`, `guide.ts`, `hatsu.webp`, `layout.css`, `lessons.ts`, `night.webp`, `reading.css`, `specimens.ts`, `specimens.webp`, `voyage.webp` |
 | `health` | `+server.ts` |
-| `hunt` | `+page.svelte` |
+| `hunt` | `+page.svelte`, `HuntPlay.svelte.ts`, `HuntSession.svelte.ts` |
 | `hunt/editor` | `+page.svelte` |
 | `hunter` | `+page.server.ts`, `+page.svelte`, `Access.svelte`, `ArchiveIcon.svelte`, `Backup.svelte`, `Dashboard.svelte`, `FavoriteComparison.svelte`, `HunterMark.svelte`, `Icon.svelte`, `License.svelte`, `ProfileOverview.svelte`, `Services.svelte`, `Settings.svelte`, `account.ts`, `backup.test.ts`, `backup.ts`, `hunter.css`, `license.test.ts`, `license.ts`, `merge.test.ts` |
 | `hunter/cinema` | `+server.ts` |
@@ -110,7 +110,7 @@
 | `hunter/session` | `+server.ts`, `hunter.test.ts` |
 | `hunter/titles` | `+server.ts` |
 | `indexnow-key.txt` | `+server.ts` |
-| `infiltration` | `+page.svelte` |
+| `infiltration` | `+page.svelte`, `InfiltrationSession.svelte.ts` |
 | `investigation` | `+page.server.ts`, `+page.svelte` |
 | `investigation/[caseId]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `journeys` | `+page.server.ts`, `+page.svelte`, `DeckShift.svelte`, `Departure.svelte`, `FollowMenu.svelte`, `JourneyDesk.svelte`, `MapPeople.svelte`, `SceneMap.svelte`, `SceneThree.svelte`, `SceneWindow.svelte`, `Story.svelte`, `bookmark.ts`, `cast.ts`, `catalogue.css`, `chart.ts`, `charts.server.ts`, `continuations.server.ts`, `desk.css`, `details.ts`, `focus.css`, `guide.css`, `interior.ts`, `itinerary.server.ts`, `journeyReader.ts`, `mapFrame.ts`, `mapPeople.ts`, `motion.ts`, `narrative.ts`, `perspectives.server.ts`, `reader.server.ts`, `reader.test.ts`, `reading.css`, `reading.test.ts`, `readingCopy.server.ts`, `stagePlaces.server.ts`, `stages.server.ts`, `staging.server.ts`, `story.css`, `track.test.ts`, `track.ts`, `transition.ts`, `viewpoints.server.ts`, `witnesses.server.ts` |
@@ -141,7 +141,7 @@
 | `recap` | `+page.server.ts`, `+page.svelte`, `Article.svelte`, `Atlas.svelte`, `Controls.svelte`, `Gallery.svelte`, `Glyph.svelte`, `Index.svelte`, `Reader.svelte`, `Recap.svelte`, `Screening.svelte`, `Situation.svelte`, `edition.server.ts`, `highlights.server.ts`, `index.css`, `library.css`, `mobile.css`, `playback.ts`, `reading.test.ts`, `reading.ts`, `recap.css`, `reel.svelte.ts`, `screening.css` |
 | `reconstruction` | `+page.server.ts`, `+page.svelte`, `playback.ts`, `reconstruction.css` |
 | `reconstruction/perspective` | `+server.ts` |
-| `reconstruction/v3` | `+page.server.ts`, `+page.svelte` |
+| `reconstruction/v3` | `+page.server.ts`, `+page.svelte`, `page.css` |
 | `reconstruction/v3/actions` | `+server.ts` |
 | `reconstruction/v3/run` | `+server.ts` |
 | `relationships` | `+page.server.ts`, `+page.svelte`, `Board.svelte`, `Command.svelte`, `Comparison.svelte`, `Crest.svelte`, `Diagram.svelte`, `Directory.svelte`, `Icon.svelte`, `Inspector.svelte`, `Panorama.svelte`, `advanced.test.ts`, `assignments.ts`, `board.css`, `camera.svelte.ts`, `copy.ts`, `explorer.server.ts`, `explorer.test.ts`, `geometry.ts`, `hierarchy.ts`, `history.server.ts`, `model.ts`, `princes.server.ts`, `roster.server.ts`, `workspace.css` |
@@ -166,7 +166,7 @@
 | `sitemap-video.xml` | `+server.ts` |
 | `sitemap.xml` | `+server.ts`, `server.test.ts` |
 | `spoiler-limit` | `+server.ts`, `spoiler-limit.test.ts` |
-| `strategy` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `campaign.test.ts`, `campaign.ts`, `operations.test.ts`, `operations.ts`, `strategy.css` |
+| `strategy` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `StrategySession.svelte.ts`, `campaign.test.ts`, `campaign.ts`, `operations.test.ts`, `operations.ts`, `strategy-board.css`, `strategy-campaign.css`, `strategy.css` |
 | `theories` | `+page.server.ts`, `+page.svelte`, `Catalogue.svelte`, `CatalogueSeo.svelte`, `EvidenceLinks.svelte`, `Favorite.svelte`, `Filters.svelte`, `Methodology.svelte`, `Registry.svelte`, `ScoreHistory.svelte`, `Spotlight.svelte`, `favorites.test.ts`, `favorites.ts`, `scoreHistory.test.ts`, `scoreHistory.ts` |
 | `theories/[slug]` | `+page.server.ts`, `+page.svelte`, `Assessment.svelte`, `AtomicHypotheses.svelte`, `EditorialReview.svelte`, `EvidenceReview.svelte`, `History.svelte`, `Investigation.svelte`, `Scenario.svelte`, `document.css`, `scenario.server.ts`, `scenario.test.ts` |
 | `theories/[slug]/source.md` | `+server.ts` |
@@ -190,12 +190,12 @@
 | `timeline` | `+page.server.ts`, `+page.svelte`, `ArchiveReferences.svelte`, `EventCard.svelte`, `JourneyFocus.svelte`, `JourneyNote.svelte`, `MeetingDetail.svelte`, `ParallelPanel.svelte`, `PeoplePicker.svelte`, `Portrait.svelte`, `RailPreview.svelte`, `RailStills.svelte`, `ReadingBar.svelte`, `SceneClock.svelte`, `SceneDetail.svelte`, `SceneReader.svelte`, `ShipPointer.svelte`, `TimeRail.svelte`, `TimelineControls.svelte`, `TimelinePanel.svelte`, `TrackView.svelte`, `WindowStrip.svelte`, `archiveReferences.server.ts`, `archiveReferences.test.ts`, `chapterScale.ts`, `clock.ts`, `encounters.css`, `explore.test.ts`, `frames.server.ts`, `interior.server.ts`, `interior.test.ts`, `journeyLabels.server.ts`, `journeyReader.test.ts`, `journeyStops.ts`, `lanes.server.ts`, `lanes.test.ts`, `mobileReading.ts`, `navigation.test.ts`, `navigation.ts`, `parallelRows.css`, `parallelRows.ts`, `peopleSuggestions.ts`, `railGroups.ts`, `railHighlights.ts`, `railMotion.css`, `reading.css`, `readingFilters.ts`, `readingPosition.ts`, `sceneIndex.ts`, `sceneLabels.ts`, `sceneLinks.server.ts`, `scenePresence.test.ts`, `scenePresence.ts`, `timeRail.css`, `timeScale.ts`, `timeWindows.ts`, `timeline.css`, `timelineArt.server.ts`, `timelineArt.test.ts`, `toolbar.css`, `trackView.css`, `tracks.test.ts`, `tracks.ts`, `treatment.server.ts`, `viewState.ts`, `voyageScale.ts` |
 | `timeline/parallel` | `+page.server.ts`, `+page.svelte`, `Index.svelte`, `Panel.svelte`, `Player.svelte`, `Room.svelte`, `Stage.svelte`, `Tools.svelte`, `Tracks.svelte`, `Workspace.svelte`, `desk.svelte.ts`, `gestures.ts`, `panels.css`, `score.server.ts`, `score.test.ts`, `score.ts`, `small.css`, `studio.css`, `threads.server.ts`, `tracks.css` |
 | `timeline/plan/[slug]` | `+server.ts` |
-| `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `tourReadouts.svelte.ts`, `tourVisit.svelte.ts`, `touristControls.ts` |
+| `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `tourActions.svelte.ts`, `tourPeople.svelte.ts`, `tourPlay.svelte.ts`, `tourReadouts.svelte.ts`, `tourVisit.svelte.ts`, `touristControls.ts` |
 | `tour/ask` | `+server.ts` |
 | `tour/meteor-city` | `+page.server.ts`, `+page.svelte`, `AudioButtons.svelte`, `Chatter.svelte`, `CityPlan.svelte`, `Conversation.svelte`, `Group.svelte`, `PlayerSelect.svelte`, `VisitHelp.svelte`, `VisitToolbar.svelte`, `WaySigns.svelte`, `chatter.test.ts`, `chatter.ts`, `childMotion.ts`, `city.ts`, `climbing.test.ts`, `climbing.ts`, `clip.ts`, `companions.test.ts`, `companions.ts`, `conversationLines.ts`, `crossings.ts`, `dialogueAudio.ts`, `encounters.test.ts`, `encounters.ts`, `exchanges.ts`, `footfalls.test.ts`, `footfalls.ts`, `itinerary.test.ts`, `itinerary.ts`, `language.test.ts`, `memorial.ts`, `passage.ts`, `pedestrian.ts`, `placeLines.ts`, `placeNames.ts`, `players.ts`, `roaming.ts`, `score.test.ts`, `score.ts`, `soundscape.ts`, `soundtrack.ts`, `spatialVoice.test.ts`, `spatialVoice.ts`, `speakingFace.test.ts`, `speakingFace.ts`, `terrain.ts`, `thirdPerson.test.ts`, `thirdPerson.ts`, `tourSpeech.ts`, `viewer.ts`, `voiceKey.ts`, `walking.test.ts`, `walking.ts` |
 | `tour/modes` | `+page.svelte`, `Achievements.svelte`, `Compass.svelte`, `Competition.svelte`, `Favorite.svelte`, `GameDetails.svelte`, `GameIcon.svelte`, `GameList.svelte`, `GameName.svelte`, `Icon.svelte`, `Launcher.svelte`, `Library.svelte`, `Masthead.svelte`, `Medal.svelte`, `Multiplayer.svelte`, `Offline.svelte`, `PlayerProgress.svelte`, `gameShelf.ts`, `games.css`, `games.test.ts`, `invitation.ts`, `progress.ts`, `scenes.ts` |
 | `tour/modes/community` | `Activity.svelte`, `Alerts.svelte`, `Boards.svelte`, `Chat.svelte`, `Cloud.svelte`, `Club.svelte`, `Friends.svelte`, `PlayerCard.svelte`, `Profile.svelte`, `Reviews.svelte`, `challenge.ts`, `club.css` |
-| `tour/morena` | `+page.server.ts`, `+page.svelte` |
+| `tour/morena` | `+page.server.ts`, `+page.svelte`, `MorenaPanel.svelte` |
 | `tour/search` | `+server.ts` |
 | `tour/sources` | `+page.server.ts`, `+page.svelte`, `Annex.svelte`, `Archive.svelte`, `DeckInfo.svelte`, `Explorer.svelte`, `Icon.svelte`, `Lineage.svelte`, `Plan.svelte`, `Reader.svelte`, `ReadingRegister.svelte`, `Shelf.svelte`, `Viewport.svelte`, `indexer.test.ts`, `indexer.ts`, `sourceVisibility.ts`, `visibility.test.ts` |
 | `tour/sources/scene` | `model.ts`, `viewer.ts` |
@@ -215,7 +215,7 @@
 | `characters` | `+page.server.ts`, `+page.svelte` |
 | `characters/[slug]` | `+server.ts` |
 | `events` | `+page.server.ts`, `+page.svelte` |
-| `events/new` | `+page.server.ts`, `+page.svelte` |
+| `events/new` | `+page.server.ts`, `+page.svelte`, `eventForm.test.ts`, `eventForm.ts`, `events.server.ts` |
 | `facts` | `+page.server.ts`, `+page.svelte` |
 | `health` | `+server.ts` |
 | `login` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
@@ -223,4 +223,25 @@
 | `sources` | `+page.server.ts`, `+page.svelte` |
 | `theory-claims` | `+page.server.ts`, `+page.svelte` |
 | `theory-inbox` | `+page.server.ts`, `+page.svelte`, `Draft.svelte`, `FullSource.svelte` |
+
+## apps/greed-island
+
+| Route | Fichiers |
+| ----- | -------- |
+| `(root)` | `+page.svelte`, `expeditionState.svelte.ts`, `game-controls.css`, `interface.css`, `island.css`, `responsive.css` |
+| `bestiaire` | `+page.svelte`, `CreaturePicker.svelte`, `bestiary.css` |
+| `cards` | `+page.server.ts`, `+page.svelte` |
+| `cards/[id]` | `+page.server.ts`, `+page.svelte` |
+| `cartographie/contour.svg` | `+server.ts` |
+| `cartographie/secteurs.json` | `+server.ts` |
+| `competition` | `+server.ts` |
+| `duo` | `+page.svelte` |
+| `duo/session` | `+server.ts` |
+| `favicon.ico` | `+server.ts` |
+| `guide` | `+page.svelte` |
+| `lieux` | `+page.svelte` |
+| `llms.txt` | `+server.ts` |
+| `personnages` | `+page.svelte`, `cast.css` |
+| `robots.txt` | `+server.ts` |
+| `sitemap.xml` | `+server.ts` |
 

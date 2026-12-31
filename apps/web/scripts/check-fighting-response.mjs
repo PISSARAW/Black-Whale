@@ -152,6 +152,40 @@ async function pageFor(rendered) {
   await page.waitForFunction(() => !!window.responseLab)
   return { page, context, rendered }
 }
+async function measureDuel(host, fighter, legacy) {
+  for (let second = 0; second < seconds; second++) {
+    if (second % 2 === 0) {
+      if (process.env.RESPONSE_IMPACT === '1') {
+        await host.page.evaluate(() => {
+          const state = window.responseLab.result().state.state
+          window.responseLab.control(state.player.x < state.opponent.x ? 'right' : 'left', true)
+        })
+        await host.page.waitForFunction(
+          () => {
+            const state = window.responseLab.result().state.state
+            return Math.abs(state.player.x - state.opponent.x) <= 5
+          },
+          undefined,
+          { timeout: 5000 },
+        )
+        await host.page.evaluate(() => {
+          window.responseLab.control('right', false)
+          window.responseLab.control('left', false)
+        })
+        await host.page.waitForTimeout(150)
+      }
+      await host.page.evaluate(() => window.responseLab.move('light'))
+    }
+    if (second === 6) await host.page.evaluate(() => window.responseLab.control('aura', true))
+    if (second === 12) await host.page.evaluate(() => window.responseLab.control('aura', false))
+    await host.page.waitForTimeout(1000)
+    if (second % 10 === 9)
+      process.stdout.write(
+        `${fighter} ${legacy ? 'baseline' : 'prediction'}: ${second + 1}/${seconds}s\n`,
+      )
+  }
+}
+
 async function duel(fighter, legacy) {
   const host = await pageFor(true),
     guest = await pageFor(false)
@@ -190,37 +224,7 @@ async function duel(fighter, legacy) {
     })
     await host.page.waitForTimeout(Number(process.env.RESPONSE_WARMUP_MS ?? 6000))
     await host.page.evaluate(() => window.responseLab.reset())
-    for (let second = 0; second < seconds; second++) {
-      if (second % 2 === 0) {
-        if (process.env.RESPONSE_IMPACT === '1') {
-          await host.page.evaluate(() => {
-            const state = window.responseLab.result().state.state
-            window.responseLab.control(state.player.x < state.opponent.x ? 'right' : 'left', true)
-          })
-          await host.page.waitForFunction(
-            () => {
-              const state = window.responseLab.result().state.state
-              return Math.abs(state.player.x - state.opponent.x) <= 5
-            },
-            undefined,
-            { timeout: 5000 },
-          )
-          await host.page.evaluate(() => {
-            window.responseLab.control('right', false)
-            window.responseLab.control('left', false)
-          })
-          await host.page.waitForTimeout(150)
-        }
-        await host.page.evaluate(() => window.responseLab.move('light'))
-      }
-      if (second === 6) await host.page.evaluate(() => window.responseLab.control('aura', true))
-      if (second === 12) await host.page.evaluate(() => window.responseLab.control('aura', false))
-      await host.page.waitForTimeout(1000)
-      if (second % 10 === 9)
-        process.stdout.write(
-          `${fighter} ${legacy ? 'baseline' : 'prediction'}: ${second + 1}/${seconds}s\n`,
-        )
-    }
+    await measureDuel(host, fighter, legacy)
     const raw = await host.page.evaluate(() => window.responseLab.result())
     const remote = await guest.page.evaluate(() => window.responseLab.result())
     const attempted = Math.ceil(seconds / 2)

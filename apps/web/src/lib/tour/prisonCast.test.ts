@@ -5,7 +5,7 @@ import { BEYOND_CELL, BEYOND_WATCH } from './prisonView'
 import { mangaViewById } from './mangaViews'
 import { stagePostsForMangaView } from './cast/mangaStage'
 import { castApparitions } from './cast/distribution'
-import { buildHumanFigure } from './humanFigure'
+import { buildHumanFigure } from '@black-whale/scene-kit/tour/humanFigure'
 import type { Post } from './cast/types'
 
 const ship = theShip()

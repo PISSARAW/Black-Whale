@@ -1,9 +1,11 @@
+import { otherSide } from '@black-whale/clash/frameData'
+import { showcaseDuel, finishWithHeavy } from './showcaseDuel'
 import { ContinuousDirector } from './continuousDirector'
 import {
   furykovCounterPlan,
   FURYKOV_COUNTER_HITS,
 } from '../../src/lib/fighting/victory/furykovCounterPlan'
-import { respondMoonlightContract } from '../../src/lib/fighting/moonlightContract'
+import { respondMoonlightContract } from '@black-whale/clash/moonlightContract'
 import {
   personalGuardTrack,
   type PersonalGuard,
@@ -12,19 +14,24 @@ import {
   GUARD_COMBAT_START,
   GUARD_LAST_HIT,
 } from '../../src/lib/fighting/victory/personalGuardCombat'
-import type { FighterId, FightSide } from '../../src/lib/fighting/types'
-import type { FightStageId } from '../../src/lib/fighting/stages'
+import type { FighterId, FightSide } from '@black-whale/clash/types'
+import type { FightStageId } from '@black-whale/clash/stages'
 
 function longhiProof(f: ContinuousDirector, side: FightSide) {
-  const other = side === 'player' ? 'opponent' : 'player'
-  const health = [f.state.player.health, f.state.opponent.health]
-  f.move(side, 'neutralSpecial')
-  const offered = Boolean(f.state.moonlight?.offer)
-  const notSignedOnHit = !f.state.moonlight?.active
-  f.state = respondMoonlightContract({ state: f.state, side: other, accept: true })
-  const freelySigned = Boolean(f.state.moonlight?.active)
-  const noContractDamage =
-    f.state.player.health === health[0] && f.state.opponent.health === health[1]
+  const other = otherSide(side)
+  function offerAndSign() {
+    const health = [f.state.player.health, f.state.opponent.health]
+    f.move(side, 'neutralSpecial')
+    const offered = Boolean(f.state.moonlight?.offer)
+    const notSignedOnHit = !f.state.moonlight?.active
+    f.state = respondMoonlightContract({ state: f.state, side: other, accept: true })
+    const freelySigned = Boolean(f.state.moonlight?.active)
+    const noContractDamage =
+      f.state.player.health === health[0] && f.state.opponent.health === health[1]
+
+    return { offered, notSignedOnHit, freelySigned, noContractDamage }
+  }
+  const { offered, notSignedOnHit, freelySigned, noContractDamage } = offerAndSign()
   f.move(other, 'standingLight')
   const breached = f.state.moonlight?.outcome?.kind === 'breached'
   const zetsu = f.state[other].moonlightZetsu === true && f.state[other].nen.mode === 'zetsu'
@@ -51,15 +58,15 @@ export function createPersonalGuardFilm(options: {
   side?: FightSide
   stageId?: FightStageId
 }) {
-  const { hero } = options,
-    target = options.target ?? 'hisoka'
-  const side = options.side ?? 'player',
-    loser = side === 'player' ? 'opponent' : 'player'
-  const stageId = options.stageId ?? 'whale-hold'
+  const { hero } = options
+  const { side, loser, target, stageId, player, opponent } = showcaseDuel(hero, options, {
+    target: 'hisoka',
+    stageId: 'whale-hold',
+  })
   const f = new ContinuousDirector()
   f.cut({
-    player: side === 'player' ? hero : target,
-    opponent: side === 'player' ? target : hero,
+    player,
+    opponent,
     stageId,
     gap: 6,
     title: hero.toUpperCase(),
@@ -71,11 +78,7 @@ export function createPersonalGuardFilm(options: {
   let abilityProof: object
   if (hero === 'longhi') abilityProof = longhiProof(f, side)
   else abilityProof = furykovProof(f, side)
-  for (let i = 0; f.state.phase === 'fighting' && i < 90; i++) {
-    f.until(() => f.free(side) && f.free(loser))
-    f.close(side, 4)
-    f.hit(side, 'standingHeavy')
-  }
+  finishWithHeavy(f, side, { attempts: 90, gap: 4 })
   if (f.state.winner !== side || f.state[loser].health !== 0)
     throw new Error('Native guard knockout required')
   const track = personalGuardTrack(hero, target)

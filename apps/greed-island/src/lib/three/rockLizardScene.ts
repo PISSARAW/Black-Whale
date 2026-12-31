@@ -1,5 +1,5 @@
 import { Group, type Scene } from 'three'
-import { rockyArea, type Point } from '../geography'
+import { rockyArea, type Point } from '@black-whale/island-kit/geography'
 import { lizardRoam, lizardRoutes } from '../rockLizards'
 import { distance } from '../terrain'
 import { rockLizard } from './rockLizard'

@@ -1,4 +1,4 @@
-import { replayChecksum } from '../clashReplayCodec'
+import { replayChecksum } from '@black-whale/clash/clashReplayCodec'
 import { PVP_RULESET, type PvpSetup } from './types'
 
 /** Setup is ordinary JSON: optional undefined properties must hash like their wire omission. */

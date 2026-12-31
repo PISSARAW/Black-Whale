@@ -22,28 +22,31 @@ export function stageFranklin(scene: Scene, age: number, shock = 0) {
       n.visible = v
     })
   }
-  for (const root of [hero, victim]) {
-    save(root)
-    const chest = root.getObjectByName('fight-chest')!,
-      h = root === hero ? head : enemyHead
-    for (const n of [chest, chest.parent!, h]) {
-      save(n)
-      n.rotation.set(0, 0, 0)
-    }
-    chest.position.set(0, 0, 0)
-    for (const side of ['left', 'right'])
-      for (const name of ['shoulder', 'elbow', 'hand', 'hip', 'knee']) {
-        const node = root.getObjectByName(`${name}-${side}`)!
-        save(node)
-        node.rotation.set(0, 0, 0)
-      }
-    root.traverse((n) => {
-      if (n.name.startsWith('nen-')) {
+  function resetPoses() {
+    for (const root of [hero, victim]) {
+      save(root)
+      const chest = root.getObjectByName('fight-chest')!,
+        h = root === hero ? head : enemyHead
+      for (const n of [chest, chest.parent!, h]) {
         save(n)
-        n.visible = false
+        n.rotation.set(0, 0, 0)
       }
-    })
+      chest.position.set(0, 0, 0)
+      for (const side of ['left', 'right'])
+        for (const name of ['shoulder', 'elbow', 'hand', 'hip', 'knee']) {
+          const node = root.getObjectByName(`${name}-${side}`)!
+          save(node)
+          node.rotation.set(0, 0, 0)
+        }
+      root.traverse((n) => {
+        if (n.name.startsWith('nen-')) {
+          save(n)
+          n.visible = false
+        }
+      })
+    }
   }
+  resetPoses()
   const settle = cinematicEase((age - 370) / 50),
     raising = cinematicEase((age - 72) / 65)
   hero.position.set(-1.35, 0, 0)
@@ -52,12 +55,18 @@ export function stageFranklin(scene: Scene, age: number, shock = 0) {
   victim.rotation.set(0, -1.15, 0)
   const firing = age >= 156 && age < 350
   const recoil = firing ? Math.sin(age * 2.5) * 0.009 : 0
-  victim.position.x += firing ? Math.max(0, (age - 156) / 194) * 0.3 : age >= 350 ? 0.3 : 0
-  const fall = cinematicEase((age - 350) / 35)
-  victim.position.y = fall * 0.18
-  victim.rotation.z = -fall * 1.5 + (firing ? -0.055 - shock * 0.065 : 0)
-  enemyHead.rotation.x = firing ? 0.1 + shock * 0.09 : fall * 0.12
-  victim.getObjectByName('fight-chest')!.rotation.x = firing ? -0.06 + Math.sin(age * 2) * 0.025 : 0
+  function strikeReaction() {
+    victim.position.x += firing ? Math.max(0, (age - 156) / 194) * 0.3 : age >= 350 ? 0.3 : 0
+    const fall = cinematicEase((age - 350) / 35)
+    victim.position.y = fall * 0.18
+    victim.rotation.z = -fall * 1.5 + (firing ? -0.055 - shock * 0.065 : 0)
+    enemyHead.rotation.x = firing ? 0.1 + shock * 0.09 : fall * 0.12
+    victim.getObjectByName('fight-chest')!.rotation.x = firing
+      ? -0.06 + Math.sin(age * 2) * 0.025
+      : 0
+    return fall
+  }
+  const fall = strikeReaction()
   hero.updateWorldMatrix(true, true)
   victim.updateWorldMatrix(true, true)
   const target = new Vector3(victim.position.x - 0.04, 1.25, 0)
@@ -93,12 +102,17 @@ export function stageFranklin(scene: Scene, age: number, shock = 0) {
     muzzles.push(...fingers.muzzles)
     directions.push(...fingers.directions)
   }
-  for (const side of ['left', 'right']) {
-    victim.getObjectByName(`shoulder-${side}`)!.rotation.z = firing
-      ? (side === 'left' ? -1 : 1) * (0.08 + shock * 0.08)
-      : 0
-    victim.getObjectByName(`elbow-${side}`)!.rotation.x = firing ? -0.12 - shock * 0.1 : -fall * 0.1
+  function positionArms() {
+    for (const side of ['left', 'right']) {
+      victim.getObjectByName(`shoulder-${side}`)!.rotation.z = firing
+        ? (side === 'left' ? -1 : 1) * (0.08 + shock * 0.08)
+        : 0
+      victim.getObjectByName(`elbow-${side}`)!.rotation.x = firing
+        ? -0.12 - shock * 0.1
+        : -fall * 0.1
+    }
   }
+  positionArms()
   if (age >= 420) victim.visible = false
   hero.updateWorldMatrix(true, true)
   victim.updateWorldMatrix(true, true)

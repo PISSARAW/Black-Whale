@@ -1,4 +1,4 @@
-import { log } from './log'
+import { log } from '@black-whale/archive/server/log'
 import { GET as feed } from '../../routes/cinema.rss/+server'
 import { GET as subtitles } from '../../routes/cinema/subtitles/niveau-zero.en.vtt/+server'
 import { describe, expect, it, vi, afterEach } from 'vitest'

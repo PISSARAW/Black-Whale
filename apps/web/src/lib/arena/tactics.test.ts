@@ -6,7 +6,7 @@ import { personality, profiles } from './personality'
 import { arenaPov } from './pov'
 import { ArenaRecorder } from './replay/recorder'
 import { playReplay } from './replay/player'
-import { FIGHTING_ROSTER } from '../fighting/roster'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 
 const mind = { style: 'analyst', difficulty: 'fighter' } as const
 function duel() {

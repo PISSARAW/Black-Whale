@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { lockedShot } from './politicalCamera'
-import { contactShadow } from '../../src/lib/tour/contactShadow'
+import { contactShadow } from '@black-whale/scene-kit/tour/contactShadow'
 import { ease, face, performer } from './cast'
 import { wingStage } from './justiceEnding'
 import { lit, point as v } from './justiceFinaleSets'

@@ -1,10 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import FightScene from '$lib/components/fighting/FightScene.svelte'
-  import { beginFight, createFight, performAuraAttack, tickFight } from '$lib/fighting/engine'
-  import { attackData } from '$lib/fighting/frameData'
-  import { toggleEmperorTime } from '$lib/fighting/kurapikaActions'
-  import { EMPTY_INPUT, type FightSide, type FightState, type MoveSlot } from '$lib/fighting/types'
+  import { beginFight, createFight, performAuraAttack, tickFight } from '@black-whale/clash/engine'
+  import { attackData } from '@black-whale/clash/frameData'
+  import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+  import {
+    EMPTY_INPUT,
+    type FightSide,
+    type FightState,
+    type MoveSlot,
+  } from '@black-whale/clash/types'
 
   const cases = [
     { slot: 'forwardSpecial', label: 'Dowsing Chain · Pendule' },
@@ -27,19 +32,7 @@
   function choose(slot: MoveSlot, preview = true) {
     selected = slot
     running = false
-    state = beginFight(
-      createFight(
-        side === 'player' ? 'kurapika' : 'phinks',
-        side === 'player' ? 'phinks' : 'kurapika',
-        { mode: 'versus-local', formatId: 'knockout' },
-      ),
-    )
-    const gap = slot === 'finisher' ? 6 : 18
-    state = {
-      ...state,
-      player: { ...state.player, x: side === 'player' ? 50 - gap : 50 },
-      opponent: { ...state.opponent, x: side === 'player' ? 50 : 50 + gap },
-    }
+    positionDuel(slot)
     if (slot === 'downSpecial') state = { ...state, [side]: { ...state[side], health: 40 } }
     if (slot === 'finisher') state = toggleEmperorTime(state, side)
     state = performAuraAttack({
@@ -70,6 +63,21 @@
     frame = requestAnimationFrame(animate)
     return () => cancelAnimationFrame(frame)
   })
+  function positionDuel(slot: MoveSlot) {
+    state = beginFight(
+      createFight(
+        side === 'player' ? 'kurapika' : 'phinks',
+        side === 'player' ? 'phinks' : 'kurapika',
+        { mode: 'versus-local', formatId: 'knockout' },
+      ),
+    )
+    const gap = slot === 'finisher' ? 6 : 18
+    state = {
+      ...state,
+      player: { ...state.player, x: side === 'player' ? 50 - gap : 50 },
+      opponent: { ...state.opponent, x: side === 'player' ? 50 : 50 + gap },
+    }
+  }
 </script>
 
 <main>

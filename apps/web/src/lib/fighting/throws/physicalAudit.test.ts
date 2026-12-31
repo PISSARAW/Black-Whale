@@ -1,20 +1,20 @@
 import { expect, it } from 'vitest'
 import * as THREE from 'three'
-import { beginFight, createFight, performThrow } from '../engine'
-import { resolveFightImpacts } from '../combatImpact'
-import { attackData } from '../frameData'
-import { confirmedThrow, type ThrowCinematicFrame } from '../throwCinematic'
+import { beginFight, createFight, performThrow } from '@black-whale/clash/engine'
+import { resolveFightImpacts } from '@black-whale/clash/combatImpact'
+import { attackData } from '@black-whale/clash/frameData'
+import { confirmedThrow, type ThrowCinematicFrame } from '@black-whale/clash/throwCinematic'
 import { throwBodyPlan, throwBodyPosition, thrownVisualFighter } from '../throwCinematicMotion'
-import { fightBodyMotion } from '../fightBodyMotion'
-import { buildFightFigure } from '../fighterFigure'
-import { FIGHTING_ROSTER } from '../roster'
+import { fightBodyMotion } from '@black-whale/clash/fightBodyMotion'
+import { buildFightFigure } from '@black-whale/clash/fighterFigure'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
 import { physicalJoints, physicalViolations, boneSnapshot } from '../physicalAuditTestKit'
 import { createThrowSignatureScene } from './scene'
-import { fightWorldX, fightWorldY } from '../fightCoordinates'
-import { FIGHT_MODEL_POSES } from '../sceneMotion'
-import { defaultFightComfort } from '../fightComfort'
-import { toggleChrolloBookmark } from '../chrolloBook'
-import { EMPTY_INPUT, type FightSide, type FighterId } from '../types'
+import { fightWorldX, fightWorldY } from '@black-whale/clash/fightCoordinates'
+import { FIGHT_MODEL_POSES } from '@black-whale/clash/sceneMotion'
+import { defaultFightComfort } from '@black-whale/clash/fightComfort'
+import { toggleChrolloBookmark } from '@black-whale/clash/chrolloBook'
+import { EMPTY_INPUT, type FightSide, type FighterId } from '@black-whale/clash/types'
 
 const cases = FIGHTING_ROSTER.flatMap(({ id }) =>
   (['player', 'opponent'] as const).flatMap((side) =>
@@ -28,12 +28,13 @@ it.each(cases)(
   },
 )
 
-function auditThrow(input: {
+type ThrowCase = {
   id: FighterId
   side: FightSide
   powered: boolean
   target: FighterId
-}) {
+}
+function prepareThrow(input: ThrowCase) {
   const { id, side, powered, target } = input
   let state = beginFight(
     createFight(side === 'player' ? id : target, side === 'opponent' ? id : target, {
@@ -60,6 +61,11 @@ function auditThrow(input: {
   )
   const confirmed = confirmedThrow(state)!
   expect(confirmed).not.toBeNull()
+  return { state, confirmed }
+}
+function auditThrow(input: ThrowCase) {
+  const { target } = input
+  const { state, confirmed } = prepareThrow(input)
   let frame: ThrowCinematicFrame = confirmed
   const source = JSON.stringify(state)
   const glow = (color: number) => new THREE.MeshBasicMaterial({ color })

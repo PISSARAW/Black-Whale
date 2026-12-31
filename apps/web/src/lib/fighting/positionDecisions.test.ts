@@ -1,18 +1,22 @@
-import { moveOpponent } from './opponentMovement'
+import { moveOpponent } from '@black-whale/clash/opponentMovement'
 import { expect, it } from 'vitest'
 import { duel, checkOpenings } from './openingTestCases'
-import { encounterChoices, encounterNen, encounterStep } from './encounterDecisions'
-import { encounterTiming } from './encounterRhythm'
-import { missionSway } from './missionDecisions'
-import { motionOf } from './fighterMovement'
-import { illumiState } from './illumiState'
-import { maryState } from './bloodyMary'
-import { projectHanzo } from './hanzoProjection'
-import { createBiohazardInventory } from './biohazard'
-import { selectPaperTarget } from './kallutoPaper'
-import { chooseMovesetAttack } from './movesetAi'
-import { withNenTactics } from './nenTacticalIntent'
-import { arsenalAttackSlots } from './arsenalAi'
+import {
+  encounterChoices,
+  encounterNen,
+  encounterStep,
+} from '@black-whale/clash/encounterDecisions'
+import { encounterTiming } from '@black-whale/clash/encounterRhythm'
+import { missionSway } from '@black-whale/clash/missionDecisions'
+import { motionOf } from '@black-whale/clash/fighterMovement'
+import { illumiState } from '@black-whale/clash/illumiState'
+import { maryState } from '@black-whale/clash/bloodyMary'
+import { projectHanzo } from '@black-whale/clash/hanzoProjection'
+import { createBiohazardInventory } from '@black-whale/clash/biohazard'
+import { selectPaperTarget } from '@black-whale/clash/kallutoPaper'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import { withNenTactics } from '@black-whale/clash/nenTacticalIntent'
+import { arsenalAttackSlots } from '@black-whale/clash/arsenalAi'
 
 const group = ['illumi', 'kalluto', 'hinrigh', 'hanzo', 'zakuro'] as const
 checkOpenings(group)

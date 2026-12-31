@@ -10,7 +10,7 @@ import {
 import type { VictoryContext } from './types'
 import type { MachiVictoryPose } from './machiPose'
 import { MACHI_CAPTURE, MACHI_STITCH, MACHI_UNPICK } from './machiPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 
 export function machiFingerTips(context: VictoryContext) {
   return [0, 1, 2, 3, 4].map((i) => {

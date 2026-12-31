@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { VictoryContext } from './types'
 import type { BashoPose } from './bashoPose'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import { BASHO_FLAME_FRAGMENT, BASHO_FLAME_VERTEX } from './bashoFlameShader'
 import { BASHO_TIMING as CLOCK } from './bashoTrack'
 

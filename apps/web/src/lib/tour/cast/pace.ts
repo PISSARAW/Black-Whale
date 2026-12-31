@@ -13,21 +13,12 @@
  */
 import type { Ship, TierPlan } from '../blueprint'
 import { closestPointOnSegment, pointInPolygon } from '../geometry'
-import type { Space, Vec2 } from '../types'
+import type { Space, Vec2 } from '@black-whale/scene-kit/tour/types'
 import { seedOf } from './stations'
 import type { Post } from './types'
 
-/** One beat, resolved to the two points it runs between. */
-export interface Pace {
-  from: Vec2
-  to: Vec2
-  /** Metres per second. */
-  speed: number
-  /** How long the body stands at each end, in seconds. */
-  rest: number
-  /** Where in the cycle this body is when the clock reads zero, in seconds. */
-  offset: number
-}
+import type { Pace } from '@black-whale/scene-kit/tour/pace'
+export type { Pace } from '@black-whale/scene-kit/tour/pace'
 
 /** Where a pacing body is at one moment. */
 export interface PaceStep {

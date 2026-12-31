@@ -48,32 +48,7 @@ export async function syncTrajectory({
   world,
 }: TrajectoryWrite): Promise<PresenceTally> {
   const planned = planMapTrajectory(entry.mapTrajectory ?? [])
-  const resolved: ResolvedLeg[] = []
-
-  for (const leg of planned) {
-    const location = world.locations.get(leg.location)
-    if (!location) throw new Error(`${entry.id} : lieu de trajet inconnu « ${leg.location} »`)
-
-    const fromEvent = await world.events.resolve(leg.from)
-    if (!fromEvent) throw new Error(`${entry.id} : début de trajet inutilisable « ${leg.from} »`)
-
-    // An inclusive bound closes on the *next* event: the catalogue's
-    // `untilChapterId` means "still there through this one".
-    const namedEnd = leg.until ? await world.events.resolve(leg.until.chapterId) : null
-    if (leg.presenceKind === 'CONTINUOUS')
-      await world.events.validateStay(fromEvent, namedEnd, entry.id)
-    const untilEvent = leg.until?.exclusive ? await world.events.after(namedEnd) : namedEnd
-
-    resolved.push({
-      index: leg.index,
-      locationId: location.id,
-      locationType: location.type,
-      fromEventId: fromEvent.id,
-      untilEventId: untilEvent?.id ?? null,
-      certainty: leg.certainty,
-    })
-  }
-
+  const resolved = await resolveTrajectory(entry, world, planned)
   const kept = dropZeroWidthLegs(orderMapLegs(resolved, planned, await world.events.ordinals()))
   const keptIds: string[] = []
   let tally = NO_CHANGES
@@ -262,7 +237,6 @@ export async function reconcileSinglePosition({
 
   const precision = precisionFor(world.location.type)
   const certainty = certaintyFor(entry)
-  const replace = entry.replaceMapPresenceHistory === true
 
   if (!existing) {
     await prisma.presence.create({
@@ -279,8 +253,25 @@ export async function reconcileSinglePosition({
     return { created: 1, updated: 0, ended: 0 }
   }
 
+  const position = { prisma, entry, world }
+  const tally = await updatePosition(position, existing)
+  return closePosition(position, existing, tally)
+}
+
+function startChanged(bounds: PositionBounds, existing: PresenceCandidate) {
+  return Boolean(bounds.start && bounds.start.event.id !== existing.fromEventId)
+}
+
+async function updatePosition(
+  { prisma, world, entry }: SinglePosition,
+  existing: PresenceCandidate,
+) {
+  const { bounds } = world
+  const precision = precisionFor(world.location.type)
+  const certainty = certaintyFor(entry)
+  const replace = entry.replaceMapPresenceHistory === true
   let tally = NO_CHANGES
-  const movesStart = Boolean(bounds.start && bounds.start.event.id !== existing.fromEventId)
+  const movesStart = startChanged(bounds, existing)
   const needsUpdate =
     existing.locationId !== world.location.id ||
     movesStart ||
@@ -310,6 +301,15 @@ export async function reconcileSinglePosition({
     })
   }
 
+  return tally
+}
+
+async function closePosition(
+  { prisma, world }: SinglePosition,
+  existing: PresenceCandidate,
+  tally: PresenceTally,
+) {
+  const { bounds } = world
   const until = bounds.until
   if (!until) return tally
 
@@ -336,4 +336,38 @@ export async function reconcileSinglePosition({
       keep: { presenceId: existing.id, untilEvent: until },
     }),
   )
+}
+
+async function resolveTrajectory(
+  entry: Character,
+  world: TrajectoryWrite['world'],
+  planned: ReturnType<typeof planMapTrajectory>,
+) {
+  const resolved: ResolvedLeg[] = []
+
+  for (const leg of planned) {
+    const location = world.locations.get(leg.location)
+    if (!location) throw new Error(`${entry.id} : lieu de trajet inconnu « ${leg.location} »`)
+
+    const fromEvent = await world.events.resolve(leg.from)
+    if (!fromEvent) throw new Error(`${entry.id} : début de trajet inutilisable « ${leg.from} »`)
+
+    // An inclusive bound closes on the *next* event: the catalogue's
+    // `untilChapterId` means "still there through this one".
+    const namedEnd = leg.until ? await world.events.resolve(leg.until.chapterId) : null
+    if (leg.presenceKind === 'CONTINUOUS')
+      await world.events.validateStay(fromEvent, namedEnd, entry.id)
+    const untilEvent = leg.until?.exclusive ? await world.events.after(namedEnd) : namedEnd
+
+    resolved.push({
+      index: leg.index,
+      locationId: location.id,
+      locationType: location.type,
+      fromEventId: fromEvent.id,
+      untilEventId: untilEvent?.id ?? null,
+      certainty: leg.certainty,
+    })
+  }
+
+  return resolved
 }

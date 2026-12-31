@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import type { CastModel } from './cast/castModel'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import type { CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
 import { plantFightFeet } from './openingFightFootwork'
 
 const { lerp, smoothstep } = THREE.MathUtils

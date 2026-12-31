@@ -96,32 +96,36 @@ test.describe('Arena playable journey', () => {
     )
     expect(response?.status()).toBeLessThan(400)
 
-    const enter = page.getByRole('button', { name: 'Enter the arena' })
-    await expect(enter).toBeVisible({ timeout: 30_000 })
-    if (isMobile) await enter.tap()
-    else await enter.click()
+    await test.step('Enter the arena and verify the action dock', async () => {
+      const enter = page.getByRole('button', { name: 'Enter the arena' })
+      await expect(enter).toBeVisible({ timeout: 30_000 })
+      if (isMobile) await enter.tap()
+      else await enter.click()
 
-    await expect(page.locator('.arena-world canvas[data-engine]').first()).toBeVisible({
-      timeout: 30_000,
-    })
-    if (isMobile) await expect(page.locator('.arena-action-dock')).toBeVisible()
-    else await expect(page.locator('.arena-action-dock')).toBeHidden()
-    await expect(page.locator('.arena-map-panel')).toHaveCount(0)
-    await expect(page.locator('.ryu-card')).toHaveCount(0)
-    for (const button of await page.locator('.arena-action-dock button:visible').all()) {
-      const box = await button.boundingBox()
-      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
-      expect(box?.width ?? 0).toBeGreaterThanOrEqual(44)
-    }
-
-    if (isMobile) {
-      const ryu = page.locator('.arena-action-dock button[aria-expanded]')
-      await activate(ryu, true)
-      await expect(page.locator('.ryu-card')).toBeVisible()
+      await expect(
+        page.locator('.arena-world canvas[data-engine][aria-label][tabindex="0"]'),
+      ).toBeVisible({
+        timeout: 30_000,
+      })
+      if (isMobile) await expect(page.locator('.arena-action-dock')).toBeVisible()
+      else await expect(page.locator('.arena-action-dock')).toBeHidden()
       await expect(page.locator('.arena-map-panel')).toHaveCount(0)
-      await activate(ryu, true)
       await expect(page.locator('.ryu-card')).toHaveCount(0)
-    }
+      for (const button of await page.locator('.arena-action-dock button:visible').all()) {
+        const box = await button.boundingBox()
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
+        expect(box?.width ?? 0).toBeGreaterThanOrEqual(44)
+      }
+
+      if (isMobile) {
+        const ryu = page.locator('.arena-action-dock button[aria-expanded]')
+        await activate(ryu, true)
+        await expect(page.locator('.ryu-card')).toBeVisible()
+        await expect(page.locator('.arena-map-panel')).toHaveCount(0)
+        await activate(ryu, true)
+        await expect(page.locator('.ryu-card')).toHaveCount(0)
+      }
+    })
 
     const journal = page.locator('[data-intel-count]')
     await activate(journal, isMobile)
@@ -131,17 +135,19 @@ test.describe('Arena playable journey', () => {
     await page.waitForTimeout(1_200)
     expect(await distanceOf(page)).toBeCloseTo(openingDistance, 1)
 
-    const guard = control(page, 'guard')
-    if (isMobile) await expect(guard).toBeVisible()
-    if (isMobile) await activate(guard, true)
-    else await page.keyboard.press('Space')
-    await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(openingDistance)
-    // Follow the briefing instead of waiting for the AI to cross the entire room.
-    if ((await distanceOf(page)) >= 2.5) {
-      if (isMobile) await activate(page.locator('[data-arena-action="rush"]'), true)
-      else await page.keyboard.press('KeyF')
-    }
-    await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(2.5)
+    await test.step('Close the distance while guarding', async () => {
+      const guard = control(page, 'guard')
+      if (isMobile) await expect(guard).toBeVisible()
+      if (isMobile) await activate(guard, true)
+      else await page.keyboard.press('Space')
+      await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(openingDistance)
+      // Follow the briefing instead of waiting for the AI to cross the entire room.
+      if ((await distanceOf(page)) >= 2.5) {
+        if (isMobile) await activate(page.locator('[data-arena-action="rush"]'), true)
+        else await page.keyboard.press('KeyF')
+      }
+      await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(2.5)
+    })
 
     const strike = control(page, 'strike')
     const verdict = page.locator('.verdict')

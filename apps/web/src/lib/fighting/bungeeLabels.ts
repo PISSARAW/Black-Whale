@@ -1,5 +1,5 @@
-import type { GumLink, GumLimb } from './bungeeTypes'
-import type { FightState } from './types'
+import type { GumLink, GumLimb } from '@black-whale/clash/bungeeTypes'
+import type { FightState } from '@black-whale/clash/types'
 
 const LIMBS: Record<GumLimb, [string, string]> = {
   'hand-right': ['Main droite', 'Right hand'],

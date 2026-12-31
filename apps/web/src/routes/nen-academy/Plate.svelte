@@ -326,6 +326,11 @@
     height: min(96vw, 94dvh);
     border: none;
   }
+  /* Keep the image frame in flow so WebKit can size the dialog from its content. */
+  .lightbox .stage {
+    position: relative;
+    aspect-ratio: 1;
+  }
   .lightbox::after {
     background: linear-gradient(0deg, #070a0c, transparent 22%);
   }
@@ -397,7 +402,7 @@
       font-size: 0.755rem;
     }
   }
-  @media (max-width: 540px) and (max-height: 700px) {
+  @media (max-width: 540px) and (max-height: 700px), (max-width: 539px) and (max-height: 740px) {
     .plate {
       height: clamp(166px, 26svh, 181px);
     }

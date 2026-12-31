@@ -1,14 +1,20 @@
-import { decodeFightSnapshot } from './fightReplaySnapshot'
-import { applyPanelReplay } from './fightReplayPanels'
-import { beginFight, createFight, nextRound, tickFight, type FightTickOptions } from './engine'
-import { performTrainingAction } from './trainingAction'
-import { toggleEmperorTime } from './kurapikaActions'
-import { performEasterEgg } from './easterEggs'
-import { unpackReplayInput } from './fightReplayInput'
-import type { ReplayCommand, ReplayPacket, ReplaySetup } from './fightReplayTypes'
-import type { FightState } from './types'
-import { performFuturePerceptionAction } from './futurePerception'
-import { performPerceivedResult } from './futurePerceptionResults'
+import { decodeFightSnapshot } from '@black-whale/clash/fightReplaySnapshot'
+import { applyPanelReplay } from '@black-whale/clash/fightReplayPanels'
+import {
+  beginFight,
+  createFight,
+  nextRound,
+  tickFight,
+  type FightTickOptions,
+} from '@black-whale/clash/engine'
+import { performTrainingAction } from '@black-whale/clash/trainingAction'
+import { toggleEmperorTime } from '@black-whale/clash/kurapikaActions'
+import { performEasterEgg } from '@black-whale/clash/easterEggs'
+import { unpackReplayInput } from '@black-whale/clash/fightReplayInput'
+import type { ReplayCommand, ReplayPacket, ReplaySetup } from '@black-whale/clash/fightReplayTypes'
+import type { FightState } from '@black-whale/clash/types'
+import { performFuturePerceptionAction } from '@black-whale/clash/futurePerception'
+import { performPerceivedResult } from '@black-whale/clash/futurePerceptionResults'
 
 export function initialReplayState(setup: ReplaySetup): FightState {
   if (setup.initial) return decodeFightSnapshot(setup.initial, setup)

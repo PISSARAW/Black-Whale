@@ -1,6 +1,6 @@
 import { RangedDynamicDirector } from './rangedDynamicDirector'
-import { moveForSlot } from '../../src/lib/fighting/movesets'
-import type { FightSide, MoveSlot, FightInput } from '../../src/lib/fighting/types'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import type { FightSide, MoveSlot, FightInput } from '@black-whale/clash/types'
 
 export class RangedCinemaDirector extends RangedDynamicDirector {
   physical(side: FightSide, low = false) {

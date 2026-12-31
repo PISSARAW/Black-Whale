@@ -1,5 +1,5 @@
 import { cleanCareerName } from '$lib/fighting/career/storage'
-import type { FightSide } from '$lib/fighting/types'
+import type { FightSide } from '@black-whale/clash/types'
 import { createHash } from 'node:crypto'
 import type { SeasonStorage, SeasonSnapshot } from './clashSeasonSnapshot'
 import { defaultSeasonFile } from './clashSeasonFile'

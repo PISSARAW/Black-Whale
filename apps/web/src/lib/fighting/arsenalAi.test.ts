@@ -1,18 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { ARSENAL_AI } from './arsenalAi'
-import { chooseMovesetAttack } from './movesetAi'
-import { beginFight, createFight, opponentAttack, performAuraAttack, tickFight } from './engine'
-import { FIGHTING_ROSTER } from './roster'
-import { hatsuFor } from './hatsu'
-import { forceZetsu } from './nen'
-import { SENSE_BITS } from './saiyuSenses'
-import { nativeArsenalAiAction } from './arsenalAiAction'
-import { kurapikaAiActivation } from './kurapikaActions'
-import { createKurapika } from './kurapika'
-import { emptyBattleCantabile } from './battleCantabileTypes'
-import { speakBattleWords } from './battleConversation'
-import { canUseMovesetMove } from './movesets'
-import { EMPTY_INPUT, type FighterId, type FightState } from './types'
+import { ARSENAL_AI } from '@black-whale/clash/arsenalAi'
+import { chooseMovesetAttack } from '@black-whale/clash/movesetAi'
+import {
+  beginFight,
+  createFight,
+  opponentAttack,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+import { hatsuFor } from '@black-whale/clash/hatsu'
+import { forceZetsu } from '@black-whale/clash/nen'
+import { SENSE_BITS } from '@black-whale/clash/saiyuSenses'
+import { nativeArsenalAiAction } from '@black-whale/clash/arsenalAiAction'
+import { kurapikaAiActivation } from '@black-whale/clash/kurapikaActions'
+import { createKurapika } from '@black-whale/clash/kurapika'
+import { emptyBattleCantabile } from '@black-whale/clash/battleCantabileTypes'
+import { speakBattleWords } from '@black-whale/clash/battleConversation'
+import { canUseMovesetMove } from '@black-whale/clash/movesets'
+import { EMPTY_INPUT, type FighterId, type FightState } from '@black-whale/clash/types'
 
 function duel(id: FighterId, gap = 5, target: FighterId = 'illumi'): FightState {
   const state = beginFight(

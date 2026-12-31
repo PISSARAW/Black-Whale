@@ -1,11 +1,14 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
-import { createExpressionFace, drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
-import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
-import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import { buildFounder, type CastModel } from './cast/castModel'
-import { foundersMachi } from './cast/foundersMachi'
+import {
+  createExpressionFace,
+  drawExpressionFace,
+} from '@black-whale/scene-kit/tour/expressions/faceRig'
+import { EXPRESSION_REST } from '@black-whale/scene-kit/tour/expressions/types'
+import { humanHandRig } from '@black-whale/scene-kit/tour/humanHandRig'
+import { reachHumanLimb } from '@black-whale/scene-kit/tour/humanLimbReach'
+import { buildFounder, type CastModel } from '../../../src/lib/scenery/meteor-city/cast/castModel'
+import { foundersMachi } from '../../../src/lib/scenery/meteor-city/cast/foundersMachi'
 import { kuroroPathAt } from './kuroroRun'
 import { kuroroListenCamera, playConfrontationKuroro } from './openingConfrontation'
 import { addRidingGoggles, buildOpeningMotorcycle } from './openingMotorcycle'

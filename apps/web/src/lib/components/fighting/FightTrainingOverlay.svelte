@@ -1,12 +1,12 @@
 <script lang="ts">
   import { penalties, restrictions, rewards } from '$lib/fighting/vowLab'
-  import { FIGHT_FPS } from '$lib/fighting/fightClock'
-  import { GUARD_LABELS } from '$lib/fighting/combatProperties'
-  import { attackData, attackPhase } from '$lib/fighting/frameData'
-  import { moveById } from '$lib/fighting/movesets'
-  import type { FightState } from '$lib/fighting/types'
+  import { FIGHT_FPS } from '@black-whale/clash/fightClock'
+  import { GUARD_LABELS } from '@black-whale/clash/combatProperties'
+  import { attackData, attackPhase } from '@black-whale/clash/frameData'
+  import { moveById } from '@black-whale/clash/movesets'
+  import type { FightState } from '@black-whale/clash/types'
   import FightComboChoices from './FightComboChoices.svelte'
-  import { formatFrameAdvantage, moveFrameAdvantage } from '$lib/fighting/moveFrameAdvantage'
+  import { formatFrameAdvantage, moveFrameAdvantage } from '@black-whale/clash/moveFrameAdvantage'
 
   export let state: FightState
   export let language: 'fr' | 'en'

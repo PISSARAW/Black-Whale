@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
-import { humanAnimationRig } from '../../tour/humanAnimation'
-import { lowestBodyHeight } from '../fightGroundContact'
+import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { lowestBodyHeight } from '@black-whale/clash/fightGroundContact'
 import type { VictoryContext } from './types'
 import { fitBillNativeContact } from './billNativeContact'
 import { billComboTrack } from './billComboTrack'

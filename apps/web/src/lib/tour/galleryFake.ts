@@ -1,5 +1,5 @@
 import { closestPointOnSegment, pointInPolygon, structureFootprint } from './geometry'
-import type { Structure, Vec2 } from './types'
+import type { Structure, Vec2 } from '@black-whale/scene-kit/tour/types'
 
 export const GALLERY_FAKE_REACH = 0.72
 export const GALLERY_FAKE_CLOSE_SECONDS = 0.62

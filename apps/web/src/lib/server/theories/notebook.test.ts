@@ -27,6 +27,19 @@ async function read(id: string, prefix = '', params = '') {
   return { head, body, data, path }
 }
 
+function passageAnchors(row: Awaited<ReturnType<typeof read>>['data']['entry']['current']) {
+  const expected: string[] = []
+  if (row.redditReview) expected.push('reddit-passages')
+  if (row.sourceArguments?.some((point) => point.passage.kind === 'text'))
+    expected.push('written-passages')
+  if (
+    row.redditReview?.supplement?.length ||
+    row.sourceArguments?.some((point) => 'startSeconds' in point.passage)
+  )
+    expected.push('video-passages')
+  return expected
+}
+
 it('opens every canonical URL on its own theory and retains its incoming fragments', async () => {
   for (const { id } of theories) {
     const { data, body, path } = await read(id)
@@ -56,14 +69,7 @@ it('opens every canonical URL on its own theory and retains its incoming fragmen
     if (data.atomicHypotheses.length) expected.push('independent-checks')
     if (data.editorialReview) expected.push('editorial-review')
     if (data.discussion.length) expected.push('discussion-x')
-    if (row.redditReview) expected.push('reddit-passages')
-    if (row.sourceArguments?.some((point) => point.passage.kind === 'text'))
-      expected.push('written-passages')
-    if (
-      row.redditReview?.supplement?.length ||
-      row.sourceArguments?.some((point) => 'startSeconds' in point.passage)
-    )
-      expected.push('video-passages')
+    expected.push(...passageAnchors(row))
     for (const anchor of expected) {
       expect(
         anchors.filter((a) => a === anchor),

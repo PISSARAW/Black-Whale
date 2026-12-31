@@ -1,7 +1,7 @@
-import { setTrainingResources } from '../../src/lib/fighting/trainingSession'
-import { EMPTY_INPUT, type FightState, type FighterId } from '../../src/lib/fighting/types'
-import type { ReplayCommand } from '../../src/lib/fighting/fightReplayTypes'
-import { fightAcceptsCommands } from '../../src/lib/fighting/fightOutcome'
+import { setTrainingResources } from '@black-whale/clash/trainingSession'
+import { EMPTY_INPUT, type FightState, type FighterId } from '@black-whale/clash/types'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import { fightAcceptsCommands } from '@black-whale/clash/fightOutcome'
 
 export type StressScenario = 'projectiles' | 'future' | 'post-mortem' | 'guards' | 'transformation'
 export const STRESS_FIGHTERS: Record<StressScenario, FighterId> = {

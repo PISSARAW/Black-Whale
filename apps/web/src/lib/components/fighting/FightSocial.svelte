@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/stores'
   import { link, locale } from '$lib/i18n'
-  import { FIGHTING_ROSTER, fighterDefinition } from '$lib/fighting/roster'
-  import type { FighterId } from '$lib/fighting/types'
+  import { FIGHTING_ROSTER, fighterDefinition } from '@black-whale/clash/roster'
+  import type { FighterId } from '@black-whale/clash/types'
   import { fightPicks } from '$lib/cinema/social'
   import SocialPicks from '../SocialPicks.svelte'
 

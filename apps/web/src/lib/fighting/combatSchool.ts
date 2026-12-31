@@ -1,26 +1,31 @@
 import { get, writable } from 'svelte/store'
-import { combatRoute, combatRoutesFor, type CombatFighter, type CombatRoute } from './combatRoutes'
+import {
+  combatRoute,
+  combatRoutesFor,
+  type CombatFighter,
+  type CombatRoute,
+} from '@black-whale/clash/combatRoutes'
 import {
   COMBAT_ROUTE_AIR_OPENING_FRAME,
   createCombatRouteFight,
   combatRouteAction,
   combatRouteInput,
-} from './combatRouteFight'
+} from '@black-whale/clash/combatRouteFight'
 import {
   initialCombatProgress,
   observeCombatRoute,
   observeCombatDefense,
   type CombatProgress,
 } from './combatSchoolProgress'
-import { canStartFighterAttack } from './fighterAttacks'
+import { canStartFighterAttack } from '@black-whale/clash/fighterAttacks'
 import { recoveryFinishReady, recoveryFinishStep } from './combatRouteContacts'
-import { moveForSlot } from './movesets'
-import { setTrainingDummy } from './trainingSession'
-import { packReplayInput } from './fightReplayInput'
-import { EMPTY_INPUT, type FightInput, type FightState } from './types'
-import type { ReplayCommand } from './fightReplayTypes'
-import { FIXED_STEP } from './fightClock'
-import { comboSupportInput, waitingForComboSupport } from './kameos/comboLessons'
+import { moveForSlot } from '@black-whale/clash/movesets'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { packReplayInput } from '@black-whale/clash/fightReplayInput'
+import { EMPTY_INPUT, type FightInput, type FightState } from '@black-whale/clash/types'
+import type { ReplayCommand } from '@black-whale/clash/fightReplayTypes'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { comboSupportInput, waitingForComboSupport } from '@black-whale/clash/kameos/comboLessons'
 import {
   beginWakeup,
   DEFAULT_WAKEUP,
@@ -42,14 +47,14 @@ import {
   startSignatureLesson,
   type SignatureProgress,
 } from './signatureSchool'
-import { performArsenalAction } from './arsenalExecution'
-import { performAuraAttack } from './engine'
-import type { ArsenalCommand } from './retrospectiveTypes'
+import { performArsenalAction } from '@black-whale/clash/arsenalExecution'
+import { performAuraAttack } from '@black-whale/clash/engine'
+import type { ArsenalCommand } from '@black-whale/clash/retrospectiveTypes'
 import {
   WHIFF_PUNISH_START,
   whiffDemonstrationInput,
   whiffPunishReady,
-} from './combatWhiffPractice'
+} from '@black-whale/clash/combatWhiffPractice'
 
 interface SchoolProgress extends CombatProgress {
   wakeup?: WakeupProgress

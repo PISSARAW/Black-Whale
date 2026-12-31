@@ -1,11 +1,11 @@
 <script lang="ts">
   import { useFightBindings } from '$lib/fighting/fightControlHints'
   const bindings = useFightBindings()
-  import { BEYOND_CURSE } from '$lib/fighting/beyondCurse'
-  import { moveById } from '$lib/fighting/movesets'
-  import { outsideDuelAbility } from '$lib/fighting/outsideDuelAbility'
-  import { dolphinMissingBattleBody } from '$lib/fighting/battleCantabileRules'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import { BEYOND_CURSE } from '@black-whale/clash/beyondCurse'
+  import { moveById } from '@black-whale/clash/movesets'
+  import { outsideDuelAbility } from '@black-whale/clash/outsideDuelAbility'
+  import { dolphinMissingBattleBody } from '@black-whale/clash/battleCantabileRules'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let side: FightSide
   export let language: 'fr' | 'en'

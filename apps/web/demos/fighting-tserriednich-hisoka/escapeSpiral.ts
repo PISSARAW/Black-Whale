@@ -8,7 +8,7 @@ import {
   spiralPoint,
   spiralTreadFloor,
 } from '$lib/tour/casinoSpiralWalk'
-import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '$lib/tour/humanWalk'
+import { WALK_STRIDE_METRES, WALK_STRIDE_SECONDS } from '@black-whale/scene-kit/tour/humanWalk'
 import { ease, mix, type Actor } from './actors'
 import cue from './escapeCues.json'
 import { casinoOrigin, point } from './stage'

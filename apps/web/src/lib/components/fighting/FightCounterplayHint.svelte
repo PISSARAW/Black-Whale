@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { readCounterplay } from '$lib/fighting/fightCounterplay'
+  import { readCounterplay } from '@black-whale/clash/fightCounterplay'
   import { COUNTERPLAY_TEXT } from '$lib/fighting/counterplayText'
-  import type { FightSide, FightState } from '$lib/fighting/types'
+  import type { FightSide, FightState } from '@black-whale/clash/types'
   export let state: FightState
   export let language: 'fr' | 'en'
   let viewer: FightSide = 'player'

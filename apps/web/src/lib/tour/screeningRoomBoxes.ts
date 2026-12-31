@@ -1,4 +1,4 @@
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 import {
   SCREENING_STONE,
   SCREENING_RECESS,

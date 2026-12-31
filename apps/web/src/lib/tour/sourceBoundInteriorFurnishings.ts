@@ -1,5 +1,5 @@
 import { structureTag, type SourceBoundRoomContext } from './sourceBoundInteriorContext'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 const rotationOf = (structure: Structure): number => ((structure.rotation ?? 0) * Math.PI) / 180
 

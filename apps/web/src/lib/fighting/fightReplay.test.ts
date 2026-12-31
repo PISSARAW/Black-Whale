@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { createFight } from './engine'
+import { createFight } from '@black-whale/clash/engine'
 import { createReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
 import { executeReplayPacket } from './fightReplayCommands'
-import { fightReplayHash } from './fightReplayHash'
-import { packReplayInput, unpackReplayInput, REPLAY_INPUT_KEYS } from './fightReplayInput'
+import { fightReplayHash } from '@black-whale/clash/fightReplayHash'
+import {
+  packReplayInput,
+  unpackReplayInput,
+  REPLAY_INPUT_KEYS,
+} from '@black-whale/clash/fightReplayInput'
 import { decodeFightReplay } from './fightReplayCodec'
-import { REPLAY_FIGHTERS, type ReplayCommand, type ReplayPacket } from './fightReplayTypes'
-import { EMPTY_INPUT, type FightState } from './types'
+import {
+  REPLAY_FIGHTERS,
+  type ReplayCommand,
+  type ReplayPacket,
+} from '@black-whale/clash/fightReplayTypes'
+import { EMPTY_INPUT, type FightState } from '@black-whale/clash/types'
 
 function match(
   player: (typeof REPLAY_FIGHTERS)[number],

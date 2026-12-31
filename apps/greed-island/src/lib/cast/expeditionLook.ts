@@ -1,7 +1,7 @@
 import type { WardrobeEdition } from '../expeditionWardrobe'
-import { castById } from './catalogue'
-import { hasVisualAppearance } from './preferredEdition'
-import type { CastModelOptions } from './tourModel'
+import { castById } from '@black-whale/island-kit/cast/catalogue'
+import { hasVisualAppearance } from '@black-whale/island-kit/cast/preferredEdition'
+import type { CastModelOptions } from '@black-whale/island-kit/cast/tourModel'
 
 export function expeditionCastAppearance(id: string, preferred: WardrobeEdition = 1) {
   const character = castById.get(id === 'biscuit-krueger' ? 'biscuit-krueger-bisky' : id)

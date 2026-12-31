@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { beginFight, createFight, performMove, performAuraAttack, tickFight } from './engine'
-import { FIXED_STEP } from './fightClock'
-import { EMPTY_INPUT, type FightState, type FightImpact } from './types'
-import { attackData } from './frameData'
-import { setTrainingDummy } from './trainingSession'
-import { measureTrainingRecovery } from './trainingMeasurement'
+import {
+  beginFight,
+  createFight,
+  performMove,
+  performAuraAttack,
+  tickFight,
+} from '@black-whale/clash/engine'
+import { FIXED_STEP } from '@black-whale/clash/fightClock'
+import { EMPTY_INPUT, type FightState, type FightImpact } from '@black-whale/clash/types'
+import { attackData } from '@black-whale/clash/frameData'
+import { setTrainingDummy } from '@black-whale/clash/trainingSession'
+import { measureTrainingRecovery } from '@black-whale/clash/trainingMeasurement'
 
 function lab(): FightState {
   let state = beginFight(
@@ -107,15 +113,18 @@ describe('actual contact recovery measurement', () => {
       state = frame(state)
       if (state.impact) contactSeen = true
       if (!contactSeen || state.hitstop > 0) continue
-      for (const side of ['player', 'opponent'] as const) {
-        if (ready[side] !== undefined || state[side].attack) continue
-        const attempted = performMove({
-          state: { ...state, training: undefined },
-          side,
-          action: 'light',
-        })
-        if (attempted[side].attack) ready[side] = state.frame
+      const probeReadyFighters = () => {
+        for (const side of ['player', 'opponent'] as const) {
+          if (ready[side] !== undefined || state[side].attack) continue
+          const attempted = performMove({
+            state: { ...state, training: undefined },
+            side,
+            action: 'light',
+          })
+          if (attempted[side].attack) ready[side] = state.frame
+        }
       }
+      probeReadyFighters()
       if (ready.player !== undefined && ready.opponent !== undefined) break
     }
     expect(ready.player).toBeDefined()

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { createVisitHatsuModel } from '../visitHatsuModel'
+import { createVisitHatsuModel } from '@black-whale/clash/visitHatsuModel'
 import { createFishBrand } from './chrolloFishMarks'
-import { disposeVictoryObject, ease } from './resources'
+import { disposeVictoryObject, ease } from '@black-whale/clash/victory/resources'
 import type { VictoryContext } from './types'
 
 export const FISH_BITES = [204, 246, 288, 330] as const

@@ -1,6 +1,6 @@
 import { Mesh, PerspectiveCamera, Scene } from 'three'
 import type { Object3D } from 'three'
-import type { FightState } from '../../src/lib/fighting/types'
+import type { FightState } from '@black-whale/clash/types'
 import { applyCinematicFrame, type CinematicFrame } from './cinematicCamera'
 import { createVictoryJail } from './kurapikaVictoryChains'
 import { stageKurapikaFatality } from './kurapikaFatalityPose'

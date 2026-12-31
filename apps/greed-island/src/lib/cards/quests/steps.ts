@@ -1,6 +1,14 @@
 import type { Exercise } from './exercises'
 
 export type PilotLeg = 'accompanied' | 'return'
+
+export type QuestProgress = {
+  index: number
+  due?: number
+  rewardKey?: number
+  journeys?: PilotLeg[]
+}
+
 type Proof = { id: string; form: 'material' | 'equipped' } | { journey: PilotLeg }
 
 export type StudyOption = { label: string; correct: boolean }

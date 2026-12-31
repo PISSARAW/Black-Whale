@@ -1,12 +1,12 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import { FIGHT_FPS } from '../../src/lib/fighting/fightClock'
+  import { FIGHT_FPS } from '@black-whale/clash/fightClock'
   import FightScene from '../../src/lib/components/fighting/FightScene.svelte'
   import FightVictoryOverlay from '../../src/lib/components/fighting/FightVictoryOverlay.svelte'
   import { createShizukuFatalityFilm } from './shizukuFatalityFilm'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
-  import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
-  import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
+  import { FIGHTING_ROSTER } from '@black-whale/clash/roster'
+  import { FIGHT_STAGES } from '@black-whale/clash/stages'
   const query = new URLSearchParams(location.search)
   const target =
     FIGHTING_ROSTER.find((fighter) => fighter.id === query.get('target'))?.id ?? 'franklin'

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { arenaPov } from './pov'
-import { beginFight, createFight, performAttack } from '../fighting/engine'
-import type { FightAttack } from '../fighting/fightAttackState'
+import { beginFight, createFight, performAttack } from '@black-whale/clash/engine'
+import type { FightAttack } from '@black-whale/clash/fightAttackState'
 import { initialCombatState } from '../combat/types'
 
 function concealedAttack(): FightAttack {

@@ -9,7 +9,7 @@ import {
   buildBenjaminApartmentDetails,
   benjaminApartmentSurfacePlan,
 } from './benjaminApartmentView'
-import type { Structure } from './types'
+import type { Structure } from '@black-whale/scene-kit/tour/types'
 
 export const BENJAMIN_ROOM_SPACE = 'tier-1-royal-residential-sector-room-1001-living'
 

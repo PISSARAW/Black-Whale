@@ -1,6 +1,6 @@
-import { rockyArea, type Point } from './geography'
+import { rockyArea, type Point } from '@black-whale/island-kit/geography'
 import { clearActorRoute, makeLocalPatrol, nearbyActorGround, openGround } from './localPatrol'
-import { offset } from './placeLayout'
+import { offset } from '@black-whale/island-kit/placeLayout'
 import { besideRock, rockyOutcrops } from './rockyOutcrops'
 import { distance } from './terrain'
 

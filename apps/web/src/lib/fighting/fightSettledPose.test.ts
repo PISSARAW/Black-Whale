@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
-import { createFightPoseContinuity } from './fightPoseContinuity'
-import type { BodyPlan } from './fightPose'
+import { createFightPoseContinuity } from '@black-whale/clash/fightPoseContinuity'
+import type { BodyPlan } from '@black-whale/clash/fightPose'
 
 it('carries the settled joint into a new gesture without accumulating IK during a repeated frozen frame', () => {
   const flow = createFightPoseContinuity()

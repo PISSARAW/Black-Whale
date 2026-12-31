@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { fighterAuraColour } from './auraColours'
-import { attackAuraColour, TECHNIQUE_AURA_COLOURS } from './techniqueAuraColours'
-import type { ArcadeFighter } from './types'
+import { fighterAuraColour } from '@black-whale/clash/auraColours'
+import { attackAuraColour, TECHNIQUE_AURA_COLOURS } from '@black-whale/clash/techniqueAuraColours'
+import type { ArcadeFighter } from '@black-whale/clash/types'
 
 function throwing(moveId: string | undefined): Pick<ArcadeFighter, 'id' | 'attack'> {
   return {

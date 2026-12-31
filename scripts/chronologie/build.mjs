@@ -1,14 +1,15 @@
+import { renderView } from './view/render.mjs'
 import { splitScenes } from './undated.mjs'
 import { review170 } from './review170.mjs'
 import { review176 } from './review176.mjs'
-import { review43, edges43 } from './review43.mjs'
+import { review43 } from './review43.mjs'
 import { assignReferenceTimes } from './assign-reference-times.mjs'
 import { replay61 } from './replay61.mjs'
 import { nextChapters } from './next-chapters.mjs'
 import { fourth12 } from './fourth12.mjs'
 import { third12 } from './third12.mjs'
 import { second12 } from './second12.mjs'
-import { review12, linkedTimes } from './review12.mjs'
+import { review12 } from './review12.mjs'
 import { review13 } from './review13.mjs'
 import { review14 } from './review14.mjs'
 import { cuts } from './cuts.mjs'
@@ -352,16 +353,7 @@ assert.equal(get('374.3').hi, 86399)
 assert.equal(get('382.4').lo, 0)
 const out = new URL('../../output/chronologie/', import.meta.url)
 mkdirSync(out, { recursive: true })
-writeFileSync(
-  new URL('index.html', out),
-  read('view.html')
-    .replace('/*GRAPH170*/', () => JSON.stringify(graph170))
-    .replace('/*GRAPH176*/', () => JSON.stringify(graph176))
-    .replace('/*PROPAGATE43*/', () => propagate.toString())
-    .replace('/*EDGES43*/', () => JSON.stringify(edges43))
-    .replace('/*LINKED_TIMES*/', () => linkedTimes.toString())
-    .replace('/*DATA*/', () => JSON.stringify(list).replaceAll('<', '\\u003c')),
-)
+writeFileSync(new URL('index.html', out), renderView({ list, graph170, graph176 }))
 console.log(
   list.length,
   'scènes',

@@ -1,6 +1,6 @@
 import { ceilingOf, floorOf } from '$lib/tour/blueprint'
 import { centroid, detachedOn, eyeHeightIn, shellsFor, walkedPlan } from '$lib/tour/hatsu'
-import { wormMouths } from '$lib/tour/apparitions'
+import { wormMouths } from '$lib/tour/wormTunnel'
 import { buildSolidMesh } from '$lib/tour/mesh'
 import { SEALED_EXPOSURE } from '$lib/tour/walkPostEffects'
 import { NEAR_PLANE, VIEW_DISTANCE } from '@black-whale/scene-kit/tour/sceneOptics'

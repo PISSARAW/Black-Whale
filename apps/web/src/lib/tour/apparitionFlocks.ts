@@ -1,6 +1,7 @@
 import { BIRDS, PUPPET, DRAGON, CAT } from './apparitionPalette'
 import { stationsIn, doorwayOf, type Placement } from './apparitionPlacement'
-import { solidById, solidNow, FLOCK_PER_ROOM } from './hatsu'
+import { solidById, solidNow } from './techniques/world'
+import { FLOCK_PER_ROOM } from './effects'
 import { room } from './wormTunnel'
 
 function menagerie({ ship, world, found, landing, spaceOf }: Placement) {

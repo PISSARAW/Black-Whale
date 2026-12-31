@@ -1,6 +1,7 @@
 import { untrack } from 'svelte'
 import { floorOf } from '$lib/tour/blueprint'
-import { apparitionsOn, wormMouths } from '$lib/tour/apparitions'
+import { apparitionsOn } from '$lib/tour/apparitions'
+import { wormMouths } from '$lib/tour/wormTunnel'
 import { GrimmelView } from '$lib/tour/GrimmelView'
 import { HanzoContactScene } from '$lib/tour/HanzoContactScene'
 import { shownState } from '$lib/tour/apparitionShown'

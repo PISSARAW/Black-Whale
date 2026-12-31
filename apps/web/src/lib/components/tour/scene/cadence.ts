@@ -1,4 +1,4 @@
-import { coinAt } from '$lib/tour/apparitions'
+import { coinAt } from '$lib/tour/apparitionPlacement'
 import type { SceneSession } from './session'
 import type { FrameTime } from './frameLoop'
 

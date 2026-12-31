@@ -1,19 +1,9 @@
 import type { Ship } from './blueprint'
-import {
-  ageTheCopies,
-  ageTheOwl,
-  catStep,
-  fishBite,
-  flyTheEye,
-  flyTheOwl,
-  gasStep,
-  polarityStep,
-  reelStep,
-  smokeStep,
-  takeTheCoin,
-  type TourReport,
-  type TourWorld,
-} from './hatsu'
+import type { TourReport, TourWorld } from './cast/types'
+import { catStep, gasStep, polarityStep, reelStep, smokeStep } from './effects'
+import { ageTheOwl, fishBite, flyTheEye, flyTheOwl } from './hatsuTraversal'
+import { ageTheCopies } from './techniques/limits'
+import { takeTheCoin } from './techniques/world'
 import { daysLeft, isDeciphered, oneDayBeside, oneDayBuilding } from './decipher'
 import { accrueEmperorTime } from './emperor'
 import type { Vec2 } from '@black-whale/scene-kit/tour/types'

@@ -1,5 +1,7 @@
 import { touchDisplacement, touchKind, touchTurn } from '$lib/tour/auraTouch'
-import { aimedSolid, aimedSpace, reachOf, solidById } from '$lib/tour/hatsu'
+import { aimedSolid, aimedSpace } from '$lib/tour/targeting'
+import { solidById } from '$lib/tour/techniques/world'
+import { reachOf } from '$lib/tour/techniques/limits'
 import { applyTourSolidChange } from '$lib/tour/laplaceWorldPatch'
 import { tourPicking } from '../tourPicking'
 import { playNenObjectSound } from '$lib/audio/nenSounds'

@@ -1,16 +1,8 @@
 import type { TierPlan, Ship } from './blueprint'
-import {
-  detachedOn,
-  emptiedOn,
-  heldSolidIds,
-  solidById,
-  solidNow,
-  wanderOffset,
-  type Aim,
-  type Perch,
-  type Mark,
-  type TourWorld,
-} from './hatsu'
+import type { Aim, Perch, Mark, TourWorld } from './cast/types'
+import { detachedOn, solidById, solidNow } from './techniques/world'
+import { emptiedOn, heldSolidIds } from './hatsuPlan'
+import { wanderOffset } from './geometry-movement'
 import { pointInPolygon, structureFootprint } from './geometry'
 import type { Space, Vec2, Structure } from '@black-whale/scene-kit/tour/types'
 

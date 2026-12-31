@@ -1,6 +1,6 @@
 import type { TierPlan } from '$lib/tour/blueprint'
 import { doorExit } from '$lib/tour/hatsu'
-import { wormMouthAt, wormMouths } from '$lib/tour/apparitions'
+import { wormMouthAt, wormMouths } from '$lib/tour/wormTunnel'
 import { reverbTime } from '@black-whale/scene-kit/tour/atmosphere'
 import { roomAudioBasisKey, roomAudioKey } from '$lib/tour/roomAudioKey'
 import { heardNeighbourOf, roomSoundProfileOf } from '$lib/tour/roomSound'

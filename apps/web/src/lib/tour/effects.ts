@@ -1,12 +1,7 @@
 import type { Ship } from './blueprint'
-import {
-  standingIn,
-  solidNow,
-  POLARITY_CONTACT,
-  type TourWorld,
-  type TourCastResult,
-  type TourReport,
-} from './hatsu'
+import type { TourWorld, TourCastResult, TourReport } from './cast/types'
+import { solidNow, standingIn } from './techniques/world'
+import { POLARITY_CONTACT } from './techniques/polarity'
 import { pointInPolygon } from './geometry'
 import { markedAt, POLARITY_PACE } from './targeting'
 import type { Vec2 } from '@black-whale/scene-kit/tour/types'

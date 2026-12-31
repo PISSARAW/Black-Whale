@@ -1,4 +1,6 @@
-import { adriftSolidIds, dancingSolidIds, SMOKE_FULL } from '$lib/tour/hatsu'
+import { adriftSolidIds } from '$lib/tour/solidTechniques'
+import { dancingSolidIds } from '$lib/tour/techniques/world'
+import { SMOKE_FULL } from '$lib/tour/effects'
 import { RIPPER_ANT_TURNS } from '$lib/tour/ripper'
 import type { Props } from '../tourHatsuHudProps'
 import type { Names } from './labels'

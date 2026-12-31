@@ -330,7 +330,10 @@ test('the ship still hands off to the 3D tour', async ({ page }) => {
   const navigation = page.getByRole('navigation', { name: 'Applications', exact: true })
   await navigation.getByRole('link', { name: 'Visite', exact: true }).click()
   await expect(page).toHaveURL(/\/fr\/tour$/)
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('#tour-stage-container canvas[data-engine]').first()).toBeVisible({
+    timeout: 45000,
+  })
+  await expect(page.locator('#tour-stage-container .location')).toBeVisible()
 })
 
 test('mobile keeps at least half the viewport for the map', async ({ page }, testInfo) => {

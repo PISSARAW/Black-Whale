@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { observeFightSize } from '$lib/fighting/fightSceneResize'
   export let director: import('$lib/fighting/replayDirector').ReplayDirector | undefined = undefined
   import { onMount } from 'svelte'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
@@ -34,12 +35,10 @@
   $: direction = prediction ? futureCameraDirection(prediction.owner) : undefined
   $: rect = futureDetailRect(aspect, height)
   onMount(() => {
-    const observer = new ResizeObserver(() => {
+    return observeFightSize(host, () => {
       aspect = Math.max(0.1, host.clientWidth / Math.max(1, host.clientHeight))
       height = Math.max(1, host.clientHeight)
     })
-    observer.observe(host)
-    return () => observer.disconnect()
   })
 </script>
 

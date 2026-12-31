@@ -1,4 +1,4 @@
-import { keepTourControls } from './helpers/tour-toolbar'
+import { keepTourControls, revealTourControls } from './helpers/tour-toolbar'
 import { expect, test } from 'playwright/test'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 import { BUDGETS } from '../apps/web/src/lib/tour/frameBudget'
@@ -251,6 +251,7 @@ test.describe('the walk', () => {
     await page.goto('/tour')
     await ready(page)
 
+    await revealTourControls(page)
     await page.getByRole('button', { name: /Options$/ }).click()
     const lighter = page.getByRole('button', { name: /^(Lighter|Allégée)$/ })
     await expect(lighter).toBeVisible({ timeout: 30_000 })
@@ -262,6 +263,7 @@ test.describe('the walk', () => {
     // same as not being able to say it.
     await page.reload()
     await ready(page)
+    await revealTourControls(page)
     await page.getByRole('button', { name: /Options$/ }).click()
     await expect(page.getByRole('button', { name: /^(Lighter|Allégée)$/ })).toHaveAttribute(
       'aria-pressed',
@@ -292,6 +294,7 @@ test.describe('the walk', () => {
 
     await page.goto('/tour')
     await ready(page)
+    await revealTourControls(page)
     await page.getByRole('button', { name: /Options$/ }).click()
     const fuller = page.getByRole('button', { name: /^(Fuller|Complète)$/ })
     await expect(fuller).toBeVisible({ timeout: 30_000 })

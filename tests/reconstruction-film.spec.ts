@@ -126,6 +126,8 @@ test('restricts a mobile first-person replay to the observer and restores canon'
 test('replans a journey, keeps the original story and follows the escort on mobile', async ({
   page,
 }) => {
+  // First check the full route strip, then follow the escort on a phone below.
+  await page.setViewportSize({ width: 1024, height: 768 })
   const event = new URL(page.url()).searchParams.get('event')
   await button(page, 'Et si…').click()
   const panel = page.getByRole('dialog')
@@ -204,6 +206,20 @@ test('exports a decodable HD movie and allows canceling another capture', async 
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Durée en secondes', { exact: true }).fill('1')
   await button(page, '+ Ajouter le plan').click()
+  const canRecord = await page.evaluate(
+    () =>
+      typeof MediaRecorder !== 'undefined' &&
+      typeof HTMLCanvasElement.prototype.captureStream === 'function' &&
+      ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm', 'video/mp4'].some((mime) =>
+        MediaRecorder.isTypeSupported(mime),
+      ),
+  )
+  if (!canRecord) {
+    await expect(dialog.getByText('Capture vidéo indisponible sur ce navigateur.')).toBeVisible()
+    await expect(button(page, 'Exporter la vidéo')).toHaveCount(0)
+    await expect(button(page, 'Lire le montage')).toBeEnabled()
+    return
+  }
   await button(page, 'Exporter la vidéo').click()
   const link = dialog.getByRole('link', { name: /Télécharger · (WEBM|MP4)/ })
   await expect(link).toBeVisible({ timeout: 40000 })
@@ -215,6 +231,11 @@ test('exports a decodable HD movie and allows canceling another capture', async 
   const file = await download
   expect(file.suggestedFilename()).toMatch(/^Black-Whale\.(webm|mp4)$/)
   expect((await stat(await file.path())).size).toBeGreaterThan(3000)
+  // The download can be short. Leave enough time for a real user to cancel the second recording.
+  const duration = dialog.getByLabel('Durée du plan', { exact: true })
+  await duration.fill('30')
+  await duration.blur()
+  await expect(dialog.locator('.shot .meta')).toContainText('30 s')
   await button(page, 'Exporter la vidéo').click()
   await button(page, 'Annuler').click()
   await expect(button(page, 'Exporter la vidéo')).toBeEnabled()

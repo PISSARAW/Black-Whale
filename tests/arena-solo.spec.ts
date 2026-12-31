@@ -15,8 +15,7 @@ test('solo campaign and Arcade launch in French', async ({ page }) => {
   await expect(page.locator('.briefing-goal')).toContainText('Phinks')
 })
 test('solo Arcade resumes from the local profile', async ({ page }) => {
-  await page.goto('/arena')
-  await page.evaluate(() => {
+  await page.addInitScript(() => {
     const mastery = Object.fromEntries(
       ['ten', 'zetsu', 'ren', 'gyo', 'in', 'ken', 'ko', 'ryu', 'hatsu'].map((key) => [key, 0]),
     )
@@ -34,7 +33,10 @@ test('solo Arcade resumes from the local profile', async ({ page }) => {
       }),
     )
   })
-  await page.getByRole('button', { name: 'Arcade', exact: true }).click()
+  await page.goto('/arena', { waitUntil: 'networkidle' })
+  const arcade = page.getByRole('button', { name: 'Arcade', exact: true })
+  await arcade.click()
+  await expect(arcade).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByRole('link', { name: /Resume/ })).toHaveAttribute(
     'href',
     '/arena?arcade=3&fighter=feitan',

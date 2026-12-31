@@ -86,6 +86,12 @@
   >{/if}
 
 <style>
+  .row span {
+    min-width: 5ch;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
   video,
   progress {
     width: 100%;

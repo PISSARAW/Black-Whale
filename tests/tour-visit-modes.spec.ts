@@ -92,7 +92,9 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
   await choose(page, 'Épuré')
   await expect(page.locator('.locator')).toBeHidden()
-  await expect(page.locator('.wake')).toBeVisible({ timeout: 11000 })
+  // The dialog returns focus to its opener. Keyboard focus keeps the toolbar open.
+  await page.locator('.choose').blur()
+  await expect(page.locator('.wake')).toBeVisible({ timeout: 15000 })
   if (isMobile) await canvas.tap({ position: { x: 190, y: 560 } })
   else await page.mouse.move(620, 520)
   await expect(page.locator('.wake')).toHaveCount(0)

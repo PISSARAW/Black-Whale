@@ -109,10 +109,14 @@ test('synchronise a board with a second session and revoke its editing link', as
   try {
     await peer.goto(url)
     await expect(peer.locator('.drawing')).toContainText('Première')
+    await expect(peer.locator('.participants')).toContainText('2 en ligne', { timeout: 20000 })
     await writeNote(peer, 'Autre piste')
+    await page.bringToFront()
     await expect(page.locator('.drawing')).toContainText('Autre piste')
     await expect(page.locator('.participants')).toContainText('2 en ligne')
-    await expect(page.locator('.drawing rect[stroke-dasharray][data-handle]')).toHaveCount(1)
+    await expect(page.locator('.drawing rect[stroke-dasharray][data-handle]')).toHaveCount(1, {
+      timeout: 20000,
+    })
     await expect(peer.locator('.participants')).toBeVisible()
     expect(await peer.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     await peer.goto(viewURL)

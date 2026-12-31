@@ -91,8 +91,12 @@ test('stream cursors and preserve both versions of a simultaneous rewrite', asyn
   try {
     await peer.goto(url)
     await expect(peer.locator('.drawing')).toContainText(/Observation\s*initiale/)
+    // Wait for both sessions to join before the first pointer packet. The live
+    // stream sends a heartbeat every 12 seconds, including on background tabs.
+    await expect(peer.locator('.participants')).toContainText('2 en ligne', { timeout: 20000 })
     await peer.locator('.drawing').hover({ position: { x: 130, y: 230 } })
-    await expect(page.locator('.peer')).toHaveCount(1)
+    await page.bringToFront()
+    await expect(page.locator('.peer')).toHaveCount(1, { timeout: 20000 })
     await expect(page.locator('.participants select')).toBeVisible()
     await page.locator('.selection .edit-word').click()
     await peer.locator('.drawing [data-object]').first().click()

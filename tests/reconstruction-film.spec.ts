@@ -215,6 +215,11 @@ test('exports a decodable HD movie and allows canceling another capture', async 
   const file = await download
   expect(file.suggestedFilename()).toMatch(/^Black-Whale\.(webm|mp4)$/)
   expect((await stat(await file.path())).size).toBeGreaterThan(3000)
+  // The download can be short. Leave enough time for a real user to cancel the second recording.
+  const duration = dialog.getByLabel('Durée du plan', { exact: true })
+  await duration.fill('30')
+  await duration.blur()
+  await expect(dialog.locator('.shot .meta')).toContainText('30 s')
   await button(page, 'Exporter la vidéo').click()
   await button(page, 'Annuler').click()
   await expect(button(page, 'Exporter la vidéo')).toBeEnabled()

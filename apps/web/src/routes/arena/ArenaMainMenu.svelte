@@ -111,7 +111,8 @@
     if (!panel) return
     await tick()
     panelHeading?.focus({ preventScroll: true })
-    if (matchMedia('(max-width:739px)').matches) panelHeading?.scrollIntoView({ block: 'start' })
+    if (matchMedia('(max-width:739px)').matches)
+      panelHeading?.scrollIntoView({ block: 'start', behavior: 'instant' })
     else panelHeading?.parentElement?.scrollTo(0, 0)
   }
 </script>

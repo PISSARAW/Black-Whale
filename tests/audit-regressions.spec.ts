@@ -1,11 +1,9 @@
 import { expect, test, type Page } from 'playwright/test'
 
-async function cap(page: Page, chapter: number) {
+async function cap(page: Page, chapter: number, url = page.url()) {
   await page
     .context()
-    .addCookies([
-      { name: 'userSpoilerLimit', value: String(chapter), url: new URL('/', page.url()).href },
-    ])
+    .addCookies([{ name: 'userSpoilerLimit', value: String(chapter), url: new URL('/', url).href }])
 }
 
 test('NenDex drops a previously open model from search, commands and deep links', async ({
@@ -64,10 +62,10 @@ test('the 3D source index and register discard a future room, its chapter and bo
   await expect(register).not.toContainText(/casino|chapitre 420/i)
 })
 
-test('game menus, operation links and direct visits unlock together', async ({ page }) => {
-  await page.goto('/fr')
-  await cap(page, 359)
-  await page.goto('/fr/tour/modes')
+test('game menus, operation links and direct visits unlock together', async ({ page, baseURL }) => {
+  await cap(page, 359, baseURL)
+  await page.goto('/fr/tour/modes', { waitUntil: 'networkidle' })
+  await expect(page.locator('.hub-menu')).toBeVisible()
   await expect(
     page.locator('main a[href*="/tour/meteor-city"], main a[href$="/strategy"]'),
   ).toHaveCount(0)

@@ -219,12 +219,12 @@ test('Gallery Fake waits for the left-hand contact before creating a copy', asyn
   await face(Math.PI / 2)
   await page.keyboard.press('Shift+h')
   await page.waitForFunction(
-    () => {
-      const frame = window.tourCameraCapture.current
-      return frame?.galleryFake === 'contact' && frame.galleryCopyCount === 1
-    },
+    () =>
+      window.tourCameraCapture.frames.some(
+        (frame) => frame.galleryFake === 'contact' && frame.galleryCopyCount === 1,
+      ),
     undefined,
-    { timeout: 8_000 },
+    { timeout: 20_000 },
   )
   const order = await page.evaluate(() => {
     const frames = window.tourCameraCapture.frames

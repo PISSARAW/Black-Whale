@@ -154,25 +154,19 @@ test('the rail and character controls share space on a phone', async ({ page, is
   await expect(frames.first()).toBeVisible()
   if (isMobile) {
     await expect(page.locator('.journey-focus')).toHaveCount(0)
-    const gap = await page
-      .locator('.track-head')
-      .evaluate(
-        (node) =>
-          document.querySelector('.reading-bar')!.getBoundingClientRect().top -
-          node.getBoundingClientRect().bottom,
-      )
-    expect(gap).toBeGreaterThan(340)
+    const gap = () =>
+      page
+        .locator('.track-head')
+        .evaluate(
+          (node) =>
+            document.querySelector('.reading-bar')!.getBoundingClientRect().top -
+            node.getBoundingClientRect().bottom,
+        )
+    await expect.poll(gap).toBeGreaterThan(340)
     await page.setViewportSize({ width: 390, height: 664 })
     await expect(page.locator('.track-head')).toBeInViewport()
     await expect(page.locator('.reading-bar')).toBeInViewport()
-    const space = await page
-      .locator('.track-head')
-      .evaluate(
-        (node) =>
-          document.querySelector('.reading-bar')!.getBoundingClientRect().top -
-          node.getBoundingClientRect().bottom,
-      )
-    expect(space).toBeGreaterThan(170)
+    await expect.poll(gap).toBeGreaterThan(170)
     await portrait.click()
     await expect(page.locator('.reading-bar')).not.toHaveClass(/expanded/)
     await expect(page.locator('.journey-focus')).toBeVisible()

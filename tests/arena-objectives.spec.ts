@@ -1,3 +1,4 @@
+import { openArenaMode } from './helpers/arena-menu'
 import { expect, test } from 'playwright/test'
 
 test('alternative objectives guide an escape across the casino doors', async ({
@@ -5,8 +6,8 @@ test('alternative objectives guide an escape across the casino doors', async ({
   isMobile,
 }) => {
   test.slow()
-  await page.goto('/fr/arena')
-  await page.getByRole('button', { name: 'Objectifs alternatifs', exact: true }).click()
+  await page.goto('/fr/arena', { waitUntil: 'networkidle' })
+  await openArenaMode(page, 'Objectifs alternatifs')
   await expect(page.locator('a[href*="objective="]')).toHaveCount(4)
   await page.getByRole('link', { name: /Fuite/ }).click()
   await expect(page.locator('.briefing-goal')).toContainText('traverse arrière', { timeout: 60000 })

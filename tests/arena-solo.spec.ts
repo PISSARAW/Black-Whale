@@ -1,12 +1,13 @@
+import { openArenaMode } from './helpers/arena-menu'
 import { expect, test } from 'playwright/test'
 test('solo campaign and Arcade launch in French', async ({ page }) => {
   test.slow()
-  await page.goto('/fr/arena')
-  await page.getByRole('button', { name: 'Campagne', exact: true }).click()
+  await page.goto('/fr/arena', { waitUntil: 'networkidle' })
+  await openArenaMode(page, 'Campagne')
   await expect(page.locator('.mode-option')).toHaveCount(20)
   await expect(page.locator('.mode-option.locked')).toHaveCount(19)
   await expect(page.getByText(/Termine Fondations/)).toBeVisible()
-  await page.getByRole('button', { name: 'Arcade', exact: true }).click()
+  await openArenaMode(page, 'Arcade')
   await page.getByRole('combobox', { name: 'Ton combattant' }).selectOption('feitan')
   const link = page.getByRole('link', { name: /Lancer la série/ })
   await expect(link).toHaveAttribute('href', '/fr/arena?arcade=1&fighter=feitan')
@@ -34,9 +35,7 @@ test('solo Arcade resumes from the local profile', async ({ page }) => {
     )
   })
   await page.goto('/arena', { waitUntil: 'networkidle' })
-  const arcade = page.getByRole('button', { name: 'Arcade', exact: true })
-  await arcade.click()
-  await expect(arcade).toHaveAttribute('aria-expanded', 'true')
+  await openArenaMode(page, 'Arcade')
   await expect(page.getByRole('link', { name: /Resume/ })).toHaveAttribute(
     'href',
     '/arena?arcade=3&fighter=feitan',

@@ -97,7 +97,7 @@
   & .rooms {
     border: 1.5px solid #aec5c4;
     border-radius: 14px 0 0 14px;
-    overflow: hidden;
+    overflow: clip;
     background: #0b212b;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));

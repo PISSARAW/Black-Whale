@@ -3,6 +3,7 @@
   --gutter: clamp(14px, 2.4vw, 48px);
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto auto;
   isolation: isolate;
   width: 100%;

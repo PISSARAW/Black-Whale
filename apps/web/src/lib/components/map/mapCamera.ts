@@ -12,6 +12,15 @@ function dimensions(node: HTMLElement, svg: SVGSVGElement) {
   return { viewport, viewBox, ink }
 }
 
+function readingViewport(node: HTMLElement, viewport: Pick<Bounds, 'width' | 'height'>) {
+  // Match DeckLocator. The space between the toolbars can be wider than it
+  // is tall even when the map frame is portrait. Fit the SVG inside it as usual.
+  const frame = node.closest('.map-frame')
+  if (!frame || !window.matchMedia('(orientation: portrait) and (min-height: 640px)').matches)
+    return viewport
+  return { width: frame.clientWidth, height: frame.clientHeight }
+}
+
 function drawingBounds(node: HTMLElement, svg: SVGSVGElement) {
   if (node.classList.contains('overview')) {
     const hull = svg.querySelector<SVGGraphicsElement>('.hull')?.getBBox() ?? svg.getBBox()
@@ -82,7 +91,8 @@ export function mapCamera(session: ShipSession) {
     const { viewBox, viewport, ink } = dimensions(node, svg)
     fittedViewport = viewport
     const drawing = drawingBounds(node, svg)
-    const frame = key === options.deck ? readingFrame(viewport, drawing) : drawing
+    const frame =
+      key === options.deck ? readingFrame(readingViewport(node, viewport), drawing) : drawing
     fitted = fittedMapTransform({ viewport, viewBox, drawing: frame })
     const saved = memory.get(key)
     let target = fitted

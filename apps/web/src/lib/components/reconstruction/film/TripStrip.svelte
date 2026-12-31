@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import type { Player } from '$lib/reconstruction/film/player.svelte'
   import { elapsed, placeName } from '$lib/reconstruction/film/itinerary'
   let { player: p, fr, edit }: { player: Player; fr: boolean; edit: () => void } = $props()
@@ -9,7 +10,7 @@
   {@const stop = trip.stops[p.leg]}
   <button
     class="event-strip"
-    onclick={edit}
+    onclick={dialogTrigger(edit)}
     aria-label={fr ? 'Ouvrir l’itinéraire' : 'Open itinerary'}
   >
     {#if stop.future}
@@ -79,7 +80,7 @@
     min-width: 0;
     flex: 1;
   }
-  .route button {
+  :global(.reconstruction-workspace) .trip .route button {
     display: grid;
     place-items: center;
     min-width: 0;

@@ -1,4 +1,4 @@
-import { keepTourControls } from './helpers/tour-toolbar'
+import { keepTourControls, revealTourControls } from './helpers/tour-toolbar'
 import { expect, test } from 'playwright/test'
 
 test.beforeEach(keepTourControls)
@@ -18,6 +18,8 @@ test('changing the carried light in reduced-motion mode preserves movement prefe
     }
   }, storageKey)
   await page.goto('/tour')
+  await expect(page.locator('.tour-toolbar')).toBeVisible()
+  await revealTourControls(page)
   const options = page.getByRole('button', { name: /Options$/ })
   await options.click()
   const dialog = page.getByRole('dialog')
@@ -37,6 +39,8 @@ test('changing the carried light in reduced-motion mode preserves movement prefe
   await light.press('ArrowRight')
   await expect(light).toHaveValue('4')
   await page.reload()
+  await expect(page.locator('.tour-toolbar')).toBeVisible()
+  await revealTourControls(page)
   await options.click()
   await expect(light).toHaveValue('4')
   await expect(head).toHaveValue('0')

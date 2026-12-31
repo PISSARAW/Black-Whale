@@ -111,6 +111,7 @@ test('switches from the 3D scene to the interactive 2D plan', async ({ page }) =
 
 test('moves the camera and passenger together through the first doorway, pauses and reframes', async ({
   page,
+  isMobile,
 }) => {
   await open(page, '/fr/war/movements')
   const scene = page.locator('canvas.mv-scene.ready')
@@ -128,6 +129,12 @@ test('moves the camera and passenger together through the first doorway, pauses 
       }
     })
   const start = await read()
+  if (isMobile) {
+    // The short phone toolbar offers route framing. The full-height toolbar also has deck and compass controls.
+    await page.getByRole('button', { name: 'Recadrer le trajet' }).click()
+    await expect(scene).toHaveAttribute('data-camera', 'route')
+    await page.setViewportSize({ width: 390, height: 844 })
+  }
   await page.getByRole('button', { name: 'Voir tout le pont' }).click()
   await expect(scene).toHaveAttribute('data-camera', 'deck')
   await page.getByLabel('Vitesse de lecture').selectOption({ label: '×4' })

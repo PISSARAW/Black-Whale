@@ -1,5 +1,5 @@
 import { expect, test, type Page } from 'playwright/test'
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 const path = '/fr/war/who-knows-what'
 async function open(page: Page, url = path + '?chapter=420') {
   await page.goto(url)
@@ -164,20 +164,23 @@ test('keeps the reader and the observer side by side, including on a phone witho
 
 test('switches witnesses inside the same scene and separates the names on mobile', async ({
   page,
+  isMobile,
 }) => {
   await open(page)
   const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
   test.skip(!webgl, 'The browser has no WebGL 2 context')
+  await expect(page.locator('.kw-scene')).toHaveClass(/reconstructed/)
   const labels = page.locator('.kw-name')
   const selected = page.locator('.kw-name.current')
   await expect(selected).toHaveText('Kurapika')
   await labels.filter({ hasText: 'Oito' }).click()
   await expect(page.locator('.kw-feature h1')).toHaveText('Oito')
   await expect(page.locator('.kw-item')).toHaveAttribute('data-entry', /^ch-415-/)
-  await page.locator('.kw-other[data-entry^="ch-412-"]').click()
+  await openDisclosure(page, isMobile)
+  await expect(page.locator('.kw-item')).toHaveAttribute('data-entry', /^ch-412-oito-/)
   await expect(labels).toHaveText(['Bill', 'Kurapika', 'Oito'])
-  await page.locator('.kw-lens button').first().click()
-  await page.locator('.kw-lens button').last().click()
+  await rotateScene(page, isMobile)
+  await page.getByRole('button', { name: 'Agrandir', exact: true }).click()
   await expect(page.locator('.kw-ratio')).toHaveText('115%')
   await page.getByRole('button', { name: 'Recentrer' }).click()
   await expect(page.locator('.kw-ratio')).toHaveText('100%')
@@ -207,3 +210,27 @@ test('switches witnesses inside the same scene and separates the names on mobile
   await expect(page.locator('.kw-signature')).toContainText('Bill')
   await expect(page.locator('.kw-original')).toHaveAttribute('href', /ch-412-oito/)
 })
+
+async function openDisclosure(page: Page, isMobile: boolean) {
+  if (!isMobile) return page.locator('.kw-other[data-entry^="ch-412-"]').click()
+  await page.getByRole('button', { name: /^\d+ faits$/ }).click()
+  const archive = page.getByRole('dialog')
+  await expect(archive.getByRole('heading', { name: 'Oito' })).toBeVisible()
+  await archive.getByRole('button', { name: /412.*chambre 1014/ }).click()
+}
+
+async function rotateScene(page: Page, isMobile: boolean) {
+  const bill = page.locator('.kw-name').filter({ hasText: 'Bill' })
+  const left = () => bill.evaluate((label) => label.getBoundingClientRect().left)
+  const initial = await left()
+  if (isMobile) {
+    const canvas = page.locator('.kw-model canvas')
+    await canvas.dragTo(canvas, {
+      sourcePosition: { x: 95, y: 160 },
+      targetPosition: { x: 40, y: 160 },
+    })
+  } else {
+    await page.getByRole('button', { name: 'Tourner la scène' }).click()
+  }
+  await expect.poll(left).not.toBe(initial)
+}

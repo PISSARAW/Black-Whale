@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
 test('follows a case link and tests the hideout against the retained evidence', async ({
   page,

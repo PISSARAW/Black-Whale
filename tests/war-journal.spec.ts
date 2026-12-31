@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-test.use({ reducedMotion: 'reduce' })
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
 test('keeps the journal, article sources and references in one workspace', async ({ page }) => {
   await page.goto('/fr/war?since=405&chapter=412')

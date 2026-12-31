@@ -59,6 +59,12 @@
     query = ''
     genre = 'all'
   }
+  async function toggleLayout() {
+    expanded = !expanded
+    if (expanded) return
+    await tick()
+    shelf?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
   function measure() {
     if (!shelf) return
     left = shelf.scrollLeft > 2
@@ -102,7 +108,7 @@
     reveal(id)
     const feature = panel?.querySelector<HTMLElement>('.feature')
     if (feature && feature.getBoundingClientRect().top < 0) {
-      feature.scrollIntoView({ block: 'start' })
+      feature.scrollIntoView({ block: 'start', behavior: 'instant' })
       feature.focus({ preventScroll: true })
     }
   }
@@ -170,7 +176,7 @@
         class="view"
         aria-label={layoutLabel}
         title={layoutLabel}
-        onclick={() => (expanded = !expanded)}
+        onclick={toggleLayout}
       >
         <Icon name={expanded ? 'row' : 'grid'} size={18} />
       </button>
@@ -335,6 +341,7 @@
     list-style: none;
     padding: 0.55rem var(--gutter) 0.7rem;
     scroll-padding-inline: var(--gutter);
+    scroll-margin-top: var(--header-height);
     overflow-x: auto;
     scrollbar-width: none;
     scroll-snap-type: x proximity;

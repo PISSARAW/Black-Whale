@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { modeShortcut, runModeCommand } from '$lib/components/game/modeKeyboard'
   import { onMount, onDestroy, type Snippet } from 'svelte'
   import { t, locale } from '$lib/i18n'
@@ -107,7 +108,8 @@
   })
   function open(kind: Panel) {
     selectedDeck = null
-    opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!p.panel)
+      opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     p.panel = kind
     p.running = false
   }
@@ -205,7 +207,7 @@
           aria-label={titles[key]}
           title={titles[key]}
           aria-haspopup="dialog"
-          onclick={() => open(key)}
+          onclick={dialogTrigger(() => open(key))}
           ><Icon
             name={item === 'branch'
               ? 'branch'
@@ -247,7 +249,9 @@
         onclick={() => (cinema = false)}><Icon name="cinema" /></button
       >{/if}
     <div class="tools" data-hatsu-pass>
-      <button onclick={() => open('views')}><Icon name="camera" />{titles.views}</button>
+      <button onclick={dialogTrigger(() => open('views'))}
+        ><Icon name="camera" />{titles.views}</button
+      >
       {#if canMap}<button
           aria-label={fr ? 'Plans des ponts' : 'Deck maps'}
           title={fr ? 'Plans des ponts (A)' : 'Deck maps (A)'}
@@ -274,7 +278,7 @@
       {#if p.mode === 'compare' || p.mode === 'walk'}<button onclick={() => p.show('scene')}
           >{fr ? 'Retour à la scène' : 'Back to scene'} ×</button
         >{/if}
-      {#if frame.nen}<button class="filtered" onclick={() => open('filters')}
+      {#if frame.nen}<button class="filtered" onclick={dialogTrigger(() => open('filters'))}
           >Nen · {frame.nen}</button
         >{/if}
     </div>
@@ -304,7 +308,10 @@
     data-hatsu-pass
   >
     {#if p.trip}<TripStrip player={p} {fr} edit={() => open('branch')} />{:else}
-      <button class="event-strip" aria-label={$w.details} onclick={() => open('event')}
+      <button
+        class="event-strip"
+        aria-label={$w.details}
+        onclick={dialogTrigger(() => open('event'))}
         ><small
           >{$t.common.chapterShort(frame.chapter)}{#if time}
             · {time}{/if}</small
@@ -314,7 +321,7 @@
         class="cause"
         aria-label={titles.causes}
         title={titles.causes}
-        onclick={() => open('causes')}
+        onclick={dialogTrigger(() => open('causes'))}
         ><Icon name="graph" /><span>{fr ? 'Causalité' : 'Causality'}</span></button
       >
     {/if}

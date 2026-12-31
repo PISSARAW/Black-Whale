@@ -21,13 +21,15 @@ test('schematic seating, group portraits and route lettering remain distinct', a
   const passage = labels.filter({ hasText: 'Route C' })
   await expect(corridor).toBeVisible()
   await expect(passage).toBeVisible()
-  await expect
-    .poll(async () => {
-      const a = await corridor.boundingBox()
-      const b = await passage.boundingBox()
-      return b!.x - a!.x - a!.width
+  // WebKit can give both SVG labels the drawing's origin in boundingBox().
+  const labelGap = () =>
+    labels.evaluateAll((texts) => {
+      const [hall, gate] = ['Couloir arrière', 'Route C'].map((name) =>
+        texts.find((text) => text.textContent === name)?.getBoundingClientRect(),
+      )
+      return hall && gate ? gate.left - hall.right : -1
     })
-    .toBeGreaterThan(3)
+  await expect.poll(labelGap).toBeGreaterThan(3)
 })
 
 test('the mobile inset fits the whole hull and restores the closer view', async ({

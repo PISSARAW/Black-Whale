@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { locale } from '$lib/i18n'
   import type { Scene } from './navigation'
   import { clockLabel, clockNote, precision } from './clock'
@@ -22,7 +23,7 @@
   aria-haspopup="dialog"
   aria-label={title}
   title={title + ' · ' + clockNote(event, $locale)}
-  onclick={() => open(scene)}>{label}</button
+  onclick={dialogTrigger(() => open(scene))}>{label}</button
 >
 
 <style>

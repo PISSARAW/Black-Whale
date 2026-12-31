@@ -91,6 +91,9 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   await page.getByRole('button', { name: 'Masquer les flèches', exact: true }).click()
   await choose(page, 'Épuré')
   await expect(page.locator('.locator')).toBeHidden()
+  // Idle mode preserves keyboard controls while focus remains in the toolbar.
+  await canvas.focus()
+  await expect(canvas).toBeFocused()
   await expect(page.locator('.wake')).toBeVisible({ timeout: 11000 })
   if (isMobile) await canvas.tap({ position: { x: 190, y: 560 } })
   else await page.mouse.move(620, 520)

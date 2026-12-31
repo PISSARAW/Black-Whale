@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { onDestroy } from 'svelte'
   import { locale, t } from '$lib/i18n'
   import { reconstructionWords } from '$lib/reconstruction/workspaceWords'
@@ -10,7 +11,11 @@
     player: p,
     open,
     outside,
-  }: { player: Player; open: (key: Panel) => void; outside: boolean } = $props()
+  }: {
+    player: Player
+    open: (key: Panel) => void
+    outside: boolean
+  } = $props()
   const fr = $derived($locale === 'fr')
   const sound = new Ambience()
   let unavailable = $state(false)
@@ -135,7 +140,7 @@
     >
     <button
       class="event-count"
-      onclick={() => open(trip ? 'branch' : cut ? 'studio' : 'timeline')}
+      onclick={dialogTrigger(() => open(trip ? 'branch' : cut ? 'studio' : 'timeline'))}
       aria-label={trip
         ? fr
           ? 'Modifier le trajet'
@@ -176,7 +181,7 @@
     {#if !cut && !trip}<button
         aria-label={fr ? 'Plage de lecture' : 'Playback range'}
         title={fr ? 'Plage de lecture' : 'Playback range'}
-        onclick={() => open('playback')}><Icon name="range" /></button
+        onclick={dialogTrigger(() => open('playback'))}><Icon name="range" /></button
       >{/if}
     <button
       aria-label={fr ? 'Ambiance sonore' : 'Ambient audio'}

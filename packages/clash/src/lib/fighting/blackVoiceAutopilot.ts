@@ -1,7 +1,7 @@
 import { voluntaryNenAvailable } from './nenAccess'
 import { chrolloHasActivePage } from './chrolloBook'
 import { physicalBodyAt } from './fightBodyIdentity'
-import { seesCombatBody } from './fightCounterplay'
+import { seesCombatBody } from './combatVisibility'
 import { fightFormat } from './formats'
 import { mapPhysicalBodies } from './physicalBodyMap'
 import { targetAlreadyControlled, voiceTarget } from './blackVoiceTargets'
@@ -129,25 +129,6 @@ export function settleVoiceAutopilot(state: FightState): FightState {
     }
   })
 }
-export function advanceVoiceRecovery(state: FightState): FightState {
-  return mapPhysicalBodies(state, (actor) => {
-    const recovery = actor.blackVoiceAftermath
-    if (!recovery) return actor
-    const remainingFrames = Math.max(0, recovery.remainingFrames - 1)
-    return {
-      ...actor,
-      blackVoiceAftermath: remainingFrames ? { ...recovery, remainingFrames } : undefined,
-    }
-  })
-}
-export function voiceOutputFactor(actor: ArcadeFighter): number {
-  if (actor.blackVoiceAutopilot) return 1.75
-  return actor.blackVoiceAftermath ? 0.65 : 1
-}
-export function voiceSpeedFactor(actor: ArcadeFighter): number {
-  if (actor.blackVoiceAutopilot) return 2
-  return actor.blackVoiceAftermath ? 0.6 : 1
-}
 
 export function voiceSelfMissionAvailable(state: FightState, side: FightSide): boolean {
   const enemy = side === 'player' ? 'opponent' : 'player'
@@ -164,22 +145,15 @@ function selfPinOwned(state: FightState, side: FightSide, control: BlackVoiceCon
   )
 }
 
-/** A referee's timer or a round button is not a way to cancel a still-unfinished Nen mission. */
-export function carryVoiceAutopilot(body: ArcadeFighter, previous: ArcadeFighter): ArcadeFighter {
-  const recovering = { ...body, blackVoiceAftermath: previous.blackVoiceAftermath }
-  if (!previous.blackVoiceAutopilot) return recovering
-  return {
-    ...recovering,
-    blackVoiceAutopilot: previous.blackVoiceAutopilot,
-    blackVoiceControl: previous.blackVoiceControl,
-    chrolloBook: previous.chrolloBook,
-    aura: previous.aura,
-    auraExhausted: previous.auraExhausted,
-  }
-}
-
 function selfPageMaintained(actor: ArcadeFighter): boolean {
   return actor.chrolloBook?.pagesPrivate
     ? voluntaryNenAvailable(actor)
     : chrolloHasActivePage(actor, 'black-voice')
 }
+
+export {
+  advanceVoiceRecovery,
+  voiceOutputFactor,
+  voiceSpeedFactor,
+  carryVoiceAutopilot,
+} from './blackVoiceRecovery'

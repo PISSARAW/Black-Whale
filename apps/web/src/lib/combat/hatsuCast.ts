@@ -4,7 +4,7 @@ import { rememberPlayerCast } from './observation'
 import { arenaCastPlan } from './nenPlan'
 import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import { resolveNamedHatsu } from './hatsu'
-import { strike } from './exchange'
+import { strike } from './strike'
 import { distance, replace } from './fighter'
 import {
   otherSide,

@@ -1,13 +1,14 @@
+import { HATSU_SOURCES } from './traits'
 import { boxesOverlap, pushbox } from '../frameData'
 import { projectHanzo, wakeHanzoBody } from '../hanzoProjection'
 import { voluntaryNenAvailable } from '../nenAccess'
-import { chainAbilitySealed } from '../kurapika'
+import { chainAbilitySealed } from '../chainOwnership'
 import type { ArcadeFighter, FightSide, FightState } from '../types'
 import { unchangedImpact, type FighterHatsu } from './contract'
 
 export const hanzoHatsu: FighterHatsu = {
   id: 'hanzo',
-  sourceFor: (_fighter, moveId) => (!moveId || moveId === 'hanzo:neutralSpecial' ? 'hanzo' : null),
+  sourceFor: HATSU_SOURCES.hanzo,
   onTrigger: ({ state, side }) => ({ ...state, [side]: projectHanzo(state[side]) }),
   onImpact: unchangedImpact,
   onFrame: (state) => tickProjection(tickProjection(state, 'player'), 'opponent'),

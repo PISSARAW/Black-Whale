@@ -1,25 +1,21 @@
+import { arenaObjects } from './arenaObjects'
 import { selectedObjectMark, objectMarkHandReady } from './sunMoonObjectHands'
 import { vacuumObjectAllowed } from './arenaVacuum'
 import { arenaTechnique } from './arenaTechnique'
 import { canAct } from './fightActorState'
 import { voluntaryNenAvailable } from './nenAccess'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { futureAcceptsMove } from './parallelFutureAbility'
 import { performFuturePerceptionAction } from './futurePerception'
 import { chrolloHasActivePage } from './chrolloBook'
 import { blinkyAvailable, inBlinkyNozzle } from './blinky'
 import { resolveMoonlightAction } from './moonlightAction'
 import { resolveCrossGameCommand } from './crossGameAction'
-import { liveEntity } from './preparationWorld'
 import type { AuraAttackOptions } from './auraAttackAction'
 import type { PreparedEntity } from './preparationTypes'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 
 type Utility = NonNullable<NonNullable<ReturnType<typeof arenaTechnique>>['utility']>
-
-export function arenaObjects(state: FightState): PreparedEntity[] {
-  return (state.battlefield?.entities ?? []).filter((entry) => entry.arena && liveEntity(entry))
-}
 
 export function nearestArenaObject(state: FightState, side: FightSide, reach = 24) {
   const fighter = state[side]
@@ -163,3 +159,5 @@ function nativeArenaMove(fighter: ArcadeFighter): string {
   if (fighter.id === 'phinks' && fighter.hatsuEffects.cyclotronTurns > 0) return 'finisher'
   return arenaTechnique(fighter.id)?.move ?? 'neutralSpecial'
 }
+
+export { arenaObjects } from './arenaObjects'

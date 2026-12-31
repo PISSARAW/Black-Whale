@@ -1,9 +1,10 @@
-import { hatsuFor } from './hatsu/registry'
-import { retainedSoulBowReady } from './halkenburgSoulBow'
+import { hatsuTraits } from './hatsu/traits'
+import { retainedSoulBowReady } from './soulBowAccess'
 import { chrolloHasActivePage } from './chrolloBook'
-import { chainAbilitySealed, dolphinActor } from './kurapika'
+import { dolphinActor } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { stolenAuraActor } from './dolphinSupply'
-import { moveById } from './movesets'
+import { moveById } from './moveCatalogue'
 import { voluntaryNenAvailable } from './nenAccess'
 import { melodyMusicIntent } from './melodyRules'
 import { nenCognitiveAllows } from './nenCognitiveLoad'
@@ -80,7 +81,7 @@ export function usesVoluntaryNen(
   if (action.kind === 'ranged') return NEN_RANGED.includes(fighter.id)
   if (action.kind !== 'special') return false
   if (fighter.id === 'chrollo') return true
-  const hatsu = hatsuFor(fighter.id)
+  const hatsu = hatsuTraits(fighter.id)
   if (hatsu.martialOnly) return preparedUtility(fighter.id, action.moveId)
   return !hatsu.sourceFor || hatsu.sourceFor(fighter, action.moveId) !== null
 }

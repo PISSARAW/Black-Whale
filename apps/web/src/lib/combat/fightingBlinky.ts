@@ -3,7 +3,7 @@ import { moveForSlot } from '@black-whale/clash/movesets'
 import type { Vec2 } from '@black-whale/scene-kit/tour/types'
 import type { CombatAction, CombatSide, CombatState } from './types'
 import { otherSide } from './types'
-import { outcomeOf } from './exchange'
+import { outcomeOf } from './strike'
 import { lineOfSightClear } from './resolve'
 import { exposedArenaWounds } from './wounds'
 

@@ -1,4 +1,4 @@
-import { arenaObjects } from './arenaActions'
+import { arenaObjects } from './arenaObjects'
 import { ownsBungeeGum } from './hisokaArsenal'
 import { equippedDolphin } from './dolphinBorrowing'
 import { stolenAuraActor } from './dolphinSupply'

@@ -2,7 +2,7 @@ import { forgetArenaVacuum, ejectArenaVacuum } from './arenaVacuum'
 import { swallowPaperScatter } from './kallutoScatterVacuum'
 import { attackData, attackPhase } from './frameData'
 import { sleepingBody } from './hanzoProjection'
-import { recordFightDeath } from './fightDeaths'
+import { recordFightDeath } from './deathRecord'
 import { resolveFightOutcome } from './fightOutcome'
 import {
   blinkyAvailable,

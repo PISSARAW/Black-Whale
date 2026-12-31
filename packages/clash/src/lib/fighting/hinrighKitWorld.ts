@@ -1,4 +1,4 @@
-import { scenarioDevices } from './physicalDevices'
+import { scenarioDevices } from './scenarioEquipment'
 import { hinrighKitFor, type HinrighKitItem } from './hinrighKit'
 import type { PhysicalDeviceKind } from './deviceTypes'
 import type { FightPreparation, PreparedEntity } from './preparationTypes'

@@ -7,7 +7,7 @@ import {
   type DeviceHand,
 } from './deviceHands'
 import { newGumSource } from './bungeeSource'
-import { paperBodyRef } from './paperDocuments'
+import { paperBodyRef } from './paperOwnership'
 import { corpseNenReady, corpseOriginAvailable } from './illumiCorpseAccess'
 import {
   corpseMetalReady,

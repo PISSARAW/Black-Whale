@@ -7,12 +7,12 @@ import { forceZetsu } from '../nen'
 import { activeHitbox, attackPhase, boxesOverlap } from '../frameData'
 import { canonicalTechniqueAllowed } from '../techniqueContracts'
 import {
-  createKurapika,
   kurapikaEfficiency,
   kurapikaNenActive,
   STEAL_DRAIN_PER_SECOND,
   STEAL_TETHER_RANGE,
 } from '../kurapika'
+import { createKurapika } from '../chainOwnership'
 import { dolphinIsBusy, returnChainAbility, stealableChainMove } from '../kurapikaDolphin'
 import type { ArcadeFighter, FightSide, FightState } from '../types'
 import { unchangedTrigger, type FighterHatsu, type HatsuImpactContext } from './contract'

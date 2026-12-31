@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { materialForm, type CardCue, type CueKind } from '../cards/effects/stage'
+import { materialForm } from '../cards/effects/materialForm'
+import type { CardCue, CueKind } from '../cards/effects/stage'
 import type { Point } from '@black-whale/island-kit/geography'
 import { cardBook, figure, makeCardModel, part } from './cardModels'
 import type { Book } from '../cards/book'

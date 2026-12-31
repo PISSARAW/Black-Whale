@@ -1,4 +1,4 @@
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { voluntaryNenAvailable } from './nenAccess'
 import { morenaPresent } from './preparationRequirements'
 import { constructionFactor } from './nenCategories'

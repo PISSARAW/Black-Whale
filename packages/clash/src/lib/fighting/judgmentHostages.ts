@@ -1,8 +1,8 @@
 import { canAct } from './fightActorState'
 import { judgmentClauses } from './judgmentRules'
-import { chainRuleDeath } from './kurapikaActions'
+import { chainRuleDeath } from './chainRuleDeath'
 import { speakPaperWords } from './kallutoListening'
-import { voiceAvailable } from './kallutoListening'
+import { voiceAvailable } from './speechAccess'
 import type { ArsenalInvocation, ArsenalOption } from './retrospectiveTypes'
 import type { FightSide, FightState } from './types'
 

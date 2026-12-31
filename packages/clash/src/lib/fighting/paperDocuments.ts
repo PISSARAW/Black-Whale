@@ -1,52 +1,14 @@
+import { paperBodyRef, samePaperBody, actualDocuments, documentExists } from './paperOwnership'
 import { cleanFortuneInk } from './ghostwriterInk'
 import { historicalPartExists } from './historicalCopyLifetime'
 import { physicalBodyAt } from './fightBodyIdentity'
 import { physicalHandFunctional } from './bodyDamage'
 import { sleepingBody } from './hanzoProjection'
 import { freeDeviceHand, physicalHandsBusy } from './deviceHands'
-import type { PaperBodyRef } from './paperDocumentTypes'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightSide, FightState } from './types'
-
-export function scenarioPaperDocument(side: FightSide): PreparedEntity {
-  return {
-    id: `${side}:scenario-document`,
-    kind: 'paper',
-    owner: side,
-    x: side === 'player' ? 26 : 74,
-    y: 0,
-    present: true,
-    material: 'real',
-    health: 2,
-    document: { text: 'Document 01 · 18:00' },
-  }
-}
-
-export function paperBodyRef(state: FightState, side: FightSide): PaperBodyRef {
-  return { owner: side, member: state.teamMatch?.seats[side].active ?? 0 }
-}
-export function samePaperBody(a: PaperBodyRef, b: PaperBodyRef): boolean {
-  return a.owner === b.owner && a.member === b.member
-}
-export function actualDocuments(state: FightState): PreparedEntity[] {
-  return (state.battlefield?.entities ?? []).filter((entry) => documentExists(state, entry))
-}
-export function documentExists(state: FightState, entry: PreparedEntity): boolean {
-  return Boolean(
-    entry.document &&
-    entry.present &&
-    entry.health > 0 &&
-    historicalPartExists(state, entry.document.sheetCopyId),
-  )
-}
 export function documentById(state: FightState, id?: string): PreparedEntity | undefined {
   return actualDocuments(state).find((entry) => entry.id === id)
-}
-export function heldDocuments(state: FightState, side: FightSide): PreparedEntity[] {
-  const body = paperBodyRef(state, side)
-  return actualDocuments(state).filter(
-    (entry) => entry.document?.holder && samePaperBody(entry.document.holder, body),
-  )
 }
 
 export function originalDocumentInLeftHand(
@@ -122,3 +84,13 @@ function validDocumentGrip(
 ): boolean {
   return physicalHandFunctional(actor, hand)
 }
+
+export { scenarioPaperDocument } from './scenarioEquipment'
+
+export {
+  paperBodyRef,
+  samePaperBody,
+  actualDocuments,
+  documentExists,
+  heldDocuments,
+} from './paperOwnership'

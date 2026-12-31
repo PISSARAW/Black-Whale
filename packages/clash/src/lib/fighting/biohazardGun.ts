@@ -1,6 +1,6 @@
 import { camillaRounds, spendCamillaRound } from './camillaWeapon'
 import { hasPrinceSidearm, PRINCE_SIDEARM_ROUNDS } from './princeSidearm'
-import { projectileProfile } from './projectiles'
+import { projectileProfile } from './rangedAttack'
 import { hasBodyguardFirearm } from './bodyguardFirearms'
 import { commitProjectileNen } from './nenProjectiles'
 import type { BiohazardDevice } from './legacyBiohazardDevices'

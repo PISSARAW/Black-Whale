@@ -8,7 +8,7 @@ import {
   storeRosterGuest,
   type RosterGuest,
 } from './rosterGuests'
-import { createKurapika } from './kurapika'
+import { createKurapika } from './chainOwnership'
 import { stolenAuraActor, restoreStolenAura } from './dolphinSupply'
 import { syncRosterDolphinSupply } from './dolphinRosterSupply'
 import {
@@ -17,7 +17,7 @@ import {
   returnChainAbility,
   withDolphinIdentity,
 } from './kurapikaDolphin'
-import { moveById } from './movesets'
+import { moveById } from './moveCatalogue'
 import type { ArsenalInvocation, ArsenalOption } from './retrospectiveTypes'
 import type { FightSide, FightState } from './types'
 import type { DuelAttack } from './duelStep/types'

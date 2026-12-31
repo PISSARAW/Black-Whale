@@ -3,9 +3,8 @@ import { needleAutonomy } from './illumiState'
 import { hasEquipment } from './preparationWorld'
 import { senseDeprived } from './saiyuSenses'
 import { chrolloHasActivePage, chrolloPageForMove } from './chrolloBook'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import type { ArcadeFighter, AttackKind } from './types'
-
 import { MELODY_MUSIC_MOVE } from './melodyTuning'
 export * from './melodyTuning'
 

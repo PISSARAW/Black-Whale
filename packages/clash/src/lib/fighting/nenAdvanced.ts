@@ -1,3 +1,4 @@
+import { WEAPONS, shuObject } from './shuEquipment'
 import { applyOcularInput } from './nenCombat/ocularInput'
 import { clearBodyGyo, focusBodyGyo } from './nenCombat/bodyGyo'
 import { enRadius, ARCADE_EN_RADIUS } from './en/profiles'
@@ -16,22 +17,6 @@ export const EN_DRAIN = 9
 export const SHU_DRAIN = 4
 export const IN_DRAIN = 3
 export const SHU_BODY_SHARE = 0.8
-
-const WEAPONS: Readonly<Partial<Record<ArcadeFighter['id'], string>>> = {
-  kurapika: 'chains',
-  hisoka: 'cards',
-  feitan: 'umbrella',
-  saiyu: 'staff',
-  shizuku: 'blinky',
-  illumi: 'needles',
-  kalluto: 'paper',
-  hinrigh: 'knives',
-}
-
-export function shuObject(fighter: ArcadeFighter): string {
-  if (fighter.historicalWeapon) return fighter.historicalWeapon
-  return WEAPONS[fighter.id] ?? 'stone'
-}
 
 export function conjuredWeapon(fighter: ArcadeFighter): boolean {
   return ['kurapika', 'shizuku', 'saiyu'].includes(fighter.id)
@@ -158,3 +143,5 @@ export function advancedAuraDrain(fighter: ArcadeFighter): number {
     Number(fighter.nen.in) * inDrain
   )
 }
+
+export { shuObject } from './shuEquipment'

@@ -1,4 +1,4 @@
-import { moveById } from './movesets'
+import { moveById } from './moveCatalogue'
 import type { ArcadeFighter } from './types'
 
 /**

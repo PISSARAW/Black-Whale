@@ -1,5 +1,5 @@
 import { visibleFortunePortrait } from './ghostwriterAccess'
-import { displayedDocumentText } from './paperTexture'
+import { displayedDocumentText } from './paperSurface'
 import { visibleArenaMap } from './arenaMap'
 import { paperBodyRef } from './paperDocuments'
 import type { PreparedEntity } from './preparationTypes'

@@ -2,7 +2,7 @@ import { prepareDefence } from './combatDefence'
 import { resolvedDamage, strikeProjectileDefender } from './combatDamage'
 import { canReceiveCombatHit } from './combatTargets'
 import { scoreJudgedImpact } from './towerJudging'
-import { recordFightDeath } from './fightDeaths'
+import { recordFightDeath } from './deathRecord'
 import { resolveFightOutcome } from './fightOutcome'
 import type { FightProjectile, FightSide, FightState } from './types'
 

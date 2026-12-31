@@ -3,32 +3,9 @@ import { historicalCopyExpired } from './historicalCopyLifetime'
 import { liveEntity, updateEntity } from './preparationWorld'
 import { sleepingBody } from './hanzoProjection'
 import { canAct } from './fightActorState'
-import { DEVICE_BATTERY_FRAMES, DEVICE_TOUCH_RANGE } from './deviceTypes'
-import type { PhysicalDevice, PhysicalDeviceKind } from './deviceTypes'
+import { DEVICE_TOUCH_RANGE, type PhysicalDevice } from './deviceTypes'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightSide, FightState } from './types'
-
-export function scenarioDevices(side: FightSide): PreparedEntity[] {
-  const x = side === 'player' ? 25 : 75
-  const kinds: readonly PhysicalDeviceKind[] = ['camera', 'firearm', 'transmitter', 'receiver']
-  return kinds.map((kind, index) => ({
-    id: `${side}:device:${kind}`,
-    kind: 'device',
-    owner: side,
-    x: x + index,
-    y: 0,
-    present: true,
-    material: 'real',
-    health: 24,
-    device: {
-      kind,
-      batteryFrames: DEVICE_BATTERY_FRAMES,
-      facing: side === 'player' ? 1 : -1,
-      ...(kind === 'firearm' ? { ammunition: 6 } : {}),
-      ...(['transmitter', 'receiver'].includes(kind) ? { channel: `${side}:radio` } : {}),
-    },
-  }))
-}
 export function deviceEntity(state: FightState, id?: string): PreparedEntity | undefined {
   return state.battlefield?.entities.find(
     (entry) =>
@@ -134,3 +111,5 @@ export function dropDevice(state: FightState, side: FightSide, id?: string): Fig
     },
   }
 }
+
+export { scenarioDevices } from './scenarioEquipment'

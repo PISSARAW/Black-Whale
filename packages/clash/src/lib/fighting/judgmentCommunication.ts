@@ -1,7 +1,7 @@
 import { chrolloCopiedMove } from './chrolloBook'
 import { judgmentClauses } from './judgmentRules'
 import { troupeMember } from './troupeMembership'
-import { chainRuleDeath } from './kurapikaActions'
+import { chainRuleDeath } from './chainRuleDeath'
 import type { ArcadeFighter, FighterId, FightSide, FightState } from './types'
 
 /** An actual recipient is required; proximity, being overheard or a paper disguise is not an initiated contact. */

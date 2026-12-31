@@ -1,4 +1,4 @@
-import { dolphinLenderReady } from './dolphinLoanAction'
+import { dolphinLenderReady } from './dolphinLender'
 import { historicalHandsReady } from './historicalHands'
 import { changeDolphinPerson } from './dolphinRecipients'
 import { reconcileLoanLinks } from './dolphinBorrowing'

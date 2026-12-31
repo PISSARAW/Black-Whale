@@ -2,7 +2,7 @@ import { physicalBodyKey } from './fightBodyIdentity'
 import { historicalPartExists } from './historicalCopyLifetime'
 import { mapPhysicalBodies } from './physicalBodyMap'
 import { freeDeviceHand } from './deviceHands'
-import { clearIllumiFace } from './illumiDisguise'
+import { clearIllumiFace } from './illumiState'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 import type { PreparedEntity } from './preparationTypes'
 

@@ -1,5 +1,5 @@
 import { dolphinRecipientLoan } from './dolphinRecipients'
-import { createKurapika } from './kurapika'
+import { createKurapika } from './chainOwnership'
 import { dolphinBody, changeDolphinBody } from './dolphinBodies'
 import type { StolenChainAbility } from './kurapika'
 import type { ArcadeFighter, FightSide, FightState } from './types'

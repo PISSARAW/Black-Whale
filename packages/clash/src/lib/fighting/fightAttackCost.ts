@@ -1,6 +1,6 @@
 import { chrolloPageForMove, chrolloPageSource, chrolloCopiedMove } from './chrolloBook'
-import { moveById, moveForSlot } from './movesets'
-import { rangedAuraCost } from './projectiles'
+import { moveById, moveForSlot } from './moveCatalogue'
+import { rangedAuraCost } from './rangedCost'
 import { bodyguardPhysicalShot } from './bodyguardFirearms'
 import { SUPER_THROW_COST } from './superThrow'
 import { seiyakuHatsuCostFactor } from './seiyaku'

@@ -1,6 +1,6 @@
+import { performAttack, performAuraAttack } from './fightCommands'
 import { beginPreparedAsphyxia } from './gumResuscitationScenario'
 import { finishPhysicalFrame } from './physicalFrameClocks'
-import { moveAdmitted } from './moveAdmission'
 import { retainSoundContacts } from './audio/impactHistory'
 import { nativeRecoveryCounter } from './recoveryCounterAction'
 import { historicalSequenceFinished } from './heavensDeathMatch/library'
@@ -10,89 +10,53 @@ import { movesetFor } from './movesets'
 import { nativeNenCombo } from './nativeNenCombo'
 import { reservingAura } from './combatIntentPolicy'
 import { priorityBusyAi } from './priorityArsenalAi'
-import { judgmentActionBreach } from './judgmentAction'
 import { retrospectiveAiAction, hisokaInterceptionAi } from './retrospectiveAi'
 import { perceivedOpponentGap, opponentCanAttemptCall } from './opponentAwareness'
 import { nativeArsenalAiAction } from './arsenalAiAction'
 import { performOpponentArsenalMove } from './arsenalAiNen'
 import { simulateClashFrame } from './fightFrameSimulation'
 import { performTrainingAction } from './trainingAction'
-import { attackIntent } from './fightAttackIntent'
-import { nenActionAllowed } from './nenActionRules'
 import { parallelFutureAiAction } from './parallelFutureAi'
 import { advanceEasterEggs } from './easterEggs'
-import { illumiBodyFree } from './illumiState'
 import { performArenaAction, nearestArenaObject } from './arenaActions'
 import { readArenaInputs } from './arenaSimulation'
 import { poseFighter } from './fightActorPose'
-import { maryHeld } from './bloodyMary'
 import { maryAiAction } from './bloodyMaryAi'
 import { reconcileBattleCantabile } from './battleCantabileFrame'
-import { canAct, canMove, auraAttackBodyFree } from './fightActorState'
-import { performPreparedAction } from './preparationActions'
-import { preparationCheck } from './preparationRequirements'
-import { resolveCrossGameCommand } from './crossGameAction'
-import { padailleBoundAction, padailleEscapeAi } from './padailleEscape'
+import { canAct } from './fightActorState'
+import { padailleEscapeAi } from './padailleEscape'
 import { luiniArsenalAi } from './luiniArsenal'
-import { crossGameBusy } from './crossGame'
 import { planOpponentNen } from './opponentNenPlan'
 import { projectileDefenceHolds } from './projectileDefence'
 import { cyclotronAiAction } from './phinksAction'
 import { fightSimulationFrame } from './fightSimulationFrame'
-import { performMelodyAction } from './melodyAction'
 import { reconcileMelodySound, stopMelodyMusic } from './melodyChannel'
 import { MELODY_MUSIC_RANGE, soundDistance } from './melodyRules'
 import { fightStyleSpecialReady } from './fightStyleSpecial'
-import { thetaFirearmOptions } from './thetaFirearm'
 import { fightAcceptsCommands, fightResolutionPending } from './fightOutcome'
-import { futureAcceptsMove } from './parallelFutureAbility'
-import { performFuturePerceptionAction } from './futurePerception'
 import type { FutureControls } from './parallelFutureTypes'
-import { characterMoveOverride, routedFightMove } from './fightMoveSelection'
-import { performDirectionalChain } from './directionalChainCommand'
-import { pursuitAttackAllowed } from './airPursuitCommand'
-import { moonlightAiBareHands, resolveMoonlightAction } from './moonlightAction'
-import { characterAuraAction } from './characterAuraAction'
+import { moonlightAiBareHands } from './moonlightAction'
 import { moonlightAiResponse, moonlightAiWaiting } from './moonlightContract'
 import { callHanzoBody } from './hanzoBodyCall'
 import { kurapikaAiActivation } from './kurapikaActions'
-import { commitAuraAttack, type AuraAttackOptions } from './auraAttackAction'
 import { wakeHanzoBody } from './hanzoProjection'
-import { attackVariant } from './duelMoves'
 import { FIGHT_FPS, FIXED_STEP } from './fightClock'
 import { chooseStyleAttack, fightingStyle } from './fightStyles'
 import { fighterDefinition } from './roster'
 import { canUseRangedAttack } from './projectiles'
 import { TOWER_WIN_SCORE } from './combatImpact'
 import { chooseMovesetAttack } from './movesetAi'
-import { canUseMovesetMove, moveForAction } from './movesets'
 import { createFightState, nextFightRound } from './fightState'
 import { applyRivalryRules } from './rivalryRules'
 import { capturePositions } from './fightInterpolation'
-import { EMPTY_INPUT } from './types'
 import { stepActors } from './duelStep/actors'
 import { resolveContextInput } from './contextInput'
 import { flushDirectMoves } from './directFightBuffer'
 import { withCombatPressure } from './combatPressure'
-import { revealBookSlot } from './chrolloDeck'
 import { resolveContacts, settleBodies } from './duelStep/contacts'
 import { closeFrame, openFrame } from './duelStep/frame'
 import { resolveKameoFrameContacts, stepKameoFrame } from './kameos/frame'
-import type {
-  ArcadeFighter,
-  AttackKind,
-  FightInput,
-  FightSide,
-  FightState,
-  FighterPose,
-  MoveAction,
-} from './types'
-import {
-  blocksMove,
-  performBookShortcut,
-  performOnShortcut,
-  type PerformMoveOptions,
-} from './fightMoveShortcuts'
+import type { ArcadeFighter, FightInput, FightState, FighterPose } from './types'
 
 export { TOWER_WIN_SCORE }
 export { nextFightRound as nextRound }
@@ -200,122 +164,6 @@ function stepFight(state: FightState, input: FightInput, opponentInput?: FightIn
   if (contacts.pending) return contacts.state
   const supported = resolveKameoFrameContacts(contacts.state)
   return fightResolutionPending(supported) ? supported : closeFrame(start, supported)
-}
-
-export function performAttack(state: FightState, side: FightSide, kind: AttackKind): FightState {
-  if (kind !== 'ranged') return performMove({ state, side, action: kind })
-  return performAuraAttack({ state, side, kind, auraCharged: false })
-}
-
-export function performMove(options: PerformMoveOptions): FightState {
-  if (fightResolutionPending(options.state)) return options.state
-  const perception = performFuturePerceptionAction(options.state, options.side, (state) =>
-    performMove({ ...options, state }),
-  )
-  if (perception) return perception
-  if (blocksMove(options.state[options.side])) return options.state
-  const book = performBookShortcut(options)
-  if (book) return book
-  const oath = performOnShortcut(options)
-  if (oath) return oath
-  const executed = resolveCrossGameCommand(options.state, executeFightMove(options), options.side)
-  if (executed === options.state) return executed
-  return revealUsedChrolloSlot(executed, options.side, options.action)
-}
-
-function revealUsedChrolloSlot(state: FightState, side: FightSide, action: MoveAction): FightState {
-  const book = state[side].chrolloBook
-  if (!book || (action !== 'special' && action !== 'finisher')) return state
-  const slot =
-    action === 'finisher'
-      ? (book.bookmarkSlot ?? null)
-      : book.open
-        ? (book.openSlot ?? null)
-        : (book.bookmarkSlot ?? null)
-  const revealed = revealBookSlot(book, slot)
-  return revealed === book ? state : { ...state, [side]: { ...state[side], chrolloBook: revealed } }
-}
-
-function executeFightMove(options: PerformMoveOptions): FightState {
-  const { state, side, action, input = EMPTY_INPUT } = options
-  const selected = moveForAction(state[side], action, input)
-  if (!moveAdmitted({ state, side, input, slot: selected?.slot })) return state
-  const chain = performDirectionalChain({ state, side, action, input }, performAuraAttack)
-  if (chain) return chain
-  const override = characterMoveOverride(
-    { state, side, action, input },
-    selected,
-    performAuraAttack,
-  )
-  if (override) return override
-  const move = routedFightMove(state[side], selected)
-  if (!move) {
-    if (action === 'throw') return performLegacyThrow(state, side, input)
-    if (action === 'finisher') return state
-    return performAuraAttack({
-      state,
-      side,
-      kind: action,
-      auraCharged: input.aura,
-    })
-  }
-  if (!canUseMovesetMove(state, side, move)) return state
-  return performAuraAttack({
-    state,
-    side,
-    kind: move.kind,
-    variant: move.variant,
-    moveId: move.id,
-    auraCharged: input.aura,
-  })
-}
-
-export function performAuraAttack(options: AuraAttackOptions): FightState {
-  if (options.state.gumResuscitation) return options.state
-  const perception = performFuturePerceptionAction(options.state, options.side, (state) =>
-    performAuraAttack({ ...options, state }),
-  )
-  if (perception) return perception
-  if (!pursuitAttackAllowed(options)) return options.state
-  if (options.state[options.side].easterEgg) return options.state
-  if (!illumiBodyFree(options.state[options.side])) return options.state
-  if (maryHeld(options.state[options.side])) return options.state
-  const breach = judgmentActionBreach(options)
-  if (breach) return breach
-  options = thetaFirearmOptions(options)
-  return resolveMoonlightAction(
-    options.state,
-    resolveCrossGameCommand(options.state, executeAuraAttack(options), options.side),
-    options.side,
-  )
-}
-
-function executeAuraAttack(options: AuraAttackOptions): FightState {
-  return padailleBoundAction(options, performAuraAttack) ?? executeUnboundAuraAttack(options)
-}
-
-function executeUnboundAuraAttack(options: AuraAttackOptions): FightState {
-  if (!auraAttackBodyFree(options.state[options.side])) return options.state
-  options = thetaFirearmOptions(options)
-  const { side, kind } = options
-  if (!fightAcceptsCommands(options.state)) return options.state
-  if (!nenActionAllowed(options)) return options.state
-  const original = options.state[side]
-  if (crossGameBusy(original)) return options.state
-  const prepared = performPreparedAction(options)
-  if (prepared) return prepared
-  if (kind === 'special' && !preparationCheck(options.state, side, options.moveId).ready)
-    return options.state
-  const music = performMelodyAction(options, performAuraAttack)
-  if (music) return music
-  const character = characterAuraAction(options, performAuraAttack)
-  if (character) return character
-  const variant = attackVariant({
-    fighter: original,
-    kind,
-    variant: options.variant,
-  })
-  return commitAuraAttack({ ...options, variant }, attackIntent(original, kind, options.moveId))
 }
 
 export const opponentAttack = (state: FightState): FightState => {
@@ -431,33 +279,4 @@ export function displayPose(fighter: ArcadeFighter): FighterPose {
   return poseFighter(fighter).pose
 }
 
-export function performThrow(
-  state: FightState,
-  side: FightSide,
-  input: FightInput = EMPTY_INPUT,
-): FightState {
-  const perception = performFuturePerceptionAction(state, side, (current) =>
-    performThrow(current, side, input),
-  )
-  if (perception) return perception
-  if (state[side].easterEgg) return state
-  if (state[side].cyclotronWindup) return state
-  if (!futureAcceptsMove(state, side) || state[side].parallelEyesClosed) return state
-  if (state.catsName) return state
-  const move = moveForAction(state[side], 'throw', input)
-  if (move) return performMove({ state, side, action: 'throw', input })
-  return performLegacyThrow(state, side, input)
-}
-
-function performLegacyThrow(state: FightState, side: FightSide, input: FightInput): FightState {
-  const fighter = state[side]
-  if (fighter.y > 0) return state
-  if (!canMove(fighter)) return state
-  return performAuraAttack({
-    state,
-    side,
-    kind: 'heavy',
-    variant: 'throw',
-    auraCharged: input.aura,
-  })
-}
+export { performAttack, performMove, performAuraAttack, performThrow } from './fightCommands'

@@ -2,18 +2,22 @@ import { performJudgmentExtra, judgmentExtraOptions, judgmentHostage } from './j
 import { troupeMember } from './troupeMembership'
 import { fighterDefinition } from './roster'
 import { usesVoluntaryNen } from './nenActionRules'
-import { chainRuleDeath } from './kurapikaActions'
-import { judgmentForbidsNen } from './judgmentRules'
+import { chainRuleDeath } from './chainRuleDeath'
+import {
+  judgmentForbidsNen,
+  createJudgmentSeal,
+  JUDGMENT_PRESETS,
+  selectedJudgmentClauses,
+  type JudgmentPreset,
+} from './judgmentRules'
 import type { AuraAttackOptions } from './auraAttackAction'
 import { canAct } from './fightActorState'
 import { voluntaryNenAvailable } from './nenAccess'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { forceZetsu } from './nen'
-import { createJudgmentSeal, JUDGMENT_PRESETS, selectedJudgmentClauses } from './judgmentRules'
 import { speakPaperWords } from './kallutoListening'
 import { speechRecipient, recipientBody, recipientHears } from './fightSpeechRecipient'
 import { canSpeak } from './saiyuSenses'
-import type { JudgmentPreset } from './judgmentRules'
 import type { ArsenalCommand, ArsenalOption } from './retrospectiveTypes'
 import type { FightSide, FightState } from './types'
 

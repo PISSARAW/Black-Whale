@@ -1,12 +1,8 @@
+import { HATSU_SOURCES } from './traits'
 import { sunMoonStrikeHandReady, sunMoonStrikeMark } from '../sunMoonStrikeHands'
 import { plantBlackVoice } from '../blackVoice'
 import { advanceBlackVoice } from '../blackVoiceFrame'
-import {
-  chrolloNenActive,
-  chrolloPageForMove,
-  chrolloSourceFor,
-  CHROLLO_STEAL,
-} from '../chrolloBook'
+import { chrolloNenActive, chrolloPageForMove, CHROLLO_STEAL } from '../chrolloBook'
 import { reconcileChrolloPages } from '../chrolloPageEffects'
 import { completeSkillHunter } from '../skillHunterAcquisition'
 import { advanceHistoricalEffects } from '../chrolloHistoricalEffects'
@@ -20,7 +16,7 @@ const SUN_MOON_DAMAGE = 24
 /** Pages and bookmark follow ch. 351. Acquisition dialogue and stamp contact are duel abstractions. */
 export const chrolloHatsu: FighterHatsu = {
   id: 'chrollo',
-  sourceFor: chrolloSourceFor,
+  sourceFor: HATSU_SOURCES.chrollo,
   onTrigger: unchangedTrigger,
   onImpact: (context) => {
     if (context.blocked) return context.state

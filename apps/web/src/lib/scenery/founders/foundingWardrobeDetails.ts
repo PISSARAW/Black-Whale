@@ -2,7 +2,12 @@ import * as T from 'three'
 import { CANON } from '@black-whale/scene-kit/tour/humanProportions'
 import type { WardrobeActor as Actor } from './wardrobeActor'
 import type { Point } from '../princes/shots'
-import { cloth, type Paint, type Ring } from './foundingWardrobe'
+
+export type Ring = readonly [y: number, width: number, depth: number]
+
+export type Paint = T.MeshLambertMaterial
+
+export const cloth = (color: number) => new T.MeshLambertMaterial({ color })
 
 export function loft(
   parent: T.Object3D,

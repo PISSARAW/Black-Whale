@@ -1,5 +1,4 @@
 import { bodyLegFactor } from './bodyDamage'
-import { physicalCombatProfileFor } from './physicalCombatProfiles'
 import { dashBrakeMinFrame } from './advancedMovementTech'
 import { shouldBrakeBackdash, swayCooldownFor } from './defensiveMovementTech'
 import type { ArcadeFighter, FightInput, FighterDash } from './types'
@@ -22,7 +21,6 @@ export const DASH_BRAKE_MIN_FRAME = 6
 export const SHORT_HOP_RATIO = 0.68
 export const SWAY_FRAMES = 10
 export const SWAY_COOLDOWN = 16
-export const SWAY_UPPER_SHIFT = 1.4
 export const PARRY_STEP_FACTOR = 1.35
 export const LEG_RYU_BOOST = 1.15
 export const EN_REFLEX_BACKDASH_BOOST = 1.12
@@ -109,12 +107,6 @@ function shouldTriggerSway(fighter: ArcadeFighter, input: FightInput): boolean {
   return fighter.guardFrames === 1 && direction === -fighter.facing && !input.down && !input.aura
 }
 
-/** Horizontal pullback applied to the upper hurtbox during an active Back Sway. */
-export function swayUpperShift(fighter: ArcadeFighter): number {
-  const shift = SWAY_UPPER_SHIFT * (physicalCombatProfileFor(fighter)?.sway ?? 1)
-  return (fighter.swayFrames ?? 0) > 0 ? shift : 0
-}
-
 function setSway(fighter: ArcadeFighter, swayFrames: number, swayCooldown: number): ArcadeFighter {
   if (!swayFrames && !swayCooldown && !fighter.swayFrames && !fighter.swayCooldown) return fighter
   return {
@@ -123,3 +115,5 @@ function setSway(fighter: ArcadeFighter, swayFrames: number, swayCooldown: numbe
     swayCooldown: swayCooldown || undefined,
   }
 }
+
+export { SWAY_UPPER_SHIFT, swayUpperShift } from './swayGeometry'

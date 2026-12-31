@@ -1,4 +1,4 @@
-import { seesCombatBody } from './fightCounterplay'
+import { seesCombatBody } from './combatVisibility'
 import { sleepingBody } from './hanzoProjection'
 import { physicalBodyKey, visibleBodyAppearance } from './fightBodyIdentity'
 import type { ArcadeFighter, FighterId, FightSide, FightState } from './types'

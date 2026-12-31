@@ -12,7 +12,7 @@ import { cardsByNumber, catalogue, spells, titleOf } from './catalogue'
 import { gameTime, moment } from './effects/state'
 import { participants } from './locations'
 import { recordStory } from '../mainStory'
-import { recordQuestPrize } from './quests/progress'
+import { recordQuestPrize } from './quests/journal'
 
 export const packPrice = 10_000
 export const galgaidaPrice = 30_000

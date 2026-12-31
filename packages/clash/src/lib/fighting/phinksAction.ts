@@ -1,27 +1,17 @@
-import { hatsuSourceFor, triggerHatsu } from './hatsu'
-import { CHROLLO_SECONDARY } from './chrolloBook'
+import { cyclotronIntent } from './cyclotronAccess'
+import { witnessPreparedHatsu } from './hatsuWitness'
 import { startFighterAttack } from './fighterAttacks'
 import {
-  CYCLOTRON_PUNCH,
   CYCLOTRON_ROTATION_AURA,
   cyclotronCanAct,
-  cyclotronNenActive,
   cyclotronPunchReady,
   holdCyclotron,
   pauseCyclotron,
 } from './phinksCyclotron'
+import { CYCLOTRON_PUNCH } from './cyclotronRules'
 import type { AuraAttackOptions } from './auraAttackAction'
 import { cyclotronComboRelease } from './phinksComboRelease'
-import type { ArcadeFighter, FightState } from './types'
-
-export function cyclotronIntent(fighter: ArcadeFighter, moveId?: string): 'wind' | 'punch' | null {
-  if (hatsuSourceFor(fighter, moveId) !== 'phinks') return null
-  if (fighter.id === 'chrollo')
-    return moveId === CHROLLO_SECONDARY || fighter.hatsuEffects.cyclotronTurns > 0
-      ? 'punch'
-      : 'wind'
-  return moveId === CYCLOTRON_PUNCH ? 'punch' : 'wind'
-}
+import type { FightState } from './types'
 
 export function performCyclotronAction(options: AuraAttackOptions): FightState | null {
   const { state, side, kind, moveId } = options
@@ -36,7 +26,12 @@ export function performCyclotronAction(options: AuraAttackOptions): FightState |
   if (intent === 'punch') return releaseCyclotron(options)
   if (fighter.cyclotronWindup) return { ...state, [side]: pauseCyclotron(fighter) }
   if (fighter.aura < CYCLOTRON_ROTATION_AURA) return state
-  const witnessed = triggerHatsu(state, side, 'phinks')
+  const witnessed = witnessPreparedHatsu({
+    state,
+    side,
+    source: 'phinks',
+    moveId: state[side].attack?.moveId,
+  })
   return {
     ...witnessed,
     [side]: { ...holdCyclotron(witnessed[side]), cyclotronWindup: { frame: 0 } },
@@ -77,17 +72,6 @@ function releaseCyclotron({ state, side, moveId }: AuraAttackOptions, combo = fa
   }
 }
 
-/** Readiness must bypass the generic 40-aura cast: full turns already paid their own cost. */
-export function cyclotronMoveResources(fighter: ArcadeFighter, moveId: string): boolean | null {
-  const intent = cyclotronIntent(fighter, moveId)
-  if (!intent) return null
-  if (intent === 'punch') return cyclotronPunchReady(fighter) || cyclotronComboRelease(fighter)
-  return (
-    cyclotronNenActive(fighter) &&
-    (Boolean(fighter.cyclotronWindup) || fighter.aura >= CYCLOTRON_ROTATION_AURA)
-  )
-}
-
 export function cyclotronAiAction(state: FightState): FightState | null {
   const fighter = state.opponent
   if (fighter.id !== 'phinks') return null
@@ -108,3 +92,5 @@ export function cyclotronAiAction(state: FightState): FightState | null {
   if (gap < 20 || fighter.hatsuEffects.cyclotronTurns > 0) return null
   return performCyclotronAction({ state, side: 'opponent', kind: 'special', auraCharged: false })
 }
+
+export { cyclotronIntent, cyclotronMoveResources } from './cyclotronAccess'

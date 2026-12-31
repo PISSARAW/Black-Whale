@@ -1,5 +1,5 @@
 import { historicalPartExists } from './historicalCopyLifetime'
-import { activePaperOwner } from './kallutoSurveillance'
+import { activePaperOwner } from './kallutoPaperOwners'
 import type { PreparedEntity } from './preparationTypes'
 import type { PaperKit } from './kallutoMaterials'
 import type { ArcadeFighter, FightSide, FightState } from './types'

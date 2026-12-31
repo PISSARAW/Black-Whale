@@ -1,5 +1,5 @@
 import { attackPhase, boxesOverlap, hurtboxes, worldBox } from './frameData'
-import { hatsuAvoidsImpact, consumeHatsuAvoidance } from './hatsu'
+import { hatsuAvoidsImpact, consumeHatsuAvoidance } from './hatsuModifiers'
 import { wakeHanzoBody } from './hanzoProjection'
 import { recordDolphinEffects } from './kurapikaDolphin'
 import { observeSecretWindow } from './secretWindow'

@@ -1,6 +1,6 @@
 import { composeBashoPoem } from './bashoAction'
 import { BASHO_POEMS, BASHO_TRIAL_POEMS, bashoCanWrite, hasBashoPoem } from './bashoPoem'
-import { dowsingAnswerText } from './dowsingAction'
+import { dowsingAnswerText } from './dowsingAnswers'
 import { DOWSING_QUESTIONS, type DowsingQuestion } from './dowsingTypes'
 import { speakPaperWords, voiceAvailable, PAPER_VOICE_RANGE } from './kallutoListening'
 import { canHear, soundDistance } from './melodyRules'

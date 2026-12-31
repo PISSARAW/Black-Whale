@@ -1,4 +1,4 @@
-import { voiceSpeedFactor } from './blackVoiceAutopilot'
+import { voiceSpeedFactor } from './blackVoiceRecovery'
 import { chrolloFreeHandsFactor } from './advancedMovementTech'
 import { bodyLegFactor } from './bodyDamage'
 import { fightingStyle } from './fightStyles'

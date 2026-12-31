@@ -2,7 +2,7 @@ import { GHOSTWRITER_CONDITIONS } from './ghostwriterPresentation'
 import { freeDeviceHand, physicalHandOccupancy } from './deviceHands'
 import { canAct } from './fightActorState'
 import { physicalBodyKey } from './fightBodyIdentity'
-import { replaceDocument } from './paperDocumentActions'
+import { replaceDocument } from './replaceDocument'
 import { documentById } from './paperDocuments'
 import { arsenalMindAvailable } from './arsenalMind'
 import {

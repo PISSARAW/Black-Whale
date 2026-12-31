@@ -1,4 +1,4 @@
-import { activePaperOwner } from './kallutoSurveillance'
+import { activePaperOwner } from './kallutoPaperOwners'
 import { historicalPartExists } from './historicalCopyLifetime'
 import type { FightProjectile, FightSide, FightState } from './types'
 

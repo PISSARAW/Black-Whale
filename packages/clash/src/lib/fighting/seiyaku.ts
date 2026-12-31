@@ -1,5 +1,4 @@
 import { transitionNen } from '@black-whale/nen-engine'
-import { EXHAUSTION_RELEASE_AURA } from './nen'
 import { onOf } from './onTechnique'
 import { canSpeak } from './saiyuSenses'
 import type { ArcadeFighter, FightInput, FightState } from './types'
@@ -215,3 +214,5 @@ export function finishLabVow(state: FightState): FightState {
     : tickVow(fighter, vow, vow.backHoldFrames)
   return player === fighter ? state : { ...state, player }
 }
+
+export const EXHAUSTION_RELEASE_AURA = 18

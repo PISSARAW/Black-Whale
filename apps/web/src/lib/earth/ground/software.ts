@@ -1,4 +1,4 @@
-import type { Solid } from './scene'
+import type { Solid } from './solids'
 import type { Eye } from './render'
 type Point = [number, number, number]
 type Pen = CanvasRenderingContext2D

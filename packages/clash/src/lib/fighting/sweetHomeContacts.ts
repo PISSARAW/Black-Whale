@@ -1,5 +1,5 @@
 import { voluntaryNenAvailable } from './nenAccess'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { attackPhase, otherSide } from './frameData'
 import { sweetHomeHandTouches, sweetHomeRightBody } from './sweetHomeHands'
 import type { FightSide, FightState } from './types'

@@ -25,24 +25,6 @@ declare module './preparationTypes' {
     writingKit?: WritingKit
   }
 }
-/** A three-sheet setup is duel inventory, never a canonical daily quota or conjured equipment. */
-export function createWritingKit(sourceId: string): WritingKit {
-  return { sourceId, sheets: 3, serial: 0, brush: true, ink: true, integrity: 12 }
-}
-export function scenarioWritingKit(side: FightSide): PreparedEntity {
-  const id = `${side}:writing-kit`
-  return {
-    id,
-    kind: 'crate',
-    owner: side,
-    x: side === 'player' ? 26 : 74,
-    y: 0,
-    present: true,
-    material: 'real',
-    health: 12,
-    writingKit: createWritingKit(id),
-  }
-}
 export function writingHandsFree(state: FightState, side: FightSide): boolean {
   const actor = state[side]
   if (actor.coveringEars || actor.melodyPerformance || actor.pluggingWounds) return false
@@ -165,3 +147,5 @@ export function advanceWritingMaterials(state: FightState): FightState {
   }
   return next
 }
+
+export { createWritingKit, scenarioWritingKit } from './scenarioEquipment'

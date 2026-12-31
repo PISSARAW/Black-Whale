@@ -18,7 +18,7 @@ import { streetscapeMaterial } from './material'
 import { landscape } from './landscape'
 import type { GroundKind } from '../terrain'
 import type { LocatedCity } from '../urban/cache'
-import type { Solid } from './scene'
+import type { Solid } from './solids'
 import type { Visitor } from './arrival'
 import { software } from './software'
 export type Eye = Visitor & {

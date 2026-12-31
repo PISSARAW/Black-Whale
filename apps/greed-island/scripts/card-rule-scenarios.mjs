@@ -12,6 +12,11 @@ export async function verifyCardRules(load, rig) {
     await load('activities')
   const { cardsByNumber } = await load('catalogue')
   const { sealCase, openReward } = await load('rewardCase')
+  const { materialForm } = await load('effects/stage')
+  assert.equal(materialForm('001'), 'gateway')
+  assert.equal(materialForm('041'), 'egg')
+  assert.equal(materialForm('25008'), 'stone')
+  assert.equal(materialForm('unknown'), 'tool')
 
   function object(id) {
     const { book, context, now, cues } = rig()

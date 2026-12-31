@@ -1,14 +1,11 @@
-import { voluntaryNenAvailable } from './nenAccess'
+import { futureNenAvailable } from './futureAccess'
 import { startFutureField } from './futureIllusion'
 import { soloFutureControlsLive, startFuturePerception } from './futurePerception'
 import { transitionNen } from '@black-whale/nen-engine'
-import { hatsuSourceFor, triggerHatsu } from './hatsu'
+import { witnessPreparedHatsu } from './hatsuWitness'
+import { hatsuSourceFor } from './hatsuAvailability'
 import type { AuraAttackOptions } from './auraAttackAction'
 import type { ArcadeFighter, FightSide, FightState } from './types'
-
-export function futureNenAvailable(fighter: ArcadeFighter): boolean {
-  return voluntaryNenAvailable(fighter, { allowVoluntaryZetsu: true, requireReserve: true })
-}
 
 export function futureCanPrepare(fighter: ArcadeFighter): boolean {
   if (fighter.futureIllusionMode && !fighter.futureStoredFrames) return false
@@ -90,7 +87,12 @@ export function performParallelFutureAction(options: AuraAttackOptions): FightSt
   if (state.forecastSimulation) return state
   if (future) return futureCommand(state, side)
   if (moveId === 'tserriednich:finisher' || !futureCanPrepare(state[side])) return state
-  const witnessed = triggerHatsu(state, side, 'tserriednich')
+  const witnessed = witnessPreparedHatsu({
+    state,
+    side,
+    source: 'tserriednich',
+    moveId: state[side].attack?.moveId,
+  })
   return {
     ...witnessed,
     [side]: closeFutureEyes(state[side]),
@@ -113,12 +115,6 @@ function futureCommand(state: FightState, side: FightSide): FightState {
   return stopParallelFuture(state)
 }
 
-export function futureMoveResources(fighter: ArcadeFighter, moveId: string): boolean | null {
-  if (fighter.id !== 'tserriednich' || !moveId.startsWith('tserriednich:')) return null
-  if (!['tserriednich:neutralSpecial', 'tserriednich:finisher'].includes(moveId)) return null
-  return futureNenAvailable(fighter)
-}
-
 function futureCommandBlocked({ state, side, kind }: AuraAttackOptions): boolean {
   if (side === 'player' && soloFutureControlsLive(state)) return false
   const future = state.parallelFuture
@@ -132,3 +128,5 @@ export function futureAcceptsMove(state: FightState, side: FightSide): boolean {
   if (!future || future.replaying || future.phase === 'preparing') return true
   return future.owner === side
 }
+
+export { futureNenAvailable, futureMoveResources } from './futureAccess'

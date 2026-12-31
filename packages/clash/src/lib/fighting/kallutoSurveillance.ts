@@ -1,13 +1,10 @@
+import { paperDolls } from './kallutoPaperOwners'
 import { physicalBodyAt } from './fightBodyIdentity'
 import { existingPaperDoll, issuePaperPart } from './kallutoMaterials'
 import { historicalPartExists } from './historicalCopyLifetime'
 import type { DolphinBodyRef } from './dolphinLoanTypes'
 import type { PaperDoll, PlantedPaper } from './kallutoPaperTypes'
 import type { ArcadeFighter, FightNenZone, FightSide, FightState } from './types'
-
-export function activePaperOwner(state: FightState, side: FightSide): DolphinBodyRef {
-  return { owner: side, member: state.teamMatch?.seats[side].active ?? 0 }
-}
 
 /**
  * A marking belongs to its actual user and actual carrier, never a relay replacement.
@@ -39,11 +36,6 @@ function markServes(paper: PlantedPaper, use?: 'guide' | 'listening'): boolean {
   if (use === 'guide') return !paper.listening
   if (use === 'listening') return paper.listening === true
   return true
-}
-
-export function paperDolls(actor: ArcadeFighter): readonly PaperDoll[] {
-  const memory = actor.kallutoPaper
-  return memory?.dolls ?? (memory?.doll ? [memory.doll] : [])
 }
 
 export function paperDollBody(state: FightState, doll: PaperDoll): ArcadeFighter | undefined {
@@ -126,3 +118,5 @@ export function mutePaperDolls(actor: ArcadeFighter): ArcadeFighter {
   )
   return { ...actor, kallutoPaper: { ...actor.kallutoPaper!, dolls, doll } }
 }
+
+export { activePaperOwner, paperDolls } from './kallutoPaperOwners'

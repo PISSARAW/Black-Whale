@@ -1,8 +1,13 @@
-import { createFightState } from './fightState'
-import { controlledSoulKey, principalMind, soulBodyKey, stopSoulBody } from './halkenburgSoulTypes'
-import { teamSoulBodies } from './halkenburgSoulTeams'
-import { teamEntry } from './teamRelayRules'
-import type { HalkenburgMind } from './halkenburgSoulTypes'
+import { createFightState } from './initialFightState'
+import {
+  controlledSoulKey,
+  principalMind,
+  soulBodyKey,
+  stopSoulBody,
+  type HalkenburgMind,
+} from './halkenburgSoulTypes'
+import { teamSoulBodies } from './soulTeamSeats'
+import { teamEntry } from './teamEntry'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 import type { PreparedEntity } from './preparationTypes'
 import type { RosterGuest } from './rosterGuests'

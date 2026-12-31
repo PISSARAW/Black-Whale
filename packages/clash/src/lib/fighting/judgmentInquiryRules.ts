@@ -1,7 +1,6 @@
 import { judgmentClauses } from './judgmentRules'
-import { recipientBody, recipientHears } from './fightSpeechRecipient'
-import { voiceAvailable } from './kallutoListening'
-import type { SpeechRecipient } from './fightSpeechRecipient'
+import { recipientBody, recipientHears, type SpeechRecipient } from './fightSpeechRecipient'
+import { voiceAvailable } from './speechAccess'
 import type { FightSide, FightState } from './types'
 
 export function judgmentQuestionReady(state: FightState, side: FightSide): boolean {

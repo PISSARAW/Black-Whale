@@ -1,3 +1,4 @@
+import { seesCombatBody } from './combatVisibility'
 import { hiddenByTerrain } from './terrainSight'
 import { senseDeprived } from './saiyuSenses'
 import { insideEn } from './nenPerception'
@@ -34,10 +35,6 @@ export function readCounterplay(state: FightState, side: FightSide): Counterplay
     bodyCue(state, { side, owner }) ??
     tetherCue(state, { side, owner })
   )
-}
-
-export function seesCombatBody(viewer: ArcadeFighter): boolean {
-  return !senseDeprived(viewer, 'sight') && !viewer.parallelEyesClosed
 }
 
 function sensesPosition(viewer: ArcadeFighter, position: { x: number; y: number }): boolean {
@@ -151,3 +148,5 @@ function visiblePreparation(target: ArcadeFighter): boolean {
     target.hatsuEffects.cohortWillFrames > 0,
   )
 }
+
+export { seesCombatBody } from './combatVisibility'

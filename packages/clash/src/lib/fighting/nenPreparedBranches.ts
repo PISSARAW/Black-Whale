@@ -1,5 +1,5 @@
 import { attackData } from './frameData'
-import { moveById, moveForSlot } from './movesets'
+import { moveById, moveForSlot } from './moveCatalogue'
 import { rosterPhysicalBranch } from './rosterComboBranches'
 import { voluntaryNenAvailable } from './nenAccess'
 import { fighterNenTraining } from './nenMastery'

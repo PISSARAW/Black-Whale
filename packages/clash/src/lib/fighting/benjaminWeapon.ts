@@ -1,14 +1,8 @@
 import { attackData } from './frameData'
-import type { AttackFrameData } from './frameData'
 import type { ArcadeFighter } from './types'
 
 export const BENJAMIN_BURST_SHOTS = 3
 export const BENJAMIN_BURST_INTERVAL = 6
-
-export function benjaminRangedData(data: AttackFrameData, fighter: ArcadeFighter): AttackFrameData {
-  if (fighter.id !== 'benjamin' || fighter.attack?.kind !== 'ranged') return data
-  return { ...data, active: 13, recovery: 22, cancelEnd: data.startup + 13 + 22 }
-}
 
 /** Emissions happen on distinct frames, so an interrupted burst stops firing. */
 export function benjaminBurstReady(fighter: ArcadeFighter): boolean {
@@ -23,3 +17,5 @@ export function benjaminBurstReady(fighter: ArcadeFighter): boolean {
     offset % BENJAMIN_BURST_INTERVAL === 0
   )
 }
+
+export { benjaminRangedData } from './specialFrameRules'

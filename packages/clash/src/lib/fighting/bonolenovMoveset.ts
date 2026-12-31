@@ -25,8 +25,6 @@ export function bonolenovResources(fighter: ArcadeFighter, move: FighterMove): b
   return fighter.aura >= move.auraCost
 }
 
-export function battleUtilityAttack(fighter: ArcadeFighter): boolean {
-  return fighter.attack?.hatsuSource === 'bonolenov' && fighter.attack.moveId !== BATTLE_MOVES.spear
-}
-
 export { tuneBonolenovMoveset } from './bonolenovMovesetTuning'
+
+export { battleUtilityAttack } from './specialFrameRules'

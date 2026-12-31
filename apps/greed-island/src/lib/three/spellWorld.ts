@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { CardCue, Placement } from '../cards/effects/stage'
 import type { SpellForm } from '../cards/effects/spellManifestations'
-import { materialForm } from '../cards/effects/stage'
+import { materialForm } from '../cards/effects/materialForm'
 import { participants } from '../cards/locations'
 import { makeCardModel, part } from './cardModels'
 import { disposeMeshes } from '@black-whale/island-kit/three/disposeMeshes'

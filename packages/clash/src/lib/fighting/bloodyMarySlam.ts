@@ -1,5 +1,5 @@
 import { resolvedDamage } from './combatDamage'
-import { recordFightDeath } from './fightDeaths'
+import { recordFightDeath } from './deathRecord'
 import { resolveFightOutcome } from './fightOutcome'
 import { resolveSweetHomeImpact } from './sweetHomeImpact'
 import { scoreJudgedImpact, addJudgedKnockdown } from './towerJudging'

@@ -28,19 +28,6 @@ declare module './preparationTypes' {
     weakSpirit?: { target: FightSide; targetMember?: number; attached: boolean }
   }
 }
-export function scenarioWeakSpirit(target: FightSide): PreparedEntity {
-  return {
-    id: `${target}:weak-spirit`,
-    kind: 'weak-spirit',
-    owner: 'neutral',
-    x: target === 'player' ? 30 : 70,
-    y: 0,
-    present: true,
-    material: 'nen',
-    health: 1,
-    weakSpirit: { target, targetMember: 0, attached: false },
-  }
-}
 export function performBashoWard(
   state: FightState,
   side: FightSide,
@@ -201,3 +188,5 @@ function remainingBashoPapers(actor: ArcadeFighter): Partial<ArcadeFighter> {
     bashoInquiry: inquiryLive ? actor.bashoInquiry : undefined,
   }
 }
+
+export { scenarioWeakSpirit } from './scenarioEquipment'

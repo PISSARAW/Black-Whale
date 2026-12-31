@@ -1,5 +1,5 @@
 import { canAct } from './fightActorState'
-import { textureSelectable } from './hisokaTextureCommands'
+import { textureSelectable } from './textureSelection'
 import { newGumSource, sameGumSource } from './bungeeSource'
 import { documentById, paperBodyRef, samePaperBody, touchesDocument } from './paperDocuments'
 import { DOCUMENT_TEXT_LENGTH } from './paperDocumentTypes'

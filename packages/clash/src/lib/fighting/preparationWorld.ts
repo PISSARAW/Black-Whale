@@ -1,11 +1,13 @@
 import { cohortMemberReady } from './halkenburgCollective'
 import { scenarioOito } from './dolphinPeopleWorld'
-import { scenarioPaperDocument } from './paperDocuments'
-import { scenarioArenaMap } from './arenaMap'
-import { scenarioPaperKit } from './kallutoMaterials'
-import { scenarioWeakSpirit } from './bashoWard'
-import { scenarioWritingKit } from './bashoMaterials'
-import { scenarioDevices } from './physicalDevices'
+import {
+  scenarioPaperDocument,
+  scenarioArenaMap,
+  scenarioPaperKit,
+  scenarioWeakSpirit,
+  scenarioWritingKit,
+  scenarioDevices,
+} from './scenarioEquipment'
 import { installHinrighKits } from './hinrighKitWorld'
 import type { FightEnvironment } from './fightEnvironment'
 import type {

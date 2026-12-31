@@ -17,11 +17,23 @@ async function visit(page: Page, fragment = '') {
   await expect(page.locator('.guide-page.ready')).toBeVisible()
 }
 
-async function select(page: Page, id: string) {
+async function select(page: Page, id: string, touch: boolean) {
   const toggle = page.locator('#gd-toggle')
-  if (await toggle.isVisible()) await toggle.click()
+  if (await toggle.isVisible()) {
+    // Following a section anchor can leave the contents button behind the sticky header.
+    await toggle.evaluate((button) =>
+      button.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    )
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    if (touch) await toggle.tap()
+    else await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  }
   const link = page.locator('#gd-nav-' + id)
-  await link.click()
+  await expect(link).toBeVisible()
+  if (touch) await link.tap()
+  else await link.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await expect(link).toHaveAttribute('aria-current', 'location')
   await expect(page.locator('#gd-view > section')).toHaveAttribute('id', id)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -29,6 +41,7 @@ async function select(page: Page, id: string) {
 
 test('Guide exposes the nine sections, illustrated tools and original controls', async ({
   page,
+  hasTouch,
 }) => {
   await visit(page)
   await expect(page.locator('#gd-nav a .gd-mark svg')).toHaveCount(sections.length)
@@ -44,7 +57,7 @@ test('Guide exposes the nine sections, illustrated tools and original controls',
   await page.getByRole('button', { name: 'Réduire la liste' }).click()
   await expect(rows).toHaveCount(4)
   for (const id of sections.slice(1)) {
-    await select(page, id)
+    await select(page, id, hasTouch)
     if (id === 'ship') await expect(page.locator('#ship a[href="/fr/tour/sources"]')).toBeVisible()
     if (id === 'tour' || id === 'clash') {
       const controls = page.locator('#' + id + '-controls')
@@ -65,7 +78,7 @@ test('Guide exposes the nine sections, illustrated tools and original controls',
       await expect(first).toHaveAttribute('id', start!)
     }
   }
-  await select(page, 'tools')
+  await select(page, 'tools', hasTouch)
 })
 
 test('All three walkthroughs return to the guide and search opens a power', async ({ page }) => {
@@ -101,6 +114,7 @@ test('All three walkthroughs return to the guide and search opens a power', asyn
 
 test('A direct link finds its page in the roster and survives language changes', async ({
   page,
+  hasTouch,
 }) => {
   await visit(page, '#clash-yokotani')
   const fighter = page.locator('#clash-yokotani')
@@ -110,7 +124,7 @@ test('A direct link finds its page in the roster and survives language changes',
   await expect(page).toHaveURL(/\/guide#clash-yokotani$/)
   await expect(page.locator('.guide-page.ready h1')).toHaveText('Explorer’s guide')
   await expect(fighter).toHaveJSProperty('open', true)
-  await select(page, 'nendex')
+  await select(page, 'nendex', hasTouch)
   await expect(page.locator('.gd-pager')).toContainText('of 36')
   await page.goBack()
   await expect(fighter).toHaveJSProperty('open', true)

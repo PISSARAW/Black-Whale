@@ -1,3 +1,4 @@
+import { replaceDocument } from './replaceDocument'
 import { canAct } from './fightActorState'
 import { freeDeviceHand, physicalHandsBusy } from './deviceHands'
 import { spendWritingSheet, writingPaperExists } from './bashoMaterials'
@@ -99,14 +100,4 @@ function drawDocument(state: FightState, side: FightSide): FightState {
   }
 }
 
-export function replaceDocument(state: FightState, entry: PreparedEntity): FightState {
-  return {
-    ...state,
-    battlefield: {
-      ...state.battlefield!,
-      entities: state.battlefield!.entities.map((current) =>
-        current.id === entry.id ? entry : current,
-      ),
-    },
-  }
-}
+export { replaceDocument } from './replaceDocument'

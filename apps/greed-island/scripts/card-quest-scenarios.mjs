@@ -1,5 +1,36 @@
 import assert from 'node:assert/strict'
 
+function verifyQuestJournal(progress, book) {
+  book.quests = progress.restoreQuests({
+    '019': { index: 1, due: 300, rewardKey: 10 },
+    '041': { index: 2, due: 300, journeys: ['invalid'] },
+    '079': { index: 2 },
+    '083': { index: 1, rewardKey: 12, journeys: ['return'] },
+    unknown: { index: 0 },
+  })
+  assert.deepEqual(book.quests, {
+    '019': { index: 1, due: 300 },
+    '041': { index: 2, journeys: [] },
+    '083': { index: 1, rewardKey: 12 },
+  })
+
+  const outbound = { from: '12', target: '18' }
+  progress.recordPilotJourney(book, '1039', outbound)
+  assert.deepEqual(book.quests['041'].journeys, [])
+  for (const followers of [1, 2])
+    progress.recordPilotJourney(book, '1039', { ...outbound, followers })
+  book.quests['041'].index = 3
+  progress.recordPilotJourney(book, '1009', { from: '18', target: '13' })
+  assert.deepEqual(book.quests['041'].journeys, ['accompanied', 'return'])
+
+  book.pending.push({ id: '079', key: 13 }, { id: '079', key: 14 })
+  progress.recordQuestPrize(book, '079', { kind: 'slots', key: 12 })
+  progress.recordQuestPrize(book, '079', { kind: 'contest', key: 13 })
+  assert.equal(book.quests['079'], undefined)
+  for (const key of [13, 14]) progress.recordQuestPrize(book, '079', { kind: 'slots', key })
+  assert.deepEqual(book.quests['079'], { index: 1, rewardKey: 13 })
+}
+
 export async function verifyCardQuests(load, server) {
   const { quests, questsById } = await load('quests/catalogue')
   const progress = await load('quests/progress')
@@ -13,6 +44,8 @@ export async function verifyCardQuests(load, server) {
   const { levy } = await load('spellAttacks')
   const { sectorEntries } = await server.ssrLoadModule('/src/lib/sectorAtlas.ts')
   const date = Date.UTC(2026, 11, 10, 12)
+
+  verifyQuestJournal(progress, createBook())
 
   const excluded = new Set(['000', '002', '017', '027', '043', '046', '053', '075', '084'])
   assert.deepEqual(

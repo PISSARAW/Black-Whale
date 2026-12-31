@@ -1,27 +1,22 @@
-import { canStartFighterAttack, startFighterAttack } from './fighterAttacks'
-import { hatsuSourceFor, triggerHatsu } from './hatsu'
-import { doorNenAvailable, DOOR_MOVE, DOOR_SETUP_AURA } from './voconteDoors'
+import { doorCanPrepare } from './doorAccess'
+import { startFighterAttack } from './fighterAttacks'
+import { witnessPreparedHatsu } from './hatsuWitness'
+import { hatsuSourceFor } from './hatsuAvailability'
+import { DOOR_MOVE } from './voconteDoors'
 import type { AuraAttackOptions } from './auraAttackAction'
-import type { ArcadeFighter, FightState } from './types'
-
-export function doorCanPrepare(fighter: ArcadeFighter): boolean {
-  return (
-    doorNenAvailable(fighter) &&
-    fighter.aura >= DOOR_SETUP_AURA &&
-    fighter.y === 0 &&
-    !fighter.attack &&
-    !fighter.chainJail &&
-    !fighter.drainingChain &&
-    canStartFighterAttack(fighter, 'light')
-  )
-}
+import type { FightState } from './types'
 
 export function performVoconteDoorAction(options: AuraAttackOptions): FightState | null {
   const { state, side, kind, moveId } = options
   const fighter = state[side]
   if (kind !== 'special' || hatsuSourceFor(fighter, moveId) !== 'voconte') return null
   if (state.phase !== 'fighting' || !doorCanPrepare(fighter)) return state
-  const witnessed = triggerHatsu(state, side, 'voconte')
+  const witnessed = witnessPreparedHatsu({
+    state,
+    side,
+    source: 'voconte',
+    moveId: state[side].attack?.moveId,
+  })
   const started = startFighterAttack({
     fighter: witnessed[side],
     kind: 'special',
@@ -43,6 +38,4 @@ export function performVoconteDoorAction(options: AuraAttackOptions): FightState
   }
 }
 
-export function voconteMoveResources(fighter: ArcadeFighter, moveId: string): boolean | null {
-  return hatsuSourceFor(fighter, moveId) === 'voconte' ? doorCanPrepare(fighter) : null
-}
+export { doorCanPrepare, voconteMoveResources } from './doorAccess'

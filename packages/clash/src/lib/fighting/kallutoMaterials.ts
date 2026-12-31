@@ -1,6 +1,7 @@
+import { createPaperKit } from './scenarioEquipment'
 import { freeDeviceHand } from './deviceHands'
 import { historicalMatterExists, historicalPartExists } from './historicalCopyLifetime'
-import { paperDolls } from './kallutoSurveillance'
+import { paperDolls } from './kallutoPaperOwners'
 import { availablePaperScatter } from './kallutoScatter'
 import { airbornePaperFragments } from './kallutoAirborne'
 import type { PaperCommand } from './kallutoPaperTypes'
@@ -32,29 +33,10 @@ declare module './preparationTypes' {
     paperKit?: PaperKit
   }
 }
-
-/** Physical duel inventory, never canonical ammunition quotas or Nen-created paper. */
-export function createPaperKit(sourceId: string): PaperKit {
-  return { sourceId, fan: true, markers: 12, salvos: 6, sheets: 6, serial: 0, integrity: 12 }
-}
 export function personalPaperKit(id: FighterId, facing: number): PaperKit | undefined {
   return id === 'kalluto'
     ? createPaperKit(`${facing === 1 ? 'player' : 'opponent'}:kalluto:kit`)
     : undefined
-}
-export function scenarioPaperKit(side: FightSide): PreparedEntity {
-  const id = `${side}:paper-kit`
-  return {
-    id,
-    kind: 'crate',
-    owner: side,
-    x: side === 'player' ? 26 : 74,
-    y: 0,
-    present: true,
-    material: 'real',
-    health: 12,
-    paperKit: createPaperKit(id),
-  }
 }
 
 export function existingPaperDoll(state: FightState, side: FightSide) {
@@ -115,3 +97,5 @@ export function issuePaperPart(
 function scatterFanReady(actor: ArcadeFighter): boolean {
   return Boolean(actor.paperKit?.fan && actor.paperKit.integrity > 0)
 }
+
+export { createPaperKit, scenarioPaperKit } from './scenarioEquipment'

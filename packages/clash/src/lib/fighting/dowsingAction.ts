@@ -4,7 +4,7 @@ export { dowsingAnswerText } from './dowsingAnswers'
 import { speakDeclaredFact } from './recordedStatements'
 import { observePersonalEncounters } from './personalEncounters'
 import { performDowsingVideo, videoDowsingFocus } from './dowsingVideo'
-import { triggerHatsuAction } from './hatsu'
+import { witnessPreparedHatsu } from './hatsuWitness'
 import { judgmentActionBreach } from './judgmentAction'
 import { speakPaperWords, voiceAvailable } from './kallutoListening'
 import { dowsingInquiry, dowsingReply, type DowsingInquiry } from './dowsingInterview'
@@ -54,7 +54,7 @@ function askDowsing(state: FightState, side: FightSide, inquiry: DowsingInquiry)
   const target = other(side)
   const spoken = speakPaperWords(state, side, inquiry.text)
   if (spoken.phase !== 'fighting') return spoken
-  const witnessed = triggerHatsuAction({
+  const witnessed = witnessPreparedHatsu({
     state: spoken,
     side,
     source: 'kurapika',

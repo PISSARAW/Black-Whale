@@ -1,3 +1,4 @@
+import { distance, MIN_SEPARATION, MOVE_SPEED, type TickContext } from './motion'
 import { followThrough } from './recoveryStep'
 import { resolveMovement, wallsNear } from '../tour/navigation'
 import type { Vec2 } from '@black-whale/scene-kit/tour/types'
@@ -6,11 +7,7 @@ import { advanceIntentDrive } from './intentDrive'
 import { advanceAirMovement } from './airMovement'
 import type { BodyZone, CombatAction, CombatSide, CombatState, FighterState, Impact } from './types'
 
-/** What a fighter needs to know about the world for one frame of the clock. */
-export interface TickContext {
-  dt: number
-  state: CombatState
-}
+export { distance, MIN_SEPARATION, MOVE_SPEED, type TickContext } from './motion'
 
 /**
  * The rules that apply to one fighter at a time: how aura is spent and
@@ -38,8 +35,6 @@ export const STRIKE_WINDUP = 0.62
 export const HATSU_COST = 18
 export const EVADE_COST = 4
 export const EVADE_DISTANCE = 1.4
-export const MOVE_SPEED = 3.6
-export const MIN_SEPARATION = 1
 export const SCORE_TO_WIN = 10
 
 export function advanceFighter(
@@ -301,8 +296,4 @@ export function clamp(value: number, minimum: number, maximum: number): number {
 export function normalise(vector: Vec2): Vec2 {
   const length = Math.hypot(vector[0], vector[1])
   return length > 1 ? [vector[0] / length, vector[1] / length] : vector
-}
-
-export function distance(a: Vec2, b: Vec2): number {
-  return Math.hypot(a[0] - b[0], a[1] - b[1])
 }

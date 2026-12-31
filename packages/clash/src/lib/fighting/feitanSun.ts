@@ -1,5 +1,5 @@
 import { categoryPower } from './nenCategories'
-import { recordFightDeath } from './fightDeaths'
+import { recordFightDeath } from './deathRecord'
 import { resolveFightOutcome } from './fightOutcome'
 import { hurtboxes } from './frameData'
 import { wakeHanzoBody } from './hanzoProjection'

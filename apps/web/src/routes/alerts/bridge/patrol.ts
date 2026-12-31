@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { traveller } from '../../community/scene/walker'
 import { radial } from '../../community/scene/art'
+import { bridgeFraming, isPortrait } from './framing'
 const { damp, clamp } = T.MathUtils
 const bounds = (v: T.Vector3) => {
   v.x = clamp(v.x, -7.3, 7.3)
@@ -56,7 +57,7 @@ export function patrol(scene: T.Scene, camera: T.PerspectiveCamera) {
     tilt = 0,
     zoom = 1,
     blend = 0
-  const mobile = () => camera.aspect < 0.86
+  const mobile = () => isPortrait(camera.aspect)
   const shoulder = () =>
     mobile() ? clamp(camera.aspect * 2.35, 0.86, 1.47) : clamp(camera.aspect * 1.38, 1.48, 2.13)
   function home(snap = false) {
@@ -104,7 +105,7 @@ export function patrol(scene: T.Scene, camera: T.PerspectiveCamera) {
     blend = damp(blend, Number(free), 6, dt)
   }
   function follow() {
-    const portrait = mobile()
+    const { portrait, pitch, fov } = bridgeFraming(camera.aspect)
     const dist = T.MathUtils.lerp(portrait ? 6.03 : 5.82, 3.98 * zoom, blend)
     const side = T.MathUtils.lerp(shoulder(), portrait ? 0.36 : 0.7, blend)
     const x = p.x + side * Math.cos(yaw) - dist * Math.sin(yaw)
@@ -117,9 +118,8 @@ export function patrol(scene: T.Scene, camera: T.PerspectiveCamera) {
     const close = camera.position.distanceToSquared(p) < 1.9 ** 2
     body.visible = shadow.visible = !close
     camera.rotation.order = 'YXZ'
-    camera.rotation.set(T.MathUtils.lerp(portrait ? -0.218 : -0.136, -0.26 - tilt, blend), -yaw, 0)
-    const base = portrait ? clamp(35 / camera.aspect, 54, 78) : clamp(66 / camera.aspect, 45, 56)
-    camera.fov = T.MathUtils.lerp(base, portrait ? 73 : 63, blend)
+    camera.rotation.set(T.MathUtils.lerp(pitch, -0.26 - tilt, blend), -yaw, 0)
+    camera.fov = T.MathUtils.lerp(fov, portrait ? 73 : 63, blend)
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
   }

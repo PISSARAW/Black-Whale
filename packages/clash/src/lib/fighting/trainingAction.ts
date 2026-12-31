@@ -1,6 +1,6 @@
 import { prepareCommandHands } from './commandHands'
 import { observeFightCommand } from './commandFeedback'
-import { performAuraAttack, performMove, performThrow } from './engine'
+import { performAuraAttack, performMove, performThrow } from './fightCommands'
 import { observeTrainingCommand } from './trainingHistory'
 import { EMPTY_INPUT, type FightInput, type FightSide, type FightState } from './types'
 import type { TrainingAction } from './trainingTypes'

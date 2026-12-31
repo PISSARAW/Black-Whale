@@ -1,6 +1,7 @@
 import { titleOf } from '../catalogue'
 import type { ObjectContext } from '../objects'
-import { materialForm, type Placement } from './stage'
+import { materialForm } from './materialForm'
+import type { Placement } from './stage'
 import { setProp } from './play'
 import type { FieldProp } from './state'
 

@@ -1,9 +1,8 @@
+import { chainRuleDeath } from './chainRuleDeath'
 import { littleEyeShotBusy } from './littleEyeCapture'
 import { dismissReturnedLoans } from './dolphinReturn'
-import { advanceDolphinLoanClocks } from './dolphinLoanFrame'
 import { finishBorrowedIllumi } from './illumiDolphinFinish'
 import { clearPaperTextures } from './paperTexture'
-import { mapPhysicalBodies } from './physicalBodyMap'
 import { stolenAuraActor, restoreStolenAura, dolphinSupplyAvailable } from './dolphinSupply'
 import { finishBorrowedBasho } from './bashoWard'
 import { judgmentActionBreach } from './judgmentAction'
@@ -17,23 +16,17 @@ import { illumiBodyFree } from './illumiState'
 import { finishBorrowedMary } from './bloodyMaryAi'
 import { controlledEntities, releasePreparedControl } from './preparationActions'
 import { healthPercent } from './health'
-import { CYCLOTRON_PUNCH } from './phinksCyclotron'
+import { CYCLOTRON_PUNCH } from './cyclotronRules'
 import { finishBorrowedPredator } from './predatorDolphin'
 import { canStartFighterAttack } from './fighterAttacks'
-import { recordFightDeath } from './fightDeaths'
+import { recordFightDeath } from './deathRecord'
 import { resolveFightOutcome } from './fightOutcome'
 import { canonicalTechniqueAllowed } from './techniqueContracts'
-import { moveById } from './movesets'
+import { moveById } from './moveCatalogue'
 import { releaseMachiThread } from './machiThread'
 import { dolphinMissingBattleBody } from './battleCantabileRules'
-import {
-  createKurapika,
-  chainsImmobilize,
-  EMPEROR_BLACKOUT_FRAMES,
-  EMPEROR_BLACKOUT_THRESHOLD,
-  kurapikaNenActive,
-  zetsuFighter,
-} from './kurapika'
+import { chainsImmobilize, kurapikaNenActive } from './kurapika'
+import { createKurapika } from './chainOwnership'
 import {
   dismissDolphinGum,
   dolphinCanUse,
@@ -66,79 +59,8 @@ export function toggleEmperorTime(state: FightState, side: FightSide): FightStat
   }
 }
 
-/** Every simulated frame, including hitstop and unconsciousness; never a render-frame clock. */
-export function advanceEmperorClock(state: FightState): FightState {
-  return advanceDolphinLoanClocks(mapPhysicalBodies(state, advanceEmperor))
-}
-
-function advanceEmperor(fighter: ArcadeFighter): ArcadeFighter {
-  const chain = fighter.kurapika
-  if (!chain) return fighter
-  if (fighter.health <= 0)
-    return { ...fighter, kurapika: { ...chain, emperorTime: false, continuousFrames: 0 } }
-  const blackoutFrames = Math.max(0, chain.blackoutFrames - 1)
-  const running = emperorRunning(fighter)
-  const continuousFrames = running && chain.blackoutFrames === 0 ? chain.continuousFrames + 1 : 0
-  const blackout = continuousFrames >= EMPEROR_BLACKOUT_THRESHOLD
-  const body = blackout || blackoutFrames > 0 ? unconsciousBody(fighter) : fighter
-  return {
-    ...body,
-    kurapika: {
-      ...chain,
-      emperorTime: running,
-      lifespanFrames: chain.lifespanFrames + Number(running),
-      continuousFrames: blackout ? 0 : continuousFrames,
-      blackoutFrames: blackout ? EMPEROR_BLACKOUT_FRAMES : blackoutFrames,
-    },
-  }
-}
-
-function emperorRunning(fighter: ArcadeFighter): boolean {
-  const chain = fighter.kurapika!
-  return (
-    chain.emperorTime &&
-    (kurapikaNenActive(fighter) ||
-      Boolean(chain.held?.loaded || chain.dolphinLoans?.length) ||
-      chain.blackoutFrames > 0)
-  )
-}
-
-function unconsciousBody(fighter: ArcadeFighter): ArcadeFighter {
-  return {
-    ...zetsuFighter(fighter),
-    attack: null,
-    bufferedAttack: null,
-    blocking: false,
-    motion: undefined,
-  }
-}
-
 function canToggleEmperor(state: FightState, fighter: ArcadeFighter): boolean {
   return state.phase === 'fighting' && fighter.id === 'kurapika' && canAct(fighter)
-}
-
-/** A Nen condition kills by its rule, independent of score format or remaining HP. */
-export function chainRuleDeath(state: FightState, side: FightSide): FightState {
-  const body = state[side]
-  const fighter = {
-    ...body,
-    health: 0,
-    attack: null,
-    bufferedAttack: null,
-    blocking: false,
-    kurapika:
-      body.kurapika && !body.judgmentChain ? { ...body.kurapika, vowBroken: true } : body.kurapika,
-  }
-  return resolveFightOutcome(
-    recordFightDeath(
-      { ...state, [side]: fighter },
-      {
-        victimSide: side,
-        killerSide: state[side].judgmentChain?.owner ?? null,
-        cause: state[side].judgmentChain ? 'judgment' : 'vow',
-      },
-    ),
-  )
 }
 
 export function resolveJudgmentDeaths(state: FightState): FightState {
@@ -379,3 +301,7 @@ function aiNeedsEmperor(state: FightState): boolean {
   if (held && !held.used) return true
   return healthPercent(state.opponent) < 70 || state.player.chainJail?.owner === 'opponent'
 }
+
+export { chainRuleDeath } from './chainRuleDeath'
+
+export { advanceEmperorClock } from './emperorClock'

@@ -1,6 +1,6 @@
 import { startField, type FieldState } from './effects/state'
 import { cardsByNumber, titleOf } from './catalogue'
-import type { QuestProgress } from './quests/progress'
+import type { QuestProgress } from './quests/steps'
 import type { Placement } from './effects/stage'
 import type { RivalLife } from './rivalCircuit'
 

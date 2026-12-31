@@ -1,6 +1,6 @@
 import { voluntaryNenAvailable } from './nenAccess'
 import { chrolloPageForMove } from './chrolloBook'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { musicPacifies, melodyRestrictsCombat } from './melodyRules'
 import { BATTLE_MOVES } from './battleCantabileTypes'
 import type { ArcadeFighter, AttackKind, FighterId } from './types'

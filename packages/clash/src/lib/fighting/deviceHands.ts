@@ -1,6 +1,6 @@
 import type { FightSide, FightState } from './types'
 import { physicalHandFunctional } from './bodyDamage'
-import { heldDocuments } from './paperDocuments'
+import { heldDocuments } from './paperOwnership'
 
 export type DeviceHand = 'left' | 'right'
 /** Pockets and swallowed transmitters do not occupy the hands. The open book occupies the right. */

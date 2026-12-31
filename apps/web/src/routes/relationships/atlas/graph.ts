@@ -1,7 +1,10 @@
-import { plan, lookupQuestion, excluded, type QueryPlan } from './queries'
-import { specific } from './relations'
+import { plan, lookupQuestion, type QueryPlan } from './queries'
 import type { Claim } from './review'
 import { foldSearch, searchWords } from '@black-whale/archive/search/text'
+
+export { matches, uncertain } from './relations'
+export { route } from './queries'
+
 export type Category =
   'object' | 'question' | 'person' | 'group' | 'place' | 'scene' | 'ability' | 'fact'
 export type RecordNode = {
@@ -51,24 +54,7 @@ export type Filter =
   | 'uncertain'
   | 'leader'
   | 'confirmed'
-export const uncertain = (s: Status) => ['disputed', 'inferred', 'reported'].includes(s)
-export function matches(hop: Hop, filter: Filter) {
-  const precise = specific(hop, filter)
-  if (precise !== undefined) return precise
-  const status = hop.edge.status
-  if (filter === 'official') return status === 'post'
-  if (filter === 'hidden') return ['secret', 'disputed', 'correction'].includes(status)
-  if (filter === 'uncertain') return uncertain(status) || status === 'correction'
-  if (filter === 'confirmed') return ['observed', 'post', 'correction', 'secret'].includes(status)
-  if (filter === 'leader')
-    return (
-      hop.node.kind === 'person' &&
-      /^(chef$|leader$|roi de|king of|présidente|chair|succession|kakin succession)/i.test(
-        hop.edge.label,
-      )
-    )
-  return filter === 'all' || hop.node.kind === filter
-}
+
 export function indexGraph(data: Atlas) {
   const nodes = new Map(data.nodes.map((n) => [n.id, n]))
   const links = new Map<string, Hop[]>()
@@ -93,25 +79,7 @@ export function indexGraph(data: Atlas) {
   return { nodes, links, index }
 }
 export type Graph = ReturnType<typeof indexGraph>
-// Traversing an event means shared evidence, not a personal alliance.
-export function route(
-  graph: Graph,
-  start: string,
-  options: { end: string; strict: boolean; from?: number; until?: number; omit?: string },
-) {
-  const seen = new Set([start])
-  const queue = [{ id: start, path: [] as Hop[] }]
-  for (const row of queue) {
-    if (row.id === options.end) return row.path
-    for (const hop of graph.links.get(row.id) ?? []) {
-      if (seen.has(hop.node.id)) continue
-      if (excluded(hop, options)) continue
-      seen.add(hop.node.id)
-      queue.push({ id: hop.node.id, path: [...row.path, hop] })
-    }
-  }
-  return null
-}
+
 function score(terms: string[], key: string, tokens: string[]) {
   if (terms.includes(key)) return 100
   if (terms.some((t) => t.startsWith(key))) return 80

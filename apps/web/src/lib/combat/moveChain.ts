@@ -1,3 +1,4 @@
+import { FRAME, LANE_METRE } from './motion'
 import { recoveryStep, type RecoveryStep } from './recoveryStep'
 import { tieredComboScale } from '@black-whale/clash/comboDamageScale'
 import { moveById } from '@black-whale/clash/movesets'
@@ -17,10 +18,8 @@ import {
   type Impact,
 } from './types'
 
-/** Clash frame data is authored at 60 fps; Arena counts seconds. */
-export const FRAME = 1 / 60
-/** One Clash lane unit in Arena metres: the scale Arena already uses for reach. */
-export const LANE_METRE = 0.2
+export { FRAME, LANE_METRE } from './motion'
+
 /** A press this early is kept and released when the running move lands. */
 export const CHAIN_BUFFER = 0.2
 

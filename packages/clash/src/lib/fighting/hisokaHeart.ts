@@ -1,5 +1,5 @@
 import { canAct } from './fightActorState'
-import { ownsBungeeGum } from './hisokaArsenal'
+import { ownsBungeeGum } from './bungeeAccess'
 import type { FightDeath } from './fightDeaths'
 import type { ArsenalInvocation, ArsenalOption } from './retrospectiveTypes'
 import type { FightSide, FightState } from './types'

@@ -1,6 +1,6 @@
 import { blinkyState, inBlinkyNozzle } from './blinky'
 import { forgetArenaVacuum } from './arenaVacuum'
-import { activePaperOwner } from './kallutoSurveillance'
+import { activePaperOwner } from './kallutoPaperOwners'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightProjectile, FightSide, FightState } from './types'
 

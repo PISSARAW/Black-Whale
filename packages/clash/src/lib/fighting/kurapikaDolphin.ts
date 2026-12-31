@@ -1,6 +1,6 @@
 import { borrowedMachiReattachmentBusy } from './machiReattachmentAccess'
 import { littleEyeShotBusy } from './littleEyeCapture'
-import { paperDolls } from './kallutoSurveillance'
+import { paperDolls } from './kallutoPaperOwners'
 import { paperControlBusy } from './kallutoScatter'
 import { chainAbilityGroup } from './chainAbilityGroup'
 import {
@@ -25,9 +25,10 @@ import { borrowedNeedleFaceBusy } from './illumiNeedleFaceClock'
 import { machiThreadForOwner } from './machiThread'
 import { outsideDuelAbility } from './outsideDuelAbility'
 import { preparedActionReady, controlledEntities } from './preparationActions'
-import { hatsuFor } from './hatsu/registry'
-import { cyclotronBusy } from './phinksCyclotron'
-import { canUseMovesetMove, moveById, movesetFor } from './movesets'
+import { hatsuTraits } from './hatsu/traits'
+import { cyclotronBusy } from './cyclotronRules'
+import { canUseMovesetMove } from './movesets'
+import { moveById, movesetFor } from './moveCatalogue'
 import type { StolenChainAbility } from './kurapika'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 
@@ -37,7 +38,7 @@ export function stealableChainMove(
   activeMoveId = fighter.attack?.moveId,
 ): string | null {
   if (fighter.stolenChainAbility || fighter.hatsuEffects.hatsuStolen > 0) return null
-  const hatsu = hatsuFor(fighter.id)
+  const hatsu = hatsuTraits(fighter.id)
   if (hatsu.stealableOutsideDuel) return hatsu.stealableOutsideDuel.id
   if (hatsu.martialOnly) return null
   return combatChainMove(fighter, activeMoveId)

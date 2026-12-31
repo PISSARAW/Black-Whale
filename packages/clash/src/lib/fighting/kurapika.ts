@@ -1,3 +1,4 @@
+import { chainAbilitySealed } from './chainOwnership'
 import { equippedDolphin, loanCarrier } from './dolphinBorrowing'
 import { stolenAuraActor } from './dolphinSupply'
 import { judgmentForbidsNen } from './judgmentRules'
@@ -6,7 +7,6 @@ export { chainAbilityGroup } from './chainAbilityGroup'
 import { voluntaryNenAvailable } from './nenAccess'
 import { abilityCategoryEfficiency } from './nenCategories'
 import { transitionNen } from '@black-whale/nen-engine'
-import { outsideDuelAbility } from './outsideDuelAbility'
 import { dolphinMissingBattleBody } from './battleCantabileRules'
 import { requestsZetsu } from './fightInputTypes'
 import type { ArcadeFighter, FightInput, FightSide, FighterId } from './types'
@@ -42,16 +42,6 @@ export const EMPEROR_BLACKOUT_THRESHOLD = 3 * 60 * 60 * 60
 export const EMPEROR_BLACKOUT_FRAMES = 9 * 60 * 60 * 60
 export const STEAL_DRAIN_PER_SECOND = 40
 export const STEAL_TETHER_RANGE = 24
-
-export function createKurapika(): KurapikaState {
-  return {
-    emperorTime: false,
-    lifespanFrames: 0,
-    continuousFrames: 0,
-    blackoutFrames: 0,
-    held: null,
-  }
-}
 
 export function kurapikaNenActive(fighter: ArcadeFighter): boolean {
   return voluntaryNenAvailable(fighter)
@@ -97,32 +87,6 @@ export function kurapikaEfficiency(
   category: 'enhancer' | 'emitter',
 ): number {
   return abilityCategoryEfficiency(fighter, category)
-}
-
-export function chainAbilitySealed(fighter: ArcadeFighter, moveId?: string): boolean {
-  const selected = moveId ?? `${fighter.id}:neutralSpecial`
-  if (borrowedChainChannel(fighter, selected)) return false
-  if (
-    fighter.skillHunterStolen?.some(
-      (entry) => chainAbilityGroup(entry.moveId) === chainAbilityGroup(selected),
-    )
-  )
-    return true
-  const stolen = fighter.stolenChainAbility
-  if (!stolen) return false
-  if (outsideDuelAbility(stolen.moveId)) return selected === stolen.moveId
-  if (!/:(neutralSpecial|forwardSpecial|downSpecial|backSpecial|finisher)$/.test(selected))
-    return false
-  return chainAbilityGroup(stolen.moveId) === chainAbilityGroup(selected)
-}
-
-function borrowedChainChannel(fighter: ArcadeFighter, selected: string): boolean {
-  const held = fighter.kurapika?.held
-  return Boolean(
-    fighter.dolphinExecution &&
-    held &&
-    chainAbilityGroup(held.moveId) === chainAbilityGroup(selected),
-  )
 }
 
 export function zetsuFighter(fighter: ArcadeFighter): ArcadeFighter {
@@ -200,3 +164,5 @@ function judgmentNenInput(fighter: ArcadeFighter, input: FightInput): boolean {
     input.focusFeet,
   ].some(Boolean)
 }
+
+export { createKurapika, chainAbilitySealed } from './chainOwnership'

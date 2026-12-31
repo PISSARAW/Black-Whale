@@ -2,7 +2,7 @@ import { teamWorldEngaged } from './teams/commitments'
 import { anyPaperTextureBusy } from './paperTexture'
 import { illumiRelaySignature } from './illumiDisguiseClock'
 import { anyCopiedNeedleFaceBusy } from './illumiNeedleFaceClock'
-import { createFightState } from './fightState'
+import { createFightState } from './initialFightState'
 import { canMove } from './fightActorState'
 import { motionOf } from './fighterMovement'
 import { replayChecksum } from './clashReplayCodec'
@@ -204,20 +204,6 @@ function relayBodyFree(actor: ArcadeFighter) {
 export function atTeamGate(state: FightState, side: FightSide): boolean {
   return side === 'player' ? state[side].x <= 10 : state[side].x >= 90
 }
-export function teamEntry(actor: ArcadeFighter, side: FightSide): ArcadeFighter {
-  return {
-    ...structuredClone(actor),
-    x: side === 'player' ? 7 : 93,
-    y: 0,
-    velocityY: 0,
-    facing: side === 'player' ? 1 : -1,
-    pose: 'idle',
-    motion: undefined,
-    bufferedAttack: null,
-    blocking: false,
-    guardFrames: 0,
-  }
-}
 
 function gumBusy(state: FightState) {
   return (
@@ -229,3 +215,5 @@ function gumBusy(state: FightState) {
 function wardBusy(actor: FightState['player']) {
   return (actor.bashoWard?.remainingFrames ?? 0) > 0
 }
+
+export { teamEntry } from './teamEntry'

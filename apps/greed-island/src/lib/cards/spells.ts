@@ -1,4 +1,4 @@
-import { recordPilotJourney } from './quests/progress'
+import { recordPilotJourney } from './quests/journal'
 import { presentSpell } from './effects/spellManifestations'
 import { belowLimit, cardPage, count, owned, removeCopy } from './book'
 import { acceptsRecycle, cardsByNumber, catalogue, imposed, titleOf } from './catalogue'

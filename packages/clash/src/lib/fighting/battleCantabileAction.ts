@@ -1,6 +1,6 @@
 import { bonolenovHasSpear } from './bonolenovArmedProfile'
 import { selectedBattleModel } from './metamorphosenModels'
-import { triggerHatsu } from './hatsu'
+import { witnessPreparedHatsu } from './hatsuWitness'
 import { freeCombatBody } from './fightActorState'
 import {
   BATTLE_COST,
@@ -85,7 +85,12 @@ function beginBattlePiece(options: {
   const battle = fighter.battleCantabile ?? emptyBattleCantabile()
   const model = selectedBattleModel(state, side)
   const total = BATTLE_DANCE_FRAMES[piece]
-  const witnessed = triggerHatsu(state, side, 'bonolenov')
+  const witnessed = witnessPreparedHatsu({
+    state,
+    side,
+    source: 'bonolenov',
+    moveId: state[side].attack?.moveId,
+  })
   return {
     ...witnessed,
     [side]: {

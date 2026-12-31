@@ -1,28 +1,19 @@
+import { retainedSoulBowReady } from './soulBowAccess'
 import { canAct } from './fightActorState'
 import { startFighterAttack } from './fighterAttacks'
 import { hatsuFor } from './hatsu/registry'
 import { voluntaryNenAvailable } from './nenAccess'
-import { chainAbilitySealed } from './kurapika'
-import { moveById } from './movesets'
+import { chainAbilitySealed } from './chainOwnership'
+import { moveById } from './moveCatalogue'
 import { readyCohort } from './preparationWorld'
 import { COHORT_WILL_FRAMES } from './preparationTuning'
 import { halkenburgMode } from './halkenburgSoulTypes'
 import { futureAcceptsMove } from './parallelFutureAbility'
 import { judgmentForbidsNen } from './judgmentRules'
-import { chainRuleDeath } from './kurapikaActions'
+import { chainRuleDeath } from './chainRuleDeath'
 import { traceArsenal } from './arsenalTrace'
 import type { ArsenalInvocation, ArsenalOption } from './retrospectiveTypes'
 import type { ArcadeFighter, FightSide, FightState } from './types'
-
-/** His own bow follows Halkenburg's mind. This never unlocks another body's personal Hatsu. */
-export function retainedSoulBowReady(actor: ArcadeFighter): boolean {
-  return (
-    Boolean(actor.halkForeignMind && actor.halkSoul?.mind?.identity === 'halkenburg') &&
-    !actor.halkSoulSleep &&
-    voluntaryNenAvailable(actor, { requireHatsu: false }) &&
-    !chainAbilitySealed(actor, 'halkenburg:neutralSpecial')
-  )
-}
 export function performSoulBow({ state, side, command }: ArsenalInvocation): FightState {
   const actor = state[side],
     move = moveById('halkenburg:neutralSpecial')!
@@ -108,3 +99,5 @@ function soulBowOption(
       'His own bow follows his mind. Same aura cost, shared will, present consenting cohort, vulnerable startup and real arrow. Low aim can hit a lying body without homing. No host Hatsu is acquired.',
   }
 }
+
+export { retainedSoulBowReady } from './soulBowAccess'

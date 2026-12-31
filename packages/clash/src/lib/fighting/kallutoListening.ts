@@ -1,3 +1,4 @@
+import { voiceAvailable } from './speechAccess'
 import { interruptEnForSpeech } from './en/interruptions'
 import { captureLittleEyeSpeech } from './littleEyeSenses'
 import { captureSecretWindowSpeech } from './secretWindowSpeech'
@@ -12,17 +13,11 @@ import {
   recipientHears,
   recordHeardWords,
 } from './fightSpeechRecipient'
-import { canSpeak } from './saiyuSenses'
-import { projectionPreparing } from './hanzoProjection'
-import { capturePaperDollSpeech, paperOwnerListening } from './kallutoSpeech'
-import { activePaperOwner } from './kallutoSurveillance'
-import type { ArcadeFighter, FightSide, FightState } from './types'
+import { capturePaperDollSpeech } from './kallutoSpeech'
+import type { FightSide, FightState } from './types'
 
 /** Only the radius of a voice near the marked person is tuned; no invented remote-link range. */
 export { PAPER_VOICE_RANGE } from './kallutoSpeech'
-export function paperListening(state: FightState, owner: FightSide): boolean {
-  return paperOwnerListening(state, activePaperOwner(state, owner))
-}
 
 /** A real utterance, supplied by T/V or Talk. No thoughts, aura values or silent inputs are relayed. */
 export function speakPaperWords(
@@ -56,37 +51,10 @@ function declaredMessage(message: string | SpokenMessage, text: string): SpokenM
   return typeof message === 'string' ? { text } : { ...message, text }
 }
 
-export function voiceAvailable(state: FightState, speaker: FightSide): boolean {
-  const fighter = state[speaker]
-  return (
-    state.phase === 'fighting' &&
-    !state.catsName &&
-    canSpeak(fighter) &&
-    !projectionPreparing(fighter) &&
-    !fighter.arsenalSleep &&
-    !fighter.needlePuppet &&
-    !fighter.blackVoiceControl?.active &&
-    voluntarySpeechMind(fighter)
-  )
-}
-
 function normalizeSpokenWords(message: string | SpokenMessage) {
   return typeof message === 'string'
     ? { text: message.trim(), target: undefined, intent: undefined }
     : { text: message.text.trim(), target: message.recipient, intent: message.statementIntent }
 }
 
-function voluntarySpeechMind(fighter: ArcadeFighter): boolean {
-  return (
-    !speechBlackout(fighter) &&
-    ![
-      fighter.hatsuEffects.manipulatedFrames,
-      fighter.hatsuEffects.possessedFrames,
-      fighter.hatsuEffects.momozeFrames,
-    ].some((frames) => frames > 0)
-  )
-}
-
-function speechBlackout(fighter: ArcadeFighter): boolean {
-  return Boolean(fighter.kurapika?.blackoutFrames || fighter.dolphinLoan?.blackoutFrames)
-}
+export { paperListening, voiceAvailable } from './speechAccess'

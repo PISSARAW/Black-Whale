@@ -1,6 +1,6 @@
 import { illumiSoundTransitions } from '../illumiAudio'
 import type { FightSide, FightState, FighterHatsuEffects } from '../types'
-import { fighterEvent, type FightSoundEvent } from './events'
+import { fighterEvent, type FightSoundEvent } from './soundEvent'
 import { battleMusicEvents } from './battleCantabile'
 
 /** Sustained techniques announce their actual state transition, including utility moves. */

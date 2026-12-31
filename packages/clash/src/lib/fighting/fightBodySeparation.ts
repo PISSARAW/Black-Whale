@@ -1,5 +1,5 @@
-import { Box3, type Mesh, type Object3D } from 'three'
-import { humanAnimationRig } from '@black-whale/scene-kit/tour/humanAnimation'
+import { coreBoxes } from './bodySurfaceBounds'
+import type { Object3D } from 'three'
 import { fighterAnchored } from './fighterAnchors'
 import { createSeparationSupport } from './fightSeparationSupport'
 import { fightPhysicalProfile } from './fightPhysicalProfile'
@@ -77,21 +77,6 @@ function coreOverlap(a: Object3D, b: Object3D, direction: number): number {
   return Math.max(0, overlap)
 }
 
-export function coreBoxes(figure: Object3D): Box3[] {
-  const human = humanAnimationRig(figure)
-  if (!human) return []
-  return [human.torso, human.pelvis, human.head.children[0]].map(bodySurfaceBox)
-}
-
-/** Ignore aura, clothes attachments and held props when measuring an anatomical surface. */
-export function bodySurfaceBox(part: Object3D): Box3 {
-  const mesh = part as Mesh
-  mesh.updateWorldMatrix(true, false)
-  if (!mesh.geometry) return new Box3().setFromObject(part)
-  if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
-  return mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld)
-}
-
 function displaceCores(roots: Record<FightSide, Object3D>, state: FightState, distance: number) {
   const share = separationShare(state)
   const shifts = { player: -distance * share, opponent: distance * (1 - share) }
@@ -135,3 +120,5 @@ function makeSupports() {
 function fixedBody(fighter: ArcadeFighter): boolean {
   return fighterAnchored(fighter) || fighter.x <= 7 || fighter.x >= 93
 }
+
+export { coreBoxes, bodySurfaceBox } from './bodySurfaceBounds'

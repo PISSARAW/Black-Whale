@@ -1,17 +1,11 @@
-import { cleanFortuneInk } from './ghostwriterInk'
+import { paperTextureLive } from './paperSurface'
 import { newGumSource, sameGumSource, type GumSource } from './bungeeSource'
-import { textureOriginAvailable, createTextureSurprise } from './hisokaTextureOrigin'
+import { createTextureSurprise } from './hisokaTextureOrigin'
 import { physicalBodyKey } from './fightBodyIdentity'
-import { dolphinBody } from './dolphinBodies'
 import { equippedDolphin } from './dolphinBorrowing'
 import { showDocument } from './paperDocumentReading'
-import {
-  documentById,
-  documentExists,
-  paperBodyRef,
-  samePaperBody,
-  touchesDocument,
-} from './paperDocuments'
+import { documentById, touchesDocument } from './paperDocuments'
+import { paperBodyRef, samePaperBody } from './paperOwnership'
 import { DOCUMENT_TEXT_LENGTH, type PaperTexture } from './paperDocumentTypes'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightSide, FightState } from './types'
@@ -87,24 +81,6 @@ function applyPaperTexture(state: FightState, side: FightSide): FightState {
     : applied
 }
 
-export function paperTextureLive(
-  state: FightState,
-  entry: PreparedEntity,
-  layer: PaperTexture,
-): boolean {
-  if (!documentExists(state, entry)) return false
-  const actor = dolphinBody(state, layer.owner)
-  return Boolean(actor && textureOriginAvailable(state, { actor, source: layer }))
-}
-
-export function displayedDocumentText(state: FightState, entry: PreparedEntity): string {
-  const paper = cleanFortuneInk(state, entry).document
-  if (!paper) return ''
-  if (paper.appearanceText !== undefined) return paper.appearanceText
-  const layers = (paper.textures ?? []).filter((layer) => paperTextureLive(state, entry, layer))
-  return layers.at(-1)?.text ?? paper.text
-}
-
 export function advancePaperTextures(state: FightState): FightState {
   const field = state.battlefield
   if (!field) return state
@@ -176,3 +152,5 @@ export function anyPaperTextureBusy(state: FightState): boolean {
     ),
   )
 }
+
+export { paperTextureLive, displayedDocumentText } from './paperSurface'

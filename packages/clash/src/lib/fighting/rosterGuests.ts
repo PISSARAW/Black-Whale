@@ -1,5 +1,5 @@
 import { FIGHTING_ROSTER } from './roster'
-import { createFightState } from './fightState'
+import { createFightState } from './initialFightState'
 import { resolveFightOutcome } from './fightOutcome'
 import type { ArcadeFighter, FightSide, FightState, FighterId } from './types'
 

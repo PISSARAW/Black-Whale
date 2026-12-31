@@ -1,5 +1,5 @@
 import { ownedPaperScatters } from './kallutoScatter'
-import { activePaperOwner } from './kallutoSurveillance'
+import { activePaperOwner } from './kallutoPaperOwners'
 import { historicalPartExists } from './historicalCopyLifetime'
 import { createPaperShot } from './kallutoPaperShot'
 import { commitPaperScatter } from './kallutoScatterFlight'

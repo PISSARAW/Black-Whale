@@ -1,5 +1,5 @@
 import type { FighterMove } from './movesetTypes'
-import { canStartFighterAttack } from './fighterAttacks'
+import { canPrepareLightAttack } from './attackReadiness'
 import { illumiAvailable, ownsIllumiNeedles, illumiMove } from './illumiAccess'
 import { illumiBodyFree, type NeedleOrder } from './illumiState'
 import { hasIllumiNeedles } from './illumiEquipment'
@@ -23,7 +23,7 @@ export function illumiStayReady(state: FightState, side: FightSide): boolean | n
     illumiAvailable(fighter) &&
     illumiBodyFree(fighter) &&
     !fighter.attack &&
-    canStartFighterAttack(fighter, 'light')
+    canPrepareLightAttack(fighter)
   )
 }
 

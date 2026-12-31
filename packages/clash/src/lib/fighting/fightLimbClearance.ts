@@ -1,5 +1,5 @@
 import { Vector3, type Box3, type Object3D } from 'three'
-import { coreBoxes, bodySurfaceBox } from './fightBodySeparation'
+import { coreBoxes, bodySurfaceBox } from './bodySurfaceBounds'
 import { fightStrikeLimb } from './fightStrikeLimb'
 import { reachLimb } from './fightLimbReach'
 import type { FightRig } from './fightRig'

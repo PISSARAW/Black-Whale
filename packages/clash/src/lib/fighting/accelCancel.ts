@@ -1,6 +1,6 @@
 import { cancelGrammarFor } from './duelComboProfiles'
 import { accelTargets } from './duelComboGrammar'
-import { moveById } from './movesets'
+import { moveById } from './moveCatalogue'
 import type { FighterMove } from './movesetTypes'
 import type { CancelGrammar } from './duelComboTypes'
 import type { ArcadeFighter, MoveSlot } from './types'

@@ -1,7 +1,7 @@
-import { machiMaterialHolds } from './machiMaterial'
+import { machiMaterialHolds } from './machiThreadStrength'
 import { voluntaryNenAvailable } from './nenAccess'
 import { chrolloHasActivePage } from './chrolloBook'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 
 export interface MachiThread {

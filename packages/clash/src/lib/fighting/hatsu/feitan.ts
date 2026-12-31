@@ -1,3 +1,4 @@
+import { HATSU_SOURCES } from './traits'
 import { advanceUmbrellaFeints } from '../feitanUmbrella'
 import { attackData } from '../frameData'
 import { feitanMoveAvailable, feitanNenActive, painPackerAction } from '../feitanPain'
@@ -7,7 +8,7 @@ import { unchangedImpact, unchangedTrigger, type FighterHatsu } from './contract
 
 export const feitanHatsu: FighterHatsu = {
   id: 'feitan',
-  sourceFor: (fighter, moveId) => (painPackerAction(fighter, moveId) ? 'feitan' : null),
+  sourceFor: HATSU_SOURCES.feitan,
   onTrigger: unchangedTrigger,
   onImpact: unchangedImpact,
   onFrame: advancePainPacker,

@@ -1,9 +1,9 @@
+import { newGumSource, sameGumSource } from './bungeeSource'
 import { voluntaryNenAvailable } from './nenAccess'
 import { chrolloHasActivePage, chrolloPageForMove } from './chrolloBook'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { hasIllumiNeedles } from './illumiEquipment'
 import { illumiBodyFree, ILLUMI_IMPLANT } from './illumiState'
-import { illumiDisguiseAvailable } from './illumiDisguise'
 import type { ArcadeFighter } from './types'
 
 export function illumiNenActive(fighter: ArcadeFighter): boolean {
@@ -41,4 +41,21 @@ export function illumiResources(fighter: ArcadeFighter, moveId?: string): boolea
   const available =
     moveId === 'illumi:backSpecial' ? illumiDisguiseAvailable(fighter) : illumiAvailable(fighter)
   return illumiBodyFree(fighter) && available
+}
+
+export function illumiDisguiseAvailable(actor: ArcadeFighter): boolean {
+  if (actor.needleFace?.reshaping) return false
+  if (actor.illumiDisguisePins && !actor.illumi?.disguised) return false
+  if (!illumiNenActive(actor) || !ownsIllumiNeedles(actor)) return false
+  if (!faceApplicationScope(actor)) return false
+  return actor.illumiDisguisePlan === 'unpinned-hisoka' || hasIllumiNeedles(actor)
+}
+
+function faceApplicationScope(actor: ArcadeFighter): boolean {
+  const current = actor.illumi
+  return (
+    !current?.disguised ||
+    !current.disguiseOrigin ||
+    sameGumSource(current.disguiseOrigin, newGumSource(actor))
+  )
 }

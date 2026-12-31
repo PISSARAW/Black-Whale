@@ -1,4 +1,4 @@
-import { expect, test, type Page } from 'playwright/test'
+import { expect, test, type Locator, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 
@@ -19,16 +19,28 @@ async function choose(page: Page, name: string) {
   await expect(page.locator('.choose')).toContainText(name)
 }
 
-async function pinch(page: Page) {
-  const session = await page.context().newCDPSession(page)
-  const points = (gap: number) => [
-    { x: 195 - gap, y: 448, id: 0 },
-    { x: 195 + gap, y: 448, id: 1 },
-  ]
-  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points(42) })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(80) })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await session.detach()
+async function pinch(canvas: Locator) {
+  // Playwright's touchscreen API supports single taps only.
+  await canvas.evaluate((surface) => {
+    const { x, y, width, height } = surface.getBoundingClientRect()
+    const points = (gap: number) =>
+      [-gap, gap].map((dx, identifier) => ({
+        identifier,
+        target: surface,
+        clientX: x + width / 2 + dx,
+        clientY: y + height / 2,
+      }))
+    const gesture = (type: string, touches: TouchInit[], changedTouches = touches) =>
+      surface.dispatchEvent(
+        Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+          touches,
+          changedTouches,
+        }),
+      )
+    gesture('touchstart', points(42))
+    gesture('touchmove', points(80))
+    gesture('touchend', [], points(80))
+  })
 }
 
 test.beforeEach(async ({ page }) => {
@@ -43,7 +55,7 @@ test('camera zoom, arrows, idle controls and saved preferences', async ({ page, 
   const exit = page.locator('.directions .exit').first()
   await expect(exit).toBeVisible()
   await expect(exit).toHaveAccessibleName(/\d+ m$/)
-  if (isMobile) await pinch(page)
+  if (isMobile) await pinch(canvas)
   else {
     await page.mouse.move(640, 500)
     await expect(page.locator('.destination-ring')).toBeVisible()

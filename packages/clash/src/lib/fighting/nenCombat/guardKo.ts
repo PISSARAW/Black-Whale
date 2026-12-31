@@ -1,6 +1,6 @@
 import { transitionNen } from '@black-whale/nen-engine'
 import { voluntaryNenAvailable } from '../nenAccess'
-import { shuObject } from '../nenAdvanced'
+import { shuObject } from '../shuEquipment'
 import type { ArcadeFighter, FightInput, FightNenZone } from '../types'
 import { prepareDefensiveKo } from '../nenTransfer'
 declare module '../types' {

@@ -1,4 +1,4 @@
-import { gyoSight } from './nenPerception'
+import { gyoSight } from './nenCombat/sight'
 import { newGumSource, type GumSource } from './bungeeSource'
 import {
   fallingGumObject,

@@ -1,6 +1,6 @@
 import { personDolphinAwake } from './dolphinPeopleState'
 import { changeDolphinPerson } from './dolphinRecipients'
-import { animalPictures } from './littleEyeSenses'
+import { animalPictures } from './littleEyeVision'
 import { liveEntity } from './preparationWorld'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightSide, FightState } from './types'

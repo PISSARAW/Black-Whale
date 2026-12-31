@@ -1,4 +1,4 @@
-import { arenaObjects } from './arenaActions'
+import { arenaObjects } from './arenaObjects'
 import { blinkyState } from './blinky'
 import { updateEntity } from './preparationWorld'
 import type { PreparedEntity } from './preparationTypes'

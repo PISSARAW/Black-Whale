@@ -2,6 +2,7 @@ import * as T from 'three'
 import type { WardrobeActor as Actor } from './wardrobeActor'
 import {
   base,
+  cloth,
   hairCap,
   limbs,
   locks,
@@ -13,11 +14,7 @@ import {
   volume,
 } from './foundingWardrobeDetails'
 
-export type Ring = readonly [y: number, width: number, depth: number]
-
-export type Paint = T.MeshLambertMaterial
-
-export const cloth = (color: number) => new T.MeshLambertMaterial({ color })
+export { cloth, type Paint, type Ring } from './foundingWardrobeDetails'
 
 export function founderWardrobe(model: Actor, id: string, silhouette = true) {
   base(model)

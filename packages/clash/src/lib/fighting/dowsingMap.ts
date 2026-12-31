@@ -3,7 +3,7 @@ import { documentById } from './paperDocuments'
 import { dowsingBodyReady, dowsingHandReady, ownsDowsing } from './dowsingRules'
 import { mappedBody, pointOnArenaMap, knownMapSubjects } from './dowsingMapBody'
 import { judgmentActionBreach } from './judgmentAction'
-import { triggerHatsuAction } from './hatsu'
+import { witnessPreparedHatsu } from './hatsuWitness'
 import { sameGumSource, type GumSource } from './bungeeSource'
 import { DOWSING_COST, DOWSING_MOVE } from './dowsingTypes'
 import { DOWSING_MAP_FRAMES, type DowsingMapSearch } from './dowsingMapTypes'
@@ -27,7 +27,7 @@ export function performMapDowsing(state: FightState, side: FightSide, key?: stri
     auraCharged: false,
   })
   if (breach) return breach
-  const witnessed = triggerHatsuAction({ state, side, source: 'kurapika', moveId: DOWSING_MOVE })
+  const witnessed = witnessPreparedHatsu({ state, side, source: 'kurapika', moveId: DOWSING_MOVE })
   return {
     ...witnessed,
     [side]: {

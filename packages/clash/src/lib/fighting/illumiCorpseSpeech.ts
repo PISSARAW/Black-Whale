@@ -1,4 +1,5 @@
-import { paperListening, PAPER_VOICE_RANGE } from './kallutoListening'
+import { PAPER_VOICE_RANGE } from './kallutoSpeech'
+import { paperListening } from './speechAccess'
 import { paperState } from './kallutoPaper'
 import { senseDeprived } from './saiyuSenses'
 import type { PreparedEntity } from './preparationTypes'

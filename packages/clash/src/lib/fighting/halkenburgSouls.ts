@@ -1,11 +1,14 @@
 import { reconcileCanonicalHalkenburgExchange } from './halkenburgCanonicalExchange'
-import { collectSoulBodies, promoteCohortBody, routeSoulBodies } from './halkenburgSoulBodies'
-import { controlledSoulKey, soulBodyKey } from './halkenburgSoulTypes'
+import {
+  collectSoulBodies,
+  promoteCohortBody,
+  routeSoulBodies,
+  type SoulBodyRecord,
+} from './halkenburgSoulBodies'
+import { controlledSoulKey, soulBodyKey, type HalkenburgSoulLink } from './halkenburgSoulTypes'
 import { exchangeSoulMinds, settleSoulGraph } from './halkenburgSoulGraph'
-import { interruptSoulTeamRelays, syncSoulTeamSeats } from './halkenburgSoulTeams'
+import { interruptSoulTeamRelays, syncSoulTeamSeats } from './soulTeamSeats'
 import { readyCohort, updateEntity } from './preparationWorld'
-import type { SoulBodyRecord } from './halkenburgSoulBodies'
-import type { HalkenburgSoulLink } from './halkenburgSoulTypes'
 import type { ProjectileHit } from './projectiles'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 

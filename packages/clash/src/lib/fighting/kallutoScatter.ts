@@ -1,6 +1,6 @@
 import { historicalPartExists } from './historicalCopyLifetime'
 import { storedPaperScatters } from './kallutoStoredPaper'
-import { activePaperOwner } from './kallutoSurveillance'
+import { activePaperOwner } from './kallutoPaperOwners'
 import type { DolphinBodyRef } from './dolphinLoanTypes'
 import type { PaperPart } from './kallutoMaterials'
 import type { PreparedEntity } from './preparationTypes'

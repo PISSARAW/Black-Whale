@@ -1,4 +1,4 @@
-import { fighterEvent, type FightSoundEvent } from './events'
+import { fighterEvent, type FightSoundEvent } from './soundEvent'
 import type { FightSide, FightState } from '../types'
 
 export function battleMusicEvents(

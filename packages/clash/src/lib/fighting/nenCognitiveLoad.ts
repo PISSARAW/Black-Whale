@@ -1,5 +1,5 @@
-import { hatsuSourceFor } from './hatsu'
-import { paperDolls } from './kallutoSurveillance'
+import { hatsuSourceFor } from './hatsuAvailability'
+import { paperDolls } from './kallutoPaperOwners'
 import { nenMasteryProfile } from './nenMastery'
 import type { AttackKind, FightSide, FightState } from './types'
 

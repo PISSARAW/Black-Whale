@@ -1,4 +1,4 @@
-import { moveById } from './movesets'
+import { moveById } from './moveCatalogue'
 import { KNOCKDOWN_KNOCKBACK, moveFinishesGroundedImpact } from './knockdownRules'
 import type { ArcadeFighter } from './types'
 

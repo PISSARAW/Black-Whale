@@ -1,3 +1,4 @@
+import { dolphinLenderReady } from './dolphinLender'
 import { lendDolphinToPerson } from './dolphinPeopleAction'
 import type { StolenChainAbility } from './kurapika'
 import { withLoanCarrier } from './dolphinBorrowing'
@@ -17,21 +18,6 @@ export function dolphinCanLend(state: FightState, side: FightSide, target: Voice
   if (!historicalHandsReady(state, side, ['right'])) return false
   const caster = state[side]
   return Math.hypot(target.x - caster.x, target.y - caster.y) <= INJECTION_REACH
-}
-export function dolphinLenderReady(state: FightState, side: FightSide): boolean {
-  const caster = state[side]
-  const chain = caster.kurapika
-  if (!chain) return false
-  const held = chain.held
-  return Boolean(
-    held?.loaded &&
-    !held.used &&
-    !caster.dolphinLoan &&
-    !chain.dolphinLoans?.length &&
-    chain!.emperorTime &&
-    canAct(caster) &&
-    !caster.attack,
-  )
 }
 function recipientReady(target: VoiceTarget): boolean {
   return Boolean(
@@ -132,3 +118,5 @@ function recipientCanCommand(state: FightState, side: FightSide): boolean {
   })
   return ready
 }
+
+export { dolphinLenderReady } from './dolphinLender'

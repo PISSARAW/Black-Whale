@@ -1,10 +1,9 @@
-import { arenaObjects } from './arenaActions'
+import { arenaObjects } from './arenaObjects'
 import { collideArenaBodies } from './arenaSimulation'
 import { canAct } from './fightActorState'
 import { updateEntity } from './preparationWorld'
 import { gumAnchorNenAvailable } from './gumObjectAnchorAccess'
-import { gumObjectAnchors, gumObjectAnchorTarget } from './gumObjectAnchors'
-import type { GumObjectAnchor } from './gumObjectAnchors'
+import { gumObjectAnchors, gumObjectAnchorTarget, type GumObjectAnchor } from './gumObjectAnchors'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightSide, FightState } from './types'
 

@@ -1,7 +1,7 @@
 import { planting } from './planting'
 import type { City } from '../urban/city'
 import { node, type Home } from './metres'
-import { prism, type Solid } from './scene'
+import { prism, type Solid } from './solids'
 import { hash } from '../nature/field'
 
 export function roof(h: Home, height: number, solids: Solid[]) {

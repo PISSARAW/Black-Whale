@@ -58,3 +58,18 @@ export function illumiBodyFree(fighter: ArcadeFighter): boolean {
     !illumiPreparing(fighter)
   )
 }
+
+export function clearIllumiFace(actor: ArcadeFighter): ArcadeFighter {
+  if (!actor.illumi) return actor
+  return {
+    ...actor,
+    illumi: {
+      ...illumiState(actor),
+      disguised: false,
+      preparation: 0,
+      anchor: undefined,
+      disguiseOrigin: undefined,
+      disguiseExpiresAt: undefined,
+    },
+  }
+}

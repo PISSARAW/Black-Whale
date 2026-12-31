@@ -18,7 +18,7 @@
 | `about` | `+page.server.ts`, `+page.svelte`, `Icon.svelte`, `about.css`, `sections.css`, `shell.css`, `ship.svg` |
 | `alerts` | `+page.server.ts`, `+page.svelte`, `Composer.svelte`, `Delivery.svelte`, `Journal.svelte`, `Signal.svelte`, `alerts.css`, `console.css`, `desk.css`, `mobile.css`, `watch.ts` |
 | `alerts/atlas` | `+server.ts` |
-| `alerts/bridge` | `fittings.ts`, `graphics.ts`, `patrol.ts`, `projector.ts`, `scene.ts` |
+| `alerts/bridge` | `fittings.ts`, `framing.ts`, `graphics.ts`, `patrol.ts`, `projector.ts`, `scene.ts` |
 | `alerts/items` | `+server.ts`, `reports.ts` |
 | `alerts/sea` | `Follow.svelte`, `Log.svelte`, `Lookout.svelte`, `World.svelte`, `environment.ts`, `locations.ts`, `lookout.css`, `scene.ts`, `section.ts` |
 | `ar/black-whale/tour` | `+server.ts`, `atlas.test.ts`, `atlas.ts`, `citations.test.ts`, `server.test.ts`, `variants.test.ts` |
@@ -66,7 +66,7 @@
 | `clash/[id]` | `+page.server.ts`, `+page.svelte` |
 | `community` | `+page.server.ts`, `+page.svelte`, `Board.svelte`, `FilmCard.svelte`, `Icon.svelte`, `Panel.svelte`, `People.svelte`, `Presence.svelte`, `Story.svelte`, `World.svelte`, `community.test.ts`, `posts.server.ts`, `rooms.ts`, `types.ts` |
 | `community/presence` | `+server.ts` |
-| `community/scene` | `art.ts`, `exhibits.ts`, `guests.ts`, `hall.ts`, `scene.ts`, `walker.ts` |
+| `community/scene` | `art.ts`, `exhibits.ts`, `guests.ts`, `hall.ts`, `markers.ts`, `scene.ts`, `walker.ts` |
 | `compare` | `+page.server.ts`, `+page.svelte`, `comparison.svelte.ts`, `markers.ts`, `page.css`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `discover` | `+server.ts` |

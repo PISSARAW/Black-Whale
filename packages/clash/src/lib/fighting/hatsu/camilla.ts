@@ -1,7 +1,7 @@
-import { martialOnlyHatsu, type FighterHatsu } from './contract'
-import { beginCatsName } from '../camillaCat'
+import { MARTIAL_HATSU } from './traits'
+import type { FighterHatsu } from './contract'
+import { beginCatsName } from '../catsNameTrigger'
 import { camillaCatsNameEligible } from '../blackWhaleCanonUpgrades'
-import { CATS_NAME } from '../outsideDuelAbility'
 
 /**
  * Cat's Name — Camilla (Succession Contest).
@@ -12,10 +12,7 @@ import { CATS_NAME } from '../outsideDuelAbility'
  * A knockdown TKO, a points loss or the timer kill no one, so they never wake it.
  */
 export const camillaHatsu: FighterHatsu = {
-  ...martialOnlyHatsu('camilla'),
-  get stealableOutsideDuel() {
-    return CATS_NAME
-  },
+  ...MARTIAL_HATSU.camilla,
   onDeath: ({ state, victimSide, killerSide }) =>
     camillaCatsNameEligible(state[victimSide])
       ? beginCatsName(state, { victimSide, killerSide })

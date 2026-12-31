@@ -1,5 +1,5 @@
 import { gumNetwork, ownedGumLinks, withGumNetwork } from './bungeeNetwork'
-import { hisokaUtilityMove } from './hisokaTechnique'
+import { hisokaUtilityMove } from './hisokaMoveRules'
 import { attackData } from './frameData'
 import { FIGHT_FPS } from './fightClock'
 import { isAirPursuit } from './directionalChain'

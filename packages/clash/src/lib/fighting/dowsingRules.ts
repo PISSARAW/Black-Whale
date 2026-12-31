@@ -1,13 +1,12 @@
 import { chrolloHasActivePage } from './chrolloBook'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { canAct } from './fightActorState'
 import { voluntaryNenAvailable } from './nenAccess'
-import { seesCombatBody } from './fightCounterplay'
+import { seesCombatBody } from './combatVisibility'
 import { recipientHears } from './fightSpeechRecipient'
-import { voiceAvailable } from './kallutoListening'
+import { voiceAvailable } from './speechAccess'
 import { physicalHandOccupancy, physicalHandsBusy } from './deviceHands'
-import { DOWSING_MOVE, DOWSING_COST } from './dowsingTypes'
-import type { DowsingPrompt, DowsingSession } from './dowsingTypes'
+import { DOWSING_MOVE, DOWSING_COST, type DowsingPrompt, type DowsingSession } from './dowsingTypes'
 import type { ArcadeFighter, FightSide, FightState } from './types'
 
 export function ownsDowsing(fighter: ArcadeFighter): boolean {

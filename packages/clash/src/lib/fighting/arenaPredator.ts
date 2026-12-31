@@ -1,4 +1,4 @@
-import { arenaObjects } from './arenaActions'
+import { arenaObjects } from './arenaObjects'
 import { gumObjectAnchors, gumObjectAnchorTarget } from './gumObjectAnchors'
 import type { PredatorPrey } from './predatorPrey'
 import type { PredatorPreyId } from './predatorTypes'

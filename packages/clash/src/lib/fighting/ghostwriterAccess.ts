@@ -3,9 +3,9 @@ import { chrolloHasActivePage } from './chrolloBook'
 import { physicalBodyKey } from './fightBodyIdentity'
 import { freeDeviceHand } from './deviceHands'
 import { historicalPartExists } from './historicalCopyLifetime'
-import { canReadDocument } from './paperDocumentReading'
+import { canReadDocument } from './paperSight'
 import { documentById, touchesDocument } from './paperDocuments'
-import { displayedDocumentText, paperTextureLive } from './paperTexture'
+import { displayedDocumentText, paperTextureLive } from './paperSurface'
 import { senseDeprived } from './saiyuSenses'
 import {
   sameFortuneSubject,

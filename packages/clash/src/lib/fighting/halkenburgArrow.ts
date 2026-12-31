@@ -1,3 +1,4 @@
+import { halkenburgArrowUtility } from './specialFrameRules'
 import { attackPhase, otherSide } from './frameData'
 import { abandonHalkenburgShot, halkenburgShotConditionsHold } from './halkenburgCollective'
 import { readyCohort } from './preparationWorld'
@@ -18,9 +19,6 @@ declare module './types' {
   interface ArcadeFighter {
     halkenburgGroupProtection?: boolean
   }
-}
-export function halkenburgArrowUtility(fighter: ArcadeFighter): boolean {
-  return fighter.attack?.kind === 'special' && fighter.attack.hatsuSource === 'halkenburg'
 }
 export function launchHalkenburgArrow(state: FightState, side: FightSide): FightState {
   const actor = state[side],
@@ -177,3 +175,5 @@ function soulArrowImpact(
     },
   }
 }
+
+export { halkenburgArrowUtility } from './specialFrameRules'

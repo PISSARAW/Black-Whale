@@ -34,7 +34,7 @@ Nœuds : 44 · Arêtes uniques : 151
 | `lib:combat` | `lib:tour` | 7 |
 | `lib:combat` | `package:@black-whale/clash` | 25 |
 | `lib:combat` | `package:@black-whale/nen-engine` | 2 |
-| `lib:combat` | `package:@black-whale/scene-kit` | 15 |
+| `lib:combat` | `package:@black-whale/scene-kit` | 17 |
 | `lib:components` | `lib:cinema` | 1 |
 | `lib:components` | `lib:seo` | 2 |
 | `lib:components` | `lib:tour` | 3 |
@@ -59,7 +59,7 @@ Nœuds : 44 · Arêtes uniques : 151
 | `lib:fighting` | `lib:arena` | 2 |
 | `lib:fighting` | `lib:components` | 8 |
 | `lib:fighting` | `lib:tour` | 50 |
-| `lib:fighting` | `package:@black-whale/clash` | 6474 |
+| `lib:fighting` | `package:@black-whale/clash` | 6483 |
 | `lib:fighting` | `package:@black-whale/nen-engine` | 5 |
 | `lib:fighting` | `package:@black-whale/scene-kit` | 168 |
 | `lib:games` | `package:@black-whale/database` | 1 |
@@ -148,7 +148,7 @@ Nœuds : 44 · Arêtes uniques : 151
 | `package:@black-whale/canon-engine` | `package:@black-whale/database` | 5 |
 | `package:@black-whale/canon-engine` | `package:@black-whale/domain` | 11 |
 | `package:@black-whale/clash` | `package:@black-whale/domain` | 1 |
-| `package:@black-whale/clash` | `package:@black-whale/nen-engine` | 24 |
+| `package:@black-whale/clash` | `package:@black-whale/nen-engine` | 25 |
 | `package:@black-whale/clash` | `package:@black-whale/scene-kit` | 113 |
 | `package:@black-whale/island-kit` | `package:@black-whale/clash` | 10 |
 | `package:@black-whale/island-kit` | `package:@black-whale/scene-kit` | 27 |

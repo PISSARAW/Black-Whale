@@ -3,9 +3,10 @@ import { release } from '$lib/war/movements/scene/geometry'
 import { rooms, spot, place, type Room } from '../rooms'
 import { crowd, type Guest } from './guests'
 import { hall } from './hall'
+import { screenMarker, type Marker } from './markers'
 import { traveller } from './walker'
 
-export type Marker = { id: Room; x: number; y: number; visible: boolean }
+export type { Marker } from './markers'
 type Events = { pins: (list: Marker[]) => void; enter: (id: Room) => void }
 const up = new T.Vector3(0, 1, 0)
 const plane = new T.Plane(up, 0)
@@ -187,17 +188,13 @@ export function start(canvas: HTMLCanvasElement, events: Events) {
     camera.updateMatrixWorld()
   }
   function project() {
-    const { clientWidth: w, clientHeight: h } = canvas
+    const viewport = { width: canvas.clientWidth, height: canvas.clientHeight }
     const projected = stations.map(({ id, point }) => {
       const distance = Math.hypot(body.position.x - point.x, body.position.z - point.z)
       const height = overview
         ? point.y
         : T.MathUtils.lerp(point.y, 1.65, clamp((distance - 4) / 5, 0, 1))
-      const v = point.clone().setY(height).project(camera)
-      const x = clamp(((v.x + 1) * w) / 2, 60, w - 60),
-        y = ((1 - v.y) * h) / 2
-      const visible = v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.02 && y > 96 && y < h - 86
-      return { id, x, y, visible }
+      return screenMarker(id, point.clone().setY(height).project(camera), viewport)
     })
     events.pins(projected)
     canvas.dataset.x = body.position.x.toFixed(2)

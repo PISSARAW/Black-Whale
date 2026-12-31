@@ -1,30 +1,11 @@
+import { textureSelectable } from './textureSelection'
 import { canAct } from './fightActorState'
-import { newGumSource, gumSourceCommandAllowed } from './bungeeSource'
-import { chrolloAbilityActive } from './chrolloAbilityActive'
-import { equippedDolphin } from './dolphinBorrowing'
-import { chainAbilityGroup } from './chainAbilityGroup'
-import { voluntaryNenAvailable } from './nenAccess'
+import { gumSourceCommandAllowed } from './bungeeSource'
 import { textureTargetAvailable } from './hisokaTextureOrigin'
 import { canUseMovesetMove, moveById } from './movesets'
 import { paperTextureOptions } from './paperTextureOptions'
 import type { ArsenalCommand, ArsenalOption } from './retrospectiveTypes'
 import type { ArcadeFighter, FightSide, FightState } from './types'
-
-export function textureSelectable(actor: ArcadeFighter): boolean {
-  if (!voluntaryNenAvailable(actor)) return false
-  if (newGumSource(actor).source !== 'dolphin')
-    return (
-      actor.id === 'hisoka' ||
-      (actor.id === 'chrollo' && chrolloAbilityActive(actor, 'hisoka:downSpecial'))
-    )
-  const held = equippedDolphin(actor)
-  return Boolean(
-    held?.loaded &&
-    !held.returned &&
-    held.source === 'hisoka' &&
-    chainAbilityGroup(held.moveId) === 'texture-surprise',
-  )
-}
 
 export function performTextureCommand(
   state: FightState,
@@ -101,3 +82,5 @@ function nativeTextureOption(state: FightState, side: FightSide): ArsenalOption[
     },
   ]
 }
+
+export { textureSelectable } from './textureSelection'

@@ -1,6 +1,6 @@
 import { warned as hasWarning } from './hatsuRules'
 import { addPersistentNenEffect } from './effects'
-import { strike } from './exchange'
+import { strike } from './strike'
 import { distance, normalise, replace, setMode } from './fighter'
 import {
   otherSide,

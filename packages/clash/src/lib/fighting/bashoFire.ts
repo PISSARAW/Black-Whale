@@ -1,9 +1,9 @@
 import { physicalHandOccupancy } from './deviceHands'
 import { writingHandsFree, writingPaperExists } from './bashoMaterials'
-import { recordFightDeath } from './fightDeaths'
+import { recordFightDeath } from './deathRecord'
 import { bashoQuestionCurrent } from './bashoInterrogation'
 import { resolveFightOutcome } from './fightOutcome'
-import { hatsuDefenceFactor } from './hatsu'
+import { hatsuDefenceFactor } from './hatsuModifiers'
 import { nenDamageFactor } from './nen'
 import {
   BASHO_FIRE_FRAMES,

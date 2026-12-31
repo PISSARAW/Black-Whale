@@ -41,7 +41,6 @@ import { applyIllumiMotorParasite, biscuitRyuFocusShare } from './illumiBiscuitU
 import { halkenburgHatsuLocked } from './halkenburgBonolenovUpgrades'
 
 export const KO_COST = 20
-export const EXHAUSTION_RELEASE_AURA = 18
 export const IN_CHARGE_FRAMES = 24
 export const FIGHT_NEN_ZONES = ['head', 'torso', 'hands', 'feet'] as const
 
@@ -373,3 +372,5 @@ function withAction(
   const result = transitionNen(fighter.nen, action)
   return result.accepted ? { ...fighter, nen: result.state } : fighter
 }
+
+export { EXHAUSTION_RELEASE_AURA } from './seiyaku'

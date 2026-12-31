@@ -1,5 +1,5 @@
 import { convert, type Book } from '../book'
-import { recordQuestPrize } from './progress'
+import { recordQuestPrize } from './journal'
 
 export const signs = ['Pierre', 'Feuille', 'Ciseaux'] as const
 export type Sign = (typeof signs)[number]

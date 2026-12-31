@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { explorer } from '../explorer.server'
 import { buildAtlas } from './index.server'
 import { indexGraph, interpret, route, matches } from './graph'
+import { journey } from './queries'
 import { reporting } from '../assignments'
 
 const load = async (chapter: number) => {
@@ -9,6 +10,23 @@ const load = async (chapter: number) => {
   return buildAtlas(data, 'fr')
 }
 describe('evidence graph', () => {
+  it('applies the same evidence and chapter limits on both sides of a waypoint', () => {
+    const graph = indexGraph({
+      nodes: ['a', 'b', 'c'].map((id) => ({ id, name: id, kind: 'person' })),
+      edges: [
+        { a: 'a', b: 'b', label: 'met', status: 'observed', chapter: 350 },
+        { a: 'b', b: 'c', label: 'heard', status: 'reported', chapter: 365 },
+        { a: 'a', b: 'c', label: 'absent', status: 'unaware', chapter: 355 },
+      ],
+    })
+    const query = { focus: 'a', via: 'b', end: 'c', filter: 'all' } as const
+    expect(journey(graph, query, false)?.map((hop) => hop.node.id)).toEqual(['b', 'c'])
+    expect(journey(graph, query, true)).toBeNull()
+    expect(journey(graph, { ...query, from: 351 }, false)).toBeNull()
+    expect(journey(graph, { ...query, until: 364 }, false)).toBeNull()
+    expect(route(graph, 'a', { end: 'c', strict: false, omit: 'b' })).toBeNull()
+  })
+
   it('traverses visible evidence between people, organisations, places and scenes', async () => {
     const data = await load(420)
     const graph = indexGraph(data)

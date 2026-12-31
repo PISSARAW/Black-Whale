@@ -1,26 +1,21 @@
-import { ownsBungeeGum } from '../hisokaArsenal'
+import { ownsBungeeGum, advanceGumArsenal } from '../hisokaArsenal'
 import { advanceElasticHold } from '../elasticHold'
 import { withGumChannel } from '../bungeeChannel'
 import { newGumSource } from '../bungeeSource'
 import { maintainTextureSurprise } from '../hisokaTextureOrigin'
 import { applySelectedTexture, advancePaperTextures } from '../paperTexture'
-import { advanceGumArsenal } from '../hisokaArsenal'
 import { advanceGumHeart } from '../hisokaHeart'
 import { advanceDocumentWorld } from '../paperDocumentWorld'
 import { advanceGumObjectAnchors } from '../gumObjectAnchorFrames'
 import { categoryPower } from '../nenCategories'
-import { chainAbilitySealed } from '../kurapika'
+import { chainAbilitySealed } from '../chainOwnership'
 import { attackPhase } from '../frameData'
 import { addGumLink, moveGumLink, removeGumLinks } from '../bungeeNetwork'
 import { commandGumLink as selectedGumLink } from '../bungeeScoped'
 import { advanceGumNetwork } from '../bungeeMotion'
 import { armGumRecall } from '../bungeeProjectiles'
-import {
-  BUNGEE_REST_DISTANCE,
-  hisokaNenActive,
-  hisokaTechnique,
-  hisokaTechniqueAllowed,
-} from '../hisokaTechnique'
+import { BUNGEE_REST_DISTANCE, hisokaNenActive, hisokaTechniqueAllowed } from '../hisokaTechnique'
+import { hisokaTechnique } from '../hisokaMoveRules'
 import type { ArcadeFighter, FightSide, FightState } from '../types'
 import { unchangedTrigger, type FighterHatsu, type HatsuImpactContext } from './contract'
 

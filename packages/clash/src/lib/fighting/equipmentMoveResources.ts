@@ -1,5 +1,5 @@
 import { feitanBladeResources } from './feitanCombat'
-import { voconteMoveResources } from './voconteDoorAction'
+import { voconteMoveResources } from './doorAccess'
 import { illumiResources } from './illumiAccess'
 import { biohazardMoveResources } from './biohazardMoveset'
 import type { FighterMove } from './movesetTypes'

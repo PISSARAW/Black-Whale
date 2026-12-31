@@ -1,5 +1,5 @@
 import { arsenalMindAvailable } from './arsenalMind'
-import { captureShoulderWindowSpeech } from './secretWindowListening'
+import { captureShoulderWindowSpeech } from './secretWindowCapture'
 import { recordWindowObservation } from './benjaminMusseRecording'
 import { mapPhysicalBodies } from './physicalBodyMap'
 import { journalObservation, journalWords } from './secretWindowJournal'

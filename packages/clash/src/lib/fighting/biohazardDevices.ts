@@ -1,8 +1,8 @@
 import { freeDeviceHand } from './deviceHands'
 import { chrolloAbilityActive } from './chrolloAbilityActive'
-import { chainAbilitySealed } from './kurapika'
+import { chainAbilitySealed } from './chainOwnership'
 import { voluntaryNenAvailable } from './nenAccess'
-import { triggerHatsuAction } from './hatsu'
+import { witnessPreparedHatsu } from './hatsuWitness'
 import { judgmentActionBreach } from './judgmentAction'
 import {
   changeDevice,
@@ -17,8 +17,9 @@ import {
   DEVICE_TRANSFORM_COST,
   DEVICE_TRANSFORM_FRAMES,
   OYSTER_AURA_FRAMES,
+  type BiohazardDeviceForm,
+  type PhysicalDeviceKind,
 } from './deviceTypes'
-import type { BiohazardDeviceForm, PhysicalDeviceKind } from './deviceTypes'
 import type { PreparedEntity } from './preparationTypes'
 import type { FightSide, FightState } from './types'
 
@@ -56,7 +57,7 @@ export function transformDevice(state: FightState, side: FightSide, id?: string)
   })
   if (breach) return breach
   if (!canTransformDevice(state, side, entry)) return state
-  const witnessed = triggerHatsuAction({
+  const witnessed = witnessPreparedHatsu({
     state,
     side,
     source: 'hinrigh',

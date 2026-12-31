@@ -1,6 +1,6 @@
 import { voluntaryNenAvailable } from './nenAccess'
 import { nenMasteryProfile } from './nenMastery'
-import { shuObject } from './nenAdvanced'
+import { shuObject } from './shuEquipment'
 import { blinkyAvailable } from './blinky'
 import { hasIllumiNeedles } from './illumiEquipment'
 import { hinrighCanThrow } from './hinrighKnives'

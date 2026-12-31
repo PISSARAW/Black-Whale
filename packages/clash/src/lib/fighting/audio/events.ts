@@ -1,9 +1,10 @@
+import { type FightSoundKind, type FightSoundEvent, fighterEvent } from './soundEvent'
 import { linkSounds, physicalSounds } from './duelFoley'
 import { footPlant } from './footFoley'
 import { interceptionEvents } from './projectileAudioEvents'
 import { FIGHT_FPS } from '../fightClock'
 import { newSoundContacts } from './impactHistory'
-import { tacticalSoundEvents, type TacticalSoundKind } from './tacticalEvents'
+import { tacticalSoundEvents } from './tacticalEvents'
 import { gyoSight } from '../nenPerception'
 import { perceivedProjectiles } from '../projectilePerception'
 import { activeEnRadius } from '../en/access'
@@ -11,88 +12,11 @@ import type { NenTechnique } from '@black-whale/nen-engine'
 import { attackData } from '../frameData'
 import { nenTacticalState } from '../nen'
 import { isThrowTech } from '../reactionMotion'
-import type {
-  ArcadeFighter,
-  FighterId,
-  FightImpact,
-  FightSide,
-  FightState,
-  ProjectileShape,
-  MoveSlot,
-} from '../types'
+import type { ArcadeFighter, FightImpact, FightSide, FightState, ProjectileShape } from '../types'
 import { moveById } from '../movesets'
-import { chrolloPageForMove, type ChrolloPage } from '../chrolloBook'
+import { chrolloPageForMove } from '../chrolloBook'
 import { characterSoundEvents } from './states'
 import { clockSubdivision } from './stages'
-
-export type FightSoundKind =
-  | TacticalSoundKind
-  | 'exertion'
-  | 'intro'
-  | 'start'
-  | 'finish'
-  | 'clock'
-  | 'watch'
-  | 'score'
-  | 'stage'
-  | 'windup'
-  | 'swing'
-  | 'hatsu'
-  | 'projectile'
-  | 'projectile-intercept'
-  | 'impact'
-  | 'guard'
-  | 'crouch'
-  | 'charge'
-  | 'step'
-  | 'dash'
-  | 'jump'
-  | 'land'
-  | 'fall'
-  | 'wakeup'
-  | 'throw-tech'
-  | 'nen'
-  | 'emperor-on'
-  | 'emperor-off'
-  | 'heartbeat'
-  | 'armour'
-  | 'sun'
-  | 'transform'
-  | 'projection'
-  | 'page'
-  | 'gum'
-  | 'seal'
-  | 'lsdf'
-  | 'effect'
-  | 'easter-egg'
-
-export interface FightSoundEvent {
-  kind: FightSoundKind
-  x: number
-  fighter?: FighterId
-  source?: FighterId
-  side?: FightSide
-  moveId?: string
-  value?: number
-  technique?: NenTechnique
-  impact?: FightImpact
-  shape?: ProjectileShape
-  slot?: MoveSlot
-  page?: ChrolloPage | null
-  concealed?: boolean
-  terrain?: boolean
-  take?: number
-  delay?: number
-  contactGain?: number
-}
-
-export function fighterEvent(
-  fighter: ArcadeFighter,
-  side: FightSide,
-  kind: FightSoundKind,
-): FightSoundEvent {
-  return { kind, x: fighter.x, fighter: fighter.id, side }
-}
 
 export function activeSoundNen(fighter: ArcadeFighter): NenTechnique {
   if (fighter.nen.mode === 'zetsu') return 'zetsu'
@@ -357,3 +281,5 @@ function contactAndWorldSounds(before: FightState, after: FightState, viewer: Fi
     ...clockEvents(before, after),
   ]
 }
+
+export { type FightSoundKind, type FightSoundEvent, fighterEvent } from './soundEvent'

@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { ESLint } from 'eslint'
 import { describe, expect, it } from 'vitest'
-import { crossesBoundary, cycles, scripts, sources, workspaceDependencies } from './architecture'
+import {
+  crossesBoundary,
+  cycles,
+  runtimeGraph,
+  runtimeImports,
+  scripts,
+  sources,
+  workspaceDependencies,
+} from './architecture'
 
 describe('Architecture', () => {
   it('keeps applications independent of one another and outside shared packages', () => {
@@ -26,6 +34,23 @@ describe('Architecture', () => {
       ['b', new Set(['a'])],
     ])
     expect(cycles(graph)).toEqual(['a → b → a'])
+  })
+
+  it('detects local initialization cycles independently of workspace dependencies', () => {
+    expect(cycles(runtimeGraph())).toEqual([])
+  }, 60000)
+
+  it('distinguishes runtime imports from deferred modules and type contracts', () => {
+    const source = `
+      import type Model from './types'
+      import { type State } from './state'
+      import { type Payload, send } from './actions'
+      import './side-effect'
+      export { type Command } from './commands'
+      export * from './entry'
+      const lazy = () => import('./viewer')
+    `
+    expect(runtimeImports(source)).toEqual(['./actions', './side-effect', './entry'])
   })
 
   it('counts a destructured tuple as the positions its caller must supply', async () => {

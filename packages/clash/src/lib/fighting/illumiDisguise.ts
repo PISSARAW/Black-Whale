@@ -1,32 +1,14 @@
 import { canAct } from './fightActorState'
 import { freeDeviceHand } from './deviceHands'
-import { illumiState, type IllumiDisguiseMode } from './illumiState'
+import type { IllumiDisguiseMode } from './illumiState'
 import { illumiNenActive, ownsIllumiNeedles } from './illumiAccess'
-import { newGumSource, gumSourceCommandAllowed, sameGumSource } from './bungeeSource'
-import { hasIllumiNeedles } from './illumiEquipment'
+import { newGumSource, gumSourceCommandAllowed } from './bungeeSource'
 import { equippedDolphin } from './dolphinBorrowing'
 import { removeDisguisePins } from './illumiDisguisePins'
 import type { ArsenalCommand, ArsenalOption } from './retrospectiveTypes'
 import type { FightSide, FightState, ArcadeFighter } from './types'
 
 export { ILLUMI_UNPINNED_FRAMES } from './illumiDisguiseTuning'
-
-export function illumiDisguiseAvailable(actor: ArcadeFighter): boolean {
-  if (actor.needleFace?.reshaping) return false
-  if (actor.illumiDisguisePins && !actor.illumi?.disguised) return false
-  if (!illumiNenActive(actor) || !ownsIllumiNeedles(actor)) return false
-  if (!faceApplicationScope(actor)) return false
-  return actor.illumiDisguisePlan === 'unpinned-hisoka' || hasIllumiNeedles(actor)
-}
-
-function faceApplicationScope(actor: ArcadeFighter): boolean {
-  const current = actor.illumi
-  return (
-    !current?.disguised ||
-    !current.disguiseOrigin ||
-    sameGumSource(current.disguiseOrigin, newGumSource(actor))
-  )
-}
 
 export function performIllumiFaceCommand(
   state: FightState,
@@ -100,24 +82,13 @@ export function illumiFaceOptions(state: FightState, side: FightSide): ArsenalOp
   }))
 }
 
-export function clearIllumiFace(actor: ArcadeFighter): ArcadeFighter {
-  if (!actor.illumi) return actor
-  return {
-    ...actor,
-    illumi: {
-      ...illumiState(actor),
-      disguised: false,
-      preparation: 0,
-      anchor: undefined,
-      disguiseOrigin: undefined,
-      disguiseExpiresAt: undefined,
-    },
-  }
-}
-
 function facePlanAvailable(actor: ArcadeFighter): boolean {
   if (!illumiNenActive(actor)) return false
   if (!actor.dolphinExecution) return ownsIllumiNeedles(actor)
   const held = equippedDolphin(actor)
   return Boolean(held?.loaded && !held.returned && held.source === 'illumi')
 }
+
+export { illumiDisguiseAvailable } from './illumiAccess'
+
+export { clearIllumiFace } from './illumiState'

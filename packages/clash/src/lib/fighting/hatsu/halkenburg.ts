@@ -5,9 +5,9 @@ import {
   halkenburgSoulPool,
 } from '../halkenburgCanonicalExchange'
 import { halkenburgRosterVariant } from '../halkenburgVariant'
-import { retainedSoulBowReady } from '../halkenburgSoulBow'
+import { retainedSoulBowReady } from '../soulBowAccess'
 import { voluntaryNenAvailable } from '../nenAccess'
-import { chainAbilitySealed } from '../kurapika'
+import { chainAbilitySealed } from '../chainOwnership'
 import { chrolloHasActivePage } from '../chrolloBook'
 import { liveEntity, readyCohort, updateEntity } from '../preparationWorld'
 import { COHORT_WILL_FRAMES } from '../preparationTuning'

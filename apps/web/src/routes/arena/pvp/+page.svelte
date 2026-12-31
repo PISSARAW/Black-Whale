@@ -1,10 +1,16 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { goto } from '$app/navigation'
   import { link, locale } from '$lib/i18n'
   import { pvpSessionKey, type ArenaPvpSession } from '$lib/arena/pvp/transport'
 
+  let mounted = $state(false)
   let creating = $state(false)
   let error = $state('')
+
+  onMount(() => {
+    mounted = true
+  })
 
   async function createMatch() {
     creating = true
@@ -45,7 +51,7 @@
     <button
       class="mt-8 border border-amber-300 bg-amber-300/10 px-8 py-3 font-bold uppercase tracking-wider text-amber-100 disabled:opacity-40"
       onclick={createMatch}
-      disabled={creating}
+      disabled={!mounted || creating}
     >
       {creating
         ? $locale === 'fr'

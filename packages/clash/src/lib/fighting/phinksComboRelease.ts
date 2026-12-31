@@ -1,6 +1,6 @@
 import { attackData } from './frameData'
-import { moveById } from './movesets'
-import { CYCLOTRON_PUNCH, cyclotronNenActive } from './phinksCyclotron'
+import { moveById } from './moveCatalogue'
+import { CYCLOTRON_PUNCH, cyclotronNenActive } from './cyclotronRules'
 import type { ArcadeFighter } from './types'
 
 /**

@@ -1,7 +1,20 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, normalize } from 'node:path'
-import { preProcessFile } from 'typescript'
+import {
+  createSourceFile,
+  isExportDeclaration,
+  isImportDeclaration,
+  isNamedExports,
+  isNamedImports,
+  isStringLiteral,
+  preProcessFile,
+  ScriptKind,
+  ScriptTarget,
+  type ExportDeclaration,
+  type ImportClause,
+  type ImportDeclaration,
+} from 'typescript'
 
 const code = /\.(?:[cm]?[jt]sx?|svelte|css|html|glsl)$/
 const site =
@@ -44,14 +57,17 @@ function workspaceOf(file: string, specifier: string) {
   return workspaces.get(owner(specifier))
 }
 
-function imports(file: string) {
+function scriptText(file: string) {
   const source = text(file)
-  const code = file.endsWith('.svelte')
+  return file.endsWith('.svelte')
     ? [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
         .map((match) => match[1])
         .join('\n')
     : source
-  return preProcessFile(code, true, true).importedFiles.map((dep) => dep.fileName)
+}
+
+function imports(file: string) {
+  return preProcessFile(scriptText(file), true, true).importedFiles.map((dep) => dep.fileName)
 }
 
 function importsRenderer(file: string, specifier: string) {
@@ -105,4 +121,66 @@ export function cycles(graph: Map<string, Set<string>>) {
   }
   for (const key of graph.keys()) visit(key)
   return paths
+}
+
+// Deferred imports and type references do not run during module initialization.
+function typeBindings(statement: ImportDeclaration | ExportDeclaration) {
+  if (isExportDeclaration(statement)) {
+    const bindings = statement.exportClause
+    return statement.isTypeOnly || (bindings && isNamedExports(bindings) && onlyTypes(bindings))
+  }
+  return importTypeOnly(statement.importClause)
+}
+
+function importTypeOnly(clause: ImportClause | undefined) {
+  if (!clause || clause.name) return clause?.isTypeOnly
+  const bindings = clause.namedBindings
+  return clause.isTypeOnly || (bindings && isNamedImports(bindings) && onlyTypes(bindings))
+}
+
+function onlyTypes(bindings: { elements: readonly { isTypeOnly: boolean }[] }) {
+  return bindings.elements.length > 0 && bindings.elements.every((item) => item.isTypeOnly)
+}
+
+export function runtimeImports(source: string) {
+  const file = createSourceFile('module.ts', source, ScriptTarget.Latest, false, ScriptKind.TS)
+  const specifiers: string[] = []
+  for (const statement of file.statements) {
+    if (!isImportDeclaration(statement) && !isExportDeclaration(statement)) continue
+    const name = statement.moduleSpecifier
+    if (name && isStringLiteral(name) && !typeBindings(statement)) specifiers.push(name.text)
+  }
+  return specifiers
+}
+
+function internalPath(file: string, name: string) {
+  if (name.startsWith('.')) return join(dirname(file), name).replaceAll('\\', '/')
+  if (name.startsWith('$lib/')) return owner(file) + '/src/lib/' + name.slice(5)
+}
+
+function moduleAt(path: string, modules: Set<string>) {
+  const stem = path.replace(/\.js$/, '')
+  for (const suffix of ['', '.ts', '.js', '.svelte', '/index.ts', '/index.js']) {
+    if (modules.has(stem + suffix)) return stem + suffix
+  }
+}
+
+export function runtimeGraph() {
+  const modules = new Set(
+    scripts.filter(
+      (file) =>
+        /^(apps|packages)\/[^/]+\/src\//.test(file) && !/\.(test|spec|d)\.[cm]?[jt]sx?$/.test(file),
+    ),
+  )
+  const graph = new Map<string, Set<string>>()
+  for (const file of modules) {
+    const edges = new Set<string>()
+    for (const name of runtimeImports(scriptText(file))) {
+      const path = internalPath(file, name)
+      const dependency = path && moduleAt(path, modules)
+      if (dependency) edges.add(dependency)
+    }
+    graph.set(file, edges)
+  }
+  return graph
 }

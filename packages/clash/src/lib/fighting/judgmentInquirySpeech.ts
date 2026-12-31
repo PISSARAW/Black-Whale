@@ -1,5 +1,5 @@
 import { judgmentAnswerRecipient } from './judgmentInquiryRules'
-import { chainRuleDeath } from './kurapikaActions'
+import { chainRuleDeath } from './chainRuleDeath'
 import type { SpeechRecipient } from './fightSpeechRecipient'
 import type { JudgmentInquiry, SpokenMessage } from './judgmentInquiryTypes'
 import type { FightSide, FightState } from './types'

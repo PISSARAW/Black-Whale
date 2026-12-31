@@ -42,19 +42,6 @@ declare module './types' {
   }
 }
 
-/** Physical carried equipment. Borrowing the Hatsu does not manufacture this kit. */
-export function createBiohazardDevices(): readonly BiohazardDevice[] {
-  return ['camera', 'transmitter'].map((kind) => ({
-    id: `kit:${kind}`,
-    kind: kind as 'camera' | 'transmitter',
-    phase: 'carried',
-    x: 0,
-    y: 0,
-    frames: 0,
-    life: 0,
-  }))
-}
-
 export function biohazardDeviceReady(state: FightState, side: FightSide): boolean {
   const actor = state[side]
   return (
@@ -294,3 +281,5 @@ export function cameraSees(
     ? null
     : { frame: state.frame, x: target.x, y: target.y, appearance: battleAppearance(target) }
 }
+
+export { createBiohazardDevices } from './scenarioEquipment'

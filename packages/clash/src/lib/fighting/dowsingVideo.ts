@@ -1,8 +1,8 @@
-import { seesCombatBody } from './fightCounterplay'
+import { seesCombatBody } from './combatVisibility'
 import { senseDeprived } from './saiyuSenses'
 import { deviceEntity, touchesDevice } from './physicalDevices'
 import { dowsingBodyReady, dowsingHandReady } from './dowsingRules'
-import { triggerHatsuAction } from './hatsu'
+import { witnessPreparedHatsu } from './hatsuWitness'
 import { judgmentActionBreach } from './judgmentAction'
 import { DOWSING_COST, DOWSING_MOVE } from './dowsingTypes'
 import type { RecordedSpeech } from './deviceTypes'
@@ -89,7 +89,7 @@ export function performDowsingVideo(
   })
   if (breach) return breach
   const deviceId = state[side].devicePlayback!.deviceId
-  const witnessed = triggerHatsuAction({ state, side, source: 'kurapika', moveId: DOWSING_MOVE })
+  const witnessed = witnessPreparedHatsu({ state, side, source: 'kurapika', moveId: DOWSING_MOVE })
   const swings = word.deliberateLie === true
   return {
     ...witnessed,

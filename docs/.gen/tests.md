@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1895
+Fichiers : 1897
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -505,6 +505,10 @@ Fichiers : 1895
 ## `apps/web/src/lib/earth/earth.test.ts`
 
 - Hunter Earth > exposes an allowlist, not the editorial database
+
+## `apps/web/src/lib/earth/ground/ground.test.ts`
+
+- Walking and time > places timber and urban roofs above their own building footprints
 
 ## `apps/web/src/lib/earth/journey/journey.test.ts`
 
@@ -4857,7 +4861,7 @@ Fichiers : 1895
 
 ## `apps/web/src/routes/community/community.test.ts`
 
-- community lounge > places each destination inside the walkable area and outside other triggers
+- community lounge > keeps projected room labels clear of the mobile title without dropping their anchors
 
 ## `apps/web/src/routes/compare/page.server.test.ts`
 
@@ -4934,7 +4938,7 @@ Fichiers : 1895
 
 ## `apps/web/src/routes/relationships/atlas/graph.test.ts`
 
-- evidence graph > traverses visible evidence between people, organisations, places and scenes
+- evidence graph > applies the same evidence and chapter limits on both sides of a waypoint
 
 ## `apps/web/src/routes/relationships/explorer.test.ts`
 

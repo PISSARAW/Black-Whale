@@ -1,4 +1,5 @@
 import { expect, test, type Page } from 'playwright/test'
+import { openPage } from './helpers/open-page'
 
 async function cap(page: Page, chapter: number) {
   await page
@@ -65,9 +66,9 @@ test('the 3D source index and register discard a future room, its chapter and bo
 })
 
 test('game menus, operation links and direct visits unlock together', async ({ page }) => {
-  await page.goto('/fr')
+  await openPage(page, '/fr')
   await cap(page, 359)
-  await page.goto('/fr/tour/modes')
+  await openPage(page, '/fr/tour/modes')
   await expect(
     page.locator('main a[href*="/tour/meteor-city"], main a[href$="/strategy"]'),
   ).toHaveCount(0)
@@ -83,7 +84,7 @@ test('game menus, operation links and direct visits unlock together', async ({ p
     expect((await page.request.get(path)).status()).toBe(200)
   }
   await cap(page, 363)
-  await page.goto('/fr/strategy')
+  await openPage(page, '/fr/strategy')
   await expect(page).toHaveTitle(/Stratégie/)
   await expect(page.locator('main a[href*="scenario="]')).toHaveCount(1)
   await expect(page.locator('.faction-options strong')).toHaveText([

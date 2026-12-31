@@ -1,4 +1,5 @@
-import { benjaminMoveAvailable, benjaminNenActive } from '../benjaminBaton'
+import { HATSU_SOURCES } from './traits'
+import { benjaminNenActive } from '../benjaminBaton'
 import { releaseCuldceptCard } from '../benjaminCuldcept'
 import { attackPhase } from '../frameData'
 import { advanceCuldceptHold } from '../culdceptHold'
@@ -9,10 +10,7 @@ import { unchangedImpact, unchangedTrigger, type FighterHatsu } from './contract
 
 export const benjaminHatsu: FighterHatsu = {
   id: 'benjamin',
-  sourceFor: (fighter, moveId) => {
-    if (fighter.id !== 'benjamin') return null
-    return benjaminMoveAvailable(fighter, moveId) ? 'benjamin' : null
-  },
+  sourceFor: HATSU_SOURCES.benjamin,
   onTrigger: unchangedTrigger,
   onImpact: unchangedImpact,
   onFrame: (state) =>

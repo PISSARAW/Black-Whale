@@ -21,3 +21,21 @@ export function resizeFightCanvas(options: {
   camera.aspect = width / height
   camera.updateProjectionMatrix()
 }
+
+// WebKit can deliver a second resize in the same layout pass when WebGL
+// updates its drawing buffer. Batch those writes on the next paint instead.
+export function observeFightSize(element: Element, fit: () => void) {
+  let frame: number | undefined
+  const observer = new ResizeObserver(() => {
+    if (frame !== undefined) return
+    frame = requestAnimationFrame(() => {
+      frame = undefined
+      fit()
+    })
+  })
+  observer.observe(element)
+  return () => {
+    observer.disconnect()
+    if (frame !== undefined) cancelAnimationFrame(frame)
+  }
+}

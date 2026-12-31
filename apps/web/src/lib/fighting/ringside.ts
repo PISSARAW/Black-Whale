@@ -1,3 +1,4 @@
+import { observeFightSize } from './fightSceneResize'
 import { rememberDuel } from './duelStill'
 import { backlight } from './ringArt'
 import type { ArcadeFighter, FightState } from './types'
@@ -138,7 +139,7 @@ function present(stage: Stage, view: View, still: boolean) {
     if (active && !document.hidden && (dirty || (!still && time - last >= 32))) paint(time)
     if (!still) frame = requestAnimationFrame(draw)
   }
-  const resize = new ResizeObserver(() => {
+  const stopResize = observeFightSize(canvas, () => {
     lens = framing(stage, canvas)
     dirty = true
     if (still) paint(0)
@@ -146,12 +147,11 @@ function present(stage: Stage, view: View, still: boolean) {
   const visibility = new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting
   })
-  resize.observe(canvas)
   visibility.observe(canvas)
   draw(0)
   return () => {
     cancelAnimationFrame(frame)
-    resize.disconnect()
+    stopResize()
     visibility.disconnect()
     actors.forEach((a) => a.dispose())
     stage.dispose()

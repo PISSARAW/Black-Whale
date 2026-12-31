@@ -54,7 +54,7 @@
     createFightPresentation,
     fightFrameDeltaSeconds,
   } from '$lib/fighting/fightPresentationContext'
-  import { resizeFightCanvas } from '$lib/fighting/fightSceneResize'
+  import { observeFightSize, resizeFightCanvas } from '$lib/fighting/fightSceneResize'
   import { loadFightStage } from '$lib/fighting/loadFightStage'
   import { motionOf } from '$lib/fighting/fighterMovement'
   import { feitanHeatVictimLift } from '$lib/fighting/feitanHeatLift'
@@ -111,7 +111,7 @@
     cinematicDirector.update(state, visualComfort().camera ?? 1)
     let disposed = false
     let animationFrame = 0
-    let resize: ResizeObserver | null = null
+    let stopResize: (() => void) | undefined
     let teardown: () => void = () => undefined
     async function mountScene() {
       try {
@@ -439,12 +439,11 @@
           animationFrame = requestAnimationFrame(render)
         }
 
-        resize = new ResizeObserver(fit)
-        resize.observe(canvas)
+        stopResize = observeFightSize(canvas, fit)
         animationFrame = requestAnimationFrame(render)
         teardown = () => {
           cancelAnimationFrame(animationFrame)
-          resize?.disconnect()
+          stopResize?.()
           inset.dispose()
           victoryFilmLens?.dispose()
           victoryRenderer.dispose()

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { observeFightSize } from '$lib/fighting/fightSceneResize'
   import {
     createFighterFacing,
     trackFightOpponent,
@@ -23,7 +24,7 @@
   onMount(() => {
     let disposed = false
     let frame = 0
-    let resize: ResizeObserver | null = null
+    let stopResize: (() => void) | undefined
     let teardown: () => void = () => undefined
 
     // Portraits share one offscreen context: a roster would exhaust the browser's cap.
@@ -125,13 +126,12 @@
 
         teardown = () => {
           cancelAnimationFrame(frame)
-          resize?.disconnect()
+          stopResize?.()
           disposeMountedVisitHatsu(model.root)
           materials.forEach(([, material]) => material.dispose())
           renderer.dispose()
         }
-        resize = new ResizeObserver(fit)
-        resize.observe(canvas)
+        stopResize = observeFightSize(canvas, fit)
       } catch {
         failed = true
       }

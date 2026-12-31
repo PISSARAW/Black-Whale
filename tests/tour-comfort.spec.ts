@@ -1,4 +1,7 @@
+import { keepTourControls } from './helpers/tour-toolbar'
 import { expect, test } from 'playwright/test'
+
+test.beforeEach(keepTourControls)
 
 const storageKey = 'black-whale:tour-comfort'
 

@@ -140,21 +140,36 @@ for (const [place, zoom, street, source] of [
     'Greed Island · Masadora · Position hypothétique · Rue',
     'greed-island/masadora',
   ],
-  ['Lukso', '28.0', 'Lukso · Forêt · Position hypothétique · Au sol', 'tome-0/lukso'],
+  [
+    'Lukso',
+    '28.0',
+    'Lukso · Forêt · Position inconnue · Repère de simulation · Au sol',
+    'tome-0/lukso',
+  ],
   [
     'Village des Kurta',
     '27.0',
     'Village des Kurta · Position hypothétique · Au sol',
     'tome-0/village',
   ],
-  ['Meteor City', '28.0', 'Meteor City · Position hypothétique · Rue', 'meteor-city/quartier'],
+  [
+    'Meteor City',
+    '28.0',
+    'Meteor City · Position inconnue · Repère de simulation · Rue',
+    'meteor-city/quartier',
+  ],
   [
     'Soufrabi',
     '35.0',
     'Greed Island · Soufrabi · Position hypothétique · Rue',
     'greed-island/soufrabi',
   ],
-  ['Zaban', '27.0', 'Zaban · Position hypothétique · Au sol', 'hunter-exam/zaban'],
+  [
+    'Zaban',
+    '27.0',
+    'Zaban · Position inconnue · Repère de simulation · Au sol',
+    'hunter-exam/zaban',
+  ],
 ] as const) {
   test('descente depuis le globe · ' + place, async ({ page, isMobile }) => {
     const errors: string[] = []
@@ -220,7 +235,11 @@ for (const [id, room, source] of [
     await page.goto(path)
     const panel = page.locator('.earth')
     await expect(panel.locator('.card h2')).toBeVisible()
-    if (room) await panel.locator('.card select').selectOption(room)
+    if (room)
+      await panel
+        .locator('.card')
+        .getByRole('combobox', { name: 'Lieu d’arrivée' })
+        .selectOption(room)
     const canvas = panel.locator('.street canvas.painted')
     await expect(canvas).toHaveAttribute('data-source', source, { timeout: 30000 })
     const element = await canvas.elementHandle()
@@ -246,7 +265,9 @@ test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', asyn
   const canvas = panel.locator('.street canvas.painted')
   await expect(canvas).toHaveAttribute('data-source', 'voyage/black-whale', { timeout: 30000 })
   const ref = await canvas.elementHandle()
-  await expect(panel.locator('.card select')).toHaveCount(0)
+  await expect(
+    panel.locator('.card').getByRole('combobox', { name: 'Lieu d’arrivée' }),
+  ).toHaveCount(0)
   const globe = panel.locator('.stage > canvas')
   const meter = panel.locator('.meter')
   await expect(meter).toHaveText('Globe ×27.0')

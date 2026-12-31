@@ -1,6 +1,7 @@
 import { FILMS, filmPath, filmTrailer } from '$lib/cinema/catalog'
-import { cinemaReleases } from '$lib/cinema/releases.server'
-import { hasEnglishTranscript } from '$lib/cinema/transcript.server'
+import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
+import { watchVideo } from '$lib/cinema/watch'
+import { videoTranscript } from '$lib/cinema/transcript.server'
 import { durationSeconds, youtubeWatch, type YouTubeVideo } from '$lib/cinema/youtube'
 import { controlKeyLabel, defaultBindings, CONTROL_LABELS } from '$lib/fighting/fightInputBindings'
 import { moveInputHint } from '$lib/fighting/fightControlHints'
@@ -103,7 +104,7 @@ export async function guideCatalogues(locale: Locale) {
       video: release.film && videoInfo(release.film, locale),
       trailer: release.trailer && videoInfo(release.trailer, locale),
       localTrailer: film.trailer && filmTrailer(film),
-      transcript: hasEnglishTranscript(release),
+      transcript: !!videoTranscript(film, watchVideo(release, film, localTrailerDate()), locale),
     }
   })
 

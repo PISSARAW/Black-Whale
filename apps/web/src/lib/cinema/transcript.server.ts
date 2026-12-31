@@ -1,4 +1,4 @@
-import { durationSeconds, type YouTubeRelease, type YouTubeVideo } from './youtube'
+import { durationSeconds, type YouTubeVideo } from './youtube'
 import type { Locale } from '$lib/i18n/config'
 import type { Film } from './catalog'
 import type { WatchVideo } from './watch'
@@ -27,10 +27,6 @@ export function readCues(text: string) {
 
 function isMorenaFilm(video: YouTubeVideo | undefined) {
   return video?.id === 'Hfsel45hJK4' && Math.abs(durationSeconds(video.duration) - 1574) <= 2
-}
-
-export function hasEnglishTranscript(release: YouTubeRelease): boolean {
-  return isMorenaFilm(release.film)
 }
 
 export function videoTranscript(film: Film, video: WatchVideo | null, locale: Locale) {

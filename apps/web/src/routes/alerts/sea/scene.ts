@@ -168,7 +168,7 @@ export function start(canvas: HTMLCanvasElement, decks: Deck[], events: Events) 
       canvas.dataset.view = String(shot.deck)
       canvas.dataset.camera = camera.position
         .toArray()
-        .map((v) => v.toFixed(2))
+        .map((v) => (Math.abs(v) < 0.005 ? '0.00' : v.toFixed(2)))
         .join(',')
       events.project({ zoom: Math.round(eye.zoom * 100), points: labels() })
     }

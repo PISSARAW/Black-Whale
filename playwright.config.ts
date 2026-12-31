@@ -36,7 +36,7 @@ export default defineConfig({
   // input and assertions do not contend with another renderer for the CPU.
   workers: process.env.CI ? 1 : 4,
   expect: { timeout: 10_000 },
-  use: { baseURL: `http://127.0.0.1:${WEB_PORT}`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://localhost:${WEB_PORT}`, trace: 'retain-on-failure' },
   // Built, not `vite dev`.
   //
   // The dev server transforms modules on demand, which put every page on
@@ -53,13 +53,13 @@ export default defineConfig({
   webServer: [
     {
       command: `BLACK_WHALE_WEB_OUTPUT=${JSON.stringify(WEB_OUTPUT)} BLACK_WHALE_SVELTE_OUTPUT=${JSON.stringify(SVELTE_OUTPUT)} pnpm --filter @black-whale/web build && pnpm --filter @black-whale/web exec node ${JSON.stringify(`${WEB_OUTPUT}/index.js`)}`,
-      url: `http://127.0.0.1:${WEB_PORT}/health`,
+      url: `http://localhost:${WEB_PORT}/health`,
       reuseExistingServer: !process.env.CI,
       timeout: 300_000,
       env: {
         PORT: String(WEB_PORT),
         HOST: '127.0.0.1',
-        ORIGIN: `http://127.0.0.1:${WEB_PORT}`,
+        ORIGIN: `http://localhost:${WEB_PORT}`,
         // Select the local MP4 for the cinema playback tests.
         CINEMA_YOUTUBE_CHANNEL_ID: 'local-e2e',
       },

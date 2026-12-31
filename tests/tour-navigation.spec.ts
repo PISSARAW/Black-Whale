@@ -1,5 +1,7 @@
-import { revealTourControls } from './helpers/tour-toolbar'
+import { keepTourControls, revealTourControls } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
+
+test.beforeEach(keepTourControls)
 
 const navigation = (page: Page) => page.getByRole('navigation', { name: 'Navigation de la visite' })
 

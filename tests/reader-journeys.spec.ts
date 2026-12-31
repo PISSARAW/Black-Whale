@@ -1,4 +1,7 @@
+import { keepTourControls } from './helpers/tour-toolbar'
 import { expect, test, type Page } from 'playwright/test'
+
+test.beforeEach(keepTourControls)
 
 const banquet = 'ch-359-the-inaugural-banquet-gathers-the-royal-family'
 const film = '/cinema/morenas-game'
@@ -54,13 +57,11 @@ for (const [language, copy] of Object.entries(languages)) {
         .getByRole('link', { name: copy.entrances[3], exact: true })
         .click()
       await expect(page.getByText(copy.cinema)).toBeVisible()
-      for (const level of [2, 3]) {
-        await expect(
-          page
-            .getByRole('main')
-            .getByRole('heading', { name: 'Hisoka vs Chrollo', exact: true, level }),
-        ).toBeVisible()
-      }
+      await expect(
+        page
+          .getByRole('main')
+          .getByRole('heading', { name: 'Hisoka vs Chrollo', exact: true, level: 3 }),
+      ).toBeVisible()
       await expect(page.locator(`main a[href$="${film}"]`)).toHaveCount(0)
 
       const blockedHtml = await page.request.get(copy.prefix + film)

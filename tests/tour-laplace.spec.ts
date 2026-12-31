@@ -1,7 +1,10 @@
+import { keepTourControls } from './helpers/tour-toolbar'
 import { expect, test } from 'playwright/test'
 import { TOUR_AWAKENING_STORAGE_KEY } from '../apps/web/src/lib/tour/awakening'
 import { engageTourCamera, installTourCameraCapture } from './helpers/tour-camera'
 import type { TourCameraSample } from '../apps/web/src/lib/components/tour/TourCameraTrace'
+
+test.beforeEach(keepTourControls)
 
 const simulationKey = 'black-whale:tour:simulation:v1'
 const distance = (a: TourCameraSample['at'], b: TourCameraSample['at']) =>

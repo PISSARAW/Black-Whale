@@ -1,3 +1,4 @@
+import { scrollTimeline } from './helpers/timeline'
 import { expect, test, type Page } from 'playwright/test'
 
 const pair = '/fr/timeline?compare=kurapika,queen-oito'
@@ -37,7 +38,7 @@ test('scrolling updates a deep link even after jumping to a day', async ({ page 
   await page.locator('.period-nav button').last().click()
   const before = page.url()
   await page.mouse.move(260, 435)
-  await page.evaluate(() => window.scrollBy(0, 1650))
+  await scrollTimeline(page, 1650)
   await expect.poll(() => page.url()).not.toBe(before)
   const id = await page.locator(active).getAttribute('data-scene')
   await page.reload({ waitUntil: 'networkidle' })

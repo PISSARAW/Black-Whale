@@ -17,7 +17,10 @@
   title={label}
   aria-expanded={$hatsuPanelOpen}
   aria-haspopup="dialog"
-  onclick={() => hatsuPanelOpen.set(true)}
+  onclick={(event) => {
+    event.currentTarget.focus({ preventScroll: true })
+    hatsuPanelOpen.set(true)
+  }}
 >
   <VoyageIcon name={$activeHatsu ? 'hatsu' : 'aura'} />{#if !floating || !$activeHatsu}
     NEN{/if}

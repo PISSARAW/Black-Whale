@@ -31,7 +31,7 @@ test('Discover respects interests, local favorites and spoiler limits', async ({
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
   await page.screenshot({ path: '/tmp/discover-mobile.png' })
   await page.setViewportSize({ width: 1366, height: 900 })
-  await page.goto('/discover/feed')
+  await page.goto('/discover/feed', { waitUntil: 'networkidle' })
   await expect(cards.first()).toHaveClass('theory')
   await page.screenshot({ path: '/tmp/discover-desktop.png' })
   await context.addCookies([{ name: 'userSpoilerLimit', value: '0', url: baseURL! }])

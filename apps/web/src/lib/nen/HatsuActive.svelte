@@ -23,7 +23,10 @@
   <button
     type="button"
     class="active-copy"
-    onclick={inspect}
+    onclick={(event) => {
+      event.currentTarget.focus({ preventScroll: true })
+      inspect()
+    }}
     title={blocked ? $hatsuGate?.reason : profile.name}
   >
     <HatsuIcon kind={profile.kind} size={31} />

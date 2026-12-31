@@ -27,9 +27,7 @@ test('Surprenez-moi shows a full interlude before requesting the discovery redir
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.route('/fr/discover', (route) =>
-    route.fulfill({ status: 303, headers: { location: '/fr/guide' } }),
-  )
+  const response = page.waitForResponse('**/fr/discover')
   const discovery = page.waitForRequest('**/fr/discover').then(() => Date.now())
   const start = Date.now()
   await page.getByRole('link', { name: 'Surprenez-moi' }).press('Enter')
@@ -38,7 +36,11 @@ test('Surprenez-moi shows a full interlude before requesting the discovery redir
   await expect(card.locator('img')).toBeVisible()
   await expect(page).toHaveURL('/fr')
   expect((await discovery) - start).toBeGreaterThanOrEqual(2300)
-  await expect(page).toHaveURL('/fr/guide')
+  const redirect = await response
+  expect(redirect.status()).toBe(303)
+  const target = new URL(redirect.headers().location, redirect.url())
+  expect(target.origin).toBe(new URL(redirect.url()).origin)
+  await expect(page).toHaveURL(target.href)
   await expect(card).toHaveCount(0)
 })
 

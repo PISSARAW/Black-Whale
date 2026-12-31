@@ -108,7 +108,11 @@ test('previews respect reduced motion, keyboard navigation and the chapter limit
   await page.keyboard.press('ArrowDown')
   await expect(hub.getByRole('button', { name: 'Arène', exact: true })).toBeFocused()
   await expect(panel.getByRole('heading', { name: 'Arène' })).toBeVisible()
-  await hub.getByRole('button', { name: 'Meteor City', exact: true }).click()
+  const meteor = hub.getByRole('button', { name: 'Meteor City', exact: true })
+  await expect(meteor).toHaveCount(0)
+  await context.addCookies([{ name: 'userSpoilerLimit', value: '397', url: baseURL! }])
+  await open(page)
+  await meteor.click()
   await expect(panel.getByRole('link', { name: 'Forêt' })).toHaveAttribute(
     'href',
     '/fr/tour/meteor-city?lieu=foret',

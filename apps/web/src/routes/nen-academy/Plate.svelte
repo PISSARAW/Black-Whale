@@ -323,7 +323,7 @@
     padding: 0;
     width: min(96vw, 94dvh);
     max-height: 94dvh;
-    aspect-ratio: 1;
+    height: min(96vw, 94dvh);
     border: none;
   }
   .lightbox::after {
@@ -397,7 +397,7 @@
       font-size: 0.755rem;
     }
   }
-  @media (max-width: 360px) and (max-height: 700px) {
+  @media (max-width: 540px) and (max-height: 700px) {
     .plate {
       height: clamp(166px, 26svh, 181px);
     }
@@ -419,7 +419,7 @@
   }
   dialog.lightbox.paired {
     width: min(96vw, 1100px);
-    aspect-ratio: auto;
+    height: auto;
     overflow-y: auto;
   }
   .comparison {

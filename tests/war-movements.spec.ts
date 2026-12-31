@@ -112,6 +112,9 @@ test('switches from the 3D scene to the interactive 2D plan', async ({ page }) =
 test('moves the camera and passenger together through the first doorway, pauses and reframes', async ({
   page,
 }) => {
+  // The full deck and rotation controls are available on tall phone screens.
+  if ((page.viewportSize()?.height ?? 0) <= 670)
+    await page.setViewportSize({ width: 390, height: 844 })
   await open(page, '/fr/war/movements')
   const scene = page.locator('canvas.mv-scene.ready')
   await expect(scene).toBeVisible({ timeout: 30000 })

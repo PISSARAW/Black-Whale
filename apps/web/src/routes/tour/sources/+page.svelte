@@ -70,7 +70,7 @@
         <Icon name="close" />
       </button>
     </div>
-    <div class="contents">
+    <div class="register-body">
       {#if data.limit === null}<Archive />{:else}<ReadingRegister
           {lib}
           fr={$locale === 'fr'}
@@ -121,7 +121,7 @@
   button:hover {
     background: #ffffff10;
   }
-  .contents {
+  .register-body {
     max-height: calc(92dvh - 60px);
     overflow: auto;
     overscroll-behavior: contain;

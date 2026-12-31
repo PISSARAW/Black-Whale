@@ -165,6 +165,8 @@ test('keeps the reader and the observer side by side, including on a phone witho
 test('switches witnesses inside the same scene and separates the names on mobile', async ({
   page,
 }) => {
+  // Choose the event from the full list, then follow it in the phone view.
+  await page.setViewportSize({ width: 1024, height: 768 })
   await open(page)
   const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
   test.skip(!webgl, 'The browser has no WebGL 2 context')

@@ -1,3 +1,4 @@
+import { passageGap } from './helpers/deck-labels'
 import { test, expect } from 'playwright/test'
 test('My Maps edits, saves, copies and gates a multi-deck plan', async ({
   page,
@@ -55,6 +56,7 @@ test('search adds rooms, history restores a crossing and a link can omit notes',
   page,
 }) => {
   test.setTimeout(120000)
+  await page.setViewportSize({ width: 1320, height: 840 })
   await page.goto('/fr/my-maps')
   const main = page.locator('.map-studio')
   const button = (name: string) => main.getByRole('button', { name, exact: true })
@@ -123,13 +125,7 @@ test('dragging a pin edits it once and dragging the chart never drops a pin', as
   await expect(main.locator('.landmark').first()).toBeVisible()
   await page.setViewportSize({ width: 1366, height: 840 })
   const labels = main.locator('#tier-2-zones text')
-  await expect
-    .poll(async () => {
-      const hall = await labels.filter({ hasText: 'Couloir arrière' }).boundingBox()
-      const gate = await labels.filter({ hasText: 'Route C' }).boundingBox()
-      return hall && gate ? gate.x - hall.x - hall.width : -1
-    })
-    .toBeGreaterThan(0)
+  await expect.poll(() => passageGap(labels)).toBeGreaterThan(0)
 })
 
 test('small screens keep deck selection, search and the editor usable', async ({ page }) => {

@@ -116,7 +116,13 @@ test('royal council keeps the two columns and opens a compact profile on small s
   const right = await rooms.nth(1).boundingBox()
   expect(left!.y).toBe(right!.y)
   expect(left!.x).toBeLessThan(right!.x)
-  await expect(rooms.last()).toBeInViewport({ ratio: 1 })
+  async function lastCabinVisible() {
+    // WebKit can round the intersection to a fraction of a CSS pixel.
+    const cabin = (await rooms.last().boundingBox())!
+    expect(cabin.y + cabin.height).toBeLessThanOrEqual(page.viewportSize()!.height + 0.5)
+    await expect(rooms.last()).toBeInViewport({ ratio: 0.998 })
+  }
+  await lastCabinVisible()
   await rooms.nth(9).click()
   await expect(sheet.locator('h2')).toHaveText('Kacho')
   await expect(sheet.locator('.record').first()).not.toBeVisible()
@@ -130,7 +136,7 @@ test('royal council keeps the two columns and opens a compact profile on small s
   await page.setViewportSize({ width: 375, height: 667 })
   const note = await page.locator('.map-note').boundingBox()
   expect(note!.y + note!.height).toBeLessThanOrEqual((await sheet.boundingBox())!.y)
-  await expect(rooms.last()).toBeInViewport({ ratio: 1 })
+  await lastCabinVisible()
   await page.setViewportSize({ width: 320, height: 740 })
   await page.locator('.family').last().click()
   await expect(page.locator('.routes.vertical')).toBeVisible()

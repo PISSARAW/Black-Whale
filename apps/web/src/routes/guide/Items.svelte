@@ -26,7 +26,7 @@
     offset += amount * size
     await tick()
     list.focus({ preventScroll: true })
-    list.scrollIntoView({ block: 'start' })
+    list.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
 </script>
 

@@ -1,7 +1,7 @@
 import { expect, test } from 'playwright/test'
 test('solo campaign and Arcade launch in French', async ({ page }) => {
   test.slow()
-  await page.goto('/fr/arena')
+  await page.goto('/fr/arena', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Campagne', exact: true }).click()
   await expect(page.locator('.mode-option')).toHaveCount(20)
   await expect(page.locator('.mode-option.locked')).toHaveCount(19)

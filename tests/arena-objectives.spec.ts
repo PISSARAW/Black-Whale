@@ -5,7 +5,7 @@ test('alternative objectives guide an escape across the casino doors', async ({
   isMobile,
 }) => {
   test.slow()
-  await page.goto('/fr/arena')
+  await page.goto('/fr/arena', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Objectifs alternatifs', exact: true }).click()
   await expect(page.locator('a[href*="objective="]')).toHaveCount(4)
   await page.getByRole('link', { name: /Fuite/ }).click()

@@ -27,7 +27,7 @@ for (const locale of ['en', 'fr'] as const) {
     expect(await bounded.text()).not.toMatch(/her nephew|son neveu|oito-nephew-fake-woble/i)
     expect((await page.request.get(`${prefix}${revelation}`)).status()).toBe(404)
 
-    await page.goto(`${prefix}/timeline#chapter-359`)
+    await page.goto(`${prefix}/timeline#chapter-359`, { waitUntil: 'networkidle' })
     await page.locator(`a[href="${prefix}${banquet}?from=timeline"]`).first().click()
     await expect(page).toHaveURL(
       (url) => url.pathname === prefix + banquet && url.searchParams.get('from') === 'timeline',

@@ -4,7 +4,7 @@ test('casino pursuit crosses a doorway in the same live duel', async ({ page, is
   test.slow()
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto('/fr/arena')
+  await page.goto('/fr/arena', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Combat libre' }).click()
   await page.getByRole('radio', { name: 'Poursuite · Casino VIP' }).check()
   const launch = page.getByRole('link', { name: 'Lancer le duel' })

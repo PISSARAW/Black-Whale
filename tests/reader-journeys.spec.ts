@@ -139,20 +139,23 @@ for (const [language, copy] of Object.entries(languages)) {
     })
 
     test('Hatsu, fighters and the Morena mode respect the cap', async ({ page }) => {
-      await page.goto(copy.prefix + '/tour/modes')
+      await page.goto(copy.prefix + '/tour/modes', { waitUntil: 'networkidle' })
+      await expect(page.locator('.hub-menu')).toBeVisible()
       await expect(page.locator('main a[href$="/tour/morena"]')).toHaveCount(0)
       expect((await page.request.get(copy.prefix + '/tour/morena')).status()).toBe(404)
-      await page.goto(copy.prefix + '/fighting/characters')
+      await page.goto(copy.prefix + '/fighting/characters', { waitUntil: 'networkidle' })
       await expect(
         page.locator('.character-grid').getByRole('button', { name: /^Kurapika,/ }),
       ).toBeVisible()
       await expect(page.getByRole('main').getByText('Lynch', { exact: true })).toHaveCount(0)
 
-      await page.goto(copy.prefix + '/arena')
+      await page.goto(copy.prefix + '/arena', { waitUntil: 'networkidle' })
       await page.getByRole('button', { name: copy.arena }).click()
       await expect(page.locator('main option[value=kurapika]').first()).toBeAttached()
       await expect(page.locator('main option[value=lynch]')).toHaveCount(0)
-      await page.goto(copy.prefix + '/arena?play=1&fighter=lynch&enemy=lynch')
+      await page.goto(copy.prefix + '/arena?play=1&fighter=lynch&enemy=lynch', {
+        waitUntil: 'networkidle',
+      })
       await expect(page.getByLabel(copy.arenaPlayer, { exact: true })).toHaveValue('kurapika')
       await expect(page.locator('main option[value=lynch]')).toHaveCount(0)
 

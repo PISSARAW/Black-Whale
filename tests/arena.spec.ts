@@ -101,7 +101,9 @@ test.describe('Arena playable journey', () => {
     if (isMobile) await enter.tap()
     else await enter.click()
 
-    await expect(page.locator('canvas')).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('.arena-world canvas[data-engine]').first()).toBeVisible({
+      timeout: 30_000,
+    })
     if (isMobile) await expect(page.locator('.arena-action-dock')).toBeVisible()
     else await expect(page.locator('.arena-action-dock')).toBeHidden()
     await expect(page.locator('.arena-map-panel')).toHaveCount(0)

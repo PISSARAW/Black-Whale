@@ -9,12 +9,14 @@ const journeys = account(
     medium: 'record',
     text: 'I visited the Dark Continent twice.',
   },
-  'netero',
-  110,
-  [
-    'Isaac mentions two expeditions in his youth. The route is unknown.',
-    'Isaac évoque deux expéditions dans sa jeunesse. Le trajet reste inconnu.',
-  ],
+  {
+    actor: 'netero',
+    site: 110,
+    note: [
+      'Isaac mentions two expeditions in his youth. The route is unknown.',
+      'Isaac évoque deux expéditions dans sa jeunesse. Le trajet reste inconnu.',
+    ],
+  },
 )
 export const expeditions = Array.from({ length: journeys.clue?.count ?? 1 }, (_, i) => ({
   ...journeys,
@@ -29,10 +31,12 @@ export const beyondHistory = account(
     medium: 'record',
     text: 'Beyond visited the Dark Continent.',
   },
-  'beyond',
-  110,
-  [
-    'In his recording Isaac describes an earlier expedition by Beyond. The landing site is unspecified.',
-    'Dans son enregistrement, Isaac raconte une ancienne expédition de Beyond. Le lieu de débarquement reste inconnu.',
-  ],
+  {
+    actor: 'beyond',
+    site: 110,
+    note: [
+      'In his recording Isaac describes an earlier expedition by Beyond. The landing site is unspecified.',
+      'Dans son enregistrement, Isaac raconte une ancienne expédition de Beyond. Le lieu de débarquement reste inconnu.',
+    ],
+  },
 )

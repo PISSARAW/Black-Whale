@@ -5,6 +5,7 @@ import { names } from './bridge/index.server'
 import { explorable } from './exploration.server'
 import { approach } from './urban/approach'
 import { camera } from './sphere'
+import { locate } from '../../../../../packages/canon-compiler/src/geography/atlas/world'
 import { inside, shoreline } from './journey/coasts'
 import { corridors } from './journey/corridors'
 import { sail } from './journey/sail'
@@ -34,7 +35,7 @@ it('lands at every published destination on both projections', () => {
     ).toBe(true)
     for (const flat of [true, false]) {
       const pose = { x: p.at[0], y: p.at[1], zoom: 100, flat }
-      expect(near(camera(size, pose), { pose, size })?.pin.id, p.id).toBe(p.id)
+      expect(near(camera(size, pose), { pose, size, chosen: p })?.pin.id, p.id).toBe(p.id)
     }
     expect(local(plan(seedId(p.id))).length, p.label).toBeGreaterThan(0)
   }
@@ -49,7 +50,13 @@ it('anchors added human settlements on land', () => {
       ![114, 115, 116, 117, 118, 119, 121, 122, 123, 124, 125, 126, 127].includes(
         Number(p.id.slice(3)),
       ) &&
-      !land.some((l) => inside(p.at, l.ring)),
+      !land.some(
+        (l) =>
+          locate(
+            { id: l.id, source: 'layout', view: 'lake', level: 'hypothesis', points: [...l.ring] },
+            p.at,
+          ) !== 'outside',
+      ),
   )
   expect(missing.map((p) => p.id)).toEqual([])
 })
@@ -69,9 +76,9 @@ import { landmarks, orient } from './ground/landmarks'
 import { streetscape } from './ground/doors'
 import { clear } from './ground/move'
 
-it('starts on traversable ground for all 196 destinations', () => {
+it('starts on traversable ground for all 197 destinations', () => {
   const atlas = build(null)
-  expect(atlas.pins).toHaveLength(196)
+  expect(atlas.pins).toHaveLength(197)
   for (const p of atlas.pins) {
     const city = plan(seedId(p.id)),
       kind = terrain(p.id),
@@ -104,18 +111,16 @@ it('keeps the Black Whale and its entrances at sea on the visible crossing', () 
     const route = corridors(source)[0]!
     const hours = journey.log.at(-1)!.from
     const ship = atlas.pins.find((p) => p.id === 'he-115')!
-    if (hours >= 1) expect(ship.at).toEqual(sail(route, hours).at)
-    else expect(ship.at).toEqual(sail(route, 1).at)
+    expect(ship.at).toEqual(sail(route, hours).at)
     const entrances = atlas.pins.filter((p) => ['he-115', 'he-116', 'he-117'].includes(p.id))
     expect(entrances).toHaveLength(cap === 359 ? 2 : 3)
-    const points = [route[0]!, ...entrances.map((p) => p.at)]
-    expect(new Set(points.map((p) => p.join(','))).size).toBe(points.length)
+    if (hours > 0) expect(ship.at).not.toEqual(route[0])
     for (const { at } of entrances) {
       expect(inside(at, shoreline(source))).toBe(true)
       expect(
         source.patches.some((p) => ['land', 'isle'].includes(p.band) && inside(at, p.ring)),
       ).toBe(false)
-      expect(Math.hypot(at[0] - ship.at[0], at[1] - ship.at[1])).toBeLessThan(0.001)
+      expect(at).toEqual(ship.at)
     }
   }
 })

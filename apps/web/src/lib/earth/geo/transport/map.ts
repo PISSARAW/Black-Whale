@@ -55,6 +55,26 @@ export function paintTransport(ctx: CanvasRenderingContext2D, project: Project, 
     ctx.fillStyle = colors[edge.mode]
     ctx.fill()
   }
+  markers(ctx, project, layer)
+  ctx.restore()
+}
+export function fitTrip(links: Link[], pose: Pose, size: Size) {
+  const points = links.flatMap((e) => e.points)
+  if (!points.length) return
+  const xs = points.map((p) => p[0]),
+    ys = points.map((p) => p[1])
+  const dx = Math.max(...xs) - Math.min(...xs),
+    dy = Math.max(...ys) - Math.min(...ys)
+  const target = { ...pose, x: Math.min(...xs) + dx / 2, y: Math.min(...ys) + dy / 2, zoom: 1 }
+  for (let z = 1; z <= 36; z += 0.25) {
+    const r = radius(size, { ...target, zoom: z })
+    if (r * dx * span > size.width * 0.76 || r * dy * vertical > size.height * 0.62) break
+    target.zoom = z
+  }
+  return target
+}
+
+function markers(ctx: CanvasRenderingContext2D, project: Project, layer: Overlay) {
   const end = layer.active.at(-1)?.points.at(-1)
   if (end) {
     const p = project(end)
@@ -75,20 +95,4 @@ export function paintTransport(ctx: CanvasRenderingContext2D, project: Project, 
       ctx.stroke()
     }
   }
-  ctx.restore()
-}
-export function fitTrip(links: Link[], pose: Pose, size: Size) {
-  const points = links.flatMap((e) => e.points)
-  if (!points.length) return
-  const xs = points.map((p) => p[0]),
-    ys = points.map((p) => p[1])
-  const dx = Math.max(...xs) - Math.min(...xs),
-    dy = Math.max(...ys) - Math.min(...ys)
-  const target = { ...pose, x: Math.min(...xs) + dx / 2, y: Math.min(...ys) + dy / 2, zoom: 1 }
-  for (let z = 1; z <= 36; z += 0.25) {
-    const r = radius(size, { ...target, zoom: z })
-    if (r * dx * span > size.width * 0.76 || r * dy * vertical > size.height * 0.62) break
-    target.zoom = z
-  }
-  return target
 }

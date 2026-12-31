@@ -1,12 +1,10 @@
 import { scene } from '../audit/scene.server'
 import { trip } from '../define.server'
 import { fourthDay } from './manifest.server'
-const council = scene(
-  104,
-  319,
-  'The twelve Zodiacs meet to set election rules.',
-  'Les douze Zodiaques se réunissent pour fixer les règles de l’élection.',
-)
+const council = scene(104, 319, {
+  en: 'The twelve Zodiacs meet to set election rules.',
+  fr: 'Les douze Zodiaques se réunissent pour fixer les règles de l’élection.',
+})
 export const medical = fourthDay(
   'In the medical sector on Tier 3.',
   'Dans le secteur médical du pont 3.',

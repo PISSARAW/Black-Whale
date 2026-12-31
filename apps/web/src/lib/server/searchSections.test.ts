@@ -2,7 +2,10 @@ import { expect, it, vi } from 'vitest'
 import * as catalog from './siteSearchCatalog'
 import { GET } from '../../routes/discover/+server'
 import { load as cinema } from '../../routes/cinema/+page.server'
-vi.mock('$lib/cinema/releases.server', () => ({ cinemaReleases: async () => ({}) }))
+vi.mock('$lib/cinema/releases.server', () => ({
+  localTrailerDate: () => undefined,
+  cinemaReleases: async () => ({}),
+}))
 import { loadSearchCatalog } from './siteSearchCatalog'
 import { createSiteSearch } from './siteSearch'
 import { sectionOf } from '$lib/search/sections'

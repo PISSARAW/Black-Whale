@@ -8,13 +8,14 @@ export function resolve(trips: Trip[], { atlas, journey, cap }: Edition): Trail[
   const pins = new Map(atlas.pins.map((p) => [p.id, p]))
   const events = new Map(journey.history?.filter((r) => r.event).map((e) => [e.id, e.chapter]))
   const locale = atlas.fr ? 1 : 0
+  const limit = cap ?? Infinity
   function stop(e: Entry): Step[] {
     const pin = pins.get(code(e.site))
     if (!pin || !Number.isSafeInteger(e.from) || e.from < 1) return []
     const scene = e.event ? events.get(e.event) : 0
     if (scene === undefined) return []
     const ch = Math.max(pin.chapter, e.from, scene, e.sourceChapter ?? 0)
-    if (!Number.isSafeInteger(ch) || ch > (cap ?? Infinity)) return []
+    if (!Number.isSafeInteger(ch) || ch > limit) return []
     return [
       {
         period: e.period,

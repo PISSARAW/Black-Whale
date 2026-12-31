@@ -73,7 +73,9 @@ const LOAD: Record<Footwork, FightPose> = {
 function activeLine(fighter: ArcadeFighter) {
   if (fighter.pose !== 'idle' && fighter.pose !== 'walk') return false
   if (fighter.crouching || fighter.blocking || fighter.motion?.dash) return false
-  return !fighter.chrolloBook?.open
+  // Keep the authored book grip and relaxed arms when no technique is in progress.
+  if (fighter.id === 'chrollo') return false
+  return !['phinks', 'franklin', 'halkenburg', 'padaille'].includes(fighter.id)
 }
 
 export function combatGuard(fighter: ArcadeFighter, stance: FightPose, seconds: number): FightPose {

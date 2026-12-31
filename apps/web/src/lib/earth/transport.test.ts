@@ -50,7 +50,7 @@ describe('Transport audit', () => {
       let count = 0
       for (const [i, a] of city.entries())
         for (const b of city.slice(i + 1)) {
-          const result = findRoute(graph, a.id, b.id, options)
+          const result = findRoute(graph, { start: a.id, end: b.id, options })
           if (!result) continue
           expect(result.stages[0]?.from).toBe(a.id)
           expect(result.stages.at(-1)?.to).toBe(b.id)
@@ -82,16 +82,26 @@ describe('Transport audit', () => {
     expect(road.pairs).toBeLessThan(218)
   })
   it('does not silently add an air or sea crossing', () => {
-    expect(findRoute(graph, 47, 70, defaults)).toBeUndefined()
+    expect(findRoute(graph, { start: 47, end: 70, options: defaults })).toBeUndefined()
     expect(
-      findRoute(graph, 47, 70, { ...defaults, island: true, modes: ['air', 'road'] }),
+      findRoute(graph, {
+        start: 47,
+        end: 70,
+        options: { ...defaults, island: true, modes: ['air', 'road'] },
+      }),
     ).toBeUndefined()
-    expect(findRoute(graph, 47, 133, { ...defaults, modes: [] })).toBeUndefined()
-    expect(findRoute(graph, 47, 999, defaults)).toBeUndefined()
+    expect(
+      findRoute(graph, { start: 47, end: 133, options: { ...defaults, modes: [] } }),
+    ).toBeUndefined()
+    expect(findRoute(graph, { start: 47, end: 999, options: defaults })).toBeUndefined()
   })
   it('compares duration and distance with transfer waits charged once', () => {
-    const fast = findRoute(graph, 150, 58, defaults)!
-    const short = findRoute(graph, 150, 58, { ...defaults, priority: 'distance' })!
+    const fast = findRoute(graph, { start: 150, end: 58, options: defaults })!
+    const short = findRoute(graph, {
+      start: 150,
+      end: 58,
+      options: { ...defaults, priority: 'distance' },
+    })!
     expect(fast.hours).toBeLessThanOrEqual(short.hours)
     expect(short.km).toBeLessThanOrEqual(fast.km)
     expect(fast.stages.map((s) => s.mode)).toEqual(['rail', 'rail'])
@@ -100,8 +110,8 @@ describe('Transport audit', () => {
   })
   it('returns a reversible connected line even through coastal terminals', () => {
     const opts: Options = { ...defaults, modes: ['road', 'ferry'] }
-    const there = findRoute(graph, 19, 15, opts)!,
-      back = findRoute(graph, 15, 19, opts)!
+    const there = findRoute(graph, { start: 19, end: 15, options: opts })!,
+      back = findRoute(graph, { start: 15, end: 19, options: opts })!
     expect(there.km).toBeCloseTo(back.km, 8)
     expect(there.stages.flatMap((e) => e.points)).toEqual(
       back.stages.flatMap((e) => e.points).reverse(),
@@ -126,8 +136,8 @@ describe('Transport audit', () => {
   it('keeps metrics independent of language and human-map frame', () => {
     const early = world(343, false),
       g = transport(early)
-    const a = findRoute(g, 133, 97, defaults)!,
-      b = findRoute(graph, 133, 97, defaults)!
+    const a = findRoute(g, { start: 133, end: 97, options: defaults })!,
+      b = findRoute(graph, { start: 133, end: 97, options: defaults })!
     expect(a.km).toBeCloseTo(b.km, 6)
     const points = [133, 97].map((id) => g.nodes.get(id)!.at)
     const road = plan(early, points, {
@@ -139,7 +149,7 @@ describe('Transport audit', () => {
       ceiling: 1,
     })!
     expect(road.distance).toBeCloseTo(
-      findRoute(g, 133, 97, { ...defaults, modes: ['road'] })!.km,
+      findRoute(g, { start: 133, end: 97, options: { ...defaults, modes: ['road'] } })!.km,
       6,
     )
     const triangle: XY[] = [
@@ -154,7 +164,7 @@ describe('Transport audit', () => {
   })
   it.each([true, false])('frames the selected journey on a narrow screen, flat=%s', (flat) => {
     const size = { width: 360, height: 720 }
-    const trip = findRoute(graph, 47, 178, defaults)!
+    const trip = findRoute(graph, { start: 47, end: 178, options: defaults })!
     const pose = fitTrip(trip.stages, { x: 0.5, y: 0.5, zoom: 1, outer: true, flat }, size)!
     const project = camera(size, pose)
     for (const point of trip.stages.flatMap((e) => e.points)) {

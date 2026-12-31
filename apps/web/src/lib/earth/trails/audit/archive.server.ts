@@ -6,11 +6,9 @@ import type { Entry, Kind } from '../types'
 export function archive(
   site: number,
   id: string,
-  en: string,
-  fr: string,
-  kind: Kind = 'stop',
+  { en, fr, kind = 'stop' }: { en: string; fr: string; kind?: Kind },
 ): Entry {
   const chapter = Number(/^ch-(\d+)-/.exec(id)?.[1])
   if (!Number.isSafeInteger(chapter) || chapter < 340) throw Error('Invalid archive event ' + id)
-  return event({ ...scene(site, chapter, en, fr), kind }, id)
+  return event({ ...scene(site, chapter, { en, fr }), kind }, id)
 }

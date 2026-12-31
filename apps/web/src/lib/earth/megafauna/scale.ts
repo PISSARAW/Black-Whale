@@ -17,7 +17,11 @@ export const ranges: Partial<Record<string, [number, number]>> = {
   B12: [0.5, 0.7],
   B15: [0.6, 0.8],
 }
-export function glyphWidth(id: string, mode: Mode, world: number, factor: number) {
+export function glyphWidth(
+  id: string,
+  mode: Mode,
+  { world, factor }: { world: number; factor: number },
+) {
   const range = ranges[id]
   if (!range || mode === 'index') return 32
   return Math.max(

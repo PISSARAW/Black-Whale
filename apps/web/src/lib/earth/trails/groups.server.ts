@@ -18,42 +18,32 @@ export const groups = [
         ],
       },
       { ...p(162, 224), sourceChapter: 225 },
-      archive(
-        115,
-        'ch-371-the-phantom-troupe-subdues-the-buor-men',
-        'Franklin, Phinks, Feitan and Nobunaga question the mafia.',
-        'Franklin, Phinks, Feitan et Nobunaga interrogent les mafieux.',
-      ),
+      archive(115, 'ch-371-the-phantom-troupe-subdues-the-buor-men', {
+        en: 'Franklin, Phinks, Feitan and Nobunaga question the mafia.',
+        fr: 'Franklin, Phinks, Feitan et Nobunaga interrogent les mafieux.',
+      }),
       event(p(115, 377), 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka'),
-      archive(
-        115,
-        'ch-395-the-phantom-troupe-probes-room-3101',
-        'Nobunaga, Phinks and Feitan investigate room 3101.',
-        'Nobunaga, Phinks et Feitan enquêtent sur la chambre 3101.',
-      ),
+      archive(115, 'ch-395-the-phantom-troupe-probes-room-3101', {
+        en: 'Nobunaga, Phinks and Feitan investigate room 3101.',
+        fr: 'Nobunaga, Phinks et Feitan enquêtent sur la chambre 3101.',
+      }),
       earlier({ ...p(62, 397), sourceChapter: 395 }),
       earlier(
-        archive(
-          60,
-          'ch-396-the-future-spiders-perform-in-meteor-city',
-          'The children organise a screening in Meteor City.',
-          'Les enfants organisent une projection à Meteor City.',
-        ),
+        archive(60, 'ch-396-the-future-spiders-perform-in-meteor-city', {
+          en: 'The children organise a screening in Meteor City.',
+          fr: 'Les enfants organisent une projection à Meteor City.',
+        }),
       ),
       earlier(
-        archive(
-          61,
-          'ch-396-the-future-spiders-perform-in-meteor-city',
-          'The children stage the show.',
-          'Les enfants donnent leur spectacle.',
-        ),
+        archive(61, 'ch-396-the-future-spiders-perform-in-meteor-city', {
+          en: 'The children stage the show.',
+          fr: 'Les enfants donnent leur spectacle.',
+        }),
       ),
-      archive(
-        115,
-        'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout',
-        'Nobunaga is sent back to room 3101.',
-        'Nobunaga est renvoyé dans la chambre 3101.',
-      ),
+      archive(115, 'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout', {
+        en: 'Nobunaga is sent back to room 3101.',
+        fr: 'Nobunaga est renvoyé dans la chambre 3101.',
+      }),
     ],
   ),
   group(

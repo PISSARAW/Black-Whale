@@ -56,7 +56,9 @@ function winPhysically(initial: FightState) {
   let state = initial
   for (let i = 0; i < 4000 && state.phase === 'fighting'; i++) {
     const gap = Math.abs(state.player.x - state.opponent.x)
-    if (gap <= 7) state = performMove({ state, side: 'player', action: 'heavy' })
+    // A second intact crate can block the pursuit after the first knockback.
+    const obstacle = arenaObjects(state).some((e) => e.x > state.player.x && e.x < state.opponent.x)
+    if (gap <= 7 || obstacle) state = performMove({ state, side: 'player', action: 'heavy' })
     state = frames(state, 1, { right: gap > 6 })
   }
   return state
@@ -224,7 +226,11 @@ describe('successive team bodies share physical terrain without inheriting Nen',
     state = { ...state, player: { ...state.player, x: 44 }, opponent: { ...state.opponent, x: 50 } }
     for (let i = 0; i < 4000 && !state.catsName; i++) {
       const gap = Math.abs(state.player.x - state.opponent.x)
-      if (gap <= 7) state = performMove({ state, side: 'player', action: 'heavy' })
+      // A second intact crate can block the pursuit after the first knockback.
+      const obstacle = arenaObjects(state).some(
+        (e) => e.x > state.player.x && e.x < state.opponent.x,
+      )
+      if (gap <= 7 || obstacle) state = performMove({ state, side: 'player', action: 'heavy' })
       state = frames(state, 1, { right: gap > 6 })
     }
     expect(state.catsName).toBeDefined()

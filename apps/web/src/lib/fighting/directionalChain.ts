@@ -127,7 +127,9 @@ export function directionalFrameData(
 // Natural launchers commit their weight through the uppercut. A deliberate
 // forward pursuit can interrupt it before the opponent can recover.
 function launcherTiming(data: AttackFrameData, id?: ArcadeFighter['id']) {
-  const recovery = id && combatPattern(id)?.light === 'air' ? 22 : 14
+  // A repeated neutral jab must leave time for a guarded fast descent.
+  // The explicit forward pursuit still uses its own earlier cancel window.
+  const recovery = id && combatPattern(id)?.light === 'air' ? 32 : 14
   return { ...data, knockback: 2.5, recovery, hitstun: 28 }
 }
 

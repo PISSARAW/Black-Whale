@@ -18,18 +18,14 @@ export const mentors = [
         ],
       },
       p(115, 366),
-      archive(
-        116,
-        'ch-366-the-fourteen-suites-one-by-one',
-        'Biscuit is among Marayam’s guards in suite 1013.',
-        'Biscuit fait partie de la garde de Marayam dans la suite 1013.',
-      ),
-      archive(
-        116,
-        'ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space',
-        'Biscuit remains with Marayam inside the Nen space.',
-        'Biscuit reste avec Marayam dans l’espace de Nen.',
-      ),
+      archive(116, 'ch-366-the-fourteen-suites-one-by-one', {
+        en: 'Biscuit is among Marayam’s guards in suite 1013.',
+        fr: 'Biscuit fait partie de la garde de Marayam dans la suite 1013.',
+      }),
+      archive(116, 'ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space', {
+        en: 'Biscuit remains with Marayam inside the Nen space.',
+        fr: 'Biscuit reste avec Marayam dans l’espace de Nen.',
+      }),
     ],
   ),
   trip(

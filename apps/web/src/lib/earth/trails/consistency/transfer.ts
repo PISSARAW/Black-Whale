@@ -10,7 +10,7 @@ export function excluded(a: Observation, b: Observation, network?: Network) {
     to = b.stop.id
   if (from === to || b.time.end < a.time.start) return false
   const nodes = new Set(network.passages.flatMap((p) => [p.from, p.to]))
-  if (!nodes.has(from) || !nodes.has(to)) return false
+  if (![from, to].every((node) => nodes.has(node))) return false
   const availableSeconds = Math.ceil((b.time.end - a.time.start) * 3600)
   return (
     routeBetween(network.passages, { from, to, availableSeconds, complete: true }).status ===

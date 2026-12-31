@@ -59,7 +59,7 @@
   {#if project}
     {#each entries as { m, at, path } (m.id)}
       {@const p = project(at)}
-      {@const w = glyphWidth(m.id, mode, world, factor)}
+      {@const w = glyphWidth(m.id, mode, { world, factor })}
       {#if p.z > 0 && p.x >= -w / 2 && p.y >= -w / 2 && p.x <= width + w / 2 && p.y <= height + w / 2}
         <button
           class="mark"
@@ -133,7 +133,7 @@
         if (m) focus(m)
       }}
     >
-      {#each list as m}<option value={m.id}>{m.id} · {m[lang]}</option>{/each}
+      {#each list as m (m.id)}<option value={m.id}>{m.id} · {m[lang]}</option>{/each}
     </select>
     {#if current}
       <div class="profile">

@@ -19,6 +19,10 @@ async function limitedPage() {
   expect(result.films.map((f: { slug: string }) => f.slug)).toEqual([
     'hisoka-vs-chrollo',
     'silent-majority',
+    'lukso',
+    'lukso-promise',
+    'day-one',
+    'day-one-kurapika',
   ])
 }
 describe('cinema chapter coverage', () => {

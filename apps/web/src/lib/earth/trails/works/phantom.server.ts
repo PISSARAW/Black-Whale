@@ -50,6 +50,6 @@ export const phantom: Story = {
 }
 const investigation = phantom.beats.filter((b) => b.kind !== 'memory')
 export const detectives = [
-  follow(phantom, 'gon', ['Gon', 'Gon'], investigation),
-  follow(phantom, 'killua', ['Killua', 'Kirua'], investigation),
+  follow(phantom, { character: 'gon', name: ['Gon', 'Gon'], beats: investigation }),
+  follow(phantom, { character: 'killua', name: ['Killua', 'Kirua'], beats: investigation }),
 ]

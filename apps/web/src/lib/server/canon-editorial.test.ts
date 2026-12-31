@@ -12,6 +12,7 @@ const { findChapters, findEvent } = vi.hoisted(() => ({
 vi.mock('$lib/server/db', () => ({
   prisma: {
     chapter: { findMany: findChapters },
+    location: { findMany: async () => [] },
     narrativeEvent: { findUnique: findEvent },
   },
 }))

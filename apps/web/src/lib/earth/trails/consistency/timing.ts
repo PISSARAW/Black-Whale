@@ -5,8 +5,9 @@ export function timing(a: Observation, b: Observation): Reason | undefined {
   const first = a.time,
     last = b.time
   if (!first || !last) return
-  if (first.start > last.end) return first.stated && last.stated ? 'reversed' : 'estimated'
+  const stated = first.stated && last.stated
+  if (first.start > last.end) return stated ? 'reversed' : 'estimated'
   if (!disjoint(a.stop.id, b.stop.id)) return
-  if (first.start === first.end && last.start === last.end && first.start === last.start)
-    return first.stated && last.stated ? 'simultaneous' : 'estimated'
+  if (new Set([first.start, first.end, last.start, last.end]).size === 1)
+    return stated ? 'simultaneous' : 'estimated'
 }

@@ -71,16 +71,14 @@ export const volume: Story = {
 }
 
 export const childhood = [
-  follow(
-    volume,
-    'kurapika',
-    ['Kurapika', 'Kurapika'],
-    volume.beats.filter((b) => b.kind !== 'context'),
-  ),
-  follow(
-    volume,
-    'pairo',
-    ['Pairo', 'Pairo'],
-    volume.beats.filter((b) => b.site !== 131 && b.kind !== 'context'),
-  ),
+  follow(volume, {
+    character: 'kurapika',
+    name: ['Kurapika', 'Kurapika'],
+    beats: volume.beats.filter((b) => b.kind !== 'context'),
+  }),
+  follow(volume, {
+    character: 'pairo',
+    name: ['Pairo', 'Pairo'],
+    beats: volume.beats.filter((b) => b.site !== 131 && b.kind !== 'context'),
+  }),
 ]

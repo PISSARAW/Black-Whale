@@ -38,12 +38,11 @@ export const mission: Story = {
   ],
 }
 export const spectators = [
-  follow(mission, 'gon', ['Gon', 'Gon'], mission.beats),
-  follow(
-    mission,
-    'killua',
-    ['Killua', 'Kirua'],
-    [
+  follow(mission, { character: 'gon', name: ['Gon', 'Gon'], beats: mission.beats }),
+  follow(mission, {
+    character: 'killua',
+    name: ['Killua', 'Kirua'],
+    beats: [
       ...mission.beats.slice(0, 3),
       arena(
         ['Rooftop', 'Toit'],
@@ -53,12 +52,11 @@ export const spectators = [
         ],
       ),
     ],
-  ),
-  follow(
-    mission,
-    'kurapika',
-    ['Kurapika', 'Kurapika'],
-    [
+  }),
+  follow(mission, {
+    character: 'kurapika',
+    name: ['Kurapika', 'Kurapika'],
+    beats: [
       arena(
         ['Escort', 'Escorte'],
         ['Kurapika accompanies Neon to the tournament.', 'Kurapika accompagne Neon au tournoi.'],
@@ -68,5 +66,5 @@ export const spectators = [
         ['Kurapika faces Shura inside the tower.', 'Kurapika affronte Shura dans la tour.'],
       ),
     ],
-  ),
+  }),
 ]

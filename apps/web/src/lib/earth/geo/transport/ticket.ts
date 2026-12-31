@@ -4,9 +4,7 @@ import { schedule, stamp } from './schedule'
 export function ticket(
   route: Journey,
   start: number,
-  fr: boolean,
-  name: (n: number) => string,
-  labels: Record<Mode, string>,
+  { fr, name, labels }: { fr: boolean; name: (n: number) => string; labels: Record<Mode, string> },
 ) {
   const fmt = new Intl.NumberFormat(fr ? 'fr' : 'en', { maximumFractionDigits: 2 })
   const lines = [

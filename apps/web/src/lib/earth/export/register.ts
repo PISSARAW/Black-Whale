@@ -1,14 +1,16 @@
 import type { Atlas } from '../types'
 import { sheet, position, type Selection } from './sheet'
 export function register(a: Atlas, s: Selection) {
+  const edition = a.limit ?? 'all'
+  const frame = a.outer ? 'world' : 'human'
   return sheet(a, s).map((p, i) => ({
     number: i + 1,
     id: p.id,
     label: p.label,
     group: p.group,
     visibilityChapter: p.chapter,
-    edition: a.limit ?? 'all',
-    frame: a.outer ? 'world' : 'human',
+    edition,
+    frame,
     origin: p.survey?.origin ?? 'simulation',
     precision: p.survey?.precision ?? 'estimated',
     x: position(p)?.[0] ?? null,

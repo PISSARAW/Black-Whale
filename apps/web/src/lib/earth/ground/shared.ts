@@ -11,6 +11,9 @@ export function prepareSite(id: number, room = '', free = true): Promise<SiteBui
   if (greedPlace(id)) return import('./greed/site').then((m) => m.greedSite)
   if (sectorName(id)) return import('./sectors/site').then((m) => m.sectorSite)
   if (expeditionPlace(id)) return import('./expedition/site').then((m) => m.expeditionSite)
+  return urbanSite(id, room, free)
+}
+function urbanSite(id: number, room: string, free: boolean): Promise<SiteBuilder> | undefined {
   if (id === 60 && room) return import('./meteorVisit').then((m) => m.meteorVisit(room))
   if ([114, 115, 116, 117].includes(id))
     return import('./ship').then((m) => (scene) => m.shipSite(scene, id, free))

@@ -23,8 +23,7 @@ export function validLine(line: Line) {
     typeof line?.id === 'string' &&
     !!line.id.trim() &&
     typeof line.text === 'string' &&
-    (line.speaker === undefined || typeof line.speaker === 'string') &&
-    (line.medium === undefined || line.medium === 'dialogue' || line.medium === 'record') &&
+    validSource(line) &&
     line.text.length <= 2000 &&
     !!line.text.trim() &&
     Number.isSafeInteger(line.chapter) &&
@@ -113,20 +112,15 @@ export function extract(line: Line): Candidate | undefined {
       text,
     )
   const witness = line.speaker ?? report?.[1]
-  if (report && line.speaker && normalize(line.speaker) !== report[1]) return
-  const scene =
-    line.medium === 'record'
-      ? /^(?:at|in|a) ([^,]+), (.+?) (?:reveals|demonstrates|explains|announces|affronte|revele|annonce) /i.exec(
-          line.text,
-        )
-      : null
-  const statement = scene ? normalize(scene[2] + ' was at ' + scene[1]) : (report?.[2] ?? text)
-  const move =
-    movement(statement) ??
-    (line.medium === 'record'
-      ? movement(statement.replace(/^(.+?) (?:vs|versus|contre) .+? (?:at|a) /, '$1 fought at '))
-      : undefined)
+  if (conflictingReport(report, line.speaker)) return
+  const move = reportedMovement(line, report?.[2] ?? text)
   if (!move) return
+  return candidate({ line, text, witness }, move)
+}
+function candidate(
+  { line, text, witness }: { line: Line; text: string; witness?: string },
+  move: NonNullable<ReturnType<typeof movement>>,
+): Candidate | undefined {
   const actor = actorKey(/^(i|je|j)$/.test(move.subject) ? (witness ?? '') : move.subject)
   // Avoid attributing a place mentioned by a second clause to the first actor.
   if (
@@ -177,4 +171,30 @@ export function review(lines: Line[], cap: number) {
     else candidates.push(candidate)
   }
   return { candidates, pending }
+}
+
+function validSource(line: Line) {
+  return (
+    (line.speaker === undefined || typeof line.speaker === 'string') &&
+    (line.medium === undefined || line.medium === 'dialogue' || line.medium === 'record')
+  )
+}
+
+function reportedMovement(line: Line, text: string) {
+  const scene =
+    line.medium === 'record'
+      ? /^(?:at|in|a) ([^,]+), (.+?) (?:reveals|demonstrates|explains|announces|affronte|revele|annonce) /i.exec(
+          line.text,
+        )
+      : null
+  const statement = scene ? normalize(scene[2] + ' was at ' + scene[1]) : text
+  return (
+    movement(statement) ??
+    (line.medium === 'record'
+      ? movement(statement.replace(/^(.+?) (?:vs|versus|contre) .+? (?:at|a) /, '$1 fought at '))
+      : undefined)
+  )
+}
+function conflictingReport(report: RegExpExecArray | null, speaker?: string) {
+  return report && speaker && normalize(speaker) !== report[1]
 }

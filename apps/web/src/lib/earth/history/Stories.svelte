@@ -149,7 +149,7 @@
     <label>
       {tr('Work', 'Œuvre')}
       <select value={shelf} on:change={(e) => changeWork(e.currentTarget.value)}>
-        {#each shelves as key}<option value={key}>{titles[key]}</option>{/each}
+        {#each shelves as key (key)}<option value={key}>{titles[key]}</option>{/each}
       </select>
     </label>
   {/if}
@@ -172,7 +172,7 @@
   <label>
     {tr('Timeline', 'Chronologie')}
     <select value={mode} on:change={(e) => changeMode(e.currentTarget.value as Mode)}>
-      {#each Object.keys(modes) as key}
+      {#each Object.keys(modes) as key (key)}
         <option value={key} disabled={!project(source, key as Mode).stops.length}>
           {modes[key as Mode]}
         </option>
@@ -210,7 +210,7 @@
       <summary>
         {tr('All stays in chronological order', 'Tous les séjours par ordre chronologique')}
       </summary>
-      {#each stays as group, i}
+      {#each stays as group, i (group)}
         <button aria-current={i === stayIndex ? 'step' : undefined} on:click={() => openStay(i)}>
           {i + 1} · {periodLabel(group[0]!, fr) || group[0]!.label} · {reference(group[0]!)}
         </button>
@@ -296,7 +296,7 @@
             {tr('No confirmed stop in this edition.', 'Aucune étape confirmée dans cette édition.')}
           </p>
         {/if}
-        {#each crossing.memories as memory}
+        {#each crossing.memories as memory (memory)}
           <button on:click={() => relatedStop(actor, source.stops.indexOf(memory))}>
             {kinds.memory} · {memory.label} · {reference(memory)}
           </button>
@@ -314,7 +314,7 @@
           )}
         </p>
       {/if}
-      {#each passengers as i}
+      {#each passengers as i (i)}
         <button aria-pressed={i === actor} on:click={() => openJourney(i)}>{paths[i]!.name}</button>
       {/each}
     </details>
@@ -334,9 +334,9 @@
           'Seules les présences observées sont contrôlées. Le réseau de transport est incomplet. La carte ne suffit pas à établir les durées minimales de trajet.',
         )}
       </p>
-      {#each report.findings as finding}
+      {#each report.findings as finding (finding)}
         <p>{explanation[finding.reason]}</p>
-        {#each [...new Set([finding.from, finding.to])] as n}
+        {#each [...new Set([finding.from, finding.to])] as n (n)}
           <button on:click={() => relatedStop(actor, n)}>
             {source.stops[n]!.label} · {reference(source.stops[n]!)}
           </button>
@@ -349,7 +349,7 @@
       <summary>
         {tr('This character in other works', 'Ce personnage dans les autres œuvres')}
       </summary>
-      {#each alternatives as other}
+      {#each alternatives as other (other)}
         <button on:click={() => openJourney(other.actor)}>{titles[other.work]}</button>
       {/each}
     </details>

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+  import { page } from '$app/state'
   import { link, locale, t } from '$lib/i18n'
   import { SOCIAL_PROFILES } from '$lib/seo/social'
   import { catalogue } from '$lib/games/catalog'
@@ -21,7 +23,11 @@
   let query = $state('')
   let search = $state(false)
   let tab = $state<'feed' | 'following' | 'saved'>('feed')
-  let extra = $state<'networks' | 'calendar' | 'forum' | null>(null)
+  let extra = $state<'networks' | 'calendar' | 'forum' | null>(
+    untrack(() =>
+      room === 'home' && page.url.searchParams.get('salon') === 'networks' ? 'networks' : null,
+    ),
+  )
   let count = $state(12)
   const fr = $derived($locale === 'fr')
   const buttons = $derived([

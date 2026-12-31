@@ -37,13 +37,13 @@ describe('Mobius illustration layer', () => {
     expect(resemblance('B01', catalogue(359))?.id).toBe('B08')
   })
   it('has bounded illustrative widths and does not infer a fragment size', () => {
-    expect(glyphWidth('B06', 'study', 2000, 4)).toBe(32)
-    expect(glyphWidth('B08', 'study', 2000, 1.5)).toBeGreaterThan(
-      glyphWidth('B08', 'plate', 2000, 1),
+    expect(glyphWidth('B06', 'study', { world: 2000, factor: 4 })).toBe(32)
+    expect(glyphWidth('B08', 'study', { world: 2000, factor: 1.5 })).toBeGreaterThan(
+      glyphWidth('B08', 'plate', { world: 2000, factor: 1 }),
     )
     for (const id of Object.keys(ranges)) {
-      expect(glyphWidth(id, 'index', 2e6, 4)).toBe(32)
-      expect(glyphWidth(id, 'study', 2e6, 4)).toBe(190)
+      expect(glyphWidth(id, 'index', { world: 2e6, factor: 4 })).toBe(32)
+      expect(glyphWidth(id, 'study', { world: 2e6, factor: 4 })).toBe(190)
     }
   })
   it.each([true, false])('centres every anchor with the Earth camera (flat=%s)', (flat) => {

@@ -6,6 +6,8 @@ import Community from '../../routes/community/+page.svelte'
 import { GET as sitemap } from '../../routes/sitemap.xml/+server'
 import { SOCIAL_PROFILES } from '../seo/social'
 
+const state = vi.hoisted(() => ({ url: new URL('https://exploreblackwhale.com/community') }))
+vi.mock('$app/state', () => ({ page: state }))
 vi.mock('$app/stores', async () => ({ page: (await import('svelte/store')).writable() }))
 vi.mock('$env/dynamic/private', () => ({ env: {} }))
 
@@ -16,7 +18,27 @@ describe('Community', () => {
       url,
       data: { localizedContent: {}, spoilerFilter: { limit: 370 } },
     })
-    const { head, body } = render(Community)
+    const data = {
+      chapter: 370,
+      suffix: '',
+      creators: [],
+      theories: [],
+      films: [],
+      alias: null,
+      posts: [],
+      discussionOffline: false,
+      offline: false,
+    }
+    function directory(room: string) {
+      state.url = new URL(url)
+      state.url.searchParams.set('salon', room)
+      return render(Community, {
+        props: { data: data as import('../../routes/community/$types').PageData },
+      })
+    }
+    const { head, body: networks } = directory('networks')
+    const body =
+      networks + ['home', 'creators', 'theories', 'cinema'].map((id) => directory(id).body).join('')
     expect(body).toContain(prefix ? 'Communauté' : 'Community')
     expect(body).toContain(prefix ? 'limite de lecture' : 'chapter limit')
     expect(head).toContain(url.href)

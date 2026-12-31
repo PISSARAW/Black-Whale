@@ -54,7 +54,9 @@
       : undefined
   $: path =
     polygon && points.length >= 3
-      ? points.flatMap((p, i) => leg(p, points[(i + 1) % points.length]!, 24, atlas.outer))
+      ? points.flatMap((p, i) =>
+          leg(p, points[(i + 1) % points.length]!, { count: 24, outer: atlas.outer }),
+        )
       : (result?.points ?? [])
   $: if (viewer)
     viewer.sketch(

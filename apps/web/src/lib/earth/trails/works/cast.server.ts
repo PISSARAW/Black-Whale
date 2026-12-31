@@ -1,6 +1,9 @@
 import type { Beat, Story } from './resolve.server'
 type Name = [string, string]
-export function follow(story: Story, character: string, name: Name, beats: Beat[]): Story {
+export function follow(
+  story: Story,
+  { character, name, beats }: { character: string; name: Name; beats: Beat[] },
+): Story {
   return {
     work: story.work,
     character,

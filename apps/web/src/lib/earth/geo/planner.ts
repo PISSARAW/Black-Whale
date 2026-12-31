@@ -8,10 +8,13 @@ import type { Atlas, XY } from '../types'
 function alternatives(a: XY, b: XY, outer: boolean) {
   const dx = b[0] - a[0],
     dy = b[1] - a[1]
-  const paths = [leg(a, b, 64, outer)]
+  const paths = [leg(a, b, { count: 64, outer })]
   for (const k of [0.1, -0.1, 0.25, -0.25, 0.5, -0.5]) {
     const via: XY = [a[0] + dx / 2 + dy * k, a[1] + dy / 2 - dx * k]
-    const path = [...leg(a, via, 32, outer), ...leg(via, b, 32, outer).slice(1)]
+    const path = [
+      ...leg(a, via, { count: 32, outer }),
+      ...leg(via, b, { count: 32, outer }).slice(1),
+    ]
     if (path.every((p) => p.every((n) => n >= 0 && n <= 1))) paths.push(path)
   }
   return paths

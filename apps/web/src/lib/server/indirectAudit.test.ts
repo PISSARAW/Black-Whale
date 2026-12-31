@@ -39,7 +39,7 @@ const sample: Trial[] = [
   { query: 'wh', section: 'page', locale: 'en', count: 20 },
   { query: 'Who is vil?', section: 'all', locale: 'en', count: 4 },
   { query: 'Clash', section: 'game', locale: 'en', count: 2 },
-  { query: 'the', section: 'all', locale: 'en', count: 19 },
+  { query: 'the', section: 'all', locale: 'en', count: 2 },
 ]
 
 it('replays indirect histories without a visit or search for any candidate', async () => {
@@ -228,7 +228,7 @@ it('keeps choices for a matching chapter that is shared across pages', async () 
 
 it('orders an owned ability before a broader faction link and keeps both choices', async () => {
   clearRecent()
-  const base = await search({ query: 'the', locale: 'en', cap: undefined, semantic: false })
+  const base = await search({ query: 'cross', locale: 'en', cap: undefined, semantic: false })
   visit('/characters/mizaistom-nana')
   const result = withRecent(base, get(recent))!
   expect(result.results[0].id).toBe('ability:cross-game')

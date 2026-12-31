@@ -16,6 +16,9 @@ function obstruction(t: Survey, r: Rules) {
   if (r.closed && t.crossings) return 'border'
   if (r.avoid && t.risks.length) return 'risk'
   if (r.mode === 'air' || r.mode === 'road') return
+  return terrainBarrier(t, r)
+}
+function terrainBarrier(t: Survey, r: Rules) {
   if (!t.known) return 'unknown'
   if (r.mode === 'boat') return t.land > 1e-8 ? 'land' : undefined
   if (t.water > 1e-8) return 'water'

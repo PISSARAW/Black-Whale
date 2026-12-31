@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1708
+Fichiers : 1850
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -91,6 +91,10 @@ Fichiers : 1708
 
 - Arena movement > accelerates and brakes earlier without changing top speed
 - Arena camera > validates stored options and respects reduced motion
+
+## `apps/web/src/lib/arena/duel/duel.test.ts`
+
+- Arena duel direction > uses the dominant local axis of the keyboard or stick for Ryu
 
 ## `apps/web/src/lib/arena/duelPresence.test.ts`
 
@@ -319,9 +323,18 @@ Fichiers : 1708
 
 - Beyond lineage spoiler gating > shows both claims when the reader has no cap
 
+## `apps/web/src/lib/cinema/browse.test.ts`
+
+- Cinema browsing > separates the films from all six trailers and the unfinished project
+- Cinema library > keeps watch positions isolated by cut and clears finished films
+
 ## `apps/web/src/lib/cinema/guides.server.test.ts`
 
 - Cinema viewing guides > lists adaptations in chapter order without repeating a secondary trailer
+
+## `apps/web/src/lib/cinema/library-api.server.test.ts`
+
+- Hunter cinema API > keeps recommendations private and filters saved videos by chapter
 
 ## `apps/web/src/lib/cinema/releases.server.test.ts`
 
@@ -396,6 +409,10 @@ Fichiers : 1708
 
 - Clash damage scoring in Arena > caps a jab to an unguarded head at a clean hit instead of a knockout
 
+## `apps/web/src/lib/combat/recoveryStep.test.ts`
+
+- contact movement in the ship > plants the jab, checks forward and retreats along the original axis
+
 ## `apps/web/src/lib/combat/ryu.test.ts`
 
 - detailed Ryu distribution > conserves aura while exposing unguarded zones
@@ -412,9 +429,16 @@ Fichiers : 1708
 
 - page interludes > lights the actual pupils and returns to the initial colour
 
+## `apps/web/src/lib/components/map/journey.test.ts`
+
+- deck routes > passes through doorway midpoints and preserves their order in reverse
+- search results on the plan > keeps numeric identifiers, facets and exact matches strict
+- step-by-step navigation > merges intermediate doorways along a straight passage without losing the underlying route
+
 ## `apps/web/src/lib/components/map/mapViewport.test.ts`
 
 - fittedMapTransform > centres a small deck and fits its hull instead of its empty SVG margins
+- portrait reading frame > uses the spare height while keeping the hull centred and its ends reachable
 
 ## `apps/web/src/lib/components/map/markerGroups.test.ts`
 
@@ -423,6 +447,10 @@ Fichiers : 1708
 ## `apps/web/src/lib/components/map/markerLayout.test.ts`
 
 - screen-space marker layout > leaves a free anchor in place
+
+## `apps/web/src/lib/components/map/planLabels.test.ts`
+
+- deck lettering > moves a passage name clear of the route without leaving the passage
 
 ## `apps/web/src/lib/components/map/projection/eventDelta.test.ts`
 
@@ -441,6 +469,19 @@ Fichiers : 1708
 
 - ship reconstruction filter > preserves the original map by default, for observers and without coverage
 
+## `apps/web/src/lib/components/map/roomModel.test.ts`
+
+- room cutaway > keeps the deck envelope out of interior coordinates
+
+## `apps/web/src/lib/components/ship/routeLink.test.ts`
+
+- shared Ship journeys > round-trips an alternative and its step using stable space keys without copying private view filters
+
+## `apps/web/src/lib/components/ship/shipRouting.test.ts`
+
+- access, reliability and stops > prefers documented passages to a shorter reconstruction and keeps both paths out of private rooms
+- map to walk > compares the two interdeck crossings without the private office shortcut
+
 ## `apps/web/src/lib/components/tour/TourCameraPlacement.test.ts`
 
 - third-person combat camera > locks the walking heading onto each side of a target
@@ -448,6 +489,10 @@ Fichiers : 1708
 ## `apps/web/src/lib/components/tour/apparitionBuilder.test.ts`
 
 - tour scene assembly > reuses materials within a scene and keeps different opacity levels separate
+
+## `apps/web/src/lib/components/tour/sceneGestures.test.ts`
+
+- choosing a destination without interfering with other controls > lets a free click walk and a drag look around
 
 ## `apps/web/src/lib/earth/earth.test.ts`
 
@@ -462,6 +507,14 @@ Fichiers : 1708
 
 - Local geography > keeps independent frames and inclusive tolerance
 
+## `apps/web/src/lib/earth/market.test.ts`
+
+- Simulated market > excludes non-city locations
+
+## `apps/web/src/lib/earth/model.test.ts`
+
+- Hunter Earth model audit > exposes the offshore limit and relay only after departure
+
 ## `apps/web/src/lib/earth/nature/nature.test.ts`
 
 - Synthetic landscapes > rasterizes coastlines without political polygons or row wrap
@@ -470,10 +523,22 @@ Fichiers : 1708
 
 - Atlas instruments > uses the shorter arc across the longitude seam
 
+## `apps/web/src/lib/earth/regional.test.ts`
+
+- Regional reconstruction > fits the Greed Island envelope and keeps towns ashore
+
+## `apps/web/src/lib/earth/transport.test.ts`
+
+- Transport audit > counts unique services and honours chapter caps
+
 ## `apps/web/src/lib/earth/urban/urban.test.ts`
 
 - Political atlas > retains the six mapped powers and five contiguous Mitene territories
 - Local plans > keeps the same geometry across detail levels and repeated visits
+
+## `apps/web/src/lib/earth/voyage.test.ts`
+
+- Lake Mobius navigation > distinguishes the passenger chart from the west coast
 
 ## `apps/web/src/lib/fighting/accelCancel.test.ts`
 
@@ -903,6 +968,10 @@ Fichiers : 1708
 ## `apps/web/src/lib/fighting/duelComboThird.test.ts`
 
 - third expansion personal mechanics > prepares Illumi’s altered face through real vulnerable time without implanting a puppet
+
+## `apps/web/src/lib/fighting/duelReview.test.ts`
+
+- Clash review and presentation > finds the closing six seconds even when inputs take no time
 
 ## `apps/web/src/lib/fighting/duelRules.test.ts`
 
@@ -2401,6 +2470,15 @@ Fichiers : 1708
 
 - Bloody Mary material and capture panel > discloses the wound, own blood, finite bags, physical travel and duel resistance before commands
 
+## `apps/web/src/lib/games/badges.test.ts`
+
+- game achievement catalogue > respects chapter boundaries for the case and negotiation, including timed goals
+
+## `apps/web/src/lib/games/platform.test.ts`
+
+- Club seasons > starts on UTC Monday and changes games across the year boundary
+- Cloud saves > keeps secrets, private invitations and unknown keys out of a save
+
 ## `apps/web/src/lib/guide/tools.test.ts`
 
 - public tools > indexes each tool exactly once and keeps the demo under games
@@ -2655,7 +2733,7 @@ Fichiers : 1708
 
 ## `apps/web/src/lib/i18n/publicText.test.ts`
 
-- public text localization > localizes room labels and keeps surrounding spacing
+- public text localization > keeps the Shanha checkpoint as a noun and the standalone action as a verb
 
 ## `apps/web/src/lib/i18n/publicTextPreprocess.test.ts`
 
@@ -2950,6 +3028,17 @@ Fichiers : 1708
 
 - reconstruction evidence > always anchors a scene to its chapter and deduplicates transition sources
 
+## `apps/web/src/lib/reconstruction/film/film.test.ts`
+
+- shared reconstruction cuts > rejects unknown observers, events and subjects without losing permitted shots
+- shared playback clock > scrubs across unequal shots in edit order and pauses at the requested time
+- canonical evidence and alternatives > exposes an explanation only when both events are in the reading window
+
+## `apps/web/src/lib/reconstruction/film/itinerary.test.ts`
+
+- hypothetical journeys > only traverses passable doors, stairs and bulkheads, including local apartment frames
+- camera blocking and motion > takes corners by distance and preserves the escort interval on seeks
+
 ## `apps/web/src/lib/reconstruction/mapGroups.test.ts`
 
 - deck groups > counts subdecks together and excludes departed presences
@@ -3149,6 +3238,10 @@ Fichiers : 1708
 - connection and identity filters > uses single-use identity-bound server probes instead of a client ping number
 - matching quality under changing latency > prefers lower latency among compatible peers arriving together
 
+## `apps/web/src/lib/server/competition/rematch.test.ts`
+
+- recent opponents > prefers variety without preventing a rematch, relaxing latency, or persisting forever
+
 ## `apps/web/src/lib/server/competition/service.test.ts`
 
 - competitive queues use actual authoritative duels > matches two different identities, restores only the owner’s seat and protects the shared preset
@@ -3190,6 +3283,11 @@ Fichiers : 1708
 
 - what the projection leaves alone > leaves scalars and collections it does not know alone
 
+## `apps/web/src/lib/server/movementAtlas.test.ts`
+
+- passenger movement atlas > only serializes permitted chapters, including fractional stops, and anonymous deck geometry
+- movement map geometry > uses the ship doors and does not invent paths for missing or cross-deck connections
+
 ## `apps/web/src/lib/server/nen-registry.test.ts`
 
 - ability module registry > registers exactly the abilities whose moduleKey is filled in
@@ -3217,6 +3315,8 @@ Fichiers : 1708
 ## `apps/web/src/lib/server/shipRoutes.test.ts`
 
 - map travel planner > distinguishes the corridor from the room and respects its first reference
+- deck details > only includes furnishings for admitted spaces and omits the source notes
+- circulation on the filtered deck plan > connects the screening room to Justice via a reconstructed corridor
 
 ## `apps/web/src/lib/server/simulation-spoilers.test.ts`
 
@@ -3245,8 +3345,7 @@ Fichiers : 1708
 
 ## `apps/web/src/lib/server/theories/arena.test.ts`
 
-- Theory Arena > distinguishes a denial from two lineage proposals that can coexist
-- Theory Arena > distinguishes incompatible locations, complements and common actors
+- Theory Arena > presents a short lead for each side while retaining its full argument
 
 ## `apps/web/src/lib/server/theories/atomicForecasts.test.ts`
 
@@ -3369,6 +3468,10 @@ Fichiers : 1708
 ## `apps/web/src/lib/server/voyageQuestions.test.ts`
 
 - Black Whale search targets > maps every question to an existing voyage source or a site feature
+
+## `apps/web/src/lib/server/warDossiers.test.ts`
+
+- Mystery desk > lets the reader revisit earlier versions without disclosing later testimony, suspects or verdicts
 
 ## `apps/web/src/lib/server/worldInformation.test.ts`
 
@@ -4536,6 +4639,21 @@ Fichiers : 1708
 - the door graph > is symmetric: a door is a door from either side
 - what is drawn from where the visitor stands > always holds the room underfoot and everything it opens onto
 
+## `apps/web/src/lib/tour/visitCinema.test.ts`
+
+- wayfinding > lists walkable distances through the aisles and around the furniture
+- camera links > keeps the lens on a shared link, drops stale magnification on reset
+- panoramic tour > waits for the stage, pans over twelve seconds and stops on pause
+
+## `apps/web/src/lib/tour/visitPreferences.test.ts`
+
+- visit styles > lets an explicit arrow choice outlive a change of mode
+
+## `apps/web/src/lib/tour/visitWalk.test.ts`
+
+- walking by destination > routes around an obstacle and rejects a sealed destination
+- camera link > keeps the active event, precise position and orientation after leaving a manga angle
+
 ## `apps/web/src/lib/tour/vvipRecreationView.test.ts`
 
 - VVIP recreation hall reconstructed from chapter 419 > satisfies the shared blueprint invariants for VVIP recreation hall and gallery
@@ -4588,6 +4706,10 @@ Fichiers : 1708
 
 - ability detail publication boundary > withholds undated prose, aliases and ownership when opened from capped search
 
+## `apps/web/src/routes/abilities/catalogue.test.ts`
+
+- ability archive > finds a localized profile by accentless text, source and rule
+
 ## `apps/web/src/routes/abilities/page.server.test.ts`
 
 - the abilities page and the reader who asked not to be spoiled > lists the whole catalogue when no cap is set
@@ -4608,9 +4730,31 @@ Fichiers : 1708
 
 - Black Whale editions > exposes just the translated pages in the sitemap and discovery documents
 
+## `apps/web/src/routes/characters/Portrait.test.ts`
+
+- personnages – portraits > keeps the original indicative Morrissey portrait on both surfaces
+
+## `apps/web/src/routes/characters/directory.test.ts`
+
+- character directory > renders the selected page and portraits before the browser restores preferences
+- position on the Black Whale > ignores flashbacks and observations after the selected chapter
+
+## `apps/web/src/routes/characters/model/clash.test.ts`
+
+- character model sources > covers the fighters and assists by model identity, with palettes only on playable fighters
+- character model sources > includes every visual edition with a costume in both modes and groups shared labels
+
+## `apps/web/src/routes/characters/model/wardrobe.test.ts`
+
+- character model wardrobe > groups matching editions and keeps Feitan’s armour as a distinct outfit
+
 ## `apps/web/src/routes/characters/page.server.test.ts`
 
-- the character registry spoiler boundary > does not serialize characters introduced after the reader cap
+- the character registry spoiler boundary > previews a search result only when its identity is readable
+
+## `apps/web/src/routes/community/community.test.ts`
+
+- community lounge > places each destination inside the walkable area and outside other triggers
 
 ## `apps/web/src/routes/compare/page.server.test.ts`
 
@@ -4624,13 +4768,86 @@ Fichiers : 1708
 
 - investigation case spoiler boundary > opens a case when the reader reached its required chapter
 
+## `apps/web/src/routes/journeys/reader.test.ts`
+
+- journey reader > keeps Ship and the Timeline on the same event, with a real location on the right tier
+
+## `apps/web/src/routes/journeys/reading.test.ts`
+
+- following a witness > resolves both kinds of choices to the announced scene and respects the cap
+
+## `apps/web/src/routes/journeys/track.test.ts`
+
+- guided journeys > uses the same room and event for the guide, the viewport and the full walk
+- guided scene staging > distinguishes the class, the boundary and the two public answers
+- journey continuity > uses the witness-specific still in the scene and resume preview
+
+## `apps/web/src/routes/my-maps/advanced.test.ts`
+
+- layer data > renames typed fields together with their conditional legend and validates all stored cells
+- Ship investigation > syncs one layer, keeps user notes and manual pins and can be undone as a unit
+
+## `apps/web/src/routes/my-maps/editing.test.ts`
+
+- editing a personal map > coalesces typing but preserves the saved version on both sides of undo
+- finding places > finds a room across decks, in either language, without accents
+- chart camera > keeps the cursor over the same point during zoom
+
+## `apps/web/src/routes/my-maps/evolution.test.ts`
+
+- cartography > regroups nearby points according to their screen coordinates without losing coincident pins
+- chronology and sharing > filters by occurrence only after enforcing the actual reveal
+- table and narrative media > renames and removes fields across layers in one undoable edit
+
+## `apps/web/src/routes/my-maps/layers.test.ts`
+
+- Layered maps > migrates saved maps and map1 links, retaining visibility, notes and coordinates
+
+## `apps/web/src/routes/my-maps/studio.test.ts`
+
+- Investigations > serializes sources and evidence and preserves separate visibility thresholds
+- Selection and local storage > moves a mixed selection as one undoable edit
+- Pin CSV > round trips quotes, Unicode, multi-line notes and formula-like input
+
 ## `apps/web/src/routes/nen-academy/academy.test.ts`
 
 - Nen Academy > preserves one native type at midpoint and independent proficiency
 
+## `apps/web/src/routes/nen-archive/catalogue.test.ts`
+
+- NenDex catalogue > keeps every model and entry, including the three archive categories
+
+## `apps/web/src/routes/news/journal.test.ts`
+
+- Hunter News > has dated, bilingual stories with distinct links, local artwork and named external sources
+
+## `apps/web/src/routes/questions/model.test.ts`
+
+- Questions catalogue > exposes every published question once, grouped and searchable by its editorial alias
+
+## `apps/web/src/routes/relationships/advanced.test.ts`
+
+- dated research > distinguishes an explicit gap in knowledge from missing testimony in either language
+
+## `apps/web/src/routes/relationships/atlas/graph.test.ts`
+
+- evidence graph > traverses visible evidence between people, organisations, places and scenes
+
+## `apps/web/src/routes/relationships/explorer.test.ts`
+
+- faction explorer > only serializes people, identities and evidence known at the stricter reading limit
+
+## `apps/web/src/routes/results/conversation/reader.test.ts`
+
+- Sillage assistant > uses the last named subject and its date for a follow-up
+
 ## `apps/web/src/routes/results/page.server.test.ts`
 
 - submitted home search > interprets a natural-language request without a question mark
+
+## `apps/web/src/routes/results/room/motion.test.ts`
+
+- bartender motion > keeps both limb lengths constant even beyond the reach of either hand
 
 ## `apps/web/src/routes/search/server.test.ts`
 
@@ -4644,10 +4861,16 @@ Fichiers : 1708
 
 - the event-specific ship loader > keeps the catalog in the layout and returns only event-specific data
 - the localized ship page loader > merges inherited layout translations with translations derived from page data
+- ship movement history > does not fetch positions for hidden bodies, even with a direct URL
+- scene comparison and encounter evidence > filters both snapshots before naming movements
 
 ## `apps/web/src/routes/ship/shipUrlState.test.ts`
 
 - ship URL state > reads valid spatial and filter state without accepting unknown values
+
+## `apps/web/src/routes/shorts/programme.test.ts`
+
+- Shorts programme > respects chapter limits in saved items, suggestions and search
 
 ## `apps/web/src/routes/sitemap.xml/server.test.ts`
 
@@ -4655,11 +4878,33 @@ Fichiers : 1708
 
 ## `apps/web/src/routes/spoiler-limit/spoiler-limit.test.ts`
 
-- POST /spoiler-limit > stores the cap the reader submitted
+- POST /spoiler-limit > returns to the localized guide if a new limit hides the open chapter
+
+## `apps/web/src/routes/theories/gallery/gallery.test.ts`
+
+- creator gallery > keeps the walker between profiles but resets on leaving the gallery
 
 ## `apps/web/src/routes/theories/scoreHistory.test.ts`
 
 - Score history > retains zero, clips future changes and leaves unscored gaps
+
+## `apps/web/src/routes/theories/workspace/library.test.ts`
+
+- Theory workspace > only uses a character as a shortcut when it identifies a single visible theory
+
+## `apps/web/src/routes/theories/workspace/panels.test.ts`
+
+- Theory workspace panels > only opens a secondary view when requested
+
+## `apps/web/src/routes/timeline/archiveReferences.test.ts`
+
+- timeline source anchors > creates only missing anchors, including when a chapter also has ship events
+
+## `apps/web/src/routes/timeline/explore.test.ts`
+
+- scale of the voyage > restores the full date when the story jumps back or crosses an uncertain day
+- comparison navigation > retains the nearest matching scene on the same day and traverses shared scenes
+- illustrated timeline > only links simultaneous scenes with an explicitly stated instant
 
 ## `apps/web/src/routes/timeline/lanes.test.ts`
 
@@ -4669,9 +4914,17 @@ Fichiers : 1708
 
 - voyage navigation > uses the noon departure and the midnight rollover
 
+## `apps/web/src/routes/timeline/scenePresence.test.ts`
+
+- verified scenes from Ship > distinguishes callers in separate rooms and the group meeting Zhang Lei
+
 ## `apps/web/src/routes/timeline/timelineArt.test.ts`
 
 - timeline illustration > emphasizes an identified event with a room and named cast only
+
+## `apps/web/src/routes/timeline/tracks.test.ts`
+
+- parallel journeys > validates a comparison against disclosed participants in the requested order
 
 ## `apps/web/src/routes/tour/meteor-city/thirdPerson.test.ts`
 
@@ -4681,6 +4934,16 @@ Fichiers : 1708
 
 - Meteor City on foot > connects every model to the market street
 - off-trail collisions on the actual models > walks ten metres into the trees and follows uneven ground
+
+## `apps/web/src/routes/tour/modes/games.test.ts`
+
+- game catalogue > filters a saved collection and its history through the current chapter
+- private lobbies > preserves the Clash join fragment while translating only the route
+- game saves > reads goals from existing game results and does not rewrite any save
+
+## `apps/web/src/routes/tour/sources/indexer.test.ts`
+
+- Sources shared catalogue > indexes real spaces and structures exactly once
 
 ## `apps/web/ui-tests/fighting-hisoka-machi-video/demo.test.ts`
 
@@ -5008,6 +5271,7 @@ Fichiers : 1708
 - parseSimulationActionInput > rejects an unsupported action type
 - SimulationStore.applyAction > rejects a move targeting an entity absent from the branch
 - SimulationStore bounds > deletes simulation branches past the TTL when a new one is created
+- simulation replay consistency > refuses a second use of an obsolete plan
 
 ## `packages/world-model/test/conflicts.spec.ts`
 

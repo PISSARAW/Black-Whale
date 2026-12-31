@@ -15,22 +15,24 @@ const a = catalogue(null, true),
   g = transport(atlas)
 const options: Options = { modes, island: false, priority: 'time' }
 it('requires the waypoint in either direction without charging a second train wait', () => {
-  const trip = findRoute(g, 150, 58, options, 151)!
+  const trip = findRoute(g, { start: 150, end: 58, options, via: 151 })!
   expect(trip.stages.map((e) => e.to)).toEqual([151, 58])
   expect(trip.stages[1]!.delay).toBe(0)
-  expect(findRoute(g, 58, 150, options, 151)?.stages[0]?.to).toBe(151)
-  expect(findRoute(g, 47, 133, options, 70)).toBeUndefined()
+  expect(findRoute(g, { start: 58, end: 150, options, via: 151 })?.stages[0]?.to).toBe(151)
+  expect(findRoute(g, { start: 47, end: 133, options, via: 70 })).toBeUndefined()
 })
 it('closes a stop for departures, transfers and coverage', () => {
   const closed = { ...options, closed: 151 }
   expect(connections(g, 151, closed)).toEqual([])
-  expect(findRoute(g, 150, 58, closed, 151)).toBeUndefined()
-  expect(findRoute(g, 151, 58, closed)).toBeUndefined()
+  expect(findRoute(g, { start: 150, end: 58, options: closed, via: 151 })).toBeUndefined()
+  expect(findRoute(g, { start: 151, end: 58, options: closed })).toBeUndefined()
   expect(coverage(atlas, g, closed).links).toBeLessThan(coverage(atlas, g, options).links)
-  expect(findRoute(g, 150, 58, closed)?.stages.every((s) => s.to !== 151)).toBe(true)
+  expect(
+    findRoute(g, { start: 150, end: 58, options: closed })?.stages.every((s) => s.to !== 151),
+  ).toBe(true)
 })
 it('tracks wait time, final position and midnight on a common clock', () => {
-  const trip = findRoute(g, 150, 58, options)!
+  const trip = findRoute(g, { start: 150, end: 58, options })!
   const times = schedule(trip, 23)
   expect(times[0]?.depart).toBe(23.25)
   expect(times.at(-1)?.arrive).toBeCloseTo(23 + trip.hours)
@@ -40,12 +42,16 @@ it('tracks wait time, final position and midnight on a common clock', () => {
   expect(cursor(trip, 1, true)?.at[0]).toBeCloseTo(g.nodes.get(58)!.at[0], 8)
 })
 it('keeps fictional access explicit in the exported trip', () => {
-  const trip = findRoute(g, 47, 70, { ...options, island: true })!
-  const text = ticket(trip, 8, true, (n) => g.nodes.get(n)!.label, {
-    air: 'Vol',
-    road: 'Route',
-    rail: 'Train',
-    ferry: 'Ferry',
+  const trip = findRoute(g, { start: 47, end: 70, options: { ...options, island: true } })!
+  const text = ticket(trip, 8, {
+    fr: true,
+    name: (n) => g.nodes.get(n)!.label,
+    labels: {
+      air: 'Vol',
+      road: 'Route',
+      rail: 'Train',
+      ferry: 'Ferry',
+    },
   })
   expect(text).toContain('Ferry fictif')
   expect(text).toContain(g.nodes.get(70)!.label)

@@ -11,42 +11,33 @@ export type Part = {
   color: number
   solid: boolean
 }
+export type Box = {
+  at: [number, number, number]
+  size: [number, number, number]
+  color: number
+  solid?: boolean
+}
 export function block(
   parts: Part[],
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  h: number,
-  d: number,
-  color: number,
-  solid = false,
+  { at: [x, y, z], size: [w, h, d], color, solid = false }: Box,
 ) {
   parts.push({ x, y, z, w, h, d, color, solid })
 }
 // Shop coordinates measure depth from the street centre and lateral offset from the door.
 export function local(parts: Part[], s: Shop) {
-  return (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: number,
-    solid = false,
-  ) => block(parts, s.side * x, y, s.z + z, w, h, d, color, solid)
+  return ({ at: [x, y, z], ...rest }: Box) =>
+    block(parts, { ...rest, at: [s.side * x, y, s.z + z] })
 }
 export function shell(parts: Part[], s: Shop) {
   const box = local(parts, s)
-  box(9, 0.01, 0, 8, 0.02, 11, 0xcfa77a)
-  box(13, 1.8, 0, 0.24, 3.6, 11, s.wall, true)
+  box({ at: [9, 0.01, 0], size: [8, 0.02, 11], color: 0xcfa77a })
+  box({ at: [13, 1.8, 0], size: [0.24, 3.6, 11], color: s.wall, solid: true })
   for (const side of [-1, 1]) {
-    box(9, 1.8, side * 5.5, 8, 3.6, 0.24, s.wall, true)
-    box(5, 1.8, side * 3.35, 0.24, 3.6, 4.3, s.wall, true)
+    box({ at: [9, 1.8, side * 5.5], size: [8, 3.6, 0.24], color: s.wall, solid: true })
+    box({ at: [5, 1.8, side * 3.35], size: [0.24, 3.6, 4.3], color: s.wall, solid: true })
   }
-  box(5, 3.17, 0, 0.24, 0.86, 2.4, s.wall)
-  box(9, 3.65, 0, 8.35, 0.22, 11.4, s.roof)
+  box({ at: [5, 3.17, 0], size: [0.24, 0.86, 2.4], color: s.wall })
+  box({ at: [9, 3.65, 0], size: [8.35, 0.22, 11.4], color: s.roof })
 }
 export function walkable(parts: Part[]) {
   const obstacles = parts.filter((b) => b.solid)

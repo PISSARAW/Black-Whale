@@ -34,25 +34,10 @@ export type Encounter = { character: TourCharacterId } & (
 
 const biscuitId = 'biscuit-krueger-bisky'
 
-type SceneFigure = {
-  root: THREE.Group
-  turns: THREE.Object3D
-  joints: { hands: readonly THREE.Object3D[] }
-  animate: ReturnType<typeof buildHumanFigure>['animate']
-}
-
-// Vite deduplicates Three across Greed Island and the shared Tour rigs.
-const buildSceneFigure = buildHumanFigure as unknown as (
-  options: Omit<Parameters<typeof buildHumanFigure>[0], 'THREE' | 'glow'> & {
-    THREE: typeof THREE
-    glow: ReturnType<typeof modelPaint>
-  },
-) => SceneFigure
-
 function castFigure(id: string, edition: WardrobeEdition) {
   const appearance = expeditionCastAppearance(id, edition)
   if (!appearance) throw new Error(`Tenue de l’expédition introuvable pour ${id}`)
-  return buildCastHuman(appearance).figure as unknown as SceneFigure
+  return buildCastHuman(appearance).figure
 }
 
 function sorenFigure() {
@@ -69,7 +54,7 @@ function sorenFigure() {
     hidden: false,
     human: { role: 'witness', identity: 'soren', pose: 'idle', aura: 'none' },
   }
-  return buildSceneFigure({
+  return buildHumanFigure({
     THREE,
     seen,
     glow: modelPaint(),

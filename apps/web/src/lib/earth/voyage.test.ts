@@ -11,15 +11,9 @@ import {
   onward,
   passengers,
   explorers,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/voyage'
-import {
-  distanceKm,
-  windowKm,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
-import {
-  locate,
-  outerAtlas,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/world'
+} from '@black-whale/canon-compiler/atlas/voyage'
+import { distanceKm, windowKm } from '@black-whale/canon-compiler/atlas/planet'
+import { locate, outerAtlas } from '@black-whale/canon-compiler/atlas/world'
 function view(cap: number | null) {
   const a = catalogue(cap, true)
   return explorable(a, bundle(a, cap))

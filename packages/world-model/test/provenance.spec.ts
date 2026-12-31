@@ -13,15 +13,15 @@ function fact(id: string, attributes: Partial<EvidenceNode> = {}): EvidenceNode 
   }
 }
 
-function derived(id: string, ...dependencyIds: string[]) {
+function derived(id: string, dependencyIds: string[] = []) {
   return fact(id, { dependencyIds, sourceIds: [], assumptions: ['same-body'] })
 }
 
 describe('evidence graph', () => {
   const nodes = [
-    derived('position', 'body', 'appearance', 'body'),
-    derived('body', 'sighting'),
-    derived('appearance', 'sighting'),
+    derived('position', ['body', 'appearance', 'body']),
+    derived('body', ['sighting']),
+    derived('appearance', ['sighting']),
     fact('sighting'),
     fact('witness'),
     fact('independent', { sourceIds: ['panel-2'] }),
@@ -29,7 +29,7 @@ describe('evidence graph', () => {
 
   it('normalizes source IDs before indexing, deduplication and withdrawal', () => {
     const graph = buildEvidenceGraph(
-      [fact('a', { sourceIds: [' panel-2 ', 'panel-2', ' panel-1'] }), derived('b', 'a')],
+      [fact('a', { sourceIds: [' panel-2 ', 'panel-2', ' panel-1'] }), derived('b', ['a'])],
       390,
     )
     expect(graph.explain('b')?.sourceIds).toEqual(['panel-1', 'panel-2'])
@@ -75,7 +75,7 @@ describe('evidence graph', () => {
   })
 
   it('rejects missing and hidden dependencies without revealing their ids', () => {
-    const claim = derived('position', 'hidden')
+    const claim = derived('position', ['hidden'])
     const later = fact('hidden', { revealedAtChapter: 391 })
     for (const input of [[claim], [claim, later]]) {
       expect(() => buildEvidenceGraph(input, 390)).toThrow(/^Unavailable evidence dependency$/)
@@ -84,7 +84,7 @@ describe('evidence graph', () => {
   })
 
   it('rejects cycles, ambiguous keys, unsupported leaves and malformed limits', () => {
-    const cycle = [derived('a', 'b'), derived('b', 'a')]
+    const cycle = [derived('a', ['b']), derived('b', ['a'])]
     expect(() => buildEvidenceGraph(cycle, 390)).toThrow('Circular')
     expect(() => buildEvidenceGraph([fact('a'), fact('a')], 390)).toThrow('duplicate')
     expect(() => buildEvidenceGraph([derived('a')], 390)).toThrow('Unsourced')

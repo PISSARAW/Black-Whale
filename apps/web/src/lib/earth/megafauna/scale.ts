@@ -1,7 +1,4 @@
-import {
-  humanKm,
-  windowKm,
-} from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { humanKm, windowKm } from '@black-whale/canon-compiler/atlas/planet'
 export type Mode = 'index' | 'plate' | 'study'
 // Approximate drawing widths in human-world widths. Unknowns keep a fixed glyph.
 export const ranges: Partial<Record<string, [number, number]>> = {

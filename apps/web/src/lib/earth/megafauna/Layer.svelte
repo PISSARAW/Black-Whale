@@ -5,10 +5,7 @@
   import { anchor } from './anchors'
   import { reading, labels, resemblance } from './evidence'
   import { plates } from './sources'
-  import {
-    humanKm,
-    greedKm,
-  } from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+  import { humanKm, greedKm } from '@black-whale/canon-compiler/atlas/planet'
   import { ranges, glyphWidth, type Mode } from './scale'
   import { phenomena } from './phenomena'
   import { glyphs } from './glyphs'

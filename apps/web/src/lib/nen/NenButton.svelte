@@ -1,5 +1,6 @@
 <script lang="ts">
   import VoyageIcon from '$lib/components/home/VoyageIcon.svelte'
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { t } from '$lib/i18n'
   import { activeHatsu, forcedZetsuUntil, hatsuPanelOpen } from '$lib/nen/hatsuState'
   let { floating = false }: { floating?: boolean } = $props()
@@ -17,7 +18,7 @@
   title={label}
   aria-expanded={$hatsuPanelOpen}
   aria-haspopup="dialog"
-  onclick={() => hatsuPanelOpen.set(true)}
+  onclick={dialogTrigger(() => hatsuPanelOpen.set(true))}
 >
   <VoyageIcon name={$activeHatsu ? 'hatsu' : 'aura'} />{#if !floating || !$activeHatsu}
     NEN{/if}

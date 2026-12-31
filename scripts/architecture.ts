@@ -29,9 +29,11 @@ const owner = (path: string) => path.split('/').slice(0, 2).join('/')
 const text = (path: string) => readFileSync(path, 'utf8')
 
 const workspaces = new Map<string, string>()
+const declared = new Map<string, Set<string>>()
 for (const file of files.filter((p) => /^(apps|packages)\/[^/]+\/package.json$/.test(p))) {
-  const { name } = JSON.parse(text(file)) as { name: string }
+  const { name, dependencies, devDependencies } = JSON.parse(text(file))
   workspaces.set(name, owner(file))
+  declared.set(owner(file), new Set(Object.keys({ ...dependencies, ...devDependencies })))
 }
 
 function workspaceOf(file: string, specifier: string) {
@@ -57,6 +59,17 @@ function importsRenderer(file: string, specifier: string) {
   return specifier.split('/').includes('demos')
 }
 
+// Shipped code and its tests use the same public package entry points.
+// An import from a sibling's src/ bypasses both its exports and its dependency declaration.
+export function crossesBoundary(file: string, specifier: string) {
+  const from = owner(file)
+  const to = workspaceOf(file, specifier)
+  if (!to || from === to) return false
+  if (to.startsWith('apps/')) return true
+  if (!file.includes('/src/') || !to.startsWith('packages/')) return false
+  return specifier.startsWith('.') || !declared.get(from)?.has(owner(specifier))
+}
+
 export function workspaceDependencies() {
   const graph = new Map<string, Set<string>>()
   const violations: string[] = []
@@ -65,10 +78,10 @@ export function workspaceDependencies() {
     const edges = graph.get(from) ?? new Set<string>()
     graph.set(from, edges)
     for (const specifier of imports(file)) {
-      if (importsRenderer(file, specifier)) violations.push(file + ' → ' + specifier)
+      if (importsRenderer(file, specifier) || crossesBoundary(file, specifier))
+        violations.push(file + ' → ' + specifier)
       const to = workspaceOf(file, specifier)
       if (!to || to === from) continue
-      if (to.startsWith('apps/')) violations.push(file + ' → ' + specifier)
       if (to.startsWith('packages/')) edges.add(to)
     }
   }

@@ -13,6 +13,7 @@ import { attackTransfer, recoveryTransfer } from './fightAttackWeight'
 import { READY_ARMS } from './fightGestures'
 import {
   addPoses,
+  sumPoses,
   pickJoints,
   UPPER_JOINTS,
   STANCE_FRAME_JOINTS,
@@ -107,7 +108,7 @@ export function attackPlan(
   const recovery = recoveryTransfer(fighter, { transfer, frame, frames })
   const support = keyedAttackSupport(fighter, slot, frames)
   const poseAt = (at: number) =>
-    addPoses(
+    sumPoses([
       base,
       sampleTimeline(timeline, {
         frame: strikePresentationFrame(fighter, frames, at),
@@ -120,7 +121,7 @@ export function attackPlan(
       strikeSilhouette(fighter, { frames, frame: strikePresentationFrame(fighter, frames, at) }),
       physicalAttackOutcomePose(fighter, { slot, frame: at, frames }),
       kurapikaGoldenHeavyOutcomePose(fighter, { frame: at, frames }),
-    )
+    ])
   return {
     pose: recovery ? addPoses(poseAt(frame), recovery) : poseAt(frame),
     plant: attackOnGround(fighter, { variant, pursuit, frame, startup: frames.startup }),

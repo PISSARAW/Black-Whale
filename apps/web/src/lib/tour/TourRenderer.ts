@@ -112,18 +112,47 @@ function createHighTierTarget(
   return target
 }
 
+interface RuntimeOptions {
+  coarse: boolean
+  fov: number
+  nearPlane: number
+  viewDistance: number
+  quality: QualitySetting
+}
+
+function releaseRenderer(renderer: Three.WebGLRenderer) {
+  renderer.dispose()
+  renderer.forceContextLoss()
+}
+
+function disposeComposer(composer: EffectComposer) {
+  // EffectComposer owns both render targets, but not the passes added to it.
+  try {
+    for (const pass of composer.passes) pass.dispose()
+  } finally {
+    composer.dispose()
+  }
+}
+
 export async function createSceneRuntime(
   THREE: typeof Three,
   canvas: HTMLCanvasElement,
-  options: {
-    coarse: boolean
-    fov: number
-    nearPlane: number
-    viewDistance: number
-    quality: QualitySetting
-  },
+  options: RuntimeOptions,
 ): Promise<SceneRuntime> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !options.coarse })
+  try {
+    return await prepareRuntime(THREE, renderer, options)
+  } catch (error) {
+    releaseRenderer(renderer)
+    throw error
+  }
+}
+
+async function prepareRuntime(
+  THREE: typeof Three,
+  renderer: Three.WebGLRenderer,
+  options: RuntimeOptions,
+): Promise<SceneRuntime> {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   renderer.setClearColor(0x050505)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -158,33 +187,39 @@ export async function createSceneRuntime(
   let renderTarget: Three.WebGLRenderTarget | undefined
   if (quality.tier === 'high') renderTarget = createHighTierTarget(THREE, renderer)
 
-  const composer = new EffectComposer(renderer, renderTarget)
+  let composer: EffectComposer | undefined
+  try {
+    composer = new EffectComposer(renderer, renderTarget)
+    let taa: TAARenderPass | null = null
+    if (quality.taa) {
+      const { TAARenderPass } = await import('three/examples/jsm/postprocessing/TAARenderPass.js')
+      taa = new TAARenderPass(scene, camera)
+      taa.unbiased = false
+      taa.sampleLevel = 2 // 4 samples for good quality and performance balance
+      taa.accumulate = false // Start with accumulation off
+      composer.addPass(taa)
+    } else {
+      const { RenderPass } = await import('three/examples/jsm/postprocessing/RenderPass.js')
+      composer.addPass(new RenderPass(scene, camera))
+    }
 
-  let taa: TAARenderPass | null = null
-  if (quality.taa) {
-    const { TAARenderPass } = await import('three/examples/jsm/postprocessing/TAARenderPass.js')
-    taa = new TAARenderPass(scene, camera)
-    taa.unbiased = false
-    taa.sampleLevel = 2 // 4 samples for good quality and performance balance
-    taa.accumulate = false // Start with accumulation off
-    composer.addPass(taa)
-  } else {
-    const { RenderPass } = await import('three/examples/jsm/postprocessing/RenderPass.js')
-    composer.addPass(new RenderPass(scene, camera))
+    // Everything after the room itself, in the order a picture is made — see
+    // `$lib/tour/postChain`, which owns the argument for each place in it.
+    const chain = await assemblePostChain(composer, {
+      THREE,
+      camera,
+      quality,
+      renderTarget,
+      renderer,
+      scene,
+    })
+
+    return { renderer, scene, fog, camera, composer, renderTarget, quality, taa, ...chain }
+  } catch (error) {
+    if (composer) disposeComposer(composer)
+    else renderTarget?.dispose()
+    throw error
   }
-
-  // Everything after the room itself, in the order a picture is made — see
-  // `$lib/tour/postChain`, which owns the argument for each place in it.
-  const chain = await assemblePostChain(composer, {
-    THREE,
-    camera,
-    quality,
-    renderTarget,
-    renderer,
-    scene,
-  })
-
-  return { renderer, scene, fog, camera, composer, renderTarget, quality, taa, ...chain }
 }
 
 export interface SceneResize {
@@ -201,10 +236,12 @@ interface ResizeOptions {
 /** Coalesce resize bursts and keep portal targets in screen-space. */
 export function observeSceneResize(options: ResizeOptions): SceneResize {
   const { THREE, container, runtime, targets } = options
+  let disposed = false
   let pending = 0
   const measure = new THREE.Vector2()
   const apply = () => {
     pending = 0
+    if (disposed) return
     const { clientWidth, clientHeight } = container
     if (!clientWidth || !clientHeight) return
     runtime.renderer.setSize(clientWidth, clientHeight, false)
@@ -217,12 +254,13 @@ export function observeSceneResize(options: ResizeOptions): SceneResize {
     }
   }
   const observer = new ResizeObserver(() => {
-    if (!pending) pending = requestAnimationFrame(apply)
+    if (!disposed && !pending) pending = requestAnimationFrame(apply)
   })
   observer.observe(container)
   return {
     apply,
     dispose: () => {
+      disposed = true
       if (pending) cancelAnimationFrame(pending)
       observer.disconnect()
     },
@@ -247,11 +285,11 @@ export function disposeSceneRuntime(runtime: SceneRuntime): void {
       }
     }
   })
-  if (runtime.renderTarget) {
-    runtime.renderTarget.dispose()
+  try {
+    disposeComposer(runtime.composer)
+  } finally {
+    releaseRenderer(runtime.renderer)
   }
-  runtime.renderer.dispose()
-  runtime.renderer.forceContextLoss()
 }
 
 /**
@@ -299,8 +337,11 @@ export function animateVisibleScene(options: {
   // the callback it always ran. See `$lib/tour/frameBudgetFeed`.
   const meter = startFrameMeter()
   const run = meter ? meteredFrame(renderer, frame, meter) : frame
+  let disposed = false
   const observer = new IntersectionObserver(
     ([entry]) => {
+      // A notification queued before disconnect() can still be delivered.
+      if (disposed) return
       if (entry.isIntersecting) {
         onResume()
         // The gap the canvas spent off screen is not a slow frame.
@@ -314,6 +355,7 @@ export function animateVisibleScene(options: {
   )
   observer.observe(container)
   return () => {
+    disposed = true
     renderer.setAnimationLoop(null)
     observer.disconnect()
     if (meter) frameReading.set(null)

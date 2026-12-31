@@ -1,6 +1,6 @@
 import { bonolenovHasSpear } from './bonolenovArmedProfile'
 import { bonolenovDashTurn, crossedDanceStep } from './bonolenovDanceFootwork'
-import { addPoses, scalePose, type BodyPlan, type FightPose } from './fightPose'
+import { addPoses, sumPoses, scalePose, type BodyPlan, type FightPose } from './fightPose'
 import { motionOf } from './fighterMovement'
 import { dashPose } from './fightLocomotion'
 import { WAVE_FOUR_RHYTHM_MOVEMENT } from './physicalLocomotionWaveFourRhythm'
@@ -65,12 +65,12 @@ function unarmedStep(
   const rush = dashPose(fighter, standing)
   if (rush) return addPoses(rush.pose, { body: [0.025, beat.turn, 0] })
   const { walk } = WAVE_FOUR_RHYTHM_MOVEMENT.bonolenov
-  return addPoses(
+  return sumPoses([
     standing,
     crossedDanceStep(beat.phase, beat.advancing),
     beat.advancing ? walk.advance : walk.retreat,
     scalePose(walk.rhythm, beat.wave),
-  )
+  ])
 }
 
 function carryStep({ advancing, wave, turn, dashing }: StepBeat & { dashing: boolean }): FightPose {

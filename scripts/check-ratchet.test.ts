@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { ESLint } from 'eslint'
 import { describe, expect, it } from 'vitest'
-import { cycles, scripts, sources, workspaceDependencies } from './architecture'
+import { crossesBoundary, cycles, scripts, sources, workspaceDependencies } from './architecture'
 
 describe('Architecture', () => {
   it('keeps applications independent of one another and outside shared packages', () => {
@@ -9,6 +9,16 @@ describe('Architecture', () => {
     expect(violations).toEqual([])
     expect(cycles(graph)).toEqual([])
   }, 60000)
+
+  it('requires declared workspace dependencies and their public entry points', () => {
+    const source = 'apps/web/src/page.ts'
+    expect(crossesBoundary(source, '../../../packages/domain/src/index')).toBe(true)
+    expect(crossesBoundary(source, '../../admin/src/secret')).toBe(true)
+    expect(crossesBoundary(source, '@black-whale/domain')).toBe(false)
+    expect(crossesBoundary(source, '@black-whale/canon-compiler/atlas/planet')).toBe(false)
+    expect(crossesBoundary('packages/domain/src/model.ts', '@black-whale/database')).toBe(true)
+    expect(crossesBoundary(source, './lib/preview')).toBe(false)
+  })
 
   it('reports the whole dependency cycle', () => {
     const graph = new Map([
@@ -27,6 +37,20 @@ describe('Architecture', () => {
     expect(report.messages.map((message) => message.ruleId)).toContain(
       'architecture/fixed-parameters',
     )
+  })
+
+  it.each([
+    ['type Point = [number, number, number, number]', true],
+    ['type Point = readonly [number, number, number, number?]', true],
+    ['type Point = [number] | [number, number, number, number]', true],
+    ['type Point = [number, number, number]', false],
+  ])('resolves aliased rest positions in %s', async (declaration, excessive) => {
+    const [report] = await new ESLint().lintText(
+      `type Args = Point; export function draw(...args: Args) { return args } ${declaration}`,
+      { filePath: 'tests/tuple.ts' },
+    )
+    expect(report.errorCount).toBe(excessive ? 1 : 0)
+    if (excessive) expect(report.messages[0].ruleId).toBe('architecture/fixed-parameters')
   })
 
   it('counts comments, empty lines and styles in every source file', () => {

@@ -1,4 +1,4 @@
-import { passengers } from '../../../../../../packages/canon-compiler/src/geography/atlas/voyage'
+import { passengers } from '@black-whale/canon-compiler/atlas/voyage'
 import type { Atlas } from '../types'
 import type { Sector } from './guide.server'
 export function landing(a: Atlas) {

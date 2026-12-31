@@ -45,7 +45,7 @@ test('clip survives reload, replays with verified states and restores the paused
   await openPauseTab(page, 'Replays')
   await expect(page.getByText('Fin du replay · états vérifiés.', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Quitter le replay', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Salle des replays.', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Salle des replays', exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })
 

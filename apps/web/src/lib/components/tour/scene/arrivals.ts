@@ -26,7 +26,7 @@ export function createArrivals(
     if (stepped) host.bindings.position = visitor.pointer
     if (turned) host.bindings.heading = visitor.yaw
     // The Tour's audio keeps the same throttled listener updates as its minimap.
-    if (stepped)
+    if (stepped || (standing?.id ?? null) !== time.lastSpaceId)
       listenFrom({
         at: visitor.pointer,
         heading: visitor.yaw,

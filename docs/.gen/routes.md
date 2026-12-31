@@ -70,7 +70,7 @@
 | `compare` | `+page.server.ts`, `+page.svelte`, `comparison.svelte.ts`, `markers.ts`, `page.css`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `discover` | `+server.ts` |
-| `discover/feed` | `+page.server.ts`, `+page.svelte`, `Feature.svelte`, `Masthead.svelte`, `Options.svelte`, `Story.svelte`, `desk.svelte.ts`, `feed.test.ts`, `feed.ts`, `labels.ts`, `stories.css` |
+| `discover/feed` | `+page.server.ts`, `+page.svelte`, `Feature.svelte`, `Masthead.svelte`, `Options.svelte`, `Story.svelte`, `desk.svelte.ts`, `discover.css`, `feed.test.ts`, `feed.ts`, `labels.ts`, `stories.css` |
 | `earth` | `+page.server.ts`, `+page.svelte` |
 | `earth/guide` | `+page.svelte` |
 | `earth/views` | `+server.ts` |
@@ -215,7 +215,7 @@
 | `characters` | `+page.server.ts`, `+page.svelte` |
 | `characters/[slug]` | `+server.ts` |
 | `events` | `+page.server.ts`, `+page.svelte` |
-| `events/new` | `+page.server.ts`, `+page.svelte`, `eventForm.ts`, `events.server.ts` |
+| `events/new` | `+page.server.ts`, `+page.svelte`, `eventForm.test.ts`, `eventForm.ts`, `events.server.ts` |
 | `facts` | `+page.server.ts`, `+page.svelte` |
 | `health` | `+server.ts` |
 | `login` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |

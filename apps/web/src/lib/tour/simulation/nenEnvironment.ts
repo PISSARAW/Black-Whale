@@ -1,40 +1,13 @@
 import { evolveTourSimulation, type TourSimulationV1 } from './state'
 
-export type NenTargetKind = 'door' | 'object' | 'device' | 'person'
-
-export interface TourNenTarget {
-  id: string
-  spaceId: string
-  kind: NenTargetKind
-  label: string
-  resistance: number
-  mass?: number
-  fragile?: boolean
-  movable?: boolean
-  locked?: boolean
-  damaged?: boolean
-  powered?: boolean
-  markedBy?: string
-  rescued?: boolean
-  ordinarySolution?: string
-}
-
-export interface PersistentNenTrace {
-  site?: import('../nenEchoes').TrailSite
-  id: string
-  spaceId: string
-  sourceActionId: string
-  ownerId: string
-  hiddenWithIn: boolean
-  createdAt: number
-  expiresAt: number | null
-  detectedBy: string[]
-}
-
-export interface TourNenEnvironment {
-  targets: Record<string, TourNenTarget>
-  traces: Record<string, PersistentNenTrace>
-}
+import type { TourNenTarget } from './nenTargets'
+export {
+  createTourNenEnvironment,
+  type NenTargetKind,
+  type TourNenTarget,
+  type PersistentNenTrace,
+  type TourNenEnvironment,
+} from './nenTargets'
 
 export const TIER_5_NEN_PILOT_SPACE = 'tier-5-warehouse'
 
@@ -77,10 +50,6 @@ const PILOT_TARGETS: readonly TourNenTarget[] = [
     ordinarySolution: 'Ouvrir avec le badge puis appeler les secours du Tier 5.',
   },
 ]
-
-export function createTourNenEnvironment(): TourNenEnvironment {
-  return { targets: {}, traces: {} }
-}
 
 export function ensureNenPilotZone(state: TourSimulationV1): TourSimulationV1 {
   if (PILOT_TARGETS.every(({ id }) => state.nenEnvironment.targets[id])) return state

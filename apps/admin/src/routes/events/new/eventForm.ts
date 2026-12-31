@@ -36,13 +36,18 @@ function parseChronology(data: FormData) {
   }
 }
 
+// Sequence numbers start at one in the form and use a signed Prisma Int.
+function validSequence(sequence: number) {
+  return Number.isInteger(sequence) && sequence >= 1 && sequence <= 2_147_483_647
+}
+
 export function parseEventForm(data: FormData) {
   const chapterId = field(data, 'chapterId')
-  const sequence = parseInt(field(data, 'sequence') || '0')
+  const sequence = Number(field(data, 'sequence'))
   const title = field(data, 'title')
   const summary = field(data, 'summary')
   const { isFlashback, occursBeforeEventId, occurredAtLabel } = parseChronology(data)
-  if (!chapterId || !title || !summary || Number.isNaN(sequence) || sequence < 0)
+  if (!chapterId || !title || !summary || !validSequence(sequence))
     return { error: 'Missing required event fields' } as const
   if (isFlashback && !occursBeforeEventId)
     return { error: 'A flashback must be placed before a known event.' } as const

@@ -11,7 +11,6 @@ import {
   longestSharedWall,
   sealKey,
   polygonArea,
-  pointInPolygon,
   blocksTheFloor,
   structureWalls,
   wallSegments,
@@ -94,18 +93,7 @@ export interface Ship {
   adjacency: Map<string, string[]>
 }
 
-/**
- * Where the floor of a space actually is, in world metres.
- *
- * A deck is one plane wherever nothing says otherwise, so this is the tier's
- * elevation for all but a handful of rooms. Where a panel draws a room in two
- * levels, the lower one carries the step in `floor` and everything that reads a
- * floor — the geometry, the light, the visitor's own eyes — reads it from here
- * rather than from the deck.
- */
-export function floorOf(space: Space, tier: Tier): number {
-  return tier.elevation + (space.floor ?? 0)
-}
+export { floorOf, spaceAt } from './standingSurface'
 
 function authoredOpenings(source: Blueprint, spaces: Ship['spaces']) {
   const authoredDoors = [...(source.doors ?? [])]
@@ -249,11 +237,6 @@ export function deckOf(ship: Ship, tierId: string): Tier | null {
 }
 
 export { crossingsOn, type Crossing } from './crossings'
-
-/** The space a point falls in on a given tier, or `null` out in the hull. */
-export function spaceAt(plan: TierPlan, point: Vec2): Space | null {
-  return plan.spaces.find((space) => pointInPolygon(point, space.footprint)) ?? null
-}
 
 /**
  * The space to drop the visitor into when they arrive on a deck.

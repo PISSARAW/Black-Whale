@@ -1,8 +1,4 @@
-import {
-  planet,
-  spherical,
-  normalized,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { planet, spherical, normalized } from '@black-whale/canon-compiler/atlas/planet'
 import type { XY } from './types'
 // Spherical forward solution in the human frame. Bearings are illustrative.
 // The three study baselines constrain lengths, not absolute locations.

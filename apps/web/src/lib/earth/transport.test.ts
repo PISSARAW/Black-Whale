@@ -11,12 +11,8 @@ import { humanPoint } from './survey/frame'
 import { plan } from './geo/planner'
 import { area } from './geo/area'
 import { camera } from './sphere'
-import {
-  land,
-  locate,
-  toLake,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/world'
-import { planet } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { land, locate, toLake } from '@black-whale/canon-compiler/atlas/world'
+import { planet } from '@black-whale/canon-compiler/atlas/planet'
 import type { XY } from './types'
 function world(cap: number | null, fr = true) {
   const a = catalogue(cap, fr)

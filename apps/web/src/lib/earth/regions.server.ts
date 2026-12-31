@@ -1,4 +1,4 @@
-import { greedPixel } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { greedPixel } from '@black-whale/canon-compiler/atlas/planet'
 import { greed } from './journey/greed.server'
 import { code } from './journey/region'
 import type { Atlas, XY } from './types'

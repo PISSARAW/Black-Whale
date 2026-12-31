@@ -1,4 +1,4 @@
-import { spherical } from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { spherical } from '@black-whale/canon-compiler/atlas/planet'
 import type { XY } from './types'
 export const centres = [30, 25, 0, -25, -30]
 export function centreLatitude(raw: string | null) {

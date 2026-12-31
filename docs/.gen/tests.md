@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1890
+Fichiers : 1895
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -41,6 +41,10 @@ Fichiers : 1890
 - createSession / verifySession > accepts a token it issued itself
 - production secrets > refuses to run without them, and refuses weak ones
 - sessionCookieOptions > keeps the cookie out of scripts and off cross-site requests
+
+## `apps/admin/src/routes/events/new/eventForm.test.ts`
+
+- Event creation > accepts a positive sequence without requiring a movement or anchor
 
 ## `apps/admin/src/routes/login/page.server.test.ts`
 
@@ -5135,7 +5139,7 @@ Fichiers : 1890
 ## `packages/ability-sdk/test/ability-sdk.spec.ts`
 
 - condition builders > reports UNKNOWN rather than guessing when there is no world state
-- effect builders > anchors an elastic connection to both ends
+- effect builders > keeps the order and complete output of every combined effect
 
 ## `packages/ability-sdk/test/uses.spec.ts`
 
@@ -5369,7 +5373,7 @@ Fichiers : 1890
 - parseCreateSimulationInput > accepts a canonical fork request
 - parseSimulationActionInput > rejects an unsupported action type
 - SimulationStore.applyAction > rejects a move targeting an entity absent from the branch
-- SimulationStore bounds > deletes simulation branches past the TTL when a new one is created
+- SimulationStore bounds > counts the branch being created or restored towards the 24-resident limit
 - simulation replay consistency > refuses a second use of an obsolete plan
 
 ## `packages/world-model/test/conflicts.spec.ts`
@@ -5416,7 +5420,7 @@ Fichiers : 1890
 ## `scripts/check-ratchet.test.ts`
 
 - Architecture > keeps applications independent of one another and outside shared packages
-- Architecture > reports the whole dependency cycle
+- Architecture > requires declared workspace dependencies and their public entry points
 
 ## `scripts/combat-reference-compare.test.ts`
 

@@ -5,7 +5,7 @@ import { SurfaceWalker } from '$lib/tour/SurfaceWalker'
 import { beginTierTransition, type TierTransition } from '$lib/tour/tierTransition'
 import { EYE_HEIGHT } from '@black-whale/scene-kit/tour/sceneOptics'
 import { reporter } from '$lib/tour/reporting'
-import { enterDeck, lookFrom } from '$lib/audio/steps'
+import { enterDeck, listenFrom } from '$lib/audio/steps'
 import { CasinoSpiralWalk } from '$lib/tour/casinoSpiralWalk'
 import { buildCasinoSpiralView } from '$lib/tour/casinoSpiralView'
 import { gangwayPaths, type GangwayWalk } from '$lib/tour/gangwayNavigation'
@@ -47,7 +47,10 @@ export function createVisitor(
   /** Mirrors the visitor out at once, for a step the thresholds would miss. */
   function report() {
     worth.seen(pointer, yaw, pitch)
-    lookFrom(yaw, pitch)
+    // A jump also resets the step threshold. Publish the new room and
+    // position now, even when the visitor never takes another step.
+    const plan = host.options.ship.plans.get(currentTierId)
+    listenFrom({ at: pointer, heading: yaw, pitch, space: plan ? spaceAt(plan, pointer) : null })
     host.bindings.position = pointer
     host.bindings.heading = yaw
   }
@@ -61,16 +64,18 @@ export function createVisitor(
   function tierPlan(id: string) {
     const { ship } = host.options
     if (id && ship.plans.has(id)) return ship.plans.get(id)
-    const first = ship.tiers[0]
+    const first = ship.tiers.find((tier) => ship.plans.has(tier.id))
     if (!first) {
       console.warn('Aucun tier valide trouvé dans le blueprint.')
       return
     }
     return ship.plans.get(first.id)
   }
-  function loadTier(nextTierId: string, at?: Vec2, surfaceHeight?: number) {
-    const plan = tierPlan(nextTierId)
+  function loadTier(requested: string, at?: Vec2, surfaceHeight?: number) {
+    const plan = tierPlan(requested)
     if (!plan) return
+    const nextTierId = plan.tier.id
+    if (requested !== nextTierId) host.bindings.tierId = nextTierId
 
     const previousElevation = currentTierId
       ? host.options.ship.plans.get(currentTierId)?.tier.elevation
@@ -172,10 +177,6 @@ export function createVisitor(
   }
 
   loadTier(host.bindings.tierId)
-  // S'assurer que tierId est valide après le premier chargement
-  if (!host.bindings.tierId && host.options.ship.tiers.length > 0) {
-    host.bindings.tierId = host.options.ship.tiers[0].id
-  }
   return {
     GRIMMEL_SETTLE_SECONDS,
     GRIMMEL_FALL_SECONDS,

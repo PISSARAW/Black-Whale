@@ -1,9 +1,6 @@
 import { Shape, Mesh, MeshLambertMaterial, ExtrudeGeometry } from 'three'
-import {
-  azian,
-  yorbian,
-} from '../../../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
-import { powers } from '../../../../../../../packages/canon-compiler/src/geography/atlas/powers'
+import { azian, yorbian } from '@black-whale/canon-compiler/atlas/mainlands'
+import { powers } from '@black-whale/canon-compiler/atlas/powers'
 import { type SetPiece, iron } from '../exam/kit'
 import { gilt, ink } from '../york/city'
 const regions = [yorbian, azian, ...powers]

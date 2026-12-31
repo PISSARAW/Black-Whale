@@ -1,7 +1,4 @@
-import {
-  createNenTechniqueState,
-  transitionNen,
-} from '../../../../packages/nen-engine/src/techniques'
+import { createNenTechniqueState, transitionNen } from '@black-whale/nen-engine'
 import type { Book } from './cards/book'
 import type { TourCharacterId } from './tourCharacters'
 

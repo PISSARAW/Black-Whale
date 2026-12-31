@@ -37,6 +37,7 @@
   "dependencies": {
     "@black-whale/archive": "workspace:*",
     "@black-whale/ability-modules": "workspace:*",
+    "@black-whale/canon-compiler": "workspace:*",
     "@black-whale/canon-engine": "workspace:*",
     "@black-whale/clash": "workspace:*",
     "@black-whale/contracts": "workspace:*",

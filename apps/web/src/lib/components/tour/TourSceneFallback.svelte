@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { arabicWalk, portugueseWalk, spanishWalk } from '$lib/i18n'
   interface Actions {
     french: boolean
@@ -15,7 +16,7 @@
     <p role="alert">{unavailable ? label : ''}</p>
     {#if unavailable && actions}
       <div class="pointer-events-auto flex flex-wrap justify-center gap-3">
-        <button type="button" onclick={actions.onOpenPlan}>
+        <button type="button" onclick={dialogTrigger(actions.onOpenPlan)}>
           {$portugueseWalk
             ? 'Abrir planta'
             : $spanishWalk

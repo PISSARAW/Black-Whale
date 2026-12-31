@@ -1,8 +1,5 @@
 import { angle } from '../navigation'
-import {
-  spherical,
-  normalized,
-} from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { spherical, normalized } from '@black-whale/canon-compiler/atlas/planet'
 import type { XY } from '../types'
 export type Vector = readonly [number, number, number]
 export function vector(point: XY, outer = true): Vector {

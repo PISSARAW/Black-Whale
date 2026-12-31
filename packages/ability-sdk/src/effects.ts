@@ -119,10 +119,14 @@ export const revealedAt =
   (ctx) =>
     builder(ctx).map((event) => ({ ...event, revealedAtChapter: chapterNumber }))
 
-export const combine =
-  (...builders: EffectBuilder[]): EffectBuilder =>
-  (ctx) =>
-    builders.flatMap((builder) => builder(ctx))
+export function combine(
+  first?: EffectBuilder,
+  second?: EffectBuilder,
+  third?: EffectBuilder,
+): EffectBuilder {
+  const builders = [first, second, third].filter((builder) => builder !== undefined)
+  return (ctx) => builders.flatMap((builder) => builder(ctx))
+}
 
 // ──────────────────────────────────────────────
 // Bindings and constraints

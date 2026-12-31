@@ -2,7 +2,7 @@ import { expect, test, type Page } from 'playwright/test'
 import { installTourCameraCapture } from './helpers/tour-camera'
 
 async function observe(page: Page) {
-  const canvas = page.locator('canvas').first()
+  const canvas = page.locator('canvas[aria-label][tabindex="0"]')
   await expect(canvas).toBeVisible({ timeout: 45000 })
   await canvas.evaluate((el) => el.setAttribute('data-observe-tour-camera', ''))
   await page.waitForFunction(() => window.tourCameraCapture.current !== null)

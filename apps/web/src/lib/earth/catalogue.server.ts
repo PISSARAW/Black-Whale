@@ -1,16 +1,13 @@
-import { islandPoint } from '../../../../../packages/canon-compiler/src/geography/atlas/voyage'
+import { islandPoint } from '@black-whale/canon-compiler/atlas/voyage'
 import { regions } from './regions.server'
 import { directory } from './urban/sites.server'
-import { mainlands } from '../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
-import { islands } from '../../../../../packages/canon-compiler/src/geography/atlas/islands'
-import { powers } from '../../../../../packages/canon-compiler/src/geography/atlas/powers'
-import { members, mitene } from '../../../../../packages/canon-compiler/src/geography/atlas/mitene'
-import {
-  outerAtlas,
-  toLake,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/world'
-import { landmarks } from '../../../../../packages/canon-compiler/src/geography/atlas/landmarks'
-import type { Area } from '../../../../../packages/canon-compiler/src/geography/atlas/projection'
+import { mainlands } from '@black-whale/canon-compiler/atlas/mainlands'
+import { islands } from '@black-whale/canon-compiler/atlas/islands'
+import { powers } from '@black-whale/canon-compiler/atlas/powers'
+import { members, mitene } from '@black-whale/canon-compiler/atlas/mitene'
+import { outerAtlas, toLake } from '@black-whale/canon-compiler/atlas/world'
+import { landmarks } from '@black-whale/canon-compiler/atlas/landmarks'
+import type { Area } from '@black-whale/canon-compiler/atlas/projection'
 import type { Atlas, Patch, Pin, XY } from './types'
 
 // Conservative reading gates, not first appearances. Never ship the editorial registry.

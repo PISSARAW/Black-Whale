@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DepthTexture, PerspectiveCamera, WebGLRenderTarget } from 'three'
 import {
   OCCLUSION_BIAS,
   OCCLUSION_REACH,
   OCCLUSION_RADIUS,
   OCCLUSION_STRENGTH,
+  createOcclusionPass,
   occlusionFrame,
   occlusionUniforms,
   projectionScale,
@@ -65,6 +66,28 @@ describe('the occlusion pass', () => {
 
     first.dispose()
     second.dispose()
+  })
+
+  it('draws the latest depth texture to the requested buffer after a resize', async () => {
+    const camera = new PerspectiveCamera(65, 1, 0.1, 500)
+    const pass = await createOcclusionPass({ camera, ssgi: false })
+    const renderer = { setRenderTarget: vi.fn(), render: vi.fn() }
+    const read = new WebGLRenderTarget(240, 160)
+    const write = new WebGLRenderTarget(120, 80)
+    for (const [source, target] of [
+      [read, write],
+      [write, read],
+    ]) {
+      source.depthTexture = new DepthTexture(source.width, source.height)
+      pass.render(renderer as unknown as import('three').WebGLRenderer, target, source, 0.01, true)
+      expect(renderer.setRenderTarget).toHaveBeenLastCalledWith(target)
+      expect(pass.uniforms.tDepth.value).toBe(source.depthTexture)
+      expect(pass.uniforms.uTexel.value).toEqual([1 / source.width, 1 / source.height])
+    }
+    expect(renderer.render).toHaveBeenCalledTimes(2)
+    pass.dispose()
+    read.dispose()
+    write.dispose()
   })
 
   it('looks no further than the fog does', () => {

@@ -57,13 +57,13 @@ function scaleTurn(turn: Turn, amount: number): Turn {
   return [turn[0] * amount, turn[1] * amount, turn[2] * amount]
 }
 
-function jointsOf(...poses: FightPose[]): FightJoint[] {
+function jointsOf(poses: readonly FightPose[]): FightJoint[] {
   return FIGHT_JOINTS.filter((joint) => poses.some((pose) => pose[joint]))
 }
 
 export function lerpPose(from: FightPose, to: FightPose, amount: number): FightPose {
   const blended: FightPose = {}
-  for (const joint of jointsOf(from, to)) {
+  for (const joint of jointsOf([from, to])) {
     blended[joint] = interpolateJointTurn(
       joint,
       { from: from[joint] ?? ZERO, to: to[joint] ?? ZERO },
@@ -73,9 +73,17 @@ export function lerpPose(from: FightPose, to: FightPose, amount: number): FightP
   return blended
 }
 
-export function addPoses(...poses: FightPose[]): FightPose {
+export function addPoses(
+  base: FightPose = {},
+  layer: FightPose = {},
+  accent?: FightPose,
+): FightPose {
+  return sumPoses(accent ? [base, layer, accent] : [base, layer])
+}
+
+export function sumPoses(poses: readonly FightPose[]): FightPose {
   const summed: FightPose = {}
-  for (const joint of jointsOf(...poses)) {
+  for (const joint of jointsOf(poses)) {
     summed[joint] = poses.reduce<Turn>((total, pose) => addTurn(total, pose[joint] ?? ZERO), ZERO)
   }
   return summed
@@ -87,7 +95,7 @@ function addTurn(a: Turn, b: Turn): Turn {
 
 export function scalePose(pose: FightPose, amount: number): FightPose {
   const scaled: FightPose = {}
-  for (const joint of jointsOf(pose)) {
+  for (const joint of jointsOf([pose])) {
     scaled[joint] = scaleTurn(pose[joint] ?? ZERO, amount)
   }
   return scaled

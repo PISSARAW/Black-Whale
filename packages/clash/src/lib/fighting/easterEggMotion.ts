@@ -1,4 +1,4 @@
-import { addPoses, scalePose } from './fightPose'
+import { sumPoses, scalePose } from './fightPose'
 import { easterEggDefinition } from './easterEggCatalogue'
 import { EASTER_GESTURES_1 } from './easterEggGestures1'
 import { EASTER_GESTURES_2 } from './easterEggGestures2'
@@ -31,10 +31,10 @@ export function authoredEasterEggPose(fighter: ArcadeFighter) {
   const keys = EASTER_GESTURES[gesture]
   const beat = Math.sin(t * Math.PI * 2 * motion.cycles) * motion.energy
   const ending = Math.max(0, Math.min(1, (t - 0.48) / 0.16))
-  return addPoses(
+  return sumPoses([
     keys.pose,
     motion.accent,
     scalePose(keys.sway, beat),
     scalePose(keys.finish, ending),
-  )
+  ])
 }

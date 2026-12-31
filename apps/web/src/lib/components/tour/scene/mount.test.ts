@@ -5,7 +5,8 @@ const renderer = vi.hoisted(() => ({ createSceneRuntime: vi.fn(), disposeSceneRu
 const scene = vi.hoisted(() => ({ startScene: vi.fn() }))
 vi.mock('$lib/tour/TourRenderer', () => renderer)
 vi.mock('./session', () => scene)
-vi.mock('$lib/audio/steps', () => ({ setStepsAuraQuiet: vi.fn() }))
+const steps = vi.hoisted(() => ({ setStepsAuraQuiet: vi.fn(), setStepsMuffled: vi.fn() }))
+vi.mock('$lib/audio/steps', () => steps)
 
 function begin() {
   const bindings = { unavailable: false }
@@ -58,6 +59,27 @@ it('disconnects the mounted scene exactly once on leave', async () => {
   await vi.waitFor(() => expect(scene.startScene).toHaveBeenCalledOnce())
   stop()
   stop()
+  expect(steps.setStepsAuraQuiet).toHaveBeenCalledWith(false)
+  expect(steps.setStepsMuffled).toHaveBeenCalledWith(false)
   expect(cleanup).toHaveBeenCalledOnce()
-  expect(renderer.disposeSceneRuntime).not.toHaveBeenCalled()
+  expect(renderer.disposeSceneRuntime).toHaveBeenCalledOnce()
+})
+
+it('releases an initialized runtime if constructing the session fails', async () => {
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  try {
+    const runtime = {}
+    renderer.createSceneRuntime.mockResolvedValue(runtime)
+    scene.startScene.mockImplementation(() => {
+      throw new Error('invalid deck')
+    })
+    const { stop, bindings } = begin()
+    await vi.waitFor(() => expect(bindings.unavailable).toBe(true))
+    stop()
+    expect(renderer.disposeSceneRuntime).toHaveBeenCalledOnce()
+    expect(renderer.disposeSceneRuntime).toHaveBeenCalledWith(runtime)
+    expect(error).toHaveBeenCalledOnce()
+  } finally {
+    error.mockRestore()
+  }
 })

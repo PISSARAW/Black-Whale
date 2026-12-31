@@ -11,9 +11,7 @@
   import Story from './Story.svelte'
   import Options from './Options.svelte'
   import Icon from '$lib/components/editorial/Icon.svelte'
-  import '$lib/components/editorial/feed.css'
-  import './stories.css'
-  import '$lib/components/editorial/mobile.css'
+  import './discover.css'
 
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')

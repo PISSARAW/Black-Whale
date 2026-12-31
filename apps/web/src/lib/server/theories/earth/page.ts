@@ -1,8 +1,4 @@
-import {
-  humanKm,
-  scenarios,
-  sphereModel,
-} from '../../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { humanKm, scenarios, sphereModel } from '@black-whale/canon-compiler/atlas/planet'
 import { error, type RequestHandler } from '@sveltejs/kit'
 import { earthTheoryChapter, earthTheoryPath } from '../../../earthTheory'
 import { absoluteUrl, SITE_NAME } from '../../../seo/config'

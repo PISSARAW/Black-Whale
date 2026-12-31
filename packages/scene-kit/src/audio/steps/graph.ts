@@ -165,14 +165,7 @@ export function buildGraph(): Graph {
   }
 }
 
-/**
- * A hash of the room's name, so its impulse response is the same every visit.
- *
- * The tail is seeded noise; seeding it on the identifier means the burial
- * chamber always answers with the burial chamber's noise rather than with
- * whatever the previous room left in the generator.
- */
-
+/** Change the hull filter and its level together, preserving the Zetsu mix. */
 export function applyMuffle(g: Graph, on: boolean, seconds: number) {
   const now = g.context.currentTime
   g.muffle.frequency.cancelScheduledValues(now)
@@ -181,12 +174,10 @@ export function applyMuffle(g: Graph, on: boolean, seconds: number) {
   g.master.gain.setTargetAtTime(on ? 0.12 : auraQuiet ? 0.075 : 0.9, now, seconds / 3)
 }
 
-/**
- * Starts the walk's sound. Called from the gesture that engages the walk, so the
- * browser has already given us permission to make a noise.
-
 /** Three Monkeys' second strike seals hearing: the deck goes underwater too. */
 export function setStepsMuffled(on: boolean) {
+  // The scene reports this on each frame. Let the previous ramp finish.
+  if (muffled === on) return
   muffled = on
   if (graph) applyMuffle(graph, on, 0.9)
 }

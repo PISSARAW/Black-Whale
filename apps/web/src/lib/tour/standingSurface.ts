@@ -1,6 +1,24 @@
-import { floorOf, spaceAt, type TierPlan } from './blueprint'
+import type { TierPlan } from './blueprint'
 import { pointInPolygon, STEP_UP, structureFootprint } from './geometry'
-import type { Doorway, Space, Vec2 } from '@black-whale/scene-kit/tour/types'
+import type { Doorway, Space, Tier, Vec2 } from '@black-whale/scene-kit/tour/types'
+
+/**
+ * Where the floor of a space actually is, in world metres.
+ *
+ * A deck is one plane wherever nothing says otherwise, so this is the tier's
+ * elevation for all but a handful of rooms. Where a panel draws a room in two
+ * levels, the lower one carries the step in `floor` and everything that reads a
+ * floor — the geometry, the light, the visitor's own eyes — reads it from here
+ * rather than from the deck.
+ */
+export function floorOf(space: Space, tier: Tier): number {
+  return tier.elevation + (space.floor ?? 0)
+}
+
+/** The space a point falls in on a given tier, or `null` out in the hull. */
+export function spaceAt(plan: TierPlan, point: Vec2): Space | null {
+  return plan.spaces.find((space) => pointInPolygon(point, space.footprint)) ?? null
+}
 
 /** A deliberate arrival on a resting platform stands on its top, never inside it.
  * Suspended galleries remain a separate level reached through their stairs. */

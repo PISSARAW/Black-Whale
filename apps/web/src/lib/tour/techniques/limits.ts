@@ -15,6 +15,10 @@ export function eyesOf(body: TourBody, standing = 1.7): number {
 /** How far the aura carries down the reticle. */
 export const reachOf = (body: TourBody): number => 90 * (1 + body.enhance * 0.4)
 
+export const FLOCK_ROOMS = 10
+export const FLOCK_PER_ROOM = 4
+export const FLOCK_BIRDS = 12
+
 /** The five things Kurton can carry, taken from the room he was boarded in. */
 export const CAPACITY = 5
 

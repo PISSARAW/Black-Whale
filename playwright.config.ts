@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import { defineConfig, devices } from 'playwright/test'
 
 // Not 3000/3002: those are the ports the dev scripts use. The process-derived
@@ -11,13 +12,14 @@ const PORT_OFFSET = Number(RUN_ID) % 1_000
 // Keep the entire range clear of the browser-restricted ports 5060 and 5061.
 const WEB_PORT = 17_000 + PORT_OFFSET * 2
 const ADMIN_PORT = WEB_PORT + 1
-process.env.BLACK_WHALE_E2E_ADMIN_URL = `http://127.0.0.1:${ADMIN_PORT}`
+const ADMIN_ORIGIN = `https://127.0.0.1:${ADMIN_PORT}`
+process.env.BLACK_WHALE_E2E_ADMIN_URL = ADMIN_ORIGIN
 const WEB_OUTPUT = `build-e2e-${RUN_ID}`
 const SVELTE_OUTPUT = `.svelte-kit-e2e-${RUN_ID}`
 
-// The back-office refuses to start in production without a real one; in a test
-// run the value only has to be known to both sides.
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? 'admin'
+// Workers reload this config and share the password only for this test run.
+const ADMIN_PASSWORD = process.env.BLACK_WHALE_E2E_ADMIN_PASSWORD ?? randomBytes(24).toString('hex')
+process.env.BLACK_WHALE_E2E_ADMIN_PASSWORD = ADMIN_PASSWORD
 
 export default defineConfig({
   testDir: './tests',
@@ -65,15 +67,16 @@ export default defineConfig({
       },
     },
     {
-      command: `pnpm --filter @black-whale/admin build && pnpm --filter @black-whale/admin exec node build/index.js`,
-      url: `http://127.0.0.1:${ADMIN_PORT}/health`,
-      reuseExistingServer: !process.env.CI,
+      command:
+        'pnpm --filter @black-whale/admin build && pnpm --filter @black-whale/admin exec node ../../tests/helpers/admin-server.mjs',
+      url: `${ADMIN_ORIGIN}/health`,
+      // This exception is limited to the local admin readiness probe.
+      ignoreHTTPSErrors: true,
+      reuseExistingServer: false,
       timeout: 300_000,
       env: {
         ADMIN_PASSWORD,
         PORT: String(ADMIN_PORT),
-        HOST: '127.0.0.1',
-        ORIGIN: `http://127.0.0.1:${ADMIN_PORT}`,
       },
     },
   ],

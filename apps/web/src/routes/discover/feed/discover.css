@@ -1,0 +1,4 @@
+/* Keep the responsive rules last even when News shares the editorial base styles. */
+@import '../../../lib/components/editorial/feed.css';
+@import './stories.css';
+@import '../../../lib/components/editorial/mobile.css';

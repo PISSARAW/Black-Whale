@@ -1,5 +1,13 @@
 const TAB_STOPS = 'a[href], button, input, select, textarea, [tabindex], summary'
 
+/** WebKit leaves tapped buttons unfocused. showModal() needs the opener focused to restore it. */
+export function dialogTrigger(open: () => void) {
+  return (event: MouseEvent & { currentTarget: HTMLButtonElement }) => {
+    event.currentTarget.focus({ preventScroll: true })
+    open()
+  }
+}
+
 function isTabStop(element: HTMLElement): boolean {
   return (
     element.tabIndex >= 0 &&

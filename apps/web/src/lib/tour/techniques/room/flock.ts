@@ -1,5 +1,5 @@
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
-import { FLOCK_BIRDS } from '../../effects'
+import { FLOCK_BIRDS } from '../limits'
 import { without } from '../world'
 import { type RoomCast } from '../roomContext'
 

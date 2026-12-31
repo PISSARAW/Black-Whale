@@ -6,11 +6,8 @@ import {
   sphereModel,
   scenarios,
   windowKm,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
-import {
-  outerAtlas,
-  toLake,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/world'
+} from '@black-whale/canon-compiler/atlas/planet'
+import { outerAtlas, toLake } from '@black-whale/canon-compiler/atlas/world'
 import { scaleBar } from './navigation'
 import { camera } from './sphere'
 describe('Hunter Earth model', () => {

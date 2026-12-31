@@ -1,9 +1,4 @@
-import {
-  distanceKm,
-  planet,
-  spherical,
-  normalized,
-} from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { distanceKm, planet, spherical, normalized } from '@black-whale/canon-compiler/atlas/planet'
 import type { XY } from '../types'
 import { duration } from './waters'
 export function along(a: XY, b: XY, t: number): XY {

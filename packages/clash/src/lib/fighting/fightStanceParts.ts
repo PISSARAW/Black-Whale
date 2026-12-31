@@ -1,14 +1,14 @@
-import { addPoses, type FightPose } from './fightPose'
+import { sumPoses, type FightPose } from './fightPose'
 import type { FightStance } from './fightStance'
 
 /** Combine shared limb attitudes with authored offsets and an idle rhythm. */
 export function composeStance(parts: FightPose[], bounce: number, tempo: number): FightStance {
-  return { pose: addPoses(...parts), bounce, tempo }
+  return { pose: sumPoses(parts), bounce, tempo }
 }
 
 /**
  * The vocabulary idle stances are written in: a few ways to stand and a few
- * ways to hold the arms, each a partial pose that `addPoses` sums. A fighter's
+ * ways to hold the arms, each a partial pose that `sumPoses` sums. A fighter's
  * stance (`fightStancesRoster.ts`) picks one of each and adds what is its own.
  *
  * A knee never bends much further than its hip flexes: the shin stays near

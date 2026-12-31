@@ -1,4 +1,4 @@
-import { windowKm } from '../../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { windowKm } from '@black-whale/canon-compiler/atlas/planet'
 import type { XY } from '../types'
 // Ai and Zobae have no known bearings. Only the illustrative map uses
 // these two camera targets. Leave their narrative sectors unlocated.

@@ -1,56 +1,24 @@
 import { EMPTY_WORLD } from '$lib/tour/hatsu'
 import { NO_HOUR } from '$lib/tour/hour'
-import type { Props } from '../tourSceneProps'
+import type { SceneSettings } from '../tourSceneProps'
+import type { SceneOutputs } from '../tourSceneBindings'
 
-export type SceneBindings = Required<
-  Pick<
-    Props,
-    | 'unavailable'
-    | 'studio'
-    | 'takeScreenshot'
-    | 'tierId'
-    | 'currentSpace'
-    | 'availableLink'
-    | 'retractableGangwayOpen'
-    | 'gangwayPresentation'
-    | 'jumpTo'
-    | 'jumpAt'
-    | 'engaged'
-    | 'touch'
-    | 'position'
-    | 'heading'
-    | 'lookPitch'
-    | 'aimedAt'
-    | 'aimedSolidAt'
-    | 'aimedDetailAt'
-    | 'aimedExtra'
-    | 'fireGrimmel'
-  >
->
-type Settings = Omit<
-  Props,
-  | keyof SceneBindings
-  | 'jumpHeading'
-  | 'jumpPitch'
-  | 'jumpEyeHeight'
-  | 'jumpCameraDistance'
-  | 'jumpVisibleSpaceIds'
->
+export type SceneBindings = Required<SceneOutputs>
 
 /** The rest-props object is live. Keep default arrays stable for the lifetime of the scene. */
-export function sceneOptions(options: () => Settings) {
-  const closedVents: Required<Props>['closedVents'] = []
-  const gangwayLabels: Required<Props>['gangwayLabels'] = {
+export function sceneOptions(options: () => SceneSettings) {
+  const closedVents: Required<SceneSettings>['closedVents'] = []
+  const gangwayLabels: Required<SceneSettings>['gangwayLabels'] = {
     extend: 'Extend gangway',
     retract: 'Retract gangway',
   }
-  const cameraImpulse: Required<Props>['cameraImpulse'] = [0, 0]
-  const concert: Required<Props>['concert'] = { mode: null, playing: false }
-  const nenAvailability: Required<Props>['nenAvailability'] = {}
-  const extras: Required<Props>['extras'] = []
-  const collisionWalls: Required<Props>['collisionWalls'] = []
-  const roomOccupancy: Required<Props>['roomOccupancy'] = {}
-  const nenCauses: Required<Props>['nenCauses'] = []
+  const cameraImpulse: Required<SceneSettings>['cameraImpulse'] = [0, 0]
+  const concert: Required<SceneSettings>['concert'] = { mode: null, playing: false }
+  const nenAvailability: Required<SceneSettings>['nenAvailability'] = {}
+  const extras: Required<SceneSettings>['extras'] = []
+  const collisionWalls: Required<SceneSettings>['collisionWalls'] = []
+  const roomOccupancy: Required<SceneSettings>['roomOccupancy'] = {}
+  const nenCauses: Required<SceneSettings>['nenCauses'] = []
 
   return {
     get ship() {

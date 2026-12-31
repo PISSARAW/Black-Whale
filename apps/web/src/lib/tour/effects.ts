@@ -31,9 +31,7 @@ export function gasStep(world: TourWorld, ship: Ship): TourCastResult | null {
   }
 }
 export const SMOKE_FULL = 6
-export const FLOCK_ROOMS = 10
-export const FLOCK_PER_ROOM = 4
-export const FLOCK_BIRDS = 12
+export { FLOCK_ROOMS, FLOCK_PER_ROOM, FLOCK_BIRDS } from './techniques/limits'
 export function smokeStep(world: TourWorld): TourCastResult | null {
   const smoke = world.smoke
   if (!smoke || smoke.filled >= SMOKE_FULL) return null

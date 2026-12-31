@@ -1,7 +1,7 @@
 import { NEAR_PLANE, VIEW_DISTANCE } from '@black-whale/scene-kit/tour/sceneOptics'
-import { setStepsAuraQuiet } from '$lib/audio/steps'
+import { setStepsAuraQuiet, setStepsMuffled } from '$lib/audio/steps'
 import { createSceneRuntime, disposeSceneRuntime } from '$lib/tour/TourRenderer'
-import type { SceneBridge } from './host'
+import type { SceneBridge, SceneHost } from './host'
 import { startScene } from './session'
 
 export interface SceneMount {
@@ -32,7 +32,7 @@ async function start(mount: SceneMount, disposed: () => boolean) {
     disposeSceneRuntime(runtime)
     return
   }
-  return startScene({
+  const host: SceneHost = {
     get comfort() {
       return bridge.comfort
     },
@@ -73,7 +73,22 @@ async function start(mount: SceneMount, disposed: () => boolean) {
     container,
     THREE,
     runtime,
-  })
+  }
+  // The mount owns WebGL even when session construction fails before it
+  // can hand back a cleanup callback.
+  try {
+    const disconnect = startScene(host)
+    return () => {
+      try {
+        disconnect()
+      } finally {
+        disposeSceneRuntime(runtime)
+      }
+    }
+  } catch (error) {
+    disposeSceneRuntime(runtime)
+    throw error
+  }
 }
 
 export function mountScene(mount: SceneMount) {
@@ -93,6 +108,7 @@ export function mountScene(mount: SceneMount) {
     if (disposed) return
     disposed = true
     setStepsAuraQuiet(false)
+    setStepsMuffled(false)
     cleanup?.()
   }
 }

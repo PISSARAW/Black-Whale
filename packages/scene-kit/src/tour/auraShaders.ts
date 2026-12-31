@@ -337,7 +337,6 @@ export const enVertexShader = `
 export const enFragmentShader = `
   #include <packing>
   uniform sampler2D tDepth;
-  uniform vec2 u_resolution;
   uniform float u_cameraNear;
   uniform float u_cameraFar;
   uniform vec3 u_color;

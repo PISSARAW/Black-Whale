@@ -172,18 +172,19 @@ export function createSceneInput(
     if (host.bindings.engaged) letItSound()
   }
 
-  const stopListening = listenToSceneInput(host.canvas, {
-    ...gestures.handlers,
-    blur: () => {
-      for (const key of Object.keys(visitor.pressed)) delete visitor.pressed[key]
-      host.joystick.reset()
-      gestures.reset()
-      session.time.velocity = [0, 0]
-    },
-    keyDown: shortcuts.onKeyDown,
-    keyUp: shortcuts.onKeyUp,
-    pointerLockChange: onPointerLockChange,
-  })
+  const listen = () =>
+    listenToSceneInput(host.canvas, {
+      ...gestures.handlers,
+      blur: () => {
+        for (const key of Object.keys(visitor.pressed)) delete visitor.pressed[key]
+        host.joystick.reset()
+        gestures.reset()
+        session.time.velocity = [0, 0]
+      },
+      keyDown: shortcuts.onKeyDown,
+      keyUp: shortcuts.onKeyUp,
+      pointerLockChange: onPointerLockChange,
+    })
 
   /**
    * Resizing is deferred to the next frame.
@@ -194,12 +195,13 @@ export function createSceneInput(
    * frame is the whole of it; `pendingResize` is the handle, so a resize
    * still in the queue when the scene is torn down can be dropped.
    */
-  const resize = observeSceneResize({
-    THREE: host.THREE,
-    container: host.container,
-    runtime: host.runtime,
-    targets: () => view.portals.targets(),
-  })
+  const observeSize = () =>
+    observeSceneResize({
+      THREE: host.THREE,
+      container: host.container,
+      runtime: host.runtime,
+      targets: () => view.portals.targets(),
+    })
   return {
     toggleGangway,
     takeLink,
@@ -211,7 +213,7 @@ export function createSceneInput(
       roaring = value
     },
     gestures,
-    stopListening,
-    resize,
+    listen,
+    observeSize,
   }
 }

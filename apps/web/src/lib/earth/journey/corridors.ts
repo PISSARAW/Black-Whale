@@ -1,4 +1,4 @@
-import { offset } from '../../../../../../packages/canon-compiler/src/geography/atlas/voyage'
+import { offset } from '@black-whale/canon-compiler/atlas/voyage'
 import { port } from './port'
 import { landing } from './landing'
 import type { Atlas, XY } from '../types'

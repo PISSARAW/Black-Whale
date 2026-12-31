@@ -15,10 +15,9 @@ import {
   type TourCastResult,
   type TourWorld,
 } from '../cast/types'
-import { FLOCK_PER_ROOM, FLOCK_ROOMS } from '../effects'
 import { gumTension } from '../gum'
 import { emptiedOn } from '../hatsuPlan'
-import { CAPACITY } from './limits'
+import { CAPACITY, FLOCK_PER_ROOM, FLOCK_ROOMS } from './limits'
 
 /**
  * The techniques that have something to take hold of in a reconstruction.

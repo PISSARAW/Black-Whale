@@ -145,7 +145,6 @@ export class NenSceneAura {
     // EN
     this.#enUniforms = {
       tDepth: { value: null },
-      u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
       // Both are overwritten from the camera every frame — see `update` — so
       // these only have to be the walk's own planes for the first one.
       u_cameraNear: { value: 0.15 },
@@ -417,13 +416,17 @@ export class NenSceneAura {
 
   dispose(scene: Three.Scene) {
     scene.remove(this.#root, this.#world)
+    // Ten, Ren, On, Zetsu and the flux reuse a single cylinder.
+    const geometry = new Set<Three.BufferGeometry>()
     for (const root of [this.#root, this.#world])
       root.traverse((part) => {
         const mesh = part as Three.Mesh
-        mesh.geometry?.dispose()
+        if (mesh.geometry) geometry.add(mesh.geometry)
         const material = mesh.material as Three.Material | undefined
         material?.dispose()
       })
-    this.#auraGeom.dispose()
+    for (const shape of geometry) shape.dispose()
+    this.#shu.clear()
+    this.#interactions.length = 0
   }
 }

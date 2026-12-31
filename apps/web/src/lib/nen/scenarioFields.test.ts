@@ -1,4 +1,4 @@
-import { cases } from '../../../../../packages/ability-modules/test/canonCases'
+import { cases } from '@black-whale/ability-modules/testing/canonCases'
 import { it, expect } from 'vitest'
 import { scenarioParameters } from './scenarioFields'
 it('limits simulation facts to the selected action', () => {

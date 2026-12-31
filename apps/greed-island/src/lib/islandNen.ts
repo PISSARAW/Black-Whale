@@ -3,7 +3,7 @@ import {
   createNenTechniqueState,
   transitionNen,
   type NenTechniqueState,
-} from '../../../../packages/nen-engine/src/techniques'
+} from '@black-whale/nen-engine'
 import type { NenCast } from './nenHatsu'
 import { distance, type Point } from './terrain'
 

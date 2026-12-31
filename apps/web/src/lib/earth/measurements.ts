@@ -1,8 +1,5 @@
 import { coolingC } from './nature/thermal'
-import {
-  distanceKm,
-  planet,
-} from '../../../../../packages/canon-compiler/src/geography/atlas/planet'
+import { distanceKm, planet } from '@black-whale/canon-compiler/atlas/planet'
 import type { Atlas } from './types'
 export function airship(km: number) {
   return {

@@ -1,6 +1,6 @@
 import type { Log } from './log.server'
 import { duration } from './waters'
-import { clockOf, dayOf } from '../../../../../../packages/domain/src/voyage-clock'
+import { clockOf, dayOf } from '@black-whale/domain'
 export function instant(hours: number, fr: boolean) {
   return (fr ? 'J' : 'D') + dayOf(hours) + ' · ' + clockOf(hours)
 }

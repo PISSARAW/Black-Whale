@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dialogTrigger } from '$lib/components/navigationDialog'
   import { t } from '$lib/i18n'
   import { visitName, visitWords } from '$lib/tour/visitWords'
   import { primaryDirection, walkChoices } from '$lib/tour/visitDirections'
@@ -150,7 +151,7 @@
         class="expand"
         aria-label={$walkWords.map + ' · ' + $tourWords.plans}
         title={$tourWords.plans}
-        onclick={walk.openPlan}
+        onclick={dialogTrigger(walk.openPlan)}
       >
         <WalkIcon name="expand" />
       </button>
@@ -175,7 +176,7 @@
         class="nearby"
         aria-label={$visitWords.nearby}
         title={$visitWords.nearby}
-        onclick={() => nearby.showModal()}><WalkIcon name="street" /></button
+        onclick={dialogTrigger(() => nearby.showModal())}><WalkIcon name="street" /></button
       >
     {/if}
     {#if !walk.prefs.split}

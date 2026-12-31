@@ -177,6 +177,54 @@ describe('SimulationStore.applyAction', () => {
 })
 
 describe('SimulationStore bounds', () => {
+  it('counts the branch being created or restored towards the 24-resident limit', async () => {
+    const db = fakePrisma()
+    const store = new SimulationStore(db as never, ports())
+    const created = []
+    for (let i = 0; i < 25; i++) {
+      created.push(await store.createBranch({ parentEventId: 'event-1', mode: 'sandbox' }))
+    }
+
+    await store.getBranchState(created[0]!.id)
+    expect(db.worldBranch.findUnique).toHaveBeenCalledTimes(1)
+    await store.getBranchState(created[0]!.id)
+    expect(db.worldBranch.findUnique).toHaveBeenCalledTimes(1)
+    await store.getBranchState(created[1]!.id)
+    expect(db.worldBranch.findUnique).toHaveBeenCalledTimes(2)
+    await store.getBranchState(created[24]!.id)
+    expect(db.worldBranch.findUnique).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not retain an uncommitted branch after a failed creation', async () => {
+    const db = fakePrisma()
+    const store = new SimulationStore(db as never, ports())
+    const uuid = vi.spyOn(globalThis.crypto, 'randomUUID')
+    db.$transaction.mockRejectedValueOnce(new Error('creation failed'))
+    try {
+      await expect(
+        store.createBranch({ parentEventId: 'event-1', mode: 'sandbox' }),
+      ).rejects.toThrow('creation failed')
+      const id = uuid.mock.results.at(-1)!.value
+      await expect(store.getBranchState(id)).rejects.toThrow('not found')
+    } finally {
+      uuid.mockRestore()
+    }
+  })
+
+  it('allows simultaneous reads of more branches than fit in memory', async () => {
+    const db = fakePrisma()
+    const writer = new SimulationStore(db as never, ports())
+    const ids = []
+    for (let i = 0; i < 30; i++) {
+      ids.push((await writer.createBranch({ parentEventId: 'event-1', mode: 'sandbox' })).id)
+    }
+    const reader = new SimulationStore(db as never, ports())
+    const results = await Promise.all(ids.map((id) => reader.getBranchState(id)))
+    expect(results.map(({ branch }) => branch.id)).toEqual(ids)
+    await reader.getBranchState(ids[0]!)
+    expect(db.worldBranch.findUnique).toHaveBeenCalledTimes(31)
+  })
+
   it('deletes simulation branches past the TTL when a new one is created', async () => {
     const prisma = fakePrisma()
     prisma.worldBranch.findMany.mockResolvedValue([{ id: 'stale' }])

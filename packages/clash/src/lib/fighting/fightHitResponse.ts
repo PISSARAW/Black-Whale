@@ -1,4 +1,4 @@
-import { addPoses, scalePose, type FightPose } from './fightPose'
+import { sumPoses, scalePose, type FightPose } from './fightPose'
 import { rosterContactMotion } from './rosterHitReaction'
 import { physicalRosterPair } from './fightPhysicalRoster'
 import { anatomicalContactZone } from './fightSurfaceContact'
@@ -58,14 +58,14 @@ export function physicalHitPose(hit: PhysicalHit, progress: number): FightPose {
   const local = 0.45 + 0.55 * smooth(age / 2)
   const chest = 0.3 + 0.7 * smooth(age / 4)
   const pelvis = 0.08 + 0.92 * smooth((age - 2) / 7)
-  return addPoses(
+  return sumPoses([
     scalePose(hit.carry ?? {}, 1 - smooth(age / 8)),
     scalePose(localReaction(hit), impulse * local),
     scalePose(chestReaction(hit), impulse * chest),
     hit.wallSplat ? wallCompression(age, impulse) : {},
     scalePose(catchingStep(hit, age), impulse * pelvis),
     scalePose(directionalImpulse(hit, age), 1 - settle * 0.82),
-  )
+  ])
 }
 
 /** A confirmed wall contact arrests the shoulders first, then folds the trunk. */

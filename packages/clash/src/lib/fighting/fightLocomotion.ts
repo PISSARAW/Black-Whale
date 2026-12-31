@@ -3,7 +3,7 @@ import { hanzoDashPoses, HANZO_WALK_STYLE } from './hanzoLocomotion'
 import { chrolloDashPoses, CHROLLO_WALK_STYLE } from './chrolloLocomotion'
 import { fightFamily, type FightFamily } from './fightArchetypes'
 import { fighterMotionProfile } from './fighterMotionProfile'
-import { addPoses, lerpPose, scalePose, type FightPose } from './fightPose'
+import { addPoses, sumPoses, lerpPose, scalePose, type FightPose } from './fightPose'
 import { landingDuration, motionOf, PREJUMP_FRAMES } from './fighterMovement'
 import { defensiveStance } from './fightDefensiveStance'
 import { physicalLocomotionOf } from './physicalLocomotion'
@@ -228,7 +228,7 @@ export function dashPose(fighter: ArcadeFighter, standing: FightPose): DashPose 
   const profile = fighterMotionProfile(fighter.id)
   const accent = personal ? {} : dashAccent(fighter, progress, forward)
   const travel = scalePose(sampleThreeBeat(poses, progress), profile.dash)
-  return { pose: addPoses(standing, travel, accent, dashBalance(progress, forward)), forward }
+  return { pose: sumPoses([standing, travel, accent, dashBalance(progress, forward)]), forward }
 }
 
 function dashBalance(progress: number, forward: boolean): FightPose {
@@ -323,14 +323,14 @@ export function walkPose(fighter: ArcadeFighter, standing: FightPose): Locomotio
       : scalePose(physicalWalkAccent(fighter, advancing), profile.walk)
   const steps = shufflePose(fighter)
   return {
-    pose: addPoses(
+    pose: sumPoses([
       standing,
       posture,
       accent,
       rhythm,
       strideRhythm(fighter, phase),
       scalePose(steps, profile.walk),
-    ),
+    ]),
     key: advancing ? 'walk:forward' : 'walk:backward',
     blend: 0.055,
   }
@@ -345,7 +345,7 @@ export function locomotionGuard(fighter: ArcadeFighter, standing: FightPose): Fi
   const guard = physicalLocomotionOf(fighter)?.guard
   const base = guard ? addPoses(standing, guard) : defensiveStance(standing)
   const impact = fighter.id === 'kurapika' && fighter.blockStun > 0 ? KURAPIKA_BIG_BANG_GUARD : {}
-  return addPoses(base, signature?.guard ?? {}, impact, personalGuard(fighter))
+  return sumPoses([base, signature?.guard ?? {}, impact, personalGuard(fighter)])
 }
 
 function dashAccent(fighter: ArcadeFighter, progress: number, forward: boolean): FightPose {

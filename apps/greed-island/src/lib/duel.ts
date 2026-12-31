@@ -1,4 +1,4 @@
-import { nenDefenceFactor } from '../../../../packages/nen-engine/src/techniques'
+import { nenDefenceFactor } from '@black-whale/nen-engine'
 import type { IslandNen } from './islandNen'
 import type { Hatsu, NenCast } from './nenHatsu'
 import { distance, stepToward, walk, continuousSurface, type Point } from './terrain'

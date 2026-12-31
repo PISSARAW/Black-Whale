@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import { variants } from '../../../../../packages/ability-modules/test/variantScenes'
-import { expectedOutcomes } from '../../../../../packages/ability-modules/test/expectedOutcomes'
-import { prepared } from '../../../../../packages/ability-modules/test/preparedScene'
+import { variants } from '@black-whale/ability-modules/testing/variantScenes'
+import { expectedOutcomes } from '@black-whale/ability-modules/testing/expectedOutcomes'
+import { prepared } from '@black-whale/ability-modules/testing/preparedScene'
 import { scenarioParameters } from './scenarioFields'
 export function encode(id: string, action: string, params: Record<string, unknown>) {
   const data = new URLSearchParams()

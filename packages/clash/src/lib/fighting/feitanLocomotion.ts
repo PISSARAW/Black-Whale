@@ -1,4 +1,4 @@
-import { addPoses, scalePose, type BodyPlan, type FightPose } from './fightPose'
+import { addPoses, sumPoses, scalePose, type BodyPlan, type FightPose } from './fightPose'
 import { AIR_POSE } from './fightStance'
 import { FEITAN_JUMP } from './secondFiveLocomotion'
 import type { ArcadeFighter } from './types'
@@ -111,7 +111,7 @@ export function feitanAirPlan(fighter: ArcadeFighter, standing: FightPose): Body
   if (fighter.id !== 'feitan' || fighter.pose !== 'jump') return null
   const tuck = Math.max(0, 1 - Math.abs(fighter.velocityY) / 54)
   return {
-    pose: addPoses(
+    pose: sumPoses([
       standing,
       scalePose(AIR_POSE, 0.4 + tuck * 0.6),
       scalePose(FEITAN_JUMP, 0.68 + tuck * 0.32),
@@ -122,7 +122,7 @@ export function feitanAirPlan(fighter: ArcadeFighter, standing: FightPose): Body
         leadElbow: [-1.1, 0, 0],
         leadWrist: [0.2, 0, 0],
       },
-    ),
+    ]),
     plant: false,
     key: 'feitan:air',
     blend: 0.045,

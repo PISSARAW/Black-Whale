@@ -152,3 +152,43 @@ it.each([true, false])('completes or discards a silent clip, canceled=%s', (canc
     vi.unstubAllGlobals()
   }
 })
+
+it('waits for the first encoded frame before closing a short capture', () => {
+  const close = vi.fn()
+  const done = vi.fn()
+  const canvas = {
+    captureStream: () => ({ getTracks: () => [{ stop: close }] }),
+  } as unknown as HTMLCanvasElement
+  class DelayedEncoder {
+    static isTypeSupported() {
+      return true
+    }
+    state = 'recording'
+    ondataavailable?: (e: { data: Blob }) => void
+    onstop?: () => void
+    start() {}
+    requestData() {
+      this.ondataavailable?.({ data: new Blob() })
+      setTimeout(() => this.ondataavailable?.({ data: new Blob(['frame']) }), 200)
+    }
+    stop() {
+      this.state = 'inactive'
+      this.onstop?.()
+    }
+  }
+  vi.useFakeTimers()
+  vi.stubGlobal('MediaRecorder', DelayedEncoder)
+  try {
+    record(canvas, done)()
+    expect(close).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(2500)
+    expect(close).toHaveBeenCalledOnce()
+    expect(done).toHaveBeenCalledOnce()
+    const clip = done.mock.calls[0]![0]
+    expect(clip.extension).toBe('webm')
+    URL.revokeObjectURL(clip.url)
+  } finally {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  }
+})

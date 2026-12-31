@@ -181,7 +181,9 @@ test.describe("Morena's negotiation critical path", () => {
     await page.getByTestId('morena-analysis').locator('summary').click()
     const emperorTime = page.getByTestId('morena-hatsu-seat')
     await expect(emperorTime).toContainText('Emperor Time')
-    await emperorTime.getByRole('button').click()
+    const readHand = emperorTime.getByRole('button')
+    await readHand.focus()
+    await readHand.press('Enter')
     await expect
       .poll(() =>
         page.evaluate(() => Number(sessionStorage.getItem('black-whale:emperor-time-hours'))),

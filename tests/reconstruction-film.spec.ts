@@ -210,7 +210,7 @@ test('exports a decodable HD movie and allows canceling another capture', async 
     () =>
       typeof MediaRecorder !== 'undefined' &&
       typeof HTMLCanvasElement.prototype.captureStream === 'function' &&
-      ['video/webm;codecs=vp9', 'video/webm', 'video/mp4'].some((mime) =>
+      ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm', 'video/mp4'].some((mime) =>
         MediaRecorder.isTypeSupported(mime),
       ),
   )

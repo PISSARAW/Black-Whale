@@ -6,6 +6,7 @@ import {
   CONVERT_CONTACT_SECONDS,
   CONVERT_END_SECONDS,
   ConvertHandsGesture,
+  convertHandsAge,
   convertHandsInReach,
 } from '$lib/tour/ConvertHandsGesture'
 import { GalleryFakeGesture, galleryFakeEase } from '$lib/tour/GalleryFakeGesture'
@@ -79,7 +80,7 @@ export function createHandPose(
   }
   function convert(clock: number) {
     startConvert(clock)
-    const convertAge = clock - actors.gestureStart
+    const convertAge = convertHandsAge(clock - actors.gestureStart, actors.gestureResolved)
     const converting = Boolean(actors.convertGesture && convertAge < CONVERT_END_SECONDS)
     if (converting && actors.convertGesture) {
       const target = convertTarget()

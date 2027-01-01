@@ -39,4 +39,11 @@ for (const [name, { actual, expected }] of scenarios) {
 }
 
 assert(scenarios.size >= 557, 'The browser inventory lost scenarios')
+// A deleted capability tag would silently restore the default browser pair.
+const minimum = { 'webkit-keyboard': 11, 'chrome-keyboard': 6, 'chrome-touch': 7 }
+const profiles = [...scenarios.values()].flatMap(({ actual }) => actual)
+for (const [profile, count] of Object.entries(minimum)) {
+  assert(profiles.filter((name) => name === profile).length >= count, `Lost coverage on ${profile}`)
+}
+
 console.log(`${scenarios.size} scenarios, two compatible profiles each`)

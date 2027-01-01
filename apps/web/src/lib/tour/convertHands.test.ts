@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest'
 import type { Apparition } from './apparitions'
 import { convertedAppearance, exchangeHands } from './convertHands'
 import { EMPTY_WORLD } from './hatsu'
+import {
+  CONVERT_CONTACT_SECONDS,
+  CONVERT_END_SECONDS,
+  convertHandsAge,
+  convertHandsInReach,
+} from './ConvertHandsGesture'
 
 describe('Convert Hands on a character', () => {
   it('exchanges the player and character appearances while keeping the latter in place', () => {
@@ -30,5 +36,21 @@ describe('Convert Hands on a character', () => {
     expect(convertedAppearance(actor, exchangeHands(exchanged, character).body.convertedWith)).toBe(
       actor,
     )
+  })
+})
+
+describe('Convert Hands contact at uneven frame rates', () => {
+  it.each([2.6, 3.1])('preserves one full-reach frame after a jump to %s seconds', (elapsed) => {
+    expect(convertHandsAge(1.25, false)).toBe(1.25)
+    expect(convertHandsAge(elapsed, false)).toBe(CONVERT_CONTACT_SECONDS)
+    expect(convertHandsAge(elapsed + 0.1, true)).toBeCloseTo(elapsed + 0.1)
+    expect(convertHandsAge(3.2, true)).toBeGreaterThan(CONVERT_END_SECONDS)
+  })
+
+  it('keeps the normal timing and contact distance', () => {
+    expect(convertHandsAge(CONVERT_CONTACT_SECONDS, false)).toBe(CONVERT_CONTACT_SECONDS)
+    expect(convertHandsAge(2, true)).toBe(2)
+    expect(convertHandsInReach(1.02)).toBe(true)
+    expect(convertHandsInReach(1.03)).toBe(false)
   })
 })

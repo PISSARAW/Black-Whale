@@ -17,6 +17,12 @@ const ease = (value: number) => {
   return x * x * (3 - 2 * x)
 }
 
+// The first frame past contact must still test both palms at full reach.
+// Once resolved, the gesture resumes its original clock, even after a pause.
+export function convertHandsAge(elapsed: number, resolved: boolean) {
+  return resolved ? elapsed : Math.min(elapsed, CONVERT_CONTACT_SECONDS)
+}
+
 export function convertHandsInReach(distance: number) {
   return distance <= CONVERT_REACH
 }

@@ -1,5 +1,4 @@
 import { expect, test, type Locator, type Page } from 'playwright/test'
-import { wakeTour } from './helpers/tour-toolbar'
 import { installTourCameraCapture } from './helpers/tour-camera'
 import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 
@@ -7,14 +6,10 @@ const start = '/fr/tour?space=tier-1-banquet-hall&at=-3.6,3.9&heading=-0.08&pitc
 const camera = (page: Page) => page.evaluate(() => window.tourCameraCapture.current!)
 
 async function showControls(page: Page) {
-  // Idle can begin between checking the wake button and reading the workspace.
-  const active = page.locator('.tour-workspace:not(.idle)')
-  await expect
-    .poll(async () => {
-      await wakeTour(page)
-      return active.isVisible()
-    })
-    .toBe(true)
+  // Keyboard focus keeps the toolbar awake between slow WebGL frames.
+  // The idle test returns focus to the canvas before checking pointer wake-up.
+  await page.locator('.choose').press('Shift')
+  await expect(page.locator('.tour-workspace:not(.idle)')).toBeVisible()
 }
 
 async function activateVisitControl(button: Locator, touch: boolean) {

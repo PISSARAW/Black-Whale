@@ -1,4 +1,4 @@
-import { expect, test } from 'playwright/test'
+import { expect, test, type Page } from 'playwright/test'
 import { TOUR_AWAKENING_STORAGE_KEY } from '../apps/web/src/lib/tour/awakening'
 import {
   engageTourCamera,
@@ -7,6 +7,21 @@ import {
   walkTour,
 } from './helpers/tour-camera'
 import { LOOK_SENSITIVITY } from '../packages/scene-kit/src/tour/sceneOptics'
+
+// A single software-rendered frame can outlast an entire contact or line.
+// Step both browser clocks together while the scene renders the actual gesture.
+async function castBookmark(page: Page, durationMs: number) {
+  const now = await page.evaluate(() => Date.now())
+  await page.clock.pauseAt(new Date(now + 5_000))
+  try {
+    await page.keyboard.press('Shift+h')
+    for (let elapsed = 0; elapsed < durationMs; elapsed += 250) {
+      await page.clock.fastForward(250)
+    }
+  } finally {
+    await page.clock.resume()
+  }
+}
 
 test(
   'Skill Hunter opens and Double Face places its ribbon before turning to the second page',
@@ -31,8 +46,10 @@ test(
       }, id)
     const book = () => page.evaluate(() => window.tourCameraCapture.current?.skillHunter)
 
+    // The book caps animation progress at 300 ms per rendered frame.
+    const transition = { timeout: 45_000 }
     await select('skill-hunter')
-    await expect.poll(book).toMatchObject({ coverOpen: 1, ribbon: 'hidden' })
+    await expect.poll(book, transition).toMatchObject({ coverOpen: 1, ribbon: 'hidden' })
     await page.keyboard.press('h')
     await expect.poll(book).toMatchObject({ open: 'surveillance', bookmark: null })
 
@@ -42,14 +59,14 @@ test(
     await page.waitForFunction(() => Boolean(window.tourCameraCapture.current?.fishRooms?.length))
 
     await page.keyboard.press('b')
-    await expect.poll(book).toMatchObject({ coverOpen: 1, open: 'surveillance' })
+    await expect.poll(book, transition).toMatchObject({ coverOpen: 1, open: 'surveillance' })
     await page.keyboard.press('h')
     await expect.poll(book).toMatchObject({ open: 'devour', bookmark: null })
     await page.keyboard.press('b')
     await page.waitForFunction(() =>
       window.tourCameraCapture.frames.some((frame) => frame.skillHunter?.turning),
     )
-    await expect.poll(book).toMatchObject({
+    await expect.poll(book, transition).toMatchObject({
       open: 'surveillance',
       bookmark: 'devour',
       ribbon: 'placed',
@@ -251,6 +268,7 @@ test(
   { tag: '@keyboard' },
   async ({ page }) => {
     test.slow()
+    await page.clock.install()
     await installTourCameraCapture(page)
     await page.addInitScript((key) => localStorage.setItem(key, 'true'), TOUR_AWAKENING_STORAGE_KEY)
     await page.goto(
@@ -264,7 +282,7 @@ test(
     await page.waitForFunction(
       () => window.tourCameraCapture.current?.skillHunter?.ribbon === 'placed',
     )
-    await page.keyboard.press('Shift+h')
+    await castBookmark(page, 4_000)
     await page.waitForFunction(() => {
       const capture = window.tourCameraCapture
       const origin = capture.frames.find((frame) => frame.blackVoice === 'raising')
@@ -387,6 +405,7 @@ test(
   { tag: '@keyboard' },
   async ({ page }) => {
     test.slow()
+    await page.clock.install()
     await installTourCameraCapture(page)
     await page.addInitScript((key) => localStorage.setItem(key, 'true'), TOUR_AWAKENING_STORAGE_KEY)
     await page.goto(
@@ -414,7 +433,7 @@ test(
     await page.waitForFunction(
       () => Math.abs((window.tourCameraCapture.current?.yaw ?? 0) - 0.313) < 0.01,
     )
-    await page.keyboard.press('Shift+h')
+    await castBookmark(page, 6_000)
     await page.waitForFunction(() => window.tourCameraCapture.current?.ghostwriter?.written === 4)
     const writing = await page.evaluate(() =>
       window.tourCameraCapture.frames.flatMap((frame) =>

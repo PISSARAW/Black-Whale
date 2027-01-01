@@ -89,6 +89,11 @@ jobs:
       - name: Build packages
         run: pnpm build --filter "./packages/*"
 
+      - name: Check browser profile coverage
+        env:
+          HUNTER_MAPS_TEST_DB: '1'
+        run: pnpm exec playwright test --list --forbid-only --reporter=json | node --import tsx scripts/check-e2e-profiles.ts
+
       - name: Verify generated voyage clocks and deck data
         run: |
           pnpm exec tsx scripts/chronologie/deck-routes.mts
@@ -249,10 +254,15 @@ jobs:
           - project: mobile
             shard: 2/2
             artifact: mobile-2
-    # The only check that exercises the site as a visitor meets it: server
-    # render, hydration, the spoiler cookie, a Hatsu cast, the admin gate.
-    # Nothing ran it before, so the single spec in the repo had drifted away
-    # from the interface without anybody hearing about it.
+          - project: webkit-keyboard
+            shard: 1/1
+            artifact: webkit-keyboard
+          - project: chrome-keyboard
+            shard: 1/1
+            artifact: chrome-keyboard
+          - project: chrome-touch
+            shard: 1/1
+            artifact: chrome-touch
 
     services:
       postgres:
@@ -329,13 +339,17 @@ jobs:
         # Each shard owns the disposable PostgreSQL service declared above.
         env:
           HUNTER_MAPS_TEST_DB: '1'
-        run: pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}
+          PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/e2e.json
+        run: |
+          pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }} --forbid-only --reporter=dot,json
+          jq -e '.stats | .skipped == 0 and (.expected + .flaky > 0)' "$PLAYWRIGHT_JSON_OUTPUT_NAME"
 
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report-${{ matrix.artifact }}
           path: |
+            ${{ runner.temp }}/e2e.json
             playwright-report
             test-results
           if-no-files-found: ignore

@@ -94,39 +94,39 @@ test('cinematic tour starts paused when visitors prefer reduced motion', async (
   await expect(page.locator('.cinema-bar .toggle')).toHaveAccessibleName('Lancer le voyage')
 })
 
-test('the exit keeps its proportions after rotation and waking does not quit the tour', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'Touchscreen rotation')
-  test.slow()
-  await open(page, banquet)
-  const guide = page.locator('.directions .exit svg path').first()
-  await expect(guide).toBeAttached()
-  for (const [width, height] of [
-    [568, 320],
-    [390, 844],
-  ]) {
-    await page.setViewportSize({ width, height })
-    await expect
-      .poll(async () =>
-        page.evaluate(() => {
-          const svg = document.querySelector<SVGPathElement>('.directions .exit svg path')
-          const canvas = document.querySelector<HTMLCanvasElement>(
-            '#tour-stage-container canvas[data-engine]',
-          )
-          if (!canvas || Math.abs(canvas.width / canvas.height - innerWidth / innerHeight) > 0.03)
-            return 0
-          return Math.round(svg?.getBBox().width ?? 0)
-        }),
-      )
-      .toBeGreaterThan(50)
-    await expect
-      .poll(async () => guide.evaluate((el) => el.getBoundingClientRect().width))
-      .toBeLessThan(110)
-  }
-  await page.locator('.wake').click({ timeout: 18000 })
-  await expect(page.locator('.wake')).toHaveCount(0)
-  await expect(page.locator('.tour-workspace')).toHaveClass(/immersive/)
-  await expect(page.locator('.directions .exit')).toHaveCount(1)
-})
+test(
+  'the exit keeps its proportions after rotation and waking does not quit the tour',
+  { tag: '@touch' },
+  async ({ page }) => {
+    test.slow()
+    await open(page, banquet)
+    const guide = page.locator('.directions .exit svg path').first()
+    await expect(guide).toBeAttached()
+    for (const [width, height] of [
+      [568, 320],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await expect
+        .poll(async () =>
+          page.evaluate(() => {
+            const svg = document.querySelector<SVGPathElement>('.directions .exit svg path')
+            const canvas = document.querySelector<HTMLCanvasElement>(
+              '#tour-stage-container canvas[data-engine]',
+            )
+            if (!canvas || Math.abs(canvas.width / canvas.height - innerWidth / innerHeight) > 0.03)
+              return 0
+            return Math.round(svg?.getBBox().width ?? 0)
+          }),
+        )
+        .toBeGreaterThan(50)
+      await expect
+        .poll(async () => guide.evaluate((el) => el.getBoundingClientRect().width))
+        .toBeLessThan(110)
+    }
+    await page.locator('.wake').click({ timeout: 18000 })
+    await expect(page.locator('.wake')).toHaveCount(0)
+    await expect(page.locator('.tour-workspace')).toHaveClass(/immersive/)
+    await expect(page.locator('.directions .exit')).toHaveCount(1)
+  },
+)

@@ -34,24 +34,24 @@ test('Arena takes the selected site models from the deck to the moving camera', 
   expect(legacy).toEqual([])
 })
 
-test('a held guard follows a change of direction through the next Ryu shift', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, 'uses the default keyboard mapping')
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto('/fr/arena?play=1&terrain=tier-3-observation-deck')
-  await page.getByRole('button', { name: 'Entrer dans l’arène' }).click()
-  await expect(page.locator('.arena-world canvas[data-duel]')).toBeVisible({ timeout: 60000 })
-  const cue = page.locator('.arena-world .cue')
-  await page.keyboard.down('KeyQ')
-  await page.keyboard.down('Space')
-  await expect(cue).toContainText('←')
-  await page.keyboard.up('KeyQ')
-  await page.keyboard.down('KeyS')
-  await expect(cue).toContainText('↓')
-  await page.keyboard.up('KeyS')
-  await page.keyboard.up('Space')
-  expect(errors).toEqual([])
-})
+test(
+  'a held guard follows a change of direction through the next Ryu shift',
+  { tag: '@keyboard' },
+  async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.goto('/fr/arena?play=1&terrain=tier-3-observation-deck')
+    await page.getByRole('button', { name: 'Entrer dans l’arène' }).click()
+    await expect(page.locator('.arena-world canvas[data-duel]')).toBeVisible({ timeout: 60000 })
+    const cue = page.locator('.arena-world .cue')
+    await page.keyboard.down('KeyQ')
+    await page.keyboard.down('Space')
+    await expect(cue).toContainText('←')
+    await page.keyboard.up('KeyQ')
+    await page.keyboard.down('KeyS')
+    await expect(cue).toContainText('↓')
+    await page.keyboard.up('KeyS')
+    await page.keyboard.up('Space')
+    expect(errors).toEqual([])
+  },
+)

@@ -79,48 +79,48 @@ test.describe('Hunt V3 critical path', () => {
   })
 })
 
-test('crossing into Tubeppa moves the first-person scene to the new apartment', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, 'This regression uses the keyboard walking helper.')
-  const servants = 'tier-1-royal-residential-sector-room-1004-servants'
-  const arrival = 'tier-1-royal-residential-sector-room-1005-servants-wc'
-  const title = { en: 'Across the royal apartments', fr: 'De suite en suite' }
-  const contract: HuntContractV3 = {
-    schemaVersion: 3,
-    id: 'across-the-royal-apartments',
-    title,
-    description: title,
-    terrainSequence: ['tserriednich', 'tubeppa'],
-    objectives: [
-      { kind: 'reach', terrain: 'tserriednich', spaceId: servants },
-      { kind: 'reach', terrain: 'tubeppa' },
-    ],
-    allowedHatsu: ['bungee-gum'],
-    hunterProfiles: ['methodical'],
-    environment: { lighting: 'normal', acoustics: 'clear', sealableExits: false },
-    durationSeconds: 120,
-    seed: 0x5eed,
-  }
-  await installTourCameraCapture(page)
-  const sharedContract = Buffer.from(JSON.stringify(contract)).toString('base64url')
-  await page.goto(`/hunt?contract=${sharedContract}`)
-  await expect(page.getByRole('button', { name: new RegExp(title.en, 'i') })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
-  const scene = await enterTheApartment(page, false)
-  await engageTourCamera(page, scene)
-  try {
-    await walkTour(page, [
-      { label: 'Line up with the servants’ doorway', at: [-2.7, -5.57] },
-      { label: 'Cross into Tubeppa’s apartment', yaw: 0, destination: arrival },
-    ])
-    await expect
-      .poll(() => page.evaluate(() => window.tourCameraCapture.current?.tierId))
-      .toBe('interior-room-1005')
-  } finally {
-    await page.mouse.up()
-  }
-})
+test(
+  'crossing into Tubeppa moves the first-person scene to the new apartment',
+  { tag: '@keyboard' },
+  async ({ page }) => {
+    const servants = 'tier-1-royal-residential-sector-room-1004-servants'
+    const arrival = 'tier-1-royal-residential-sector-room-1005-servants-wc'
+    const title = { en: 'Across the royal apartments', fr: 'De suite en suite' }
+    const contract: HuntContractV3 = {
+      schemaVersion: 3,
+      id: 'across-the-royal-apartments',
+      title,
+      description: title,
+      terrainSequence: ['tserriednich', 'tubeppa'],
+      objectives: [
+        { kind: 'reach', terrain: 'tserriednich', spaceId: servants },
+        { kind: 'reach', terrain: 'tubeppa' },
+      ],
+      allowedHatsu: ['bungee-gum'],
+      hunterProfiles: ['methodical'],
+      environment: { lighting: 'normal', acoustics: 'clear', sealableExits: false },
+      durationSeconds: 120,
+      seed: 0x5eed,
+    }
+    await installTourCameraCapture(page)
+    const sharedContract = Buffer.from(JSON.stringify(contract)).toString('base64url')
+    await page.goto(`/hunt?contract=${sharedContract}`)
+    await expect(page.getByRole('button', { name: new RegExp(title.en, 'i') })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    const scene = await enterTheApartment(page, false)
+    await engageTourCamera(page, scene)
+    try {
+      await walkTour(page, [
+        { label: 'Line up with the servants’ doorway', at: [-2.7, -5.57] },
+        { label: 'Cross into Tubeppa’s apartment', yaw: 0, destination: arrival },
+      ])
+      await expect
+        .poll(() => page.evaluate(() => window.tourCameraCapture.current?.tierId))
+        .toBe('interior-room-1005')
+    } finally {
+      await page.mouse.up()
+    }
+  },
+)

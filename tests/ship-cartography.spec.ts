@@ -25,19 +25,19 @@ test('schematic seating, group portraits and route lettering remain distinct', a
   await expect.poll(() => passageGap(labels)).toBeGreaterThan(3)
 })
 
-test('the mobile inset fits the whole hull and restores the closer view', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'Portrait deck framing')
-  const width = async () => (await page.locator('.drawing .hull').first().boundingBox())!.width
-  const screen = page.viewportSize()!.width
-  await expect.poll(width).toBeGreaterThan(screen * 1.25)
-  await page.getByRole('button', { name: 'Voir tout le pont' }).click()
-  await expect.poll(width).toBeLessThan(screen)
-  await page.getByRole('button', { name: 'Recentrer le pont' }).click()
-  await expect.poll(width).toBeGreaterThan(screen * 1.25)
-})
+test(
+  'the mobile inset fits the whole hull and restores the closer view',
+  { tag: '@touch' },
+  async ({ page }) => {
+    const width = async () => (await page.locator('.drawing .hull').first().boundingBox())!.width
+    const screen = page.viewportSize()!.width
+    await expect.poll(width).toBeGreaterThan(screen * 1.25)
+    await page.getByRole('button', { name: 'Voir tout le pont' }).click()
+    await expect.poll(width).toBeLessThan(screen)
+    await page.getByRole('button', { name: 'Recentrer le pont' }).click()
+    await expect.poll(width).toBeGreaterThan(screen * 1.25)
+  },
+)
 
 test('guidance groups straight runs but retains individual passages and editing', async ({
   page,
@@ -129,20 +129,20 @@ test('shared endpoints and steps cannot bypass a reading limit', async ({ page, 
   await expect(page).not.toHaveURL(/routeFrom|routeTo|routeStep/)
 })
 
-test('mobile exploration clears the floating tools until the next tap', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'Touch layout')
-  const workspace = page.locator('.ship-workspace')
-  const finder = page.locator('.ship-toolbar .finder')
-  await page.mouse.move(160, 226)
-  await page.mouse.down()
-  await page.mouse.move(230, 220, { steps: 5 })
-  await expect(workspace).toHaveAttribute('data-exploring', '')
-  await expect(finder).toHaveCSS('pointer-events', 'none')
-  await page.mouse.up()
-  await page.mouse.click(180, 200)
-  await expect(workspace).not.toHaveAttribute('data-exploring', '')
-  await expect(finder).toBeVisible()
-})
+test(
+  'mobile exploration clears the floating tools until the next tap',
+  { tag: '@touch' },
+  async ({ page }) => {
+    const workspace = page.locator('.ship-workspace')
+    const finder = page.locator('.ship-toolbar .finder')
+    await page.mouse.move(160, 226)
+    await page.mouse.down()
+    await page.mouse.move(230, 220, { steps: 5 })
+    await expect(workspace).toHaveAttribute('data-exploring', '')
+    await expect(finder).toHaveCSS('pointer-events', 'none')
+    await page.mouse.up()
+    await page.mouse.click(180, 200)
+    await expect(workspace).not.toHaveAttribute('data-exploring', '')
+    await expect(finder).toBeVisible()
+  },
+)

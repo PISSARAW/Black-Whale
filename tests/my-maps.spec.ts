@@ -468,28 +468,28 @@ test('CSV import and chapter-limited copies preserve the complete local original
   await expect(main.locator('.pin')).toHaveCount(2)
 })
 
-test('touch release after a long press leaves the pin actions open', async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName !== 'chromium', 'Touch input via Chrome DevTools Protocol')
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/fr/my-maps')
-  const main = page.locator('.map-studio')
-  await main.locator('.surface').click()
-  await main.getByRole('button', { name: 'Terminé', exact: true }).click()
-  const touch = await page.context().newCDPSession(page)
-  await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true })
-  const pin = main.locator('.pin')
-  await pin.hover({ trial: true })
-  const box = (await pin.boundingBox())!
-  await touch.send('Input.dispatchTouchEvent', {
-    type: 'touchStart',
-    touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
-  })
-  const duplicate = main.getByRole('button', { name: 'Dupliquer la sélection' })
-  await expect(duplicate).toBeVisible()
-  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await duplicate.click()
-  await expect(pin).toHaveCount(2)
-})
+test(
+  'touch release after a long press leaves the pin actions open',
+  { tag: '@chromium-touch' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/fr/my-maps')
+    const main = page.locator('.map-studio')
+    await main.locator('.surface').click()
+    await main.getByRole('button', { name: 'Terminé', exact: true }).click()
+    const touch = await page.context().newCDPSession(page)
+    await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true })
+    const pin = main.locator('.pin')
+    await pin.hover({ trial: true })
+    const box = (await pin.boundingBox())!
+    await touch.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+    })
+    const duplicate = main.getByRole('button', { name: 'Dupliquer la sélection' })
+    await expect(duplicate).toBeVisible()
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await duplicate.click()
+    await expect(pin).toHaveCount(2)
+  },
+)

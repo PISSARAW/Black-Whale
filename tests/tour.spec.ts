@@ -276,69 +276,69 @@ test.describe('the walk', () => {
     )
   })
 
-  test('compiles high-tier room shaders without blanking the frame', async ({
-    page,
-    browserName,
-  }) => {
-    // Two complete scene boots plus a high-quality software-rendered capture.
-    test.setTimeout(120_000)
-    test.skip(browserName !== 'chromium', 'Regression specific to the Chrome/ANGLE render path')
+  test(
+    'compiles high-tier room shaders without blanking the frame',
+    { tag: '@chromium-touch' },
+    async ({ page }) => {
+      // Two complete scene boots plus a high-quality software-rendered capture.
+      test.setTimeout(120_000)
 
-    const shaderFailures: string[] = []
-    const isShaderFailure = (line: string) =>
-      /(WebGLProgram|GLSL|VALIDATE_STATUS|shader\s+(?:compile|error)|link program)/i.test(line)
-    page.on('console', (message) => {
-      if (message.type() === 'error' && isShaderFailure(message.text())) {
-        shaderFailures.push(message.text())
-      }
-    })
-    page.on('pageerror', (error) => {
-      if (isShaderFailure(error.message)) shaderFailures.push(error.message)
-    })
+      const shaderFailures: string[] = []
+      const isShaderFailure = (line: string) =>
+        /(WebGLProgram|GLSL|VALIDATE_STATUS|shader\s+(?:compile|error)|link program)/i.test(line)
+      page.on('console', (message) => {
+        if (message.type() === 'error' && isShaderFailure(message.text())) {
+          shaderFailures.push(message.text())
+        }
+      })
+      page.on('pageerror', (error) => {
+        if (isShaderFailure(error.message)) shaderFailures.push(error.message)
+      })
 
-    await page.goto('/tour')
-    await ready(page)
-    await revealTourControls(page)
-    await page.getByRole('button', { name: /Options$/ }).click()
-    const fuller = page.getByRole('button', { name: /^(Fuller|Complète)$/ })
-    await expect(fuller).toBeVisible({ timeout: 30_000 })
-    await fuller.click()
+      await page.goto('/tour')
+      await ready(page)
+      await revealTourControls(page)
+      await page.getByRole('button', { name: /Options$/ }).click()
+      const fuller = page.getByRole('button', { name: /^(Fuller|Complète)$/ })
+      await expect(fuller).toBeVisible({ timeout: 30_000 })
+      await fuller.click()
 
-    // Quality changes rebuild the renderer on the next visit. The frame meter
-    // proves this capture exercises the high chain, including its depth pass.
-    await page.goto('/tour?frames')
-    await ready(page)
-    await expect(page.locator('#tour-frame-budget')).toContainText(/\bhigh\b/, {
-      timeout: 30_000,
-    })
+      // Quality changes rebuild the renderer on the next visit. The frame meter
+      // proves this capture exercises the high chain, including its depth pass.
+      await page.goto('/tour?frames')
+      await ready(page)
+      await expect(page.locator('#tour-frame-budget')).toContainText(/\bhigh\b/, {
+        timeout: 30_000,
+      })
 
-    await page.locator('details.scene-tools > summary').click()
-    await page.getByRole('button', { name: /Clean photo|Photo sans interface/ }).click()
-    const image = page.getByRole('img', { name: /Tour screenshot|Capture de la visite/ })
-    await expect(image).toBeVisible({ timeout: 30_000 })
+      await page.locator('details.scene-tools > summary').click()
+      await page.getByRole('button', { name: /Clean photo|Photo sans interface/ }).click()
+      const image = page.getByRole('img', { name: /Tour screenshot|Capture de la visite/ })
+      await expect(image).toBeVisible({ timeout: 30_000 })
 
-    const sample = await image.evaluate((node: HTMLImageElement) => {
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.min(node.naturalWidth, 256)
-      canvas.height = Math.min(node.naturalHeight, 144)
-      const context = canvas.getContext('2d')
-      if (!context) return { brightest: 0, visibleShare: 0 }
-      context.drawImage(node, 0, 0, canvas.width, canvas.height)
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
-      let brightest = 0
-      let visible = 0
-      for (let offset = 0; offset < pixels.length; offset += 4) {
-        const light = pixels[offset] + pixels[offset + 1] + pixels[offset + 2]
-        brightest = Math.max(brightest, light)
-        if (light > 24) visible += 1
-      }
-      return { brightest, visibleShare: visible / (pixels.length / 4) }
-    })
+      const sample = await image.evaluate((node: HTMLImageElement) => {
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.min(node.naturalWidth, 256)
+        canvas.height = Math.min(node.naturalHeight, 144)
+        const context = canvas.getContext('2d')
+        if (!context) return { brightest: 0, visibleShare: 0 }
+        context.drawImage(node, 0, 0, canvas.width, canvas.height)
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
+        let brightest = 0
+        let visible = 0
+        for (let offset = 0; offset < pixels.length; offset += 4) {
+          const light = pixels[offset] + pixels[offset + 1] + pixels[offset + 2]
+          brightest = Math.max(brightest, light)
+          if (light > 24) visible += 1
+        }
+        return { brightest, visibleShare: visible / (pixels.length / 4) }
+      })
 
-    expect(sample.brightest).toBeGreaterThan(60)
-    expect(sample.visibleShare).toBeGreaterThan(0.01)
-    expect(shaderFailures).toEqual([])
-  })
+      expect(sample.brightest).toBeGreaterThan(60)
+      expect(sample.visibleShare).toBeGreaterThan(0.01)
+      expect(shaderFailures).toEqual([])
+    },
+  )
 
   test('persists witnessed hostile Nen only in simulated royal life', async ({ page }) => {
     // This exercises three scene boots. Keep the state/persistence check off

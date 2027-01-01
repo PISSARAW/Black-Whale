@@ -336,8 +336,7 @@ test('the ship still hands off to the 3D tour', async ({ page }) => {
   await expect(page.locator('#tour-stage-container .location')).toBeVisible()
 })
 
-test('mobile keeps at least half the viewport for the map', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'mobile layout assertion')
+test('mobile keeps at least half the viewport for the map', { tag: '@touch' }, async ({ page }) => {
   const height = await page
     .locator('.ship-map-body')
     .evaluate((node) => node.getBoundingClientRect().height)

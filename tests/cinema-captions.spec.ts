@@ -105,56 +105,58 @@ async function playThroughEdge(video: Locator, cue: CueTiming, entering: boolean
 
 for (const slug of pilots) {
   for (const language of ['fr', 'en'] as const) {
-    test(`activates ${language} captions by keyboard and plays their first and last boundaries for ${slug}`, async ({
-      page,
-      browserName,
-    }) => {
-      test.skip(browserName !== 'chromium', 'Native-control focus is observed through Chromium CDP')
-      await page.setViewportSize({ width: 1280, height: 840 })
-      const prefix = language === 'fr' ? '/fr' : ''
-      await page.goto(`${prefix}/cinema/${slug}`, { waitUntil: 'domcontentloaded' })
-      const video = page.locator('#watch video')
-      await expect(video.locator('source')).toHaveAttribute('src', `/cinema-media/${slug}.mp4`)
-      await expect(video.locator('track')).toHaveCount(2)
-      await expect(video.locator(`track[srclang="${language}"]`)).toHaveAttribute(
-        'src',
-        `/cinema-media/${slug}.${language}.vtt`,
-      )
+    test(
+      `activates ${language} captions by keyboard and plays their first and last boundaries for ${slug}`,
+      { tag: '@chromium-keyboard' },
+      async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 840 })
+        const prefix = language === 'fr' ? '/fr' : ''
+        await page.goto(`${prefix}/cinema/${slug}`, { waitUntil: 'domcontentloaded' })
+        const video = page.locator('#watch video')
+        await expect(video.locator('source')).toHaveAttribute('src', `/cinema-media/${slug}.mp4`)
+        await expect(video.locator('track')).toHaveCount(2)
+        await expect(video.locator(`track[srclang="${language}"]`)).toHaveAttribute(
+          'src',
+          `/cinema-media/${slug}.${language}.vtt`,
+        )
 
-      await enableCaptions(page, video, language)
-      const selected = video.locator(`track[srclang="${language}"]`)
-      await expect
-        .poll(() => selected.evaluate((node) => (node as HTMLTrackElement).track.mode))
-        .toBe('showing')
-      await expect
-        .poll(() => selected.evaluate((node) => (node as HTMLTrackElement).track.cues?.length ?? 0))
-        .toBeGreaterThan(1)
-      const cues = await selected.evaluate((node) =>
-        Array.from((node as HTMLTrackElement).track.cues ?? [], ({ startTime, endTime }) => ({
-          start: startTime,
-          end: endTime,
-        })),
-      )
-      const first = cues[0]!
-      const last = cues.at(-1)!
-      const duration = await video.evaluate((node) => (node as HTMLVideoElement).duration)
-      expect(last.end).toBeLessThanOrEqual(duration)
+        await enableCaptions(page, video, language)
+        const selected = video.locator(`track[srclang="${language}"]`)
+        await expect
+          .poll(() => selected.evaluate((node) => (node as HTMLTrackElement).track.mode))
+          .toBe('showing')
+        await expect
+          .poll(() =>
+            selected.evaluate((node) => (node as HTMLTrackElement).track.cues?.length ?? 0),
+          )
+          .toBeGreaterThan(1)
+        const cues = await selected.evaluate((node) =>
+          Array.from((node as HTMLTrackElement).track.cues ?? [], ({ startTime, endTime }) => ({
+            start: startTime,
+            end: endTime,
+          })),
+        )
+        const first = cues[0]!
+        const last = cues.at(-1)!
+        const duration = await video.evaluate((node) => (node as HTMLVideoElement).duration)
+        expect(last.end).toBeLessThanOrEqual(duration)
 
-      if (first.start > 0) {
-        const onset = await playThroughEdge(video, first, true)
-        expect(onset.before).toBe(false)
-        expect(Math.abs(onset.time - first.start)).toBeLessThan(0.3)
-      } else {
-        const firstEnd = await playThroughEdge(video, first, false)
-        expect(firstEnd.before).toBe(true)
-        expect(Math.abs(firstEnd.time - first.end)).toBeLessThan(0.3)
-      }
-      const lastOnset = await playThroughEdge(video, last, true)
-      expect(lastOnset.before).toBe(false)
-      expect(Math.abs(lastOnset.time - last.start)).toBeLessThan(0.3)
-      const lastEnd = await playThroughEdge(video, last, false)
-      expect(lastEnd.before).toBe(true)
-      expect(Math.abs(lastEnd.time - last.end)).toBeLessThan(0.3)
-    })
+        if (first.start > 0) {
+          const onset = await playThroughEdge(video, first, true)
+          expect(onset.before).toBe(false)
+          expect(Math.abs(onset.time - first.start)).toBeLessThan(0.3)
+        } else {
+          const firstEnd = await playThroughEdge(video, first, false)
+          expect(firstEnd.before).toBe(true)
+          expect(Math.abs(firstEnd.time - first.end)).toBeLessThan(0.3)
+        }
+        const lastOnset = await playThroughEdge(video, last, true)
+        expect(lastOnset.before).toBe(false)
+        expect(Math.abs(lastOnset.time - last.start)).toBeLessThan(0.3)
+        const lastEnd = await playThroughEdge(video, last, false)
+        expect(lastEnd.before).toBe(true)
+        expect(Math.abs(lastEnd.time - last.end)).toBeLessThan(0.3)
+      },
+    )
   }
 }

@@ -81,7 +81,20 @@ export default defineConfig({
     },
   ],
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['iPhone 13'] } },
+    // Each scenario runs twice. A capability tag moves just the incompatible
+    // half of the pair to a browser with the required input or rendering API.
+    { name: 'chromium', grepInvert: /@touch\b/, use: devices['Desktop Chrome'] },
+    {
+      name: 'mobile',
+      grepInvert: /@(?:keyboard|chromium-keyboard|chromium-touch)\b/,
+      use: devices['iPhone 13'],
+    },
+    { name: 'webkit-keyboard', grep: /@keyboard\b/, use: devices['Desktop Safari'] },
+    {
+      name: 'chrome-keyboard',
+      grep: /@chromium-keyboard\b/,
+      use: { ...devices['Desktop Chrome HiDPI'], viewport: { width: 1440, height: 900 } },
+    },
+    { name: 'chrome-touch', grep: /@(?:touch|chromium-touch)\b/, use: devices['Pixel 5'] },
   ],
 })

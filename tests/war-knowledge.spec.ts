@@ -169,7 +169,7 @@ test('switches witnesses inside the same scene and separates the names on mobile
   if (!isMobile) await page.setViewportSize({ width: 1024, height: 768 })
   await open(page)
   const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
-  test.skip(!webgl, 'The browser has no WebGL 2 context')
+  expect(webgl, 'The 3D knowledge scene requires a WebGL 2 context').toBe(true)
   await expect(page.locator('.kw-scene')).toHaveClass(/reconstructed/)
   const labels = page.locator('.kw-name')
   const selected = page.locator('.kw-name.current')

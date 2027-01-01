@@ -137,30 +137,30 @@ test('the grouped object badge opens a keyboard accessible list', async ({ page 
   await expect(list).toHaveCount(0)
 })
 
-test('the mobile sheet expands, collapses and dismisses by dragging', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'Touch layout only')
-  await find(page, '1014')
-  const sheet = page.locator('.location-panel')
-  const handle = sheet.locator('.sheet-handle')
-  async function drag(distance: number) {
-    const box = await handle.boundingBox()
-    const x = box!.x + box!.width / 2
-    const y = box!.y + box!.height / 2
-    await page.mouse.move(x, y)
-    await page.mouse.down()
-    await page.mouse.move(x, y + distance, { steps: 5 })
-    await page.mouse.up()
-  }
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(handle).toBeVisible()
-  await drag(-80)
-  await expect(handle).toHaveAttribute('aria-expanded', 'true')
-  await drag(80)
-  await expect(handle).toHaveAttribute('aria-expanded', 'false')
-  await drag(80)
-  await expect(sheet).toHaveCount(0)
-  await expect(page.locator('.levels')).toBeVisible()
-})
+test(
+  'the mobile sheet expands, collapses and dismisses by dragging',
+  { tag: '@touch' },
+  async ({ page }) => {
+    await find(page, '1014')
+    const sheet = page.locator('.location-panel')
+    const handle = sheet.locator('.sheet-handle')
+    async function drag(distance: number) {
+      const box = await handle.boundingBox()
+      const x = box!.x + box!.width / 2
+      const y = box!.y + box!.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x, y + distance, { steps: 5 })
+      await page.mouse.up()
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(handle).toBeVisible()
+    await drag(-80)
+    await expect(handle).toHaveAttribute('aria-expanded', 'true')
+    await drag(80)
+    await expect(handle).toHaveAttribute('aria-expanded', 'false')
+    await drag(80)
+    await expect(sheet).toHaveCount(0)
+    await expect(page.locator('.levels')).toBeVisible()
+  },
+)

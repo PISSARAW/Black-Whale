@@ -44,18 +44,23 @@ export async function installTourCameraCapture(page: Page): Promise<void> {
   }, TOUR_CAMERA_FRAME_EVENT)
 }
 
+async function waitForCameraFrame(page: Page) {
+  await page.waitForFunction(() => window.tourCameraCapture.current !== null, undefined, {
+    timeout: 45_000,
+  })
+}
+
 export async function engageTourCamera(
   page: Page,
   canvas: Locator = page.locator('#tour-stage-container canvas').first(),
+  waitForFrame = waitForCameraFrame,
 ): Promise<void> {
   await expect(canvas).toBeVisible({ timeout: 45_000 })
   await canvas.evaluate(
     (element, attribute) => element.setAttribute(attribute, ''),
     TOUR_CAMERA_TRACE_ATTRIBUTE,
   )
-  await page.waitForFunction(() => window.tourCameraCapture.current !== null, undefined, {
-    timeout: 45_000,
-  })
+  await waitForFrame(page)
   // Hold a drag so looking also works in headless Chromium without pointer lock.
   await canvas.hover()
   await page.mouse.down()

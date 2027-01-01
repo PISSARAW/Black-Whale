@@ -34,9 +34,15 @@ test('first visit, automatic pan, next room, user takeover and saved mode', asyn
   await expect
     .poll(async () => Math.abs((await frame(page)).yaw - initial.yaw))
     .toBeGreaterThan(0.03)
-  await expect
-    .poll(async () => (await frame(page)).spaceId, { timeout: 100000 })
-    .not.toBe(initial.spaceId)
+  // The 12-second pan advances by at most 100 ms per rendered frame.
+  await page.waitForFunction(
+    (room) => {
+      const current = window.tourCameraCapture.current?.spaceId
+      return current && current !== room
+    },
+    initial.spaceId,
+    { timeout: 180_000 },
+  )
   const destination = await frame(page)
   const position = { x: isMobile ? 180 : 610, y: 210 }
   if (isMobile) await canvas.tap({ position })

@@ -8,19 +8,32 @@ import {
 } from './helpers/tour-camera'
 import { LOOK_SENSITIVITY } from '../packages/scene-kit/src/tour/sceneOptics'
 
-// A single software-rendered frame can outlast an entire contact or line.
-// Step both browser clocks together while the scene renders the actual gesture.
-async function castBookmark(page: Page, durationMs: number) {
-  const now = await page.evaluate(() => Date.now())
-  await page.clock.pauseAt(new Date(now + 5_000))
-  try {
-    await page.keyboard.press('Shift+h')
-    for (let elapsed = 0; elapsed < durationMs; elapsed += 250) {
-      await page.clock.fastForward(250)
-    }
-  } finally {
-    await page.clock.resume()
-  }
+// A software-rendered frame can outlast an entire contact or line. Advance
+// the browser clock only after the previous frame has been observed.
+async function advanceUntil(page: Page, ready: () => boolean) {
+  await expect
+    .poll(
+      async () => {
+        await page.clock.fastForward(250)
+        return page.evaluate(ready)
+      },
+      { intervals: [0], timeout: 90_000 },
+    )
+    .toBe(true)
+}
+
+async function openBookmarkTour(page: Page, route: string) {
+  // Pause on the blank document so a slow first render cannot race pauseAt.
+  const time = new Date('2027-01-01T12:00:00Z')
+  await page.clock.install({ time })
+  await page.clock.pauseAt(new Date(time.getTime() + 60_000))
+  await installTourCameraCapture(page)
+  await page.addInitScript((key) => localStorage.setItem(key, 'true'), TOUR_AWAKENING_STORAGE_KEY)
+  await page.goto(route)
+  const canvas = page.locator('#tour-stage-container canvas[data-engine]').first()
+  await engageTourCamera(page, canvas, () =>
+    advanceUntil(page, () => window.tourCameraCapture.current !== null),
+  )
 }
 
 test(
@@ -268,27 +281,26 @@ test(
   { tag: '@keyboard' },
   async ({ page }) => {
     test.slow()
-    await page.clock.install()
-    await installTourCameraCapture(page)
-    await page.addInitScript((key) => localStorage.setItem(key, 'true'), TOUR_AWAKENING_STORAGE_KEY)
-    await page.goto(
+    await openBookmarkTour(
+      page,
       '/tour?world=free&space=tier-3-observation-deck&mangaView=observation-deck-panorama&hatsu=double-face&double-face=gallery-autopilot',
     )
-    await engageTourCamera(page)
-    await page.waitForFunction(
+    await advanceUntil(
+      page,
       () => window.tourCameraCapture.current?.skillHunter?.bookmark === 'puppet',
     )
     await page.keyboard.press('t')
-    await page.waitForFunction(
+    await advanceUntil(
+      page,
       () => window.tourCameraCapture.current?.skillHunter?.ribbon === 'placed',
     )
-    await castBookmark(page, 4_000)
-    await page.waitForFunction(() => {
+    await page.keyboard.press('Shift+h')
+    await advanceUntil(page, () => {
       const capture = window.tourCameraCapture
       const origin = capture.frames.find((frame) => frame.blackVoice === 'raising')
       const walking = capture.current
       return (
-        origin &&
+        origin !== undefined &&
         walking?.blackVoice === 'automatic' &&
         Math.hypot(walking.at[0] - origin.at[0], walking.at[1] - origin.at[1]) > 1
       )
@@ -405,15 +417,12 @@ test(
   { tag: '@keyboard' },
   async ({ page }) => {
     test.slow()
-    await page.clock.install()
-    await installTourCameraCapture(page)
-    await page.addInitScript((key) => localStorage.setItem(key, 'true'), TOUR_AWAKENING_STORAGE_KEY)
-    await page.goto(
+    await openBookmarkTour(
+      page,
       '/tour?world=free&space=tier-1-banquet-hall&mangaView=banquet-inaugural-hall&hatsu=double-face&double-face=ghostwriter-cloth',
     )
-    await engageTourCamera(page)
     await page.keyboard.press('t')
-    await page.waitForFunction(() => {
+    await advanceUntil(page, () => {
       const book = window.tourCameraCapture.current?.skillHunter
       return book?.bookmark === 'prophecy' && book.ribbon === 'placed' && !book.turning
     })
@@ -430,11 +439,12 @@ test(
       },
       { target: 0.313, sensitivity: LOOK_SENSITIVITY },
     )
-    await page.waitForFunction(
+    await advanceUntil(
+      page,
       () => Math.abs((window.tourCameraCapture.current?.yaw ?? 0) - 0.313) < 0.01,
     )
-    await castBookmark(page, 6_000)
-    await page.waitForFunction(() => window.tourCameraCapture.current?.ghostwriter?.written === 4)
+    await page.keyboard.press('Shift+h')
+    await advanceUntil(page, () => window.tourCameraCapture.current?.ghostwriter?.written === 4)
     const writing = await page.evaluate(() =>
       window.tourCameraCapture.frames.flatMap((frame) =>
         frame.ghostwriter ? [frame.ghostwriter.written] : [],
